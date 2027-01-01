@@ -1,0 +1,9 @@
+{
+  "name": "Verin",
+  "version": "b5702186f",
+  "url": "https://github.com/Sharom-Labs/Verin",
+  "build": "debug",
+  "install": null,
+  "made_by_us": true,
+  "how": "No package is published yet. Build the Python package from the commit above, then give its interpreter: python3 survey.py run verin --python PATH"
+}

@@ -1,0 +1,110 @@
+{
+ "id": "P0003",
+ "name": "sympy-limit-sign-of-difference",
+ "title": "Limit that depends on which parameter is larger",
+ "since": "2027.1",
+ "topic": "calculus",
+ "subtopic": "limit with parameters",
+ "difficulties": [
+  "conditions",
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "question",
+ "wanted": "The limit of exp((a-b)*x) for x to infinity: 0, 1, or infinity, depending on a - b.",
+ "text": "limit of exp((a - b)*x) for x -> oo",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "exp",
+   [
+    "multiply",
+    [
+     "subtract",
+     "a",
+     "b"
+    ],
+    "x"
+   ]
+  ],
+  "variable": "x",
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "b": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "exp",
+      [
+       "multiply",
+       [
+        "subtract",
+        "a",
+        "b"
+       ],
+       "x"
+      ]
+     ],
+     "variable": "x",
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of exp((a - b)*x) for x -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "piecewise([oo, a > b], [1, a = b], [0, a < b])",
+  "special": [
+   {
+    "a": 2,
+    "b": 2
+   }
+  ]
+ },
+ "expected_answer_checked": "compared with numbers",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/59112472",
+  "license": "CC BY-SA 4.0",
+  "sha256": "4cd85e7a9541525457d98406e712b1105fefee1ae2d7d95e95fa5c1cf15b5730"
+ },
+ "converted": "by hand"
+}

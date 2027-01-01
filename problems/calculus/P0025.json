@@ -1,0 +1,122 @@
+{
+ "id": "P0025",
+ "name": "maxima-sequence-limit",
+ "title": "Limit of a sequence",
+ "since": "2027.1",
+ "topic": "calculus",
+ "subtopic": "limit",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "discussion",
+ "wanted": "The limit.",
+ "text": "limit of (log(n + 1) - log(n))/sin(1/n) for n -> oo",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "divide",
+   [
+    "subtract",
+    [
+     "log",
+     [
+      "add",
+      "n",
+      1
+     ]
+    ],
+    [
+     "log",
+     "n"
+    ]
+   ],
+   [
+    "sin",
+    [
+     "divide",
+     1,
+     "n"
+    ]
+   ]
+  ],
+  "variable": "n",
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "n": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "divide",
+      [
+       "subtract",
+       [
+        "log",
+        [
+         "add",
+         "n",
+         1
+        ]
+       ],
+       [
+        "log",
+        "n"
+       ]
+      ],
+      [
+       "sin",
+       [
+        "divide",
+        1,
+        "n"
+       ]
+      ]
+     ],
+     "variable": "n",
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of (log(n + 1) - log(n))/sin(1/n) for n -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1"
+ },
+ "expected_answer_checked": "compared with numbers",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://sourceforge.net/p/maxima/mailman/message/59248385/",
+  "license": null,
+  "sha256": "a0a235cb8f576b5bdf434ed067445113eb4e61d681fbf4c63565b00f49efcded"
+ },
+ "converted": "by hand"
+}

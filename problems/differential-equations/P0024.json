@@ -1,0 +1,138 @@
+{
+ "id": "P0024",
+ "name": "maple-ode-gaussian",
+ "title": "y' = t y, y(1) = 1",
+ "since": "2027.1",
+ "topic": "differential-equations",
+ "subtopic": "first order, separable",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "question",
+ "wanted": "y as a function that can be evaluated at t = 3.",
+ "text": "solve derivative(y(t), t, 1) = y(t)*t for y, y(1) = 1",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "y",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "multiply",
+     [
+      "call",
+      "y",
+      "t"
+     ],
+     "t"
+    ]
+   ]
+  ],
+  "functions": [
+   "y"
+  ],
+  "variable": "t",
+  "initial": [
+   [
+    "y",
+    0,
+    1,
+    1
+   ]
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "y",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "multiply",
+        [
+         "call",
+         "y",
+         "t"
+        ],
+        "t"
+       ]
+      ]
+     ],
+     "functions": [
+      "y"
+     ],
+     "variable": "t",
+     "initial": [
+      [
+       "y",
+       0,
+       1,
+       1
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(t), t, 1) = y(t)*t for y, y(1) = 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "ode",
+  "constants": 0,
+  "known": {
+   "y": "exp((t^2 - 1)/2)"
+  }
+ },
+ "expected_answer_checked": "put into the equations",
+ "source": {
+  "written_for": "Maple",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/28816700",
+  "license": "CC BY-SA 3.0",
+  "sha256": "3dc9ff4896d7a62a63c39a15c4e4e9a78de959f9ae29491a8c79711130569dcb"
+ },
+ "converted": "by hand"
+}

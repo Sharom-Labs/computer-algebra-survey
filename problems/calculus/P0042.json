@@ -1,0 +1,90 @@
+{
+ "id": "P0042",
+ "name": "reduce-two-sided-infinite",
+ "title": "A limit with different sides",
+ "since": "2027.1",
+ "topic": "calculus",
+ "subtopic": "limit, two sides differ",
+ "difficulties": [
+  "trap",
+  "no answer exists"
+ ],
+ "asked_by": "unknown",
+ "origin": "test suite",
+ "wanted": "On the real line the left limit is -infinity and the right one infinity, so there is none.",
+ "text": "limit of sin(x)/x^2 for x -> 0",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "divide",
+   [
+    "sin",
+    "x"
+   ],
+   [
+    "power",
+    "x",
+    2
+   ]
+  ],
+  "variable": "x",
+  "to": 0
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1",
+  "limit": "two-sided on the real line"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "divide",
+      [
+       "sin",
+       "x"
+      ],
+      [
+       "power",
+       "x",
+       2
+      ]
+     ],
+     "variable": "x",
+     "to": 0
+    }
+   ],
+   "text": [
+    "s1: limit of sin(x)/x^2 for x -> 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "no_limit"
+ },
+ "expected_answer_checked": "checked directly",
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE test files",
+  "url": "https://github.com/reduce-algebra/reduce-algebra/blob/c15fb7cacb44248067de01d6239beac32b4a06ab/packages/limit/limits.tst",
+  "license": "BSD-2-Clause",
+  "sha256": "8eb238c3b5bdf20f17e6af5a9642b283e4ae9e6d560f520d799784d5241a3537"
+ },
+ "converted": "by hand"
+}

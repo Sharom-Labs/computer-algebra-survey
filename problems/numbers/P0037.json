@@ -1,0 +1,314 @@
+{
+ "id": "P0037",
+ "name": "sage-gauss-sum",
+ "title": "Quadratic Gauss sum for 7",
+ "since": "2027.1",
+ "topic": "numbers",
+ "subtopic": "roots of unity",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "question",
+ "wanted": "i sqrt(7). The author's code is for p = 3; the text asks about p = 7, which is converted here.",
+ "text": "simplify exp(2*i*pi/7) + exp(4*i*pi/7) - exp(6*i*pi/7) + exp(8*i*pi/7) - exp(10*i*pi/7) - exp(12*i*pi/7)",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "subtract",
+   [
+    "subtract",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "add",
+       [
+        "exp",
+        [
+         "divide",
+         [
+          "multiply",
+          2,
+          [
+           "const",
+           "i"
+          ],
+          [
+           "const",
+           "pi"
+          ]
+         ],
+         7
+        ]
+       ],
+       [
+        "exp",
+        [
+         "divide",
+         [
+          "multiply",
+          4,
+          [
+           "const",
+           "i"
+          ],
+          [
+           "const",
+           "pi"
+          ]
+         ],
+         7
+        ]
+       ]
+      ],
+      [
+       "exp",
+       [
+        "divide",
+        [
+         "multiply",
+         6,
+         [
+          "const",
+          "i"
+         ],
+         [
+          "const",
+          "pi"
+         ]
+        ],
+        7
+       ]
+      ]
+     ],
+     [
+      "exp",
+      [
+       "divide",
+       [
+        "multiply",
+        8,
+        [
+         "const",
+         "i"
+        ],
+        [
+         "const",
+         "pi"
+        ]
+       ],
+       7
+      ]
+     ]
+    ],
+    [
+     "exp",
+     [
+      "divide",
+      [
+       "multiply",
+       10,
+       [
+        "const",
+        "i"
+       ],
+       [
+        "const",
+        "pi"
+       ]
+      ],
+      7
+     ]
+    ]
+   ],
+   [
+    "exp",
+    [
+     "divide",
+     [
+      "multiply",
+      12,
+      [
+       "const",
+       "i"
+      ],
+      [
+       "const",
+       "pi"
+      ]
+     ],
+     7
+    ]
+   ]
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "subtract",
+      [
+       "subtract",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "add",
+          [
+           "exp",
+           [
+            "divide",
+            [
+             "multiply",
+             2,
+             [
+              "const",
+              "i"
+             ],
+             [
+              "const",
+              "pi"
+             ]
+            ],
+            7
+           ]
+          ],
+          [
+           "exp",
+           [
+            "divide",
+            [
+             "multiply",
+             4,
+             [
+              "const",
+              "i"
+             ],
+             [
+              "const",
+              "pi"
+             ]
+            ],
+            7
+           ]
+          ]
+         ],
+         [
+          "exp",
+          [
+           "divide",
+           [
+            "multiply",
+            6,
+            [
+             "const",
+             "i"
+            ],
+            [
+             "const",
+             "pi"
+            ]
+           ],
+           7
+          ]
+         ]
+        ],
+        [
+         "exp",
+         [
+          "divide",
+          [
+           "multiply",
+           8,
+           [
+            "const",
+            "i"
+           ],
+           [
+            "const",
+            "pi"
+           ]
+          ],
+          7
+         ]
+        ]
+       ],
+       [
+        "exp",
+        [
+         "divide",
+         [
+          "multiply",
+          10,
+          [
+           "const",
+           "i"
+          ],
+          [
+           "const",
+           "pi"
+          ]
+         ],
+         7
+        ]
+       ]
+      ],
+      [
+       "exp",
+       [
+        "divide",
+        [
+         "multiply",
+         12,
+         [
+          "const",
+          "i"
+         ],
+         [
+          "const",
+          "pi"
+         ]
+        ],
+        7
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify exp(2*i*pi/7) + exp(4*i*pi/7) - exp(6*i*pi/7) + exp(8*i*pi/7) - exp(10*i*pi/7) - exp(12*i*pi/7)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "i*sqrt(7)",
+  "goal_size": 6
+ },
+ "expected_answer_checked": "compared with numbers",
+ "source": {
+  "written_for": "Sage",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/3085920",
+  "license": "CC BY-SA 4.0",
+  "sha256": "18847b3d2ffb2adee41b8198752a292c2ec70ca3075cf260aba26b67f0021973"
+ },
+ "converted": "by hand"
+}

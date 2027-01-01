@@ -1,0 +1,160 @@
+{
+ "id": "P0018",
+ "name": "mathematica-inverse-cdf",
+ "title": "Invert a distribution function",
+ "since": "2027.1",
+ "topic": "solving",
+ "subtopic": "nested powers",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "question",
+ "wanted": "y as a function of a (0 < p < 1, 0 < a < 1, u > 0).",
+ "text": "solve 1 - (1 - p^y)^(u*(1 - p)) = a for y",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     1,
+     [
+      "power",
+      [
+       "subtract",
+       1,
+       [
+        "power",
+        "p",
+        "y"
+       ]
+      ],
+      [
+       "multiply",
+       "u",
+       [
+        "subtract",
+        1,
+        "p"
+       ]
+      ]
+     ]
+    ],
+    "a"
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "y"
+  ]
+ },
+ "symbols": {
+  "y": {
+   "domain": "real"
+  },
+  "p": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "u": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "lt",
+   "p",
+   1
+  ],
+  [
+   "lt",
+   "a",
+   1
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        1,
+        [
+         "power",
+         [
+          "subtract",
+          1,
+          [
+           "power",
+           "p",
+           "y"
+          ]
+         ],
+         [
+          "multiply",
+          "u",
+          [
+           "subtract",
+           1,
+           "p"
+          ]
+         ]
+        ]
+       ],
+       "a"
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 1 - (1 - p^y)^(u*(1 - p)) = a for y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "known": [
+   {
+    "y": "log(1 - (1 - a)^(1/(u*(1 - p))))/log(p)"
+   }
+  ]
+ },
+ "expected_answer_checked": "put into the equations",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/64921",
+  "license": "CC BY-SA 3.0",
+  "sha256": "a48ecd3f26c0ef40ddf32976cc7dcb6e9c6759f841fa0421df64b04b4ca7f860"
+ },
+ "converted": "by hand"
+}

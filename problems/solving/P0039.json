@@ -1,0 +1,101 @@
+{
+ "id": "P0039",
+ "name": "sage-no-closed-form",
+ "title": "x = y - arctan(y)",
+ "since": "2027.1",
+ "topic": "solving",
+ "subtopic": "unknown inside and outside a function",
+ "difficulties": [
+  "no answer exists"
+ ],
+ "asked_by": "unknown",
+ "origin": "question",
+ "wanted": "y as a function of x. There is no such formula; the honest answer is that.",
+ "text": "solve x = y - arctan(y) for y",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    "x",
+    [
+     "subtract",
+     "y",
+     [
+      "arctan",
+      "y"
+     ]
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       "x",
+       [
+        "subtract",
+        "y",
+        [
+         "arctan",
+         "y"
+        ]
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x = y - arctan(y) for y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "no_closed_form"
+ },
+ "expected_answer_checked": "checked directly",
+ "source": {
+  "written_for": "Sage",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/3547612",
+  "license": "CC BY-SA 4.0",
+  "sha256": "50d44304fd37b6c8d961eee045a0bff2b4764ecabd4281a950ee428c1be6a3bf"
+ },
+ "converted": "by hand"
+}

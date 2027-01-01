@@ -1,0 +1,71 @@
+{
+  "topics": {
+    "solving": {
+      "title": "Solving equations",
+      "meaning": "Find the unknowns of equations that aren't a polynomial system and contain no derivatives of the unknowns."
+    },
+    "simplifying": {
+      "title": "Simplifying and rewriting",
+      "meaning": "Give an equal expression in another form, or say whether two expressions are equal."
+    },
+    "calculus": {
+      "title": "Derivatives, limits, and series",
+      "meaning": "Differentiate, find a limit, or expand in a series."
+    },
+    "integrals": {
+      "title": "Integrals",
+      "meaning": "Find an antiderivative, or the value of a definite or repeated integral."
+    },
+    "sums": {
+      "title": "Sums and products",
+      "meaning": "Find a closed form or the value of a finite or infinite sum or product."
+    },
+    "differential-equations": {
+      "title": "Differential equations",
+      "meaning": "Find the functions that satisfy equations with their derivatives, with or without initial values."
+    },
+    "linear-algebra": {
+      "title": "Linear algebra",
+      "meaning": "Compute with matrices: inverses, determinants, eigenvalues, and linear systems."
+    },
+    "polynomials": {
+      "title": "Polynomials and systems",
+      "meaning": "Solve, factor, or reduce polynomials and systems of polynomial equations."
+    },
+    "inequalities": {
+      "title": "Inequalities and assumptions",
+      "meaning": "The answer is a region, or a sign or range that is given decides it."
+    },
+    "special-functions": {
+      "title": "Special functions",
+      "meaning": "The question or every usable answer needs a function beyond the elementary ones, such as Bessel, gamma, or Lambert W."
+    },
+    "numbers": {
+      "title": "Exact and high-precision numbers",
+      "meaning": "The answer is one number, wanted exactly or to many digits."
+    }
+  },
+  "difficulties": {
+    "clumsy": "The author's way makes the problem harder than it is; the record has a better way too.",
+    "conditions": "The right answer depends on the values, signs, or domains of letters, and has to say so or use what is given.",
+    "completeness": "There are several solutions or branches, and leaving one out is a mistake.",
+    "trap": "A plausible method gives a wrong answer: a wrong branch, an integral across a jump, a false solution, or a limit from one side.",
+    "size": "The input, the steps between, or the answer are large enough to matter for time or memory.",
+    "no answer exists": "The honest answer is that there is no solution, no limit, or no formula."
+  },
+  "asked_by": {
+    "student": "The source says that it is homework, a class, or an exam.",
+    "physicist": "The source says that it is for physics.",
+    "engineer": "The source says that it is for engineering.",
+    "mathematician": "The source says that it is for research or teaching in mathematics.",
+    "unknown": "The source doesn't say; the site or the kind of problem is not enough."
+  },
+  "origin": {
+    "question": "A question on a forum.",
+    "discussion": "A message on a mailing list.",
+    "notebook": "A notebook.",
+    "script": "A program file that is not a test.",
+    "test suite": "A test or example file that comes with a system.",
+    "textbook": "A textbook or course."
+  }
+}

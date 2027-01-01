@@ -1,0 +1,106 @@
+{
+ "id": "P0046",
+ "name": "reduce-odd-sines",
+ "title": "Sum of sines of odd multiples",
+ "since": "2027.1",
+ "topic": "sums",
+ "subtopic": "finite, letter as number of terms",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "test suite",
+ "wanted": "A closed form: sin(n x)^2/sin(x).",
+ "text": "sum sin((2*r - 1)*x) for r from 1 to n",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "sin",
+   [
+    "multiply",
+    [
+     "subtract",
+     [
+      "multiply",
+      2,
+      "r"
+     ],
+     1
+    ],
+    "x"
+   ]
+  ],
+  "variable": "r",
+  "from": 1,
+  "to": "n"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "r": {
+   "domain": "integer"
+  },
+  "n": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "sin",
+      [
+       "multiply",
+       [
+        "subtract",
+        [
+         "multiply",
+         2,
+         "r"
+        ],
+        1
+       ],
+       "x"
+      ]
+     ],
+     "variable": "r",
+     "from": 1,
+     "to": "n"
+    }
+   ],
+   "text": [
+    "s1: sum sin((2*r - 1)*x) for r from 1 to n"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "sin(n*x)^2/sin(x)"
+ },
+ "expected_answer_checked": "compared with numbers",
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE test files",
+  "url": "https://github.com/reduce-algebra/reduce-algebra/blob/c15fb7cacb44248067de01d6239beac32b4a06ab/packages/sum/sum.tst",
+  "license": "BSD-2-Clause",
+  "sha256": "5c2783ec47598ca80a623eebe735a8d5cefd9fd59ec866a71ff364d1d13c2ac1"
+ },
+ "converted": "by hand"
+}

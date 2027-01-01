@@ -1,0 +1,98 @@
+{
+ "id": "P0053",
+ "name": "fricas-eigenvalues",
+ "title": "Eigenvalues of a symmetric matrix",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "subtopic": "eigenvalues",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "test suite",
+ "wanted": "All three, exactly.",
+ "text": "eigenvalues matrix([1, 2, 1], [2, 1, -2], [1, -2, 4])",
+ "problem": {
+  "operation": "eigenvalues",
+  "of": [
+   "matrix",
+   [
+    "list",
+    1,
+    2,
+    1
+   ],
+   [
+    "list",
+    2,
+    1,
+    -2
+   ],
+   [
+    "list",
+    1,
+    -2,
+    4
+   ]
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "eigenvalues",
+     "of": [
+      "matrix",
+      [
+       "list",
+       1,
+       2,
+       1
+      ],
+      [
+       "list",
+       2,
+       1,
+       -2
+      ],
+      [
+       "list",
+       1,
+       -2,
+       4
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: eigenvalues matrix([1, 2, 1], [2, 1, -2], [1, -2, 4])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "eigenvalues"
+ },
+ "expected_answer_checked": "checked directly",
+ "source": {
+  "written_for": "FriCAS",
+  "site": "FriCAS test files",
+  "url": "https://github.com/fricas/fricas/blob/f6c146ab9517fd88a3ebe49c1e996616aee61c61/src/input/eigen.input",
+  "license": "BSD-3-Clause",
+  "sha256": "34aec26010c455d99cb10fa321fffa4c050900db07e722dd3bc0ee6916e5b129"
+ },
+ "converted": "by hand"
+}

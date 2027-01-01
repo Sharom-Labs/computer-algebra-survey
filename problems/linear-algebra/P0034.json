@@ -1,0 +1,245 @@
+{
+ "id": "P0034",
+ "name": "sage-too-few-unknowns",
+ "title": "Solving for one of five unknowns",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "subtopic": "linear system",
+ "difficulties": [
+  "clumsy",
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "question",
+ "wanted": "t = 1/2.",
+ "text": "solve x1 = t, y1 = t, x2 = t, y2 = 1 - t, x1 = x2, y1 = y2 for t, x1, x2, y1, y2",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    "x1",
+    "t"
+   ],
+   [
+    "eq",
+    "y1",
+    "t"
+   ],
+   [
+    "eq",
+    "x2",
+    "t"
+   ],
+   [
+    "eq",
+    "y2",
+    [
+     "subtract",
+     1,
+     "t"
+    ]
+   ],
+   [
+    "eq",
+    "x1",
+    "x2"
+   ],
+   [
+    "eq",
+    "y1",
+    "y2"
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "t",
+   "x1",
+   "x2",
+   "y1",
+   "y2"
+  ]
+ },
+ "symbols": {
+  "x1": {
+   "domain": "real"
+  },
+  "y1": {
+   "domain": "real"
+  },
+  "x2": {
+   "domain": "real"
+  },
+  "y2": {
+   "domain": "real"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "author",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       "x1",
+       "t"
+      ],
+      [
+       "eq",
+       "y1",
+       "t"
+      ],
+      [
+       "eq",
+       "x2",
+       "t"
+      ],
+      [
+       "eq",
+       "y2",
+       [
+        "subtract",
+        1,
+        "t"
+       ]
+      ],
+      [
+       "eq",
+       "x1",
+       "x2"
+      ],
+      [
+       "eq",
+       "y1",
+       "y2"
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "t"
+     ]
+    }
+   ],
+   "check": {
+    "method": "solutions",
+    "known": [],
+    "special": [
+     {
+      "x1": "1/2",
+      "x2": "1/2",
+      "y1": "1/2",
+      "y2": "1/2",
+      "known": [
+       {
+        "t": "1/2"
+       }
+      ]
+     }
+    ]
+   },
+   "text": [
+    "s1: solve x1 = t, y1 = t, x2 = t, y2 = 1 - t, x1 = x2, y1 = y2 for t"
+   ]
+  },
+  {
+   "name": "better",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       "x1",
+       "t"
+      ],
+      [
+       "eq",
+       "y1",
+       "t"
+      ],
+      [
+       "eq",
+       "x2",
+       "t"
+      ],
+      [
+       "eq",
+       "y2",
+       [
+        "subtract",
+        1,
+        "t"
+       ]
+      ],
+      [
+       "eq",
+       "x1",
+       "x2"
+      ],
+      [
+       "eq",
+       "y1",
+       "y2"
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "t",
+      "x1",
+      "x2",
+      "y1",
+      "y2"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x1 = t, y1 = t, x2 = t, y2 = 1 - t, x1 = x2, y1 = y2 for t, x1, x2, y1, y2"
+   ]
+  }
+ ],
+ "approach": {
+  "author": "Names only t as unknown, so x1, ..., y2 are given numbers, and in general there is no solution.",
+  "better": "Name all five unknowns."
+ },
+ "check": {
+  "method": "solutions",
+  "known": [
+   {
+    "t": "1/2",
+    "x1": "1/2",
+    "x2": "1/2",
+    "y1": "1/2",
+    "y2": "1/2"
+   }
+  ]
+ },
+ "expected_answer_checked": "put into the equations",
+ "source": {
+  "written_for": "Sage",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/22180968",
+  "license": "CC BY-SA 3.0",
+  "sha256": "7e89863283233da036b2f96612040dd83c705622b41f0f504b39bf362adbf47b"
+ },
+ "converted": "by hand"
+}

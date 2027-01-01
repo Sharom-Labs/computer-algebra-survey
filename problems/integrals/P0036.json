@@ -1,0 +1,220 @@
+{
+ "id": "P0036",
+ "name": "sage-arc-length",
+ "title": "Arc length that came out as 0",
+ "since": "2027.1",
+ "topic": "integrals",
+ "subtopic": "definite, root of a square",
+ "difficulties": [
+  "clumsy",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "question",
+ "wanted": "32 sqrt(2).",
+ "text": "integrate sqrt((1 - cos(t))^2 + sin(t)^2 + (-2*sin(t/2))^2) over t from 0 to 8*pi",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "sqrt",
+   [
+    "add",
+    [
+     "power",
+     [
+      "subtract",
+      1,
+      [
+       "cos",
+       "t"
+      ]
+     ],
+     2
+    ],
+    [
+     "power",
+     [
+      "sin",
+      "t"
+     ],
+     2
+    ],
+    [
+     "power",
+     [
+      "multiply",
+      -2,
+      [
+       "sin",
+       [
+        "divide",
+        "t",
+        2
+       ]
+      ]
+     ],
+     2
+    ]
+   ]
+  ],
+  "variable": "t",
+  "from": 0,
+  "to": [
+   "multiply",
+   8,
+   [
+    "const",
+    "pi"
+   ]
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "author",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "sqrt",
+      [
+       "add",
+       [
+        "power",
+        [
+         "subtract",
+         1,
+         [
+          "cos",
+          "t"
+         ]
+        ],
+        2
+       ],
+       [
+        "power",
+        [
+         "sin",
+         "t"
+        ],
+        2
+       ],
+       [
+        "power",
+        [
+         "multiply",
+         -2,
+         [
+          "sin",
+          [
+           "divide",
+           "t",
+           2
+          ]
+         ]
+        ],
+        2
+       ]
+      ]
+     ],
+     "variable": "t",
+     "from": 0,
+     "to": [
+      "multiply",
+      8,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate sqrt((1 - cos(t))^2 + sin(t)^2 + (-2*sin(t/2))^2) over t from 0 to 8*pi"
+   ]
+  },
+  {
+   "name": "better",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "multiply",
+      2,
+      [
+       "sqrt",
+       2
+      ],
+      [
+       "sin",
+       [
+        "divide",
+        "t",
+        2
+       ]
+      ]
+     ],
+     "variable": "t",
+     "from": 0,
+     "to": [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    },
+    {
+     "name": "s2",
+     "operation": "compute",
+     "of": [
+      "multiply",
+      4,
+      [
+       "ref",
+       "s1"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate 2*sqrt(2)*sin(t/2) over t from 0 to 2*pi",
+    "s2: compute 4*@s1"
+   ]
+  }
+ ],
+ "approach": {
+  "author": "Integrates the root over four periods; the integrand is 2 sqrt(2) |sin(t/2)|, and an antiderivative with jumps gives 0.",
+  "better": "Simplify to one period, where the sine is not negative, and take it four times."
+ },
+ "check": {
+  "method": "equals",
+  "value": "32*sqrt(2)"
+ },
+ "expected_answer_checked": "compared with numbers",
+ "source": {
+  "written_for": "Sage",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/147525",
+  "license": "CC BY-SA 3.0",
+  "sha256": "ba7f366c3eb0a9e1872507afa00ed89457aeef3b9e5a58a2da07ca316042e6cb"
+ },
+ "converted": "by hand"
+}

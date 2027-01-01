@@ -1,0 +1,192 @@
+{
+ "id": "P0051",
+ "name": "fricas-exp-of-inverse-root",
+ "title": "Solutions exp(2/sqrt(x))",
+ "since": "2027.1",
+ "topic": "differential-equations",
+ "subtopic": "second order, variable coefficients",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "test suite",
+ "wanted": "The general solution (x > 0).",
+ "text": "solve 2*x^3*derivative(y(x), x, 2) + 3*x^2*derivative(y(x), x, 1) - 2*y(x) = 0 for y",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "multiply",
+       2,
+       [
+        "power",
+        "x",
+        3
+       ],
+       [
+        "derivative",
+        [
+         "call",
+         "y",
+         "x"
+        ],
+        "x",
+        2
+       ]
+      ],
+      [
+       "multiply",
+       3,
+       [
+        "power",
+        "x",
+        2
+       ],
+       [
+        "derivative",
+        [
+         "call",
+         "y",
+         "x"
+        ],
+        "x",
+        1
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      2,
+      [
+       "call",
+       "y",
+       "x"
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "functions": [
+   "y"
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "multiply",
+          2,
+          [
+           "power",
+           "x",
+           3
+          ],
+          [
+           "derivative",
+           [
+            "call",
+            "y",
+            "x"
+           ],
+           "x",
+           2
+          ]
+         ],
+         [
+          "multiply",
+          3,
+          [
+           "power",
+           "x",
+           2
+          ],
+          [
+           "derivative",
+           [
+            "call",
+            "y",
+            "x"
+           ],
+           "x",
+           1
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         2,
+         [
+          "call",
+          "y",
+          "x"
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "functions": [
+      "y"
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: solve 2*x^3*derivative(y(x), x, 2) + 3*x^2*derivative(y(x), x, 1) - 2*y(x) = 0 for y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "ode",
+  "constants": 2
+ },
+ "expected_answer_checked": "none needed",
+ "source": {
+  "written_for": "FriCAS",
+  "site": "FriCAS test files",
+  "url": "https://github.com/fricas/fricas/blob/f6c146ab9517fd88a3ebe49c1e996616aee61c61/src/input/lode.input",
+  "license": "BSD-3-Clause",
+  "sha256": "0a76c17ff34f9b578dadda1778200d7958cdc5b60765347846108248e3d8d058"
+ },
+ "converted": "by hand"
+}

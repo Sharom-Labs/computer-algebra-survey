@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{name}}</title>
+<style>
+:root { color-scheme: dark; --page: #14161a; --panel: #1c1f25; --line: #323741; --text: #e6e8ec; --soft: #a4abb8; --link: #8ab8ff; --right: #5fc98b; --partly: #e0b355; --wrong: #f07f76; --none: #98a0ae; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 80px; }
+h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 40px 0 6px; } p { margin: 6px 0 12px; max-width: 72ch; }
+a { color: var(--link); } .soft { color: var(--soft); } .small { font-size: 14px; }
+.notice { border: 1px solid var(--partly); border-radius: 8px; padding: 10px 14px; margin: 16px 0; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { border-bottom: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+thead th { color: var(--soft); font-weight: 600; font-size: 14px; } tbody th { font-weight: 500; }
+button { font: inherit; color: inherit; background: none; border: 1px solid transparent; border-radius: 6px; padding: 1px 7px; cursor: pointer; text-align: left; }
+button:hover { border-color: var(--line); background: var(--panel); } button[aria-pressed=true] { border-color: var(--link); background: var(--panel); }
+button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+.right { color: var(--right); } .partly { color: var(--partly); } .wrong { color: var(--wrong); } .none { color: var(--none); }
+.filters { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 10px 0 14px; }
+.filters button { border-color: var(--line); }
+select { font: inherit; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
+details { border: 1px solid var(--line); border-radius: 8px; margin: 8px 0; background: var(--panel); }
+summary { cursor: pointer; padding: 9px 14px; } details > div { padding: 0 14px 14px; }
+code { font: 14px/1.5 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 8px 0; } dt { color: var(--soft); } dd { margin: 0; }
+@media (max-width: 600px) { dl { grid-template-columns: 1fr; } dd { margin-bottom: 6px; } }
+</style>
+</head>
+<body>
+<main>
+<h1>{{name}}</h1>
+<p class="soft" id="edition"></p>
+<div class="notice" id="trial" hidden>This is a hand-picked trial of the form and the checker. The counts are <strong>not success rates</strong>, and they don't compare the systems.</div>
+<p>Two of the systems, Bela and Verin, are written by the authors of this survey, who repair what it finds in them.</p>
+<h2>Topics</h2>
+<p>Each problem counts once. If the author's way was clumsy, the better way counts here. Choose a number to see the problems.</p>
+<div class="scroll"><table id="topics"></table></div>
+<p class="small soft"><span class="right">Right</span> is strong numeric evidence, not a proof. <span class="partly">In part</span> is right except at special values, with solutions missing, or right only for the question as the author put it. <span class="none">No answer</span> includes unevaluated, not offered, too slow, and answers that the checker can't judge.</p>
+<h2>Clumsy questions</h2>
+<p>The same problems asked the author's way and a better way.</p>
+<div class="scroll"><table id="clumsy"></table></div>
+<h2 id="list">Problems</h2>
+<div class="filters"><label>Topic <select id="topic"></select></label><label>Difficulty <select id="difficulty"></select></label><label>Origin <select id="origin"></select></label><button id="reset">Show all</button><span class="soft" id="shown" aria-live="polite"></span></div>
+<div id="problems"></div>
+<h2>Systems</h2>
+<div class="scroll"><table id="systems"></table></div>
+<p class="small soft" id="hash" style="overflow-wrap:anywhere"></p>
+</main>
+<script type="application/json" id="data">{{data}}</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent), $ = id => document.getElementById(id);
+const number = n => n.toLocaleString('en-US');
+const GROUPS = [['right', 'right'], ['partly', 'in part'], ['wrong', 'wrong'], ['none', 'no answer']];
+const GROUP = {right: 'right', generic: 'partly', incomplete: 'partly', 'as asked': 'partly', wrong: 'wrong'};
+const group = a => a ? GROUP[a[0]] || 'none' : null;
+const wayOf = (p, name) => p.ways.find(w => w.name === name) || {answers: {}};
+const plain = p => p.approach ? wayOf(p, 'better') : p.ways[0];
+const FILTERS = ['topic', 'difficulty', 'origin'];
+function el(tag, attributes = {}, ...children) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attributes)) k === 'click' ? e.addEventListener('click', v) : e.setAttribute(k, v);
+  e.append(...children.filter(c => c !== null && c !== undefined));
+  return e;
+}
+let picked = null;
+function unpick() { if (picked) picked.button.setAttribute('aria-pressed', 'false'); picked = null; }
+function cell(rows, system, way, label) {
+  const counts = {}, td = el('td');
+  for (const p of rows) { const g = group(way(p).answers[system.system]); if (g) counts[g] = (counts[g] || 0) + 1; }
+  for (const [g, name] of GROUPS) if (counts[g]) {
+    const b = el('button', {class: g, 'aria-pressed': 'false', click: () => {
+      const again = picked && picked.button === b;
+      unpick();
+      for (const k of FILTERS) $(k).value = '';
+      if (!again) {
+        picked = {button: b, rows: new Set(rows.filter(p => group(way(p).answers[system.system]) === g)), text: `${system.name}, ${name}, ${label}`};
+        b.setAttribute('aria-pressed', 'true');
+      }
+      list();
+      if (!again) $('list').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    }}, `${number(counts[g])} ${name}`);
+    td.append(b, ' ');
+  }
+  return td;
+}
+const head = first => el('thead', {}, el('tr', {}, ...first.map(t => el('th', {scope: 'col'}, t)), ...D.systems.map(s => el('th', {scope: 'col'}, `${s.name} ${s.version}`))));
+function grids() {
+  const body = el('tbody');
+  for (const [key, topic] of Object.entries(D.sections.topics)) {
+    const rows = D.problems.filter(p => p.topic === key);
+    body.append(el('tr', {}, el('th', {scope: 'row', title: topic.meaning}, topic.title), el('td', {class: 'soft'}, number(rows.length)),
+      ...D.systems.map(s => rows.length ? cell(rows, s, plain, topic.title) : el('td', {class: 'soft'}, 'none yet'))));
+  }
+  $('topics').append(head(['Topic', 'Problems']), body);
+  const rows = D.problems.filter(p => p.approach), two = el('tbody');
+  for (const [name, label] of [['author', "The author's way"], ['better', 'A better way']])
+    two.append(el('tr', {}, el('th', {scope: 'row'}, label), el('td', {class: 'soft'}, number(rows.length)), ...D.systems.map(s => cell(rows, s, p => wayOf(p, name), label.toLowerCase()))));
+  $('clumsy').append(head(['Asked', 'Problems']), two);
+  const facts = el('tbody');
+  for (const s of D.systems) facts.append(el('tr', {}, el('th', {scope: 'row'}, s.name), ...[s.version, s.build === 'release' ? 'release' : 'debug build; times not shown', s.machine, s.date].map(t => el('td', {}, t))));
+  $('systems').append(el('thead', {}, el('tr', {}, ...['System', 'Version', 'Build', 'Machine', 'Date'].map(t => el('th', {scope: 'col'}, t)))), facts);
+}
+function problem(p) {
+  const box = el('div'), facts = el('dl');
+  const fact = (k, ...v) => facts.append(el('dt', {}, k), el('dd', {}, ...v));
+  fact('Wanted', p.wanted); fact('Problem', el('code', {}, p.text));
+  if (p.approach) { fact("Author's way", p.approach.author); fact('Better way', p.approach.better); }
+  fact('Labels', [D.sections.topics[p.topic].title, p.subtopic, ...p.difficulties].join('; '));
+  fact('Source', el('a', {href: p.url, rel: 'noopener'}, p.site), `, written for ${p.for}; ${p.license ? 'license of the original: ' + p.license : 'the original states no license'}`);
+  box.append(facts);
+  for (const w of p.ways) {
+    const body = el('tbody');
+    for (const s of D.systems) {
+      const a = w.answers[s.system];
+      if (a) body.append(el('tr', {}, el('th', {scope: 'row'}, s.name), el('td', {class: group(a)}, a[0]), el('td', {}, el('code', {}, a[1]), a[2] && a[2] !== a[1] ? el('div', {class: 'small soft'}, a[2]) : null), el('td', {class: 'soft'}, a[3] === null ? '' : `${a[3].toFixed(2)} s`)));
+    }
+    box.append(el('div', {class: 'small soft'}, p.approach ? (w.name === 'author' ? "The author's way: " : 'The better way: ') : 'Run as: ', el('code', {}, w.text.join('; '))), el('div', {class: 'scroll'}, el('table', {}, body)));
+  }
+  return el('details', {id: p.id}, el('summary', {}, el('span', {class: 'soft'}, p.id + ' '), p.title), box);
+}
+function list() {
+  const t = $('topic').value, d = $('difficulty').value, o = $('origin').value;
+  const rows = D.problems.filter(p => (!t || p.topic === t) && (!d || p.difficulties.includes(d)) && (!o || p.origin === o) && (!picked || picked.rows.has(p)));
+  $('problems').replaceChildren(...rows.map(problem));
+  $('shown').textContent = `${number(rows.length)} of ${number(D.problems.length)}` + (picked ? `: ${picked.text}` : '');
+}
+function choices(id, options) { $(id).append(el('option', {value: ''}, 'all'), ...options.map(([v, t]) => el('option', {value: v}, t))); $(id).addEventListener('change', () => { unpick(); list(); }); }
+$('edition').textContent = `Edition ${D.edition}: ${number(D.problems.length)} problems from real questions, messages, and test files`;
+$('trial').hidden = !D.trial;
+$('hash').textContent = `Hash of the problems, schema, checker, and rules: ${D.hash}`;
+choices('topic', Object.entries(D.sections.topics).map(([k, v]) => [k, v.title]));
+choices('difficulty', Object.keys(D.sections.difficulties).map(k => [k, k]));
+choices('origin', Object.keys(D.sections.origin).filter(k => D.problems.some(p => p.origin === k)).map(k => [k, k]));
+$('reset').addEventListener('click', () => { unpick(); for (const k of FILTERS) $(k).value = ''; list(); });
+grids(); list();
+const target = location.hash && $(location.hash.slice(1));
+if (target) { if (target.tagName === 'DETAILS') target.open = true; target.scrollIntoView(); }
+</script>
+</body>
+</html>

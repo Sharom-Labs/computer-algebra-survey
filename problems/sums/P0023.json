@@ -1,0 +1,188 @@
+{
+ "id": "P0023",
+ "name": "maple-cosine-polynomial-at-0",
+ "title": "Taylor polynomial of cos at 0",
+ "since": "2027.1",
+ "topic": "sums",
+ "subtopic": "finite, known number of terms",
+ "difficulties": [
+  "clumsy",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "question",
+ "wanted": "The Taylor polynomial with 21 terms, at x = 0: it is 1.",
+ "text": "sum (-1)^n*0^(2*n)/factorial(2*n) for n from 0 to 20",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "divide",
+   [
+    "multiply",
+    [
+     "power",
+     -1,
+     "n"
+    ],
+    [
+     "power",
+     0,
+     [
+      "multiply",
+      2,
+      "n"
+     ]
+    ]
+   ],
+   [
+    "factorial",
+    [
+     "multiply",
+     2,
+     "n"
+    ]
+   ]
+  ],
+  "variable": "n",
+  "from": 0,
+  "to": 20
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "n": {
+   "domain": "natural"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "author",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       [
+        "power",
+        -1,
+        "n"
+       ],
+       [
+        "power",
+        0,
+        [
+         "multiply",
+         2,
+         "n"
+        ]
+       ]
+      ],
+      [
+       "factorial",
+       [
+        "multiply",
+        2,
+        "n"
+       ]
+      ]
+     ],
+     "variable": "n",
+     "from": 0,
+     "to": 20
+    }
+   ],
+   "text": [
+    "s1: sum (-1)^n*0^(2*n)/factorial(2*n) for n from 0 to 20"
+   ]
+  },
+  {
+   "name": "better",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       [
+        "power",
+        -1,
+        "n"
+       ],
+       [
+        "power",
+        "x",
+        [
+         "multiply",
+         2,
+         "n"
+        ]
+       ]
+      ],
+      [
+       "factorial",
+       [
+        "multiply",
+        2,
+        "n"
+       ]
+      ]
+     ],
+     "variable": "n",
+     "from": 0,
+     "to": 20
+    },
+    {
+     "name": "s2",
+     "operation": "substitute",
+     "of": [
+      "ref",
+      "s1"
+     ],
+     "replace": [
+      [
+       "x",
+       0
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: sum (-1)^n*x^(2*n)/factorial(2*n) for n from 0 to 20",
+    "s2: in @s1 put x := 0"
+   ]
+  }
+ ],
+ "approach": {
+  "author": "Calls a symbolic sum for the number x = 0; a system that rewrites 0^(2n) to 0 loses the first term.",
+  "better": "Build the polynomial once, then put x = 0."
+ },
+ "check": {
+  "method": "equals",
+  "value": "1"
+ },
+ "expected_answer_checked": "compared with numbers",
+ "source": {
+  "written_for": "Maple",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/19624408",
+  "license": "CC BY-SA 3.0",
+  "sha256": "4e8b7be0be02d24b212bd026a7a5dccffa2d2c9e2db9681fe60261c4e720f535"
+ },
+ "converted": "by hand"
+}

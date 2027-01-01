@@ -1,0 +1,8 @@
+{
+  "name": "Bela",
+  "version": "0.1.8",
+  "url": "https://github.com/Sharom-Labs/Bela",
+  "build": "release",
+  "install": "requirements.txt",
+  "made_by_us": true
+}

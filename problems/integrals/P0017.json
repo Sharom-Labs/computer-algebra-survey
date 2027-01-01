@@ -1,0 +1,247 @@
+{
+ "id": "P0017",
+ "name": "mathematica-gauss-3d",
+ "title": "Gaussian integral over space",
+ "since": "2027.1",
+ "topic": "integrals",
+ "subtopic": "repeated, over all space",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "question",
+ "wanted": "The integral of exp(-x.A.x/2) over all of R^3.",
+ "text": "integrate exp(-(2*x^2 - 2*x*y + 2*y^2 - 2*y*z + z^2)/2) over x from -oo to oo",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "exp",
+   [
+    "divide",
+    [
+     "negate",
+     [
+      "add",
+      [
+       "subtract",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "multiply",
+          2,
+          [
+           "power",
+           "x",
+           2
+          ]
+         ],
+         [
+          "multiply",
+          2,
+          "x",
+          "y"
+         ]
+        ],
+        [
+         "multiply",
+         2,
+         [
+          "power",
+          "y",
+          2
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        2,
+        "y",
+        "z"
+       ]
+      ],
+      [
+       "power",
+       "z",
+       2
+      ]
+     ]
+    ],
+    2
+   ]
+  ],
+  "variable": "x",
+  "from": [
+   "negate",
+   [
+    "const",
+    "oo"
+   ]
+  ],
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "iterated",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "exp",
+      [
+       "divide",
+       [
+        "negate",
+        [
+         "add",
+         [
+          "subtract",
+          [
+           "add",
+           [
+            "subtract",
+            [
+             "multiply",
+             2,
+             [
+              "power",
+              "x",
+              2
+             ]
+            ],
+            [
+             "multiply",
+             2,
+             "x",
+             "y"
+            ]
+           ],
+           [
+            "multiply",
+            2,
+            [
+             "power",
+             "y",
+             2
+            ]
+           ]
+          ],
+          [
+           "multiply",
+           2,
+           "y",
+           "z"
+          ]
+         ],
+         [
+          "power",
+          "z",
+          2
+         ]
+        ]
+       ],
+       2
+      ]
+     ],
+     "variable": "x",
+     "from": [
+      "negate",
+      [
+       "const",
+       "oo"
+      ]
+     ],
+     "to": [
+      "const",
+      "oo"
+     ]
+    },
+    {
+     "name": "s2",
+     "operation": "integrate",
+     "of": [
+      "ref",
+      "s1"
+     ],
+     "variable": "y",
+     "from": [
+      "negate",
+      [
+       "const",
+       "oo"
+      ]
+     ],
+     "to": [
+      "const",
+      "oo"
+     ]
+    },
+    {
+     "name": "s3",
+     "operation": "integrate",
+     "of": [
+      "ref",
+      "s2"
+     ],
+     "variable": "z",
+     "from": [
+      "negate",
+      [
+       "const",
+       "oo"
+      ]
+     ],
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate exp(-(2*x^2 - 2*x*y + 2*y^2 - 2*y*z + z^2)/2) over x from -oo to oo",
+    "s2: integrate @s1 over y from -oo to oo",
+    "s3: integrate @s2 over z from -oo to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "2*sqrt(2)*pi^(3/2)"
+ },
+ "expected_answer_checked": "compared with numbers",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/89722",
+  "license": "CC BY-SA 3.0",
+  "sha256": "2bc19bbca7596f0563345182f808329baa9d645314fbdf5f74cf30a40608f3c6"
+ },
+ "converted": "by hand"
+}

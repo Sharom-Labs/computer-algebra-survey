@@ -1,0 +1,135 @@
+{
+ "id": "P0041",
+ "name": "reduce-removable-pole",
+ "title": "Third-order cancellation",
+ "since": "2027.1",
+ "topic": "calculus",
+ "subtopic": "limit",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "test suite",
+ "wanted": "2/3.",
+ "text": "limit of (2*log(1 + x) + x^2 - 2*x)/x^3 for x -> 0",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "divide",
+   [
+    "subtract",
+    [
+     "add",
+     [
+      "multiply",
+      2,
+      [
+       "log",
+       [
+        "add",
+        1,
+        "x"
+       ]
+      ]
+     ],
+     [
+      "power",
+      "x",
+      2
+     ]
+    ],
+    [
+     "multiply",
+     2,
+     "x"
+    ]
+   ],
+   [
+    "power",
+    "x",
+    3
+   ]
+  ],
+  "variable": "x",
+  "to": 0
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "divide",
+      [
+       "subtract",
+       [
+        "add",
+        [
+         "multiply",
+         2,
+         [
+          "log",
+          [
+           "add",
+           1,
+           "x"
+          ]
+         ]
+        ],
+        [
+         "power",
+         "x",
+         2
+        ]
+       ],
+       [
+        "multiply",
+        2,
+        "x"
+       ]
+      ],
+      [
+       "power",
+       "x",
+       3
+      ]
+     ],
+     "variable": "x",
+     "to": 0
+    }
+   ],
+   "text": [
+    "s1: limit of (2*log(1 + x) + x^2 - 2*x)/x^3 for x -> 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "2/3"
+ },
+ "expected_answer_checked": "compared with numbers",
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE test files",
+  "url": "https://github.com/reduce-algebra/reduce-algebra/blob/c15fb7cacb44248067de01d6239beac32b4a06ab/packages/limit/limits.tst",
+  "license": "BSD-2-Clause",
+  "sha256": "9a72af5f2632feb9fa7ec43098c860067ea3700290664da7ea656c30cda74bf9"
+ },
+ "converted": "by hand"
+}

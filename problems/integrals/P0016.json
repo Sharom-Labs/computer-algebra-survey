@@ -1,0 +1,112 @@
+{
+ "id": "P0016",
+ "name": "mathematica-pole-free-interval",
+ "title": "Integral over an interval right of the pole",
+ "since": "2027.1",
+ "topic": "integrals",
+ "subtopic": "definite, letters as limits",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "question",
+ "wanted": "The integral of x^2/(1-x) from x1 to x2 (here 1 < x1 < x2).",
+ "text": "integrate x^2/(1 - x) over x from x1 to x2",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "divide",
+   [
+    "power",
+    "x",
+    2
+   ],
+   [
+    "subtract",
+    1,
+    "x"
+   ]
+  ],
+  "variable": "x",
+  "from": "x1",
+  "to": "x2"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "x1": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "x2": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "gt",
+   "x1",
+   1
+  ],
+  [
+   "gt",
+   "x2",
+   "x1"
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "divide",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "subtract",
+       1,
+       "x"
+      ]
+     ],
+     "variable": "x",
+     "from": "x1",
+     "to": "x2"
+    }
+   ],
+   "text": [
+    "s1: integrate x^2/(1 - x) over x from x1 to x2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "(x1 - x2)*(2 + x1 + x2)/2 + log(x1 - 1) - log(x2 - 1)"
+ },
+ "expected_answer_checked": "compared with numbers",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/20211",
+  "license": "CC BY-SA 3.0",
+  "sha256": "67ed088dbb2519a480a7cfc67d9a926129e1ca82b873d0cdcca82d39e1d3b835"
+ },
+ "converted": "by hand"
+}
