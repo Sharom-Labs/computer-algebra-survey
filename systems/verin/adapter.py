@@ -23,13 +23,14 @@ def domain(d):
 
 class Verin:
     version = "b5702186f"  # no release yet: the commit that system.json names
+    letters = iter("qwvkj" * 1000)  # a new letter for each job in one process, because a name keeps its domain
 
     def __init__(self, declared, functions, assume, options):
         self.options = options
-        self.symbols, self.back, self.facts = {}, {}, []
+        self.symbols, self.back, self.facts, self.letter = {}, {}, [], next(Verin.letters)
         # Plain two-letter names, so that printing never turns part of a name into a subscript.
         for k, (name, d) in enumerate(declared.items()):
-            alias = "q" + ALPHABET[k % 24] + "q" * (k // 24)
+            alias = self.letter + ALPHABET[k % 24] + "q" * (k // 24)
             self.symbols[name] = V.Symbol(alias, domain=domain(d))
             self.back[alias] = name
             sign = d.get("sign")
@@ -114,11 +115,14 @@ class Verin:
         if hasattr(x, "evaluate"):
             x = x.evaluate()
         for fact in self.facts:
-            if not set(re.findall(r"q\w+", str(fact))) <= set(re.findall(r"q\w+", str(x))):
+            if not self.named(fact) <= self.named(x):
                 continue  # `assume` would only attach the unrelated condition to the answer
             if isinstance(x, Expression) and type(x).__name__ not in ("Solution", "Matrix", "SeriesExpansion"):
                 x = x.assume(fact, refine=True)
         return x
+
+    def named(self, x):
+        return set(re.findall(r"[^\W\d_]\w+", str(x))) & set(self.back)
 
     def value(self, x):
         x = self.finish(x)
@@ -207,7 +211,7 @@ class Verin:
             cases.append(case)
         if all(not c["solutions"] and not c["families"] and not c["complete"] for c in cases):
             return s, {"kind": "none", "why": "unsolved: " + cases[0]["text"][:200]}
-        return s, {"kind": "solutions", "cases": cases}
+        return s, {"kind": "solutions", "cases": cases, **({"claims": ["complete"]} if s.is_complete is True else {})}
 
     def parts(self, e, case, unknowns, variable, domains):
         def row(v):

@@ -1,0 +1,240 @@
+{
+ "id": 1,
+ "name": "sympy-loan-rate",
+ "title": "Monthly interest rate of a loan",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "one unknown, a number wanted",
+ "difficulties": [
+  "clumsy",
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The monthly rate r at which 1690*74 is paid back in 37 payments of 4000.",
+ "text": "solve 1690*74*r*(1 + r)^37/((1 + r)^37 - 1) - 4000 = 0 for r",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "divide",
+      [
+       "multiply",
+       1690,
+       74,
+       "r",
+       [
+        "power",
+        [
+         "add",
+         1,
+         "r"
+        ],
+        37
+       ]
+      ],
+      [
+       "subtract",
+       [
+        "power",
+        [
+         "add",
+         1,
+         "r"
+        ],
+        37
+       ],
+       1
+      ]
+     ],
+     4000
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "r"
+  ]
+ },
+ "symbols": {
+  "r": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "author",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "divide",
+         [
+          "multiply",
+          1690,
+          74,
+          "r",
+          [
+           "power",
+           [
+            "add",
+            1,
+            "r"
+           ],
+           37
+          ]
+         ],
+         [
+          "subtract",
+          [
+           "power",
+           [
+            "add",
+            1,
+            "r"
+           ],
+           37
+          ],
+          1
+         ]
+        ],
+        4000
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "r"
+     ]
+    }
+   ],
+   "symbols": {
+    "r": {
+     "domain": "complex"
+    }
+   },
+   "text": [
+    "s1: solve 1690*74*r*(1 + r)^37/((1 + r)^37 - 1) - 4000 = 0 for r"
+   ]
+  },
+  {
+   "name": "better",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_numerically",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "divide",
+         [
+          "multiply",
+          1690,
+          74,
+          "r",
+          [
+           "power",
+           [
+            "add",
+            1,
+            "r"
+           ],
+           37
+          ]
+         ],
+         [
+          "subtract",
+          [
+           "power",
+           [
+            "add",
+            1,
+            "r"
+           ],
+           37
+          ],
+          1
+         ]
+        ],
+        4000
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "r"
+     ],
+     "start": [
+      "list",
+      [
+       "decimal",
+       "0.01"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 1690*74*r*(1 + r)^37/((1 + r)^37 - 1) - 4000 = 0 for r numerically from 0.01"
+   ]
+  }
+ ],
+ "approach": {
+  "author": "Asks for all exact solutions of an equation that is a polynomial of degree 38 in disguise.",
+  "better": "Only one positive number is wanted: a numeric root near a plausible rate."
+ },
+ "check": {
+  "method": "solutions",
+  "known": [
+   {
+    "r": "0.009154696855114215713477"
+   }
+  ],
+  "extra_allowed": true,
+  "tolerance": 1e-12
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand, and put into the equations."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/56620583",
+  "license": "CC BY-SA 4.0",
+  "sha256": "7a4b386c7b49acf48f23137525ec1c0cf5a8c9bc288a5d11e42a0c68d8277499"
+ },
+ "converted": "by hand"
+}

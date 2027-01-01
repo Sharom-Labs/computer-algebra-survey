@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """The one command of the survey (Python 3.11 or later, macOS or Linux).
 
-    python3 survey.py run bela             run one system on every problem, judge the answers, store the results
-    python3 survey.py run bela --only P0007
+    python3 survey.py run bela             run one system on every problem, check the answers, and store the results
+    python3 survey.py run bela --only 2.2.3 
     python3 survey.py run verin --python PATH   use an interpreter that already has the system
     python3 survey.py judge                judge the stored answers again
-    python3 survey.py page                 write site/index.html from the stored results
+    python3 survey.py page                 write both pages in site/ from the stored results; needs nothing installed
     python3 survey.py check                check the records, the checker, and the results
+    python3 survey.py draft FILE ...       try records that have no id yet
     python3 survey.py hash                 the hash over problems, schema, checker, and rules
 """
 import argparse
@@ -52,16 +53,26 @@ def files_hash(paths):
 
 
 def edition_hash():
-    return files_hash([ROOT / "RULES.md", *ROOT.glob("problems/**/*.json"), *ROOT.glob("schema/*.json"), *ROOT.glob("checker/*.py"), ROOT / "checker/requirements.txt"])
+    return files_hash([ROOT / "RULES.md", *ROOT.glob("problems/**/*.json"), *ROOT.glob("schema/*.json"), *ROOT.glob("checker/**/*.py"), ROOT / "checker/requirements.txt"])
 
 
-def problems_hash():
-    """Stored answers belong to these problems; the checker and the rules can change without a new run."""
-    return files_hash(ROOT.glob("problems/**/*.json"))
+def job_for(problem, way):
+    """What an adapter gets: the question, and nothing of the check or the expected answer."""
+    return {"problem": {k: problem[k] for k in ("symbols", "functions", "assume", "options")}, "way": {k: way[k] for k in ("steps", "symbols", "options") if k in way}, "cpu_seconds": CPU_SECONDS}
+
+
+def job_hash(job):
+    """Stored answers belong to exactly this question; labels, checks, and rules can change without a new run."""
+    return hashlib.sha256(json.dumps(job, sort_keys=True).encode()).hexdigest()[:16]
 
 
 def system_info(system):
     return json.loads((ROOT / "systems" / system / "system.json").read_text())
+
+
+def number(problem):
+    """What people see: area.topic.problem"""
+    return f"{json.loads((ROOT / 'schema/sections.json').read_text())['topics'][problem['topic']]['number']}.{problem['id']}"
 
 
 def problems():
@@ -74,23 +85,27 @@ def result_files():
 
 # ---------------------------------------------------------------- running
 
-def run_way(system, python, library, home, problem, way):
-    job = json.dumps({"problem": problem, "way": way, "cpu_seconds": CPU_SECONDS})
-    path = [ROOT / "checker", ROOT / "systems/shared", *([Path(library).resolve()] if library else [])]
-    env = {"PATH": "/usr/bin:/bin", "HOME": home, "RAYON_NUM_THREADS": "1", "PYTHONHASHSEED": "0", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONIOENCODING": "utf-8", "PYTHONPATH": ":".join(map(str, path))}
+def run_job(system, python, args, home, job):
+    path = [ROOT / "checker", ROOT / "systems/shared", *([Path(args.library).resolve()] if args.library else [])]
+    env = {"PATH": "/usr/bin:/bin", "HOME": home, "RAYON_NUM_THREADS": "1", "PYTHONHASHSEED": "0", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONIOENCODING": "utf-8", "PYTHONPATH": ":".join(map(str, path)),
+           **({"SURVEY_PROGRAM": args.program} if args.program else {})}
     # start_new_session: only this process group, which we started, is ever stopped
     child = subprocess.Popen(["nice", "-n", "10", python, str(ROOT / "systems" / system / "adapter.py")], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                              stderr=subprocess.PIPE, text=True, env=env, cwd=home, start_new_session=True)
     try:
-        child.stdin.write(job)
+        child.stdin.write(json.dumps(job))
         child.stdin.close()
     except BrokenPipeError:
         pass
     started, stopped, peak = time.monotonic(), None, 0
     while child.poll() is None:
-        time.sleep(0.05)
-        rss = subprocess.run(["ps", "-o", "rss=", "-p", str(child.pid)], capture_output=True, text=True).stdout.strip()
-        peak = max(peak, int(rss or 0))
+        before = time.monotonic()
+        time.sleep(0.1)
+        table = [x.split() for x in subprocess.run(["ps", "-Ao", "pgid=,rss=,state="], capture_output=True, text=True).stdout.splitlines()]
+        ours = [x for x in table if x[:1] == [str(child.pid)]]
+        peak = max(peak, sum(int(x[1]) for x in ours))
+        if any(x[2].startswith("T") for x in ours):  # paused from outside: that time doesn't count
+            started += time.monotonic() - before
         if peak > MEMORY_KB or time.monotonic() - started > WALL_SECONDS:
             stopped = "too much memory" if peak > MEMORY_KB else "too slow (wall time)"
             os.killpg(child.pid, signal.SIGKILL)
@@ -104,15 +119,8 @@ def run_way(system, python, library, home, problem, way):
         error = err.strip().splitlines()[-1][:200] if err.strip() else ""
         last["stopped"] = (stopped or f"{CPU_SECONDS} s of processor time") if slow else f"crash, exit {code}: {error}"
         last["slow"] = slow
-    last["peak_megabytes"] = peak // 1024
-    return last
-
-
-def verdict(problem, way, raw):
-    from check import judge, result
-    if "stopped" in raw:
-        return result("too slow" if raw["slow"] else "no answer", f"{raw['stopped']} in step {raw.get('at_step', 'start')}")
-    return judge(problem, way, raw["steps"][-1])
+    private = {"seconds": [s.pop("seconds", None) for s in last["steps"]], "peak_megabytes": peak // 1024, "wall_seconds": round(time.monotonic() - started, 1)}
+    return last, private
 
 
 def shown(raw):
@@ -121,6 +129,8 @@ def shown(raw):
     if not raw["steps"] or "stopped" in raw:
         return ""
     a = raw["steps"][-1]
+    if "shown" in a:
+        return a["shown"]
     if a["kind"] == "none":
         return a["why"]
     if a["kind"] == "value":
@@ -147,55 +157,72 @@ def write(path, document):
     path.write_text(text)
 
 
+def line(problem, way, row):
+    return f"{row['summary']:18} {number(problem):9} {problem['name']} [{way['name']}] {row['answer'][:120]}  {'; '.join(row['notes'].values())[:160]}"
+
+
 def run(args):
+    from report import report
     info = system_info(args.system)
     if SURVEY["status"] == "frozen" and edition_hash() != SURVEY["hash"]:
         sys.exit("The edition is frozen, but its files have changed. Results would not belong to it.")
-    if not args.python and not info["install"]:
+    if info["install"] and not args.python:
+        python = environment(args.system, ROOT / "systems" / args.system / info["install"])
+    elif args.python or "program" in info:
+        python = str(Path(args.python).absolute()) if args.python else sys.executable
+    else:
         sys.exit(f"{info['name']} can't be installed by itself. {info['how']}")
-    python = str(Path(args.python).absolute()) if args.python else environment(args.system, ROOT / "systems" / args.system / info["install"])
     machine = f"{platform.system()} {platform.machine()}"
     path = RESULTS / f"{args.system}-{info['version']}.json"
     adapter = files_hash([*ROOT.glob("systems/shared/*.py"), *(p for p in (ROOT / "systems" / args.system).glob("*") if p.is_file())])
-    head = {"survey": SURVEY["name"], "edition": EDITION, "edition_hash": edition_hash(), "problems_hash": problems_hash(), "trial": SURVEY["trial"], "system": args.system, "name": info["name"], "version": info["version"], "build": info["build"],
-            "adapter_hash": adapter, "machine": machine, "date": datetime.date.today().isoformat(), "limits": {"processor_seconds": CPU_SECONDS, "megabytes": MEMORY_KB // 1000}}
+    head = {"survey": SURVEY["name"], "edition": EDITION, "edition_hash": edition_hash(), "trial": SURVEY["trial"], "system": args.system, "name": info["name"], "version": info["version"], "build": info["build"],
+            "adapter_hash": adapter, "machine": machine, "limits": {"processor_seconds": CPU_SECONDS, "megabytes": MEMORY_KB // 1000}}
     rows = {}
-    if args.only and path.exists():
+    if path.exists() and not args.again:
         old = json.loads(path.read_text())
-        if any(old[k] != head[k] for k in ("problems_hash", "adapter_hash", "machine")):
-            sys.exit("The problems, adapter, or machine changed since the stored run: run every problem again, without --only.")
-        rows = {(r["id"], r["way"]): r for r in old["results"]}
-    with tempfile.TemporaryDirectory() as home:
-        for p in problems():
-            if args.only and args.only not in (p["id"], p["name"], p["topic"]):
+        if (old["adapter_hash"], old["machine"]) == (adapter, machine):
+            rows = {(r["id"], r["way"]): r for r in old["results"]}
+        elif args.only:
+            sys.exit("The adapter or the machine changed since the stored run: run every problem, without --only.")
+    current = {(p["id"], w["name"]): (p, w, job_for(p, w)) for p in problems() for w in p["ways"]}
+    rows = {k: r for k, r in rows.items() if k in current and r["job"] == job_hash(current[k][2])}
+    (ROOT / ".log").mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory() as folder, open(ROOT / ".log" / f"{args.system}.jsonl", "a") as log:
+        home = str(Path.home()) if "program" in info else folder  # a licensed program looks for its license at home
+        for key, (p, w, job) in sorted(current.items()):
+            if key in rows and not (args.only and args.again) or args.only and args.only.split(".")[-1] not in (str(p["id"]), p["name"], p["topic"]):
                 continue
-            for w in p["ways"]:
-                raw = run_way(args.system, python, args.library, home, p, w)
-                if raw.pop("version", info["version"]) != info["version"]:
-                    sys.exit(f"This interpreter has another version than system.json says ({info['version']}).")
-                v = verdict(p, w, raw)
-                rows[p["id"], w["name"]] = {"id": p["id"], "way": w["name"], "verdict": v["verdict"], "why": v["why"], "answer": shown(raw), "raw": raw}
-                print(f"{v['verdict']:10} {p['id']} {p['name']} [{w['name']}] {rows[p['id'], w['name']]['answer'][:120]}  {v['why'][:120]}", flush=True)
-                write(path, {**head, "results": [rows[k] for k in sorted(rows)]})
+            raw, private = run_job(args.system, python, args, home, job)
+            log.write(json.dumps({"id": key[0], "way": key[1], **private}) + "\n")
+            if raw.get("slow"):  # once more, alone, before it is recorded
+                raw, private = run_job(args.system, python, args, home, job)
+                log.write(json.dumps({"id": key[0], "way": key[1], "repeated": True, **private}) + "\n")
+            log.flush()
+            if raw.pop("version", info["version"]) != info["version"]:
+                sys.exit(f"This is another version than system.json says ({info['version']}).")
+            v = report(p, w, raw)
+            rows[key] = {"id": key[0], "number": number(p), "way": key[1], **v, "answer": shown(raw), "date": datetime.date.today().isoformat(), "job": job_hash(job), "raw": raw}
+            print(line(p, w, rows[key]), flush=True)
+            write(path, {**head, "results": [rows[k] for k in sorted(rows)]})
 
 
 def judge_again():
     """The stored answers under the present checker. Answers themselves don't change."""
-    by_id, changed = {p["id"]: p for p in problems()}, 0
+    from report import report
+    current, changed = {(p["id"], w["name"]): (p, w) for p in problems() for w in p["ways"]}, 0
     for path in result_files():
         d = json.loads(path.read_text())
-        if d["problems_hash"] != problems_hash():
-            sys.exit(f"{path.name}: the problems changed since this run. Run the system again.")
+        d["results"] = [r for r in d["results"] if (r["id"], r["way"]) in current and job_hash(job_for(*current[r["id"], r["way"]])) == r["job"]]
         for r in d["results"]:
-            p = by_id[r["id"]]
-            v = verdict(p, next(w for w in p["ways"] if w["name"] == r["way"]), r["raw"])
-            if v["verdict"] != r["verdict"]:
+            p, w = current[r["id"], r["way"]]
+            old, new = r["summary"], report(p, w, r["raw"])
+            r.update(new, answer=shown(r["raw"]), number=number(p))
+            if new["summary"] != old:
                 changed += 1
-                print(f"{d['name']} {r['id']} [{r['way']}]: {r['verdict']} -> {v['verdict']}")
-            r.update(verdict=v["verdict"], why=v["why"], answer=shown(r["raw"]))
+                print(f"{d['name']}: {old} -> {line(p, w, r)}")
         d["edition_hash"] = edition_hash()
         write(path, d)
-    print(f"{changed} verdicts changed")
+    print(f"{changed} summaries changed")
 
 
 def main():
@@ -203,9 +230,14 @@ def main():
     commands = args.add_subparsers(dest="command", required=True)
     r = commands.add_parser("run", help="run one system")
     r.add_argument("system", choices=sorted(p.parent.name for p in ROOT.glob("systems/*/system.json")))
-    r.add_argument("--only", help="one problem (id or name) or one topic")
+    r.add_argument("--only", help="one problem (its number, the last part of it, or its name) or one topic")
     r.add_argument("--python", help="an interpreter that already has the system")
+    r.add_argument("--program", help="a program to use instead of the one that is found")
+    r.add_argument("--again", action="store_true", help="also repeat what is stored; otherwise only new and changed problems run")
     r.add_argument("--library", help="a folder to add to its module path")
+    d = commands.add_parser("draft", help="try records that have no id yet, with the answers beside them")
+    d.add_argument("paths", nargs="+")
+    d.add_argument("--kinds", action="append", default=[], help="a folder with further kinds of checks")
     for name in ("judge", "page", "check", "hash"):
         commands.add_parser(name)
     parsed = args.parse_args()
@@ -213,6 +245,11 @@ def main():
         return print(edition_hash())
     if sys.version_info < (3, 11):
         sys.exit("Python 3.11 or later, please.")
+    if parsed.command == "page":
+        sys.path.insert(0, str(ROOT / "site"))
+        sys.dont_write_bytecode = True
+        from build import build
+        return build()
     own = environment("checker", ROOT / "checker/requirements.txt")
     if Path(sys.prefix) != ENVIRONMENTS / "checker":
         os.execv(own, [own, str(ROOT / "survey.py"), *sys.argv[1:]])
@@ -222,9 +259,9 @@ def main():
         run(parsed)
     elif parsed.command == "judge":
         judge_again()
-    elif parsed.command == "page":
-        from build import build
-        build()
+    elif parsed.command == "draft":
+        from drafts import main as drafts
+        drafts(ROOT, parsed.paths, parsed.kinds)
     else:
         from records_and_checker import main as check
         check()

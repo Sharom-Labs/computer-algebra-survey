@@ -38,6 +38,8 @@ F = {
     "polylog": mp.polylog, "gamma_upper": lambda s, x: mp.gammainc(s, x), "gamma_lower": lambda s, x: mp.gammainc(s, 0, x),
     "bessel_j": mp.besselj, "bessel_y": mp.bessely, "bessel_i": mp.besseli, "bessel_k": mp.besselk,
     "min": min, "max": max, "fresnel_s": mp.fresnels, "fresnel_c": mp.fresnelc,
+    "elliptic_k": mp.ellipk, "elliptic_e": mp.ellipe, "elliptic_f": mp.ellipf, "elliptic_e_incomplete": mp.ellipe,
+    "hyper": lambda a, b, z: mp.hyper(a, b, z),
     "real_cbrt": lambda x: mp.sign(x) * mp.cbrt(abs(x)),
 }
 CONST = {"pi": mp.pi, "e": mp.e, "i": mp.mpc(0, 1), "oo": mp.inf, "euler_gamma": mp.euler, "true": True, "false": False}
@@ -126,7 +128,7 @@ def value(e, env):
                 raise Undefined("order of complex numbers")
             return {"lt": x < y, "le": x <= y, "gt": x > y, "ge": x >= y}[head]
         elif head in F:
-            r = F[head](*(real(x) for x in v))
+            r = F[head](*(x if isinstance(x, list) else real(x) for x in v))
         else:
             raise Unknown(f"head {head} {a[0] if head == 'opaque' else ''}")
     except (ZeroDivisionError, OverflowError) as error:
@@ -148,7 +150,7 @@ def roots(body, x, env):
     while abs(c[-1]) < mp.mpf(10) ** -15:
         c.pop()
     found = [real(r) for r in mp.polyroots(c[::-1], maxsteps=200, extraprec=200)]
-    return sorted(found, key=lambda r: (isinstance(r, mp.mpc), mp.re(r), mp.im(r)))
+    return sorted(found, key=lambda r: (isinstance(r, mp.mpc), round(mp.re(r) * 10**12), abs(round(mp.im(r) * 10**12)), mp.im(r)))
 
 
 def binder(head, a, env):

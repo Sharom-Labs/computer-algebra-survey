@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Computer Algebra Survey: progress</title>
+<meta name="description" content="How far the Computer Algebra Survey has come: problems by topic, results so far, and what comes next.">
+<style>:root{color-scheme:dark;--bg:#0f1217;--panel:#171b22;--ink:#e8e6e1;--dim:#a3a7ae;--rule:#2a303a;--link:#7cbcf0;--right:#4fb286;--partly:#d9a93f;--wrong:#e5606a;--none:#59606c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{max-width:1000px;margin:0 auto;padding:36px 20px 80px}
+a{color:var(--link)}h1{font-size:clamp(28px,4.5vw,42px);line-height:1.1;margin:0 0 10px}h2{font-size:23px;margin:44px 0 10px}p{max-width:70ch;margin:0 0 12px}.dim{color:var(--dim)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;border-block:1px solid var(--rule);padding:18px 0;margin:22px 0}.figs b{display:block;font-size:34px;line-height:1.15}.figs span{color:var(--dim);font-size:14px}
+.goal{height:12px;border-radius:6px;background:var(--panel);overflow:hidden;border:1px solid var(--rule)}.goal i{display:block;height:100%;background:var(--link)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--rule);font-weight:400;vertical-align:middle}thead th,.area th{font-weight:600}.area td{background:#1d2b3d;border-bottom:0}.area th{background:#1d2b3d;color:#dbe4f0;font-size:15px;padding:11px 12px 11px 0;border-bottom:0}.area th:first-child{color:#fff;font-size:20px;padding-left:14px;border-left:4px solid var(--link)}.area button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}.area button::before{content:"▾";display:inline-block;width:20px;color:var(--link)}.closed .area button::before{content:"▸"}.closed .topic,.closed .open{display:none}.all{font:inherit;font-size:14px;color:var(--link);background:none;border:1px solid var(--rule);border-radius:6px;padding:5px 12px;cursor:pointer;margin:0 0 12px}.sub th,.sub td{background:#151c26;font-weight:600}.sub th{padding-left:18px}.sub .empty{font-weight:400}.topic th{padding-left:18px}.topic button{font:inherit;color:var(--link);background:none;border:0;padding:6px 0;cursor:pointer;text-align:left}.topic button::before{content:"▸";display:inline-block;width:18px}.topic button[aria-expanded=true]::before{content:"▾"}button:focus-visible,a:focus-visible{outline:2px solid var(--link);outline-offset:2px}.open td{background:var(--panel);padding:4px 14px 10px 36px}.open li{grid-template-columns:minmax(0,1fr) auto}.open li:last-child{border:0}.v{font-size:14px;margin-left:16px;white-space:nowrap}.v i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}@media(max-width:620px){td .bar{min-width:70px}thead th:nth-child(2),.topic td:nth-child(2),.sub td:nth-child(2),.area td,.total td:nth-child(2){display:none}thead .dim{display:block;font-size:12px}.open li{grid-template-columns:1fr;gap:2px}.open td{padding-left:18px}.v{margin:0 14px 0 0}}.go{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.go a{border:1px solid var(--link);border-radius:7px;padding:9px 16px;text-decoration:none}.go a:first-child{background:var(--link);color:#0b1119;font-weight:600}.total th,.total td{font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:10px 0}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.empty{color:var(--dim)}.n{display:block;font-size:14px}.bar{display:flex;gap:2px;height:9px;min-width:120px;max-width:230px}.bar i{border-radius:2px}.right{background:var(--right)}.partly{background:var(--partly)}.wrong{background:var(--wrong)}.none{background:var(--none)}
+ul{list-style:none;padding:0;margin:0}li{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule)}li small{display:block;color:var(--dim);font-size:14px}.s-done{color:var(--right)}.s-now{color:var(--partly)}.s-next{color:var(--dim)}</style></head><body><main>
+<h1>Computer Algebra Survey</h1>
+<p>How well do computer algebra systems handle the problems people really bring to them? This page shows how far the survey has come.</p>
+<p class="go"><a href="results.html">See every problem and answer</a><a href="https://github.com/Sharom-Labs/Computer-Algebra-Survey">Source and rules</a></p>
+<p class="dim">This is a draft, and its results are not success rates: {{chosen}}. We also make two of the systems, sympy-Bela and Verin, and we repair what the survey finds in them.</p>
+<div class="figs">{{figures}}</div>
+<div class="goal" role="img" aria-label="{{goal_text}}"><i style="width:{{goal_width}}%"></i></div>
+<h2>Results by topic</h2><p>Choose a topic to see its problems, and a problem to see the answers.</p>
+<div class="legend">{{legend}}</div>
+<button class="all">Collapse all sections</button>
+<div class="scroll"><table><thead><tr><th>Topic</th><th>Problems</th>{{systems}}</tr></thead>{{topics}}</table></div>
+<p class="dim" style="margin-top:12px">Where a problem was written in a roundabout way, this table counts the clearer version. The results page has both.</p>
+<h2>What the answers are like</h2>
+<p>An answer can be correct and still miss a solution or a condition. Every problem and way counts here.</p>
+<div class="scroll"><table><thead><tr><th>Answers that</th>{{systems}}</tr></thead><tbody>{{fields}}</tbody></table></div>
+<h2>Origins</h2>
+<div class="scroll"><table><thead><tr><th>Where the problem comes from</th><th>Problems</th></tr></thead><tbody>{{origins}}</tbody></table></div>
+<h2>Where the right answers come from</h2>
+<p>Where the checker can test an answer with the problem itself, no stored answer is needed. Elsewhere, Mathematica's answer is the reference as long as no other system differs; then a mistake that only Mathematica makes would stay unnoticed.</p>
+<div class="scroll"><table><thead><tr><th>Reference</th><th>Problems</th></tr></thead><tbody>{{references}}</tbody></table></div>
+<h2>Steps</h2><ul>{{milestones}}</ul>
+<h2>Existing test collections</h2><p>These will be run by their own rules and shown separately.</p><ul>{{collections}}</ul>
+<p class="dim" style="margin-top:36px">Updated {{updated}}.</p>
+</main><script>
+document.querySelectorAll('.topic button').forEach(b=>b.onclick=()=>{const r=document.getElementById(b.getAttribute('aria-controls'));r.hidden=!r.hidden;b.setAttribute('aria-expanded',String(!r.hidden))})
+const secs=[...document.querySelectorAll('.sec')],all=document.querySelector('.all'),key='closed-sections',name=s=>s.querySelector('.area button').textContent;
+function set(s,c){s.classList.toggle('closed',c);s.querySelector('.area button').setAttribute('aria-expanded',String(!c))}
+function done(){all.textContent=secs.every(s=>s.classList.contains('closed'))?'Expand all sections':'Collapse all sections';try{localStorage.setItem(key,JSON.stringify(secs.filter(s=>s.classList.contains('closed')).map(name)))}catch(e){}}
+let was=[];try{was=JSON.parse(localStorage.getItem(key))||[]}catch(e){}
+secs.forEach(s=>{set(s,was.includes(name(s)));s.querySelector('.area button').onclick=()=>{set(s,!s.classList.contains('closed'));done()}});
+all.onclick=()=>{const c=!secs.every(s=>s.classList.contains('closed'));secs.forEach(s=>set(s,c));done()};done()
+</script></body></html>

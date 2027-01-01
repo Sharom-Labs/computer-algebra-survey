@@ -1,45 +1,477 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "One problem of the survey",
-  "type": "object",
-  "additionalProperties": false,
-  "required": ["id", "name", "title", "since", "topic", "subtopic", "difficulties", "asked_by", "origin", "wanted", "text", "problem", "symbols", "functions", "assume", "options", "conventions", "ways", "approach", "check", "expected_answer_checked", "source", "converted"],
-  "properties": {
-    "id": {"description": "Permanent, never used again for another problem.", "type": "string", "pattern": "^P[0-9]{4,}$"},
-    "name": {"type": "string", "pattern": "^[a-z0-9-]+$"},
-    "title": {"type": "string"},
-    "since": {"description": "The first edition with this problem.", "type": "string", "pattern": "^[0-9]{4}\\.[0-9]+$"},
-    "until": {"description": "The last edition with this problem, if it was withdrawn.", "type": "string", "pattern": "^[0-9]{4}\\.[0-9]+$"},
-    "withdrawn_because": {"type": "string"},
-    "topic": {"enum": ["solving", "simplifying", "calculus", "integrals", "sums", "differential-equations", "linear-algebra", "polynomials", "inequalities", "special-functions", "numbers"]},
-    "subtopic": {"type": "string"},
-    "difficulties": {"type": "array", "uniqueItems": true, "items": {"enum": ["clumsy", "conditions", "completeness", "trap", "size", "no answer exists"]}},
-    "asked_by": {"enum": ["student", "physicist", "engineer", "mathematician", "unknown"]},
-    "origin": {"enum": ["question", "discussion", "notebook", "script", "test suite", "textbook"]},
-    "wanted": {"description": "What the author was after, in our words.", "type": "string"},
-    "text": {"description": "The problem on one line, for people.", "type": "string"},
-    "problem": {"$ref": "#/$defs/step", "description": "The question that was meant."},
-    "symbols": {"$ref": "#/$defs/symbols"},
-    "functions": {"description": "Names of unknown functions.", "type": "array", "items": {"type": "string"}},
-    "assume": {"description": "Further conditions.", "type": "array", "items": {"$ref": "#/$defs/expression"}},
-    "options": {"type": "object"},
-    "conventions": {"description": "Branches, 0^0, and how decimals are meant.", "type": "object", "additionalProperties": {"type": "string"}},
-    "ways": {"description": "One or more ways to ask. Every way is run and judged by itself.", "type": "array", "minItems": 1, "items": {
-      "type": "object", "additionalProperties": false, "required": ["name", "steps", "text"],
-      "properties": {"name": {"type": "string"}, "steps": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/step"}}, "symbols": {"$ref": "#/$defs/symbols"}, "options": {"type": "object"},
-        "check": {"$ref": "#/$defs/check"}, "asked": {"$ref": "#/$defs/check", "description": "The check for the question as the author put it, where that isn't the one that was meant."}, "text": {"type": "array", "items": {"type": "string"}}}}},
-    "approach": {"oneOf": [{"type": "null"}, {"type": "object", "additionalProperties": false, "required": ["author", "better"], "properties": {"author": {"type": "string"}, "better": {"type": "string"}}}]},
-    "check": {"$ref": "#/$defs/check"},
-    "expected_answer_checked": {"description": "How the expected answer itself was confirmed.", "type": "string"},
-    "source": {"type": "object", "additionalProperties": false, "required": ["written_for", "site", "url", "license", "sha256"], "properties": {
-      "written_for": {"type": "string"}, "site": {"type": "string"}, "url": {"type": "string", "pattern": "^https://"}, "license": {"description": "The license of the original; null if none is stated.", "type": ["string", "null"]},
-      "sha256": {"description": "Hash of the part of the original that was converted, without HTML markup.", "type": "string", "pattern": "^[0-9a-f]{64}$"}}},
-    "converted": {"enum": ["by hand", "by program", "by program, corrected by hand"]}
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "One problem of the survey",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "id",
+  "name",
+  "title",
+  "since",
+  "topic",
+  "subtopic",
+  "difficulties",
+  "asked_by",
+  "origin",
+  "wanted",
+  "text",
+  "problem",
+  "symbols",
+  "functions",
+  "assume",
+  "options",
+  "conventions",
+  "ways",
+  "approach",
+  "check",
+  "reference",
+  "source",
+  "converted",
+  "secondary_topics",
+  "drawn"
+ ],
+ "properties": {
+  "id": {
+   "description": "Permanent, never used again for another problem, and enough to find it. People see area.topic.id, such as 2.3.17; area and topic numbers are in sections.json.",
+   "type": "integer",
+   "minimum": 1
   },
-  "$defs": {
-    "expression": {"description": "An integer, a symbol, or [head, argument, ...]. Heads are listed in checker/expressions.py.", "oneOf": [{"type": "integer"}, {"type": "string"}, {"type": "array", "minItems": 1, "prefixItems": [{"type": "string"}]}]},
-    "symbols": {"type": "object", "additionalProperties": {"type": "object", "additionalProperties": false, "required": ["domain"], "properties": {"domain": {"enum": ["complex", "real", "integer", "natural"]}, "sign": {"enum": ["positive", "negative", "nonnegative", "nonzero"]}}}},
-    "step": {"type": "object", "required": ["operation"], "properties": {"name": {"type": "string"}, "operation": {"enum": ["solve", "solve_ode", "solve_numerically", "integrate", "limit", "sum", "series", "simplify", "expand", "factor", "trigsimp", "differentiate", "substitute", "compute", "decide", "determinant", "inverse", "eigenvalues"]}}},
-    "check": {"type": "object", "required": ["method"], "properties": {"method": {"enum": ["equals", "antiderivative", "solutions", "region", "ode", "inverse", "eigenvalues", "truth", "no_limit", "no_closed_form"]}}}
+  "name": {
+   "type": "string",
+   "pattern": "^[a-z0-9-]+$"
+  },
+  "title": {
+   "type": "string"
+  },
+  "since": {
+   "description": "The first edition with this problem.",
+   "type": "string",
+   "pattern": "^[0-9]{4}\\.[0-9]+$"
+  },
+  "until": {
+   "description": "The last edition with this problem, if it was withdrawn.",
+   "type": "string",
+   "pattern": "^[0-9]{4}\\.[0-9]+$"
+  },
+  "withdrawn_because": {
+   "type": "string"
+  },
+  "topic": {
+   "description": "One main topic; the table is in sections.json.",
+   "enum": [
+    "simplifying",
+    "equations",
+    "polynomial-systems",
+    "inequalities",
+    "linear-algebra",
+    "derivatives-and-series",
+    "limits",
+    "integrals",
+    "sums-and-products",
+    "transforms",
+    "special-functions",
+    "odes",
+    "pdes",
+    "tensors-and-curvature",
+    "vector-calculus",
+    "curves-and-surfaces",
+    "number-theory",
+    "combinatorics",
+    "recurrences",
+    "distributions",
+    "expectations",
+    "numeric-evaluation",
+    "fast-numeric-functions",
+    "code-generation",
+    "plotting",
+    "formal-proofs",
+    "cancelling"
+   ]
+  },
+  "secondary_topics": {
+   "type": "array",
+   "uniqueItems": true,
+   "items": {
+    "enum": [
+     "simplifying",
+     "equations",
+     "polynomial-systems",
+     "inequalities",
+     "linear-algebra",
+     "derivatives-and-series",
+     "limits",
+     "integrals",
+     "sums-and-products",
+     "transforms",
+     "special-functions",
+     "odes",
+     "pdes",
+     "tensors-and-curvature",
+     "vector-calculus",
+     "curves-and-surfaces",
+     "number-theory",
+     "combinatorics",
+     "recurrences",
+     "distributions",
+     "expectations",
+     "numeric-evaluation",
+     "fast-numeric-functions",
+     "code-generation",
+     "plotting",
+     "formal-proofs",
+     "cancelling"
+    ]
+   }
+  },
+  "subtopic": {
+   "type": "string"
+  },
+  "difficulties": {
+   "type": "array",
+   "uniqueItems": true,
+   "items": {
+    "enum": [
+     "clumsy",
+     "conditions",
+     "completeness",
+     "trap",
+     "size",
+     "no answer exists"
+    ]
+   }
+  },
+  "asked_by": {
+   "enum": [
+    "student",
+    "physicist",
+    "engineer",
+    "mathematician",
+    "unknown"
+   ]
+  },
+  "origin": {
+   "description": "Where the problem comes from, independent of the topic.",
+   "enum": [
+    "real-world",
+    "textbook",
+    "contrived",
+    "collection"
+   ]
+  },
+  "origin_kind": {
+   "enum": [
+    "discussion",
+    "notebook",
+    "own tests",
+    "question",
+    "script"
+   ]
+  },
+  "wanted": {
+   "description": "What the author was after, in our words.",
+   "type": "string"
+  },
+  "text": {
+   "description": "The problem on one line, for people.",
+   "type": "string"
+  },
+  "problem": {
+   "$ref": "#/$defs/step",
+   "description": "The question that was meant."
+  },
+  "symbols": {
+   "$ref": "#/$defs/symbols"
+  },
+  "functions": {
+   "description": "Names of unknown functions.",
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "assume": {
+   "description": "Further conditions.",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/expression"
+   }
+  },
+  "options": {
+   "type": "object"
+  },
+  "conventions": {
+   "description": "Branches, 0^0, and how decimals are meant.",
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  },
+  "ways": {
+   "description": "One or more ways to ask. Every way is run and judged by itself.",
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "steps",
+     "text"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "$ref": "#/$defs/step"
+      }
+     },
+     "symbols": {
+      "$ref": "#/$defs/symbols"
+     },
+     "options": {
+      "type": "object"
+     },
+     "check": {
+      "$ref": "#/$defs/check"
+     },
+     "asked": {
+      "$ref": "#/$defs/check",
+      "description": "The check for the question as the author put it, where that isn't the one that was meant."
+     },
+     "text": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "approach": {
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "author",
+      "better"
+     ],
+     "properties": {
+      "author": {
+       "type": "string"
+      },
+      "better": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  },
+  "check": {
+   "$ref": "#/$defs/check"
+  },
+  "reference": {
+   "description": "Where the right answer comes from. direct: the checker tests an answer with the problem itself. Mathematica: its answer, where no other system differed. derived: worked out, or from a theorem or a textbook; always so where systems differed.",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "kind",
+    "how"
+   ],
+   "properties": {
+    "kind": {
+     "enum": [
+      "direct",
+      "Mathematica",
+      "derived"
+     ]
+    },
+    "how": {
+     "description": "One sentence, for a reader.",
+     "type": "string"
+    }
+   }
+  },
+  "source": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "written_for",
+    "site",
+    "url",
+    "license",
+    "sha256"
+   ],
+   "properties": {
+    "written_for": {
+     "description": "The system it was written for; null if none.",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "site": {
+     "description": "The site, book, or page; \"this survey\" if we wrote the problem.",
+     "type": "string"
+    },
+    "url": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^https://"
+    },
+    "license": {
+     "description": "The license of the original; null if none is stated.",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "sha256": {
+     "description": "Hash of the part of the original that was converted, without HTML markup; null if there is no original.",
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  },
+  "converted": {
+   "enum": [
+    "by hand",
+    "by program",
+    "by program, corrected by hand"
+   ]
+  },
+  "drawn": {
+   "description": "random: drawn at random from collected programs; chosen: picked for its topic or its point. Only random ones can say how often something happens.",
+   "enum": [
+    "random",
+    "chosen"
+   ]
+  },
+  "tests": {
+   "description": "For a contrived problem: what it tests, in one sentence.",
+   "type": "string"
+  },
+  "notes": {
+   "description": "Anything a reader should know, such as how the expected answer was derived.",
+   "type": "string"
   }
+ },
+ "$defs": {
+  "expression": {
+   "description": "An integer, a symbol, or [head, argument, ...]. Heads are listed in checker/expressions.py.",
+   "oneOf": [
+    {
+     "type": "integer"
+    },
+    {
+     "type": "string"
+    },
+    {
+     "type": "array",
+     "minItems": 1,
+     "prefixItems": [
+      {
+       "type": "string"
+      }
+     ]
+    }
+   ]
+  },
+  "symbols": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "domain"
+    ],
+    "properties": {
+     "domain": {
+      "enum": [
+       "complex",
+       "real",
+       "integer",
+       "natural"
+      ]
+     },
+     "sign": {
+      "enum": [
+       "positive",
+       "negative",
+       "nonnegative",
+       "nonzero"
+      ]
+     }
+    }
+   }
+  },
+  "step": {
+   "type": "object",
+   "required": [
+    "operation"
+   ],
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "operation": {
+     "enum": [
+      "solve",
+      "solve_ode",
+      "solve_numerically",
+      "integrate",
+      "limit",
+      "sum",
+      "series",
+      "simplify",
+      "expand",
+      "factor",
+      "trigsimp",
+      "differentiate",
+      "substitute",
+      "compute",
+      "decide",
+      "determinant",
+      "inverse",
+      "eigenvalues"
+     ]
+    }
+   }
+  },
+  "check": {
+   "type": "object",
+   "required": [
+    "method"
+   ],
+   "properties": {
+    "method": {
+     "enum": [
+      "computed",
+      "equals",
+      "antiderivative",
+      "solutions",
+      "region",
+      "ode",
+      "inverse",
+      "eigenvalues",
+      "truth",
+      "no_limit",
+      "no_closed_form"
+     ]
+    }
+   }
+  }
+ }
 }

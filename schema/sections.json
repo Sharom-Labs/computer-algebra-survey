@@ -1,48 +1,195 @@
 {
   "topics": {
-    "solving": {
-      "title": "Solving equations",
-      "meaning": "Find the unknowns of equations that aren't a polynomial system and contain no derivatives of the unknowns."
-    },
     "simplifying": {
-      "title": "Simplifying and rewriting",
+      "number": "1.1",
+      "group": "Algebra",
+      "title": "Simplifying",
       "meaning": "Give an equal expression in another form, or say whether two expressions are equal."
     },
-    "calculus": {
-      "title": "Derivatives, limits, and series",
-      "meaning": "Differentiate, find a limit, or expand in a series."
+    "equations": {
+      "number": "1.2",
+      "group": "Algebra",
+      "title": "Equations",
+      "meaning": "Find the unknowns of equations that are not a system of polynomials."
     },
-    "integrals": {
-      "title": "Integrals",
-      "meaning": "Find an antiderivative, or the value of a definite or repeated integral."
-    },
-    "sums": {
-      "title": "Sums and products",
-      "meaning": "Find a closed form or the value of a finite or infinite sum or product."
-    },
-    "differential-equations": {
-      "title": "Differential equations",
-      "meaning": "Find the functions that satisfy equations with their derivatives, with or without initial values."
-    },
-    "linear-algebra": {
-      "title": "Linear algebra",
-      "meaning": "Compute with matrices: inverses, determinants, eigenvalues, and linear systems."
-    },
-    "polynomials": {
-      "title": "Polynomials and systems",
-      "meaning": "Solve, factor, or reduce polynomials and systems of polynomial equations."
+    "polynomial-systems": {
+      "number": "1.3",
+      "group": "Algebra",
+      "title": "Polynomial systems",
+      "meaning": "Solve or reduce several polynomial equations together."
     },
     "inequalities": {
+      "number": "1.4",
+      "group": "Algebra",
       "title": "Inequalities and assumptions",
       "meaning": "The answer is a region, or a sign or range that is given decides it."
     },
-    "special-functions": {
-      "title": "Special functions",
-      "meaning": "The question or every usable answer needs a function beyond the elementary ones, such as Bessel, gamma, or Lambert W."
+    "linear-algebra": {
+      "number": "1.5",
+      "group": "Algebra",
+      "title": "Linear algebra",
+      "meaning": "Compute with matrices: inverses, determinants, eigenvalues, and linear systems."
     },
-    "numbers": {
-      "title": "Exact and high-precision numbers",
-      "meaning": "The answer is one number, wanted exactly or to many digits."
+    "derivatives-and-series": {
+      "number": "2.1",
+      "group": "Calculus",
+      "title": "Derivatives and series",
+      "meaning": "Differentiate, or expand in a series."
+    },
+    "limits": {
+      "number": "2.2",
+      "group": "Calculus",
+      "title": "Limits",
+      "meaning": "Find a limit, or say that there is none."
+    },
+    "integrals": {
+      "number": "2.3",
+      "group": "Calculus",
+      "title": "Integrals",
+      "meaning": "Find an antiderivative, or the value of a definite or repeated integral."
+    },
+    "sums-and-products": {
+      "number": "2.4",
+      "group": "Calculus",
+      "title": "Sums and products",
+      "meaning": "Find a closed form or the value of a finite or infinite sum or product."
+    },
+    "transforms": {
+      "number": "2.5",
+      "group": "Calculus",
+      "title": "Transforms",
+      "meaning": "Laplace, Fourier, and other transforms, and their inverses."
+    },
+    "special-functions": {
+      "number": "2.6",
+      "group": "Calculus",
+      "title": "Special functions",
+      "meaning": "The question is about a function beyond the elementary ones, such as Bessel or gamma."
+    },
+    "odes": {
+      "number": "3.1",
+      "group": "Differential equations",
+      "title": "ODEs",
+      "meaning": "Find functions of one variable that satisfy equations with their derivatives."
+    },
+    "pdes": {
+      "number": "3.2",
+      "group": "Differential equations",
+      "title": "PDEs",
+      "meaning": "Find functions of several variables that satisfy equations with their derivatives."
+    },
+    "tensors-and-curvature": {
+      "number": "4.1",
+      "group": "Geometry",
+      "title": "Tensors and curvature",
+      "meaning": "Compute with metrics, connections, and tensors."
+    },
+    "vector-calculus": {
+      "number": "4.2",
+      "group": "Geometry",
+      "title": "Vector calculus",
+      "meaning": "Gradient, divergence, curl, and integrals along curves and over surfaces."
+    },
+    "curves-and-surfaces": {
+      "number": "4.3",
+      "group": "Geometry",
+      "title": "Curves and surfaces",
+      "meaning": "Lengths, areas, tangents, intersections, and equations of geometric objects."
+    },
+    "number-theory": {
+      "number": "5.1",
+      "group": "Discrete mathematics",
+      "title": "Number theory",
+      "meaning": "Primes, divisibility, congruences, and equations in whole numbers."
+    },
+    "combinatorics": {
+      "number": "5.2",
+      "group": "Discrete mathematics",
+      "title": "Combinatorics",
+      "meaning": "Counting, permutations, partitions, and generating functions."
+    },
+    "recurrences": {
+      "number": "5.3",
+      "group": "Discrete mathematics",
+      "title": "Recurrences",
+      "meaning": "Find a formula for a sequence that is given by earlier terms."
+    },
+    "distributions": {
+      "number": "6.1",
+      "group": "Probability",
+      "title": "Distributions",
+      "meaning": "Densities, distribution functions, and probabilities."
+    },
+    "expectations": {
+      "number": "6.2",
+      "group": "Probability",
+      "title": "Expectations",
+      "meaning": "Means, variances, and other moments."
+    },
+    "numeric-evaluation": {
+      "number": "7.1",
+      "group": "Practical",
+      "title": "Numeric evaluation",
+      "meaning": "Give a number to as many digits as asked for."
+    },
+    "fast-numeric-functions": {
+      "number": "7.2",
+      "group": "Practical",
+      "title": "Fast numeric functions",
+      "meaning": "Turn a formula into a function for numbers and arrays."
+    },
+    "code-generation": {
+      "number": "7.3",
+      "group": "Practical",
+      "title": "Code generation",
+      "meaning": "Write a formula as source code in another language."
+    },
+    "plotting": {
+      "number": "7.4",
+      "group": "Practical",
+      "title": "Plotting",
+      "meaning": "Give the points behind a graph."
+    },
+    "formal-proofs": {
+      "number": "7.5",
+      "group": "Practical",
+      "title": "Formal proofs",
+      "meaning": "Give a proof of the answer that an independent proof checker accepts."
+    },
+    "cancelling": {
+      "number": "7.6",
+      "group": "Practical",
+      "title": "Cancelling",
+      "meaning": "Stop a long computation, and keep the session usable."
+    }
+  },
+  "origins": {
+    "real-world": {
+      "title": "Real world",
+      "meaning": "Somebody had this problem.",
+      "kinds": {
+        "question": "A question on a forum.",
+        "discussion": "A message on a mailing list.",
+        "notebook": "A notebook.",
+        "script": "A program file that is not a test."
+      }
+    },
+    "textbook": {
+      "title": "Textbook",
+      "meaning": "An exercise or example from a book, a course, or lecture notes.",
+      "kinds": {}
+    },
+    "contrived": {
+      "title": "Contrived",
+      "meaning": "Made on purpose to be hard or big.",
+      "kinds": {}
+    },
+    "collection": {
+      "title": "Existing test collections",
+      "meaning": "Written to test a system.",
+      "kinds": {
+        "own tests": "A test or example file that comes with a system."
+      }
     }
   },
   "difficulties": {
@@ -59,13 +206,5 @@
     "engineer": "The source says that it is for engineering.",
     "mathematician": "The source says that it is for research or teaching in mathematics.",
     "unknown": "The source doesn't say; the site or the kind of problem is not enough."
-  },
-  "origin": {
-    "question": "A question on a forum.",
-    "discussion": "A message on a mailing list.",
-    "notebook": "A notebook.",
-    "script": "A program file that is not a test.",
-    "test suite": "A test or example file that comes with a system.",
-    "textbook": "A textbook or course."
   }
 }

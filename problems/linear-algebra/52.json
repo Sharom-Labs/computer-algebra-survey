@@ -1,0 +1,346 @@
+{
+ "id": 52,
+ "name": "fricas-hilbert-inverse",
+ "title": "Inverse of a Hilbert matrix",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "inverse",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "chosen",
+ "wanted": "The exact inverse.",
+ "text": "inverse matrix([1/2, 1/3, 1/4, 1/5, 1/6], [1/3, 1/4, 1/5, 1/6, 1/7], [1/4, 1/5, 1/6, 1/7, 1/8], [1/5, 1/6, 1/7, 1/8, 1/9], [1/6, 1/7, 1/8, 1/9, 1/10])",
+ "problem": {
+  "operation": "inverse",
+  "of": [
+   "matrix",
+   [
+    "list",
+    [
+     "divide",
+     1,
+     2
+    ],
+    [
+     "divide",
+     1,
+     3
+    ],
+    [
+     "divide",
+     1,
+     4
+    ],
+    [
+     "divide",
+     1,
+     5
+    ],
+    [
+     "divide",
+     1,
+     6
+    ]
+   ],
+   [
+    "list",
+    [
+     "divide",
+     1,
+     3
+    ],
+    [
+     "divide",
+     1,
+     4
+    ],
+    [
+     "divide",
+     1,
+     5
+    ],
+    [
+     "divide",
+     1,
+     6
+    ],
+    [
+     "divide",
+     1,
+     7
+    ]
+   ],
+   [
+    "list",
+    [
+     "divide",
+     1,
+     4
+    ],
+    [
+     "divide",
+     1,
+     5
+    ],
+    [
+     "divide",
+     1,
+     6
+    ],
+    [
+     "divide",
+     1,
+     7
+    ],
+    [
+     "divide",
+     1,
+     8
+    ]
+   ],
+   [
+    "list",
+    [
+     "divide",
+     1,
+     5
+    ],
+    [
+     "divide",
+     1,
+     6
+    ],
+    [
+     "divide",
+     1,
+     7
+    ],
+    [
+     "divide",
+     1,
+     8
+    ],
+    [
+     "divide",
+     1,
+     9
+    ]
+   ],
+   [
+    "list",
+    [
+     "divide",
+     1,
+     6
+    ],
+    [
+     "divide",
+     1,
+     7
+    ],
+    [
+     "divide",
+     1,
+     8
+    ],
+    [
+     "divide",
+     1,
+     9
+    ],
+    [
+     "divide",
+     1,
+     10
+    ]
+   ]
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "inverse",
+     "of": [
+      "matrix",
+      [
+       "list",
+       [
+        "divide",
+        1,
+        2
+       ],
+       [
+        "divide",
+        1,
+        3
+       ],
+       [
+        "divide",
+        1,
+        4
+       ],
+       [
+        "divide",
+        1,
+        5
+       ],
+       [
+        "divide",
+        1,
+        6
+       ]
+      ],
+      [
+       "list",
+       [
+        "divide",
+        1,
+        3
+       ],
+       [
+        "divide",
+        1,
+        4
+       ],
+       [
+        "divide",
+        1,
+        5
+       ],
+       [
+        "divide",
+        1,
+        6
+       ],
+       [
+        "divide",
+        1,
+        7
+       ]
+      ],
+      [
+       "list",
+       [
+        "divide",
+        1,
+        4
+       ],
+       [
+        "divide",
+        1,
+        5
+       ],
+       [
+        "divide",
+        1,
+        6
+       ],
+       [
+        "divide",
+        1,
+        7
+       ],
+       [
+        "divide",
+        1,
+        8
+       ]
+      ],
+      [
+       "list",
+       [
+        "divide",
+        1,
+        5
+       ],
+       [
+        "divide",
+        1,
+        6
+       ],
+       [
+        "divide",
+        1,
+        7
+       ],
+       [
+        "divide",
+        1,
+        8
+       ],
+       [
+        "divide",
+        1,
+        9
+       ]
+      ],
+      [
+       "list",
+       [
+        "divide",
+        1,
+        6
+       ],
+       [
+        "divide",
+        1,
+        7
+       ],
+       [
+        "divide",
+        1,
+        8
+       ],
+       [
+        "divide",
+        1,
+        9
+       ],
+       [
+        "divide",
+        1,
+        10
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: inverse matrix([1/2, 1/3, 1/4, 1/5, 1/6], [1/3, 1/4, 1/5, 1/6, 1/7], [1/4, 1/5, 1/6, 1/7, 1/8], [1/5, 1/6, 1/7, 1/8, 1/9], [1/6, 1/7, 1/8, 1/9, 1/10])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "inverse"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker multiplies the matrix with the answer."
+ },
+ "source": {
+  "written_for": "FriCAS",
+  "site": "FriCAS test files",
+  "url": "https://github.com/fricas/fricas/blob/f6c146ab9517fd88a3ebe49c1e996616aee61c61/src/input/matrix.input",
+  "license": "BSD-3-Clause",
+  "sha256": "227d1ecb85494337b010893b35dcc41b49838ca04d5b36c871cd1ef09d57477a"
+ },
+ "converted": "by hand"
+}

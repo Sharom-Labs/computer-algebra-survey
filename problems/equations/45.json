@@ -1,0 +1,106 @@
+{
+ "id": 45,
+ "name": "reduce-root-is-not-negative",
+ "title": "sqrt(x^2) = -1",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "roots",
+ "difficulties": [
+  "trap",
+  "no answer exists"
+ ],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "chosen",
+ "wanted": "No solution.",
+ "text": "solve sqrt(x^2) = -1 for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "sqrt",
+     [
+      "power",
+      "x",
+      2
+     ]
+    ],
+    -1
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "sqrt",
+        [
+         "power",
+         "x",
+         2
+        ]
+       ],
+       -1
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve sqrt(x^2) = -1 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "known": []
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand, and no solution stated."
+ },
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE test files",
+  "url": "https://github.com/reduce-algebra/reduce-algebra/blob/c15fb7cacb44248067de01d6239beac32b4a06ab/packages/regressions/2012-11-08-solve-wrong-with-abs.tst",
+  "license": "BSD-2-Clause",
+  "sha256": "4619bb4cd798bfd5a1b1ed20e557e51d7893ab31e1f172a3dba648a86222c261"
+ },
+ "converted": "by hand"
+}

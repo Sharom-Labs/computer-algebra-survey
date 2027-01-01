@@ -1,0 +1,240 @@
+"""Mathematica or the Wolfram Engine. One kernel per job.
+
+The assumptions of a problem are given once, as $Assumptions, which Integrate, Sum, Limit, FullSimplify, Refine, and Solve use.
+If Solve returns unevaluated, or says that inverse functions may have lost solutions, it is asked again with Method -> Reduce,
+as its message recommends.
+"""
+import json
+import os
+import re
+import resource
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from convert import Names, Reader, write
+
+START_SECONDS = 2  # processor time of an empty kernel, rounded up; not counted as solving time
+HEADER = r"""
+SetAttributes[survey$tree, HoldAllComplete];
+survey$tree[x_Integer] := ToString[x];
+survey$tree[x_Rational] := "[\"Rational\"," <> ToString[Numerator[x]] <> "," <> ToString[Denominator[x]] <> "]";
+survey$tree[x_Real] := "[\"Real\",\"" <> ToString[x, InputForm] <> "\"]";
+survey$tree[x_Complex] := With[{a = Re[x], b = Im[x]}, "[\"Complex\"," <> survey$tree[a] <> "," <> survey$tree[b] <> "]"];
+survey$tree[x_String] := "[\"String\"]";
+survey$tree[x_Symbol] := "\"" <> SymbolName[Unevaluated[x]] <> "\"";
+survey$tree[h_[a___]] := "[" <> StringRiffle[Prepend[List @@ (survey$tree /@ Hold[a]), survey$tree[h]], ","] <> "]";
+survey$tree[x_] := "[\"Unknown\"]";
+survey$text[x_] := StringReplace[ToString[x, InputForm, PageWidth -> Infinity, CharacterEncoding -> "ASCII"], {"\\" -> "\\\\", "\"" -> "\\\"", "\n" -> " "}];
+$Messages = {};  (* not printed, but still listed in $MessageList *)
+SetAttributes[survey$step, HoldRest];
+survey$step[name_, body_] := Module[{start, answer, seconds, numbers, messages, said = Length[$MessageList]},
+  WriteString["stdout", "\n@@{\"start\":\"" <> name <> "\"}\n"];
+  start = TimeUsed[];
+  answer = body;
+  seconds = TimeUsed[] - start;
+  messages = Union[ToString[#, InputForm] & /@ Drop[$MessageList, said]];
+  numbers = answer /. q_Root /; NumericQ[q] :> With[{n = N[q, 45]}, n /; True];
+  WriteString["stdout", "\n@@{\"name\":\"" <> name <> "\",\"milliseconds\":" <> ToString[Round[1000 seconds]] <> ",\"text\":\"" <> survey$text[answer] <> "\",\"messages\":[" <> StringRiffle[("\"" <> # <> "\"") & /@ messages, ","] <> "],\"tree\":" <> With[{n = numbers}, survey$tree[n]] <> "}\n"];
+  answer];
+survey$solve[all_, unknowns_, domain___] := Module[{first, second, lost = False},
+  Check[first = Solve[all, unknowns, domain], lost = True, {Solve::ifun, Solve::nsmet, Solve::inex}];
+  If[Head[first] === List && ! lost, first,
+    second = Solve[all, unknowns, domain, Method -> Reduce];
+    If[Head[second] === List, second, first]]];
+"""
+
+
+def program(given):
+    for p in [given] if given else json.loads((Path(__file__).parent / "system.json").read_text())["program"]:
+        if p and shutil.which(p):
+            return shutil.which(p)
+    sys.exit("The kernel was not found.")
+
+
+class Job:
+    def __init__(self, job):
+        p, way = job["problem"], job["way"]
+        self.symbols = {**p["symbols"], **way.get("symbols", {})}
+        self.options = {**p.get("options", {}), **way.get("options", {})}
+        self.names, self.steps = Names(self.symbols, p.get("functions", [])), way["steps"]
+        self.reader = Reader(self.names)
+        self.assume = [self.w(x) for x in p.get("assume", [])]
+        self.facts = {s: f for s, d in self.symbols.items() for f in [self.fact(s, d)] if f}
+
+    def w(self, e):
+        return write(e, self.names, self.options.get("decimals") != "float")
+
+    def fact(self, name, d):
+        v, parts, sign = self.names.there[name], [], d.get("sign")
+        if d["domain"] in ("integer", "natural"):
+            parts.append(f"Element[{v}, Integers]")
+        elif d["domain"] == "real" and sign not in ("positive", "negative", "nonnegative"):
+            parts.append(f"Element[{v}, Reals]")
+        if d["domain"] == "natural" and not sign:
+            parts.append(f"{v} >= 0")
+        if sign:
+            parts.append(v + {"positive": " > 0", "negative": " < 0", "nonnegative": " >= 0", "nonzero": " != 0"}[sign])
+        return " && ".join(parts)
+
+    def script(self):
+        lines = [HEADER, f"$Assumptions = {' && '.join([*self.facts.values(), *self.assume]) or 'True'};",
+                 'WriteString["stdout", "@@{\\"version\\":\\"" <> ToString[NumberForm[$VersionNumber, {5, 1}]] <> "." <> ToString[$ReleaseNumber] <> "\\"}\\n"];']
+        for s in self.steps:
+            lines.append(f"result{s['name']} = survey$step[\"{s['name']}\", {self.call(s)}];")
+        return "\n".join([*lines, "Exit[]"])
+
+    def call(self, s):
+        """The call that the documentation recommends for this operation."""
+        op = s["operation"]
+        g = {k: self.w(v) for k, v in s.items() if k in ("of", "from", "to", "at", "claim")}
+        x = self.names.there.get(s.get("variable"))
+        if op == "integrate":
+            return f"Integrate[{g['of']}, " + (f"{{{x}, {g['from']}, {g['to']}}}]" if "from" in s else f"{x}]")
+        if op == "limit":
+            return f"Limit[{g['of']}, {x} -> {g['to']}" + {"both": "", "left": ', Direction -> "FromBelow"', "right": ', Direction -> "FromAbove"'}[s.get("side", "both")] + "]"
+        if op == "sum":
+            return f"Sum[{g['of']}, {{{x}, {g['from']}, {g['to']}}}]"
+        if op == "series":
+            return f"Normal[Series[{g['of']}, {{{x}, {g['at']}, {s['order'] - 1}}}]]"
+        if op == "differentiate":
+            return f"D[{g['of']}, {{{x}, {s.get('order', 1)}}}]"
+        if op == "substitute":
+            return f"ReplaceAll[{g['of']}, {{{', '.join(f'{self.w(a)} -> {self.w(b)}' for a, b in s['replace'])}}}]"
+        if op == "decide":
+            return f"SameQ[{', '.join(self.w(c) for c in s['claim'][1:])}]" if s.get("structural") else f"FullSimplify[{g['claim']}]"
+        plain = {"simplify": "FullSimplify[{}]", "trigsimp": "FullSimplify[{}]", "expand": "Refine[Expand[{}]]", "factor": "Refine[Factor[{}]]", "compute": "{}",
+                 "determinant": "Det[{}]", "inverse": "Inverse[{}]", "eigenvalues": "Eigenvalues[{}]"}
+        if op in plain:
+            return plain[op].format(g["of"])
+        if op not in ("solve", "solve_numerically", "solve_ode"):
+            raise NotImplementedError(op)
+        equations = [self.w(c) for c in s["equations"][1:]]
+        if op == "solve_ode":
+            for f, order, point, v in s.get("initial", []):
+                name = self.names.there[f]
+                equations.append(f"Equal[{f'Derivative[{order}][{name}]' if order else name}[{self.w(point)}], {self.w(v)}]")
+            return f"DSolve[{{{', '.join(equations)}}}, {{{', '.join(f'{self.names.there[f]}[{x}]' for f in s['functions'])}}}, {x}]"
+        unknowns = s["unknowns"][1:]
+        names = [self.names.there[u] for u in unknowns]
+        if op == "solve_numerically":
+            start = [self.w(v) for v in s["start"][1:]]
+            return f"FindRoot[{{{', '.join(equations)}}}, {{{', '.join(f'{{{n}, {v}}}' for n, v in zip(names, start))}}}]"
+        everything = " && ".join([*equations, *(self.facts[u] for u in unknowns if u in self.facts)])
+        if inequality(s):
+            return f"Reduce[{everything}, {{{', '.join(names)}}}, Reals]"
+        domains = {d["domain"] for d in self.symbols.values()}
+        domain = ", Reals" if domains <= {"real"} else ", Integers" if domains <= {"integer", "natural"} else ""
+        return f"survey$solve[{everything}, {{{', '.join(names)}}}{domain}]"
+
+    # ------------------------------------------------------------ answers
+
+    def answer(self, s, out):
+        tree, op, r = out["tree"], s["operation"], self.reader.read
+        shown = self.names.restore(out["text"])[:2000]
+        kind = tree[0] if isinstance(tree, list) else None
+        unsolved = {"kind": "none", "why": f"unsolved: {shown[:200]}", "shown": shown}
+        if op == "solve" and inequality(s):
+            return unsolved if kind == "Reduce" else {"kind": "solutions", "cases": [{"region": r(tree), "solutions": [], "complete": True}], "shown": shown}
+        if op in ("solve", "solve_numerically"):
+            if kind != "List":
+                return unsolved
+            case = {"solutions": [], "families": [], "complete": op == "solve"}
+            for row in [tree] if op == "solve_numerically" else tree[1:]:
+                self.row(row, s["unknowns"][1:], case)
+            return {"kind": "solutions", "cases": [case], "shown": shown}
+        if op == "solve_ode":
+            if kind == "Solve":
+                return {"kind": "solutions", "cases": [{"solutions": [], "implicit": [r(tree[1])], "complete": True}], "shown": shown}
+            if kind != "List":
+                return unsolved
+            solutions = []
+            for row in tree[1:]:
+                values = {self.names.back.get(rule[1][0]): r(rule[2]) for rule in row[1:] if rule[0] == "Rule"}
+                if set(values) != set(s["functions"]):
+                    return unsolved
+                solutions.append(values)
+            return {"kind": "solutions", "cases": [{"solutions": solutions, "complete": True}], "shown": shown}
+        if op == "decide":
+            return {"kind": "truth", "value": tree == "True", "shown": shown} if tree in ("True", "False") else {"kind": "none", "why": f"can't decide: {shown[:200]}", "shown": shown}
+        if op == "eigenvalues" and kind == "List":
+            return {"kind": "values", "values": [r(v) for v in tree[1:]], "shown": shown}
+        if op == "limit" and tree == "Indeterminate":
+            return {"kind": "none", "why": "the limit does not exist (Indeterminate)", "shown": shown}
+        return {"kind": "value", "value": r(tree), "shown": shown}
+
+    def row(self, row, unknowns, case):
+        """One solution: values, its condition, and the parameters C[1], ... if it is a family."""
+        values, parameters = {u: u for u in unknowns}, {}
+        for rule in row[1:]:
+            value, parts = rule[2], []
+            if isinstance(value, list) and value[0] == "ConditionalExpression":
+                value, condition = value[1], value[2]
+                parts = condition[1:] if isinstance(condition, list) and condition[0] == "And" else [condition]
+            rest = []
+            for c in parts:
+                if isinstance(c, list) and c[0] == "Element" and c[2] == "Integers":
+                    members = c[1][1:] if isinstance(c[1], list) and c[1][0] == "Alternatives" else [c[1]]
+                    constants = [m for m in members if isinstance(m, list) and m[0] == "C"]
+                    parameters.update({self.reader.constant("C", m[1]): "integer" for m in constants})
+                    members = [m for m in members if m not in constants]
+                    if not members:
+                        continue
+                    c = ["Element", ["Alternatives", *members], "Integers"]
+                rest.append(self.reader.read(c))
+            for n in set(re.findall(r'\["C", (\d+)\]', json.dumps(value))):
+                parameters.setdefault(self.reader.constant("C", int(n)), "any")
+            v = self.reader.read(value)
+            values[self.names.back[rule[1]]] = ["opaque", "guard", v, rest[0] if len(rest) == 1 else ["and", *rest]] if rest else v
+        if parameters:
+            case["families"].append({"element": values, "parameters": parameters})
+        else:
+            case["solutions"].append(values)
+
+
+def inequality(step):
+    return any(e[0] != "eq" for e in step["equations"][1:])
+
+
+def main():
+    job = json.load(sys.stdin)
+    work, out = Job(job), {"steps": []}
+    limit = job["cpu_seconds"] + START_SECONDS
+    show = lambda: print(json.dumps(out), flush=True)
+    try:
+        script = work.script()
+    except NotImplementedError as error:
+        out["steps"].append({"name": work.steps[-1]["name"], "kind": "none", "why": f"not offered: {error}", "seconds": 0})
+        return show()
+    steps = {s["name"]: s for s in work.steps}
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "job.wl"
+        path.write_text(script)
+        kernel = subprocess.Popen([program(os.environ.get("SURVEY_PROGRAM")), "-noprompt", "-noinit", "-script", str(path)], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL,
+                                  text=True, errors="replace", preexec_fn=lambda: resource.setrlimit(resource.RLIMIT_CPU, (limit, limit + 1)))
+        for line in kernel.stdout:
+            if not line.startswith("@@"):
+                continue
+            d = json.loads(line[2:])
+            if "version" in d:
+                out["version"] = d["version"]
+            elif "start" in d:
+                out["at_step"] = d["start"]
+                show()
+            else:
+                out["steps"].append({"name": d["name"], **work.answer(steps[d["name"]], d), **({"claims": [f"warning: {m.removeprefix('HoldForm[').removesuffix(']')}" for m in d["messages"]]} if d["messages"] else {}),
+                                     "seconds": d["milliseconds"] / 1000})
+        code = kernel.wait()
+    if len(out["steps"]) == len(work.steps):
+        out.pop("at_step", None)
+        return show()
+    if code in (-signal.SIGXCPU, -signal.SIGKILL):  # the same end as for a system in this process
+        os.kill(os.getpid(), signal.SIGXCPU)
+    sys.exit(f"the kernel stopped with exit {code}")
+
+
+if __name__ == "__main__":
+    main()

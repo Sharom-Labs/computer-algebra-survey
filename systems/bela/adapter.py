@@ -1,4 +1,4 @@
-"""Bela: ordinary SymPy code after `import sympy_bela.auto`."""
+"""sympy-Bela: ordinary SymPy code after `import sympy_bela.auto`."""
 from importlib.metadata import version
 
 import sympy_bela.auto  # noqa: F401  (must come before sympy)

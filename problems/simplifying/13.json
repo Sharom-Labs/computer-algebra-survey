@@ -1,0 +1,188 @@
+{
+ "id": 13,
+ "name": "mathematica-cosh-in-x",
+ "title": "Rewrite cosh(t) + cosh(3t) in cosh(t) = x/2",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "change of variable",
+ "difficulties": [
+  "clumsy"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The expression as a polynomial in x, where cosh(t) = x/2.",
+ "text": "in cosh(t) + cosh(3*t) put cosh(t) := x/2",
+ "problem": {
+  "operation": "substitute",
+  "of": [
+   "add",
+   [
+    "cosh",
+    "t"
+   ],
+   [
+    "cosh",
+    [
+     "multiply",
+     3,
+     "t"
+    ]
+   ]
+  ],
+  "replace": [
+   [
+    [
+     "cosh",
+     "t"
+    ],
+    [
+     "divide",
+     "x",
+     2
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "t": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "gt",
+   "x",
+   2
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "author",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "substitute",
+     "of": [
+      "add",
+      [
+       "cosh",
+       "t"
+      ],
+      [
+       "cosh",
+       [
+        "multiply",
+        3,
+        "t"
+       ]
+      ]
+     ],
+     "replace": [
+      [
+       [
+        "cosh",
+        "t"
+       ],
+       [
+        "divide",
+        "x",
+        2
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: in cosh(t) + cosh(3*t) put cosh(t) := x/2"
+   ]
+  },
+  {
+   "name": "better",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "substitute",
+     "of": [
+      "add",
+      [
+       "cosh",
+       "t"
+      ],
+      [
+       "cosh",
+       [
+        "multiply",
+        3,
+        "t"
+       ]
+      ]
+     ],
+     "replace": [
+      [
+       "t",
+       [
+        "arcosh",
+        [
+         "divide",
+         "x",
+         2
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "name": "s2",
+     "operation": "simplify",
+     "of": [
+      "ref",
+      "s1"
+     ]
+    }
+   ],
+   "text": [
+    "s1: in cosh(t) + cosh(3*t) put t := arcosh(x/2)",
+    "s2: simplify @s1"
+   ]
+  }
+ ],
+ "approach": {
+  "author": "Replaces the text cosh(t), which leaves cosh(3t).",
+  "better": "Substitute t = arcosh(x/2), or expand the multiple angle first."
+ },
+ "check": {
+  "method": "equals",
+  "value": "x^3/2 - x",
+  "free_of": [
+   "t"
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand, and compared with numbers."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/5896769",
+  "license": "CC BY-SA 3.0",
+  "sha256": "5d8356fdbe1217ee8ee20246a6c1232b99af8a7963c6bde59963c1f39a8f20de"
+ },
+ "converted": "by hand"
+}

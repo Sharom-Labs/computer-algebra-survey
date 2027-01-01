@@ -1,6 +1,6 @@
 # Contributing
 
-**An objection** to a problem, a verdict, or a label: open an issue with the problem's id, and say what the right answer is and why.
+**An objection** to a problem, a judgment, or a label: open an issue with the problem's id, and say what the right answer is and why.
 
 **A correction to an adapter**, above all from people who know that system well: change `systems/<name>/`, run
 `python3 survey.py run <name>`, and send the adapter together with the new results. Nothing in an adapter may be made for a particular problem.

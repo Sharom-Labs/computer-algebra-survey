@@ -1,0 +1,170 @@
+{
+ "id": 48,
+ "name": "reduce-rational-inequality",
+ "title": "Rational inequality",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "rational",
+ "difficulties": [
+  "completeness",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "chosen",
+ "wanted": "The real solutions.",
+ "text": "solve (2*x^2 + x - 1)/(x - 1) >= (x + 1/2)^2 for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "ge",
+    [
+     "divide",
+     [
+      "subtract",
+      [
+       "add",
+       [
+        "multiply",
+        2,
+        [
+         "power",
+         "x",
+         2
+        ]
+       ],
+       "x"
+      ],
+      1
+     ],
+     [
+      "subtract",
+      "x",
+      1
+     ]
+    ],
+    [
+     "power",
+     [
+      "add",
+      "x",
+      [
+       "divide",
+       1,
+       2
+      ]
+     ],
+     2
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "ge",
+       [
+        "divide",
+        [
+         "subtract",
+         [
+          "add",
+          [
+           "multiply",
+           2,
+           [
+            "power",
+            "x",
+            2
+           ]
+          ],
+          "x"
+         ],
+         1
+        ],
+        [
+         "subtract",
+         "x",
+         1
+        ]
+       ],
+       [
+        "power",
+        [
+         "add",
+         "x",
+         [
+          "divide",
+          1,
+          2
+         ]
+        ],
+        2
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve (2*x^2 + x - 1)/(x - 1) >= (x + 1/2)^2 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "region",
+  "points": [
+   "-1/2",
+   "1",
+   "2",
+   "1.4",
+   "2.2"
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand, and checked directly."
+ },
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE test files",
+  "url": "https://github.com/reduce-algebra/reduce-algebra/blob/c15fb7cacb44248067de01d6239beac32b4a06ab/packages/solve/ineq.tst",
+  "license": "BSD-2-Clause",
+  "sha256": "a972f5219bebe739230fce3eae5e368aba7638b3624750fcea62799d9258aa21"
+ },
+ "converted": "by hand"
+}

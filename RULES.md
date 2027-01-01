@@ -4,12 +4,12 @@ These rules are part of an edition. They are fixed before an edition is frozen, 
 
 ## Who we are
 
-This survey is made by the authors of two of the systems in it, Bela and Verin. That is a conflict of interest, and we can't
-remove it, only make it visible: every problem, adapter, answer, and verdict is in this repository, and anyone can repeat a
+This survey is made by the authors of two of the systems in it, sympy-Bela and Verin. That is a conflict of interest, and we can't
+remove it, only make it visible: every problem, adapter, answer, and judgment is in this repository, and anyone can repeat a
 run with one command. Our systems get no rule of their own. Where a rule or a problem seems to favor them, please
-[open an issue](https://github.com/Sharom-Labs/computer-algebra-survey/issues).
+[open an issue](https://github.com/Sharom-Labs/Computer-Algebra-Survey/issues).
 
-We use the survey to make Bela and Verin better. Every problem is public, and we repair what the survey finds in our two
+We use the survey to make sympy-Bela and Verin better. Every problem is public, and we repair what the survey finds in our two
 systems. So over time, their results show what has been repaired, not how they would do on problems they have never met.
 What we offer in return is breadth: as many real problems, from as many sources, as we can collect. The same problems are
 there for the authors of every other system.
@@ -19,15 +19,23 @@ there for the authors of every other system.
 - A problem comes from something a person wrote: a question, a message, a notebook, a script, a test, or a textbook.
   We write it down in the survey's own form and link to the original. We don't copy the original's text. Its license, if it
   states one, and a hash of the converted part are in the record.
-- Each problem has a permanent id, which is never used for another problem. `since` names its first edition. A problem that
+- Each problem has a permanent number, such as 2.3.17: area, topic, and problem. The last part is unique in the whole survey, is
+  never used for another problem, and is enough to find it. A problem that moves to another topic keeps it. `since` names its first edition. A problem that
   is withdrawn keeps its file, with `until` and the reason.
 - If the author's way makes the problem harder than it is, the record has that way and a better one. They are run and
   reported separately, because they measure different things: how much help a clumsy question gets, and what a system can do.
 - Programs found on the internet are never run.
 
+- Each problem has one origin (real world, textbook, contrived, or existing test collection) and one main topic. These two are
+  independent of each other. `schema/sections.json` is the table of both.
+
 ## Running
 
-- Every way runs in a fresh process, with at most 60 seconds of processor time, 3.5 GB of memory, and 1,500 seconds in all.
+- Every way runs in a fresh process, with at most 60 seconds of processor time and 3.5 GB of memory. Starting a system isn't
+  counted. Waiting isn't counted either; only a run that takes more than 1,500 seconds on the clock is stopped.
+- A run that reaches a limit is repeated once, and only the second one is recorded.
+- We publish no times. Times will come only from a run made for that purpose, on a machine that does nothing else, with
+  release builds of every system.
 - An adapter calls a system the way its documentation recommends, with the assumptions that the problem states. It may not
   contain anything that is made for a particular problem.
 - A result file names the edition and its hash, the system's exact version, the adapter's hash, the kind of machine, and the date.
@@ -38,18 +46,61 @@ Answers are never compared as text. The checker puts solutions into the equation
 functions into differential equations, multiplies inverses back, and compares values and regions. It uses 40 digits, at up to
 12 points that satisfy the assumptions, and at the special values that a problem lists.
 
-| Verdict | Meaning |
+An answer can be right in one respect and not in another, so each question about it has its own field.
+
+| Field | What it says |
 |---|---|
-| right | Agrees at every point. This is strong evidence, not a proof. If the full set of solutions isn't known, the verdict says that completeness wasn't checked. |
-| as asked | Right for the question as the author put it, which isn't the one that was meant. |
-| generic | Right except at special values, which the answer doesn't mention. |
-| incomplete | Every solution given is one, but some are missing. |
-| wrong | There is a point that shows it, and the verdict names it. |
-| undecided | The checker can't tell. |
-| no answer | Returned unevaluated, unsolved, not simplified, not offered, or stopped with an error. |
-| too slow | Reached a limit. |
+| outcome | answered; partly answered (a part was left undone); says it can't; returned unchanged; error raised; crashed; time limit; memory limit; not offered. A statement that there is no solution or no limit is an answer. |
+| correct | yes; no, with the point that shows it; undecided, if the checker can't tell. "Yes" is strong evidence, not a proof. |
+| complete | every result; some missing, with one that is missing; not known. |
+| conditions | all stated; dropped, with the special value where the answer fails; stated but wrong; needlessly narrow, with a point that is left out although the answer holds there; none needed. |
+| form | Only counts: the size next to the smallest right form we know, parts left undone, functions beyond the expected ones, root objects, complex numbers in a real answer, and how many of 16 digits are left when the formula is evaluated as it stands. We don't rate the form. |
+| claims | What the system itself says: warnings, conditions, or that the answer may not be all. A wrong answer without any of these is counted separately. |
+| notes | The reason for each of the above. |
+
+"Dropped" isn't the same as "not correct": the answer holds in general, but not at a special value that it doesn't mention.
+It is always shown. If a system says that there is no solution, and there is one for ordinary values, that is not correct.
+
+Size is the number of numbers, letters, and functions in an expression.
+
+The summary on the pages is the first line that fits:
+
+| Summary | When |
+|---|---|
+| time limit, memory limit, crashed, error raised, not offered, says it can't | the outcome is that, and it isn't the right answer to the question |
+| as asked | not right for what was wanted, but right for the question as the author put it |
+| wrong | correct is "no" |
+| returned unchanged | nothing was done, and the question isn't its own right answer |
+| partly answered | a part was left undone |
+| undecided | the checker can't tell |
+| results missing | some results are missing |
+| condition dropped | a condition was dropped |
+| not simplified | a short form was asked for, and the size is more than 1.5 times the smallest known plus 1 |
+| right | none of the above |
+
+The pages show "right" as right; "as asked", "partly answered", "results missing", "condition dropped", and "not simplified" as
+right in part; "wrong" as wrong; and the rest as no answer.
+
+The checker is tested with spoiled answers: a changed value, a missing result, a dropped condition, and a longer form of the
+same value. It has to notice each of them.
 
 "There is no solution", "there is no limit", and "no formula was found" are right answers where they are true.
+
+Before we publish that a system we didn't make is wrong, we read the answer ourselves and look for a mistake in our adapter.
+
+### Where the right answers come from
+
+Each record says so in `reference`:
+
+1. **direct**: the checker tests an answer with the problem itself: it puts solutions into the equations, differentiates, multiplies
+   back, or calculates the number from the definition. We use this wherever it is possible.
+2. **Mathematica**: otherwise its answer is the reference, as long as no other system gives a different one.
+3. **derived**: where systems differ, we find out which one is right, and the record says why. We also worked out the answers to the
+   problems that we picked by hand.
+
+This has a consequence: under 2, a mistake in Mathematica that no other system contradicts stays unnoticed, and counts as right for
+it. The page shows how many problems rest on each kind of reference. Anyone can object to an expected answer, and the better
+reference wins.
 
 ## Reporting
 
@@ -63,12 +114,12 @@ functions into differential equations, multiplies inverses back, and compares va
 An edition is named by year and number, such as 2027.1. Freezing it fixes the problems, the schema, the checker, and these
 rules, with one hash over all of them (`python3 survey.py hash`). Before that it is a draft, and anything may change.
 
-After a freeze, corrections go into the next edition. There is one exception: if a verdict was wrong, we publish a dated
+After a freeze, corrections go into the next edition. There is one exception: if a judgment was wrong, we publish a dated
 correction that says what was wrong, and recalculate the stored answers openly. Adapters can be corrected at any time, because
 each result names the adapter it was made with.
 
 ## Objections
 
-Authors and users of any system can correct its adapter, or contest a problem, a verdict, or a label, with an issue or a pull
+Authors and users of any system can correct its adapter, or contest a problem, a judgment, or a label, with an issue or a pull
 request. We answer in public. If we disagree, the objection stays linked from the problem. A correct objection is applied
 even if it makes our own systems look worse.

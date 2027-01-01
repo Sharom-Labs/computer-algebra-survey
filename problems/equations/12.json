@@ -1,0 +1,166 @@
+{
+ "id": 12,
+ "name": "sympy-cubic-extrema",
+ "title": "Maxima and minima of a cubic that has none",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [
+  "derivatives-and-series"
+ ],
+ "subtopic": "one polynomial",
+ "difficulties": [
+  "no answer exists"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The maxima and minima of 9x^3 - 7x^2 + 3x + 10 (there are none: the derivative has no real zero).",
+ "text": "solve derivative(9*x^3 - 7*x^2 + 3*x + 10, x, 1) = 0 for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "add",
+      [
+       "subtract",
+       [
+        "multiply",
+        9,
+        [
+         "power",
+         "x",
+         3
+        ]
+       ],
+       [
+        "multiply",
+        7,
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       3,
+       "x"
+      ],
+      10
+     ],
+     "x",
+     1
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "add",
+      [
+       "subtract",
+       [
+        "multiply",
+        9,
+        [
+         "power",
+         "x",
+         3
+        ]
+       ],
+       [
+        "multiply",
+        7,
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       3,
+       "x"
+      ],
+      10
+     ],
+     "variable": "x"
+    },
+    {
+     "name": "s2",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "ref",
+        "s1"
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: differentiate 9*x^3 - 7*x^2 + 3*x + 10 by x",
+    "s2: solve @s1 = 0 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "known": []
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand, and no solution stated."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/72823975",
+  "license": "CC BY-SA 4.0",
+  "sha256": "a8b846d54da7204429ebe1e53ed7cf28613a0a694d24cc49cde778d68ae48318"
+ },
+ "converted": "by hand"
+}

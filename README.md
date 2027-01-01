@@ -5,10 +5,10 @@ from forum questions, mailing lists, and test files, writes them in one form, ru
 answers by mathematics rather than by comparing text.
 
 **This is 2027.1-draft.** It holds 55 problems that were picked by hand to try out the form and the checker, and results for
-two systems. They are a trial, not success rates, and they say nothing about how systems compare. A larger collection, drawn
+three systems. They are a trial, not success rates, and they say nothing about how systems compare. A larger collection, drawn
 at random, comes next.
 
-We also write two of the systems, Bela and Verin, and we repair what this survey finds in them. Every problem is public, so any
+We also write two of the systems, sympy-Bela and Verin, and we repair what this survey finds in them. Every problem is public, so any
 other system can use them in the same way. [RULES.md](RULES.md) says more about that, how answers are judged, and how to object.
 
 ## Run it
@@ -17,15 +17,16 @@ You need Python 3.11 or later, on macOS or Linux. The first run installs the sys
 
 ```sh
 python3 survey.py run bela               # every problem
-python3 survey.py run bela --only P0007  # one problem, or one topic
-python3 survey.py page                   # writes site/index.html
+python3 survey.py run bela --only 7      # one problem, or one topic
+python3 survey.py page                   # writes both pages in site/; installs nothing
 python3 survey.py check                  # checks the records, the checker, and the stored results
 ```
 
 | System | Adapter | Results in this draft |
 |---|---|---|
-| Bela 0.1.8 | `run bela` | yes |
-| Verin, commit b5702186f | `run verin --python PATH`, with a package you built | yes, from a debug build, so its times aren't shown |
+| sympy-Bela 0.1.8 | `run bela` | yes |
+| Mathematica 15.0.0 | `run mathematica`, with your own Mathematica or Wolfram Engine | yes |
+| Verin, commit b5702186f | `run verin --python PATH`, with a package you built | yes, from a debug build |
 | SymPy 1.14.0 | `run sympy` | not yet |
 
 ## What is where
@@ -33,11 +34,11 @@ python3 survey.py check                  # checks the records, the checker, and 
 | Folder | Contents |
 |---|---|
 | `problems/` | one JSON file per problem, by topic |
-| `schema/` | the form of a record, and what topics and difficulties mean |
-| `checker/` | the expression trees, their numeric values, and the verdicts |
+| `schema/` | the form of a record, and what topics, origins, and difficulties mean |
+| `checker/` | the expression trees, their numeric values, and the judgment of answers |
 | `systems/` | one adapter per system, with its exact version |
-| `results/` | one file per edition, system, and version: every answer, verdict, and reason |
-| `site/` | the result page; open `site/index.html` in a browser |
+| `results/` | one file per edition, system, and version: every answer, with what we found and why |
+| `site/` | two pages: `index.html` shows the progress, `results.html` every answer. They are also [on the web](https://sharom-labs.github.io/Computer-Algebra-Survey/) |
 | `tests/` | what `survey.py check` does; for example, it spoils right answers, and the checker has to refuse them |
 
 ## A record
@@ -50,9 +51,11 @@ python3 survey.py check                  # checks the records, the checker, and 
 
 - One reader converted and labeled the problems. Some fit two topics; a definite integral that is a Laplace transform is an example.
 - Who asked is almost never stated: it is unknown for 54 of the 55 problems.
-- No problem here belongs to special functions, and only one to exact numbers.
+- Only 10 of the 27 topics have a problem so far.
 - Completeness is checked only where the full set of solutions is known.
 
 ## License
 
 The code is under the [MIT License](LICENSE). The problem records and results are under [CC BY-SA 4.0](problems/LICENSE.md). The originals that the records link to keep their own licenses.
+
+Many problems come from questions by users of Stack Exchange, credited at the links.

@@ -1,0 +1,168 @@
+{
+ "id": 49,
+ "name": "fricas-limit-e",
+ "title": "A limit of self-powers",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limit at infinity",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "chosen",
+ "wanted": "e.",
+ "text": "limit of (x + 1)^(x + 1)/x^x - x^x/(x - 1)^(x - 1) for x -> oo",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "subtract",
+   [
+    "divide",
+    [
+     "power",
+     [
+      "add",
+      "x",
+      1
+     ],
+     [
+      "add",
+      "x",
+      1
+     ]
+    ],
+    [
+     "power",
+     "x",
+     "x"
+    ]
+   ],
+   [
+    "divide",
+    [
+     "power",
+     "x",
+     "x"
+    ],
+    [
+     "power",
+     [
+      "subtract",
+      "x",
+      1
+     ],
+     [
+      "subtract",
+      "x",
+      1
+     ]
+    ]
+   ]
+  ],
+  "variable": "x",
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "subtract",
+      [
+       "divide",
+       [
+        "power",
+        [
+         "add",
+         "x",
+         1
+        ],
+        [
+         "add",
+         "x",
+         1
+        ]
+       ],
+       [
+        "power",
+        "x",
+        "x"
+       ]
+      ],
+      [
+       "divide",
+       [
+        "power",
+        "x",
+        "x"
+       ],
+       [
+        "power",
+        [
+         "subtract",
+         "x",
+         1
+        ],
+        [
+         "subtract",
+         "x",
+         1
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of (x + 1)^(x + 1)/x^x - x^x/(x - 1)^(x - 1) for x -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "e"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand, and compared with numbers."
+ },
+ "source": {
+  "written_for": "FriCAS",
+  "site": "FriCAS test files",
+  "url": "https://github.com/fricas/fricas/blob/f6c146ab9517fd88a3ebe49c1e996616aee61c61/src/input/limit.input",
+  "license": "BSD-3-Clause",
+  "sha256": "ba51a778758f016ea26c05affa870523cadcdf691dae39e7aa9224e760aeb5ea"
+ },
+ "converted": "by hand"
+}

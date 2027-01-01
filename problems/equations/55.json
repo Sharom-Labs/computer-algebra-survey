@@ -1,0 +1,130 @@
+{
+ "id": 55,
+ "name": "fricas-two-roots",
+ "title": "A sum of roots that is never -1",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "roots",
+ "difficulties": [
+  "trap",
+  "no answer exists"
+ ],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "chosen",
+ "wanted": "No solution.",
+ "text": "solve sqrt(x + 1) + sqrt(x + 7) + 1 = 0 for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "sqrt",
+      [
+       "add",
+       "x",
+       1
+      ]
+     ],
+     [
+      "sqrt",
+      [
+       "add",
+       "x",
+       7
+      ]
+     ],
+     1
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "sqrt",
+         [
+          "add",
+          "x",
+          1
+         ]
+        ],
+        [
+         "sqrt",
+         [
+          "add",
+          "x",
+          7
+         ]
+        ],
+        1
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve sqrt(x + 1) + sqrt(x + 7) + 1 = 0 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "known": []
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand, and no solution stated."
+ },
+ "source": {
+  "written_for": "FriCAS",
+  "site": "FriCAS test files",
+  "url": "https://github.com/fricas/fricas/blob/f6c146ab9517fd88a3ebe49c1e996616aee61c61/src/input/solvetra.input",
+  "license": "BSD-3-Clause",
+  "sha256": "5bebf74bd58c5afb2bf608346ffa1c8d8b3fe574afa13632f82d525e27901557"
+ },
+ "converted": "by hand"
+}

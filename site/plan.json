@@ -1,0 +1,81 @@
+{
+ "updated": "2027-01-01",
+ "goal": 1000,
+ "milestones": [
+  [
+   "done",
+   "First draft",
+   "55 problems picked by hand, the checker, and the rules"
+  ],
+  [
+   "done",
+   "Finer results",
+   "separate answers for correct, complete, conditions, form, and stopping"
+  ],
+  [
+   "done",
+   "Mathematica",
+   "the outside system we compare with"
+  ],
+  [
+   "now",
+   "First 300 problems",
+   "drawn at random from real programs"
+  ],
+  [
+   "next",
+   "1,000 problems",
+   "all topics, as even as the material allows"
+  ],
+  [
+   "next",
+   "Seven existing test collections",
+   "each with its own rules"
+  ],
+  [
+   "next",
+   "Practical abilities",
+   "numerics, code generation, plotting, proofs, and stopping"
+  ],
+  [
+   "next",
+   "Facts about each system",
+   "license, price, source, and supported computers"
+  ],
+  [
+   "next",
+   "Edition 2027.1",
+   "problems and rules frozen"
+  ]
+ ],
+ "collections": [
+  [
+   "12000.org",
+   "integrals, ODEs, and PDEs, with the distribution of grades"
+  ],
+  [
+   "CASbench",
+   "many areas"
+  ],
+  [
+   "Wester's problems",
+   "many areas"
+  ],
+  [
+   "Classic polynomial systems",
+   "cyclic, katsura, and others"
+  ],
+  [
+   "SMT-LIB, real arithmetic",
+   "inequalities"
+  ],
+  [
+   "Big expressions",
+   "multiplying and factoring, after Fateman"
+  ],
+  [
+   "Fungrim",
+   "special functions"
+  ]
+ ]
+}

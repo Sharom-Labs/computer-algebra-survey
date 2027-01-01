@@ -1,0 +1,205 @@
+{
+ "id": 11,
+ "name": "sympy-decay-constant",
+ "title": "Decay constant from one measurement",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "exponential",
+ "difficulties": [
+  "clumsy",
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "alpha with exp(-alpha x^2) = 0.01 for x = 14.7296138519.",
+ "text": "solve exp(-alpha*14.7296138519^2) - 0.01 = 0 for alpha",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "exp",
+      [
+       "multiply",
+       [
+        "negate",
+        "alpha"
+       ],
+       [
+        "power",
+        [
+         "decimal",
+         "14.7296138519"
+        ],
+        2
+       ]
+      ]
+     ],
+     [
+      "decimal",
+      "0.01"
+     ]
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "alpha"
+  ]
+ },
+ "symbols": {
+  "alpha": {
+   "domain": "real"
+  },
+  "q": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "c": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "author",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "exp",
+         [
+          "multiply",
+          [
+           "negate",
+           "alpha"
+          ],
+          [
+           "power",
+           [
+            "decimal",
+            "14.7296138519"
+           ],
+           2
+          ]
+         ]
+        ],
+        [
+         "decimal",
+         "0.01"
+        ]
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "alpha"
+     ]
+    }
+   ],
+   "options": {
+    "decimals": "float"
+   },
+   "text": [
+    "s1: solve exp(-alpha*14.7296138519^2) - 0.01 = 0 for alpha"
+   ]
+  },
+  {
+   "name": "better",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "exp",
+        [
+         "multiply",
+         [
+          "negate",
+          "alpha"
+         ],
+         [
+          "power",
+          "q",
+          2
+         ]
+        ]
+       ],
+       "c"
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "alpha"
+     ]
+    }
+   ],
+   "check": {
+    "method": "solutions",
+    "known": [
+     {
+      "alpha": "-log(c)/q^2"
+     }
+    ]
+   },
+   "text": [
+    "s1: solve exp(-alpha*q^2) = c for alpha"
+   ]
+  }
+ ],
+ "approach": {
+  "author": "Puts a number with many digits into the exponent, where it can become a fraction with a huge denominator.",
+  "better": "Solve once with letters for the constants."
+ },
+ "check": {
+  "method": "solutions",
+  "known": [
+   {
+    "alpha": "-log(0.01)/14.7296138519^2"
+   }
+  ],
+  "tolerance": 1e-10
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand, and put into the equations."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/17087629",
+  "license": "CC BY-SA 3.0",
+  "sha256": "afc271d9919fc99331d47c7bd28c01bf9077223a0d434c41919892756763e6b3"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,91 @@
+{
+ "id": 6,
+ "name": "sympy-arsinh-of-sinh",
+ "title": "arsinh(sinh(x)) + 1 for complex x",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "inverse functions",
+ "difficulties": [
+  "conditions",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The author wants x + 1. That is false for complex x (x = 2i), so the input has to stay as it is.",
+ "text": "simplify arsinh(sinh(x))",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "arsinh",
+   [
+    "sinh",
+    "x"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1",
+  "arsinh": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "arsinh",
+      [
+       "sinh",
+       "x"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify arsinh(sinh(x))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "arsinh(sinh(x))",
+  "special": [
+   {
+    "x": "2*i"
+   },
+   {
+    "x": "3*i + 1"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand, and compared with numbers."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/48747783",
+  "license": "CC BY-SA 3.0",
+  "sha256": "a8e4486b9a1b552146df5c07ac6f1ad2e32a99a3b3b1fab488f58e38b80a556b"
+ },
+ "converted": "by hand"
+}
