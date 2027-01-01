@@ -19,8 +19,9 @@ there for the authors of every other system.
 - A problem comes from something a person wrote: a question, a message, a notebook, a script, a test, or a textbook.
   We write it down in the survey's own form and link to the original. We don't copy the original's text. Its license, if it
   states one, and a hash of the converted part are in the record.
-- Each problem has a permanent number, such as 2.3.17: area, topic, and problem. The last part is unique in the whole survey, is
-  never used for another problem, and is enough to find it. A problem that moves to another topic keeps it. `since` names its first edition. A problem that
+- Each problem has a number, such as 2.3.17: area, topic, and problem. The last part is unique in the whole survey, is never used
+  for another problem, and is enough to find it. The numbers of areas and topics may still move while an edition is a draft, and
+  become permanent when it is frozen; the last part never changes. `since` names its first edition. A problem that
   is withdrawn keeps its file, with `until` and the reason.
 - If the author's way makes the problem harder than it is, the record has that way and a better one. They are run and
   reported separately, because they measure different things: how much help a clumsy question gets, and what a system can do.
@@ -31,14 +32,19 @@ there for the authors of every other system.
 
 ## Running
 
-- Every way runs in a fresh process, with at most 60 seconds of processor time and 3.5 GB of memory. Starting a system isn't
+- Every way runs with at most 60 seconds of processor time and 3.5 GB of memory. Starting a system isn't
   counted. Waiting isn't counted either; only a run that takes more than 1,500 seconds on the clock is stopped.
+- Every way runs in a process of its own. A system whose start takes long may use one process for up to 25 ways, if its adapter
+  removes all definitions and clears the caches between them. Then a wrong answer, or none, is repeated in a process of its own,
+  and only that one is recorded. This is open to every system; now only Mathematica uses it.
 - A run that reaches a limit is repeated once, and only the second one is recorded.
 - We publish no times. Times will come only from a run made for that purpose, on a machine that does nothing else, with
   release builds of every system.
 - An adapter calls a system the way its documentation recommends, with the assumptions that the problem states. It may not
   contain anything that is made for a particular problem.
-- A result file names the edition and its hash, the system's exact version, the adapter's hash, the kind of machine, and the date.
+- A result file names the edition and its hash, the system's exact version, and the kind of machine; each answer names the adapter's
+  hash and the date. In a draft, answers from an older version of an adapter may stand. Before an edition is frozen, every
+  problem is run again with the final adapters.
 
 ## Judging
 

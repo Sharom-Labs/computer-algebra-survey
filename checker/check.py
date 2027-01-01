@@ -15,6 +15,7 @@ HARMLESS = ("guard", "root")
 EXCLUDED = ("outside the condition", "no branch")
 
 
+BASIC = ("computed", "equals", "antiderivative", "solutions", "region", "ode", "inverse", "eigenvalues", "truth", "no_limit", "no_closed_form")
 METHODS = {}  # further kinds of checks, see extend.py
 
 

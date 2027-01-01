@@ -1,5 +1,6 @@
 """The adapter for every package with SymPy's interface. An adapter.py imports what it needs first, then this file."""
 import sympy as S
+from sympy.core.function import AppliedUndef
 
 from expressions import parse
 
@@ -106,7 +107,7 @@ class SymPyInterface:
                "And": "and", "Or": "or", "Not": "not"}
         if name in rel:
             return [rel[name], *map(r, a)]
-        if name in self.functions:
+        if name in self.functions or isinstance(x, AppliedUndef):  # also the arbitrary functions of pdsolve
             return ["call", name, *map(r, a)]
         if name == "Piecewise":
             return ["piecewise", *(["list", r(p[0]), r(p[1])] for p in a)]
@@ -189,6 +190,14 @@ class SymPyInterface:
             return r, {"kind": "solutions", "cases": [{"solutions": [{u.name: self.read(v) for u, v in zip(unknowns, r)}], "complete": False}]}
         if op == "solve_ode":
             return self.ode(step, results, g)
+        if op == "solve_pde":
+            if len(step["equations"]) > 2 or len(step["functions"]) > 1:
+                raise NotImplementedError("pdsolve takes one equation for one function")
+            if "conditions" in step:
+                raise NotImplementedError("pdsolve takes no conditions")
+            u = self.functions[step["functions"][0]](*(self.symbols[v] for v in step["variables"]))
+            r = S.pdsolve(g("equations")[0], u)
+            return r, {"kind": "solutions", "cases": [{"solutions": [{step["functions"][0]: self.read(r.rhs)}], "complete": True}]}
         raise NotImplementedError(op)
 
     def solve(self, equations, unknowns, step):

@@ -36,7 +36,7 @@ dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margi
 <h1>{{name}}</h1>
 <p class="soft" id="edition"></p>
 <p><a href="index.html">Progress of the survey</a></p>
-<div class="notice" id="trial" hidden>This is a hand-picked trial of the form and the checker. The counts are <strong>not success rates</strong>, and they don't compare the systems.</div>
+<div class="notice" id="trial" hidden>This is a hand-picked trial of the form and the checker. The counts are <strong>not success rates</strong>: hand-picked problems can't show which system is better.</div>
 <p>Two of the systems, sympy-Bela and Verin, are written by the authors of this survey, who repair what it finds in them.</p>
 <h2>Topics</h2>
 <div class="filters"><label>Origin <select id="from"></select></label></div>
@@ -96,8 +96,8 @@ function grids() {
   let area = null;
   for (const [key, topic] of Object.entries(D.sections.topics)) {
     const rows = D.problems.filter(p => p.topic === key && (!from || p.origin === from));
-    if (topic.group !== area) body.append(el('tr', {}, el('th', {scope: 'colgroup', colspan: 2 + D.systems.length, class: 'area'}, area = topic.group)));
-    body.append(el('tr', {}, el('th', {scope: 'row', title: topic.meaning}, topic.title), el('td', {class: 'soft'}, number(rows.length)),
+    if (topic.group !== area) body.append(el('tr', {}, el('th', {scope: 'colgroup', colspan: 2 + D.systems.length, class: 'area'}, `${topic.number.split('.')[0]} ${area = topic.group}`)));
+    body.append(el('tr', {}, el('th', {scope: 'row', title: topic.meaning}, `${topic.number} ${topic.title}`), el('td', {class: 'soft'}, number(rows.length)),
       ...D.systems.map(s => rows.length ? cell(rows, s, plain, topic.title) : el('td', {class: 'soft'}, 'none yet'))));
   }
   $('topics').replaceChildren(head(['Topic', 'Problems']), body);
@@ -150,7 +150,7 @@ function choices(id, options) { $(id).append(el('option', {value: ''}, 'all'), .
 $('edition').textContent = `Edition ${D.edition}: ${number(D.problems.length)} problems from real questions, messages, and test files`;
 $('trial').hidden = !D.trial;
 $('hash').textContent = `Hash of the problems, schema, checker, and rules: ${D.hash}`;
-choices('topic', Object.entries(D.sections.topics).map(([k, v]) => [k, v.title]));
+choices('topic', Object.entries(D.sections.topics).map(([k, v]) => [k, `${v.number} ${v.title}`]));
 choices('difficulty', Object.keys(D.sections.difficulties).map(k => [k, k]));
 for (const id of ['origin', 'from']) choices(id, Object.entries(D.sections.origins).filter(([k]) => D.problems.some(p => p.origin === k)).map(([k, v]) => [k, v.title]));
 $('from').addEventListener('change', grids);

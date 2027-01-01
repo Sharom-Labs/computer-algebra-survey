@@ -4,6 +4,7 @@ The assumptions of a problem are given once, as $Assumptions, which Integrate, S
 If Solve returns unevaluated, or says that inverse functions may have lost solutions, it is asked again with Method -> Reduce,
 as its message recommends.
 """
+import itertools
 import json
 import os
 import re
@@ -13,6 +14,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 from convert import Names, Reader, write
@@ -80,12 +82,12 @@ class Job:
             parts.append(v + {"positive": " > 0", "negative": " < 0", "nonnegative": " >= 0", "nonzero": " != 0"}[sign])
         return " && ".join(parts)
 
-    def script(self):
+    def script(self, last="Exit[]"):
         lines = [HEADER, f"$Assumptions = {' && '.join([*self.facts.values(), *self.assume]) or 'True'};",
                  'WriteString["stdout", "@@{\\"version\\":\\"" <> ToString[NumberForm[$VersionNumber, {5, 1}]] <> "." <> ToString[$ReleaseNumber] <> "\\"}\\n"];']
         for s in self.steps:
             lines.append(f"result{s['name']} = survey$step[\"{s['name']}\", {self.call(s)}];")
-        return "\n".join([*lines, "Exit[]"])
+        return "\n".join([*lines, last])
 
     def call(self, s):
         """The call that the documentation recommends for this operation."""
@@ -110,14 +112,17 @@ class Job:
                  "determinant": "Det[{}]", "inverse": "Inverse[{}]", "eigenvalues": "Eigenvalues[{}]"}
         if op in plain:
             return plain[op].format(g["of"])
-        if op not in ("solve", "solve_numerically", "solve_ode"):
+        if op not in ("solve", "solve_numerically", "solve_ode", "solve_pde"):
             raise NotImplementedError(op)
         equations = [self.w(c) for c in s["equations"][1:]]
-        if op == "solve_ode":
+        if op in ("solve_ode", "solve_pde"):
+            equations += [self.w(c) for c in s.get("conditions", ["list"])[1:]]
+            variables = [self.names.there[v] for v in s.get("variables") or [s["variable"]]]
+            x = ", ".join(variables)
             for f, order, point, v in s.get("initial", []):
                 name = self.names.there[f]
                 equations.append(f"Equal[{f'Derivative[{order}][{name}]' if order else name}[{self.w(point)}], {self.w(v)}]")
-            return f"DSolve[{{{', '.join(equations)}}}, {{{', '.join(f'{self.names.there[f]}[{x}]' for f in s['functions'])}}}, {x}]"
+            return f"DSolve[{{{', '.join(equations)}}}, {{{', '.join(f'{self.names.there[f]}[{x}]' for f in s['functions'])}}}, {x if op == 'solve_ode' else f'{{{x}}}'}]"
         unknowns = s["unknowns"][1:]
         names = [self.names.there[u] for u in unknowns]
         if op == "solve_numerically":
@@ -146,7 +151,7 @@ class Job:
             for row in [tree] if op == "solve_numerically" else tree[1:]:
                 self.row(row, s["unknowns"][1:], case)
             return {"kind": "solutions", "cases": [case], "shown": shown}
-        if op == "solve_ode":
+        if op in ("solve_ode", "solve_pde"):
             if kind == "Solve":
                 return {"kind": "solutions", "cases": [{"solutions": [], "implicit": [r(tree[1])], "complete": True}], "shown": shown}
             if kind != "List":
@@ -199,7 +204,74 @@ def inequality(step):
     return any(e[0] != "eq" for e in step["equations"][1:])
 
 
+def record(out, work, steps, d):
+    """One line of the kernel -> the answer so far"""
+    if "version" in d:
+        out["version"] = d["version"]
+    elif "start" in d:
+        out["at_step"] = d["start"]
+    else:
+        claims = {"claims": [f"warning: {m.removeprefix('HoldForm[').removesuffix(']')}" for m in d["messages"]]} if d["messages"] else {}
+        out["steps"].append({"name": d["name"], **work.answer(steps[d["name"]], d), **claims, "seconds": d["milliseconds"] / 1000})
+
+
+def start(path, limit=None):
+    return subprocess.Popen([program(os.environ.get("SURVEY_PROGRAM")), "-noprompt", "-noinit", *(["-script", str(path)] if path else [])], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL if path else subprocess.PIPE,
+                            text=True, errors="replace", preexec_fn=(lambda: resource.setrlimit(resource.RLIMIT_CPU, (limit, limit + 1))) if limit else None)
+
+
+def patiently(path, limit=None):
+    """Starts a kernel and returns it with its first line of ours. The license allows only a few kernels at a time: one that ends
+    before its first line never started, which says nothing about a problem, so we wait and try again."""
+    for _ in range(60):
+        kernel = start(path, limit)
+        if not path:
+            kernel.stdin.write('WriteString["stdout", "\\n@@ready\\n"];\n')
+            kernel.stdin.flush()
+        for line in kernel.stdout:
+            if line.startswith("@@"):
+                return kernel, line
+        kernel.wait()
+        time.sleep(20)
+    sys.exit("the kernel didn't start")
+
+
+def series():
+    """One kernel for several jobs, one per line of input. survey.py watches the limits of each. Between two jobs, every symbol
+    that isn't the system's own is removed, and the caches are cleared."""
+    with tempfile.TemporaryDirectory() as folder:
+        (kernel, _), path = patiently(None), Path(folder) / "job.wl"
+        say = lambda text: (kernel.stdin.write(text + "\n"), kernel.stdin.flush())
+        print(json.dumps({"steps": []}), flush=True)
+        for line in sys.stdin:
+            out = {"steps": []}
+            work = Job(json.loads(line))
+            try:
+                path.write_text(work.script(last='WriteString["stdout", "\\n@@ready\\n"];'))
+            except NotImplementedError as error:
+                out["steps"].append({"name": work.steps[-1]["name"], "kind": "none", "why": f"not offered: {error}", "seconds": 0})
+                print(json.dumps(out), flush=True)
+                continue
+            say('Quiet[Unprotect["Global`*"]; ClearAll["Global`*"]; Remove["Global`*"]]; ClearSystemCache[]; $Assumptions = True;')
+            say(f'Get["{path}"];')
+            steps = {s["name"]: s for s in work.steps}
+            for answer in kernel.stdout:
+                if answer.startswith("@@ready"):
+                    break
+                if answer.startswith("@@"):
+                    record(out, work, steps, json.loads(answer[2:]))
+                    if len(out["steps"]) < len(work.steps):
+                        print(json.dumps({"at_step": "", **out}), flush=True)
+            else:
+                sys.exit(f"the kernel stopped with exit {kernel.wait()}")
+            out.pop("at_step", None)
+            print(json.dumps(out), flush=True)
+        say("Exit[]")
+
+
 def main():
+    if sys.argv[1:] == ["series"]:
+        return series()
     job = json.load(sys.stdin)
     work, out = Job(job), {"steps": []}
     limit = job["cpu_seconds"] + START_SECONDS
@@ -213,20 +285,12 @@ def main():
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "job.wl"
         path.write_text(script)
-        kernel = subprocess.Popen([program(os.environ.get("SURVEY_PROGRAM")), "-noprompt", "-noinit", "-script", str(path)], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL,
-                                  text=True, errors="replace", preexec_fn=lambda: resource.setrlimit(resource.RLIMIT_CPU, (limit, limit + 1)))
-        for line in kernel.stdout:
-            if not line.startswith("@@"):
-                continue
-            d = json.loads(line[2:])
-            if "version" in d:
-                out["version"] = d["version"]
-            elif "start" in d:
-                out["at_step"] = d["start"]
-                show()
-            else:
-                out["steps"].append({"name": d["name"], **work.answer(steps[d["name"]], d), **({"claims": [f"warning: {m.removeprefix('HoldForm[').removesuffix(']')}" for m in d["messages"]]} if d["messages"] else {}),
-                                     "seconds": d["milliseconds"] / 1000})
+        kernel, first = patiently(path, limit)
+        for line in itertools.chain([first], kernel.stdout):
+            if line.startswith("@@"):
+                record(out, work, steps, json.loads(line[2:]))
+                if "at_step" in out:
+                    show()
         code = kernel.wait()
     if len(out["steps"]) == len(work.steps):
         out.pop("at_step", None)

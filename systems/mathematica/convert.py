@@ -98,6 +98,8 @@ class Reader:
         if isinstance(head, list):
             if isinstance(head[0], list) and head[0][0] == "Derivative" and len(head[0]) == 2 and head[1] in self.names.back and len(a) == 1 and isinstance(a[0], str):
                 return ["derivative", ["call", self.names.back[head[1]], r(a[0])], r(a[0]), head[0][1]]
+            if head[0] in ("C", "K") and len(head) == 2:  # C[1][x - t]: an arbitrary function
+                return ["call", f"F{head[1]}", *map(r, a)]
             return ["opaque", "applied", *map(r, a)]
         if head in self.names.back:
             return ["call", self.names.back[head], *map(r, a)]

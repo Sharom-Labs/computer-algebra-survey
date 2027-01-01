@@ -5,7 +5,8 @@ from collections import Counter
 
 import jsonschema
 
-from check import findings, put, tree
+import extend  # noqa: F401  (more kinds of checks)
+from check import BASIC, METHODS, findings, put, tree
 from evaluate import symbols
 from expressions import heads, parse, show
 from mathematica_conversion import offline
@@ -98,6 +99,7 @@ def spoil_form(a):
 def main():
     schema = jsonschema.Draft202012Validator(json.loads((ROOT / "schema/problem.schema.json").read_text()))
     sections = json.loads((ROOT / "schema/sections.json").read_text())
+    operations = json.loads((ROOT / "schema/operations.json").read_text())
     everything, faults = problems(), offline()
     for p in everything:
         faults += [f"{p['id']}: {e.message[:200]}" for e in schema.iter_errors(p)]
@@ -108,7 +110,11 @@ def main():
             faults.append(f"{p['id']}: origin or topics don't fit together")
         if ("clumsy" in p["difficulties"]) != bool(p["approach"]):
             faults.append(f"{p['id']}: clumsy without a better way, or the reverse")
+        if p["check"]["method"] not in (*BASIC, *METHODS):
+            faults.append(f"{p['id']}: no check {p['check']['method']}")
         for step in [p["problem"], *(s for w in p["ways"] for s in w["steps"])]:
+            if step["operation"] not in operations:
+                faults.append(f"{p['id']}: no operation {step['operation']}")
             for key in FORMULAS:
                 if key in step and (parse(show(step[key]), p["functions"]) != step[key] or "opaque" in heads(step[key])):
                     faults.append(f"{p['id']}: {key} can't be written and read back")

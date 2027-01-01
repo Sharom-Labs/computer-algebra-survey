@@ -1,0 +1,21 @@
+{
+ "solve": "Solutions of equations, or the region of inequalities, for `unknowns`",
+ "solve_ode": "Functions of one `variable` that satisfy the equations, and the start values in `initial` or the `conditions`",
+ "solve_pde": "Functions of several `variables` that satisfy the equations and the `conditions`; without conditions, the general solution",
+ "solve_numerically": "One numeric solution near `start`",
+ "integrate": "Antiderivative, or the integral between `from` and `to`",
+ "limit": "Limit at `to`, from one `side` or both",
+ "sum": "Sum between `from` and `to`",
+ "series": "Taylor polynomial at `at`; `order` is the first power left out",
+ "simplify": "An equal expression in a shorter form",
+ "expand": "Products multiplied out",
+ "factor": "A product",
+ "trigsimp": "Shorter, for trigonometric functions",
+ "differentiate": "Derivative of the given `order`",
+ "substitute": "Put in the values of `replace`",
+ "compute": "The value of an expression or matrix, done as far as possible",
+ "decide": "Is the `claim` always true under the assumptions?",
+ "determinant": "Determinant",
+ "inverse": "Inverse matrix",
+ "eigenvalues": "Eigenvalues, each as often as it occurs"
+}

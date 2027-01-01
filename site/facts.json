@@ -1,0 +1,370 @@
+{
+ "read": "2027-01-01",
+ "columns": [
+  "License",
+  "Price",
+  "Source",
+  "Runs on",
+  "Used from",
+  "Without internet",
+  "In a browser"
+ ],
+ "systems": {
+  "Mathematica": [
+   {
+    "text": "commercial"
+   },
+   {
+    "text": "paid; prices not shown on the pages we read",
+    "link": "https://www.wolfram.com/mathematica/pricing/"
+   },
+   {
+    "text": "closed"
+   },
+   {
+    "text": "Windows 10 and 11, macOS 13.5 to 27, Linux x86-64",
+    "link": "https://www.wolfram.com/mathematica/system-requirements/"
+   },
+   {
+    "text": "its own language, C, C++, Java, .NET, Python, R, Julia, and others",
+    "link": "https://reference.wolfram.com/language/guide/ExternalLanguageInterfaces.html"
+   },
+   null,
+   {
+    "text": "yes, in Wolfram's cloud",
+    "link": "https://www.wolfram.com/mathematica/pricing/home-hobby/"
+   }
+  ],
+  "sympy-Bela": [
+   {
+    "text": "MIT, Apache 2.0, or BSD 3-Clause",
+    "link": "https://pypi.org/project/sympy-bela/"
+   },
+   {
+    "text": "free"
+   },
+   {
+    "text": "open",
+    "link": "https://github.com/Sharom-Labs/Bela"
+   },
+   {
+    "text": "Windows x86-64, macOS 11 or later, Linux x86-64 and ARM",
+    "link": "https://pypi.org/project/sympy-bela/"
+   },
+   {
+    "text": "Python 3.11 or later",
+    "link": "https://pypi.org/project/sympy-bela/"
+   },
+   {
+    "text": "yes"
+   },
+   null
+  ],
+  "Verin": [
+   {
+    "text": "MIT, Apache 2.0, or BSD 3-Clause",
+    "link": "https://github.com/Sharom-Labs/Verin"
+   },
+   {
+    "text": "free"
+   },
+   {
+    "text": "open",
+    "link": "https://github.com/Sharom-Labs/Verin"
+   },
+   {
+    "text": "no release yet; built from source"
+   },
+   {
+    "text": "Python, Rust"
+   },
+   {
+    "text": "yes"
+   },
+   null
+  ],
+  "SymPy": [
+   {
+    "text": "BSD",
+    "link": "https://www.sympy.org/en/index.html"
+   },
+   {
+    "text": "free",
+    "link": "https://www.sympy.org/en/index.html"
+   },
+   {
+    "text": "open",
+    "link": "https://github.com/sympy/sympy"
+   },
+   {
+    "text": "wherever Python runs",
+    "link": "https://docs.sympy.org/latest/install.html"
+   },
+   {
+    "text": "Python 3.9 or later",
+    "link": "https://pypi.org/project/sympy/"
+   },
+   {
+    "text": "yes"
+   },
+   {
+    "text": "yes",
+    "link": "https://live.sympy.org/"
+   }
+  ],
+  "Maple": [
+   {
+    "text": "commercial"
+   },
+   {
+    "text": "paid; prices not shown on the pages we read",
+    "link": "https://www.maplesoft.com/pricing/"
+   },
+   {
+    "text": "closed"
+   },
+   {
+    "text": "Windows x64, macOS 14 to 26, Linux x64",
+    "link": "https://www.maplesoft.com/products/maple/system_requirements.aspx"
+   },
+   {
+    "text": "its own language, C, Java, Visual Basic, Python",
+    "link": "https://www.maplesoft.com/support/help/Maple/view.aspx?path=OpenMaple"
+   },
+   null,
+   null
+  ],
+  "MATLAB with Symbolic Math Toolbox": [
+   {
+    "text": "commercial"
+   },
+   {
+    "text": "paid; MATLAB alone is USD 940 a year for one person, the toolbox's price isn't shown",
+    "link": "https://www.mathworks.com/pricing-licensing.html"
+   },
+   {
+    "text": "closed"
+   },
+   {
+    "text": "Windows 10 and 11, macOS 15 to 27 on Apple chips, Linux x86-64",
+    "link": "https://www.mathworks.com/support/requirements/matlab-system-requirements.html"
+   },
+   {
+    "text": "its own language"
+   },
+   null,
+   {
+    "text": "MATLAB yes; the toolbox wasn't checked",
+    "link": "https://www.mathworks.com/products/matlab-online.html"
+   }
+  ],
+  "Maxima": [
+   {
+    "text": "GPL",
+    "link": "https://maxima.sourceforge.io/"
+   },
+   {
+    "text": "free",
+    "link": "https://maxima.sourceforge.io/"
+   },
+   {
+    "text": "open",
+    "link": "https://maxima.sourceforge.io/"
+   },
+   {
+    "text": "Windows, macOS, Linux",
+    "link": "https://maxima.sourceforge.io/"
+   },
+   {
+    "text": "its own language"
+   },
+   null,
+   {
+    "text": "yes",
+    "link": "https://maxima-on-wasm.pages.dev/"
+   }
+  ],
+  "SageMath": [
+   {
+    "text": "GPL",
+    "link": "https://www.sagemath.org/"
+   },
+   {
+    "text": "free",
+    "link": "https://www.sagemath.org/"
+   },
+   {
+    "text": "open",
+    "link": "https://www.sagemath.org/"
+   },
+   {
+    "text": "macOS, Linux; Windows through its Linux subsystem",
+    "link": "https://doc.sagemath.org/html/en/installation/index.html"
+   },
+   {
+    "text": "Python",
+    "link": "https://doc.sagemath.org/html/en/faq/faq-general.html"
+   },
+   null,
+   {
+    "text": "yes, on a server",
+    "link": "https://sagecell.sagemath.org/"
+   }
+  ],
+  "FriCAS": [
+   {
+    "text": "modified BSD",
+    "link": "https://fricas.github.io/"
+   },
+   {
+    "text": "free",
+    "link": "https://fricas.github.io/"
+   },
+   {
+    "text": "open",
+    "link": "https://fricas.github.io/"
+   },
+   {
+    "text": "Windows without graphics, macOS, Linux x86-64",
+    "link": "https://fricas.github.io/install.html"
+   },
+   {
+    "text": "its own languages",
+    "link": "https://fricas.github.io/features.html"
+   },
+   null,
+   null
+  ],
+  "REDUCE": [
+   {
+    "text": "modified BSD",
+    "link": "https://reduce-algebra.sourceforge.io/license.html"
+   },
+   {
+    "text": "free",
+    "link": "https://reduce-algebra.sourceforge.io/obtaining.html"
+   },
+   {
+    "text": "open",
+    "link": "https://reduce-algebra.sourceforge.io/"
+   },
+   {
+    "text": "Windows, macOS, Linux x86-64",
+    "link": "https://reduce-algebra.sourceforge.io/obtaining.html"
+   },
+   {
+    "text": "its own language"
+   },
+   null,
+   null
+  ],
+  "Giac/Xcas": [
+   {
+    "text": "GPL 3; other terms on request",
+    "link": "https://www-fourier.univ-grenoble-alpes.fr/~parisse/giac.html"
+   },
+   {
+    "text": "free",
+    "link": "https://www-fourier.univ-grenoble-alpes.fr/~parisse/giac.html"
+   },
+   {
+    "text": "open",
+    "link": "https://www-fourier.univ-grenoble-alpes.fr/~parisse/giac.html"
+   },
+   {
+    "text": "Windows, macOS, Linux",
+    "link": "https://www-fourier.univ-grenoble-alpes.fr/~parisse/giac.html"
+   },
+   {
+    "text": "its own language, C++, Python, Java, JavaScript",
+    "link": "https://www-fourier.univ-grenoble-alpes.fr/~parisse/giac.html"
+   },
+   null,
+   {
+    "text": "yes",
+    "link": "https://www-fourier.univ-grenoble-alpes.fr/~parisse/giac.html"
+   }
+  ],
+  "Symbolics.jl": [
+   {
+    "text": "MIT",
+    "link": "https://github.com/JuliaSymbolics/Symbolics.jl/blob/master/LICENSE.md"
+   },
+   {
+    "text": "free"
+   },
+   {
+    "text": "open",
+    "link": "https://github.com/JuliaSymbolics/Symbolics.jl"
+   },
+   {
+    "text": "Windows, macOS, Linux, as Julia does",
+    "link": "https://julialang.org/downloads/support/"
+   },
+   {
+    "text": "Julia",
+    "link": "https://symbolics.juliasymbolics.org/stable/"
+   },
+   null,
+   null
+  ]
+ },
+ "api": {
+  "columns": [
+   "Mathematica",
+   "SymPy and sympy-Bela"
+  ],
+  "rows": [
+   [
+    "Functions for solving",
+    [
+     "18",
+     "21"
+    ]
+   ],
+   [
+    "of these, enough for 90% of the uses",
+    [
+     "7",
+     "5"
+    ]
+   ],
+   [
+    "Questions that use two or more of them",
+    [
+     "8.6%",
+     "7.3%"
+    ]
+   ],
+   [
+    "Functions for simplifying and rewriting",
+    [
+     "26",
+     "32"
+    ]
+   ],
+   [
+    "of these, enough for 90% of the uses",
+    [
+     "8",
+     "8"
+    ]
+   ],
+   [
+    "Questions that use two or more of them",
+    [
+     "14.1%",
+     "17.6%"
+    ]
+   ],
+   [
+    "Solving code that writes an equation with the wrong equals sign",
+    [
+     "64 of 7,666",
+     "11 of 1,585"
+    ]
+   ]
+  ],
+  "note": "Counted in questions on public forums: 8,617 on solving and 3,864 on simplifying for Mathematica, 1,337 and 705 for SymPy, whose functions sympy-Bela shares. We made the lists of functions by hand."
+ }
+}

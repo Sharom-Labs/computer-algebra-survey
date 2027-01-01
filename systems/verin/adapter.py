@@ -192,6 +192,9 @@ class Verin:
             system = self.conjunction(g("equations"))
             return self.solutions(system.solve(*(self.functions[f] for f in step["functions"]), **({"given": given} if given else {})),
                                   step["functions"], step["variable"])
+        if op == "solve_pde":
+            system = self.conjunction(g("equations") + (g("conditions") or []))
+            return self.solutions(system.solve(*(self.functions[f] for f in step["functions"])), step["functions"], step["variables"])
         raise NotImplementedError(op)
 
     def conjunction(self, conditions):

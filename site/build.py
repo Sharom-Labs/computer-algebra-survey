@@ -72,11 +72,13 @@ def progress_page(sections, records, stored):
             area = t["group"]
             inside = [p["id"] for p in records if sections["topics"][p["topic"]]["group"] == area]
             number = f"<td>{len(inside):,}</td>" if inside else '<td class="empty">none yet</td>'
-            topics += ("</tbody>" if topics else "") + f'<tbody class="sec"><tr class="area"><th scope="rowgroup"><button aria-expanded="true">{area}</button></th><td></td>' + "".join(f'<th>{escape(d["name"])}</th>' for d in stored) + "</tr>"
+            topics += ("</tbody>" if topics else "") + f'<tbody class="sec"><tr class="area"><th scope="rowgroup"><button aria-expanded="true">{t["number"].split(".")[0]} {area}</button></th><td></td>' + "".join(f'<th>{escape(d["name"])}</th>' for d in stored) + "</tr>"
             topics += f'<tr class="sub"><th scope="row">Subtotal</th>{number}' + "".join(cell(g, inside) for g in groups) + "</tr>"
+            if t["number"].startswith("0."):
+                topics += "".join(f'<tr class="topic"><th scope="row"><a href="#{k}">{text}</a></th><td class="empty">table</td>' + '<td class="empty">–</td>' * len(stored) + "</tr>" for k, text in (("facts", "Facts about each system"), ("functions", "How many functions there are to choose from")))
         ids = [p["id"] for p in records if p["topic"] == key]
         number = f"<td>{len(ids):,}</td>" if ids else '<td class="empty">none yet</td>'
-        name = f'<button aria-expanded="false" aria-controls="t-{key}">{t["title"]}</button>' if ids else t["title"]
+        name = f'<button aria-expanded="false" aria-controls="t-{key}">{t["number"]} {t["title"]}</button>' if ids else f'{t["number"]} {t["title"]}'
         topics += f'<tr class="topic"><th scope="row" title="{escape(t["meaning"])}">{name}</th>{number}' + "".join(cell(g, ids) for g in groups) + "</tr>"
         if ids:
             rows = "".join(f'<li><span class="what"><span class="dim">{numbers[i]}</span> <a href="results.html#{numbers[i]}">{escape(titles[i])}</a></span><span>' + "".join(f'<span class="v"><i class="{g[i]}"></i>{escape(d["name"])}: {names[g[i]].lower()}</span>' for d, g in zip(stored, groups) if i in g) + "</span></li>" for i in ids)
@@ -90,10 +92,20 @@ def progress_page(sections, records, stored):
         origins += f'<tr><th scope="row">{o["title"]} <span class="dim">{kinds}</span></th><td>{f"{sum(here.values()):,}" if here else "none yet"}</td></tr>'
     kinds = Counter(p["reference"]["kind"] for p in records)
     references = "".join(f'<tr><th scope="row">{text}</th><td>{kinds[k]:,}</td></tr>' for k, text in (("direct", "Checked with the problem itself"), ("derived", "Worked out, or found out where systems differed"), ("Mathematica", "Mathematica\'s answer, and no other system differs")))
+    facts = json.loads((ROOT / "site/facts.json").read_text())
+
+    def fact(c):
+        return '<td class="empty">–</td>' if c is None else f'<td>{link(c)}</td>'
+
+    def link(c):
+        return f'<a href="{escape(c["link"])}">{escape(c["text"])}</a>' if "link" in c else escape(c["text"])
+
+    table = "<thead><tr><th>System</th>" + "".join(f"<th>{c}</th>" for c in facts["columns"]) + "</tr></thead><tbody>" + "".join(f'<tr><th scope="row">{escape(k)}</th>{"".join(map(fact, v))}</tr>' for k, v in facts["systems"].items()) + "</tbody>"
+    api = "<thead><tr><th></th>" + "".join(f"<th>{c}</th>" for c in facts["api"]["columns"]) + "</tr></thead><tbody>" + "".join(f'<tr><th scope="row">{k}</th>{"".join(f"<td>{x}</td>" for x in v)}</tr>' for k, v in facts["api"]["rows"]) + "</tbody>"
     by_hand, real = sum(p["converted"] == "by hand" for p in records), sum(p["origin"] == "real-world" for p in records)
     figures = [(f"{total:,}", f"problems of the first {plan['goal']:,}"), (f"{len({p['topic'] for p in records})} of {len(sections['topics'])}", "topics with a problem"), (f"{real:,}", "from questions, messages, notebooks, and scripts"), (f"{total - real:,}", "from tests and textbooks")]
     fill("index.template.html", "index.html", chosen=f"{by_hand:,} problems were picked by hand to try out the method" + (f", and {total - by_hand:,} were drawn at random from collected programs" if total > by_hand else ""),
          figures="".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in figures), goal_text=f"{total:,} of {plan['goal']:,} problems", goal_width=f"{min(100, 100 * total / plan['goal']):.1f}",
          legend="".join(f'<span><i class="{k}"></i>{label}</span>' for k, label in LABELS), systems="".join(f'<th scope="col">{escape(d["name"])} <span class="dim">{escape(d["version"])}</span></th>' for d in stored),
-         topics=topics, fields=fields, references=references, origins=origins, milestones="".join(f'<li><span class="s-{s}">{STATES[s]}</span><span>{escape(a)}<small>{escape(b)}</small></span></li>' for s, a, b in plan["milestones"]),
+         topics=topics, fields=fields, facts=table, facts_read=facts["read"], api=api, api_note=facts["api"]["note"], references=references, origins=origins, milestones="".join(f'<li><span class="s-{s}">{STATES[s]}</span><span>{escape(a)}<small>{escape(b)}</small></span></li>' for s, a, b in plan["milestones"]),
          collections="".join(f'<li style="grid-template-columns:1fr"><span>{escape(a)}<small>{escape(b)}</small></span></li>' for a, b in plan["collections"]), updated=plan["updated"])

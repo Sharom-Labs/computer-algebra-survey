@@ -32,7 +32,7 @@
  ],
  "properties": {
   "id": {
-   "description": "Permanent, never used again for another problem, and enough to find it. People see area.topic.id, such as 2.3.17; area and topic numbers are in sections.json.",
+   "description": "The last part of the number that people see, area.topic.id, such as 2.3.17. Never changed, never used again for another problem, and enough to find it. The numbers of areas and topics are in sections.json; they become permanent when an edition is frozen.",
    "type": "integer",
    "minimum": 1
   },
@@ -427,26 +427,9 @@
      "type": "string"
     },
     "operation": {
-     "enum": [
-      "solve",
-      "solve_ode",
-      "solve_numerically",
-      "integrate",
-      "limit",
-      "sum",
-      "series",
-      "simplify",
-      "expand",
-      "factor",
-      "trigsimp",
-      "differentiate",
-      "substitute",
-      "compute",
-      "decide",
-      "determinant",
-      "inverse",
-      "eigenvalues"
-     ]
+     "description": "One of schema/operations.json.",
+     "type": "string",
+     "pattern": "^[a-z_]+$"
     }
    }
   },
@@ -457,19 +440,9 @@
    ],
    "properties": {
     "method": {
-     "enum": [
-      "computed",
-      "equals",
-      "antiderivative",
-      "solutions",
-      "region",
-      "ode",
-      "inverse",
-      "eigenvalues",
-      "truth",
-      "no_limit",
-      "no_closed_form"
-     ]
+     "description": "One of the methods of checker/check.py and checker/kinds/.",
+     "type": "string",
+     "pattern": "^[a-z_]+$"
     }
    }
   }

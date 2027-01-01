@@ -11,11 +11,13 @@
     python3 survey.py hash                 the hash over problems, schema, checker, and rules
 """
 import argparse
+import atexit
 import datetime
 import hashlib
 import json
 import os
 import platform
+import select
 import signal
 import subprocess
 import sys
@@ -26,6 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 ENVIRONMENTS = ROOT / ".environments"
+IN_PART = ("right", "as asked", "partly answered", "results missing", "condition dropped", "not simplified")
 CPU_SECONDS, WALL_SECONDS, MEMORY_KB = 60, 1500, 3_500_000
 SURVEY = json.loads((ROOT / "survey.json").read_text())
 EDITION = SURVEY["edition"] + ("-draft" if SURVEY["status"] == "draft" else "")
@@ -123,6 +126,74 @@ def run_job(system, python, args, home, job):
     return last, private
 
 
+class Series:
+    """For a system whose start takes long: one process for up to `size` jobs, one after the other. The adapter clears everything
+    between them. The limits hold for each job by itself, and a process that reaches one is ended."""
+
+    def __init__(self, system, args, home, size):
+        self.system, self.args, self.home, self.size, self.child, self.left = system, args, home, size, None, 0
+
+    def start(self):
+        self.end()
+        env = {"PATH": "/usr/bin:/bin", "HOME": self.home, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONIOENCODING": "utf-8", "PYTHONPATH": str(ROOT / "checker"), **({"SURVEY_PROGRAM": self.args.program} if self.args.program else {})}
+        self.child = subprocess.Popen(["nice", "-n", "10", sys.executable, str(ROOT / "systems" / self.system / "adapter.py"), "series"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, env=env, start_new_session=True)
+        self.left = self.size
+        self.read(1800, None)  # ready
+
+    def end(self):
+        if self.child and self.child.poll() is None:
+            os.killpg(self.child.pid, signal.SIGKILL)  # only the group that we started
+            self.child.wait()
+        self.child = None
+
+    def used(self):
+        """(processor seconds, KB, whether it is paused from outside) of the group now"""
+        seconds = memory = 0
+        paused = False
+        for x in subprocess.run(["ps", "-Ao", "pgid=,rss=,time=,state="], capture_output=True, text=True).stdout.splitlines():
+            group, kb, clock, state = x.split()
+            if group == str(self.child.pid):
+                parts = [float(v) for v in clock.replace("-", ":").split(":")]
+                seconds, memory = seconds + sum(v * 60**k for k, v in enumerate(parts[::-1])), memory + int(kb)
+                paused |= state.startswith("T")
+        return seconds, memory, paused
+
+    def read(self, wall, processor):
+        """The next complete answer, or the reason why there is none."""
+        last, started, before, peak = {"steps": []}, time.monotonic(), self.used()[0], 0
+        text = b""
+        while True:
+            while select.select([self.child.stdout], [], [], 0)[0] and (new := os.read(self.child.stdout.fileno(), 1 << 20)):
+                text += new
+            while b"\n" in text:
+                line, text = text.split(b"\n", 1)
+                last = json.loads(line)
+                if "at_step" not in last:
+                    return last, peak
+            if self.child.poll() is not None:
+                return {**last, "stopped": f"crash, exit {self.child.returncode}", "slow": False}, peak
+            tick = time.monotonic()
+            time.sleep(0.05)
+            seconds, memory, paused = self.used()
+            if paused:  # that time doesn't count
+                started += time.monotonic() - tick
+            peak = max(peak, memory)
+            why = f"{CPU_SECONDS} s of processor time" if processor and seconds - before > processor else "too much memory" if memory > MEMORY_KB else "too slow (wall time)" if time.monotonic() - started > wall else None
+            if why:
+                self.end()
+                return {**last, "stopped": why, "slow": True}, peak
+
+    def run(self, job):
+        if not self.child or self.child.poll() is not None or self.left <= 0:
+            self.start()
+        self.left -= 1
+        started = time.monotonic()
+        self.child.stdin.write(json.dumps(job).encode() + b"\n")
+        self.child.stdin.flush()
+        last, peak = self.read(WALL_SECONDS, CPU_SECONDS)
+        return last, {"seconds": [s.pop("seconds", None) for s in last["steps"]], "peak_megabytes": peak // 1024, "wall_seconds": round(time.monotonic() - started, 1)}
+
+
 def shown(raw):
     """The last answer as one line of text."""
     from expressions import show
@@ -174,34 +245,39 @@ def run(args):
         sys.exit(f"{info['name']} can't be installed by itself. {info['how']}")
     machine = f"{platform.system()} {platform.machine()}"
     path = RESULTS / f"{args.system}-{info['version']}.json"
-    adapter = files_hash([*ROOT.glob("systems/shared/*.py"), *(p for p in (ROOT / "systems" / args.system).glob("*") if p.is_file())])
+    adapter = files_hash([*ROOT.glob("systems/shared/*.py"), *(p for p in (ROOT / "systems" / args.system).glob("*") if p.is_file())])[:16]
     head = {"survey": SURVEY["name"], "edition": EDITION, "edition_hash": edition_hash(), "trial": SURVEY["trial"], "system": args.system, "name": info["name"], "version": info["version"], "build": info["build"],
-            "adapter_hash": adapter, "machine": machine, "limits": {"processor_seconds": CPU_SECONDS, "megabytes": MEMORY_KB // 1000}}
+            "machine": machine, "limits": {"processor_seconds": CPU_SECONDS, "megabytes": MEMORY_KB // 1000}}
     rows = {}
     if path.exists() and not args.again:
         old = json.loads(path.read_text())
-        if (old["adapter_hash"], old["machine"]) == (adapter, machine):
-            rows = {(r["id"], r["way"]): r for r in old["results"]}
+        if old["machine"] == machine:
+            rows = {(r["id"], r["way"]): r for r in old["results"] if not args.changed or r["adapter"] == adapter}
         elif args.only:
-            sys.exit("The adapter or the machine changed since the stored run: run every problem, without --only.")
+            sys.exit("The machine changed since the stored run: run every problem, without --only.")
     current = {(p["id"], w["name"]): (p, w, job_for(p, w)) for p in problems() for w in p["ways"]}
     rows = {k: r for k, r in rows.items() if k in current and r["job"] == job_hash(current[k][2])}
     (ROOT / ".log").mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as folder, open(ROOT / ".log" / f"{args.system}.jsonl", "a") as log:
         home = str(Path.home()) if "program" in info else folder  # a licensed program looks for its license at home
+        series = Series(args.system, args, home, info["series"]) if info.get("series") else None
+        if series:
+            atexit.register(series.end)
         for key, (p, w, job) in sorted(current.items()):
             if key in rows and not (args.only and args.again) or args.only and args.only.split(".")[-1] not in (str(p["id"]), p["name"], p["topic"]):
                 continue
-            raw, private = run_job(args.system, python, args, home, job)
+            raw, private = series.run(job) if series else run_job(args.system, python, args, home, job)
             log.write(json.dumps({"id": key[0], "way": key[1], **private}) + "\n")
-            if raw.get("slow"):  # once more, alone, before it is recorded
+            if "stopped" in raw or series and report(p, w, raw)["summary"] not in IN_PART:  # once more, in a process of its own, before it is recorded
+                if series:
+                    series.end()
                 raw, private = run_job(args.system, python, args, home, job)
                 log.write(json.dumps({"id": key[0], "way": key[1], "repeated": True, **private}) + "\n")
             log.flush()
             if raw.pop("version", info["version"]) != info["version"]:
                 sys.exit(f"This is another version than system.json says ({info['version']}).")
             v = report(p, w, raw)
-            rows[key] = {"id": key[0], "number": number(p), "way": key[1], **v, "answer": shown(raw), "date": datetime.date.today().isoformat(), "job": job_hash(job), "raw": raw}
+            rows[key] = {"id": key[0], "number": number(p), "way": key[1], **v, "answer": shown(raw), "date": datetime.date.today().isoformat(), "job": job_hash(job), "adapter": adapter, "raw": raw}
             print(line(p, w, rows[key]), flush=True)
             write(path, {**head, "results": [rows[k] for k in sorted(rows)]})
 
@@ -234,6 +310,7 @@ def main():
     r.add_argument("--python", help="an interpreter that already has the system")
     r.add_argument("--program", help="a program to use instead of the one that is found")
     r.add_argument("--again", action="store_true", help="also repeat what is stored; otherwise only new and changed problems run")
+    r.add_argument("--changed", action="store_true", help="also repeat what an older version of the adapter answered")
     r.add_argument("--library", help="a folder to add to its module path")
     d = commands.add_parser("draft", help="try records that have no id yet, with the answers beside them")
     d.add_argument("paths", nargs="+")
