@@ -525,6 +525,32 @@ def in_interval(domain, t):
     return (t > low or (t == low and not open_low)) and (t < high or (t == high and not open_high))
 
 
+def independent(row, names, variable, constants, env):
+    """In how many independent directions the constants change the functions: the rank of the derivatives by the constants, at several
+    places. C1*exp(x) + C2*exp(x) has two letters, but only one direction."""
+    places, h, table, rank = [env[variable] * (1 + mp.mpf(k) / 11) for k in range(3 * len(constants) + 2)], mp.mpf(10) ** -12, [], 0
+    for c in constants:
+        line = []
+        for f in names:
+            for s in places:
+                try:
+                    up, down = (value(row[f], {**env, variable: s, c: env[c] + d}) for d in (h, -h))
+                except Undefined:
+                    line.append(None)
+                else:
+                    line.append((up - down) / (2 * h))
+        table.append(line)
+    table = [list(column) for column in zip(*table) if None not in column]  # one row for each place, one column for each constant
+    table = [[x / size for x in r] for r in table for size in [max((abs(x) for x in r), default=0)] if size > 1e-20]
+    while table:  # elimination with the largest pivot
+        i, j = max(((i, j) for i, r in enumerate(table) for j in range(len(r))), key=lambda ij: abs(table[ij[0]][ij[1]]))
+        if abs(table[i][j]) < 1e-13:
+            break
+        pivot, rank = table[i], rank + 1
+        table = [[x - r[j] / pivot[j] * y for x, y in zip(r, pivot)] for k, r in enumerate(table) if k != i]
+    return rank
+
+
 def ode(problem, check, goal, answer, points):
     t, names = goal["variable"], goal["functions"]
     rows = [s for c in answer["cases"] for s in c.get("solutions", [])] + [f["element"] for c in answer["cases"] for f in c.get("families", [])]
@@ -535,7 +561,7 @@ def ode(problem, check, goal, answer, points):
     for row in rows:
         declared = set(problem["symbols"]) | {t}
         constants = sorted(set().union(*(symbols(row[f]) for f in names)) - declared)
-        most, states = max(most, len(constants)), states or any(conditional(row[f]) for f in names)
+        states, rank = states or any(conditional(row[f]) for f in names), 0
         for p in points:
             env = {**p, **{c: mp.mpf(rng.uniform(0.2, 2)) for c in constants}}
             funcs = {f: (lambda s, f=f: value(row[f], {**env, t: s})) for f in names}
@@ -547,6 +573,9 @@ def ode(problem, check, goal, answer, points):
                 good += 1
             except Undefined:
                 continue
+            if rank < len(constants):
+                rank = max(rank, independent(row, names, t, constants, env))
+        most = max(most, rank)
         for f, order, at, want in goal.get("initial", []):
             p = points[0]
             g = lambda s: value(row[f], {**p, t: s})
@@ -558,7 +587,7 @@ def ode(problem, check, goal, answer, points):
                 return found("no", "not known", correct_why=f"{f} has the value {mp.nstr(got, 6) if got is not None else 'undefined'} at the start")
     if not good:
         return found("undecided", "not known", correct_why="undefined at every point")
-    missing = f"{most} of {check['constants']} constants" if most < check["constants"] else ""
+    missing = f"{most} of {check['constants']} independent constants" if most < check["constants"] else ""
     # all constants are there; a nonlinear equation may still have singular solutions
     return found("yes", "some missing" if missing else "every result" if check.get("linear") or goal.get("initial") else "not known", "all stated" if states else "not known" if set(problem["symbols"]) - {t} else "none needed",
                  complete_why=missing or ("" if check.get("linear") or goal.get("initial") else "has all constants; further single solutions weren't looked for"))
