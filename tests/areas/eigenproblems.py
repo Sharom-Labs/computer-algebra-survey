@@ -13,7 +13,7 @@ def faults():
     spec.loader.exec_module(area)
 
     class Job:
-        names = type("names", (), {"there": {"k": "sk", "x": "sx"}})
+        names = type("names", (), {"there": {"k": "sk", "x": "sx"}, "back": {"n": "n"}})
         reader = type("reader", (), {"read": staticmethod(lambda x: x)})
     step = {"parameter": "k", "functions": ["y"], "variable": "x"}
     rows = [(0, "natural"), (1, "positive")]

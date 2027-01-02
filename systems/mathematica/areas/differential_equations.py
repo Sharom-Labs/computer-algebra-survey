@@ -4,7 +4,7 @@ READ = {"AiryAi": lambda r, a: ["airy_ai", r(a[0])], "AiryBi": lambda r, a: ["ai
 
 def eigenproblem(job, s):
     x, equations = job.names.there[s["variable"]], [job.w(e) for e in [*s["equations"][1:], *s["conditions"][1:]]]
-    return f"Block[{{$Assumptions = True}}, DSolve[{{{', '.join(equations)}}}, {{{', '.join(f'{job.names.there[f]}[{x}]' for f in s['functions'])}}}, {x}]]"  # the adapter asks DSolve without assumptions
+    return f"DSolve[{{{', '.join(equations)}}}, {{{', '.join(f'{job.names.there[f]}[{x}]' for f in s['functions'])}}}, {x}]"
 
 
 def parts(e):
@@ -14,6 +14,9 @@ def parts(e):
 def family(job, s, value, condition):
     """A branch such as {C[1] Sin[n Pi x], n in Integers && n >= 1 && k == n^2 Pi^2} -> one family of solutions"""
     k, constants, eigenvalue, first = job.names.there[s["parameter"]], [], None, {}
+    for c in parts(condition):  # the whole number is a letter of Mathematica's own
+        if isinstance(c, list) and c[0] == "Element" and isinstance(c[1], str) and c[1] not in job.names.back:
+            job.names.back[c[1]] = f"n{len(job.names.back)}"
     for c in parts(condition):
         if isinstance(c, list) and c[0] == "Equal" and k in c[1:]:
             eigenvalue = next(x for x in c[1:] if x != k)

@@ -36,6 +36,7 @@ convert.READ.update(TABLES["READ"])
 OWN_OPTION = ("Integrate", "Sum", "Product", "Limit", "Series", "FullSimplify", "Simplify", "Refine", "DSolve", "DSolveValue", "Asymptotic", "AsymptoticIntegrate", "AsymptoticSum",
               "FourierTransform", "InverseFourierTransform", "LaplaceTransform", "InverseLaplaceTransform", "ZTransform", "MellinTransform", "InverseMellinTransform", "Residue")  # functions with an option Assumptions
 TAKEN = set("C D E I K N O".split())  # one-letter names that mean something in the language
+WITH_DSOLVE = ("solve_ode", "solve_pde", "solve_eigenproblem", "potential")
 START_SECONDS = 2  # processor time of an empty kernel, rounded up; not counted as solving time
 HEADER = r"""
 $AllowInternet = False;
@@ -110,7 +111,7 @@ class Job:
 
     def other_style(self):
         """Would this style ask anything else than the usual one?"""
-        dsolve = [s["operation"] in ("solve_ode", "solve_pde") for s in self.steps]
+        dsolve = [s["operation"] in WITH_DSOLVE for s in self.steps]
         if self.style == "plain":
             return bool(self.facts or self.assume) and not all(dsolve)
         return any(self.with_option(s, self.call(s)) != self.call(s) for s in self.steps)
@@ -125,9 +126,10 @@ class Job:
             depth += (c == "[") - (c == "]")
             if c == "]" and not depth and k < len(call) - 1:
                 return call  # more than this one function
-        about = {*(s.get("variables") or [s.get("variable")])} if outer.startswith("DSolve") else {}
+        about = {*(s.get("variables") or s.get("coordinates") or [s.get("variable")])} if outer.startswith("DSolve") else {}
         facts = " && ".join([*(f for v, f in self.facts.items() if v not in about), *self.assume])
-        return f"{call[:-1]}, Assumptions -> {facts}]" if facts else call
+        singular = ", IncludeSingularSolutions -> True" if s["operation"] == "solve_ode" else ""  # the option for solutions that no constant gives
+        return f"{call[:-1]}{singular}{f', Assumptions -> {facts}' if facts else ''}]" if singular or facts else call
 
     def readable(self, text):
         """Our safe names back to the ones of the problem, as far as the language allows them."""
@@ -157,7 +159,7 @@ class Job:
         for s in self.steps:
             call = self.call(s)
             self.asked[s["name"]] = call = self.with_option(s, call) if self.style == "option" else call
-            lines.append(f"result{s['name']} = survey$step[\"{s['name']}\", " + (f"Block[{{$Assumptions = True}}, {call}]" if s["operation"] in ("solve_ode", "solve_pde") else call) + "];")
+            lines.append(f"result{s['name']} = survey$step[\"{s['name']}\", " + (f"Block[{{$Assumptions = True}}, {call}]" if s["operation"] in WITH_DSOLVE else call) + "];")
         return "\n".join([*lines, last])
 
     def call(self, s):
