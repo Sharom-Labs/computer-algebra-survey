@@ -280,7 +280,7 @@ def _findings(problem, way, answer):
         flat = [x for c in answer.get("cases", []) for x in c.get("solutions", [])]
         return found("yes") if not flat or all(u in symbols(x[u]) for x in flat) else found("undecided", correct_why="gives a formula where we know of none; look at it")
     if method == "no_limit":
-        return found("yes") if v == ["const", "zoo"] or "no_limit" in show(v) else found("no", conditions="none stated", correct_why=f"said {show(v)}, but the one-sided limits differ")
+        return found("yes") if v == ["const", "zoo"] or "no_limit" in show(v) else found("no", conditions="none stated", correct_why=f"said {show(v)}, but no such value exists")
     if method in ("equals", "computed"):
         known = tree(check["value"]) if method == "equals" else None
         names = symbols(v) | (symbols(known) if known is not None else set().union(*(symbols(goal[k]) for k in ("of", "from", "to", "at") if k in goal)) - ({goal["variable"]} if goal["operation"] in ("integrate", "sum", "limit") else set()))

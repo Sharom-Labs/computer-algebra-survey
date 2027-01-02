@@ -90,7 +90,8 @@ right in part; "wrong" as wrong; and the rest as no answer.
 The checker is tested with spoiled answers: a changed value, a missing result, a dropped condition, and a longer form of the
 same value. It has to notice each of them.
 
-"There is no solution", "there is no limit", and "no formula was found" are right answers where they are true.
+"There is no solution", "there is no limit", and "no formula was found" are right answers where they are true. The same holds for a
+derivative, an integral, a residue, or an expected value that does not exist. Where the value is infinite, "does not converge" is right too.
 
 Before we publish that a system we didn't make is wrong, we read the answer ourselves and look for a mistake in our adapter.
 

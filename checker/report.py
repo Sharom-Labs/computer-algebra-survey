@@ -9,6 +9,7 @@ from expressions import walk
 ARITHMETIC = ("add", "subtract", "negate", "multiply", "divide", "power", "sqrt", "list", "matrix")
 ELEMENTARY = set(ARITHMETIC) | set("exp log sin cos tan sec csc cot arcsin arccos arctan arccot sinh cosh tanh sech csch coth arsinh arcosh artanh abs sign re im conjugate arg floor ceiling "
                                    "min max real_cbrt piecewise eq ne lt le gt ge and or not const decimal factorial binomial call derivative integral sum product limit at opaque root_of".split())
+INFINITE = (["const", "oo"], ["negate", ["const", "oo"]])  # "does not converge" says the same about an integral or a sum
 REWRITING = ("simplify", "trigsimp", "factor", "expand", "substitute", "compute")
 
 
@@ -100,7 +101,7 @@ def outcome(raw, problem):
     a = raw["steps"][-1]
     if a["kind"] == "none":
         why = a["why"]
-        if "does not exist" in why:
+        if "does not exist" in why or "does not converge" in why:
             return "answered", why
         if why.startswith("not offered"):
             return "not offered", why
@@ -142,11 +143,12 @@ def report(problem, way, raw):
     check = way.get("check") or problem["check"]
     out = {"outcome": state}
     f, shape = found(), None
-    none_right = check["method"] == "no_closed_form" and state in ("says it can't", "returned unchanged") or check["method"] == "no_limit" and "does not exist" in why
+    none_right = check["method"] == "no_closed_form" and state in ("says it can't", "returned unchanged") or check["method"] == "no_limit" and ("does not exist" in why or "does not converge" in why)
+    none_right = none_right or "does not converge" in why and check["method"] == "equals" and tree(check["value"]) in INFINITE
     if none_right:
         f = found("yes")
     elif state == "answered" and raw["steps"][-1]["kind"] == "none":
-        f = found("no", correct_why="says that the limit does not exist") if check["method"] not in ("computed", "equals") or check["method"] == "equals" else found("undecided", correct_why="says that the limit does not exist")
+        f = found("undecided" if check["method"] == "computed" else "no", correct_why=f"says: {why}")
     elif state in ("answered", "partly answered") or state == "returned unchanged" and raw["steps"][-1]["kind"] == "value" and not any(unevaluated(reached(x, samples(problem, problem["symbols"]))) for x in trees(raw["steps"][-1])):
         answer = raw["steps"][-1]
         f = findings(problem, way, answer)
