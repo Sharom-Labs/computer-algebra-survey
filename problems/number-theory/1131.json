@@ -1,0 +1,137 @@
+{
+ "id": 1131,
+ "name": "sum-of-factorials-is-a-square",
+ "title": "When is 1! + 2! + ... + m! a square?",
+ "since": "2027.1",
+ "topic": "number-theory",
+ "secondary_topics": [],
+ "subtopic": "exponential equation",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "(1, 1) and (3, 3).",
+ "text": "solve sum(factorial(k), k, 1, m) = n^2 for m, n",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "sum",
+     [
+      "factorial",
+      "k"
+     ],
+     "k",
+     1,
+     "m"
+    ],
+    [
+     "power",
+     "n",
+     2
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "m",
+   "n"
+  ]
+ },
+ "symbols": {
+  "m": {
+   "domain": "integer",
+   "sign": "positive"
+  },
+  "n": {
+   "domain": "integer",
+   "sign": "positive"
+  },
+  "k": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "sum",
+        [
+         "factorial",
+         "k"
+        ],
+        "k",
+        1,
+        "m"
+       ],
+       [
+        "power",
+        "n",
+        2
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "m",
+      "n"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve sum(factorial(k), k, 1, m) = n^2 for m, n"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "integer_solutions",
+  "known": [
+   {
+    "m": "1",
+    "n": "1"
+   },
+   {
+    "m": "3",
+    "n": "3"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "From m = 4 on the sum ends in 3, and no square does.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/252995",
+  "license": "CC BY-SA 4.0",
+  "sha256": "4cd2cf3e45668438ce17756ed7a0406bad5588d657150362ce6fcd44bc14ce27"
+ },
+ "converted": "by hand"
+}

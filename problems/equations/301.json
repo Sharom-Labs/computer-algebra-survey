@@ -1,0 +1,180 @@
+{
+ "id": 301,
+ "name": "mathematica-solve-3c1bbe",
+ "title": "Solve a*x1 + x1^2 - a*x2 - x2^2 - log(x1) + log(x2) = 0",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for a.",
+ "text": "solve a*x1 + x1^2 - a*x2 - x2^2 - log(x1) + log(x2) = 0 for a",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "subtract",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "multiply",
+          "a",
+          "x1"
+         ],
+         [
+          "power",
+          "x1",
+          2
+         ]
+        ],
+        [
+         "multiply",
+         "a",
+         "x2"
+        ]
+       ],
+       [
+        "power",
+        "x2",
+        2
+       ]
+      ],
+      [
+       "log",
+       "x1"
+      ]
+     ],
+     [
+      "log",
+      "x2"
+     ]
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "a"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "x1": {
+   "domain": "complex"
+  },
+  "x2": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "subtract",
+          [
+           "subtract",
+           [
+            "add",
+            [
+             "multiply",
+             "a",
+             "x1"
+            ],
+            [
+             "power",
+             "x1",
+             2
+            ]
+           ],
+           [
+            "multiply",
+            "a",
+            "x2"
+           ]
+          ],
+          [
+           "power",
+           "x2",
+           2
+          ]
+         ],
+         [
+          "log",
+          "x1"
+         ]
+        ],
+        [
+         "log",
+         "x2"
+        ]
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "a"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve a*x1 + x1^2 - a*x2 - x2^2 - log(x1) + log(x2) = 0 for a"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/289786",
+  "license": "CC BY-SA 4.0",
+  "sha256": "e47c0e2cfad193ecda47f9bbc13f93c56f2673b5bf56cf51fc146cc00f3acfff"
+ },
+ "converted": "by program"
+}

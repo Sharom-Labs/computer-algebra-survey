@@ -40,12 +40,14 @@ def spoil_value(problem, a):
         a["value"] = not a["value"]
     elif a["kind"] == "solutions" and any(c.get("solutions") or c.get("families") for c in a["cases"]):
         # a constant added to the solution of a differential equation may be another solution
-        steep = ["exp", ["add", 0, *(["power", v, 2] for v in problem["problem"]["variables"])]] if problem["problem"]["operation"] == "solve_pde" else None
-        steep = steep and ["divide", 1, steep]
+        goal = problem["problem"]
+        letters = goal["variables"] if goal["operation"] == "solve_pde" else [goal["variable"]] if goal["operation"] == "solve_ode" else []
+        steep = letters and ["exp", ["add", 0, *(["power", v, 2] for v in letters)]]
+        steep = ["divide", 1, steep] if steep else None
         for c in a["cases"]:
             for row in c.get("solutions", []) + [f["element"] for f in c.get("families", [])]:
                 name = next(iter(row))
-                row[name] = bump(row[name], steep)
+                row[name] = ["not", row[name]] if problem["symbols"].get(name, {}).get("domain") == "boolean" else bump(row[name], steep)
     else:
         return None
     return a
@@ -62,9 +64,10 @@ def spoil_completeness(problem, a):
         row = next((s for c in a["cases"] for s in c.get("solutions", [])), None)
         if not problem["check"].get("constants") or not row:
             return None
-        name = next(iter(row))
-        letters = sorted(symbols(row[name]) - set(problem["symbols"]) - {problem["problem"]["variable"]})
-        row[name] = put(row[name], letters[0], 1)
+        for row in (s for c in a["cases"] for s in c.get("solutions", [])):
+            name = next(iter(row))
+            letters = sorted(symbols(row[name]) - set(problem["symbols"]) - {problem["problem"]["variable"]})
+            row[name] = put(row[name], letters[0], 1) if letters else row[name]
         return a
     if not any(len(c.get("solutions", [])) > 1 for c in a["cases"]):
         return None
@@ -96,12 +99,35 @@ def spoil_conditions(a):
 
 
 def spoil_form(a):
-    """e -> e + (e + 1)^2 - (e^2 + 2 e + 1): the same value, longer."""
+    """e -> (e + e + e + e)/4: the same value, longer."""
     if a["kind"] != "value" or isinstance(a["value"], list) and a["value"][0] in ("matrix", "list", "const"):
         return None
     e = a["value"]
-    a["value"] = ["subtract", ["add", e, ["power", ["add", e, 1], 2]], ["add", ["power", e, 2], ["multiply", 2, e], 1]]
+    a["value"] = ["divide", ["add", e, e, e, e], 4]
     return a
+
+
+def question(operation, check, symbols=None, **fields):
+    step = {"operation": operation, **{k: parse(v) if isinstance(v, str) and k != "variable" else v for k, v in fields.items()}}
+    return {"symbols": symbols or {}, "functions": [], "assume": [], "options": {}, "problem": step, "ways": [], "check": check}
+
+
+def roots(*values):
+    return {"kind": "solutions", "cases": [{"solutions": [{"x": parse(v)} for v in values], "complete": True}]}
+
+
+QUADRATIC = question("solve", {"method": "solutions", "special": [{"a": "0", "known": [{"x": "-c/b"}]}]}, {k: {"domain": "real"} for k in "abcx"}, equations="[a*x^2 + b*x + c = 0]", unknowns="[x]")
+# mistakes that the checker once let through: (what, question, answer, a field of the findings, what it has to be)
+ONCE_MISSED = [
+    ("the last of 20 digits", question("compute", {"method": "equals", "value": "100000000000000000039"}, of="10^20 + 39"), {"kind": "value", "value": 100000000000000000038}, "correct", "no"),
+    ("the last of 20 digits of a sum", question("sum", {"method": "computed"}, variable="k", of="10^20 + k", **{"from": "1", "to": "2"}), {"kind": "value", "value": parse("2*10^20 + 4")}, "correct", "no"),
+    ("the right 20 digits", question("compute", {"method": "equals", "value": "100000000000000000039"}, of="10^20 + 39"), {"kind": "value", "value": parse("10^20 + 39")}, "correct", "yes"),
+    *((f"a solution that isn't {sign or domain}", question("solve", {"method": "solutions", "known": [{"x": "2"}]}, {"x": {"domain": domain, **({"sign": sign} if sign else {})}}, equations=f"[{e} = 0]", unknowns="[x]"), roots("2", other), "correct", "no")
+      for domain, sign, e, other in (("real", "nonnegative", "x^2 - x - 2", "-1"), ("natural", None, "x^2 - x - 2", "-1"), ("integer", None, "2*x^2 - 5*x + 2", "1/2"), ("complex", "nonzero", "x^2 - 2*x", "0"))),
+    ("0 where nonnegative is asked", question("solve", {"method": "solutions", "known": [{"x": "2"}, {"x": "0"}]}, {"x": {"domain": "real", "sign": "nonnegative"}}, equations="[x^2 - 2*x = 0]", unknowns="[x]"), roots("2", "0"), "correct", "yes"),
+    ("a formula that has no value for a = 0", QUADRATIC, roots("(-b + sqrt(b^2 - 4*a*c))/(2*a)", "(-b - sqrt(b^2 - 4*a*c))/(2*a)"), "conditions", "dropped"),
+    ("a formula that holds for a = 0 too", QUADRATIC, {"kind": "solutions", "cases": [{**roots("-c/b")["cases"][0], "condition": parse("a = 0")}, roots("(-b + sqrt(b^2 - 4*a*c))/(2*a)", "(-b - sqrt(b^2 - 4*a*c))/(2*a)")["cases"][0]]}, "conditions", "all stated"),
+]
 
 
 def main():
@@ -158,7 +184,7 @@ def main():
                 tried[what] += 1
                 if not accepted(f):
                     faults.append(f"{where}: {what} isn't noticed: {f}")
-            expect("a changed value", spoil_value(p, answer()), lambda f: f["correct"] != "yes" or f["conditions"] == "dropped")
+            expect("a changed value", spoil_value(p, answer()), lambda f: f["correct"] != "yes" or f["conditions"] == "dropped" or "tolerance" in p["check"] and f["complete"] == "some missing")
             if new["complete"] == "every result" or p["check"].get("constants"):
                 expect("a missing result", spoil_completeness(p, answer()), lambda f: f["complete"] == "some missing" or f["correct"] == "no")
             if new["conditions"] == "all stated":
@@ -168,6 +194,10 @@ def main():
                 tried["a padded form"] += 1
                 if size(padded["value"]) <= 2 * size(answer()["value"]) or findings(p, way, padded)["correct"] == "no":
                     faults.append(f"{where}: a padded form isn't noticed, or is taken for wrong")
+    for what, p, a, field, wanted in ONCE_MISSED:
+        f = findings(p, {}, a)
+        if f[field] != wanted:
+            faults.append(f"{what}: {field} is {f[field]}, not {wanted}")
     known = {"x + 1": 2, "-x": 1, "1/2": 1, "sqrt(x)": 2, "exp(-x^2)": 3, "2*sin(x)/3": 4, "1/x": 2}
     faults += [f"size of {k} is {size(tree(k))}, not {n}" for k, n in known.items() if size(tree(k)) != n]
     print(f"{len(everything)} problems, {sum(len(p['ways']) for p in everything)} ways, hash {edition_hash()}")

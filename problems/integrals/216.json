@@ -1,0 +1,140 @@
+{
+ "id": 216,
+ "name": "reduce-integrate-8c909d",
+ "title": "Integral of 1/(1 + (x + (x^2 + 1)^(1/2))^(1/2))",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "An antiderivative.",
+ "text": "integrate 1/(1 + (x + (x^2 + 1)^(1/2))^(1/2)) over x",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "divide",
+   1,
+   [
+    "add",
+    1,
+    [
+     "power",
+     [
+      "add",
+      "x",
+      [
+       "power",
+       [
+        "add",
+        [
+         "power",
+         "x",
+         2
+        ],
+        1
+       ],
+       [
+        "divide",
+        1,
+        2
+       ]
+      ]
+     ],
+     [
+      "divide",
+      1,
+      2
+     ]
+    ]
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "divide",
+      1,
+      [
+       "add",
+       1,
+       [
+        "power",
+        [
+         "add",
+         "x",
+         [
+          "power",
+          [
+           "add",
+           [
+            "power",
+            "x",
+            2
+           ],
+           1
+          ],
+          [
+           "divide",
+           1,
+           2
+          ]
+         ]
+        ],
+        [
+         "divide",
+         1,
+         2
+        ]
+       ]
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate 1/(1 + (x + (x^2 + 1)^(1/2))^(1/2)) over x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "antiderivative"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker differentiates the answer."
+ },
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE developers' mailing list",
+  "url": "https://sourceforge.net/p/reduce-algebra/mailman/message/58720882/",
+  "license": null,
+  "sha256": "20e318326cef128bfdb78b0bdeb3c7c4df66104158c78058818c92d2fe053f95"
+ },
+ "converted": "by program"
+}

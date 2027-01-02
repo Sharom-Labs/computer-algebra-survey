@@ -1,0 +1,184 @@
+{
+ "id": 1099,
+ "name": "two-cylinders-and-a-product",
+ "title": "xy + yz on two cylinders",
+ "since": "2027.1",
+ "topic": "optimization",
+ "secondary_topics": [],
+ "subtopic": "equations as conditions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "1 + sqrt(2).",
+ "text": "maximize x*y + y*z over x, y, z with x^2 + y^2 = 2, x^2 + z^2 = 2",
+ "problem": {
+  "operation": "maximize",
+  "of": [
+   "add",
+   [
+    "multiply",
+    "x",
+    "y"
+   ],
+   [
+    "multiply",
+    "y",
+    "z"
+   ]
+  ],
+  "constraints": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      "x",
+      2
+     ],
+     [
+      "power",
+      "y",
+      2
+     ]
+    ],
+    2
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      "x",
+      2
+     ],
+     [
+      "power",
+      "z",
+      2
+     ]
+    ],
+    2
+   ]
+  ],
+  "variables": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "maximize",
+     "of": [
+      "add",
+      [
+       "multiply",
+       "x",
+       "y"
+      ],
+      [
+       "multiply",
+       "y",
+       "z"
+      ]
+     ],
+     "constraints": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         "x",
+         2
+        ],
+        [
+         "power",
+         "y",
+         2
+        ]
+       ],
+       2
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         "x",
+         2
+        ],
+        [
+         "power",
+         "z",
+         2
+        ]
+       ],
+       2
+      ]
+     ],
+     "variables": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: maximize x*y + y*z over x, y, z with x^2 + y^2 = 2, x^2 + z^2 = 2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "optimum",
+  "value": "1 + sqrt(2)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "With y = z = sqrt(2) sin(u) and x = sqrt(2) cos(u) it is 1 + sin(2u) - cos(2u).",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/36847",
+  "license": "CC BY-SA 3.0",
+  "sha256": "183fe08845dc5b9784ed8c84d7544d498a44e67b04ac515ee5d1e700130f1fad"
+ },
+ "converted": "by hand"
+}

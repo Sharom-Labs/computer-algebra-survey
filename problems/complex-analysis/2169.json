@@ -1,0 +1,115 @@
+{
+ "id": 2169,
+ "name": "contour-integral-around-a-fourth-order-pole",
+ "title": "Integral of sin(z)^2/(z - a)^4 around a",
+ "since": "2027.1",
+ "topic": "complex-analysis",
+ "secondary_topics": [],
+ "subtopic": "contour integrals",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Cauchy's formula for derivatives.",
+ "text": "integral of sin(z)^2/(z - a)^4 by z, once counterclockwise around the circle with center a and radius 1",
+ "problem": {
+  "operation": "contour_integral",
+  "of": [
+   "divide",
+   [
+    "power",
+    [
+     "sin",
+     "z"
+    ],
+    2
+   ],
+   [
+    "power",
+    [
+     "subtract",
+     "z",
+     "a"
+    ],
+    4
+   ]
+  ],
+  "variable": "z",
+  "center": "a",
+  "radius": 1
+ },
+ "symbols": {
+  "z": {
+   "domain": "complex"
+  },
+  "a": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "contour_integral",
+     "of": [
+      "divide",
+      [
+       "power",
+       [
+        "sin",
+        "z"
+       ],
+       2
+      ],
+      [
+       "power",
+       [
+        "subtract",
+        "z",
+        "a"
+       ],
+       4
+      ]
+     ],
+     "variable": "z",
+     "center": "a",
+     "radius": 1
+    }
+   ],
+   "text": [
+    "s1: integral of sin(z)^2/(z - a)^4 by z, once counterclockwise around the circle with center a and radius 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "-8*pi*i/3*sin(a)*cos(a)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/3171027",
+  "license": "CC BY-SA 4.0",
+  "sha256": "9a23c5ce8da175d0170412b9e90eab8045bb7b6c152d92b7e2a3bdc306c64191"
+ },
+ "converted": "by hand"
+}

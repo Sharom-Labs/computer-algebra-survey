@@ -1,0 +1,109 @@
+{
+ "id": 1066,
+ "name": "least-squares-line",
+ "title": "Line through three points by least squares",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "least squares",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "2/3 and 1/2, so y = 2/3 + x/2.",
+ "text": "least squares for matrix([1, 1], [1, 2], [1, 3]) and [1, 2, 2]",
+ "problem": {
+  "operation": "least_squares",
+  "of": [
+   "matrix",
+   [
+    "list",
+    1,
+    1
+   ],
+   [
+    "list",
+    1,
+    2
+   ],
+   [
+    "list",
+    1,
+    3
+   ]
+  ],
+  "right": [
+   "list",
+   1,
+   2,
+   2
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "least_squares",
+     "of": [
+      "matrix",
+      [
+       "list",
+       1,
+       1
+      ],
+      [
+       "list",
+       1,
+       2
+      ],
+      [
+       "list",
+       1,
+       3
+      ]
+     ],
+     "right": [
+      "list",
+      1,
+      2,
+      2
+     ]
+    }
+   ],
+   "text": [
+    "s1: least squares for matrix([1, 1], [1, 2], [1, 3]) and [1, 2, 2]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "matrix",
+  "value": "[2/3, 1/2]"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

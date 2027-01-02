@@ -1,0 +1,79 @@
+{
+ "id": 2000,
+ "name": "laurent-series-of-the-cotangent",
+ "title": "Laurent series of cot(x) at 0",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "Laurent series",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "A series with a negative power.",
+ "text": "series of cot(x) in x at 0, terms below order 6",
+ "problem": {
+  "operation": "series",
+  "of": [
+   "cot",
+   "x"
+  ],
+  "variable": "x",
+  "at": 0,
+  "order": 6
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "series",
+     "of": [
+      "cot",
+      "x"
+     ],
+     "variable": "x",
+     "at": 0,
+     "order": 6
+    }
+   ],
+   "text": [
+    "s1: series of cot(x) in x at 0, terms below order 6"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1/x - x/3 - x^3/45 - 2*x^5/945"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

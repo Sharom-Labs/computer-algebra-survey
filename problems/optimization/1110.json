@@ -1,0 +1,130 @@
+{
+ "id": 1110,
+ "name": "least-value-only-approached",
+ "title": "A polynomial that comes near 0 but never reaches it",
+ "since": "2027.1",
+ "topic": "optimization",
+ "secondary_topics": [],
+ "subtopic": "no conditions",
+ "difficulties": [
+  "no answer exists",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "0 is the greatest lower bound, but no point reaches it.",
+ "text": "minimize x^2 + (x*y - 1)^2 over x, y",
+ "problem": {
+  "operation": "minimize",
+  "of": [
+   "add",
+   [
+    "power",
+    "x",
+    2
+   ],
+   [
+    "power",
+    [
+     "subtract",
+     [
+      "multiply",
+      "x",
+      "y"
+     ],
+     1
+    ],
+    2
+   ]
+  ],
+  "constraints": [
+   "list"
+  ],
+  "variables": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "minimize",
+     "of": [
+      "add",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "power",
+       [
+        "subtract",
+        [
+         "multiply",
+         "x",
+         "y"
+        ],
+        1
+       ],
+       2
+      ]
+     ],
+     "constraints": [
+      "list"
+     ],
+     "variables": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: minimize x^2 + (x*y - 1)^2 over x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "optimum",
+  "value": "0",
+  "reached": false
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "Take x small and y = 1/x. At x = 0 the value is 1.",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

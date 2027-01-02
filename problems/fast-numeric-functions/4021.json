@@ -1,0 +1,222 @@
+{
+ "id": 4021,
+ "name": "function-log-normal-distribution",
+ "title": "Distribution function of a log-normal variable",
+ "since": "2027.1",
+ "topic": "fast-numeric-functions",
+ "secondary_topics": [],
+ "subtopic": "numbers and arrays",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "1/2 + erf((log x - mu)/sqrt(2 sigma^2))/2, also far out on the left, where it is tiny.",
+ "text": "1/2 + 1/2*erf((log(x) - m)/sqrt(2*s^2)) as a function of x, m, s",
+ "problem": {
+  "operation": "compile_function",
+  "of": [
+   "add",
+   [
+    "divide",
+    1,
+    2
+   ],
+   [
+    "multiply",
+    [
+     "divide",
+     1,
+     2
+    ],
+    [
+     "erf",
+     [
+      "divide",
+      [
+       "subtract",
+       [
+        "log",
+        "x"
+       ],
+       "m"
+      ],
+      [
+       "sqrt",
+       [
+        "multiply",
+        2,
+        [
+         "power",
+         "s",
+         2
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "variables": [
+   "x",
+   "m",
+   "s"
+  ],
+  "points": [
+   [
+    "1",
+    "0",
+    "1"
+   ],
+   [
+    "2.5",
+    "0.5",
+    "0.75"
+   ],
+   [
+    "1e-4",
+    "0",
+    "1"
+   ],
+   [
+    "1e-10",
+    "0",
+    "2"
+   ],
+   [
+    "1e9",
+    "0",
+    "1"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "m": {
+   "domain": "real"
+  },
+  "s": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "compile_function",
+     "of": [
+      "add",
+      [
+       "divide",
+       1,
+       2
+      ],
+      [
+       "multiply",
+       [
+        "divide",
+        1,
+        2
+       ],
+       [
+        "erf",
+        [
+         "divide",
+         [
+          "subtract",
+          [
+           "log",
+           "x"
+          ],
+          "m"
+         ],
+         [
+          "sqrt",
+          [
+           "multiply",
+           2,
+           [
+            "power",
+            "s",
+            2
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ],
+     "variables": [
+      "x",
+      "m",
+      "s"
+     ],
+     "points": [
+      [
+       "1",
+       "0",
+       "1"
+      ],
+      [
+       "2.5",
+       "0.5",
+       "0.75"
+      ],
+      [
+       "1e-4",
+       "0",
+       "1"
+      ],
+      [
+       "1e-10",
+       "0",
+       "2"
+      ],
+      [
+       "1e9",
+       "0",
+       "1"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: 1/2 + 1/2*erf((log(x) - m)/sqrt(2*s^2)) as a function of x, m, s"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "points",
+  "hard_from": 2
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker evaluates the formula at exactly these doubles with 70 digits."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/26127414",
+  "license": "CC BY-SA 3.0",
+  "sha256": "3d60b881c7e5ac61d3e1e58c8fc0fbc41a0914093c7dd6f9fefdc451dad3ee87"
+ },
+ "converted": "by hand"
+}

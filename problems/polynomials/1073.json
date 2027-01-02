@@ -1,0 +1,158 @@
+{
+ "id": 1073,
+ "name": "partial-fractions-fourfold-pole",
+ "title": "Partial fractions with a pole of order 4",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "partial fractions",
+ "difficulties": [],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "3/(1 - x) - 2/(1 - x)^3 + 2/(1 - x)^4; there is no part with (1 - x)^2.",
+ "text": "partial fractions (3 - 7*x + 9*x^2 - 3*x^3)/(1 - x)^4, letter x",
+ "problem": {
+  "operation": "partial_fractions",
+  "of": [
+   "divide",
+   [
+    "subtract",
+    [
+     "add",
+     [
+      "subtract",
+      3,
+      [
+       "multiply",
+       7,
+       "x"
+      ]
+     ],
+     [
+      "multiply",
+      9,
+      [
+       "power",
+       "x",
+       2
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     3,
+     [
+      "power",
+      "x",
+      3
+     ]
+    ]
+   ],
+   [
+    "power",
+    [
+     "subtract",
+     1,
+     "x"
+    ],
+    4
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "partial_fractions",
+     "of": [
+      "divide",
+      [
+       "subtract",
+       [
+        "add",
+        [
+         "subtract",
+         3,
+         [
+          "multiply",
+          7,
+          "x"
+         ]
+        ],
+        [
+         "multiply",
+         9,
+         [
+          "power",
+          "x",
+          2
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        3,
+        [
+         "power",
+         "x",
+         3
+        ]
+       ]
+      ],
+      [
+       "power",
+       [
+        "subtract",
+        1,
+        "x"
+       ],
+       4
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: partial fractions (3 - 7*x + 9*x^2 - 3*x^3)/(1 - x)^4, letter x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "partial_fractions",
+  "terms": 3
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker compares with the given fraction and counts the parts."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/56478",
+  "license": "CC BY-SA 3.0",
+  "sha256": "0120945b2f28a4e48a5dddc12366d31adf490a3a503aef514103f65914415650"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,150 @@
+{
+ "id": 2010,
+ "name": "derivative-of-absolute-value-of-root",
+ "title": "Slope of |1/2 - sqrt(1 - 4x)/2| at 0.1",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "derivatives",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The slope of a curve with an absolute value at one point.",
+ "text": "compute at(derivative(abs(0.5 - 0.5*sqrt(1 - 4*x)), x, 1), x, 0.1)",
+ "problem": {
+  "operation": "compute",
+  "of": [
+   "at",
+   [
+    "derivative",
+    [
+     "abs",
+     [
+      "subtract",
+      [
+       "decimal",
+       "0.5"
+      ],
+      [
+       "multiply",
+       [
+        "decimal",
+        "0.5"
+       ],
+       [
+        "sqrt",
+        [
+         "subtract",
+         1,
+         [
+          "multiply",
+          4,
+          "x"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    "x",
+    1
+   ],
+   "x",
+   [
+    "decimal",
+    "0.1"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "compute",
+     "of": [
+      "at",
+      [
+       "derivative",
+       [
+        "abs",
+        [
+         "subtract",
+         [
+          "decimal",
+          "0.5"
+         ],
+         [
+          "multiply",
+          [
+           "decimal",
+           "0.5"
+          ],
+          [
+           "sqrt",
+           [
+            "subtract",
+            1,
+            [
+             "multiply",
+             4,
+             "x"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       "x",
+       1
+      ],
+      "x",
+      [
+       "decimal",
+       "0.1"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: compute at(derivative(abs(0.5 - 0.5*sqrt(1 - 4*x)), x, 1), x, 0.1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "sqrt(5/3)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The expression inside is positive at 0.1, so the absolute value can be left out."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/20816229",
+  "license": "CC BY-SA 3.0",
+  "sha256": "95d2a3056863437782ff0e549763e7049463600ebe28457ee003b059e0178b34"
+ },
+ "converted": "by hand"
+}

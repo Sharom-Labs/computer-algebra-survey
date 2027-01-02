@@ -1,0 +1,138 @@
+{
+ "id": 2272,
+ "name": "mean-of-an-even-function-times-an-odd-one",
+ "title": "E(X^3 exp(-X^2)) for a standard normal variable",
+ "since": "2027.1",
+ "topic": "expectations",
+ "secondary_topics": [],
+ "subtopic": "functions of a normal variable",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "wanted": "The odd part drops out, the even one does not.",
+ "text": "expected value of X^3*exp(-X^2) + abs(X) for X ~ normal(0, 1)",
+ "problem": {
+  "operation": "expectation",
+  "of": [
+   "add",
+   [
+    "multiply",
+    [
+     "power",
+     "X",
+     3
+    ],
+    [
+     "exp",
+     [
+      "negate",
+      [
+       "power",
+       "X",
+       2
+      ]
+     ]
+    ]
+   ],
+   [
+    "abs",
+    "X"
+   ]
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "normal",
+     0,
+     1
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "expectation",
+     "of": [
+      "add",
+      [
+       "multiply",
+       [
+        "power",
+        "X",
+        3
+       ],
+       [
+        "exp",
+        [
+         "negate",
+         [
+          "power",
+          "X",
+          2
+         ]
+        ]
+       ]
+      ],
+      [
+       "abs",
+       "X"
+      ]
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "normal",
+        0,
+        1
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: expected value of X^3*exp(-X^2) + abs(X) for X ~ normal(0, 1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "sqrt(2/pi)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "tests": "Whether symmetry is used for each part and not for the whole.",
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

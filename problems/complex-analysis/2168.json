@@ -1,0 +1,135 @@
+{
+ "id": 2168,
+ "name": "product-of-roots-is-not-the-root-of-the-product",
+ "title": "Is sqrt(z - 1) sqrt(z + 1) = sqrt(z^2 - 1) for all complex z?",
+ "since": "2027.1",
+ "topic": "complex-analysis",
+ "secondary_topics": [],
+ "subtopic": "branch cuts",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The sides differ in sign in the left half-plane.",
+ "text": "is it true that sqrt(z - 1)*sqrt(z + 1) = sqrt(z^2 - 1)?",
+ "problem": {
+  "operation": "decide",
+  "claim": [
+   "eq",
+   [
+    "multiply",
+    [
+     "sqrt",
+     [
+      "subtract",
+      "z",
+      1
+     ]
+    ],
+    [
+     "sqrt",
+     [
+      "add",
+      "z",
+      1
+     ]
+    ]
+   ],
+   [
+    "sqrt",
+    [
+     "subtract",
+     [
+      "power",
+      "z",
+      2
+     ],
+     1
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "decide",
+     "claim": [
+      "eq",
+      [
+       "multiply",
+       [
+        "sqrt",
+        [
+         "subtract",
+         "z",
+         1
+        ]
+       ],
+       [
+        "sqrt",
+        [
+         "add",
+         "z",
+         1
+        ]
+       ]
+      ],
+      [
+       "sqrt",
+       [
+        "subtract",
+        [
+         "power",
+         "z",
+         2
+        ],
+        1
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: is it true that sqrt(z - 1)*sqrt(z + 1) = sqrt(z^2 - 1)?"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "truth",
+  "value": false
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "At z = -2 the left side is i sqrt(3) i = -sqrt(3), the right side sqrt(3)."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

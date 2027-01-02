@@ -1,0 +1,182 @@
+{
+ "id": 229,
+ "name": "maple-solve-ode-359882",
+ "title": "t*derivative(phi(x), x, 2) - x*derivative(phi(x), x, 1) + n*phi(x) = 0",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The functions phi(x).",
+ "text": "solve t*derivative(phi(x), x, 2) - x*derivative(phi(x), x, 1) + n*phi(x) = 0 for phi",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "multiply",
+       "t",
+       [
+        "derivative",
+        [
+         "call",
+         "phi",
+         "x"
+        ],
+        "x",
+        2
+       ]
+      ],
+      [
+       "multiply",
+       "x",
+       [
+        "derivative",
+        [
+         "call",
+         "phi",
+         "x"
+        ],
+        "x",
+        1
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      "n",
+      [
+       "call",
+       "phi",
+       "x"
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "functions": [
+   "phi"
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "n": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "phi"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "multiply",
+          "t",
+          [
+           "derivative",
+           [
+            "call",
+            "phi",
+            "x"
+           ],
+           "x",
+           2
+          ]
+         ],
+         [
+          "multiply",
+          "x",
+          [
+           "derivative",
+           [
+            "call",
+            "phi",
+            "x"
+           ],
+           "x",
+           1
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         "n",
+         [
+          "call",
+          "phi",
+          "x"
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "functions": [
+      "phi"
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: solve t*derivative(phi(x), x, 2) - x*derivative(phi(x), x, 1) + n*phi(x) = 0 for phi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "ode",
+  "constants": 2,
+  "linear": true
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the function into the equation."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/191747",
+  "license": "CC BY-SA 3.0",
+  "sha256": "382211f0fdc4aa6173b89ab902c56cbcecabac7fad2abf7e0fd5546e5ae2758a"
+ },
+ "converted": "by program"
+}

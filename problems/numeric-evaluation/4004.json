@@ -1,0 +1,82 @@
+{
+ "id": 4004,
+ "name": "digits-of-pi",
+ "title": "Digits of pi",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "one number",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Many digits of pi.",
+ "text": "pi to 15, 50, 1,000, 10,000 digits",
+ "problem": {
+  "operation": "evaluate",
+  "of": [
+   "const",
+   "pi"
+  ],
+  "digits": [
+   15,
+   50,
+   1000,
+   10000
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "evaluate",
+     "of": [
+      "const",
+      "pi"
+     ],
+     "digits": [
+      15,
+      50,
+      1000,
+      10000
+     ]
+    }
+   ],
+   "text": [
+    "s1: pi to 15, 50, 1,000, 10,000 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": "pi"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Machin's formula gives the same digits as the checker's own constant."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/603263",
+  "license": "CC BY-SA 3.0",
+  "sha256": "5ec8aa91088764503e249dcd1ce6abd8f231f38c359b6880794eed0f4ed6ae0b"
+ },
+ "converted": "by hand"
+}

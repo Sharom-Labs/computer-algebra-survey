@@ -1,0 +1,114 @@
+{
+ "id": 2184,
+ "name": "residue-with-a-square-root",
+ "title": "Residue of 1/(sinh(z/2) sqrt(cosh(z))) at 0",
+ "since": "2027.1",
+ "topic": "complex-analysis",
+ "secondary_topics": [],
+ "subtopic": "residues",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A simple pole with a branch cut nearby.",
+ "text": "residue of 1/(sinh(z/2)*sqrt(cosh(z))) at z = 0",
+ "problem": {
+  "operation": "residue",
+  "of": [
+   "divide",
+   1,
+   [
+    "multiply",
+    [
+     "sinh",
+     [
+      "divide",
+      "z",
+      2
+     ]
+    ],
+    [
+     "sqrt",
+     [
+      "cosh",
+      "z"
+     ]
+    ]
+   ]
+  ],
+  "variable": "z",
+  "at": 0
+ },
+ "symbols": {
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "residue",
+     "of": [
+      "divide",
+      1,
+      [
+       "multiply",
+       [
+        "sinh",
+        [
+         "divide",
+         "z",
+         2
+        ]
+       ],
+       [
+        "sqrt",
+        [
+         "cosh",
+         "z"
+        ]
+       ]
+      ]
+     ],
+     "variable": "z",
+     "at": 0
+    }
+   ],
+   "text": [
+    "s1: residue of 1/(sinh(z/2)*sqrt(cosh(z))) at z = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "2"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/251437",
+  "license": "CC BY-SA 4.0",
+  "sha256": "6cbd026702b933443ef34efefc046d7aa099a8adc6ac4669148a112fabca3e03"
+ },
+ "converted": "by hand"
+}

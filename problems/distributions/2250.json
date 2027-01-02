@@ -1,0 +1,120 @@
+{
+ "id": 2250,
+ "name": "first-of-two-exponential-clocks",
+ "title": "P(X < Y) for exponential variables with rates a and b",
+ "since": "2027.1",
+ "topic": "distributions",
+ "secondary_topics": [],
+ "subtopic": "probabilities with two variables",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The chance of the faster clock.",
+ "text": "probability of X < Y for X ~ exponential(a), Y ~ exponential(b)",
+ "problem": {
+  "operation": "probability",
+  "of": [
+   "lt",
+   "X",
+   "Y"
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "exponential",
+     "a"
+    ]
+   ],
+   [
+    "Y",
+    [
+     "exponential",
+     "b"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "Y": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "b": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "probability",
+     "of": [
+      "lt",
+      "X",
+      "Y"
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "exponential",
+        "a"
+       ]
+      ],
+      [
+       "Y",
+       [
+        "exponential",
+        "b"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: probability of X < Y for X ~ exponential(a), Y ~ exponential(b)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "a/(a + b)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

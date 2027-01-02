@@ -1,0 +1,185 @@
+{
+ "id": 2037,
+ "name": "exponentials-compared-by-a-parameter",
+ "title": "A quotient of exponentials whose limit depends on a",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limits with letters",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The limit for every positive a; the system gave one answer for all.",
+ "text": "limit of (x*exp(x) - exp(2*sqrt(1 + x^2)))/(exp(a*x) + x^a) as x -> oo",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "divide",
+   [
+    "subtract",
+    [
+     "multiply",
+     "x",
+     [
+      "exp",
+      "x"
+     ]
+    ],
+    [
+     "exp",
+     [
+      "multiply",
+      2,
+      [
+       "sqrt",
+       [
+        "add",
+        1,
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "add",
+    [
+     "exp",
+     [
+      "multiply",
+      "a",
+      "x"
+     ]
+    ],
+    [
+     "power",
+     "x",
+     "a"
+    ]
+   ]
+  ],
+  "variable": "x",
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "divide",
+      [
+       "subtract",
+       [
+        "multiply",
+        "x",
+        [
+         "exp",
+         "x"
+        ]
+       ],
+       [
+        "exp",
+        [
+         "multiply",
+         2,
+         [
+          "sqrt",
+          [
+           "add",
+           1,
+           [
+            "power",
+            "x",
+            2
+           ]
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "add",
+       [
+        "exp",
+        [
+         "multiply",
+         "a",
+         "x"
+        ]
+       ],
+       [
+        "power",
+        "x",
+        "a"
+       ]
+      ]
+     ],
+     "variable": "x",
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of (x*exp(x) - exp(2*sqrt(1 + x^2)))/(exp(a*x) + x^a) as x -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "piecewise([-oo, a < 2], [-1, a = 2], [0, true])",
+  "special": [
+   {
+    "a": "2"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The numerator behaves as -exp(2x), since 2 sqrt(1 + x^2) - 2x tends to 0; the denominator behaves as exp(a x)."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/59995637",
+  "license": "CC BY-SA 4.0",
+  "sha256": "9c7050d09d1e121421cfcf98e116832838460e302cc03334cb217b1935bdb833"
+ },
+ "converted": "by hand"
+}

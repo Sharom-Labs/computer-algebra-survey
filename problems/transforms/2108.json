@@ -1,0 +1,172 @@
+{
+ "id": 2108,
+ "name": "two-sided-inverse-z-transform",
+ "title": "Inverse Z-transform in a ring",
+ "since": "2027.1",
+ "topic": "transforms",
+ "secondary_topics": [],
+ "subtopic": "Z-transforms",
+ "difficulties": [
+  "conditions",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The sequence that runs to both sides; the system gave the one-sided one.",
+ "text": "inverse Z-transform of z^2/((4 - z)*(z - 1/4)) from z to n for 1/4 < abs(z) and abs(z) < 4",
+ "problem": {
+  "operation": "inverse_z_transform",
+  "of": [
+   "divide",
+   [
+    "power",
+    "z",
+    2
+   ],
+   [
+    "multiply",
+    [
+     "subtract",
+     4,
+     "z"
+    ],
+    [
+     "subtract",
+     "z",
+     [
+      "divide",
+      1,
+      4
+     ]
+    ]
+   ]
+  ],
+  "variable": "z",
+  "result": "n",
+  "region": [
+   "and",
+   [
+    "lt",
+    [
+     "divide",
+     1,
+     4
+    ],
+    [
+     "abs",
+     "z"
+    ]
+   ],
+   [
+    "lt",
+    [
+     "abs",
+     "z"
+    ],
+    4
+   ]
+  ]
+ },
+ "symbols": {
+  "z": {
+   "domain": "complex"
+  },
+  "n": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "inverse_z_transform",
+     "of": [
+      "divide",
+      [
+       "power",
+       "z",
+       2
+      ],
+      [
+       "multiply",
+       [
+        "subtract",
+        4,
+        "z"
+       ],
+       [
+        "subtract",
+        "z",
+        [
+         "divide",
+         1,
+         4
+        ]
+       ]
+      ]
+     ],
+     "variable": "z",
+     "result": "n",
+     "region": [
+      "and",
+      [
+       "lt",
+       [
+        "divide",
+        1,
+        4
+       ],
+       [
+        "abs",
+        "z"
+       ]
+      ],
+      [
+       "lt",
+       [
+        "abs",
+        "z"
+       ],
+       4
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: inverse Z-transform of z^2/((4 - z)*(z - 1/4)) from z to n for 1/4 < abs(z) and abs(z) < 4"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "piecewise([4^(-n)/15, n >= 0], [16*4^n/15, true])"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/109736",
+  "license": "CC BY-SA 3.0",
+  "sha256": "0c21320bd60608ca75d89734cdee8db3e0ecdb3db33134b70178513d9d123231"
+ },
+ "converted": "by hand"
+}

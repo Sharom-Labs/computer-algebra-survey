@@ -1,0 +1,124 @@
+{
+ "id": 249,
+ "name": "maxima-differentiate-d51ff1",
+ "title": "Derivative of exp(-x^2/2)/sqrt(2*pi)",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate exp(-x^2/2)/sqrt(2*pi) by x",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "divide",
+   [
+    "exp",
+    [
+     "divide",
+     [
+      "negate",
+      [
+       "power",
+       "x",
+       2
+      ]
+     ],
+     2
+    ]
+   ],
+   [
+    "sqrt",
+    [
+     "multiply",
+     2,
+     [
+      "const",
+      "pi"
+     ]
+    ]
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "divide",
+      [
+       "exp",
+       [
+        "divide",
+        [
+         "negate",
+         [
+          "power",
+          "x",
+          2
+         ]
+        ],
+        2
+       ]
+      ],
+      [
+       "sqrt",
+       [
+        "multiply",
+        2,
+        [
+         "const",
+         "pi"
+        ]
+       ]
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: differentiate exp(-x^2/2)/sqrt(2*pi) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/53478671",
+  "license": "CC BY-SA 4.0",
+  "sha256": "3beb175a337667b4eb77d0f7cef275a4e0068173cc3b3b1ee46b2e4ce5114dbe"
+ },
+ "converted": "by program"
+}

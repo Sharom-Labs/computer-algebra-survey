@@ -1,0 +1,219 @@
+{
+ "id": 2256,
+ "name": "inverse-distribution-function-of-a-triangle",
+ "title": "Quantile function of the triangular density on (-1, 1)",
+ "since": "2027.1",
+ "topic": "distributions",
+ "secondary_topics": [],
+ "subtopic": "quantiles",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The function that turns uniform numbers into numbers with this density.",
+ "text": "quantile at u of X for X ~ by_density(piecewise([1 + x, -1 <= x and x <= 0], [1 - x, 0 < x and x <= 1], [0, true]), x, -1, 1), for u < 1",
+ "problem": {
+  "operation": "quantile",
+  "of": "X",
+  "random": [
+   [
+    "X",
+    [
+     "by_density",
+     [
+      "piecewise",
+      [
+       "list",
+       [
+        "add",
+        1,
+        "x"
+       ],
+       [
+        "and",
+        [
+         "le",
+         -1,
+         "x"
+        ],
+        [
+         "le",
+         "x",
+         0
+        ]
+       ]
+      ],
+      [
+       "list",
+       [
+        "subtract",
+        1,
+        "x"
+       ],
+       [
+        "and",
+        [
+         "lt",
+         0,
+         "x"
+        ],
+        [
+         "le",
+         "x",
+         1
+        ]
+       ]
+      ],
+      [
+       "list",
+       0,
+       [
+        "const",
+        "true"
+       ]
+      ]
+     ],
+     "x",
+     -1,
+     1
+    ]
+   ]
+  ],
+  "variable": "u"
+ },
+ "symbols": {
+  "X": {
+   "domain": "real"
+  },
+  "x": {
+   "domain": "real"
+  },
+  "u": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "lt",
+   "u",
+   1
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "quantile",
+     "of": "X",
+     "random": [
+      [
+       "X",
+       [
+        "by_density",
+        [
+         "piecewise",
+         [
+          "list",
+          [
+           "add",
+           1,
+           "x"
+          ],
+          [
+           "and",
+           [
+            "le",
+            -1,
+            "x"
+           ],
+           [
+            "le",
+            "x",
+            0
+           ]
+          ]
+         ],
+         [
+          "list",
+          [
+           "subtract",
+           1,
+           "x"
+          ],
+          [
+           "and",
+           [
+            "lt",
+            0,
+            "x"
+           ],
+           [
+            "le",
+            "x",
+            1
+           ]
+          ]
+         ],
+         [
+          "list",
+          0,
+          [
+           "const",
+           "true"
+          ]
+         ]
+        ],
+        "x",
+        -1,
+        1
+       ]
+      ]
+     ],
+     "variable": "u"
+    }
+   ],
+   "text": [
+    "s1: quantile at u of X for X ~ by_density(piecewise([1 + x, -1 <= x and x <= 0], [1 - x, 0 < x and x <= 1], [0, true]), x, -1, 1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "piecewise([-1 + sqrt(2*u), u <= 1/2], [1 - sqrt(2 - 2*u), true])",
+  "range": {
+   "u": [
+    0.05,
+    0.95
+   ]
+  }
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/51465708",
+  "license": "CC BY-SA 4.0",
+  "sha256": "2f0419d436f111bb0849731931f7f86f282c11e708a2e78d65e2175060a9ac5a"
+ },
+ "converted": "by hand"
+}

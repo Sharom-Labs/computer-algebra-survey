@@ -1,0 +1,110 @@
+{
+ "id": 1139,
+ "name": "secret-santa-for-twelve",
+ "title": "Permutations of twelve that leave nobody in place",
+ "since": "2027.1",
+ "topic": "combinatorics",
+ "secondary_topics": [],
+ "subtopic": "permutations",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "176214841. The question is about drawing such permutations; the number 12 and the sum are ours.",
+ "text": "sum (-1)^k*factorial(12)/factorial(k) for k from 0 to 12",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "divide",
+   [
+    "multiply",
+    [
+     "power",
+     -1,
+     "k"
+    ],
+    [
+     "factorial",
+     12
+    ]
+   ],
+   [
+    "factorial",
+    "k"
+   ]
+  ],
+  "variable": "k",
+  "from": 0,
+  "to": 12
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       [
+        "power",
+        -1,
+        "k"
+       ],
+       [
+        "factorial",
+        12
+       ]
+      ],
+      [
+       "factorial",
+       "k"
+      ]
+     ],
+     "variable": "k",
+     "from": 0,
+     "to": 12
+    }
+   ],
+   "text": [
+    "s1: sum (-1)^k*factorial(12)/factorial(k) for k from 0 to 12"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "exact",
+  "value": "176214841"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/8609644",
+  "license": "CC BY-SA 3.0",
+  "sha256": "6205b3b18c41e62b90dca75ac113503047559a8488ab564a3e9125a9d14c887c"
+ },
+ "converted": "by hand"
+}

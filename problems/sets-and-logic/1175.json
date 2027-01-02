@@ -1,0 +1,83 @@
+{
+ "id": 1175,
+ "name": "exclusive-or-in-conjunctive-form",
+ "title": "Exclusive or of three letters as a conjunction",
+ "since": "2027.1",
+ "topic": "sets-and-logic",
+ "secondary_topics": [],
+ "subtopic": "normal forms",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "Four clauses with three letters each.",
+ "text": "conjunctive form xor(x, y, z)",
+ "problem": {
+  "operation": "conjunctive_form",
+  "of": [
+   "xor",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "boolean"
+  },
+  "y": {
+   "domain": "boolean"
+  },
+  "z": {
+   "domain": "boolean"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "conjunctive_form",
+     "of": [
+      "xor",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: conjunctive form xor(x, y, z)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "logic",
+  "shape": "conjunctive"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

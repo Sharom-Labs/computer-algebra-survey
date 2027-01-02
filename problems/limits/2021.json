@@ -1,0 +1,100 @@
+{
+ "id": 2021,
+ "name": "x-times-sine-of-100-over-x",
+ "title": "x sin(100/x) for large x",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "0 times infinity",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "A test item whose speed changed a lot.",
+ "text": "limit of x*sin(100/x) as x -> oo",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "multiply",
+   "x",
+   [
+    "sin",
+    [
+     "divide",
+     100,
+     "x"
+    ]
+   ]
+  ],
+  "variable": "x",
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "multiply",
+      "x",
+      [
+       "sin",
+       [
+        "divide",
+        100,
+        "x"
+       ]
+      ]
+     ],
+     "variable": "x",
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of x*sin(100/x) as x -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "100"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://sourceforge.net/p/maxima/mailman/message/37744317/",
+  "license": null,
+  "sha256": "5fa18b823ec204770118614919759c3ddab920509a44892a1d7e57b280366c5f"
+ },
+ "converted": "by hand"
+}

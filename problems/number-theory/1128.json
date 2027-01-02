@@ -1,0 +1,71 @@
+{
+ "id": 1128,
+ "name": "order-of-2-modulo-101",
+ "title": "Multiplicative order of 2 modulo 101",
+ "since": "2027.1",
+ "topic": "number-theory",
+ "secondary_topics": [],
+ "subtopic": "orders",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "100, so 2 is a primitive root.",
+ "text": "compute multiplicative_order(2, 101)",
+ "problem": {
+  "operation": "compute",
+  "of": [
+   "multiplicative_order",
+   2,
+   101
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "compute",
+     "of": [
+      "multiplicative_order",
+      2,
+      101
+     ]
+    }
+   ],
+   "text": [
+    "s1: compute multiplicative_order(2, 101)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "exact",
+  "value": "100"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

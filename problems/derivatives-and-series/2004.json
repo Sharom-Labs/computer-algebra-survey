@@ -1,0 +1,185 @@
+{
+ "id": 2004,
+ "name": "series-of-a-nested-square-root-with-letters",
+ "title": "Expansion of a nested square root with five letters",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "Taylor series",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "The first terms of the expansion with all letters kept.",
+ "text": "series of sqrt((a + b*x^2 + sqrt(c + d*x^2 + g*x^4))/2) in x at 0, terms below order 5",
+ "problem": {
+  "operation": "series",
+  "of": [
+   "sqrt",
+   [
+    "divide",
+    [
+     "add",
+     "a",
+     [
+      "multiply",
+      "b",
+      [
+       "power",
+       "x",
+       2
+      ]
+     ],
+     [
+      "sqrt",
+      [
+       "add",
+       "c",
+       [
+        "multiply",
+        "d",
+        [
+         "power",
+         "x",
+         2
+        ]
+       ],
+       [
+        "multiply",
+        "g",
+        [
+         "power",
+         "x",
+         4
+        ]
+       ]
+      ]
+     ]
+    ],
+    2
+   ]
+  ],
+  "variable": "x",
+  "at": 0,
+  "order": 5
+ },
+ "symbols": {
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "b": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "c": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "d": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "g": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "series",
+     "of": [
+      "sqrt",
+      [
+       "divide",
+       [
+        "add",
+        "a",
+        [
+         "multiply",
+         "b",
+         [
+          "power",
+          "x",
+          2
+         ]
+        ],
+        [
+         "sqrt",
+         [
+          "add",
+          "c",
+          [
+           "multiply",
+           "d",
+           [
+            "power",
+            "x",
+            2
+           ]
+          ],
+          [
+           "multiply",
+           "g",
+           [
+            "power",
+            "x",
+            4
+           ]
+          ]
+         ]
+        ]
+       ],
+       2
+      ]
+     ],
+     "variable": "x",
+     "at": 0,
+     "order": 5
+    }
+   ],
+   "text": [
+    "s1: series of sqrt((a + b*x^2 + sqrt(c + d*x^2 + g*x^4))/2) in x at 0, terms below order 5"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "2^(-1/2)*sqrt(a + sqrt(c)) + 1/4*2^(-1/2)*((a + sqrt(c))*c)^(-1/2)*(2*b*sqrt(c) + d)*x^2 + -1/32*2^(-1/2)*((a + sqrt(c))*c)^(-3/2)*(4*b^2*c^(3/2) + 4*b*c*d + 2*a*d^2 + 3*sqrt(c)*d^2 + -8*a*c*g + -8*c^(3/2)*g)*x^4"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://github.com/Observatorio-de-Matematica/Maxima-References/blob/37a92d63e621a4cd189b67ac1161030055d0a250/mailing_list_2000-2016/2005.txt",
+  "license": null,
+  "sha256": "29853b03b32101c6d8a090d4d1888da4131e070d07a5a54361301f5426e13c36"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,121 @@
+{
+ "id": 89,
+ "name": "fricas-solve-6456a1",
+ "title": "Solve x + y = 1; x - y = 1",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "All solutions for x, y.",
+ "text": "solve x + y = 1, x - y = 1 for x, y",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     "x",
+     "y"
+    ],
+    1
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     "x",
+     "y"
+    ],
+    1
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        "x",
+        "y"
+       ],
+       1
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        "x",
+        "y"
+       ],
+       1
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x + y = 1, x - y = 1 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "FriCAS",
+  "site": "FriCAS test files",
+  "url": "https://github.com/fricas/fricas/blob/f6c146ab9517fd88a3ebe49c1e996616aee61c61/src/input/bugs2014.input",
+  "license": "BSD-3-Clause",
+  "sha256": "9da3481957ada3df49ccb5b71cdc2f462f4f1b5ab7c441046d154bf678313ab8"
+ },
+ "converted": "by program"
+}

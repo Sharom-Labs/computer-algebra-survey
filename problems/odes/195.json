@@ -1,0 +1,153 @@
+{
+ "id": 195,
+ "name": "mathematica-solve-ode-b825f4",
+ "title": "derivative(m(t), t, 1) = -38/1180*m(t)",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The function m(t) with the given start values.",
+ "text": "solve derivative(m(t), t, 1) = -38/1180*m(t) for m, m(0) = p",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "m",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "multiply",
+     [
+      "divide",
+      -38,
+      1180
+     ],
+     [
+      "call",
+      "m",
+      "t"
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "m"
+  ],
+  "variable": "t",
+  "initial": [
+   [
+    "m",
+    0,
+    0,
+    "p"
+   ]
+  ]
+ },
+ "symbols": {
+  "p": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "m"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "m",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "multiply",
+        [
+         "divide",
+         -38,
+         1180
+        ],
+        [
+         "call",
+         "m",
+         "t"
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "m"
+     ],
+     "variable": "t",
+     "initial": [
+      [
+       "m",
+       0,
+       0,
+       "p"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(m(t), t, 1) = -38/1180*m(t) for m, m(0) = p"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "ode",
+  "constants": 0,
+  "linear": true
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the function into the equation."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/163566",
+  "license": "CC BY-SA 3.0",
+  "sha256": "60b86d7898d9be66af5000d37f4ee9e297c350e7a8a6ceba143e4671494efd42"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,86 @@
+{
+ "id": 155,
+ "name": "mathematica-sum-99091b",
+ "title": "Sum of log(x) from 1 to L",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The value of the sum, without a sum sign.",
+ "text": "sum log(x) for n from 1 to L",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "log",
+   "x"
+  ],
+  "variable": "n",
+  "from": 1,
+  "to": "L"
+ },
+ "symbols": {
+  "L": {
+   "domain": "integer"
+  },
+  "n": {
+   "domain": "integer"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "log",
+      "x"
+     ],
+     "variable": "n",
+     "from": 1,
+     "to": "L"
+    }
+   ],
+   "text": [
+    "s1: sum log(x) for n from 1 to L"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/186438",
+  "license": "CC BY-SA 4.0",
+  "sha256": "7868ff0a0bb256c17ba5c925d32caccc4593236ddabcc52c29f8ad69d4e53bf3"
+ },
+ "converted": "by program"
+}

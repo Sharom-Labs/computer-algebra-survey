@@ -1,0 +1,187 @@
+{
+ "id": 130,
+ "name": "reduce-differentiate-5ffe0e",
+ "title": "Derivative of pv + pmt*(1 + s*r)*(1 - (1 + r)^-n)/r + fv*(1 + r)^-n",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate pv + pmt*(1 + s*r)*(1 - (1 + r)^-n)/r + fv*(1 + r)^-n by r",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "add",
+   "pv",
+   [
+    "divide",
+    [
+     "multiply",
+     "pmt",
+     [
+      "add",
+      1,
+      [
+       "multiply",
+       "s",
+       "r"
+      ]
+     ],
+     [
+      "subtract",
+      1,
+      [
+       "power",
+       [
+        "add",
+        1,
+        "r"
+       ],
+       [
+        "negate",
+        "n"
+       ]
+      ]
+     ]
+    ],
+    "r"
+   ],
+   [
+    "multiply",
+    "fv",
+    [
+     "power",
+     [
+      "add",
+      1,
+      "r"
+     ],
+     [
+      "negate",
+      "n"
+     ]
+    ]
+   ]
+  ],
+  "variable": "r"
+ },
+ "symbols": {
+  "fv": {
+   "domain": "complex"
+  },
+  "n": {
+   "domain": "complex"
+  },
+  "pmt": {
+   "domain": "complex"
+  },
+  "pv": {
+   "domain": "complex"
+  },
+  "r": {
+   "domain": "complex"
+  },
+  "s": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "add",
+      "pv",
+      [
+       "divide",
+       [
+        "multiply",
+        "pmt",
+        [
+         "add",
+         1,
+         [
+          "multiply",
+          "s",
+          "r"
+         ]
+        ],
+        [
+         "subtract",
+         1,
+         [
+          "power",
+          [
+           "add",
+           1,
+           "r"
+          ],
+          [
+           "negate",
+           "n"
+          ]
+         ]
+        ]
+       ],
+       "r"
+      ],
+      [
+       "multiply",
+       "fv",
+       [
+        "power",
+        [
+         "add",
+         1,
+         "r"
+        ],
+        [
+         "negate",
+         "n"
+        ]
+       ]
+      ]
+     ],
+     "variable": "r"
+    }
+   ],
+   "text": [
+    "s1: differentiate pv + pmt*(1 + s*r)*(1 - (1 + r)^-n)/r + fv*(1 + r)^-n by r"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE developers' mailing list",
+  "url": "https://sourceforge.net/p/reduce-algebra/mailman/message/33474192/",
+  "license": null,
+  "sha256": "e239e5b85fd38f1a5a0a21d418b283d1a40975f81416019b97fe41b63aa0e23f"
+ },
+ "converted": "by program"
+}

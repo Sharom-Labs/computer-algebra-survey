@@ -1,0 +1,108 @@
+{
+ "id": 1137,
+ "name": "sequence-with-period-three",
+ "title": "Formula for the coefficients of x/(1 + x + x^2)",
+ "since": "2027.1",
+ "topic": "combinatorics",
+ "secondary_topics": [
+  "recurrences"
+ ],
+ "subtopic": "generating functions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "0, 1, -1, and so on with period 3.",
+ "text": "coefficient of x^n in x/(1 + x + x^2)",
+ "problem": {
+  "operation": "coefficient",
+  "of": [
+   "divide",
+   "x",
+   [
+    "add",
+    1,
+    "x",
+    [
+     "power",
+     "x",
+     2
+    ]
+   ]
+  ],
+  "variable": "x",
+  "power": "n"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "n": {
+   "domain": "natural"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "coefficient",
+     "of": [
+      "divide",
+      "x",
+      [
+       "add",
+       1,
+       "x",
+       [
+        "power",
+        "x",
+        2
+       ]
+      ]
+     ],
+     "variable": "x",
+     "power": "n"
+    }
+   ],
+   "text": [
+    "s1: coefficient of x^n in x/(1 + x + x^2)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "2*sin(2*pi*n/3)/sqrt(3)",
+  "special": [
+   {
+    "n": "0"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4834752",
+  "license": "CC BY-SA 4.0",
+  "sha256": "19d0789c1f1b7d7a957d6e051eafaa3f92890b93b2815e80591f1f9a9ccfec23"
+ },
+ "converted": "by hand"
+}

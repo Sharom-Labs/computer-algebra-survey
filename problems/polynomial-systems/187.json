@@ -1,0 +1,735 @@
+{
+ "id": 187,
+ "name": "sage-solve-4d83b5",
+ "title": "Solve 11 equations for 11 unknowns, without functions",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "completeness",
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for N, a, b, c, d, u, v, s, t, m, n.",
+ "text": "solve N - 65 = 0, u^2 + v^2 - s^2 - t^2 - a = 0, 2*(u*t + v*s) - b = 0, 2*(v*t - u*s) - c = 0, u^2 + v^2 + s^2 + t^2 - d = 0, d + a - c^2 = 0, 36*m^2 + 18*m + 4*n^2 + 2*n + 3 - d = 0, 24*m*n + 6*m + 6*n + 1 - a = 0, 2*(3*m + n + 1)*(6*m - 2*n + 1) - b = 0, 2*(3*m + n + 1) - c = 0, 3*(3*N - 3)/6 + 1 - a = 0 for N, a, b, c, d, u, v, s, t, m, n",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     "N",
+     65
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "subtract",
+      [
+       "subtract",
+       [
+        "add",
+        [
+         "power",
+         "u",
+         2
+        ],
+        [
+         "power",
+         "v",
+         2
+        ]
+       ],
+       [
+        "power",
+        "s",
+        2
+       ]
+      ],
+      [
+       "power",
+       "t",
+       2
+      ]
+     ],
+     "a"
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      2,
+      [
+       "add",
+       [
+        "multiply",
+        "u",
+        "t"
+       ],
+       [
+        "multiply",
+        "v",
+        "s"
+       ]
+      ]
+     ],
+     "b"
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      2,
+      [
+       "subtract",
+       [
+        "multiply",
+        "v",
+        "t"
+       ],
+       [
+        "multiply",
+        "u",
+        "s"
+       ]
+      ]
+     ],
+     "c"
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "power",
+       "u",
+       2
+      ],
+      [
+       "power",
+       "v",
+       2
+      ],
+      [
+       "power",
+       "s",
+       2
+      ],
+      [
+       "power",
+       "t",
+       2
+      ]
+     ],
+     "d"
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      "d",
+      "a"
+     ],
+     [
+      "power",
+      "c",
+      2
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "multiply",
+       36,
+       [
+        "power",
+        "m",
+        2
+       ]
+      ],
+      [
+       "multiply",
+       18,
+       "m"
+      ],
+      [
+       "multiply",
+       4,
+       [
+        "power",
+        "n",
+        2
+       ]
+      ],
+      [
+       "multiply",
+       2,
+       "n"
+      ],
+      3
+     ],
+     "d"
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "multiply",
+       24,
+       "m",
+       "n"
+      ],
+      [
+       "multiply",
+       6,
+       "m"
+      ],
+      [
+       "multiply",
+       6,
+       "n"
+      ],
+      1
+     ],
+     "a"
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      2,
+      [
+       "add",
+       [
+        "multiply",
+        3,
+        "m"
+       ],
+       "n",
+       1
+      ],
+      [
+       "add",
+       [
+        "subtract",
+        [
+         "multiply",
+         6,
+         "m"
+        ],
+        [
+         "multiply",
+         2,
+         "n"
+        ]
+       ],
+       1
+      ]
+     ],
+     "b"
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      2,
+      [
+       "add",
+       [
+        "multiply",
+        3,
+        "m"
+       ],
+       "n",
+       1
+      ]
+     ],
+     "c"
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "divide",
+       [
+        "multiply",
+        3,
+        [
+         "subtract",
+         [
+          "multiply",
+          3,
+          "N"
+         ],
+         3
+        ]
+       ],
+       6
+      ],
+      1
+     ],
+     "a"
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "N",
+   "a",
+   "b",
+   "c",
+   "d",
+   "u",
+   "v",
+   "s",
+   "t",
+   "m",
+   "n"
+  ]
+ },
+ "symbols": {
+  "N": {
+   "domain": "complex"
+  },
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  },
+  "d": {
+   "domain": "complex"
+  },
+  "m": {
+   "domain": "complex"
+  },
+  "n": {
+   "domain": "complex"
+  },
+  "s": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "complex"
+  },
+  "u": {
+   "domain": "complex"
+  },
+  "v": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        "N",
+        65
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "subtract",
+          [
+           "add",
+           [
+            "power",
+            "u",
+            2
+           ],
+           [
+            "power",
+            "v",
+            2
+           ]
+          ],
+          [
+           "power",
+           "s",
+           2
+          ]
+         ],
+         [
+          "power",
+          "t",
+          2
+         ]
+        ],
+        "a"
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         2,
+         [
+          "add",
+          [
+           "multiply",
+           "u",
+           "t"
+          ],
+          [
+           "multiply",
+           "v",
+           "s"
+          ]
+         ]
+        ],
+        "b"
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         2,
+         [
+          "subtract",
+          [
+           "multiply",
+           "v",
+           "t"
+          ],
+          [
+           "multiply",
+           "u",
+           "s"
+          ]
+         ]
+        ],
+        "c"
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "power",
+          "u",
+          2
+         ],
+         [
+          "power",
+          "v",
+          2
+         ],
+         [
+          "power",
+          "s",
+          2
+         ],
+         [
+          "power",
+          "t",
+          2
+         ]
+        ],
+        "d"
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         "d",
+         "a"
+        ],
+        [
+         "power",
+         "c",
+         2
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "multiply",
+          36,
+          [
+           "power",
+           "m",
+           2
+          ]
+         ],
+         [
+          "multiply",
+          18,
+          "m"
+         ],
+         [
+          "multiply",
+          4,
+          [
+           "power",
+           "n",
+           2
+          ]
+         ],
+         [
+          "multiply",
+          2,
+          "n"
+         ],
+         3
+        ],
+        "d"
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "multiply",
+          24,
+          "m",
+          "n"
+         ],
+         [
+          "multiply",
+          6,
+          "m"
+         ],
+         [
+          "multiply",
+          6,
+          "n"
+         ],
+         1
+        ],
+        "a"
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         2,
+         [
+          "add",
+          [
+           "multiply",
+           3,
+           "m"
+          ],
+          "n",
+          1
+         ],
+         [
+          "add",
+          [
+           "subtract",
+           [
+            "multiply",
+            6,
+            "m"
+           ],
+           [
+            "multiply",
+            2,
+            "n"
+           ]
+          ],
+          1
+         ]
+        ],
+        "b"
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         2,
+         [
+          "add",
+          [
+           "multiply",
+           3,
+           "m"
+          ],
+          "n",
+          1
+         ]
+        ],
+        "c"
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "divide",
+          [
+           "multiply",
+           3,
+           [
+            "subtract",
+            [
+             "multiply",
+             3,
+             "N"
+            ],
+            3
+           ]
+          ],
+          6
+         ],
+         1
+        ],
+        "a"
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "N",
+      "a",
+      "b",
+      "c",
+      "d",
+      "u",
+      "v",
+      "s",
+      "t",
+      "m",
+      "n"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve N - 65 = 0, u^2 + v^2 - s^2 - t^2 - a = 0, 2*(u*t + v*s) - b = 0, 2*(v*t - u*s) - c = 0, u^2 + v^2 + s^2 + t^2 - d = 0, d + a - c^2 = 0, 36*m^2 + 18*m + 4*n^2 + 2*n + 3 - d = 0, 24*m*n + 6*m + 6*n + 1 - a = 0, 2*(3*m + n + 1)*(6*m - 2*n + 1) - b = 0, 2*(3*m + n + 1) - c = 0, 3*(3*N - 3)/6 + 1 - a = 0 for N, a, b, c, d, u, v, s, t, m, n"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "Ask Sage",
+  "url": "https://ask.sagemath.org/question/85649/question-about-parametric-resolution-of-a-nonlinear-system/",
+  "license": "CC BY-SA 3.0",
+  "sha256": "50df167ee59aa687ba331aa0868cef425ca43f901a5f4e9e7a1670ef4c3aedc2"
+ },
+ "converted": "by program"
+}

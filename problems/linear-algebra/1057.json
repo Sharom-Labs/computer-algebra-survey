@@ -1,0 +1,100 @@
+{
+ "id": 1057,
+ "name": "pseudoinverse-of-rank-one",
+ "title": "Pseudoinverse of a matrix of rank 1",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "pseudoinverse",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The transposed matrix divided by 70. The question is general; the matrix is ours.",
+ "text": "pseudoinverse matrix([1, 2], [2, 4], [3, 6])",
+ "problem": {
+  "operation": "pseudoinverse",
+  "of": [
+   "matrix",
+   [
+    "list",
+    1,
+    2
+   ],
+   [
+    "list",
+    2,
+    4
+   ],
+   [
+    "list",
+    3,
+    6
+   ]
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "pseudoinverse",
+     "of": [
+      "matrix",
+      [
+       "list",
+       1,
+       2
+      ],
+      [
+       "list",
+       2,
+       4
+      ],
+      [
+       "list",
+       3,
+       6
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: pseudoinverse matrix([1, 2], [2, 4], [3, 6])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "matrix",
+  "value": "matrix([1/70, 1/35, 3/70], [1/35, 2/35, 3/35])"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "The formula with the inverse of A^T A fails, because that matrix is singular.",
+ "source": {
+  "written_for": "PARI/GP",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/854578",
+  "license": "CC BY-SA 3.0",
+  "sha256": "9ef7ab6f8120bf21fd49c26cbb9ab3e054595349770fb88a7c6266124a2953f3"
+ },
+ "converted": "by hand"
+}

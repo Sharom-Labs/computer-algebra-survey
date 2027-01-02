@@ -1,0 +1,121 @@
+{
+ "id": 252,
+ "name": "maxima-eigenvalues-f380e4",
+ "title": "Eigenvalues of a 2 by 2 matrix with letters",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The eigenvalues, each as often as it occurs.",
+ "text": "eigenvalues matrix([a, b], [c, -a])",
+ "problem": {
+  "operation": "eigenvalues",
+  "of": [
+   "matrix",
+   [
+    "list",
+    "a",
+    "b"
+   ],
+   [
+    "list",
+    "c",
+    [
+     "negate",
+     "a"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "real"
+  },
+  "b": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "c": {
+   "domain": "real",
+   "sign": "negative"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "lt",
+   [
+    "multiply",
+    "b",
+    "c"
+   ],
+   [
+    "negate",
+    [
+     "power",
+     "a",
+     2
+    ]
+   ]
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "eigenvalues",
+     "of": [
+      "matrix",
+      [
+       "list",
+       "a",
+       "b"
+      ],
+      [
+       "list",
+       "c",
+       [
+        "negate",
+        "a"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: eigenvalues matrix([a, b], [c, -a])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "eigenvalues"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker compares with the numeric eigenvalues."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/33811781",
+  "license": "CC BY-SA 3.0",
+  "sha256": "b66f5dba71494798d8f555bf73c528db62c85024207910ba68b653230694962b"
+ },
+ "converted": "by program"
+}

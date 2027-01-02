@@ -1,0 +1,131 @@
+{
+ "id": 288,
+ "name": "maxima-integrate-3586e8",
+ "title": "Integral of integral(sqrt(4*x^2 - y^2), y, 0, x) from 0 to 1",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "The value of the integral.",
+ "text": "integrate integral(sqrt(4*x^2 - y^2), y, 0, x) over x from 0 to 1",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "integral",
+   [
+    "sqrt",
+    [
+     "subtract",
+     [
+      "multiply",
+      4,
+      [
+       "power",
+       "x",
+       2
+      ]
+     ],
+     [
+      "power",
+      "y",
+      2
+     ]
+    ]
+   ],
+   "y",
+   0,
+   "x"
+  ],
+  "variable": "x",
+  "from": 0,
+  "to": 1
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "sqrt",
+      [
+       "subtract",
+       [
+        "multiply",
+        4,
+        [
+         "power",
+         "x",
+         2
+        ]
+       ],
+       [
+        "power",
+        "y",
+        2
+       ]
+      ]
+     ],
+     "variable": "y",
+     "from": 0,
+     "to": "x"
+    },
+    {
+     "name": "s2",
+     "operation": "integrate",
+     "of": [
+      "ref",
+      "s1"
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": 1
+    }
+   ],
+   "text": [
+    "s1: integrate sqrt(4*x^2 - y^2) over y from 0 to x",
+    "s2: integrate @s1 over x from 0 to 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://github.com/Observatorio-de-Matematica/Maxima-References/blob/37a92d63e621a4cd189b67ac1161030055d0a250/mailing_list_2000-2016/2011.txt",
+  "license": null,
+  "sha256": "179c6c34660ec5ccdcdf75caeed39f65712ea0fa14e4fc0c2f4424c8f4965d7d"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,338 @@
+{
+ "id": 310,
+ "name": "maple-expand-c3f040",
+ "title": "Expand an expression without functions",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "The expression multiplied out.",
+ "text": "expand (dtL + dL)^aL*(dtS + dS)^aS*(dtR + dR)^aR*(dtLS + dLS)^aLS*(dtLR + dLR)^aLR*(dtRS + dRS)^aRS*(dtLRS + dLRS)^aLRS - dL^aL*dS^aS*dR^aR*dLS^aLS*dLR^aLR*dRS^aRS*dLRS^aLRS",
+ "problem": {
+  "operation": "expand",
+  "of": [
+   "subtract",
+   [
+    "multiply",
+    [
+     "power",
+     [
+      "add",
+      "dtL",
+      "dL"
+     ],
+     "aL"
+    ],
+    [
+     "power",
+     [
+      "add",
+      "dtS",
+      "dS"
+     ],
+     "aS"
+    ],
+    [
+     "power",
+     [
+      "add",
+      "dtR",
+      "dR"
+     ],
+     "aR"
+    ],
+    [
+     "power",
+     [
+      "add",
+      "dtLS",
+      "dLS"
+     ],
+     "aLS"
+    ],
+    [
+     "power",
+     [
+      "add",
+      "dtLR",
+      "dLR"
+     ],
+     "aLR"
+    ],
+    [
+     "power",
+     [
+      "add",
+      "dtRS",
+      "dRS"
+     ],
+     "aRS"
+    ],
+    [
+     "power",
+     [
+      "add",
+      "dtLRS",
+      "dLRS"
+     ],
+     "aLRS"
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "power",
+     "dL",
+     "aL"
+    ],
+    [
+     "power",
+     "dS",
+     "aS"
+    ],
+    [
+     "power",
+     "dR",
+     "aR"
+    ],
+    [
+     "power",
+     "dLS",
+     "aLS"
+    ],
+    [
+     "power",
+     "dLR",
+     "aLR"
+    ],
+    [
+     "power",
+     "dRS",
+     "aRS"
+    ],
+    [
+     "power",
+     "dLRS",
+     "aLRS"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "aL": {
+   "domain": "complex"
+  },
+  "aLR": {
+   "domain": "complex"
+  },
+  "aLRS": {
+   "domain": "complex"
+  },
+  "aLS": {
+   "domain": "complex"
+  },
+  "aR": {
+   "domain": "complex"
+  },
+  "aRS": {
+   "domain": "complex"
+  },
+  "aS": {
+   "domain": "complex"
+  },
+  "dL": {
+   "domain": "complex"
+  },
+  "dLR": {
+   "domain": "complex"
+  },
+  "dLRS": {
+   "domain": "complex"
+  },
+  "dLS": {
+   "domain": "complex"
+  },
+  "dR": {
+   "domain": "complex"
+  },
+  "dRS": {
+   "domain": "complex"
+  },
+  "dS": {
+   "domain": "complex"
+  },
+  "dtL": {
+   "domain": "complex"
+  },
+  "dtLR": {
+   "domain": "complex"
+  },
+  "dtLRS": {
+   "domain": "complex"
+  },
+  "dtLS": {
+   "domain": "complex"
+  },
+  "dtR": {
+   "domain": "complex"
+  },
+  "dtRS": {
+   "domain": "complex"
+  },
+  "dtS": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "expand",
+     "of": [
+      "subtract",
+      [
+       "multiply",
+       [
+        "power",
+        [
+         "add",
+         "dtL",
+         "dL"
+        ],
+        "aL"
+       ],
+       [
+        "power",
+        [
+         "add",
+         "dtS",
+         "dS"
+        ],
+        "aS"
+       ],
+       [
+        "power",
+        [
+         "add",
+         "dtR",
+         "dR"
+        ],
+        "aR"
+       ],
+       [
+        "power",
+        [
+         "add",
+         "dtLS",
+         "dLS"
+        ],
+        "aLS"
+       ],
+       [
+        "power",
+        [
+         "add",
+         "dtLR",
+         "dLR"
+        ],
+        "aLR"
+       ],
+       [
+        "power",
+        [
+         "add",
+         "dtRS",
+         "dRS"
+        ],
+        "aRS"
+       ],
+       [
+        "power",
+        [
+         "add",
+         "dtLRS",
+         "dLRS"
+        ],
+        "aLRS"
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "power",
+        "dL",
+        "aL"
+       ],
+       [
+        "power",
+        "dS",
+        "aS"
+       ],
+       [
+        "power",
+        "dR",
+        "aR"
+       ],
+       [
+        "power",
+        "dLS",
+        "aLS"
+       ],
+       [
+        "power",
+        "dLR",
+        "aLR"
+       ],
+       [
+        "power",
+        "dRS",
+        "aRS"
+       ],
+       [
+        "power",
+        "dLRS",
+        "aLRS"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: expand (dtL + dL)^aL*(dtS + dS)^aS*(dtR + dR)^aR*(dtLS + dLS)^aLS*(dtLR + dLR)^aLR*(dtRS + dRS)^aRS*(dtLRS + dLRS)^aLRS - dL^aL*dS^aS*dR^aR*dLS^aLS*dLR^aLR*dRS^aRS*dLRS^aLRS"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "GitHub",
+  "url": "https://github.com/terhorst/EandR-timeseries/blob/42391f902b867e4653d3d120e0be53c4251213f5/threelocus/scripts/3l.mpl",
+  "license": "MIT",
+  "sha256": "b7872f6ecdb8732d7925d09d888368c45ed3d5140c4dc45129e0fbd10350adfd"
+ },
+ "converted": "by program"
+}

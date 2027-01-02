@@ -17,8 +17,8 @@ class Unknown(ValueError):
     """A head without a numeric meaning here."""
 
 
-def _heaviside(x):
-    return mp.mpf(0) if x < 0 else mp.mpf(1) if x > 0 else mp.mpf(1) / 2
+def _heaviside(x, at_zero=mp.mpf(1) / 2):
+    return mp.mpf(0) if x < 0 else mp.mpf(1) if x > 0 else at_zero
 
 
 def _sign(x):

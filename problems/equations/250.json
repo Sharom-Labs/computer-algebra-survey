@@ -1,0 +1,161 @@
+{
+ "id": 250,
+ "name": "sympy-solve-834d29",
+ "title": "Solve pi_t = 1/(h*alpha)*(v_t - (1 + b*alpha)*y_t)",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "All solutions for pi_t.",
+ "text": "solve pi_t = 1/(h*alpha)*(v_t - (1 + b*alpha)*y_t) for pi_t",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    "pi_t",
+    [
+     "multiply",
+     [
+      "divide",
+      1,
+      [
+       "multiply",
+       "h",
+       "alpha"
+      ]
+     ],
+     [
+      "subtract",
+      "v_t",
+      [
+       "multiply",
+       [
+        "add",
+        1,
+        [
+         "multiply",
+         "b",
+         "alpha"
+        ]
+       ],
+       "y_t"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "pi_t"
+  ]
+ },
+ "symbols": {
+  "alpha": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "h": {
+   "domain": "complex"
+  },
+  "pi_t": {
+   "domain": "complex"
+  },
+  "v_t": {
+   "domain": "complex"
+  },
+  "y_t": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       "pi_t",
+       [
+        "multiply",
+        [
+         "divide",
+         1,
+         [
+          "multiply",
+          "h",
+          "alpha"
+         ]
+        ],
+        [
+         "subtract",
+         "v_t",
+         [
+          "multiply",
+          [
+           "add",
+           1,
+           [
+            "multiply",
+            "b",
+            "alpha"
+           ]
+          ],
+          "y_t"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "pi_t"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve pi_t = 1/(h*alpha)*(v_t - (1 + b*alpha)*y_t) for pi_t"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "GitHub",
+  "url": "https://github.com/NumEconCopenhagen/projects-2019-bcg/blob/bf3b5074359baf08533f858bf452ade2d56c5122/examproject/exam_2019.ipynb",
+  "license": "MIT",
+  "sha256": "80f49cf09c931d5565586d86815cd0a6cbe247fd0ec70f5d081b42bfa37c4f15"
+ },
+ "converted": "by program"
+}

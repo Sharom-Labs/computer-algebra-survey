@@ -1,0 +1,199 @@
+{
+ "id": 2193,
+ "name": "maximum-on-a-parabola",
+ "title": "Maximum of sqrt(y^2 - x^2) on x + y^2 = 0",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "constrained extreme values",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The exact value; the numeric function of the system gave a wrong one.",
+ "text": "maximum of sqrt(y^2 - x^2) over x, y with x + y^2 = 0 and 0 < y and y < 2 and -y < x and x < y",
+ "problem": {
+  "operation": "maximum",
+  "of": [
+   "sqrt",
+   [
+    "subtract",
+    [
+     "power",
+     "y",
+     2
+    ],
+    [
+     "power",
+     "x",
+     2
+    ]
+   ]
+  ],
+  "variables": [
+   "list",
+   "x",
+   "y"
+  ],
+  "subject_to": [
+   [
+    "eq",
+    [
+     "add",
+     "x",
+     [
+      "power",
+      "y",
+      2
+     ]
+    ],
+    0
+   ],
+   [
+    "and",
+    [
+     "lt",
+     0,
+     "y"
+    ],
+    [
+     "lt",
+     "y",
+     2
+    ]
+   ],
+   [
+    "and",
+    [
+     "lt",
+     [
+      "negate",
+      "y"
+     ],
+     "x"
+    ],
+    [
+     "lt",
+     "x",
+     "y"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "maximum",
+     "of": [
+      "sqrt",
+      [
+       "subtract",
+       [
+        "power",
+        "y",
+        2
+       ],
+       [
+        "power",
+        "x",
+        2
+       ]
+      ]
+     ],
+     "variables": [
+      "list",
+      "x",
+      "y"
+     ],
+     "subject_to": [
+      [
+       "eq",
+       [
+        "add",
+        "x",
+        [
+         "power",
+         "y",
+         2
+        ]
+       ],
+       0
+      ],
+      [
+       "and",
+       [
+        "lt",
+        0,
+        "y"
+       ],
+       [
+        "lt",
+        "y",
+        2
+       ]
+      ],
+      [
+       "and",
+       [
+        "lt",
+        [
+         "negate",
+         "y"
+        ],
+        "x"
+       ],
+       [
+        "lt",
+        "x",
+        "y"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: maximum of sqrt(y^2 - x^2) over x, y with x + y^2 = 0 and 0 < y and y < 2 and -y < x and x < y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1/2"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/275994",
+  "license": "CC BY-SA 4.0",
+  "sha256": "60ef5013d82453af078b20387f0babc6f2e3e6d0ddfd68d2fb6d566351443204"
+ },
+ "converted": "by hand"
+}

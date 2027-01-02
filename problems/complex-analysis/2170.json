@@ -1,0 +1,97 @@
+{
+ "id": 2170,
+ "name": "integral-around-two-poles",
+ "title": "Integral of 1/(z^2 + 1) around the circle |z| = 2",
+ "since": "2027.1",
+ "topic": "complex-analysis",
+ "secondary_topics": [],
+ "subtopic": "contour integrals",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The two residues cancel.",
+ "text": "integral of 1/(z^2 + 1) by z, once counterclockwise around the circle with center 0 and radius 2",
+ "problem": {
+  "operation": "contour_integral",
+  "of": [
+   "divide",
+   1,
+   [
+    "add",
+    [
+     "power",
+     "z",
+     2
+    ],
+    1
+   ]
+  ],
+  "variable": "z",
+  "center": 0,
+  "radius": 2
+ },
+ "symbols": {
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "contour_integral",
+     "of": [
+      "divide",
+      1,
+      [
+       "add",
+       [
+        "power",
+        "z",
+        2
+       ],
+       1
+      ]
+     ],
+     "variable": "z",
+     "center": 0,
+     "radius": 2
+    }
+   ],
+   "text": [
+    "s1: integral of 1/(z^2 + 1) by z, once counterclockwise around the circle with center 0 and radius 2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "0"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

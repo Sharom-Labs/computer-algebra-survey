@@ -1,0 +1,154 @@
+{
+ "id": 4065,
+ "name": "prove-cotangent-plus-tangent",
+ "title": "Cotangent plus tangent",
+ "since": "2027.1",
+ "topic": "formal-proofs",
+ "secondary_topics": [],
+ "subtopic": "a statement",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "cot x + tan x = csc x sec x wherever all four are defined.",
+ "text": "prove cot(x) + tan(x) = csc(x)*sec(x) if sin(x) != 0 and cos(x) != 0",
+ "problem": {
+  "operation": "prove",
+  "statement": {
+   "says": [
+    "eq",
+    [
+     "add",
+     [
+      "cot",
+      "x"
+     ],
+     [
+      "tan",
+      "x"
+     ]
+    ],
+    [
+     "multiply",
+     [
+      "csc",
+      "x"
+     ],
+     [
+      "sec",
+      "x"
+     ]
+    ]
+   ]
+  }
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "ne",
+   [
+    "sin",
+    "x"
+   ],
+   0
+  ],
+  [
+   "ne",
+   [
+    "cos",
+    "x"
+   ],
+   0
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "prove",
+     "statement": {
+      "says": [
+       "eq",
+       [
+        "add",
+        [
+         "cot",
+         "x"
+        ],
+        [
+         "tan",
+         "x"
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "csc",
+         "x"
+        ],
+        [
+         "sec",
+         "x"
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "text": [
+    "s1: prove cot(x) + tan(x) = csc(x)*sec(x) if sin(x) != 0 and cos(x) != 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "proof",
+  "tests": [
+   {
+    "x": "1"
+   },
+   {
+    "x": "-2"
+   },
+   {
+    "x": "10"
+   }
+  ],
+  "undefined": [
+   {
+    "x": "0"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "(cos^2 + sin^2)/(sin cos) = 1/(sin cos)."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/2555645",
+  "license": "CC BY-SA 3.0",
+  "sha256": "f53f5d6bd49902281c7619f9a4000f780b7e4c83bfe677253a5fa528323183d1"
+ },
+ "converted": "by hand"
+}

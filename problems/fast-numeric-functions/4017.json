@@ -1,0 +1,116 @@
+{
+ "id": 4017,
+ "name": "function-complete-elliptic-integral",
+ "title": "A complete elliptic integral",
+ "since": "2027.1",
+ "topic": "fast-numeric-functions",
+ "secondary_topics": [],
+ "subtopic": "numbers and arrays",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The complete elliptic integral K with parameter m = r/2, as a function.",
+ "text": "elliptic_k(r/2) as a function of r",
+ "problem": {
+  "operation": "compile_function",
+  "of": [
+   "elliptic_k",
+   [
+    "divide",
+    "r",
+    2
+   ]
+  ],
+  "variables": [
+   "r"
+  ],
+  "points": [
+   [
+    "0"
+   ],
+   [
+    "1"
+   ],
+   [
+    "-3"
+   ],
+   [
+    "1.9999999"
+   ]
+  ]
+ },
+ "symbols": {
+  "r": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "compile_function",
+     "of": [
+      "elliptic_k",
+      [
+       "divide",
+       "r",
+       2
+      ]
+     ],
+     "variables": [
+      "r"
+     ],
+     "points": [
+      [
+       "0"
+      ],
+      [
+       "1"
+      ],
+      [
+       "-3"
+      ],
+      [
+       "1.9999999"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: elliptic_k(r/2) as a function of r"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "points",
+  "hard_from": 3
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker evaluates the formula at exactly these doubles with 70 digits."
+ },
+ "notes": "The author has 500 r; scaled here, so that the values are real. Level: ordinary.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/33918358",
+  "license": "CC BY-SA 3.0",
+  "sha256": "fc74776f8b704ebc987a7763303b47ba6c6639f932b8d510a838a60511347b9d"
+ },
+ "converted": "by hand"
+}

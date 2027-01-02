@@ -1,0 +1,93 @@
+{
+ "id": 2224,
+ "name": "second-derivative-of-a-nested-unknown-function",
+ "title": "Second derivative of f(y(x))",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "chain rule",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The formula by Faa di Bruno for two; the system counted one term twice.",
+ "text": "differentiate f(y(x)) by x, 2 times",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "call",
+   "f",
+   [
+    "call",
+    "y",
+    "x"
+   ]
+  ],
+  "variable": "x",
+  "order": 2
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "f",
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "call",
+      "f",
+      [
+       "call",
+       "y",
+       "x"
+      ]
+     ],
+     "variable": "x",
+     "order": 2
+    }
+   ],
+   "text": [
+    "s1: differentiate f(y(x)) by x, 2 times"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals_functions",
+  "value": "partial(f, [2], y(x))*partial(y, [1], x)^2 + partial(f, [1], y(x))*partial(y, [2], x)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/42111375",
+  "license": "CC BY-SA 3.0",
+  "sha256": "e273c62ff42678b1d5da7bdae11763919a9ab22b36e2754c98d99acc7dd8b8a7"
+ },
+ "converted": "by hand"
+}

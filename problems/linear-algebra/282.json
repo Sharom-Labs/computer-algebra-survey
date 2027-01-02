@@ -1,0 +1,229 @@
+{
+ "id": 282,
+ "name": "maxima-solve-707db6",
+ "title": "Solve 4 equations for 4 unknowns, with roots",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for a, b, p, d.",
+ "text": "solve b = a*sqrt(1 - v_e^2), p = a*(1 - v_e^2), c = a*(1 + v_e), d = a*(1 - v_e) for a, b, p, d",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    "b",
+    [
+     "multiply",
+     "a",
+     [
+      "sqrt",
+      [
+       "subtract",
+       1,
+       [
+        "power",
+        "v_e",
+        2
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "eq",
+    "p",
+    [
+     "multiply",
+     "a",
+     [
+      "subtract",
+      1,
+      [
+       "power",
+       "v_e",
+       2
+      ]
+     ]
+    ]
+   ],
+   [
+    "eq",
+    "c",
+    [
+     "multiply",
+     "a",
+     [
+      "add",
+      1,
+      "v_e"
+     ]
+    ]
+   ],
+   [
+    "eq",
+    "d",
+    [
+     "multiply",
+     "a",
+     [
+      "subtract",
+      1,
+      "v_e"
+     ]
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "a",
+   "b",
+   "p",
+   "d"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  },
+  "d": {
+   "domain": "complex"
+  },
+  "p": {
+   "domain": "complex"
+  },
+  "v_e": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       "b",
+       [
+        "multiply",
+        "a",
+        [
+         "sqrt",
+         [
+          "subtract",
+          1,
+          [
+           "power",
+           "v_e",
+           2
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "eq",
+       "p",
+       [
+        "multiply",
+        "a",
+        [
+         "subtract",
+         1,
+         [
+          "power",
+          "v_e",
+          2
+         ]
+        ]
+       ]
+      ],
+      [
+       "eq",
+       "c",
+       [
+        "multiply",
+        "a",
+        [
+         "add",
+         1,
+         "v_e"
+        ]
+       ]
+      ],
+      [
+       "eq",
+       "d",
+       [
+        "multiply",
+        "a",
+        [
+         "subtract",
+         1,
+         "v_e"
+        ]
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "a",
+      "b",
+      "p",
+      "d"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve b = a*sqrt(1 - v_e^2), p = a*(1 - v_e^2), c = a*(1 + v_e), d = a*(1 - v_e) for a, b, p, d"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/22044783",
+  "license": "CC BY-SA 3.0",
+  "sha256": "496cb18bf0d6ae55fa1fed08b4cd2645ab4a90b66dffccd314155217a062ec70"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,350 @@
+{
+ "id": 2212,
+ "name": "volume-of-a-four-dimensional-ball",
+ "title": "Volume of the ball of radius r in four dimensions",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "multiple integrals",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "wanted": "Three nested integrals.",
+ "text": "integrate integral(integral(2*sqrt(r^2 - x^2 - y^2 - z^2), z, -sqrt(r^2 - x^2 - y^2), sqrt(r^2 - x^2 - y^2)), y, -sqrt(r^2 - x^2), sqrt(r^2 - x^2)) by x from -r to r",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "integral",
+   [
+    "integral",
+    [
+     "multiply",
+     2,
+     [
+      "sqrt",
+      [
+       "subtract",
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "power",
+          "r",
+          2
+         ],
+         [
+          "power",
+          "x",
+          2
+         ]
+        ],
+        [
+         "power",
+         "y",
+         2
+        ]
+       ],
+       [
+        "power",
+        "z",
+        2
+       ]
+      ]
+     ]
+    ],
+    "z",
+    [
+     "negate",
+     [
+      "sqrt",
+      [
+       "subtract",
+       [
+        "subtract",
+        [
+         "power",
+         "r",
+         2
+        ],
+        [
+         "power",
+         "x",
+         2
+        ]
+       ],
+       [
+        "power",
+        "y",
+        2
+       ]
+      ]
+     ]
+    ],
+    [
+     "sqrt",
+     [
+      "subtract",
+      [
+       "subtract",
+       [
+        "power",
+        "r",
+        2
+       ],
+       [
+        "power",
+        "x",
+        2
+       ]
+      ],
+      [
+       "power",
+       "y",
+       2
+      ]
+     ]
+    ]
+   ],
+   "y",
+   [
+    "negate",
+    [
+     "sqrt",
+     [
+      "subtract",
+      [
+       "power",
+       "r",
+       2
+      ],
+      [
+       "power",
+       "x",
+       2
+      ]
+     ]
+    ]
+   ],
+   [
+    "sqrt",
+    [
+     "subtract",
+     [
+      "power",
+      "r",
+      2
+     ],
+     [
+      "power",
+      "x",
+      2
+     ]
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": [
+   "negate",
+   "r"
+  ],
+  "to": "r"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  },
+  "r": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "integral",
+      [
+       "integral",
+       [
+        "multiply",
+        2,
+        [
+         "sqrt",
+         [
+          "subtract",
+          [
+           "subtract",
+           [
+            "subtract",
+            [
+             "power",
+             "r",
+             2
+            ],
+            [
+             "power",
+             "x",
+             2
+            ]
+           ],
+           [
+            "power",
+            "y",
+            2
+           ]
+          ],
+          [
+           "power",
+           "z",
+           2
+          ]
+         ]
+        ]
+       ],
+       "z",
+       [
+        "negate",
+        [
+         "sqrt",
+         [
+          "subtract",
+          [
+           "subtract",
+           [
+            "power",
+            "r",
+            2
+           ],
+           [
+            "power",
+            "x",
+            2
+           ]
+          ],
+          [
+           "power",
+           "y",
+           2
+          ]
+         ]
+        ]
+       ],
+       [
+        "sqrt",
+        [
+         "subtract",
+         [
+          "subtract",
+          [
+           "power",
+           "r",
+           2
+          ],
+          [
+           "power",
+           "x",
+           2
+          ]
+         ],
+         [
+          "power",
+          "y",
+          2
+         ]
+        ]
+       ]
+      ],
+      "y",
+      [
+       "negate",
+       [
+        "sqrt",
+        [
+         "subtract",
+         [
+          "power",
+          "r",
+          2
+         ],
+         [
+          "power",
+          "x",
+          2
+         ]
+        ]
+       ]
+      ],
+      [
+       "sqrt",
+       [
+        "subtract",
+        [
+         "power",
+         "r",
+         2
+        ],
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": [
+      "negate",
+      "r"
+     ],
+     "to": "r"
+    }
+   ],
+   "text": [
+    "s1: integrate integral(integral(2*sqrt(r^2 - x^2 - y^2 - z^2), z, -sqrt(r^2 - x^2 - y^2), sqrt(r^2 - x^2 - y^2)), y, -sqrt(r^2 - x^2), sqrt(r^2 - x^2)) by x from -r to r"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "pi^2*r^4/2"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "tests": "Nested limits with square roots, where the signs of r and of the roots matter.",
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

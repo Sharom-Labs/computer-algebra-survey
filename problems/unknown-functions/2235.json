@@ -1,0 +1,106 @@
+{
+ "id": 2235,
+ "name": "second-derivative-of-a-product",
+ "title": "Second derivative of f(x) g(x) exp(x)",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "product rule",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The Leibniz rule.",
+ "text": "differentiate f(x)*g(x)*exp(x) by x, 2 times",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "multiply",
+   [
+    "call",
+    "f",
+    "x"
+   ],
+   [
+    "call",
+    "g",
+    "x"
+   ],
+   [
+    "exp",
+    "x"
+   ]
+  ],
+  "variable": "x",
+  "order": 2
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "f",
+  "g"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "multiply",
+      [
+       "call",
+       "f",
+       "x"
+      ],
+      [
+       "call",
+       "g",
+       "x"
+      ],
+      [
+       "exp",
+       "x"
+      ]
+     ],
+     "variable": "x",
+     "order": 2
+    }
+   ],
+   "text": [
+    "s1: differentiate f(x)*g(x)*exp(x) by x, 2 times"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals_functions",
+  "value": "exp(x)*(partial(f, [2], x)*g(x) + 2*partial(f, [1], x)*partial(g, [1], x) + f(x)*partial(g, [2], x) + 2*partial(f, [1], x)*g(x) + 2*f(x)*partial(g, [1], x) + f(x)*g(x))"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

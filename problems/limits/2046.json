@@ -1,0 +1,108 @@
+{
+ "id": 2046,
+ "name": "root-of-the-factorial-over-n",
+ "title": "(n!)^(1/n)/n",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "sequences",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "A consequence of Stirling's formula.",
+ "text": "limit of factorial(n)^(1/n)/n as n -> oo",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "divide",
+   [
+    "power",
+    [
+     "factorial",
+     "n"
+    ],
+    [
+     "divide",
+     1,
+     "n"
+    ]
+   ],
+   "n"
+  ],
+  "variable": "n",
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "n": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "divide",
+      [
+       "power",
+       [
+        "factorial",
+        "n"
+       ],
+       [
+        "divide",
+        1,
+        "n"
+       ]
+      ],
+      "n"
+     ],
+     "variable": "n",
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of factorial(n)^(1/n)/n as n -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1/e"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

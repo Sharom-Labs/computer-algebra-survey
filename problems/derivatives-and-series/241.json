@@ -1,0 +1,360 @@
+{
+ "id": 241,
+ "name": "mathematica-differentiate-3532b6",
+ "title": "Derivative of an expression without functions",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate (v_e + w + w/(1 + r - v_i))/((1 - x)*(1 - alpha - beta - gamma)*(c0 + c1/(1 + r - v_i) + v_e + w + w/(1 + r - v_i)) + (1 - x)*beta*(c0 + c1/(1 + r - v_i) - p/(1 + r - v_i) + w) + x*(c0 - p)) by p",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "divide",
+   [
+    "add",
+    "v_e",
+    "w",
+    [
+     "divide",
+     "w",
+     [
+      "subtract",
+      [
+       "add",
+       1,
+       "r"
+      ],
+      "v_i"
+     ]
+    ]
+   ],
+   [
+    "add",
+    [
+     "multiply",
+     [
+      "subtract",
+      1,
+      "x"
+     ],
+     [
+      "subtract",
+      [
+       "subtract",
+       [
+        "subtract",
+        1,
+        "alpha"
+       ],
+       "beta"
+      ],
+      "gamma"
+     ],
+     [
+      "add",
+      "c0",
+      [
+       "divide",
+       "c1",
+       [
+        "subtract",
+        [
+         "add",
+         1,
+         "r"
+        ],
+        "v_i"
+       ]
+      ],
+      "v_e",
+      "w",
+      [
+       "divide",
+       "w",
+       [
+        "subtract",
+        [
+         "add",
+         1,
+         "r"
+        ],
+        "v_i"
+       ]
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     [
+      "subtract",
+      1,
+      "x"
+     ],
+     "beta",
+     [
+      "add",
+      [
+       "subtract",
+       [
+        "add",
+        "c0",
+        [
+         "divide",
+         "c1",
+         [
+          "subtract",
+          [
+           "add",
+           1,
+           "r"
+          ],
+          "v_i"
+         ]
+        ]
+       ],
+       [
+        "divide",
+        "p",
+        [
+         "subtract",
+         [
+          "add",
+          1,
+          "r"
+         ],
+         "v_i"
+        ]
+       ]
+      ],
+      "w"
+     ]
+    ],
+    [
+     "multiply",
+     "x",
+     [
+      "subtract",
+      "c0",
+      "p"
+     ]
+    ]
+   ]
+  ],
+  "variable": "p"
+ },
+ "symbols": {
+  "alpha": {
+   "domain": "complex"
+  },
+  "beta": {
+   "domain": "complex"
+  },
+  "c0": {
+   "domain": "complex"
+  },
+  "c1": {
+   "domain": "complex"
+  },
+  "gamma": {
+   "domain": "complex"
+  },
+  "p": {
+   "domain": "complex"
+  },
+  "r": {
+   "domain": "complex"
+  },
+  "v_e": {
+   "domain": "complex"
+  },
+  "v_i": {
+   "domain": "complex"
+  },
+  "w": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "divide",
+      [
+       "add",
+       "v_e",
+       "w",
+       [
+        "divide",
+        "w",
+        [
+         "subtract",
+         [
+          "add",
+          1,
+          "r"
+         ],
+         "v_i"
+        ]
+       ]
+      ],
+      [
+       "add",
+       [
+        "multiply",
+        [
+         "subtract",
+         1,
+         "x"
+        ],
+        [
+         "subtract",
+         [
+          "subtract",
+          [
+           "subtract",
+           1,
+           "alpha"
+          ],
+          "beta"
+         ],
+         "gamma"
+        ],
+        [
+         "add",
+         "c0",
+         [
+          "divide",
+          "c1",
+          [
+           "subtract",
+           [
+            "add",
+            1,
+            "r"
+           ],
+           "v_i"
+          ]
+         ],
+         "v_e",
+         "w",
+         [
+          "divide",
+          "w",
+          [
+           "subtract",
+           [
+            "add",
+            1,
+            "r"
+           ],
+           "v_i"
+          ]
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "subtract",
+         1,
+         "x"
+        ],
+        "beta",
+        [
+         "add",
+         [
+          "subtract",
+          [
+           "add",
+           "c0",
+           [
+            "divide",
+            "c1",
+            [
+             "subtract",
+             [
+              "add",
+              1,
+              "r"
+             ],
+             "v_i"
+            ]
+           ]
+          ],
+          [
+           "divide",
+           "p",
+           [
+            "subtract",
+            [
+             "add",
+             1,
+             "r"
+            ],
+            "v_i"
+           ]
+          ]
+         ],
+         "w"
+        ]
+       ],
+       [
+        "multiply",
+        "x",
+        [
+         "subtract",
+         "c0",
+         "p"
+        ]
+       ]
+      ]
+     ],
+     "variable": "p"
+    }
+   ],
+   "text": [
+    "s1: differentiate (v_e + w + w/(1 + r - v_i))/((1 - x)*(1 - alpha - beta - gamma)*(c0 + c1/(1 + r - v_i) + v_e + w + w/(1 + r - v_i)) + (1 - x)*beta*(c0 + c1/(1 + r - v_i) - p/(1 + r - v_i) + w) + x*(c0 - p)) by p"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/58283",
+  "license": "CC BY-SA 3.0",
+  "sha256": "cb899fd3e4e0abd7ef3ebbf1f1a9de0da1ffe5975543fbdc7a5d96ee153668d6"
+ },
+ "converted": "by program"
+}

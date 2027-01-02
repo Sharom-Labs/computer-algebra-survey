@@ -1,0 +1,140 @@
+{
+ "id": 2118,
+ "name": "inverse-laplace-transform-between-two-poles",
+ "title": "Inverse of 1/(s (s + 1)) for -1 < re(s) < 0",
+ "since": "2027.1",
+ "topic": "transforms",
+ "secondary_topics": [],
+ "subtopic": "two-sided Laplace transforms",
+ "difficulties": [
+  "conditions",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The function that belongs to the strip between the poles.",
+ "text": "inverse Laplace transform of 1/(s*(s + 1)) from s to t for -1 < re(s) and re(s) < 0",
+ "problem": {
+  "operation": "inverse_laplace_transform",
+  "of": [
+   "divide",
+   1,
+   [
+    "multiply",
+    "s",
+    [
+     "add",
+     "s",
+     1
+    ]
+   ]
+  ],
+  "variable": "s",
+  "result": "t",
+  "region": [
+   "and",
+   [
+    "lt",
+    -1,
+    [
+     "re",
+     "s"
+    ]
+   ],
+   [
+    "lt",
+    [
+     "re",
+     "s"
+    ],
+    0
+   ]
+  ]
+ },
+ "symbols": {
+  "s": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "inverse_laplace_transform",
+     "of": [
+      "divide",
+      1,
+      [
+       "multiply",
+       "s",
+       [
+        "add",
+        "s",
+        1
+       ]
+      ]
+     ],
+     "variable": "s",
+     "result": "t",
+     "region": [
+      "and",
+      [
+       "lt",
+       -1,
+       [
+        "re",
+        "s"
+       ]
+      ],
+      [
+       "lt",
+       [
+        "re",
+        "s"
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: inverse Laplace transform of 1/(s*(s + 1)) from s to t for -1 < re(s) and re(s) < 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "-heaviside(-t) - exp(-t)*heaviside(t)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/61390190",
+  "license": "CC BY-SA 4.0",
+  "sha256": "7835f332a27b5051582f94f56b7e266a44a8df5794746e6e78b6cf0ce05e3b6c"
+ },
+ "converted": "by hand"
+}

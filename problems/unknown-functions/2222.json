@@ -1,0 +1,95 @@
+{
+ "id": 2222,
+ "name": "derivative-of-erf-of-x-times-f",
+ "title": "Derivative of erf(x f(x))",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "chain rule",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Chain and product rule.",
+ "text": "differentiate erf(x*f(x)) by x",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "erf",
+   [
+    "multiply",
+    "x",
+    [
+     "call",
+     "f",
+     "x"
+    ]
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [
+  "f"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "erf",
+      [
+       "multiply",
+       "x",
+       [
+        "call",
+        "f",
+        "x"
+       ]
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: differentiate erf(x*f(x)) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals_functions",
+  "value": "2/sqrt(pi)*exp(-x^2*f(x)^2)*(f(x) + x*partial(f, [1], x))"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/39783",
+  "license": "CC BY-SA 3.0",
+  "sha256": "aed0e9bb036dbecd54859c96d6158117c41b05344695280f5fdb22c6ed1ad58b"
+ },
+ "converted": "by hand"
+}

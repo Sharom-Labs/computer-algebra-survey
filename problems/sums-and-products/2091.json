@@ -1,0 +1,104 @@
+{
+ "id": 2091,
+ "name": "sum-over-k-squared-plus-1",
+ "title": "Sum of 1/(k^2 + 1) from 1",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "infinite series",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "A value with the hyperbolic cotangent.",
+ "text": "sum of 1/(k^2 + 1) for k from 1 to oo",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "divide",
+   1,
+   [
+    "add",
+    [
+     "power",
+     "k",
+     2
+    ],
+    1
+   ]
+  ],
+  "variable": "k",
+  "from": 1,
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "divide",
+      1,
+      [
+       "add",
+       [
+        "power",
+        "k",
+        2
+       ],
+       1
+      ]
+     ],
+     "variable": "k",
+     "from": 1,
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: sum of 1/(k^2 + 1) for k from 1 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "(pi*coth(pi) - 1)/2"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,105 @@
+{
+ "id": 2094,
+ "name": "zeta-at-three-halves",
+ "title": "Sum of 1/k^(3/2)",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "infinite series",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Recognize the zeta function at a fraction.",
+ "text": "sum of 1/k^(3/2) for k from 1 to oo",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "divide",
+   1,
+   [
+    "power",
+    "k",
+    [
+     "divide",
+     3,
+     2
+    ]
+   ]
+  ],
+  "variable": "k",
+  "from": 1,
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "divide",
+      1,
+      [
+       "power",
+       "k",
+       [
+        "divide",
+        3,
+        2
+       ]
+      ]
+     ],
+     "variable": "k",
+     "from": 1,
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: sum of 1/k^(3/2) for k from 1 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "zeta(3/2)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Sage",
+  "site": "Ask Sage",
+  "url": "https://ask.sagemath.org/question/79876/not-recognizing-infinite-sum-as-zeta-function/",
+  "license": "CC BY-SA 3.0",
+  "sha256": "96aa86bd30935393ef9e61c5094d07d9e2f0761cd4945fa31c81807121f8abbb"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,105 @@
+{
+ "id": 2270,
+ "name": "mean-reciprocal-of-poisson-plus-1",
+ "title": "E(1/(1 + X)) for a Poisson variable",
+ "since": "2027.1",
+ "topic": "expectations",
+ "secondary_topics": [],
+ "subtopic": "functions of a discrete variable",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "A sum that is almost the exponential series.",
+ "text": "expected value of 1/(1 + X) for X ~ poisson(a)",
+ "problem": {
+  "operation": "expectation",
+  "of": [
+   "divide",
+   1,
+   [
+    "add",
+    1,
+    "X"
+   ]
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "poisson",
+     "a"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "natural"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "expectation",
+     "of": [
+      "divide",
+      1,
+      [
+       "add",
+       1,
+       "X"
+      ]
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "poisson",
+        "a"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: expected value of 1/(1 + X) for X ~ poisson(a)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "(1 - exp(-a))/a"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

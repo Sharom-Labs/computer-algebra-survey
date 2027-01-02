@@ -1,0 +1,184 @@
+{
+ "id": 1159,
+ "name": "negative-convolution-with-itself",
+ "title": "Each term is minus the convolution of all earlier ones",
+ "since": "2027.1",
+ "topic": "recurrences",
+ "secondary_topics": [],
+ "subtopic": "convolution",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "(-1)^n a^(n + 1) times the nth Catalan number.",
+ "text": "solve u(n + 1) = -sum(u(j)*u(n - j), j, 0, n) for u, u(0) = a",
+ "problem": {
+  "operation": "solve_recurrence",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "u",
+     [
+      "add",
+      "n",
+      1
+     ]
+    ],
+    [
+     "negate",
+     [
+      "sum",
+      [
+       "multiply",
+       [
+        "call",
+        "u",
+        "j"
+       ],
+       [
+        "call",
+        "u",
+        [
+         "subtract",
+         "n",
+         "j"
+        ]
+       ]
+      ],
+      "j",
+      0,
+      "n"
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "u"
+  ],
+  "variable": "n",
+  "initial": [
+   [
+    "u",
+    0,
+    0,
+    "a"
+   ]
+  ]
+ },
+ "symbols": {
+  "n": {
+   "domain": "natural"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "j": {
+   "domain": "integer"
+  }
+ },
+ "functions": [
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_recurrence",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "u",
+        [
+         "add",
+         "n",
+         1
+        ]
+       ],
+       [
+        "negate",
+        [
+         "sum",
+         [
+          "multiply",
+          [
+           "call",
+           "u",
+           "j"
+          ],
+          [
+           "call",
+           "u",
+           [
+            "subtract",
+            "n",
+            "j"
+           ]
+          ]
+         ],
+         "j",
+         0,
+         "n"
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "u"
+     ],
+     "variable": "n",
+     "initial": [
+      [
+       "u",
+       0,
+       0,
+       "a"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve u(n + 1) = -sum(u(j)*u(n - j), j, 0, n) for u, u(0) = a"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "recurrence",
+  "constants": 0,
+  "from": 0
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the formula into the recurrence and the start values."
+ },
+ "notes": "The generating function satisfies U = a - x U^2. The author's version of Mathematica gave a formula with the value -a at n = 0.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/271357",
+  "license": "CC BY-SA 4.0",
+  "sha256": "9f1800d1057e31c7d405e6462d9898c24abd1f822b458712afb21bf0241000dd"
+ },
+ "converted": "by hand"
+}

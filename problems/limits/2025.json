@@ -1,0 +1,108 @@
+{
+ "id": 2025,
+ "name": "power-of-tangent-at-the-pole",
+ "title": "tan(x)^cos(x) for x -> pi/2 from the left",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "indeterminate powers",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "oo^0.",
+ "text": "limit of tan(x)^cos(x) as x -> pi/2 from the left",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "power",
+   [
+    "tan",
+    "x"
+   ],
+   [
+    "cos",
+    "x"
+   ]
+  ],
+  "variable": "x",
+  "to": [
+   "divide",
+   [
+    "const",
+    "pi"
+   ],
+   2
+  ],
+  "side": "left"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "power",
+      [
+       "tan",
+       "x"
+      ],
+      [
+       "cos",
+       "x"
+      ]
+     ],
+     "variable": "x",
+     "to": [
+      "divide",
+      [
+       "const",
+       "pi"
+      ],
+      2
+     ],
+     "side": "left"
+    }
+   ],
+   "text": [
+    "s1: limit of tan(x)^cos(x) as x -> pi/2 from the left"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

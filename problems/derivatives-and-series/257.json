@@ -1,0 +1,205 @@
+{
+ "id": 257,
+ "name": "maple-differentiate-0aadc6",
+ "title": "Derivative of an expression with exp",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate 1/derivative(exp(x) - exp(lv) + (1/(1 - x/rv) - 1/(1 - lv/rv))^(rv - x + 1), x, 1) by x",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "divide",
+   1,
+   [
+    "derivative",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "exp",
+       "x"
+      ],
+      [
+       "exp",
+       "lv"
+      ]
+     ],
+     [
+      "power",
+      [
+       "subtract",
+       [
+        "divide",
+        1,
+        [
+         "subtract",
+         1,
+         [
+          "divide",
+          "x",
+          "rv"
+         ]
+        ]
+       ],
+       [
+        "divide",
+        1,
+        [
+         "subtract",
+         1,
+         [
+          "divide",
+          "lv",
+          "rv"
+         ]
+        ]
+       ]
+      ],
+      [
+       "add",
+       [
+        "subtract",
+        "rv",
+        "x"
+       ],
+       1
+      ]
+     ]
+    ],
+    "x",
+    1
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "lv": {
+   "domain": "complex"
+  },
+  "rv": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "add",
+      [
+       "subtract",
+       [
+        "exp",
+        "x"
+       ],
+       [
+        "exp",
+        "lv"
+       ]
+      ],
+      [
+       "power",
+       [
+        "subtract",
+        [
+         "divide",
+         1,
+         [
+          "subtract",
+          1,
+          [
+           "divide",
+           "x",
+           "rv"
+          ]
+         ]
+        ],
+        [
+         "divide",
+         1,
+         [
+          "subtract",
+          1,
+          [
+           "divide",
+           "lv",
+           "rv"
+          ]
+         ]
+        ]
+       ],
+       [
+        "add",
+        [
+         "subtract",
+         "rv",
+         "x"
+        ],
+        1
+       ]
+      ]
+     ],
+     "variable": "x"
+    },
+    {
+     "name": "s2",
+     "operation": "differentiate",
+     "of": [
+      "divide",
+      1,
+      [
+       "ref",
+       "s1"
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: differentiate exp(x) - exp(lv) + (1/(1 - x/rv) - 1/(1 - lv/rv))^(rv - x + 1) by x",
+    "s2: differentiate 1/@s1 by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "GitHub",
+  "url": "https://github.com/rmanak/bssn_spher/blob/b91104fd6b9b7cf1ba08e35efd65ff219ab7a5a9/ctfm2.mpl",
+  "license": "MIT",
+  "sha256": "ec91c99525f16b8fca7c02fd305a72464d1269ecf7726c0296f7ff58e4609cf9"
+ },
+ "converted": "by program"
+}

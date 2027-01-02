@@ -1,0 +1,78 @@
+{
+ "id": 2008,
+ "name": "derivative-of-the-conjugate",
+ "title": "Derivative of conj(z) by z",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "complex derivatives",
+ "difficulties": [
+  "no answer exists",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "What the derivative of a conjugate by the complex variable itself is.",
+ "text": "differentiate conjugate(z) by z",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "conjugate",
+   "z"
+  ],
+  "variable": "z"
+ },
+ "symbols": {
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "conjugate",
+      "z"
+     ],
+     "variable": "z"
+    }
+   ],
+   "text": [
+    "s1: differentiate conjugate(z) by z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "no_limit"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The difference quotient conj(h)/h is 1 along the real axis and -1 along the imaginary axis, so conj(z) has no complex derivative anywhere."
+ },
+ "notes": "Right answers say that no derivative exists. A derivative by z with conj(z) held fixed (0) is another operation.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/17476704",
+  "license": "CC BY-SA 3.0",
+  "sha256": "bfd05722740a92ac1f0b48e42ff2496fa6bad8c0c7c8857fa80b9b2b3c0db610"
+ },
+ "converted": "by hand"
+}

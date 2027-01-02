@@ -1,0 +1,118 @@
+{
+ "id": 2063,
+ "name": "reciprocal-of-x-squared-plus-a-squared-with-signless-a",
+ "title": "Integral of 1/(x^2 + a^2) from 0 to oo for real a",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "improper integrals",
+ "difficulties": [
+  "conditions",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The sign of a is not given.",
+ "text": "integrate 1/(x^2 + a^2) by x from 0 to oo",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "divide",
+   1,
+   [
+    "add",
+    [
+     "power",
+     "x",
+     2
+    ],
+    [
+     "power",
+     "a",
+     2
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": 0,
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "nonzero"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "divide",
+      1,
+      [
+       "add",
+       [
+        "power",
+        "x",
+        2
+       ],
+       [
+        "power",
+        "a",
+        2
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate 1/(x^2 + a^2) by x from 0 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "pi/(2*abs(a))"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

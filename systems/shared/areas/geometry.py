@@ -6,6 +6,8 @@ sympy.physics.mechanics; maximum of sympy.calculus. The rest is written out from
 """
 import sympy as S
 
+import area_files
+
 
 def listed(system, x):
     """Nested lists of simplified elements"""
@@ -252,7 +254,11 @@ def poisson_bracket(system, step, results):
     return system.value(S.simplify(sum(S.diff(a, x) * S.diff(b, y) - S.diff(a, y) * S.diff(b, x) for x, y in zip(q, p))))
 
 
-OPERATIONS = {"curvature": curvature, "induced_metric": induced_metric, "lie_bracket": lie_bracket, "gradient": operator, "divergence": operator, "curl": operator,
+def vector_potential(system, step, results):
+    raise area_files.NotOffered("the vector potential of a field: sympy.vector finds scalar potentials only", "https://docs.sympy.org/latest/modules/vector/api/vectorfunctions.html")
+
+
+OPERATIONS = {"vector_potential": vector_potential, "curvature": curvature, "induced_metric": induced_metric, "lie_bracket": lie_bracket, "gradient": operator, "divergence": operator, "curl": operator,
               "laplacian": operator, "potential": potential, "line_integral": line_integral, "arc_length": line_integral, "surface_integral": surface_integral,
               "surface_area": surface_integral, "curve_curvature": curve, "curve_torsion": curve, "frenet_frame": curve, "gaussian_curvature": surface_curvature,
               "mean_curvature": surface_curvature, "envelope": envelope, "implicitize": implicitize, "plane_of_curve": plane_of_curve, "tangent": tangent,

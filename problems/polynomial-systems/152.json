@@ -1,0 +1,153 @@
+{
+ "id": 152,
+ "name": "maple-solve-732dce",
+ "title": "Solve x^2 - y^2 = 1; x^2 + x*y = 2",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for x, y.",
+ "text": "solve x^2 - y^2 = 1, x^2 + x*y = 2 for x, y",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "power",
+      "x",
+      2
+     ],
+     [
+      "power",
+      "y",
+      2
+     ]
+    ],
+    1
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      "x",
+      2
+     ],
+     [
+      "multiply",
+      "x",
+      "y"
+     ]
+    ],
+    2
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "power",
+         "x",
+         2
+        ],
+        [
+         "power",
+         "y",
+         2
+        ]
+       ],
+       1
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         "x",
+         2
+        ],
+        [
+         "multiply",
+         "x",
+         "y"
+        ]
+       ],
+       2
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x^2 - y^2 = 1, x^2 + x*y = 2 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/77900947",
+  "license": "CC BY-SA 4.0",
+  "sha256": "54a7d56b86ead3cad18349df078846769568c05dab599be36fe4275203269dea"
+ },
+ "converted": "by program"
+}

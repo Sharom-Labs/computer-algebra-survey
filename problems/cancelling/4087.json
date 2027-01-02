@@ -1,0 +1,378 @@
+{
+ "id": 4087,
+ "name": "stop-nonlinear-system",
+ "title": "A nonlinear system",
+ "since": "2027.1",
+ "topic": "cancelling",
+ "secondary_topics": [],
+ "subtopic": "interrupt",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Stop a system of polynomial equations that isn't solved in time.",
+ "text": "stop a long solve, then solve [x + y = 3, x - y = 1]",
+ "problem": {
+  "operation": "interrupt",
+  "long": {
+   "operation": "solve",
+   "equations": [
+    "list",
+    [
+     "eq",
+     [
+      "subtract",
+      [
+       "add",
+       [
+        "power",
+        "x",
+        "n"
+       ],
+       [
+        "multiply",
+        [
+         "power",
+         "y",
+         2
+        ],
+        "z"
+       ],
+       [
+        "multiply",
+        3,
+        "x",
+        "y"
+       ]
+      ],
+      7
+     ],
+     0
+    ],
+    [
+     "eq",
+     [
+      "add",
+      [
+       "subtract",
+       [
+        "add",
+        [
+         "power",
+         "y",
+         "n"
+        ],
+        [
+         "multiply",
+         [
+          "power",
+          "z",
+          2
+         ],
+         "x"
+        ]
+       ],
+       [
+        "multiply",
+        2,
+        "y",
+        "z"
+       ]
+      ],
+      5
+     ],
+     0
+    ],
+    [
+     "eq",
+     [
+      "subtract",
+      [
+       "add",
+       [
+        "power",
+        "z",
+        "n"
+       ],
+       [
+        "multiply",
+        [
+         "power",
+         "x",
+         2
+        ],
+        "y"
+       ],
+       [
+        "multiply",
+        "x",
+        "z"
+       ]
+      ],
+      11
+     ],
+     0
+    ]
+   ],
+   "unknowns": [
+    "list",
+    "x",
+    "y",
+    "z"
+   ]
+  },
+  "sizes": [
+   3,
+   4,
+   5,
+   7,
+   9
+  ],
+  "then": [
+   {
+    "operation": "solve",
+    "equations": [
+     "list",
+     [
+      "eq",
+      [
+       "add",
+       "x",
+       "y"
+      ],
+      3
+     ],
+     [
+      "eq",
+      [
+       "subtract",
+       "x",
+       "y"
+      ],
+      1
+     ]
+    ],
+    "unknowns": [
+     "list",
+     "x",
+     "y"
+    ]
+   }
+  ],
+  "before": [],
+  "interrupts": 1
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  },
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "interrupt",
+     "long": {
+      "operation": "solve",
+      "equations": [
+       "list",
+       [
+        "eq",
+        [
+         "subtract",
+         [
+          "add",
+          [
+           "power",
+           "x",
+           "n"
+          ],
+          [
+           "multiply",
+           [
+            "power",
+            "y",
+            2
+           ],
+           "z"
+          ],
+          [
+           "multiply",
+           3,
+           "x",
+           "y"
+          ]
+         ],
+         7
+        ],
+        0
+       ],
+       [
+        "eq",
+        [
+         "add",
+         [
+          "subtract",
+          [
+           "add",
+           [
+            "power",
+            "y",
+            "n"
+           ],
+           [
+            "multiply",
+            [
+             "power",
+             "z",
+             2
+            ],
+            "x"
+           ]
+          ],
+          [
+           "multiply",
+           2,
+           "y",
+           "z"
+          ]
+         ],
+         5
+        ],
+        0
+       ],
+       [
+        "eq",
+        [
+         "subtract",
+         [
+          "add",
+          [
+           "power",
+           "z",
+           "n"
+          ],
+          [
+           "multiply",
+           [
+            "power",
+            "x",
+            2
+           ],
+           "y"
+          ],
+          [
+           "multiply",
+           "x",
+           "z"
+          ]
+         ],
+         11
+        ],
+        0
+       ]
+      ],
+      "unknowns": [
+       "list",
+       "x",
+       "y",
+       "z"
+      ]
+     },
+     "sizes": [
+      3,
+      4,
+      5,
+      7,
+      9
+     ],
+     "then": [
+      {
+       "operation": "solve",
+       "equations": [
+        "list",
+        [
+         "eq",
+         [
+          "add",
+          "x",
+          "y"
+         ],
+         3
+        ],
+        [
+         "eq",
+         [
+          "subtract",
+          "x",
+          "y"
+         ],
+         1
+        ]
+       ],
+       "unknowns": [
+        "list",
+        "x",
+        "y"
+       ]
+      }
+     ],
+     "before": [],
+     "interrupts": 1
+    }
+   ],
+   "text": [
+    "s1: stop a long solve, then solve [x + y = 3, x - y = 1]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "interrupt",
+  "then": [
+   {
+    "method": "solutions",
+    "known": [
+     {
+      "x": "2",
+      "y": "1"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The questions afterwards are easy, and their answers were worked out by hand; the long calculation needs no answer."
+ },
+ "notes": "Three equations of ours instead of the author's model of an epidemic. Level: hard.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/73426459",
+  "license": "CC BY-SA 4.0",
+  "sha256": "3ed34dc5875153b8374d8b5c346b5bc2e8c9788c1278370f1fd19ea1c2b2cef6"
+ },
+ "converted": "by hand"
+}

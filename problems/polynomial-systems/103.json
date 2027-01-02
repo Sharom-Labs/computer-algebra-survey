@@ -1,0 +1,281 @@
+{
+ "id": 103,
+ "name": "maxima-solve-135273",
+ "title": "Solve 3 equations for 2 unknowns, without functions",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions",
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "All solutions for d, c.",
+ "text": "solve a^2 = (x - d)^2 + (y - c)^2, a^2 = (z - d)^2 + (s - c)^2, a^2 = (r - d)^2 + (t - c)^2 for d, c",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "power",
+     "a",
+     2
+    ],
+    [
+     "add",
+     [
+      "power",
+      [
+       "subtract",
+       "x",
+       "d"
+      ],
+      2
+     ],
+     [
+      "power",
+      [
+       "subtract",
+       "y",
+       "c"
+      ],
+      2
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "power",
+     "a",
+     2
+    ],
+    [
+     "add",
+     [
+      "power",
+      [
+       "subtract",
+       "z",
+       "d"
+      ],
+      2
+     ],
+     [
+      "power",
+      [
+       "subtract",
+       "s",
+       "c"
+      ],
+      2
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "power",
+     "a",
+     2
+    ],
+    [
+     "add",
+     [
+      "power",
+      [
+       "subtract",
+       "r",
+       "d"
+      ],
+      2
+     ],
+     [
+      "power",
+      [
+       "subtract",
+       "t",
+       "c"
+      ],
+      2
+     ]
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "d",
+   "c"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  },
+  "d": {
+   "domain": "complex"
+  },
+  "r": {
+   "domain": "complex"
+  },
+  "s": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  },
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "power",
+        "a",
+        2
+       ],
+       [
+        "add",
+        [
+         "power",
+         [
+          "subtract",
+          "x",
+          "d"
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          "y",
+          "c"
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "power",
+        "a",
+        2
+       ],
+       [
+        "add",
+        [
+         "power",
+         [
+          "subtract",
+          "z",
+          "d"
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          "s",
+          "c"
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "power",
+        "a",
+        2
+       ],
+       [
+        "add",
+        [
+         "power",
+         [
+          "subtract",
+          "r",
+          "d"
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          "t",
+          "c"
+         ],
+         2
+        ]
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "d",
+      "c"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve a^2 = (x - d)^2 + (y - c)^2, a^2 = (z - d)^2 + (s - c)^2, a^2 = (r - d)^2 + (t - c)^2 for d, c"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://github.com/Observatorio-de-Matematica/Maxima-References/blob/37a92d63e621a4cd189b67ac1161030055d0a250/mailing_list_2000-2016/2015.txt",
+  "license": null,
+  "sha256": "3363441fc25bc6ad906ceb0b3bea116ebbffc488566e5276d4fe539ffad20532"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,205 @@
+{
+ "id": 160,
+ "name": "mathematica-eigenvalues-e60c2e",
+ "title": "Eigenvalues of a 4 by 4 matrix with letters",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The eigenvalues, each as often as it occurs.",
+ "text": "eigenvalues matrix([-gammae - mu, beta, 0, 0], [gammae, -gammai - delta - mu, 0, 0], [0, 0, gammai - gammar - mu, 0], [0, -beta, gammar, -mu])",
+ "problem": {
+  "operation": "eigenvalues",
+  "of": [
+   "matrix",
+   [
+    "list",
+    [
+     "subtract",
+     [
+      "negate",
+      "gammae"
+     ],
+     "mu"
+    ],
+    "beta",
+    0,
+    0
+   ],
+   [
+    "list",
+    "gammae",
+    [
+     "subtract",
+     [
+      "subtract",
+      [
+       "negate",
+       "gammai"
+      ],
+      "delta"
+     ],
+     "mu"
+    ],
+    0,
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    [
+     "subtract",
+     [
+      "subtract",
+      "gammai",
+      "gammar"
+     ],
+     "mu"
+    ],
+    0
+   ],
+   [
+    "list",
+    0,
+    [
+     "negate",
+     "beta"
+    ],
+    "gammar",
+    [
+     "negate",
+     "mu"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "beta": {
+   "domain": "complex"
+  },
+  "delta": {
+   "domain": "complex"
+  },
+  "gammae": {
+   "domain": "complex"
+  },
+  "gammai": {
+   "domain": "complex"
+  },
+  "gammar": {
+   "domain": "complex"
+  },
+  "mu": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "eigenvalues",
+     "of": [
+      "matrix",
+      [
+       "list",
+       [
+        "subtract",
+        [
+         "negate",
+         "gammae"
+        ],
+        "mu"
+       ],
+       "beta",
+       0,
+       0
+      ],
+      [
+       "list",
+       "gammae",
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "negate",
+          "gammai"
+         ],
+         "delta"
+        ],
+        "mu"
+       ],
+       0,
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       [
+        "subtract",
+        [
+         "subtract",
+         "gammai",
+         "gammar"
+        ],
+        "mu"
+       ],
+       0
+      ],
+      [
+       "list",
+       0,
+       [
+        "negate",
+        "beta"
+       ],
+       "gammar",
+       [
+        "negate",
+        "mu"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: eigenvalues matrix([-gammae - mu, beta, 0, 0], [gammae, -gammai - delta - mu, 0, 0], [0, 0, gammai - gammar - mu, 0], [0, -beta, gammar, -mu])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "eigenvalues"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker compares with the numeric eigenvalues."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/283859",
+  "license": "CC BY-SA 4.0",
+  "sha256": "65fbb9a1aa884d558bb58a7972e32e95c62ce43ea94885cac941ba39e79cbb6a"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,146 @@
+{
+ "id": 2205,
+ "name": "exponential-of-a-distance-over-a-rectangle",
+ "title": "Integral of exp(-k |x - y|) over a rectangle",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "multiple integrals",
+ "difficulties": [
+  "conditions",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A formula that holds wherever the intervals lie; the symbolic value differed from the numeric one.",
+ "text": "integrate integral(exp(-k*abs(x - y)), y, c, d) by x from a to b",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "integral",
+   [
+    "exp",
+    [
+     "multiply",
+     [
+      "negate",
+      "k"
+     ],
+     [
+      "abs",
+      [
+       "subtract",
+       "x",
+       "y"
+      ]
+     ]
+    ]
+   ],
+   "y",
+   "c",
+   "d"
+  ],
+  "variable": "x",
+  "from": "a",
+  "to": "b"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "b": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "c": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "d": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "k": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "integral",
+      [
+       "exp",
+       [
+        "multiply",
+        [
+         "negate",
+         "k"
+        ],
+        [
+         "abs",
+         [
+          "subtract",
+          "x",
+          "y"
+         ]
+        ]
+       ]
+      ],
+      "y",
+      "c",
+      "d"
+     ],
+     "variable": "x",
+     "from": "a",
+     "to": "b"
+    }
+   ],
+   "text": [
+    "s1: integrate integral(exp(-k*abs(x - y)), y, c, d) by x from a to b"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "(abs(a - d) + abs(b - c) - abs(b - d) - abs(a - c))/k + (exp(-k*abs(a - d)) + exp(-k*abs(b - c)) - exp(-k*abs(b - d)) - exp(-k*abs(a - c)))/k^2"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "With H(u) = |u|/k + exp(-k |u|)/k^2, whose second derivative is exp(-k |u|), the integral is H(a-d) + H(b-c) - H(b-d) - H(a-c)."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/53162005",
+  "license": "CC BY-SA 4.0",
+  "sha256": "8aa9f60397f1bfe1e61763971f9f2970fc9be1d77feaeeb9578cc80c4d0fbbef"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,142 @@
+{
+ "id": 118,
+ "name": "sympy-solve-fc946e",
+ "title": "Solve 2.84*1000 > 1000 + y; 1.7*y > 1000 + y",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All values for y.",
+ "text": "solve 2.84*1000 > 1000 + y, 1.7*y > 1000 + y for y",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "gt",
+    [
+     "multiply",
+     [
+      "decimal",
+      "2.84"
+     ],
+     1000
+    ],
+    [
+     "add",
+     1000,
+     "y"
+    ]
+   ],
+   [
+    "gt",
+    [
+     "multiply",
+     [
+      "decimal",
+      "1.7"
+     ],
+     "y"
+    ],
+    [
+     "add",
+     1000,
+     "y"
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "y"
+  ]
+ },
+ "symbols": {
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "gt",
+       [
+        "multiply",
+        [
+         "decimal",
+         "2.84"
+        ],
+        1000
+       ],
+       [
+        "add",
+        1000,
+        "y"
+       ]
+      ],
+      [
+       "gt",
+       [
+        "multiply",
+        [
+         "decimal",
+         "1.7"
+        ],
+        "y"
+       ],
+       [
+        "add",
+        1000,
+        "y"
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 2.84*1000 > 1000 + y, 1.7*y > 1000 + y for y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "region"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tries points inside and outside."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/48552962",
+  "license": "CC BY-SA 3.0",
+  "sha256": "4ad9a933b289bbed7b67897488a8c35508c61902a1fb58d4fbeda7e56d9b8172"
+ },
+ "converted": "by program"
+}

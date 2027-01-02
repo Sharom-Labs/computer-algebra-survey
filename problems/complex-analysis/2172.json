@@ -1,0 +1,132 @@
+{
+ "id": 2172,
+ "name": "number-of-zeros-in-the-unit-circle",
+ "title": "Logarithmic residue of z^5 + 5z + 1 in the unit circle",
+ "since": "2027.1",
+ "topic": "complex-analysis",
+ "secondary_topics": [],
+ "subtopic": "contour integrals",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "wanted": "The number of zeros times 2 pi i; the zeros have no closed form.",
+ "text": "integral of (5*z^4 + 5)/(z^5 + 5*z + 1) by z, once counterclockwise around the circle with center 0 and radius 1",
+ "problem": {
+  "operation": "contour_integral",
+  "of": [
+   "divide",
+   [
+    "add",
+    [
+     "multiply",
+     5,
+     [
+      "power",
+      "z",
+      4
+     ]
+    ],
+    5
+   ],
+   [
+    "add",
+    [
+     "power",
+     "z",
+     5
+    ],
+    [
+     "multiply",
+     5,
+     "z"
+    ],
+    1
+   ]
+  ],
+  "variable": "z",
+  "center": 0,
+  "radius": 1
+ },
+ "symbols": {
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "contour_integral",
+     "of": [
+      "divide",
+      [
+       "add",
+       [
+        "multiply",
+        5,
+        [
+         "power",
+         "z",
+         4
+        ]
+       ],
+       5
+      ],
+      [
+       "add",
+       [
+        "power",
+        "z",
+        5
+       ],
+       [
+        "multiply",
+        5,
+        "z"
+       ],
+       1
+      ]
+     ],
+     "variable": "z",
+     "center": 0,
+     "radius": 1
+    }
+   ],
+   "text": [
+    "s1: integral of (5*z^4 + 5)/(z^5 + 5*z + 1) by z, once counterclockwise around the circle with center 0 and radius 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "2*pi*i"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "On |z| = 1 the term 5z is larger than z^5 + 1, so exactly one zero lies inside (Rouche)."
+ },
+ "tests": "Whether an integral is found from the number of zeros, without the zeros.",
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,190 @@
+{
+ "id": 1155,
+ "name": "growth-by-six-every-five-steps",
+ "title": "A sequence that grows by 6 every five steps",
+ "since": "2027.1",
+ "topic": "recurrences",
+ "secondary_topics": [],
+ "subtopic": "constant coefficients",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "For example 6 floor((n - 1)/5) plus 1, 3, 2, 1, 1 in turn.",
+ "text": "solve a(n + 5) = a(n) + 6 for a, a(1) = 1, a(2) = 3, a(3) = 2, a(4) = 1, a(5) = 1",
+ "problem": {
+  "operation": "solve_recurrence",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "a",
+     [
+      "add",
+      "n",
+      5
+     ]
+    ],
+    [
+     "add",
+     [
+      "call",
+      "a",
+      "n"
+     ],
+     6
+    ]
+   ]
+  ],
+  "functions": [
+   "a"
+  ],
+  "variable": "n",
+  "initial": [
+   [
+    "a",
+    0,
+    1,
+    1
+   ],
+   [
+    "a",
+    0,
+    2,
+    3
+   ],
+   [
+    "a",
+    0,
+    3,
+    2
+   ],
+   [
+    "a",
+    0,
+    4,
+    1
+   ],
+   [
+    "a",
+    0,
+    5,
+    1
+   ]
+  ]
+ },
+ "symbols": {
+  "n": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [
+  "a"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_recurrence",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "a",
+        [
+         "add",
+         "n",
+         5
+        ]
+       ],
+       [
+        "add",
+        [
+         "call",
+         "a",
+         "n"
+        ],
+        6
+       ]
+      ]
+     ],
+     "functions": [
+      "a"
+     ],
+     "variable": "n",
+     "initial": [
+      [
+       "a",
+       0,
+       1,
+       1
+      ],
+      [
+       "a",
+       0,
+       2,
+       3
+      ],
+      [
+       "a",
+       0,
+       3,
+       2
+      ],
+      [
+       "a",
+       0,
+       4,
+       1
+      ],
+      [
+       "a",
+       0,
+       5,
+       1
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve a(n + 5) = a(n) + 6 for a, a(1) = 1, a(2) = 3, a(3) = 2, a(4) = 1, a(5) = 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "recurrence",
+  "constants": 0,
+  "from": 1
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the formula into the recurrence and the start values."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/18295",
+  "license": "CC BY-SA 3.0",
+  "sha256": "d7bd3ad3514ec7c764bf648311afaf11e1945b55f4ac36f679b412289f306d87"
+ },
+ "converted": "by hand"
+}

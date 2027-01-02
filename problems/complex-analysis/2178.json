@@ -1,0 +1,118 @@
+{
+ "id": 2178,
+ "name": "residue-of-a-polynomial-times-an-exponential",
+ "title": "Residue of (z + 1)^2 exp(3/z^2) at 0",
+ "since": "2027.1",
+ "topic": "complex-analysis",
+ "secondary_topics": [],
+ "subtopic": "residues",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "By hand it is 6.",
+ "text": "residue of (z + 1)^2*exp(3/z^2) at z = 0",
+ "problem": {
+  "operation": "residue",
+  "of": [
+   "multiply",
+   [
+    "power",
+    [
+     "add",
+     "z",
+     1
+    ],
+    2
+   ],
+   [
+    "exp",
+    [
+     "divide",
+     3,
+     [
+      "power",
+      "z",
+      2
+     ]
+    ]
+   ]
+  ],
+  "variable": "z",
+  "at": 0
+ },
+ "symbols": {
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "residue",
+     "of": [
+      "multiply",
+      [
+       "power",
+       [
+        "add",
+        "z",
+        1
+       ],
+       2
+      ],
+      [
+       "exp",
+       [
+        "divide",
+        3,
+        [
+         "power",
+         "z",
+         2
+        ]
+       ]
+      ]
+     ],
+     "variable": "z",
+     "at": 0
+    }
+   ],
+   "text": [
+    "s1: residue of (z + 1)^2*exp(3/z^2) at z = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "6"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The term 2z of the polynomial times 3/z^2 gives 6/z, and no other product gives 1/z."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/172292",
+  "license": "CC BY-SA 3.0",
+  "sha256": "3982401e1769a15f1cb40aae06300b2bc8aad5f35faec83802231d99b070bdc6"
+ },
+ "converted": "by hand"
+}

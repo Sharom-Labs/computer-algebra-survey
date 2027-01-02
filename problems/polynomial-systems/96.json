@@ -1,0 +1,494 @@
+{
+ "id": 96,
+ "name": "maxima-solve-fe3f1c",
+ "title": "Solve 6 equations for 1 unknown, without functions",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions",
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for a.",
+ "text": "solve a*b - c*d + v_e*f - g*h = v_i*j - k*l, a^2 + c^2 = b^2 + d^2, a^2 + c^2 = v_e^2 + g^2, a^2 + c^2 = f^2 + h^2, a^2 + c^2 = v_i^2 + k^2, a^2 + c^2 = j^2 + l^2 for a",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "subtract",
+       [
+        "multiply",
+        "a",
+        "b"
+       ],
+       [
+        "multiply",
+        "c",
+        "d"
+       ]
+      ],
+      [
+       "multiply",
+       "v_e",
+       "f"
+      ]
+     ],
+     [
+      "multiply",
+      "g",
+      "h"
+     ]
+    ],
+    [
+     "subtract",
+     [
+      "multiply",
+      "v_i",
+      "j"
+     ],
+     [
+      "multiply",
+      "k",
+      "l"
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      "a",
+      2
+     ],
+     [
+      "power",
+      "c",
+      2
+     ]
+    ],
+    [
+     "add",
+     [
+      "power",
+      "b",
+      2
+     ],
+     [
+      "power",
+      "d",
+      2
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      "a",
+      2
+     ],
+     [
+      "power",
+      "c",
+      2
+     ]
+    ],
+    [
+     "add",
+     [
+      "power",
+      "v_e",
+      2
+     ],
+     [
+      "power",
+      "g",
+      2
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      "a",
+      2
+     ],
+     [
+      "power",
+      "c",
+      2
+     ]
+    ],
+    [
+     "add",
+     [
+      "power",
+      "f",
+      2
+     ],
+     [
+      "power",
+      "h",
+      2
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      "a",
+      2
+     ],
+     [
+      "power",
+      "c",
+      2
+     ]
+    ],
+    [
+     "add",
+     [
+      "power",
+      "v_i",
+      2
+     ],
+     [
+      "power",
+      "k",
+      2
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      "a",
+      2
+     ],
+     [
+      "power",
+      "c",
+      2
+     ]
+    ],
+    [
+     "add",
+     [
+      "power",
+      "j",
+      2
+     ],
+     [
+      "power",
+      "l",
+      2
+     ]
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "a"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  },
+  "d": {
+   "domain": "complex"
+  },
+  "f": {
+   "domain": "complex"
+  },
+  "g": {
+   "domain": "complex"
+  },
+  "h": {
+   "domain": "complex"
+  },
+  "j": {
+   "domain": "complex"
+  },
+  "k": {
+   "domain": "complex"
+  },
+  "l": {
+   "domain": "complex"
+  },
+  "v_e": {
+   "domain": "complex"
+  },
+  "v_i": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "subtract",
+          [
+           "multiply",
+           "a",
+           "b"
+          ],
+          [
+           "multiply",
+           "c",
+           "d"
+          ]
+         ],
+         [
+          "multiply",
+          "v_e",
+          "f"
+         ]
+        ],
+        [
+         "multiply",
+         "g",
+         "h"
+        ]
+       ],
+       [
+        "subtract",
+        [
+         "multiply",
+         "v_i",
+         "j"
+        ],
+        [
+         "multiply",
+         "k",
+         "l"
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         "a",
+         2
+        ],
+        [
+         "power",
+         "c",
+         2
+        ]
+       ],
+       [
+        "add",
+        [
+         "power",
+         "b",
+         2
+        ],
+        [
+         "power",
+         "d",
+         2
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         "a",
+         2
+        ],
+        [
+         "power",
+         "c",
+         2
+        ]
+       ],
+       [
+        "add",
+        [
+         "power",
+         "v_e",
+         2
+        ],
+        [
+         "power",
+         "g",
+         2
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         "a",
+         2
+        ],
+        [
+         "power",
+         "c",
+         2
+        ]
+       ],
+       [
+        "add",
+        [
+         "power",
+         "f",
+         2
+        ],
+        [
+         "power",
+         "h",
+         2
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         "a",
+         2
+        ],
+        [
+         "power",
+         "c",
+         2
+        ]
+       ],
+       [
+        "add",
+        [
+         "power",
+         "v_i",
+         2
+        ],
+        [
+         "power",
+         "k",
+         2
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         "a",
+         2
+        ],
+        [
+         "power",
+         "c",
+         2
+        ]
+       ],
+       [
+        "add",
+        [
+         "power",
+         "j",
+         2
+        ],
+        [
+         "power",
+         "l",
+         2
+        ]
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "a"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve a*b - c*d + v_e*f - g*h = v_i*j - k*l, a^2 + c^2 = b^2 + d^2, a^2 + c^2 = v_e^2 + g^2, a^2 + c^2 = f^2 + h^2, a^2 + c^2 = v_i^2 + k^2, a^2 + c^2 = j^2 + l^2 for a"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/37137069",
+  "license": "CC BY-SA 3.0",
+  "sha256": "dba45286664c2d8fea58987da7f388cfac0e079cf1c1494ab0a30493c2d0b7ef"
+ },
+ "converted": "by program"
+}

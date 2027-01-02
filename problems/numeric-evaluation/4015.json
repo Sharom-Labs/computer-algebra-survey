@@ -1,0 +1,118 @@
+{
+ "id": 4015,
+ "name": "tangent-next-to-its-pole",
+ "title": "Tangent next to its pole",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "one number",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "tests": "Whether digits are still right next to a pole, where an error in the argument grows by 10^30.",
+ "wanted": "tan(pi/2 - 10^-30), about 10^30.",
+ "text": "tan(pi/2 - 1/10^30) to 15, 40 digits",
+ "problem": {
+  "operation": "evaluate",
+  "of": [
+   "tan",
+   [
+    "subtract",
+    [
+     "divide",
+     [
+      "const",
+      "pi"
+     ],
+     2
+    ],
+    [
+     "divide",
+     1,
+     [
+      "power",
+      10,
+      30
+     ]
+    ]
+   ]
+  ],
+  "digits": [
+   15,
+   40
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "evaluate",
+     "of": [
+      "tan",
+      [
+       "subtract",
+       [
+        "divide",
+        [
+         "const",
+         "pi"
+        ],
+        2
+       ],
+       [
+        "divide",
+        1,
+        [
+         "power",
+         10,
+         30
+        ]
+       ]
+      ]
+     ],
+     "digits": [
+      15,
+      40
+     ]
+    }
+   ],
+   "text": [
+    "s1: tan(pi/2 - 1/10^30) to 15, 40 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": "10^30 - 1/(3*10^30)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "cot(h) = 1/h - h/3 - ..."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

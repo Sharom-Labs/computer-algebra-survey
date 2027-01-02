@@ -1,0 +1,100 @@
+{
+ "id": 2126,
+ "name": "lambert-w-does-not-always-undo-x-exp-x",
+ "title": "Is W(x exp(x)) = x for every real x?",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [],
+ "subtopic": "Lambert W function",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "wanted": "The identity fails for x < -1.",
+ "text": "is it true that lambert_w(0, x*exp(x)) = x?",
+ "problem": {
+  "operation": "decide",
+  "claim": [
+   "eq",
+   [
+    "lambert_w",
+    0,
+    [
+     "multiply",
+     "x",
+     [
+      "exp",
+      "x"
+     ]
+    ]
+   ],
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "decide",
+     "claim": [
+      "eq",
+      [
+       "lambert_w",
+       0,
+       [
+        "multiply",
+        "x",
+        [
+         "exp",
+         "x"
+        ]
+       ]
+      ],
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: is it true that lambert_w(0, x*exp(x)) = x?"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "truth",
+  "value": false
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "At x = -2 the argument is -2 exp(-2), and W of it is about -0.406."
+ },
+ "tests": "Whether an inverse function is cancelled outside its range.",
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

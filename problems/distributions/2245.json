@@ -1,0 +1,253 @@
+{
+ "id": 2245,
+ "name": "normal-integral-of-a-normal-distribution-function",
+ "title": "Integral of Phi(a + b x) times a normal density",
+ "since": "2027.1",
+ "topic": "distributions",
+ "secondary_topics": [],
+ "subtopic": "normal distribution",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The identity that the author checked by hand.",
+ "text": "integrate (1 + erf((a + b*x)/sqrt(2)))/2*exp(-(x - m)^2/(2*s^2))/(s*sqrt(2*pi)) by x from -oo to oo",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "divide",
+   [
+    "multiply",
+    [
+     "divide",
+     [
+      "add",
+      1,
+      [
+       "erf",
+       [
+        "divide",
+        [
+         "add",
+         "a",
+         [
+          "multiply",
+          "b",
+          "x"
+         ]
+        ],
+        [
+         "sqrt",
+         2
+        ]
+       ]
+      ]
+     ],
+     2
+    ],
+    [
+     "exp",
+     [
+      "divide",
+      [
+       "negate",
+       [
+        "power",
+        [
+         "subtract",
+         "x",
+         "m"
+        ],
+        2
+       ]
+      ],
+      [
+       "multiply",
+       2,
+       [
+        "power",
+        "s",
+        2
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    "s",
+    [
+     "sqrt",
+     [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": [
+   "negate",
+   [
+    "const",
+    "oo"
+   ]
+  ],
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "a": {
+   "domain": "real"
+  },
+  "b": {
+   "domain": "real"
+  },
+  "m": {
+   "domain": "real"
+  },
+  "s": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       [
+        "divide",
+        [
+         "add",
+         1,
+         [
+          "erf",
+          [
+           "divide",
+           [
+            "add",
+            "a",
+            [
+             "multiply",
+             "b",
+             "x"
+            ]
+           ],
+           [
+            "sqrt",
+            2
+           ]
+          ]
+         ]
+        ],
+        2
+       ],
+       [
+        "exp",
+        [
+         "divide",
+         [
+          "negate",
+          [
+           "power",
+           [
+            "subtract",
+            "x",
+            "m"
+           ],
+           2
+          ]
+         ],
+         [
+          "multiply",
+          2,
+          [
+           "power",
+           "s",
+           2
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       "s",
+       [
+        "sqrt",
+        [
+         "multiply",
+         2,
+         [
+          "const",
+          "pi"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": [
+      "negate",
+      [
+       "const",
+       "oo"
+      ]
+     ],
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate (1 + erf((a + b*x)/sqrt(2)))/2*exp(-(x - m)^2/(2*s^2))/(s*sqrt(2*pi)) by x from -oo to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "(1 + erf((a + b*m)/sqrt(2*(1 + b^2*s^2))))/2"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "It is P(Z <= a + b X) for independent normal Z and X, and Z - b X is normal."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/7553975",
+  "license": "CC BY-SA 3.0",
+  "sha256": "249a8fb01abb49a58e6eb9c1ba08b5448f06de48dee9f3b45fdba9a3f3ee1205"
+ },
+ "converted": "by hand"
+}

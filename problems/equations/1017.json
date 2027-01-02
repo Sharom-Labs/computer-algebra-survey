@@ -1,0 +1,159 @@
+{
+ "id": 1017,
+ "name": "line-and-exponential-pair",
+ "title": "Two nonlinear equations with an exponential",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "numeric",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The solution near (1, 1).",
+ "text": "solve x + y^2 = 4, exp(x) + x*y = 3 for x, y numerically from 1, 1",
+ "problem": {
+  "operation": "solve_numerically",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     "x",
+     [
+      "power",
+      "y",
+      2
+     ]
+    ],
+    4
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "exp",
+      "x"
+     ],
+     [
+      "multiply",
+      "x",
+      "y"
+     ]
+    ],
+    3
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ],
+  "start": [
+   "list",
+   1,
+   1
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_numerically",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        "x",
+        [
+         "power",
+         "y",
+         2
+        ]
+       ],
+       4
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "exp",
+         "x"
+        ],
+        [
+         "multiply",
+         "x",
+         "y"
+        ]
+       ],
+       3
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ],
+     "start": [
+      "list",
+      1,
+      1
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x + y^2 = 4, exp(x) + x*y = 3 for x, y numerically from 1, 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "known": [
+   {
+    "x": "0.62034452348522585617392716579154",
+    "y": "1.8383839306615944590497931533711"
+   }
+  ],
+  "tolerance": 1e-12
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/8739227",
+  "license": "CC BY-SA 4.0",
+  "sha256": "253132939d2548d7ddc53c6c9ffbe5289598758b3619f6783e978fee791c88b8"
+ },
+ "converted": "by hand"
+}

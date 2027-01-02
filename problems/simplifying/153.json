@@ -1,0 +1,152 @@
+{
+ "id": 153,
+ "name": "fricas-factor-901a82",
+ "title": "Factor (x^2*y^2 + z)*(1 + (x^2*y^2 + z))",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The expression as a product.",
+ "text": "factor (x^2*y^2 + z)*(1 + (x^2*y^2 + z))",
+ "problem": {
+  "operation": "factor",
+  "of": [
+   "multiply",
+   [
+    "add",
+    [
+     "multiply",
+     [
+      "power",
+      "x",
+      2
+     ],
+     [
+      "power",
+      "y",
+      2
+     ]
+    ],
+    "z"
+   ],
+   [
+    "add",
+    1,
+    [
+     "add",
+     [
+      "multiply",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "power",
+       "y",
+       2
+      ]
+     ],
+     "z"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  },
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "factor",
+     "of": [
+      "multiply",
+      [
+       "add",
+       [
+        "multiply",
+        [
+         "power",
+         "x",
+         2
+        ],
+        [
+         "power",
+         "y",
+         2
+        ]
+       ],
+       "z"
+      ],
+      [
+       "add",
+       1,
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "power",
+          "x",
+          2
+         ],
+         [
+          "power",
+          "y",
+          2
+         ]
+        ],
+        "z"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: factor (x^2*y^2 + z)*(1 + (x^2*y^2 + z))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "FriCAS",
+  "site": "FriCAS test files",
+  "url": "https://github.com/fricas/fricas/blob/f6c146ab9517fd88a3ebe49c1e996616aee61c61/src/input/mfinfact.input",
+  "license": "BSD-3-Clause",
+  "sha256": "3529a0b8ad0f7cc730c2f1d9b02fcd7095f2ffa5f8498052bf3758a5f6a3e880"
+ },
+ "converted": "by program"
+}

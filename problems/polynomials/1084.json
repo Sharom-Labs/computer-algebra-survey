@@ -1,0 +1,163 @@
+{
+ "id": 1084,
+ "name": "splits-modulo-every-prime",
+ "title": "A polynomial that splits modulo every prime but not over the rationals",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "factoring",
+ "difficulties": [
+  "no answer exists",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "It can't be factored; its roots are +-sqrt(2) +- sqrt(3) +- sqrt(5).",
+ "text": "factor x^8 - 40*x^6 + 352*x^4 - 960*x^2 + 576",
+ "problem": {
+  "operation": "factor",
+  "of": [
+   "add",
+   [
+    "subtract",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "power",
+       "x",
+       8
+      ],
+      [
+       "multiply",
+       40,
+       [
+        "power",
+        "x",
+        6
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      352,
+      [
+       "power",
+       "x",
+       4
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     960,
+     [
+      "power",
+      "x",
+      2
+     ]
+    ]
+   ],
+   576
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "factor",
+     "of": [
+      "add",
+      [
+       "subtract",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "power",
+          "x",
+          8
+         ],
+         [
+          "multiply",
+          40,
+          [
+           "power",
+           "x",
+           6
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         352,
+         [
+          "power",
+          "x",
+          4
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        960,
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ],
+      576
+     ]
+    }
+   ],
+   "text": [
+    "s1: factor x^8 - 40*x^6 + 352*x^4 - 960*x^2 + 576"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "factored",
+  "factors": [
+   [
+    "x^8 - 40*x^6 + 352*x^4 - 960*x^2 + 576",
+    1
+   ]
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "Modulo every prime it splits into factors of degree 1 or 2, so methods that work modulo a prime get many false candidates.",
+ "source": {
+  "written_for": null,
+  "site": "Swinnerton-Dyer polynomial",
+  "url": "https://mathworld.wolfram.com/Swinnerton-DyerPolynomial.html",
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

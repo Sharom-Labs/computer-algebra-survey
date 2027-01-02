@@ -1,0 +1,101 @@
+{
+ "id": 2220,
+ "name": "taylor-polynomial-in-a-parameter",
+ "title": "Expansion of the t-derivative of f(t, u) in u",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "Taylor polynomials",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "The system did not see that the derivative depends on u.",
+ "text": "series of derivative(f(t, u), t, 1) in u at 0, terms below order 2",
+ "problem": {
+  "operation": "series",
+  "of": [
+   "derivative",
+   [
+    "call",
+    "f",
+    "t",
+    "u"
+   ],
+   "t",
+   1
+  ],
+  "variable": "u",
+  "at": 0,
+  "order": 2
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  },
+  "u": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "f"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "series",
+     "of": [
+      "derivative",
+      [
+       "call",
+       "f",
+       "t",
+       "u"
+      ],
+      "t",
+      1
+     ],
+     "variable": "u",
+     "at": 0,
+     "order": 2
+    }
+   ],
+   "text": [
+    "s1: series of derivative(f(t, u), t, 1) in u at 0, terms below order 2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals_functions",
+  "value": "partial(f, [1, 0], t, 0) + u*partial(f, [1, 1], t, 0)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://sourceforge.net/p/maxima/mailman/message/36998044/",
+  "license": null,
+  "sha256": "4ebf445af330802609782246ae0cf07da4e618565b81f7735506f0f52ddfcaa8"
+ },
+ "converted": "by hand"
+}

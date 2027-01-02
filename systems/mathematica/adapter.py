@@ -31,6 +31,7 @@ convert.READ.update(TABLES["READ"])
 
 START_SECONDS = 2  # processor time of an empty kernel, rounded up; not counted as solving time
 HEADER = r"""
+$AllowInternet = False;
 SetAttributes[survey$tree, HoldAllComplete];
 survey$tree[x_Integer] := ToString[x];
 survey$tree[x_Rational] := "[\"Rational\"," <> ToString[Numerator[x]] <> "," <> ToString[Denominator[x]] <> "]";
@@ -264,8 +265,8 @@ def series():
             work = Job(json.loads(line))
             try:
                 path.write_text(work.script(last='WriteString["stdout", "\\n@@ready\\n"];'))
-            except NotImplementedError as error:
-                out["steps"].append({"name": work.steps[-1]["name"], "kind": "none", "why": f"not offered: {error}", "seconds": 0})
+            except (NotImplementedError, area_files.NotOffered) as error:
+                out["steps"].append({"name": work.steps[-1]["name"], "kind": "none", "why": area_files.why_none(error), "seconds": 0})
                 print(json.dumps(out), flush=True)
                 continue
             say('Quiet[Unprotect["Global`*"]; ClearAll["Global`*"]; Remove["Global`*"]]; ClearSystemCache[]; $Assumptions = True;')
@@ -294,8 +295,8 @@ def main():
     show = lambda: print(json.dumps(out), flush=True)
     try:
         script = work.script()
-    except NotImplementedError as error:
-        out["steps"].append({"name": work.steps[-1]["name"], "kind": "none", "why": f"not offered: {error}", "seconds": 0})
+    except (NotImplementedError, area_files.NotOffered) as error:
+        out["steps"].append({"name": work.steps[-1]["name"], "kind": "none", "why": area_files.why_none(error), "seconds": 0})
         return show()
     steps = {s["name"]: s for s in work.steps}
     with tempfile.TemporaryDirectory() as folder:

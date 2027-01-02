@@ -1,0 +1,97 @@
+{
+ "id": 1148,
+ "name": "sum-of-squared-binomials",
+ "title": "Sum of squared binomial coefficients",
+ "since": "2027.1",
+ "topic": "combinatorics",
+ "secondary_topics": [],
+ "subtopic": "binomial sums",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "binomial(2n, n).",
+ "text": "sum binomial(n, k)^2 for k from 0 to n",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "power",
+   [
+    "binomial",
+    "n",
+    "k"
+   ],
+   2
+  ],
+  "variable": "k",
+  "from": 0,
+  "to": "n"
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer"
+  },
+  "n": {
+   "domain": "natural"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "power",
+      [
+       "binomial",
+       "n",
+       "k"
+      ],
+      2
+     ],
+     "variable": "k",
+     "from": 0,
+     "to": "n"
+    }
+   ],
+   "text": [
+    "s1: sum binomial(n, k)^2 for k from 0 to n"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "binomial(2*n, n)",
+  "special": [
+   {
+    "n": "0"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

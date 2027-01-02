@@ -1,0 +1,157 @@
+{
+ "id": 1027,
+ "name": "sphere-and-plane-over-two-elements",
+ "title": "A sphere and a plane over the field with two elements",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [
+  "number-theory"
+ ],
+ "subtopic": "finite field",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "(0, 1, 0) and (1, 0, 0).",
+ "text": "solve x^2 + y^2 + z^2 = 1, x + y = 1 for x, y, z modulo 2",
+ "problem": {
+  "operation": "solve_mod",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      "x",
+      2
+     ],
+     [
+      "power",
+      "y",
+      2
+     ],
+     [
+      "power",
+      "z",
+      2
+     ]
+    ],
+    1
+   ],
+   [
+    "eq",
+    [
+     "add",
+     "x",
+     "y"
+    ],
+    1
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ],
+  "modulus": 2
+ },
+ "symbols": {
+  "x": {
+   "domain": "integer"
+  },
+  "y": {
+   "domain": "integer"
+  },
+  "z": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_mod",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         "x",
+         2
+        ],
+        [
+         "power",
+         "y",
+         2
+        ],
+        [
+         "power",
+         "z",
+         2
+        ]
+       ],
+       1
+      ],
+      [
+       "eq",
+       [
+        "add",
+        "x",
+        "y"
+       ],
+       1
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ],
+     "modulus": 2
+    }
+   ],
+   "text": [
+    "s1: solve x^2 + y^2 + z^2 = 1, x + y = 1 for x, y, z modulo 2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "residues"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tries all residues."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/87327",
+  "license": "CC BY-SA 3.0",
+  "sha256": "bd1b8988d368a8d508a17d0222ad58f219fd394485d7c28bbb1d41bdb2fb7f64"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,94 @@
+{
+ "id": 316,
+ "name": "mathematica-simplify-393e94",
+ "title": "Simplify cosh(a) + sinh(a) + sin(a)",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "An equal expression in a shorter form.",
+ "text": "simplify cosh(a) + sinh(a) + sin(a)",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "add",
+   [
+    "cosh",
+    "a"
+   ],
+   [
+    "sinh",
+    "a"
+   ],
+   [
+    "sin",
+    "a"
+   ]
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "add",
+      [
+       "cosh",
+       "a"
+      ],
+      [
+       "sinh",
+       "a"
+      ],
+      [
+       "sin",
+       "a"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify cosh(a) + sinh(a) + sin(a)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/186872",
+  "license": "CC BY-SA 4.0",
+  "sha256": "647ceecbfd7d60ef40a23d0feaf5ae9a073eb0f288393be2bfa9e16a2b5bee02"
+ },
+ "converted": "by program"
+}

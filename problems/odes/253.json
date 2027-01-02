@@ -1,0 +1,334 @@
+{
+ "id": 253,
+ "name": "maple-solve-ode-a3c13c",
+ "title": "Differential equation of order 2, with cos",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The function y(t) with the given start values.",
+ "text": "solve derivative(y(t), t, 2) = F*cos(Omega*t) - (c - alpha^2/(R_l + R_i))*derivative(y(t), t, 1)/m - k*y(t)/m - k3*y(t)^3/m - g for y, y(0) = y0",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "y",
+      "t"
+     ],
+     "t",
+     2
+    ],
+    [
+     "subtract",
+     [
+      "subtract",
+      [
+       "subtract",
+       [
+        "subtract",
+        [
+         "multiply",
+         "F",
+         [
+          "cos",
+          [
+           "multiply",
+           "Omega",
+           "t"
+          ]
+         ]
+        ],
+        [
+         "divide",
+         [
+          "multiply",
+          [
+           "subtract",
+           "c",
+           [
+            "divide",
+            [
+             "power",
+             "alpha",
+             2
+            ],
+            [
+             "add",
+             "R_l",
+             "R_i"
+            ]
+           ]
+          ],
+          [
+           "derivative",
+           [
+            "call",
+            "y",
+            "t"
+           ],
+           "t",
+           1
+          ]
+         ],
+         "m"
+        ]
+       ],
+       [
+        "divide",
+        [
+         "multiply",
+         "k",
+         [
+          "call",
+          "y",
+          "t"
+         ]
+        ],
+        "m"
+       ]
+      ],
+      [
+       "divide",
+       [
+        "multiply",
+        "k3",
+        [
+         "power",
+         [
+          "call",
+          "y",
+          "t"
+         ],
+         3
+        ]
+       ],
+       "m"
+      ]
+     ],
+     "g"
+    ]
+   ]
+  ],
+  "functions": [
+   "y"
+  ],
+  "variable": "t",
+  "initial": [
+   [
+    "y",
+    0,
+    0,
+    "y0"
+   ]
+  ]
+ },
+ "symbols": {
+  "F": {
+   "domain": "complex"
+  },
+  "Omega": {
+   "domain": "complex"
+  },
+  "R_i": {
+   "domain": "complex"
+  },
+  "R_l": {
+   "domain": "complex"
+  },
+  "alpha": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  },
+  "g": {
+   "domain": "complex"
+  },
+  "k": {
+   "domain": "complex"
+  },
+  "k3": {
+   "domain": "complex"
+  },
+  "m": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "real"
+  },
+  "y0": {
+   "domain": "complex"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "y",
+         "t"
+        ],
+        "t",
+        2
+       ],
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "subtract",
+          [
+           "subtract",
+           [
+            "multiply",
+            "F",
+            [
+             "cos",
+             [
+              "multiply",
+              "Omega",
+              "t"
+             ]
+            ]
+           ],
+           [
+            "divide",
+            [
+             "multiply",
+             [
+              "subtract",
+              "c",
+              [
+               "divide",
+               [
+                "power",
+                "alpha",
+                2
+               ],
+               [
+                "add",
+                "R_l",
+                "R_i"
+               ]
+              ]
+             ],
+             [
+              "derivative",
+              [
+               "call",
+               "y",
+               "t"
+              ],
+              "t",
+              1
+             ]
+            ],
+            "m"
+           ]
+          ],
+          [
+           "divide",
+           [
+            "multiply",
+            "k",
+            [
+             "call",
+             "y",
+             "t"
+            ]
+           ],
+           "m"
+          ]
+         ],
+         [
+          "divide",
+          [
+           "multiply",
+           "k3",
+           [
+            "power",
+            [
+             "call",
+             "y",
+             "t"
+            ],
+            3
+           ]
+          ],
+          "m"
+         ]
+        ],
+        "g"
+       ]
+      ]
+     ],
+     "functions": [
+      "y"
+     ],
+     "variable": "t",
+     "initial": [
+      [
+       "y",
+       0,
+       0,
+       "y0"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(t), t, 2) = F*cos(Omega*t) - (c - alpha^2/(R_l + R_i))*derivative(y(t), t, 1)/m - k*y(t)/m - k3*y(t)^3/m - g for y, y(0) = y0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "ode",
+  "constants": 1
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the function into the equation."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/2764608",
+  "license": "CC BY-SA 4.0",
+  "sha256": "47f9ddeda857d42a4070314818dfede95fa9c42da474fb71dd4a97ff75224fe8"
+ },
+ "converted": "by program"
+}

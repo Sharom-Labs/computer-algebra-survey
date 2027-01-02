@@ -1,0 +1,87 @@
+{
+ "id": 2153,
+ "name": "stirling-series-of-the-logarithm-of-gamma",
+ "title": "log(gamma(x)) for large x",
+ "since": "2027.1",
+ "topic": "asymptotics",
+ "secondary_topics": [],
+ "subtopic": "gamma function",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The series of Stirling.",
+ "text": "asymptotic expansion of log_gamma(x) as x -> oo, first 5 terms",
+ "problem": {
+  "operation": "asymptotic_expansion",
+  "of": [
+   "log_gamma",
+   "x"
+  ],
+  "variable": "x",
+  "at": [
+   "const",
+   "oo"
+  ],
+  "terms": 5
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "asymptotic_expansion",
+     "of": [
+      "log_gamma",
+      "x"
+     ],
+     "variable": "x",
+     "at": [
+      "const",
+      "oo"
+     ],
+     "terms": 5
+    }
+   ],
+   "text": [
+    "s1: asymptotic expansion of log_gamma(x) as x -> oo, first 5 terms"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expansion",
+  "value": "x*log(x) - x - log(x)/2 + log(2*pi)/2 + 1/(12*x)",
+  "last": "1/x"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

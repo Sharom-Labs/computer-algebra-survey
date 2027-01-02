@@ -1,0 +1,145 @@
+{
+ "id": 1104,
+ "name": "farthest-corner-of-a-square",
+ "title": "Farthest point of a square",
+ "since": "2027.1",
+ "topic": "optimization",
+ "secondary_topics": [],
+ "subtopic": "absolute values",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "2, at the corners.",
+ "text": "maximize x^2 + y^2 over x, y with abs(x) <= 1, abs(y) <= 1",
+ "problem": {
+  "operation": "maximize",
+  "of": [
+   "add",
+   [
+    "power",
+    "x",
+    2
+   ],
+   [
+    "power",
+    "y",
+    2
+   ]
+  ],
+  "constraints": [
+   "list",
+   [
+    "le",
+    [
+     "abs",
+     "x"
+    ],
+    1
+   ],
+   [
+    "le",
+    [
+     "abs",
+     "y"
+    ],
+    1
+   ]
+  ],
+  "variables": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "maximize",
+     "of": [
+      "add",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "power",
+       "y",
+       2
+      ]
+     ],
+     "constraints": [
+      "list",
+      [
+       "le",
+       [
+        "abs",
+        "x"
+       ],
+       1
+      ],
+      [
+       "le",
+       [
+        "abs",
+        "y"
+       ],
+       1
+      ]
+     ],
+     "variables": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: maximize x^2 + y^2 over x, y with abs(x) <= 1, abs(y) <= 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "optimum",
+  "value": "2"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "The derivatives vanish only at the origin, which is the minimum.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/143317",
+  "license": "CC BY-SA 3.0",
+  "sha256": "9bbd8fc38c933a212e041ea77e419e07d3558092363e411a712e10efadb7bd7d"
+ },
+ "converted": "by hand"
+}

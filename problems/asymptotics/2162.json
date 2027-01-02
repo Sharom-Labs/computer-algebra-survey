@@ -1,0 +1,89 @@
+{
+ "id": 2162,
+ "name": "upper-gamma-with-a-large-argument",
+ "title": "gamma(0, x) for large x, three terms",
+ "since": "2027.1",
+ "topic": "asymptotics",
+ "secondary_topics": [],
+ "subtopic": "special functions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "A divergent asymptotic series.",
+ "text": "asymptotic expansion of gamma_upper(0, x) as x -> oo, first 3 terms",
+ "problem": {
+  "operation": "asymptotic_expansion",
+  "of": [
+   "gamma_upper",
+   0,
+   "x"
+  ],
+  "variable": "x",
+  "at": [
+   "const",
+   "oo"
+  ],
+  "terms": 3
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "asymptotic_expansion",
+     "of": [
+      "gamma_upper",
+      0,
+      "x"
+     ],
+     "variable": "x",
+     "at": [
+      "const",
+      "oo"
+     ],
+     "terms": 3
+    }
+   ],
+   "text": [
+    "s1: asymptotic expansion of gamma_upper(0, x) as x -> oo, first 3 terms"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expansion",
+  "value": "exp(-x)*(1/x - 1/x^2 + 2/x^3)",
+  "last": "exp(-x)/x^3"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

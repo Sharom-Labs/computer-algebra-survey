@@ -1,0 +1,85 @@
+{
+ "id": 2077,
+ "name": "finite-product-that-contains-zero",
+ "title": "Product of k - 5 for k from 1 to 10",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "finite products",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "wanted": "One factor is 0.",
+ "text": "product of k - 5 for k from 1 to 10",
+ "problem": {
+  "operation": "product",
+  "of": [
+   "subtract",
+   "k",
+   5
+  ],
+  "variable": "k",
+  "from": 1,
+  "to": 10
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "product",
+     "of": [
+      "subtract",
+      "k",
+      5
+     ],
+     "variable": "k",
+     "from": 1,
+     "to": 10
+    }
+   ],
+   "text": [
+    "s1: product of k - 5 for k from 1 to 10"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "0"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "tests": "Whether a quotient of gamma functions is used across its poles.",
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

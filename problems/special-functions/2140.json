@@ -1,0 +1,118 @@
+{
+ "id": 2140,
+ "name": "half-line-integral-of-hermite-50",
+ "title": "Integral of H_50(x) exp(-x^2) from 0 to oo",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [],
+ "subtopic": "orthogonal polynomials",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The system said that the integral diverges.",
+ "text": "integrate hermite_h(50, x)*exp(-x^2) by x from 0 to oo",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "multiply",
+   [
+    "hermite_h",
+    50,
+    "x"
+   ],
+   [
+    "exp",
+    [
+     "negate",
+     [
+      "power",
+      "x",
+      2
+     ]
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": 0,
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "multiply",
+      [
+       "hermite_h",
+       50,
+       "x"
+      ],
+      [
+       "exp",
+       [
+        "negate",
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate hermite_h(50, x)*exp(-x^2) by x from 0 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "0"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The integral of H_n(x) exp(-x^2) from 0 is H_(n-1)(0), which is 0 for even n."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/75704",
+  "license": "CC BY-SA 3.0",
+  "sha256": "bf4ce8d1db170d8b32986fdc44298aa043559781b8cd52c1bb1aaa363c9bdb2a"
+ },
+ "converted": "by hand"
+}

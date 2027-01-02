@@ -1,0 +1,158 @@
+{
+ "id": 2268,
+ "name": "variance-of-a-lottery",
+ "title": "Variance of a lottery with four prizes",
+ "since": "2027.1",
+ "topic": "expectations",
+ "secondary_topics": [],
+ "subtopic": "discrete distributions",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The variance of a table; a function for weighted samples gave 108/13.",
+ "text": "variance of X for X ~ discrete([7, 1/6], [3, 1/6], [1, 1/3], [0, 1/3])",
+ "problem": {
+  "operation": "variance",
+  "of": "X",
+  "random": [
+   [
+    "X",
+    [
+     "discrete",
+     [
+      "list",
+      7,
+      [
+       "divide",
+       1,
+       6
+      ]
+     ],
+     [
+      "list",
+      3,
+      [
+       "divide",
+       1,
+       6
+      ]
+     ],
+     [
+      "list",
+      1,
+      [
+       "divide",
+       1,
+       3
+      ]
+     ],
+     [
+      "list",
+      0,
+      [
+       "divide",
+       1,
+       3
+      ]
+     ]
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "natural"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "variance",
+     "of": "X",
+     "random": [
+      [
+       "X",
+       [
+        "discrete",
+        [
+         "list",
+         7,
+         [
+          "divide",
+          1,
+          6
+         ]
+        ],
+        [
+         "list",
+         3,
+         [
+          "divide",
+          1,
+          6
+         ]
+        ],
+        [
+         "list",
+         1,
+         [
+          "divide",
+          1,
+          3
+         ]
+        ],
+        [
+         "list",
+         0,
+         [
+          "divide",
+          1,
+          3
+         ]
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: variance of X for X ~ discrete([7, 1/6], [3, 1/6], [1, 1/3], [0, 1/3])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "6"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/237610",
+  "license": "CC BY-SA 4.0",
+  "sha256": "aa6cbb94be1fa7acbb7b77abced204ae485e0487fcbe9acb407260869ff122e1"
+ },
+ "converted": "by hand"
+}

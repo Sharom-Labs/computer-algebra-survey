@@ -1,0 +1,124 @@
+{
+ "id": 265,
+ "name": "maxima-solve-d4e62f",
+ "title": "Solve x^n = a*x^m",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions",
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for x.",
+ "text": "solve x^n = a*x^m for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "power",
+     "x",
+     "n"
+    ],
+    [
+     "multiply",
+     "a",
+     [
+      "power",
+      "x",
+      "m"
+     ]
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "m": {
+   "domain": "complex"
+  },
+  "n": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "power",
+        "x",
+        "n"
+       ],
+       [
+        "multiply",
+        "a",
+        [
+         "power",
+         "x",
+         "m"
+        ]
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x^n = a*x^m for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/40166477",
+  "license": "CC BY-SA 4.0",
+  "sha256": "bff34cd08a82ea449e778064d67f145984810c86a5317398320e0c87a989264d"
+ },
+ "converted": "by program"
+}

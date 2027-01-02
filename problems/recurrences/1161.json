@@ -1,0 +1,186 @@
+{
+ "id": 1161,
+ "name": "queue-with-a-special-first-step",
+ "title": "A queue after its first step",
+ "since": "2027.1",
+ "topic": "recurrences",
+ "secondary_topics": [],
+ "subtopic": "first order",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "2 p0 (lam/(2 mu))^n.",
+ "text": "solve p(n + 1) = lam*p(n)/(2*mu) for p, p(1) = lam*p0/mu",
+ "problem": {
+  "operation": "solve_recurrence",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "p",
+     [
+      "add",
+      "n",
+      1
+     ]
+    ],
+    [
+     "divide",
+     [
+      "multiply",
+      "lam",
+      [
+       "call",
+       "p",
+       "n"
+      ]
+     ],
+     [
+      "multiply",
+      2,
+      "mu"
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "p"
+  ],
+  "variable": "n",
+  "initial": [
+   [
+    "p",
+    0,
+    1,
+    [
+     "divide",
+     [
+      "multiply",
+      "lam",
+      "p0"
+     ],
+     "mu"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "n": {
+   "domain": "integer",
+   "sign": "positive"
+  },
+  "lam": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "mu": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "p0": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [
+  "p"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_recurrence",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "p",
+        [
+         "add",
+         "n",
+         1
+        ]
+       ],
+       [
+        "divide",
+        [
+         "multiply",
+         "lam",
+         [
+          "call",
+          "p",
+          "n"
+         ]
+        ],
+        [
+         "multiply",
+         2,
+         "mu"
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "p"
+     ],
+     "variable": "n",
+     "initial": [
+      [
+       "p",
+       0,
+       1,
+       [
+        "divide",
+        [
+         "multiply",
+         "lam",
+         "p0"
+        ],
+        "mu"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve p(n + 1) = lam*p(n)/(2*mu) for p, p(1) = lam*p0/mu"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "recurrence",
+  "constants": 0,
+  "from": 1
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the formula into the recurrence and the start values."
+ },
+ "notes": "The step from p(0) = p0 to p(1) has another factor, so the recurrence starts at n = 1.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/5079",
+  "license": "CC BY-SA 3.0",
+  "sha256": "701574d5a9a6c11270963f93ce87fe72cb10dd22d7ff607d7e6c96c8966b10b0"
+ },
+ "converted": "by hand"
+}

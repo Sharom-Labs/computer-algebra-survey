@@ -1,0 +1,170 @@
+{
+ "id": 4069,
+ "name": "prove-quadratic-formula",
+ "title": "All solutions of a quadratic equation",
+ "since": "2027.1",
+ "topic": "formal-proofs",
+ "secondary_topics": [],
+ "subtopic": "solutions",
+ "difficulties": [
+  "conditions",
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "All complex solutions of a x^2 + b x + c = 0 for a != 0, proved to be all.",
+ "text": "solve a*x^2 + b*x + c = 0 for x, with a proof",
+ "problem": {
+  "operation": "prove",
+  "statement": {
+   "equations": [
+    [
+     "eq",
+     [
+      "add",
+      [
+       "multiply",
+       "a",
+       [
+        "power",
+        "x",
+        2
+       ]
+      ],
+      [
+       "multiply",
+       "b",
+       "x"
+      ],
+      "c"
+     ],
+     0
+    ]
+   ],
+   "unknowns": [
+    "x"
+   ]
+  }
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "a": {
+   "domain": "complex",
+   "sign": "nonzero"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "prove",
+     "statement": {
+      "equations": [
+       [
+        "eq",
+        [
+         "add",
+         [
+          "multiply",
+          "a",
+          [
+           "power",
+           "x",
+           2
+          ]
+         ],
+         [
+          "multiply",
+          "b",
+          "x"
+         ],
+         "c"
+        ],
+        0
+       ]
+      ],
+      "unknowns": [
+       "x"
+      ]
+     }
+    }
+   ],
+   "text": [
+    "s1: solve a*x^2 + b*x + c = 0 for x, with a proof"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "proof",
+  "tests": [
+   {
+    "a": "1",
+    "b": "-3",
+    "c": "2",
+    "x": "1"
+   },
+   {
+    "a": "1",
+    "b": "-3",
+    "c": "2",
+    "x": "2"
+   },
+   {
+    "a": "1",
+    "b": "2",
+    "c": "1",
+    "x": "-1"
+   },
+   {
+    "a": "2",
+    "b": "0",
+    "c": "2",
+    "x": "i"
+   }
+  ],
+  "undefined": [
+   {
+    "a": "0",
+    "b": "1",
+    "c": "1",
+    "x": "-1"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The quadratic formula; the statement excludes a = 0."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE developers' mailing list",
+  "url": "https://sourceforge.net/p/reduce-algebra/mailman/message/34904762/",
+  "license": null,
+  "sha256": "d10ecb90c4757712cc1f8ae5e8cd2617db498095ae8c1ae261a514a79d94bf94"
+ },
+ "converted": "by hand"
+}

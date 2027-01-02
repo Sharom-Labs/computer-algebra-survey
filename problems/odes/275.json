@@ -1,0 +1,391 @@
+{
+ "id": 275,
+ "name": "mathematica-solve-ode-deeffd",
+ "title": "Differential equation of order 1, without functions",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The function y(x) with the given start values.",
+ "text": "solve derivative(y(x), x, 1) = (a/e^y(x) - e^(r/l*y(x))*b + c - d*e^y(x))/(-(f/e^y(x)) - e^(r/l*y(x))*g + h) for y, y(0) = p",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "y",
+      "x"
+     ],
+     "x",
+     1
+    ],
+    [
+     "divide",
+     [
+      "subtract",
+      [
+       "add",
+       [
+        "subtract",
+        [
+         "divide",
+         "a",
+         [
+          "power",
+          [
+           "const",
+           "e"
+          ],
+          [
+           "call",
+           "y",
+           "x"
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "power",
+          [
+           "const",
+           "e"
+          ],
+          [
+           "multiply",
+           [
+            "divide",
+            "r",
+            "l"
+           ],
+           [
+            "call",
+            "y",
+            "x"
+           ]
+          ]
+         ],
+         "b"
+        ]
+       ],
+       "c"
+      ],
+      [
+       "multiply",
+       "d",
+       [
+        "power",
+        [
+         "const",
+         "e"
+        ],
+        [
+         "call",
+         "y",
+         "x"
+        ]
+       ]
+      ]
+     ],
+     [
+      "add",
+      [
+       "subtract",
+       [
+        "negate",
+        [
+         "divide",
+         "f",
+         [
+          "power",
+          [
+           "const",
+           "e"
+          ],
+          [
+           "call",
+           "y",
+           "x"
+          ]
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "power",
+         [
+          "const",
+          "e"
+         ],
+         [
+          "multiply",
+          [
+           "divide",
+           "r",
+           "l"
+          ],
+          [
+           "call",
+           "y",
+           "x"
+          ]
+         ]
+        ],
+        "g"
+       ]
+      ],
+      "h"
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "y"
+  ],
+  "variable": "x",
+  "initial": [
+   [
+    "y",
+    0,
+    0,
+    "p"
+   ]
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  },
+  "d": {
+   "domain": "complex"
+  },
+  "f": {
+   "domain": "complex"
+  },
+  "g": {
+   "domain": "complex"
+  },
+  "h": {
+   "domain": "complex"
+  },
+  "l": {
+   "domain": "complex"
+  },
+  "p": {
+   "domain": "complex"
+  },
+  "r": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "y",
+         "x"
+        ],
+        "x",
+        1
+       ],
+       [
+        "divide",
+        [
+         "subtract",
+         [
+          "add",
+          [
+           "subtract",
+           [
+            "divide",
+            "a",
+            [
+             "power",
+             [
+              "const",
+              "e"
+             ],
+             [
+              "call",
+              "y",
+              "x"
+             ]
+            ]
+           ],
+           [
+            "multiply",
+            [
+             "power",
+             [
+              "const",
+              "e"
+             ],
+             [
+              "multiply",
+              [
+               "divide",
+               "r",
+               "l"
+              ],
+              [
+               "call",
+               "y",
+               "x"
+              ]
+             ]
+            ],
+            "b"
+           ]
+          ],
+          "c"
+         ],
+         [
+          "multiply",
+          "d",
+          [
+           "power",
+           [
+            "const",
+            "e"
+           ],
+           [
+            "call",
+            "y",
+            "x"
+           ]
+          ]
+         ]
+        ],
+        [
+         "add",
+         [
+          "subtract",
+          [
+           "negate",
+           [
+            "divide",
+            "f",
+            [
+             "power",
+             [
+              "const",
+              "e"
+             ],
+             [
+              "call",
+              "y",
+              "x"
+             ]
+            ]
+           ]
+          ],
+          [
+           "multiply",
+           [
+            "power",
+            [
+             "const",
+             "e"
+            ],
+            [
+             "multiply",
+             [
+              "divide",
+              "r",
+              "l"
+             ],
+             [
+              "call",
+              "y",
+              "x"
+             ]
+            ]
+           ],
+           "g"
+          ]
+         ],
+         "h"
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "y"
+     ],
+     "variable": "x",
+     "initial": [
+      [
+       "y",
+       0,
+       0,
+       "p"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(x), x, 1) = (a/e^y(x) - e^(r/l*y(x))*b + c - d*e^y(x))/(-(f/e^y(x)) - e^(r/l*y(x))*g + h) for y, y(0) = p"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "ode",
+  "constants": 0
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the function into the equation."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/157936",
+  "license": "CC BY-SA 3.0",
+  "sha256": "6aaec7085ba795a3df10181bc27bea08bfaa1fbb3e3473940862620fcd0cba1b"
+ },
+ "converted": "by program"
+}

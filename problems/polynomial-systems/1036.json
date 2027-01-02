@@ -1,0 +1,151 @@
+{
+ "id": 1036,
+ "name": "line-meets-circle",
+ "title": "For which lines is there a common point with a circle?",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [
+  "inequalities"
+ ],
+ "subtopic": "parameters",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "a from -sqrt(2) to sqrt(2), with both ends.",
+ "text": "when are there real x, y with (x^2 + y^2 = 1 and x + y = a)",
+ "problem": {
+  "operation": "exists",
+  "claim": [
+   "and",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      "x",
+      2
+     ],
+     [
+      "power",
+      "y",
+      2
+     ]
+    ],
+    1
+   ],
+   [
+    "eq",
+    [
+     "add",
+     "x",
+     "y"
+    ],
+    "a"
+   ]
+  ],
+  "variables": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "a": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "exists",
+     "claim": [
+      "and",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         "x",
+         2
+        ],
+        [
+         "power",
+         "y",
+         2
+        ]
+       ],
+       1
+      ],
+      [
+       "eq",
+       [
+        "add",
+        "x",
+        "y"
+       ],
+       "a"
+      ]
+     ],
+     "variables": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: when are there real x, y with (x^2 + y^2 = 1 and x + y = a)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "condition",
+  "value": "a^2 <= 2",
+  "points": [
+   {
+    "a": "sqrt(2)"
+   },
+   {
+    "a": "-sqrt(2)"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

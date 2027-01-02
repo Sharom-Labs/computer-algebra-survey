@@ -1,0 +1,113 @@
+{
+ "id": 105,
+ "name": "fricas-sum-6da4b7",
+ "title": "Sum of sin(n^3*x) from m to m + k",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The value of the sum, without a sum sign.",
+ "text": "sum sin(n^3*x) for n from m to m + k",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "sin",
+   [
+    "multiply",
+    [
+     "power",
+     "n",
+     3
+    ],
+    "x"
+   ]
+  ],
+  "variable": "n",
+  "from": "m",
+  "to": [
+   "add",
+   "m",
+   "k"
+  ]
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer"
+  },
+  "m": {
+   "domain": "integer"
+  },
+  "n": {
+   "domain": "integer"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "sin",
+      [
+       "multiply",
+       [
+        "power",
+        "n",
+        3
+       ],
+       "x"
+      ]
+     ],
+     "variable": "n",
+     "from": "m",
+     "to": [
+      "add",
+      "m",
+      "k"
+     ]
+    }
+   ],
+   "text": [
+    "s1: sum sin(n^3*x) for n from m to m + k"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "FriCAS",
+  "site": "FriCAS test files",
+  "url": "https://github.com/fricas/fricas/blob/f6c146ab9517fd88a3ebe49c1e996616aee61c61/src/input/bugs2015.input",
+  "license": "BSD-3-Clause",
+  "sha256": "1eb5e991f25b02ef325dd6ce5b147f8f974f467ab09e38a540a3900074a23895"
+ },
+ "converted": "by program"
+}

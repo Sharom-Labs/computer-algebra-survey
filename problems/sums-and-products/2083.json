@@ -1,0 +1,101 @@
+{
+ "id": 2083,
+ "name": "sum-of-equally-spaced-sines",
+ "title": "Sum of sin(k x) for k up to n",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "finite sums",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "A closed form that also says what holds where its denominator is 0.",
+ "text": "sum of sin(k*x) for k from 1 to n",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "sin",
+   [
+    "multiply",
+    "k",
+    "x"
+   ]
+  ],
+  "variable": "k",
+  "from": 1,
+  "to": "n"
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer",
+   "sign": "positive"
+  },
+  "n": {
+   "domain": "natural"
+  },
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "sin",
+      [
+       "multiply",
+       "k",
+       "x"
+      ]
+     ],
+     "variable": "k",
+     "from": 1,
+     "to": "n"
+    }
+   ],
+   "text": [
+    "s1: sum of sin(k*x) for k from 1 to n"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "piecewise([sin(n*x/2)*sin((n + 1)*x/2)/sin(x/2), sin(x/2) != 0], [0, true])",
+  "special": [
+   {
+    "x": "0"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Multiply by 2 sin(x/2) and the sum telescopes; at the multiples of 2 pi every term is 0."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

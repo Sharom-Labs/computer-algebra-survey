@@ -1,0 +1,95 @@
+{
+ "id": 1088,
+ "name": "powers-of-the-fibonacci-matrix",
+ "title": "nth power of the Fibonacci matrix",
+ "since": "2027.1",
+ "topic": "symbolic-matrices",
+ "secondary_topics": [
+  "recurrences"
+ ],
+ "subtopic": "powers",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "Fibonacci numbers.",
+ "text": "power n of matrix([1, 1], [1, 0])",
+ "problem": {
+  "operation": "matrix_power",
+  "of": [
+   "matrix",
+   [
+    "list",
+    1,
+    1
+   ],
+   [
+    "list",
+    1,
+    0
+   ]
+  ],
+  "exponent": "n"
+ },
+ "symbols": {
+  "n": {
+   "domain": "natural"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "matrix_power",
+     "of": [
+      "matrix",
+      [
+       "list",
+       1,
+       1
+      ],
+      [
+       "list",
+       1,
+       0
+      ]
+     ],
+     "exponent": "n"
+    }
+   ],
+   "text": [
+    "s1: power n of matrix([1, 1], [1, 0])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "matrix",
+  "value": "matrix([fibonacci(n + 1), fibonacci(n)], [fibonacci(n), fibonacci(n - 1)])"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

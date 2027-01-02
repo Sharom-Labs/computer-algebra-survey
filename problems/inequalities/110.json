@@ -1,0 +1,98 @@
+{
+ "id": 110,
+ "name": "sympy-solve-4c78eb",
+ "title": "Solve x < 0; x < 2",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All values for x.",
+ "text": "solve x < 0, x < 2 for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "lt",
+    "x",
+    0
+   ],
+   [
+    "lt",
+    "x",
+    2
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "lt",
+       "x",
+       0
+      ],
+      [
+       "lt",
+       "x",
+       2
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x < 0, x < 2 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "region"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tries points inside and outside."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/79476361",
+  "license": "CC BY-SA 4.0",
+  "sha256": "c5fc87308409258ece45768a5141bee8c1bb8a6e8bdffe435b64307837a3fb70"
+ },
+ "converted": "by program"
+}

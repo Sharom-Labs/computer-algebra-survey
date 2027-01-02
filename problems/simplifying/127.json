@@ -1,0 +1,102 @@
+{
+ "id": 127,
+ "name": "fricas-simplify-51b3ed",
+ "title": "Simplify 2^(1/3)*2^(1/2)",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "An equal expression in a shorter form.",
+ "text": "simplify 2^(1/3)*2^(1/2)",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "multiply",
+   [
+    "power",
+    2,
+    [
+     "divide",
+     1,
+     3
+    ]
+   ],
+   [
+    "power",
+    2,
+    [
+     "divide",
+     1,
+     2
+    ]
+   ]
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "multiply",
+      [
+       "power",
+       2,
+       [
+        "divide",
+        1,
+        3
+       ]
+      ],
+      [
+       "power",
+       2,
+       [
+        "divide",
+        1,
+        2
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify 2^(1/3)*2^(1/2)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "FriCAS",
+  "site": "FriCAS test files",
+  "url": "https://github.com/fricas/fricas/blob/f6c146ab9517fd88a3ebe49c1e996616aee61c61/src/input/fixed.input",
+  "license": "BSD-3-Clause",
+  "sha256": "49d03fe51cd987ec0712b7b0a4aded9f4ada19c10a0c45df967a12f2dd553f6b"
+ },
+ "converted": "by program"
+}

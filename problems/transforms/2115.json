@@ -1,0 +1,128 @@
+{
+ "id": 2115,
+ "name": "inverse-laplace-transform-with-decimals",
+ "title": "Inverse of (s + 0.2)/(s (s + 0.2) + 1)",
+ "since": "2027.1",
+ "topic": "transforms",
+ "secondary_topics": [],
+ "subtopic": "inverse Laplace transforms",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A lightly damped response.",
+ "text": "inverse Laplace transform of (s + 0.2)/(s*(s + 0.2) + 1) from s to t",
+ "problem": {
+  "operation": "inverse_laplace_transform",
+  "of": [
+   "divide",
+   [
+    "add",
+    "s",
+    [
+     "decimal",
+     "0.2"
+    ]
+   ],
+   [
+    "add",
+    [
+     "multiply",
+     "s",
+     [
+      "add",
+      "s",
+      [
+       "decimal",
+       "0.2"
+      ]
+     ]
+    ],
+    1
+   ]
+  ],
+  "variable": "s",
+  "result": "t"
+ },
+ "symbols": {
+  "s": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "inverse_laplace_transform",
+     "of": [
+      "divide",
+      [
+       "add",
+       "s",
+       [
+        "decimal",
+        "0.2"
+       ]
+      ],
+      [
+       "add",
+       [
+        "multiply",
+        "s",
+        [
+         "add",
+         "s",
+         [
+          "decimal",
+          "0.2"
+         ]
+        ]
+       ],
+       1
+      ]
+     ],
+     "variable": "s",
+     "result": "t"
+    }
+   ],
+   "text": [
+    "s1: inverse Laplace transform of (s + 0.2)/(s*(s + 0.2) + 1) from s to t"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "exp(-t/10)*(cos(3*sqrt(11)*t/10) + sin(3*sqrt(11)*t/10)/(3*sqrt(11)))"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/32470693",
+  "license": "CC BY-SA 3.0",
+  "sha256": "5f6e1899c34e26e14d0e3e8f4d5b8cd8cd96a8e868c16ffa3ebbcb3cc174e55d"
+ },
+ "converted": "by hand"
+}

@@ -5,6 +5,8 @@ The rest is written out from the definition.
 """
 import verin as V
 
+import area_files
+
 
 def listed(system, x):
     """Nested lists of simplified elements"""
@@ -280,7 +282,17 @@ def compute(system, step, results):
     return [x for x, _ in values], {"kind": "value", "value": ["list", *(a["value"] for _, a in values)]}
 
 
-OPERATIONS = {"compute": compute, "curvature": curvature, "induced_metric": induced_metric, "lie_bracket": lie_bracket, "gradient": operator, "divergence": operator, "curl": operator,
+def absent(what, where):
+    """An operation that Verin doesn't have: we looked through the reference pages of its operations."""
+    def refuse(system, step, results):
+        raise area_files.NotOffered(what, where)
+    return refuse
+
+
+OPERATIONS = {"vector_potential": absent("the vector potential of a field: potential() finds scalar potentials only", "docs/reference/operations/calculus.md"),
+              "parametrize": absent("rational parametrizations of curves and surfaces", "docs/reference/operations"),
+              "argmax": absent("the place of a maximum: maximum() is for the elements of a sequence", "docs/reference/operations/linear_algebra.md"),
+              "compute": compute, "curvature": curvature, "induced_metric": induced_metric, "lie_bracket": lie_bracket, "gradient": operator, "divergence": operator, "curl": operator,
               "laplacian": operator, "potential": potential, "line_integral": line_integral, "arc_length": arc_length, "surface_integral": surface_integral,
               "surface_area": surface_integral, "curve_curvature": curve, "curve_torsion": curve, "frenet_frame": curve, "gaussian_curvature": surface_curvature,
               "mean_curvature": surface_curvature, "envelope": envelope, "implicitize": implicitize, "plane_of_curve": plane_of_curve, "tangent": tangent,

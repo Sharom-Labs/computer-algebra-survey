@@ -1,0 +1,146 @@
+{
+ "id": 1120,
+ "name": "sunzi-remainders",
+ "title": "Remainders modulo 3, 5, and 7",
+ "since": "2027.1",
+ "topic": "number-theory",
+ "secondary_topics": [],
+ "subtopic": "congruences",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "23 plus all multiples of 105.",
+ "text": "solve mod(x, 3) = 2, mod(x, 5) = 3, mod(x, 7) = 2 for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "mod",
+     "x",
+     3
+    ],
+    2
+   ],
+   [
+    "eq",
+    [
+     "mod",
+     "x",
+     5
+    ],
+    3
+   ],
+   [
+    "eq",
+    [
+     "mod",
+     "x",
+     7
+    ],
+    2
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "mod",
+        "x",
+        3
+       ],
+       2
+      ],
+      [
+       "eq",
+       [
+        "mod",
+        "x",
+        5
+       ],
+       3
+      ],
+      [
+       "eq",
+       [
+        "mod",
+        "x",
+        7
+       ],
+       2
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve mod(x, 3) = 2, mod(x, 5) = 3, mod(x, 7) = 2 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "integer_solutions",
+  "known": [
+   {
+    "x": "23"
+   },
+   {
+    "x": "128"
+   },
+   {
+    "x": "-82"
+   }
+  ],
+  "infinite": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "Wikipedia: Chinese remainder theorem",
+  "url": "https://en.wikipedia.org/wiki/Chinese_remainder_theorem",
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

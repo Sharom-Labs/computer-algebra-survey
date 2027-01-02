@@ -1,0 +1,110 @@
+{
+ "id": 2102,
+ "name": "laplace-transform-of-a-pulse-of-letter-width",
+ "title": "Laplace transform of a pulse from 0 to d",
+ "since": "2027.1",
+ "topic": "transforms",
+ "secondary_topics": [],
+ "subtopic": "Laplace transforms",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "With the number 4 it worked, with a letter it did not.",
+ "text": "Laplace transform of heaviside(t) - heaviside(t - d) from t to s",
+ "problem": {
+  "operation": "laplace_transform",
+  "of": [
+   "subtract",
+   [
+    "heaviside",
+    "t"
+   ],
+   [
+    "heaviside",
+    [
+     "subtract",
+     "t",
+     "d"
+    ]
+   ]
+  ],
+  "variable": "t",
+  "result": "s"
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  },
+  "d": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "s": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "laplace_transform",
+     "of": [
+      "subtract",
+      [
+       "heaviside",
+       "t"
+      ],
+      [
+       "heaviside",
+       [
+        "subtract",
+        "t",
+        "d"
+       ]
+      ]
+     ],
+     "variable": "t",
+     "result": "s"
+    }
+   ],
+   "text": [
+    "s1: Laplace transform of heaviside(t) - heaviside(t - d) from t to s"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "(1 - exp(-d*s))/s"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "MATLAB",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/28309767",
+  "license": "CC BY-SA 3.0",
+  "sha256": "b64df85397b67a9823a395c4b65cbf98ad0c32c905743cf9bc9d72bf85aa46c5"
+ },
+ "converted": "by hand"
+}

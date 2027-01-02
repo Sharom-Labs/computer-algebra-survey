@@ -1,0 +1,93 @@
+{
+ "id": 2100,
+ "name": "fourier-transform-of-the-hyperbolic-secant",
+ "title": "Fourier transform of 1/cosh(x)",
+ "since": "2027.1",
+ "topic": "transforms",
+ "secondary_topics": [],
+ "subtopic": "Fourier transforms",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The transform of a function that is its own transform up to scale.",
+ "text": "Fourier transform: integral of 1*(1/cosh(x))*exp(-2*pi*i*k*x) by x from -oo to oo",
+ "problem": {
+  "operation": "fourier_transform",
+  "of": [
+   "divide",
+   1,
+   [
+    "cosh",
+    "x"
+   ]
+  ],
+  "variable": "x",
+  "result": "k",
+  "factor": "1",
+  "kernel": "-2*pi*i*k*x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "k": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "fourier_transform",
+     "of": [
+      "divide",
+      1,
+      [
+       "cosh",
+       "x"
+      ]
+     ],
+     "variable": "x",
+     "result": "k",
+     "factor": "1",
+     "kernel": "-2*pi*i*k*x"
+    }
+   ],
+   "text": [
+    "s1: Fourier transform: integral of 1*(1/cosh(x))*exp(-2*pi*i*k*x) by x from -oo to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "pi*sech(pi^2*k)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "A table entry; residues at the poles i pi (n + 1/2) give a geometric series."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/72019749",
+  "license": "CC BY-SA 4.0",
+  "sha256": "07ccdb0318f0fe0ac9aeafbf65c01e8392f0426064b8e579ad426236532249cc"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,98 @@
+{
+ "id": 2137,
+ "name": "logarithm-as-a-hypergeometric-function",
+ "title": "2F1(1, 1; 2; -x) for x > 0",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [],
+ "subtopic": "hypergeometric functions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "An elementary special case.",
+ "text": "simplify hyper([1, 1], [2], -x)",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "hyper",
+   [
+    "list",
+    1,
+    1
+   ],
+   [
+    "list",
+    2
+   ],
+   [
+    "negate",
+    "x"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "hyper",
+      [
+       "list",
+       1,
+       1
+      ],
+      [
+       "list",
+       2
+      ],
+      [
+       "negate",
+       "x"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify hyper([1, 1], [2], -x)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "log(1 + x)/x"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

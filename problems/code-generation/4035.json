@@ -1,0 +1,470 @@
+{
+ "id": 4035,
+ "name": "code-fermi-derivative",
+ "title": "A derivative with an exponential",
+ "since": "2027.1",
+ "topic": "code-generation",
+ "secondary_topics": [],
+ "subtopic": "one formula",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The derivative of 1 + exp(-(sqrt(x^2 + M^2) - mu)/T) by M, with the functions of C.",
+ "text": "derivative(1 + exp(-(sqrt(x*x + M*M) - mu)/T), M, 1) as source code",
+ "problem": {
+  "operation": "generate_code",
+  "of": [
+   "derivative",
+   [
+    "add",
+    1,
+    [
+     "exp",
+     [
+      "divide",
+      [
+       "negate",
+       [
+        "subtract",
+        [
+         "sqrt",
+         [
+          "add",
+          [
+           "multiply",
+           "x",
+           "x"
+          ],
+          [
+           "multiply",
+           "M",
+           "M"
+          ]
+         ]
+        ],
+        "mu"
+       ]
+      ],
+      "T"
+     ]
+    ]
+   ],
+   "M",
+   1
+  ],
+  "variables": [
+   "x",
+   "M",
+   "mu",
+   "T"
+  ],
+  "points": [
+   [
+    "1",
+    "2",
+    "0.5",
+    "1.5"
+   ],
+   [
+    "0.3",
+    "0.14",
+    "0",
+    "0.1"
+   ],
+   [
+    "1",
+    "1",
+    "0",
+    "1e-3"
+   ],
+   [
+    "30",
+    "1",
+    "0",
+    "0.01"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "M": {
+   "domain": "real"
+  },
+  "mu": {
+   "domain": "real"
+  },
+  "T": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "c",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "derivative",
+      [
+       "add",
+       1,
+       [
+        "exp",
+        [
+         "divide",
+         [
+          "negate",
+          [
+           "subtract",
+           [
+            "sqrt",
+            [
+             "add",
+             [
+              "multiply",
+              "x",
+              "x"
+             ],
+             [
+              "multiply",
+              "M",
+              "M"
+             ]
+            ]
+           ],
+           "mu"
+          ]
+         ],
+         "T"
+        ]
+       ]
+      ],
+      "M",
+      1
+     ],
+     "variables": [
+      "x",
+      "M",
+      "mu",
+      "T"
+     ],
+     "language": "C",
+     "points": [
+      [
+       "1",
+       "2",
+       "0.5",
+       "1.5"
+      ],
+      [
+       "0.3",
+       "0.14",
+       "0",
+       "0.1"
+      ],
+      [
+       "1",
+       "1",
+       "0",
+       "1e-3"
+      ],
+      [
+       "30",
+       "1",
+       "0",
+       "0.01"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: derivative(1 + exp(-(sqrt(x*x + M*M) - mu)/T), M, 1) as source code in C"
+   ]
+  },
+  {
+   "name": "fortran",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "derivative",
+      [
+       "add",
+       1,
+       [
+        "exp",
+        [
+         "divide",
+         [
+          "negate",
+          [
+           "subtract",
+           [
+            "sqrt",
+            [
+             "add",
+             [
+              "multiply",
+              "x",
+              "x"
+             ],
+             [
+              "multiply",
+              "M",
+              "M"
+             ]
+            ]
+           ],
+           "mu"
+          ]
+         ],
+         "T"
+        ]
+       ]
+      ],
+      "M",
+      1
+     ],
+     "variables": [
+      "x",
+      "M",
+      "mu",
+      "T"
+     ],
+     "language": "Fortran",
+     "points": [
+      [
+       "1",
+       "2",
+       "0.5",
+       "1.5"
+      ],
+      [
+       "0.3",
+       "0.14",
+       "0",
+       "0.1"
+      ],
+      [
+       "1",
+       "1",
+       "0",
+       "1e-3"
+      ],
+      [
+       "30",
+       "1",
+       "0",
+       "0.01"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: derivative(1 + exp(-(sqrt(x*x + M*M) - mu)/T), M, 1) as source code in Fortran"
+   ]
+  },
+  {
+   "name": "rust",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "derivative",
+      [
+       "add",
+       1,
+       [
+        "exp",
+        [
+         "divide",
+         [
+          "negate",
+          [
+           "subtract",
+           [
+            "sqrt",
+            [
+             "add",
+             [
+              "multiply",
+              "x",
+              "x"
+             ],
+             [
+              "multiply",
+              "M",
+              "M"
+             ]
+            ]
+           ],
+           "mu"
+          ]
+         ],
+         "T"
+        ]
+       ]
+      ],
+      "M",
+      1
+     ],
+     "variables": [
+      "x",
+      "M",
+      "mu",
+      "T"
+     ],
+     "language": "Rust",
+     "points": [
+      [
+       "1",
+       "2",
+       "0.5",
+       "1.5"
+      ],
+      [
+       "0.3",
+       "0.14",
+       "0",
+       "0.1"
+      ],
+      [
+       "1",
+       "1",
+       "0",
+       "1e-3"
+      ],
+      [
+       "30",
+       "1",
+       "0",
+       "0.01"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: derivative(1 + exp(-(sqrt(x*x + M*M) - mu)/T), M, 1) as source code in Rust"
+   ]
+  },
+  {
+   "name": "javascript",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "derivative",
+      [
+       "add",
+       1,
+       [
+        "exp",
+        [
+         "divide",
+         [
+          "negate",
+          [
+           "subtract",
+           [
+            "sqrt",
+            [
+             "add",
+             [
+              "multiply",
+              "x",
+              "x"
+             ],
+             [
+              "multiply",
+              "M",
+              "M"
+             ]
+            ]
+           ],
+           "mu"
+          ]
+         ],
+         "T"
+        ]
+       ]
+      ],
+      "M",
+      1
+     ],
+     "variables": [
+      "x",
+      "M",
+      "mu",
+      "T"
+     ],
+     "language": "JavaScript",
+     "points": [
+      [
+       "1",
+       "2",
+       "0.5",
+       "1.5"
+      ],
+      [
+       "0.3",
+       "0.14",
+       "0",
+       "0.1"
+      ],
+      [
+       "1",
+       "1",
+       "0",
+       "1e-3"
+      ],
+      [
+       "30",
+       "1",
+       "0",
+       "0.01"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: derivative(1 + exp(-(sqrt(x*x + M*M) - mu)/T), M, 1) as source code in JavaScript"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "code",
+  "hard_from": 2
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker evaluates the formula at exactly these doubles with 70 digits."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/114175",
+  "license": "CC BY-SA 3.0",
+  "sha256": "9b726963674c6151404b2aaee0057ed08cd3760eaed3f7fb3fc7ba983df98b63"
+ },
+ "converted": "by hand"
+}

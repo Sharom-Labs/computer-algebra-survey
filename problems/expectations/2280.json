@@ -1,0 +1,104 @@
+{
+ "id": 2280,
+ "name": "saint-petersburg-game",
+ "title": "E(2^X) for the number of tosses up to the first head",
+ "since": "2027.1",
+ "topic": "expectations",
+ "secondary_topics": [],
+ "subtopic": "infinite expected values",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The expected gain is infinite.",
+ "text": "expected value of 2^X for X ~ geometric(1/2)",
+ "problem": {
+  "operation": "expectation",
+  "of": [
+   "power",
+   2,
+   "X"
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "geometric",
+     [
+      "divide",
+      1,
+      2
+     ]
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "expectation",
+     "of": [
+      "power",
+      2,
+      "X"
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "geometric",
+        [
+         "divide",
+         1,
+         2
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: expected value of 2^X for X ~ geometric(1/2)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "oo"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Every term 2^k/2^k of the sum is 1."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,271 @@
+{
+ "id": 4044,
+ "name": "code-small-powers",
+ "title": "Small powers",
+ "since": "2027.1",
+ "topic": "code-generation",
+ "secondary_topics": [],
+ "subtopic": "one formula",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Small powers, as multiplications if possible.",
+ "text": "x^2 + x^4 as source code",
+ "problem": {
+  "operation": "generate_code",
+  "of": [
+   "add",
+   [
+    "power",
+    "x",
+    2
+   ],
+   [
+    "power",
+    "x",
+    4
+   ]
+  ],
+  "variables": [
+   "x"
+  ],
+  "points": [
+   [
+    "0.1"
+   ],
+   [
+    "1.5"
+   ],
+   [
+    "-3.25"
+   ],
+   [
+    "1e80"
+   ],
+   [
+    "1e-90"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "c",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "add",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "power",
+       "x",
+       4
+      ]
+     ],
+     "variables": [
+      "x"
+     ],
+     "language": "C",
+     "points": [
+      [
+       "0.1"
+      ],
+      [
+       "1.5"
+      ],
+      [
+       "-3.25"
+      ],
+      [
+       "1e80"
+      ],
+      [
+       "1e-90"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: x^2 + x^4 as source code in C"
+   ]
+  },
+  {
+   "name": "fortran",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "add",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "power",
+       "x",
+       4
+      ]
+     ],
+     "variables": [
+      "x"
+     ],
+     "language": "Fortran",
+     "points": [
+      [
+       "0.1"
+      ],
+      [
+       "1.5"
+      ],
+      [
+       "-3.25"
+      ],
+      [
+       "1e80"
+      ],
+      [
+       "1e-90"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: x^2 + x^4 as source code in Fortran"
+   ]
+  },
+  {
+   "name": "rust",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "add",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "power",
+       "x",
+       4
+      ]
+     ],
+     "variables": [
+      "x"
+     ],
+     "language": "Rust",
+     "points": [
+      [
+       "0.1"
+      ],
+      [
+       "1.5"
+      ],
+      [
+       "-3.25"
+      ],
+      [
+       "1e80"
+      ],
+      [
+       "1e-90"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: x^2 + x^4 as source code in Rust"
+   ]
+  },
+  {
+   "name": "javascript",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "add",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "power",
+       "x",
+       4
+      ]
+     ],
+     "variables": [
+      "x"
+     ],
+     "language": "JavaScript",
+     "points": [
+      [
+       "0.1"
+      ],
+      [
+       "1.5"
+      ],
+      [
+       "-3.25"
+      ],
+      [
+       "1e80"
+      ],
+      [
+       "1e-90"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: x^2 + x^4 as source code in JavaScript"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "code",
+  "hard_from": 3
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker evaluates the formula at exactly these doubles with 70 digits."
+ },
+ "notes": "The sum of the two powers that the question names. Level: easy.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/33398124",
+  "license": "CC BY-SA 3.0",
+  "sha256": "fff04c07f4e70e8a09f6fc115172129815180c1e328a8efca2d37dcb80e4ccaa"
+ },
+ "converted": "by hand"
+}

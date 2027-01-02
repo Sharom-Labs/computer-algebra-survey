@@ -1,0 +1,133 @@
+{
+ "id": 317,
+ "name": "sympy-solve-ode-028c76",
+ "title": "derivative(y(x), x, 1) - y(x)^x = 0",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The functions y(x).",
+ "text": "solve derivative(y(x), x, 1) - y(x)^x = 0 for y",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "derivative",
+      [
+       "call",
+       "y",
+       "x"
+      ],
+      "x",
+      1
+     ],
+     [
+      "power",
+      [
+       "call",
+       "y",
+       "x"
+      ],
+      "x"
+     ]
+    ],
+    0
+   ]
+  ],
+  "functions": [
+   "y"
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "derivative",
+         [
+          "call",
+          "y",
+          "x"
+         ],
+         "x",
+         1
+        ],
+        [
+         "power",
+         [
+          "call",
+          "y",
+          "x"
+         ],
+         "x"
+        ]
+       ],
+       0
+      ]
+     ],
+     "functions": [
+      "y"
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(x), x, 1) - y(x)^x = 0 for y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "ode",
+  "constants": 1
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the function into the equation."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/48148720",
+  "license": "CC BY-SA 3.0",
+  "sha256": "4dd4966c71f85d74c04e6e25df253c375f8a6b5d8d892c61391f826655ec3711"
+ },
+ "converted": "by program"
+}

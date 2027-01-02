@@ -1,0 +1,198 @@
+{
+ "id": 2032,
+ "name": "limit-of-an-integral-over-a-high-power",
+ "title": "Integral of cos(t^2) - 1 against x^15",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limits of integrals",
+ "difficulties": [
+  "clumsy"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The limit that a plot could not show because of cancellation.",
+ "text": "limit of 15*integral(cos(t^2) - 1, t, 0, x^3)/x^15 as x -> 0 from the right",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "divide",
+   [
+    "multiply",
+    15,
+    [
+     "integral",
+     [
+      "subtract",
+      [
+       "cos",
+       [
+        "power",
+        "t",
+        2
+       ]
+      ],
+      1
+     ],
+     "t",
+     0,
+     [
+      "power",
+      "x",
+      3
+     ]
+    ]
+   ],
+   [
+    "power",
+    "x",
+    15
+   ]
+  ],
+  "variable": "x",
+  "to": 0,
+  "side": "right"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "author",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       15,
+       [
+        "integral",
+        [
+         "subtract",
+         [
+          "cos",
+          [
+           "power",
+           "t",
+           2
+          ]
+         ],
+         1
+        ],
+        "t",
+        0,
+        [
+         "power",
+         "x",
+         3
+        ]
+       ]
+      ],
+      [
+       "power",
+       "x",
+       15
+      ]
+     ],
+     "variable": "x",
+     "to": 0,
+     "side": "right"
+    }
+   ],
+   "text": [
+    "s1: limit of 15*integral(cos(t^2) - 1, t, 0, x^3)/x^15 as x -> 0 from the right"
+   ]
+  },
+  {
+   "name": "better",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       15,
+       [
+        "subtract",
+        [
+         "cos",
+         [
+          "power",
+          "x",
+          6
+         ]
+        ],
+        1
+       ],
+       3,
+       [
+        "power",
+        "x",
+        2
+       ]
+      ],
+      [
+       "multiply",
+       15,
+       [
+        "power",
+        "x",
+        14
+       ]
+      ]
+     ],
+     "variable": "x",
+     "to": 0,
+     "side": "right"
+    }
+   ],
+   "text": [
+    "s1: limit of 15*(cos(x^6) - 1)*3*x^2/(15*x^14) as x -> 0 from the right"
+   ]
+  }
+ ],
+ "approach": {
+  "author": "Integrates to a Fresnel function first and then takes the limit.",
+  "better": "Differentiate the numerator and the denominator once (the rule of L'Hopital); then no integral is left."
+ },
+ "check": {
+  "method": "equals",
+  "value": "-3/2"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/185608",
+  "license": "CC BY-SA 4.0",
+  "sha256": "9636c683670b533c03329da5a0b0363f9ae9981ca84431a6b9e95bf1b59776fe"
+ },
+ "converted": "by hand"
+}

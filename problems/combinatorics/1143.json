@@ -1,0 +1,124 @@
+{
+ "id": 1143,
+ "name": "words-from-green",
+ "title": "Words of three letters from G, R, E, E, N",
+ "since": "2027.1",
+ "topic": "combinatorics",
+ "secondary_topics": [],
+ "subtopic": "multisets",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "33: 24 with different letters, and 9 with two E.",
+ "text": "coefficient of x^3 in 6*(1 + x)^3*(1 + x + x^2/2)",
+ "problem": {
+  "operation": "coefficient",
+  "of": [
+   "multiply",
+   6,
+   [
+    "power",
+    [
+     "add",
+     1,
+     "x"
+    ],
+    3
+   ],
+   [
+    "add",
+    1,
+    "x",
+    [
+     "divide",
+     [
+      "power",
+      "x",
+      2
+     ],
+     2
+    ]
+   ]
+  ],
+  "variable": "x",
+  "power": 3
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "coefficient",
+     "of": [
+      "multiply",
+      6,
+      [
+       "power",
+       [
+        "add",
+        1,
+        "x"
+       ],
+       3
+      ],
+      [
+       "add",
+       1,
+       "x",
+       [
+        "divide",
+        [
+         "power",
+         "x",
+         2
+        ],
+        2
+       ]
+      ]
+     ],
+     "variable": "x",
+     "power": 3
+    }
+   ],
+   "text": [
+    "s1: coefficient of x^3 in 6*(1 + x)^3*(1 + x + x^2/2)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "exact",
+  "value": "33"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/114654",
+  "license": "CC BY-SA 4.0",
+  "sha256": "aeb4ac5ac4c69b86bbd4e04c15c688254d9e9dc1cb0fc182dc6de655c996a760"
+ },
+ "converted": "by hand"
+}

@@ -5,6 +5,7 @@
 writes every function of the survey at several points in the Wolfram Language, lets the kernel evaluate it, and compares
 the value with the checker's; then it reads the kernel's own symbolic output back and compares again.
 """
+import importlib.util
 import json
 import subprocess
 import sys
@@ -69,9 +70,26 @@ TWO = {"lambert_w": [[0, "1/3"], [0, "2"], [-1, "-1/5"]], "polygamma": [[1, "2/3
 ONE = {"arcosh": ["5/2"], "li": ["5/2"], "log_gamma": ["5/2"], "gamma": ["5/2", "-3/2"], "digamma": ["5/2"], "factorial": ["5", "5/2"], "zeta": ["3", "-1/2"], "elliptic_k": ["1/3"], "elliptic_e": ["1/3"], "artanh": ["1/3", "-1/2"], "Ci": ["3/2"], "Chi": ["3/2"]}
 
 
+def samples():
+    """{head: [arguments, ...]} from SAMPLES in tests/areas/, for functions that don't take any real number."""
+    sys.path.insert(0, str(ROOT))
+    found = {}
+    for path in sorted((ROOT / "tests/areas").glob("*.py")):
+        spec = importlib.util.spec_from_file_location(f"test_{path.stem}", path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        found.update(getattr(module, "SAMPLES", {}))
+    return found
+
+
 def expressions():
+    import extend  # noqa: F401  (the values of the areas' functions)
+    areas = samples()
     for head in [*HEADS, "gamma_lower", "elliptic_e_incomplete"]:
         if head in ("add", "multiply", "power", "subtract", "divide", "negate", "eq", "ne", "lt", "le", "gt", "ge", "and", "or", "not"):
+            continue
+        if head in areas:
+            yield from ([head, *a] for a in areas[head])
             continue
         for a in TWO.get(head) or [[x] for x in ONE.get(head, ["1/3", "-2/3", "1/3 + 2*i/5"] if head not in ("real_cbrt", "heaviside", "floor", "ceiling", "sign") else ["1/3", "-7/3"])]:
             yield [head, *(parse(str(x)) for x in a)]

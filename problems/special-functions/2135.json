@@ -1,0 +1,97 @@
+{
+ "id": 2135,
+ "name": "gamma-reflection-formula",
+ "title": "gamma(1 - z) gamma(z)",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [],
+ "subtopic": "gamma function",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The reflection formula.",
+ "text": "simplify gamma(1 - z)*gamma(z)",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "multiply",
+   [
+    "gamma",
+    [
+     "subtract",
+     1,
+     "z"
+    ]
+   ],
+   [
+    "gamma",
+    "z"
+   ]
+  ]
+ },
+ "symbols": {
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "multiply",
+      [
+       "gamma",
+       [
+        "subtract",
+        1,
+        "z"
+       ]
+      ],
+      [
+       "gamma",
+       "z"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify gamma(1 - z)*gamma(z)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "pi/sin(pi*z)",
+  "short_form": true
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/28771398",
+  "license": "CC BY-SA 3.0",
+  "sha256": "864eb254653f308a2efcadc88426d958926459d3a5ccf0d87336c9db236173a4"
+ },
+ "converted": "by hand"
+}

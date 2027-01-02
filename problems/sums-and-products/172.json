@@ -1,0 +1,115 @@
+{
+ "id": 172,
+ "name": "maple-sum-a7eb32",
+ "title": "Sum of p^((n - 1)*j) from 0 to k - 1",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "The value of the sum, without a sum sign.",
+ "text": "sum p^((n - 1)*j) for j from 0 to k - 1",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "power",
+   "p",
+   [
+    "multiply",
+    [
+     "subtract",
+     "n",
+     1
+    ],
+    "j"
+   ]
+  ],
+  "variable": "j",
+  "from": 0,
+  "to": [
+   "subtract",
+   "k",
+   1
+  ]
+ },
+ "symbols": {
+  "j": {
+   "domain": "integer"
+  },
+  "k": {
+   "domain": "integer"
+  },
+  "n": {
+   "domain": "complex"
+  },
+  "p": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "power",
+      "p",
+      [
+       "multiply",
+       [
+        "subtract",
+        "n",
+        1
+       ],
+       "j"
+      ]
+     ],
+     "variable": "j",
+     "from": 0,
+     "to": [
+      "subtract",
+      "k",
+      1
+     ]
+    }
+   ],
+   "text": [
+    "s1: sum p^((n - 1)*j) for j from 0 to k - 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "GitHub",
+  "url": "https://github.com/NeilStrickland/maple_lib/blob/afdc262a183c56959a7c013e38a166824f7fc3d5/lib/tanabe/tanabe.mpl",
+  "license": "MIT",
+  "sha256": "82a1e7b4d3d5890f72d816039fad5ce73a1adf583e9621c100ff63ec41ee9cc8"
+ },
+ "converted": "by program"
+}

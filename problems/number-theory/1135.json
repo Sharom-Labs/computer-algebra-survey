@@ -1,0 +1,84 @@
+{
+ "id": 1135,
+ "name": "tower-modulo-a-thousand",
+ "title": "Last three digits of a power tower of 3",
+ "since": "2027.1",
+ "topic": "number-theory",
+ "secondary_topics": [],
+ "subtopic": "powers",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "tests": "Tests whether the huge power 3^(3^27) is avoided.",
+ "wanted": "387.",
+ "text": "compute power_mod(3, 3^27, 1000)",
+ "problem": {
+  "operation": "compute",
+  "of": [
+   "power_mod",
+   3,
+   [
+    "power",
+    3,
+    27
+   ],
+   1000
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "compute",
+     "of": [
+      "power_mod",
+      3,
+      [
+       "power",
+       3,
+       27
+      ],
+      1000
+     ]
+    }
+   ],
+   "text": [
+    "s1: compute power_mod(3, 3^27, 1000)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "exact",
+  "value": "387"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

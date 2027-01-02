@@ -1,0 +1,148 @@
+{
+ "id": 2053,
+ "name": "sine-times-polar-angle",
+ "title": "Integral of sin(x) times the angle of (cos(x), sin(x))",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "definite integrals",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "The angle runs through (-pi, pi]; the system gave another value.",
+ "text": "integrate sin(x)*arg(cos(x) + i*sin(x)) by x from -pi to pi",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "multiply",
+   [
+    "sin",
+    "x"
+   ],
+   [
+    "arg",
+    [
+     "add",
+     [
+      "cos",
+      "x"
+     ],
+     [
+      "multiply",
+      [
+       "const",
+       "i"
+      ],
+      [
+       "sin",
+       "x"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": [
+   "negate",
+   [
+    "const",
+    "pi"
+   ]
+  ],
+  "to": [
+   "const",
+   "pi"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "multiply",
+      [
+       "sin",
+       "x"
+      ],
+      [
+       "arg",
+       [
+        "add",
+        [
+         "cos",
+         "x"
+        ],
+        [
+         "multiply",
+         [
+          "const",
+          "i"
+         ],
+         [
+          "sin",
+          "x"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": [
+      "negate",
+      [
+       "const",
+       "pi"
+      ]
+     ],
+     "to": [
+      "const",
+      "pi"
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate sin(x)*arg(cos(x) + i*sin(x)) by x from -pi to pi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "2*pi"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "On (-pi, pi) the angle is x itself, and the integral of x sin(x) is 2 pi."
+ },
+ "notes": "The message expects -2 pi, which has the wrong sign: x sin(x) is never negative here.",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://sourceforge.net/p/maxima/mailman/message/37701516/",
+  "license": null,
+  "sha256": "1ccc434e87e9984ec393c89d8c78f7c175075b2354aeaa1587a443b6ad8ae894"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,107 @@
+{
+ "id": 2186,
+ "name": "residue-of-cosine-over-a-symbolic-power",
+ "title": "Residue of cos(z)/z^(k + 1) at 0",
+ "since": "2027.1",
+ "topic": "complex-analysis",
+ "secondary_topics": [],
+ "subtopic": "residues with letters",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The k-th Taylor coefficient of the cosine.",
+ "text": "residue of cos(z)/z^(k + 1) at z = 0",
+ "problem": {
+  "operation": "residue",
+  "of": [
+   "divide",
+   [
+    "cos",
+    "z"
+   ],
+   [
+    "power",
+    "z",
+    [
+     "add",
+     "k",
+     1
+    ]
+   ]
+  ],
+  "variable": "z",
+  "at": 0
+ },
+ "symbols": {
+  "z": {
+   "domain": "complex"
+  },
+  "k": {
+   "domain": "natural"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "residue",
+     "of": [
+      "divide",
+      [
+       "cos",
+       "z"
+      ],
+      [
+       "power",
+       "z",
+       [
+        "add",
+        "k",
+        1
+       ]
+      ]
+     ],
+     "variable": "z",
+     "at": 0
+    }
+   ],
+   "text": [
+    "s1: residue of cos(z)/z^(k + 1) at z = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "cos(pi*k/2)/factorial(k)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/160907",
+  "license": "CC BY-SA 3.0",
+  "sha256": "7f0ec91c33900ac8c964fd677985e9195c5dd4dc4f81308c8b0a2fc6c6e3468c"
+ },
+ "converted": "by hand"
+}

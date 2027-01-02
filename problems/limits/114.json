@@ -1,0 +1,105 @@
+{
+ "id": 114,
+ "name": "maple-limit-481ecb",
+ "title": "Limit of (t^-alpha - 1)/alpha as t goes to 0",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of (t^-alpha - 1)/alpha for t -> 0",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "divide",
+   [
+    "subtract",
+    [
+     "power",
+     "t",
+     [
+      "negate",
+      "alpha"
+     ]
+    ],
+    1
+   ],
+   "alpha"
+  ],
+  "variable": "t",
+  "to": 0
+ },
+ "symbols": {
+  "alpha": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "divide",
+      [
+       "subtract",
+       [
+        "power",
+        "t",
+        [
+         "negate",
+         "alpha"
+        ]
+       ],
+       1
+      ],
+      "alpha"
+     ],
+     "variable": "t",
+     "to": 0
+    }
+   ],
+   "text": [
+    "s1: limit of (t^-alpha - 1)/alpha for t -> 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/77984362",
+  "license": "CC BY-SA 4.0",
+  "sha256": "2b95fd300902429334c3c6705525accedf3714f03c9c9fb004569d358c7d515d"
+ },
+ "converted": "by program"
+}

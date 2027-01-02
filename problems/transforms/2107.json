@@ -1,0 +1,98 @@
+{
+ "id": 2107,
+ "name": "mellin-transform-of-a-reciprocal",
+ "title": "Mellin transform of 1/(1 + x)",
+ "since": "2027.1",
+ "topic": "transforms",
+ "secondary_topics": [],
+ "subtopic": "Mellin transforms",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The integral of x^(s-1)/(1 + x) for 0 < s < 1.",
+ "text": "Mellin transform of 1/(1 + x) from x to s, for s < 1",
+ "problem": {
+  "operation": "mellin_transform",
+  "of": [
+   "divide",
+   1,
+   [
+    "add",
+    1,
+    "x"
+   ]
+  ],
+  "variable": "x",
+  "result": "s"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "s": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "lt",
+   "s",
+   1
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "mellin_transform",
+     "of": [
+      "divide",
+      1,
+      [
+       "add",
+       1,
+       "x"
+      ]
+     ],
+     "variable": "x",
+     "result": "s"
+    }
+   ],
+   "text": [
+    "s1: Mellin transform of 1/(1 + x) from x to s"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "pi/sin(pi*s)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

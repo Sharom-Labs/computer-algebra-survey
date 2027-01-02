@@ -42,7 +42,7 @@ dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margi
 <div class="filters"><label>Origin <select id="from"></select></label></div>
 <p>Each problem counts once. If the author's way was clumsy, the better way counts here. Choose a number to see the problems.</p>
 <div class="scroll"><table id="topics"></table></div>
-<p class="small soft"><span class="right">Right</span> is strong numeric evidence, not a proof. <span class="partly">In part</span> has a dropped condition, missing results, a part left undone, a form that is much longer than asked for, or is right only for the question as the author put it. <span class="none">No answer</span> includes questions returned unchanged, not offered, errors, limits, and answers that the checker can't judge. Each answer below opens to all fields.</p>
+<p class="small soft"><span class="right">Right</span> is strong numeric evidence, not a proof. <span class="partly">In part</span> has a dropped condition, missing results, a part left undone, a form that is much longer than asked for, or is right only for the question as the author put it. <span class="none">No answer</span> includes questions returned unchanged, not offered, errors, and limits. "Not run yet" and "not supported yet" (our gap: a missing call, an answer we can't read, or a check that can't decide) aren't counted at all. Each answer below opens to all fields.</p>
 <h2>Clumsy questions</h2>
 <p>The same problems asked the author's way and a better way.</p>
 <div class="scroll"><table id="clumsy"></table></div>
@@ -57,7 +57,7 @@ dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margi
 <script>
 const D = JSON.parse(document.getElementById('data').textContent), $ = id => document.getElementById(id);
 const number = n => n.toLocaleString('en-US');
-const GROUPS = [['right', 'right'], ['partly', 'in part'], ['wrong', 'wrong'], ['none', 'no answer']];
+const GROUPS = [['right', 'right'], ['partly', 'in part'], ['wrong', 'wrong'], ['none', 'no answer'], ['gap', 'not supported yet']];
 const group = a => a ? a.group : null;
 const wayOf = (p, name) => p.ways.find(w => w.name === name) || {answers: {}};
 const plain = p => p.approach ? wayOf(p, 'better') : p.ways[0];
@@ -126,15 +126,16 @@ function problem(p) {
   if (p.approach) { fact("Author's way", p.approach.author); fact('Better way', p.approach.better); }
   fact('Topic', [D.sections.topics[p.topic].title, ...(p.secondary_topics || []).map(t => D.sections.topics[t].title)].join('; '));
   fact('Labels', [p.subtopic, ...p.difficulties].filter(Boolean).join('; '));
-  fact('Right answer', {direct: 'Checked with the problem itself. ', Mathematica: 'Mathematica\'s answer; no other system differs. ', derived: ''}[p.reference.kind] + p.reference.how);
+  fact('Right answer', {direct: 'Checked with the problem itself. ', Mathematica: plain(p).answers.mathematica ? 'Mathematica\'s answer; no other system differs. ' : 'To be compared with Mathematica. ', 'to be run': 'To be compared with Mathematica. ', derived: ''}[p.reference.kind] + p.reference.how);
   fact('Origin', D.sections.origins[p.origin].title + (p.origin_kind ? ', ' + p.origin_kind : ''));
-  fact('Source', el('a', {href: p.url, rel: 'noopener'}, p.site), `, written for ${p.for}; ${p.license ? 'license of the original: ' + p.license : 'the original states no license'}`);
+  fact('Source', p.url ? el('a', {href: p.url, rel: 'noopener'}, p.site) : p.site, (p.for ? `, written for ${p.for}` : '') + (!p.url ? '' : p.license ? `; license of the original: ${p.license}` : '; the original states no license'));
   box.append(facts);
   for (const w of p.ways) {
     const body = el('tbody');
     for (const s of D.systems) {
       const a = w.answers[s.system];
       if (a) body.append(el('tr', {}, el('th', {scope: 'row'}, s.name), el('td', {class: group(a)}, a.summary), el('td', {}, el('code', {}, a.answer), all(a))));
+      else body.append(el('tr', {}, el('th', {scope: 'row'}, s.name), el('td', {class: 'soft'}, 'not run yet'), el('td')));
     }
     box.append(el('div', {class: 'small soft'}, p.approach ? (w.name === 'author' ? "The author's way: " : 'The better way: ') : 'Run as: ', el('code', {}, w.text.join('; '))), el('div', {class: 'scroll'}, el('table', {}, body)));
   }

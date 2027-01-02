@@ -1,0 +1,79 @@
+{
+ "id": 2132,
+ "name": "incomplete-elliptic-integral-with-parameter-1",
+ "title": "E(x | 1) for real x",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [],
+ "subtopic": "elliptic integrals",
+ "difficulties": [
+  "trap",
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "The value is the integral of |cos(t)|, so it is sin(x) only up to pi/2.",
+ "text": "simplify elliptic_e_incomplete(x, 1)",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "elliptic_e_incomplete",
+   "x",
+   1
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "elliptic_e_incomplete",
+      "x",
+      1
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify elliptic_e_incomplete(x, 1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "2*floor(x/pi + 1/2) + (-1)^floor(x/pi + 1/2)*sin(x)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "With the parameter 1 the integrand sqrt(1 - sin(t)^2) is |cos(t)|, and each full half period adds 2."
+ },
+ "notes": "The message expects x + sin(x), which is not right either.",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://sourceforge.net/p/maxima/mailman/message/58768379/",
+  "license": null,
+  "sha256": "44af01b3dfa3d4569f73722078c9e76038354bedb270b3cbcbce818b2fb5493d"
+ },
+ "converted": "by hand"
+}

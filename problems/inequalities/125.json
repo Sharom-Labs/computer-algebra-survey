@@ -1,0 +1,88 @@
+{
+ "id": 125,
+ "name": "sympy-solve-be832f",
+ "title": "Solve x <= 10",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "All values for x.",
+ "text": "solve x <= 10 for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "le",
+    "x",
+    10
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "le",
+       "x",
+       10
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x <= 10 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "region"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tries points inside and outside."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "GitHub",
+  "url": "https://github.com/westurner/univariate_inequality_plots/blob/77a4d197ebc0be95b067174085f201057743adbb/univariate_inequality_plots.py",
+  "license": "MIT",
+  "sha256": "a37c241e4c9c52d53628f4d437be136d08f0e6322a2d645ac375d242177b41a7"
+ },
+ "converted": "by program"
+}

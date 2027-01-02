@@ -1,0 +1,207 @@
+{
+ "id": 1168,
+ "name": "three-people-truth-or-lie",
+ "title": "Who of three people tells the truth?",
+ "since": "2027.1",
+ "topic": "sets-and-logic",
+ "secondary_topics": [],
+ "subtopic": "puzzles",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A, B, C: truth-teller, liar, truth-teller; A, B, C: liar, liar, truth-teller.",
+ "text": "solve iff(a, (a and b and not c or a and not b and c or not a and b and c)), iff(b, (b and c)), iff(c, (not a or not b)) for a, b, c",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "iff",
+    "a",
+    [
+     "or",
+     [
+      "and",
+      "a",
+      "b",
+      [
+       "not",
+       "c"
+      ]
+     ],
+     [
+      "and",
+      "a",
+      [
+       "not",
+       "b"
+      ],
+      "c"
+     ],
+     [
+      "and",
+      [
+       "not",
+       "a"
+      ],
+      "b",
+      "c"
+     ]
+    ]
+   ],
+   [
+    "iff",
+    "b",
+    [
+     "and",
+     "b",
+     "c"
+    ]
+   ],
+   [
+    "iff",
+    "c",
+    [
+     "or",
+     [
+      "not",
+      "a"
+     ],
+     [
+      "not",
+      "b"
+     ]
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "a",
+   "b",
+   "c"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "boolean"
+  },
+  "b": {
+   "domain": "boolean"
+  },
+  "c": {
+   "domain": "boolean"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "iff",
+       "a",
+       [
+        "or",
+        [
+         "and",
+         "a",
+         "b",
+         [
+          "not",
+          "c"
+         ]
+        ],
+        [
+         "and",
+         "a",
+         [
+          "not",
+          "b"
+         ],
+         "c"
+        ],
+        [
+         "and",
+         [
+          "not",
+          "a"
+         ],
+         "b",
+         "c"
+        ]
+       ]
+      ],
+      [
+       "iff",
+       "b",
+       [
+        "and",
+        "b",
+        "c"
+       ]
+      ],
+      [
+       "iff",
+       "c",
+       [
+        "or",
+        [
+         "not",
+         "a"
+        ],
+        [
+         "not",
+         "b"
+        ]
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "a",
+      "b",
+      "c"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve iff(a, (a and b and not c or a and not b and c or not a and b and c)), iff(b, (b and c)), iff(c, (not a or not b)) for a, b, c"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "assignments"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tries all assignments."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/238461",
+  "license": "CC BY-SA 4.0",
+  "sha256": "5e8d5799fe8f0cc7d7d1ca80c20b83d3a68b3c77e8fab67293174c6803415305"
+ },
+ "converted": "by hand"
+}

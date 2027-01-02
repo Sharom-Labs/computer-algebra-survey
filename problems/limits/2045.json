@@ -1,0 +1,151 @@
+{
+ "id": 2045,
+ "name": "ratio-test-with-powers-of-3",
+ "title": "Ratio of consecutive terms of n^2/3^n",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "ratio test",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The ratio test; the system gave 1.",
+ "text": "limit of ((n + 1)^2/3^(n + 1))/(n^2/3^n) as n -> oo",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "divide",
+   [
+    "divide",
+    [
+     "power",
+     [
+      "add",
+      "n",
+      1
+     ],
+     2
+    ],
+    [
+     "power",
+     3,
+     [
+      "add",
+      "n",
+      1
+     ]
+    ]
+   ],
+   [
+    "divide",
+    [
+     "power",
+     "n",
+     2
+    ],
+    [
+     "power",
+     3,
+     "n"
+    ]
+   ]
+  ],
+  "variable": "n",
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "n": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "divide",
+      [
+       "divide",
+       [
+        "power",
+        [
+         "add",
+         "n",
+         1
+        ],
+        2
+       ],
+       [
+        "power",
+        3,
+        [
+         "add",
+         "n",
+         1
+        ]
+       ]
+      ],
+      [
+       "divide",
+       [
+        "power",
+        "n",
+        2
+       ],
+       [
+        "power",
+        3,
+        "n"
+       ]
+      ]
+     ],
+     "variable": "n",
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of ((n + 1)^2/3^(n + 1))/(n^2/3^n) as n -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1/3"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/35428617",
+  "license": "CC BY-SA 3.0",
+  "sha256": "2f01e352f8efb6e845b6a5e675bc330e3490dde911f6bdb6702f52bd4da05a49"
+ },
+ "converted": "by hand"
+}

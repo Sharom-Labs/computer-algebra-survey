@@ -1,0 +1,139 @@
+{
+ "id": 2190,
+ "name": "taylor-polynomial-of-a-quotient-of-sinc-functions",
+ "title": "Taylor polynomial of ((sin(x)/x)/(sin(y)/y))^2",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "Taylor polynomials",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The expansion at a removable singularity; the system stopped with an error.",
+ "text": "Taylor polynomial of ((sin(x)/x)/(sin(y)/y))^2 in x, y at [0, 0], terms of total degree below 5",
+ "problem": {
+  "operation": "series_several",
+  "of": [
+   "power",
+   [
+    "divide",
+    [
+     "divide",
+     [
+      "sin",
+      "x"
+     ],
+     "x"
+    ],
+    [
+     "divide",
+     [
+      "sin",
+      "y"
+     ],
+     "y"
+    ]
+   ],
+   2
+  ],
+  "variables": [
+   "list",
+   "x",
+   "y"
+  ],
+  "at": [
+   "list",
+   0,
+   0
+  ],
+  "order": 5
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "series_several",
+     "of": [
+      "power",
+      [
+       "divide",
+       [
+        "divide",
+        [
+         "sin",
+         "x"
+        ],
+        "x"
+       ],
+       [
+        "divide",
+        [
+         "sin",
+         "y"
+        ],
+        "y"
+       ]
+      ],
+      2
+     ],
+     "variables": [
+      "list",
+      "x",
+      "y"
+     ],
+     "at": [
+      "list",
+      0,
+      0
+     ],
+     "order": 5
+    }
+   ],
+   "text": [
+    "s1: Taylor polynomial of ((sin(x)/x)/(sin(y)/y))^2 in x, y at [0, 0], terms of total degree below 5"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1 - x^2/3 + y^2/3 + 2*x^4/45 - x^2*y^2/9 + y^4/15"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "MATLAB",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4472785",
+  "license": "CC BY-SA 4.0",
+  "sha256": "62d237e4aa85dbb05298bfaf8356768cc6f9528e37c488c098e54dc50eb45106"
+ },
+ "converted": "by hand"
+}

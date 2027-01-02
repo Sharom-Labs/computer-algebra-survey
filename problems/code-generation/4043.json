@@ -1,0 +1,293 @@
+{
+ "id": 4043,
+ "name": "code-small-fraction",
+ "title": "Fractions with a large denominator",
+ "since": "2027.1",
+ "topic": "code-generation",
+ "secondary_topics": [],
+ "subtopic": "one formula",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "3/40007 + 2 t/40007; neither fraction may become 0.",
+ "text": "3/40007 + 2*t/40007 as source code",
+ "problem": {
+  "operation": "generate_code",
+  "of": [
+   "add",
+   [
+    "divide",
+    3,
+    40007
+   ],
+   [
+    "divide",
+    [
+     "multiply",
+     2,
+     "t"
+    ],
+    40007
+   ]
+  ],
+  "variables": [
+   "t"
+  ],
+  "points": [
+   [
+    "1"
+   ],
+   [
+    "-4.5"
+   ],
+   [
+    "-1.5"
+   ],
+   [
+    "1e-20"
+   ],
+   [
+    "1e300"
+   ]
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "c",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "add",
+      [
+       "divide",
+       3,
+       40007
+      ],
+      [
+       "divide",
+       [
+        "multiply",
+        2,
+        "t"
+       ],
+       40007
+      ]
+     ],
+     "variables": [
+      "t"
+     ],
+     "language": "C",
+     "points": [
+      [
+       "1"
+      ],
+      [
+       "-4.5"
+      ],
+      [
+       "-1.5"
+      ],
+      [
+       "1e-20"
+      ],
+      [
+       "1e300"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: 3/40007 + 2*t/40007 as source code in C"
+   ]
+  },
+  {
+   "name": "fortran",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "add",
+      [
+       "divide",
+       3,
+       40007
+      ],
+      [
+       "divide",
+       [
+        "multiply",
+        2,
+        "t"
+       ],
+       40007
+      ]
+     ],
+     "variables": [
+      "t"
+     ],
+     "language": "Fortran",
+     "points": [
+      [
+       "1"
+      ],
+      [
+       "-4.5"
+      ],
+      [
+       "-1.5"
+      ],
+      [
+       "1e-20"
+      ],
+      [
+       "1e300"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: 3/40007 + 2*t/40007 as source code in Fortran"
+   ]
+  },
+  {
+   "name": "rust",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "add",
+      [
+       "divide",
+       3,
+       40007
+      ],
+      [
+       "divide",
+       [
+        "multiply",
+        2,
+        "t"
+       ],
+       40007
+      ]
+     ],
+     "variables": [
+      "t"
+     ],
+     "language": "Rust",
+     "points": [
+      [
+       "1"
+      ],
+      [
+       "-4.5"
+      ],
+      [
+       "-1.5"
+      ],
+      [
+       "1e-20"
+      ],
+      [
+       "1e300"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: 3/40007 + 2*t/40007 as source code in Rust"
+   ]
+  },
+  {
+   "name": "javascript",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "add",
+      [
+       "divide",
+       3,
+       40007
+      ],
+      [
+       "divide",
+       [
+        "multiply",
+        2,
+        "t"
+       ],
+       40007
+      ]
+     ],
+     "variables": [
+      "t"
+     ],
+     "language": "JavaScript",
+     "points": [
+      [
+       "1"
+      ],
+      [
+       "-4.5"
+      ],
+      [
+       "-1.5"
+      ],
+      [
+       "1e-20"
+      ],
+      [
+       "1e300"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: 3/40007 + 2*t/40007 as source code in JavaScript"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "code",
+  "hard_from": 2
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker evaluates the formula at exactly these doubles with 70 digits."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/29524",
+  "license": "CC BY-SA 3.0",
+  "sha256": "a04c23a5f2b7ed5bb1c9e803fc64ea24a1a0c0970efb7c88dab5f436a432859f"
+ },
+ "converted": "by hand"
+}

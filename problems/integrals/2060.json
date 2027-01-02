@@ -1,0 +1,106 @@
+{
+ "id": 2060,
+ "name": "hidden-product-rule",
+ "title": "Antiderivative of exp(x) (1/x + log(x))",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "exponentials and logarithms",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "wanted": "Neither part alone has an elementary antiderivative.",
+ "text": "integrate exp(x)*(1/x + log(x)) by x",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "multiply",
+   [
+    "exp",
+    "x"
+   ],
+   [
+    "add",
+    [
+     "divide",
+     1,
+     "x"
+    ],
+    [
+     "log",
+     "x"
+    ]
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "multiply",
+      [
+       "exp",
+       "x"
+      ],
+      [
+       "add",
+       [
+        "divide",
+        1,
+        "x"
+       ],
+       [
+        "log",
+        "x"
+       ]
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate exp(x)*(1/x + log(x)) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "antiderivative"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker differentiates the answer."
+ },
+ "tests": "Whether an integrand is split into parts that are harder than the whole.",
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

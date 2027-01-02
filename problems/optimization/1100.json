@@ -1,0 +1,167 @@
+{
+ "id": 1100,
+ "name": "farthest-point-of-a-quartic",
+ "title": "Farthest point of a curve of degree 4 from the origin",
+ "since": "2027.1",
+ "topic": "optimization",
+ "secondary_topics": [],
+ "subtopic": "equations as conditions",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "About 5.1814887, a root of a polynomial.",
+ "text": "maximize x^2 + y^2 over x, y with x^4 + 4*x*y + 2*y^4 = 8",
+ "problem": {
+  "operation": "maximize",
+  "of": [
+   "add",
+   [
+    "power",
+    "x",
+    2
+   ],
+   [
+    "power",
+    "y",
+    2
+   ]
+  ],
+  "constraints": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      "x",
+      4
+     ],
+     [
+      "multiply",
+      4,
+      "x",
+      "y"
+     ],
+     [
+      "multiply",
+      2,
+      [
+       "power",
+       "y",
+       4
+      ]
+     ]
+    ],
+    8
+   ]
+  ],
+  "variables": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "maximize",
+     "of": [
+      "add",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "power",
+       "y",
+       2
+      ]
+     ],
+     "constraints": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         "x",
+         4
+        ],
+        [
+         "multiply",
+         4,
+         "x",
+         "y"
+        ],
+        [
+         "multiply",
+         2,
+         [
+          "power",
+          "y",
+          4
+         ]
+        ]
+       ],
+       8
+      ]
+     ],
+     "variables": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: maximize x^2 + y^2 over x, y with x^4 + 4*x*y + 2*y^4 = 8"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "optimum",
+  "value": "5.1814887391952148983004297927544"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/87347",
+  "license": "CC BY-SA 3.0",
+  "sha256": "87e2ac77e9e762bf9a31c04f4fb7e996f8eebb6ec527d9a9d121bc937b063f99"
+ },
+ "converted": "by hand"
+}

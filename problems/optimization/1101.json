@@ -1,0 +1,118 @@
+{
+ "id": 1101,
+ "name": "whole-number-of-units",
+ "title": "Best whole number for x (1 - x/100)",
+ "since": "2027.1",
+ "topic": "optimization",
+ "secondary_topics": [],
+ "subtopic": "whole numbers",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "25, at x = 50.",
+ "text": "maximize x*(1 - x/100) over x with x > 0",
+ "problem": {
+  "operation": "maximize",
+  "of": [
+   "multiply",
+   "x",
+   [
+    "subtract",
+    1,
+    [
+     "divide",
+     "x",
+     100
+    ]
+   ]
+  ],
+  "constraints": [
+   "list",
+   [
+    "gt",
+    "x",
+    0
+   ]
+  ],
+  "variables": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "maximize",
+     "of": [
+      "multiply",
+      "x",
+      [
+       "subtract",
+       1,
+       [
+        "divide",
+        "x",
+        100
+       ]
+      ]
+     ],
+     "constraints": [
+      "list",
+      [
+       "gt",
+       "x",
+       0
+      ]
+     ],
+     "variables": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: maximize x*(1 - x/100) over x with x > 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "optimum",
+  "value": "25"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "An earlier version of Mathematica gave 8.19 at x = 9; that was the question.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/4404",
+  "license": "CC BY-SA 3.0",
+  "sha256": "3939844d5c4ab558946860a916c65fc94f2fbe1442bd950ce07d06d9d464ee0a"
+ },
+ "converted": "by hand"
+}

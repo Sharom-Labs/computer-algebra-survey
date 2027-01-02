@@ -1,0 +1,134 @@
+{
+ "id": 4074,
+ "name": "prove-square-of-a-sum",
+ "title": "The square of a sum",
+ "since": "2027.1",
+ "topic": "formal-proofs",
+ "secondary_topics": [],
+ "subtopic": "a statement",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "(x + y)^2 = x^2 + 2 x y + y^2 for all complex numbers.",
+ "text": "prove (x + y)^2 = x^2 + 2*x*y + y^2",
+ "problem": {
+  "operation": "prove",
+  "statement": {
+   "says": [
+    "eq",
+    [
+     "power",
+     [
+      "add",
+      "x",
+      "y"
+     ],
+     2
+    ],
+    [
+     "add",
+     [
+      "power",
+      "x",
+      2
+     ],
+     [
+      "multiply",
+      2,
+      "x",
+      "y"
+     ],
+     [
+      "power",
+      "y",
+      2
+     ]
+    ]
+   ]
+  }
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "prove",
+     "statement": {
+      "says": [
+       "eq",
+       [
+        "power",
+        [
+         "add",
+         "x",
+         "y"
+        ],
+        2
+       ],
+       [
+        "add",
+        [
+         "power",
+         "x",
+         2
+        ],
+        [
+         "multiply",
+         2,
+         "x",
+         "y"
+        ],
+        [
+         "power",
+         "y",
+         2
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "text": [
+    "s1: prove (x + y)^2 = x^2 + 2*x*y + y^2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "proof"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Multiplied out."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://github.com/Observatorio-de-Matematica/Maxima-References/blob/37a92d63e621a4cd189b67ac1161030055d0a250/mailing_list_2000-2016/2005.txt",
+  "license": null,
+  "sha256": "f3fef830c2d7d6db89a65ccf9bdd1f8a0e403fbb776be323b5fc67182487a2ad"
+ },
+ "converted": "by hand"
+}

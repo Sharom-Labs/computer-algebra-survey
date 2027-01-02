@@ -1,0 +1,140 @@
+{
+ "id": 243,
+ "name": "sage-limit-be8246",
+ "title": "Limit of (x - 3*x^2)/(1 - x - 2*x^2) as x goes to oo",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of (x - 3*x^2)/(1 - x - 2*x^2) for x -> oo",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "divide",
+   [
+    "subtract",
+    "x",
+    [
+     "multiply",
+     3,
+     [
+      "power",
+      "x",
+      2
+     ]
+    ]
+   ],
+   [
+    "subtract",
+    [
+     "subtract",
+     1,
+     "x"
+    ],
+    [
+     "multiply",
+     2,
+     [
+      "power",
+      "x",
+      2
+     ]
+    ]
+   ]
+  ],
+  "variable": "x",
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "divide",
+      [
+       "subtract",
+       "x",
+       [
+        "multiply",
+        3,
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ],
+      [
+       "subtract",
+       [
+        "subtract",
+        1,
+        "x"
+       ],
+       [
+        "multiply",
+        2,
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of (x - 3*x^2)/(1 - x - 2*x^2) for x -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "GitHub",
+  "url": "https://github.com/sagemathinc/cocalc-example-files/blob/3420f3feabb9d2fb1c9dd40ded331344dab9348d/sympy/sympy-intro.sagews",
+  "license": "Apache-2.0",
+  "sha256": "3f7a139aa91a451547f5d95e750882169a5cd9ea66def4b9249ec3dc67433302"
+ },
+ "converted": "by program"
+}

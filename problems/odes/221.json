@@ -1,0 +1,174 @@
+{
+ "id": 221,
+ "name": "sympy-solve-ode-d35845",
+ "title": "(1 - x^2)*derivative(y(x), x, 1) = x^2 - x*y(x) - 1",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The functions y(x).",
+ "text": "solve (1 - x^2)*derivative(y(x), x, 1) = x^2 - x*y(x) - 1 for y",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "multiply",
+     [
+      "subtract",
+      1,
+      [
+       "power",
+       "x",
+       2
+      ]
+     ],
+     [
+      "derivative",
+      [
+       "call",
+       "y",
+       "x"
+      ],
+      "x",
+      1
+     ]
+    ],
+    [
+     "subtract",
+     [
+      "subtract",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "multiply",
+       "x",
+       [
+        "call",
+        "y",
+        "x"
+       ]
+      ]
+     ],
+     1
+    ]
+   ]
+  ],
+  "functions": [
+   "y"
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "multiply",
+        [
+         "subtract",
+         1,
+         [
+          "power",
+          "x",
+          2
+         ]
+        ],
+        [
+         "derivative",
+         [
+          "call",
+          "y",
+          "x"
+         ],
+         "x",
+         1
+        ]
+       ],
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "power",
+          "x",
+          2
+         ],
+         [
+          "multiply",
+          "x",
+          [
+           "call",
+           "y",
+           "x"
+          ]
+         ]
+        ],
+        1
+       ]
+      ]
+     ],
+     "functions": [
+      "y"
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: solve (1 - x^2)*derivative(y(x), x, 1) = x^2 - x*y(x) - 1 for y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "ode",
+  "constants": 1,
+  "linear": true
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the function into the equation."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/78959316",
+  "license": "CC BY-SA 4.0",
+  "sha256": "c1c2816aa82742a629619232a681088bfa4c87303a86491f5a4bdb9b52bf0c44"
+ },
+ "converted": "by program"
+}

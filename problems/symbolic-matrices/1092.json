@@ -1,0 +1,182 @@
+{
+ "id": 1092,
+ "name": "chessboard-determinant",
+ "title": "Characteristic determinant of a chessboard of ones",
+ "since": "2027.1",
+ "topic": "symbolic-matrices",
+ "secondary_topics": [],
+ "subtopic": "determinant",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "6 lam^3 - lam^5.",
+ "text": "determinant matrix([-lam, 1, 0, 1, 0], [1, -lam, 1, 0, 1], [0, 1, -lam, 1, 0], [1, 0, 1, -lam, 1], [0, 1, 0, 1, -lam])",
+ "problem": {
+  "operation": "determinant",
+  "of": [
+   "matrix",
+   [
+    "list",
+    [
+     "negate",
+     "lam"
+    ],
+    1,
+    0,
+    1,
+    0
+   ],
+   [
+    "list",
+    1,
+    [
+     "negate",
+     "lam"
+    ],
+    1,
+    0,
+    1
+   ],
+   [
+    "list",
+    0,
+    1,
+    [
+     "negate",
+     "lam"
+    ],
+    1,
+    0
+   ],
+   [
+    "list",
+    1,
+    0,
+    1,
+    [
+     "negate",
+     "lam"
+    ],
+    1
+   ],
+   [
+    "list",
+    0,
+    1,
+    0,
+    1,
+    [
+     "negate",
+     "lam"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "lam": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "determinant",
+     "of": [
+      "matrix",
+      [
+       "list",
+       [
+        "negate",
+        "lam"
+       ],
+       1,
+       0,
+       1,
+       0
+      ],
+      [
+       "list",
+       1,
+       [
+        "negate",
+        "lam"
+       ],
+       1,
+       0,
+       1
+      ],
+      [
+       "list",
+       0,
+       1,
+       [
+        "negate",
+        "lam"
+       ],
+       1,
+       0
+      ],
+      [
+       "list",
+       1,
+       0,
+       1,
+       [
+        "negate",
+        "lam"
+       ],
+       1
+      ],
+      [
+       "list",
+       0,
+       1,
+       0,
+       1,
+       [
+        "negate",
+        "lam"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: determinant matrix([-lam, 1, 0, 1, 0], [1, -lam, 1, 0, 1], [0, 1, -lam, 1, 0], [1, 0, 1, -lam, 1], [0, 1, 0, 1, -lam])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "6*lam^3 - lam^5"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/54109",
+  "license": "CC BY-SA 3.0",
+  "sha256": "97f54dad232053c50a8edd4eb2e6143f6166e339558e099376a13baa8e8d6719"
+ },
+ "converted": "by hand"
+}

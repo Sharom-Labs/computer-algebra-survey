@@ -1,0 +1,106 @@
+{
+ "id": 1094,
+ "name": "inverse-with-a-letter",
+ "title": "Inverse of a matrix with a letter",
+ "since": "2027.1",
+ "topic": "symbolic-matrices",
+ "secondary_topics": [],
+ "subtopic": "inverse",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "With the denominator 1 - 2t^2.",
+ "text": "inverse matrix([1, t, 0], [t, 1, t], [0, t, 1])",
+ "problem": {
+  "operation": "inverse",
+  "of": [
+   "matrix",
+   [
+    "list",
+    1,
+    "t",
+    0
+   ],
+   [
+    "list",
+    "t",
+    1,
+    "t"
+   ],
+   [
+    "list",
+    0,
+    "t",
+    1
+   ]
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "inverse",
+     "of": [
+      "matrix",
+      [
+       "list",
+       1,
+       "t",
+       0
+      ],
+      [
+       "list",
+       "t",
+       1,
+       "t"
+      ],
+      [
+       "list",
+       0,
+       "t",
+       1
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: inverse matrix([1, t, 0], [t, 1, t], [0, t, 1])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "inverse"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker multiplies back."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

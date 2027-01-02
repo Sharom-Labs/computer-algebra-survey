@@ -1,0 +1,173 @@
+{
+ "id": 2200,
+ "name": "largest-sum-of-unit-fractions-below-1",
+ "title": "Largest 1/a + 1/b + 2/c below 1 for whole numbers",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "extreme values over whole numbers",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A maximum over whole numbers.",
+ "text": "maximum of 1/a + 1/b + 2/c over a, b, c with 1/a + 1/b + 2/c < 1",
+ "problem": {
+  "operation": "maximum",
+  "of": [
+   "add",
+   [
+    "divide",
+    1,
+    "a"
+   ],
+   [
+    "divide",
+    1,
+    "b"
+   ],
+   [
+    "divide",
+    2,
+    "c"
+   ]
+  ],
+  "variables": [
+   "list",
+   "a",
+   "b",
+   "c"
+  ],
+  "subject_to": [
+   [
+    "lt",
+    [
+     "add",
+     [
+      "divide",
+      1,
+      "a"
+     ],
+     [
+      "divide",
+      1,
+      "b"
+     ],
+     [
+      "divide",
+      2,
+      "c"
+     ]
+    ],
+    1
+   ]
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "integer",
+   "sign": "positive"
+  },
+  "b": {
+   "domain": "integer",
+   "sign": "positive"
+  },
+  "c": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "maximum",
+     "of": [
+      "add",
+      [
+       "divide",
+       1,
+       "a"
+      ],
+      [
+       "divide",
+       1,
+       "b"
+      ],
+      [
+       "divide",
+       2,
+       "c"
+      ]
+     ],
+     "variables": [
+      "list",
+      "a",
+      "b",
+      "c"
+     ],
+     "subject_to": [
+      [
+       "lt",
+       [
+        "add",
+        [
+         "divide",
+         1,
+         "a"
+        ],
+        [
+         "divide",
+         1,
+         "b"
+        ],
+        [
+         "divide",
+         2,
+         "c"
+        ]
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: maximum of 1/a + 1/b + 2/c over a, b, c with 1/a + 1/b + 2/c < 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "155/156"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/218287",
+  "license": "CC BY-SA 4.0",
+  "sha256": "bf755313e09067e7cd0f2fe9f5ef1e36c7f5c70523a537ce1690672a15b30338"
+ },
+ "converted": "by hand"
+}

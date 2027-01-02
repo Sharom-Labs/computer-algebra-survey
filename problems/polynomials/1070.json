@@ -1,0 +1,95 @@
+{
+ "id": 1070,
+ "name": "irreducible-modulo-five",
+ "title": "x^2 + 2 modulo 5",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [
+  "number-theory"
+ ],
+ "subtopic": "finite fields",
+ "difficulties": [
+  "no answer exists"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "It can't be factored modulo 5.",
+ "text": "factor x^2 + 2 modulo 5",
+ "problem": {
+  "operation": "factor",
+  "of": [
+   "add",
+   [
+    "power",
+    "x",
+    2
+   ],
+   2
+  ],
+  "modulus": 5
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "factor",
+     "of": [
+      "add",
+      [
+       "power",
+       "x",
+       2
+      ],
+      2
+     ],
+     "modulus": 5
+    }
+   ],
+   "text": [
+    "s1: factor x^2 + 2 modulo 5"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "factored",
+  "factors": [
+   [
+    "x^2 + 2",
+    1
+   ]
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "The squares modulo 5 are 0, 1, and 4, and -2 = 3 isn't one of them.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/4362",
+  "license": "CC BY-SA 3.0",
+  "sha256": "592acbdfa2142a7010f8406f112ff0704ac23feaf0b4c8eac14d04dc53bfe4f5"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,90 @@
+{
+ "id": 1075,
+ "name": "minimal-polynomial-of-cosine",
+ "title": "Minimal polynomial of cos(pi/15)",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "minimal polynomial",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "16 x^4 + 8 x^3 - 16 x^2 - 8 x + 1, or a multiple. The question is for every n; 15 is ours.",
+ "text": "minimal polynomial cos(pi/15), letter x",
+ "problem": {
+  "operation": "minimal_polynomial",
+  "of": [
+   "cos",
+   [
+    "divide",
+    [
+     "const",
+     "pi"
+    ],
+    15
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "minimal_polynomial",
+     "of": [
+      "cos",
+      [
+       "divide",
+       [
+        "const",
+        "pi"
+       ],
+       15
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: minimal polynomial cos(pi/15), letter x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "proportional",
+  "value": "16*x^4 + 8*x^3 - 16*x^2 - 8*x + 1"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "MathOverflow",
+  "url": "https://mathoverflow.net/q/287109",
+  "license": "CC BY-SA 3.0",
+  "sha256": "498033dbf5d4393964e6d0317b573b9a7c79b584991eb9a45ad13516a868cadb"
+ },
+ "converted": "by hand"
+}

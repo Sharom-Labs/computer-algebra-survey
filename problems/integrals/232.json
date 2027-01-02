@@ -1,0 +1,98 @@
+{
+ "id": 232,
+ "name": "reduce-integrate-df5ff7",
+ "title": "Integral of exp(-x^2) from 0 to oo",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "The value of the integral.",
+ "text": "integrate exp(-x^2) over x from 0 to oo",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "exp",
+   [
+    "negate",
+    [
+     "power",
+     "x",
+     2
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": 0,
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "exp",
+      [
+       "negate",
+       [
+        "power",
+        "x",
+        2
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate exp(-x^2) over x from 0 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE developers' mailing list",
+  "url": "https://sourceforge.net/p/reduce-algebra/mailman/message/29901861/",
+  "license": null,
+  "sha256": "0faf69d0b6d9b8392b080cce8611c1d35099e0625db0e6e97c08d5c7d9c08bf9"
+ },
+ "converted": "by program"
+}

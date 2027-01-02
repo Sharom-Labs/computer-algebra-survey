@@ -1,0 +1,223 @@
+{
+ "id": 2206,
+ "name": "gaussian-integral-in-three-variables",
+ "title": "Integral of exp(-(x^2 + y^2 + z^2 + x y + y z))",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "multiple integrals",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The square root of pi^3 over the determinant 1/2.",
+ "text": "integrate integral(integral(exp(-(x^2 + y^2 + z^2 + x*y + y*z)), z, -oo, oo), y, -oo, oo) by x from -oo to oo",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "integral",
+   [
+    "integral",
+    [
+     "exp",
+     [
+      "negate",
+      [
+       "add",
+       [
+        "power",
+        "x",
+        2
+       ],
+       [
+        "power",
+        "y",
+        2
+       ],
+       [
+        "power",
+        "z",
+        2
+       ],
+       [
+        "multiply",
+        "x",
+        "y"
+       ],
+       [
+        "multiply",
+        "y",
+        "z"
+       ]
+      ]
+     ]
+    ],
+    "z",
+    [
+     "negate",
+     [
+      "const",
+      "oo"
+     ]
+    ],
+    [
+     "const",
+     "oo"
+    ]
+   ],
+   "y",
+   [
+    "negate",
+    [
+     "const",
+     "oo"
+    ]
+   ],
+   [
+    "const",
+    "oo"
+   ]
+  ],
+  "variable": "x",
+  "from": [
+   "negate",
+   [
+    "const",
+    "oo"
+   ]
+  ],
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "integral",
+      [
+       "integral",
+       [
+        "exp",
+        [
+         "negate",
+         [
+          "add",
+          [
+           "power",
+           "x",
+           2
+          ],
+          [
+           "power",
+           "y",
+           2
+          ],
+          [
+           "power",
+           "z",
+           2
+          ],
+          [
+           "multiply",
+           "x",
+           "y"
+          ],
+          [
+           "multiply",
+           "y",
+           "z"
+          ]
+         ]
+        ]
+       ],
+       "z",
+       [
+        "negate",
+        [
+         "const",
+         "oo"
+        ]
+       ],
+       [
+        "const",
+        "oo"
+       ]
+      ],
+      "y",
+      [
+       "negate",
+       [
+        "const",
+        "oo"
+       ]
+      ],
+      [
+       "const",
+       "oo"
+      ]
+     ],
+     "variable": "x",
+     "from": [
+      "negate",
+      [
+       "const",
+       "oo"
+      ]
+     ],
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate integral(integral(exp(-(x^2 + y^2 + z^2 + x*y + y*z)), z, -oo, oo), y, -oo, oo) by x from -oo to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "sqrt(2)*pi^(3/2)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

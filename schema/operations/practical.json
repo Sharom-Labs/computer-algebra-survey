@@ -1,0 +1,9 @@
+{
+ "evaluate": "The value of a number with each of the numbers of decimal places in `digits`",
+ "compile_function": "A fast function of the `variables`, called with the numbers in `points`, one by one and all at once",
+ "generate_code": "Source code in the `language` for a function of the `variables`, which is then compiled and called with the numbers in `points`",
+ "plot": "The points and lines that the system would draw between `from` and `to`",
+ "prove": "A proof of the `statement` that an independent proof checker accepts",
+ "interrupt": "Stop the calculation `long` with the documented interrupt, then answer `then` in the same session",
+ "list_permutations": "How many permutations of 1, 2, ..., `of` begin with 1, found by listing all of them"
+}

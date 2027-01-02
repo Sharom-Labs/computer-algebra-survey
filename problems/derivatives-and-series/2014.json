@@ -1,0 +1,107 @@
+{
+ "id": 2014,
+ "name": "derivative-of-an-integral-with-two-moving-limits",
+ "title": "Derivative of the integral of sin(t)/t from x to x^2",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "derivatives of integrals",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The Leibniz rule.",
+ "text": "differentiate integral(sin(t)/t, t, x, x^2) by x",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "integral",
+   [
+    "divide",
+    [
+     "sin",
+     "t"
+    ],
+    "t"
+   ],
+   "t",
+   "x",
+   [
+    "power",
+    "x",
+    2
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "integral",
+      [
+       "divide",
+       [
+        "sin",
+        "t"
+       ],
+       "t"
+      ],
+      "t",
+      "x",
+      [
+       "power",
+       "x",
+       2
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: differentiate integral(sin(t)/t, t, x, x^2) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "(2*sin(x^2) - sin(x))/x"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

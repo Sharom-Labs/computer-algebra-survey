@@ -1,0 +1,88 @@
+{
+ "id": 4000,
+ "name": "all-digits-of-a-mersenne-prime",
+ "title": "All digits of a large Mersenne prime",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "one number",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "All 65,050 digits of 2^216091 - 1.",
+ "text": "2^216091 - 1 to 65,050 digits",
+ "problem": {
+  "operation": "evaluate",
+  "of": [
+   "subtract",
+   [
+    "power",
+    2,
+    216091
+   ],
+   1
+  ],
+  "digits": [
+   65050
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "evaluate",
+     "of": [
+      "subtract",
+      [
+       "power",
+       2,
+       216091
+      ],
+      1
+     ],
+     "digits": [
+      65050
+     ]
+    }
+   ],
+   "text": [
+    "s1: 2^216091 - 1 to 65,050 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": "2^216091 - 1"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Whole-number arithmetic; the first and last digits agree with the ones in the message."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://github.com/Observatorio-de-Matematica/Maxima-References/blob/37a92d63e621a4cd189b67ac1161030055d0a250/mailing_list_2000-2016/2007.txt",
+  "license": null,
+  "sha256": "12cc9b3c9809d37260ae2e534148e5887aa5029208f2702d81034b80e67b56f4"
+ },
+ "converted": "by hand"
+}

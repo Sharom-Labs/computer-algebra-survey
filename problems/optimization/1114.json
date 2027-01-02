@@ -1,0 +1,449 @@
+{
+ "id": 1114,
+ "name": "knapsack-of-eight",
+ "title": "Best choice of eight things with a weight limit",
+ "since": "2027.1",
+ "topic": "optimization",
+ "secondary_topics": [],
+ "subtopic": "whole numbers",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "tests": "Tests a linear problem with whole numbers, where rounding the solution in fractions fails.",
+ "wanted": "280.",
+ "text": "maximize 15*a + 100*b + 90*c + 60*d + 40*f + 15*g + 10*h + k over a, b, c, d, f, g, h, k with 2*a + 20*b + 20*c + 30*d + 40*f + 30*g + 60*h + 10*k <= 102, a >= 0, a <= 1, b >= 0, b <= 1, c >= 0, c <= 1, d >= 0, d <= 1, f >= 0, f <= 1, g >= 0, g <= 1, h >= 0, h <= 1, k >= 0, k <= 1",
+ "problem": {
+  "operation": "maximize",
+  "of": [
+   "add",
+   [
+    "multiply",
+    15,
+    "a"
+   ],
+   [
+    "multiply",
+    100,
+    "b"
+   ],
+   [
+    "multiply",
+    90,
+    "c"
+   ],
+   [
+    "multiply",
+    60,
+    "d"
+   ],
+   [
+    "multiply",
+    40,
+    "f"
+   ],
+   [
+    "multiply",
+    15,
+    "g"
+   ],
+   [
+    "multiply",
+    10,
+    "h"
+   ],
+   "k"
+  ],
+  "constraints": [
+   "list",
+   [
+    "le",
+    [
+     "add",
+     [
+      "multiply",
+      2,
+      "a"
+     ],
+     [
+      "multiply",
+      20,
+      "b"
+     ],
+     [
+      "multiply",
+      20,
+      "c"
+     ],
+     [
+      "multiply",
+      30,
+      "d"
+     ],
+     [
+      "multiply",
+      40,
+      "f"
+     ],
+     [
+      "multiply",
+      30,
+      "g"
+     ],
+     [
+      "multiply",
+      60,
+      "h"
+     ],
+     [
+      "multiply",
+      10,
+      "k"
+     ]
+    ],
+    102
+   ],
+   [
+    "ge",
+    "a",
+    0
+   ],
+   [
+    "le",
+    "a",
+    1
+   ],
+   [
+    "ge",
+    "b",
+    0
+   ],
+   [
+    "le",
+    "b",
+    1
+   ],
+   [
+    "ge",
+    "c",
+    0
+   ],
+   [
+    "le",
+    "c",
+    1
+   ],
+   [
+    "ge",
+    "d",
+    0
+   ],
+   [
+    "le",
+    "d",
+    1
+   ],
+   [
+    "ge",
+    "f",
+    0
+   ],
+   [
+    "le",
+    "f",
+    1
+   ],
+   [
+    "ge",
+    "g",
+    0
+   ],
+   [
+    "le",
+    "g",
+    1
+   ],
+   [
+    "ge",
+    "h",
+    0
+   ],
+   [
+    "le",
+    "h",
+    1
+   ],
+   [
+    "ge",
+    "k",
+    0
+   ],
+   [
+    "le",
+    "k",
+    1
+   ]
+  ],
+  "variables": [
+   "list",
+   "a",
+   "b",
+   "c",
+   "d",
+   "f",
+   "g",
+   "h",
+   "k"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "integer"
+  },
+  "b": {
+   "domain": "integer"
+  },
+  "c": {
+   "domain": "integer"
+  },
+  "d": {
+   "domain": "integer"
+  },
+  "f": {
+   "domain": "integer"
+  },
+  "g": {
+   "domain": "integer"
+  },
+  "h": {
+   "domain": "integer"
+  },
+  "k": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "maximize",
+     "of": [
+      "add",
+      [
+       "multiply",
+       15,
+       "a"
+      ],
+      [
+       "multiply",
+       100,
+       "b"
+      ],
+      [
+       "multiply",
+       90,
+       "c"
+      ],
+      [
+       "multiply",
+       60,
+       "d"
+      ],
+      [
+       "multiply",
+       40,
+       "f"
+      ],
+      [
+       "multiply",
+       15,
+       "g"
+      ],
+      [
+       "multiply",
+       10,
+       "h"
+      ],
+      "k"
+     ],
+     "constraints": [
+      "list",
+      [
+       "le",
+       [
+        "add",
+        [
+         "multiply",
+         2,
+         "a"
+        ],
+        [
+         "multiply",
+         20,
+         "b"
+        ],
+        [
+         "multiply",
+         20,
+         "c"
+        ],
+        [
+         "multiply",
+         30,
+         "d"
+        ],
+        [
+         "multiply",
+         40,
+         "f"
+        ],
+        [
+         "multiply",
+         30,
+         "g"
+        ],
+        [
+         "multiply",
+         60,
+         "h"
+        ],
+        [
+         "multiply",
+         10,
+         "k"
+        ]
+       ],
+       102
+      ],
+      [
+       "ge",
+       "a",
+       0
+      ],
+      [
+       "le",
+       "a",
+       1
+      ],
+      [
+       "ge",
+       "b",
+       0
+      ],
+      [
+       "le",
+       "b",
+       1
+      ],
+      [
+       "ge",
+       "c",
+       0
+      ],
+      [
+       "le",
+       "c",
+       1
+      ],
+      [
+       "ge",
+       "d",
+       0
+      ],
+      [
+       "le",
+       "d",
+       1
+      ],
+      [
+       "ge",
+       "f",
+       0
+      ],
+      [
+       "le",
+       "f",
+       1
+      ],
+      [
+       "ge",
+       "g",
+       0
+      ],
+      [
+       "le",
+       "g",
+       1
+      ],
+      [
+       "ge",
+       "h",
+       0
+      ],
+      [
+       "le",
+       "h",
+       1
+      ],
+      [
+       "ge",
+       "k",
+       0
+      ],
+      [
+       "le",
+       "k",
+       1
+      ]
+     ],
+     "variables": [
+      "list",
+      "a",
+      "b",
+      "c",
+      "d",
+      "f",
+      "g",
+      "h",
+      "k"
+     ]
+    }
+   ],
+   "text": [
+    "s1: maximize 15*a + 100*b + 90*c + 60*d + 40*f + 15*g + 10*h + k over a, b, c, d, f, g, h, k with 2*a + 20*b + 20*c + 30*d + 40*f + 30*g + 60*h + 10*k <= 102, a >= 0, a <= 1, b >= 0, b <= 1, c >= 0, c <= 1, d >= 0, d <= 1, f >= 0, f <= 1, g >= 0, g <= 1, h >= 0, h <= 1, k >= 0, k <= 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "optimum",
+  "value": "280"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

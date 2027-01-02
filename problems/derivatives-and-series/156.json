@@ -1,0 +1,160 @@
+{
+ "id": 156,
+ "name": "maxima-differentiate-9f8517",
+ "title": "Derivative of (4 + 7 + 5)*(1 - t)*(500*(4 + 7 + 20)*L^0.5) - 5100*L",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate (4 + 7 + 5)*(1 - t)*(500*(4 + 7 + 20)*L^0.5) - 5100*L by L",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "subtract",
+   [
+    "multiply",
+    [
+     "add",
+     4,
+     7,
+     5
+    ],
+    [
+     "subtract",
+     1,
+     "t"
+    ],
+    [
+     "multiply",
+     500,
+     [
+      "add",
+      4,
+      7,
+      20
+     ],
+     [
+      "power",
+      "L",
+      [
+       "decimal",
+       "0.5"
+      ]
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    5100,
+    "L"
+   ]
+  ],
+  "variable": "L"
+ },
+ "symbols": {
+  "L": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "gt",
+   [
+    "subtract",
+    1,
+    "t"
+   ],
+   0
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "subtract",
+      [
+       "multiply",
+       [
+        "add",
+        4,
+        7,
+        5
+       ],
+       [
+        "subtract",
+        1,
+        "t"
+       ],
+       [
+        "multiply",
+        500,
+        [
+         "add",
+         4,
+         7,
+         20
+        ],
+        [
+         "power",
+         "L",
+         [
+          "decimal",
+          "0.5"
+         ]
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       5100,
+       "L"
+      ]
+     ],
+     "variable": "L"
+    }
+   ],
+   "text": [
+    "s1: differentiate (4 + 7 + 5)*(1 - t)*(500*(4 + 7 + 20)*L^0.5) - 5100*L by L"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/69934138",
+  "license": "CC BY-SA 4.0",
+  "sha256": "1889077a02349af3110b3be3f3a9b587427e28b493a5d2cf7b86b175cc54a1ab"
+ },
+ "converted": "by program"
+}

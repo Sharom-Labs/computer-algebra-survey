@@ -1,0 +1,166 @@
+{
+ "id": 1158,
+ "name": "two-plus-twice-the-root",
+ "title": "a(n+1) = a(n) + 2 + 2 sqrt(a(n))",
+ "since": "2027.1",
+ "topic": "recurrences",
+ "secondary_topics": [],
+ "subtopic": "nonlinear",
+ "difficulties": [
+  "no answer exists",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "No formula is known. Mathematica's answer 2 n^2 fails at n = 2.",
+ "text": "solve a(n + 1) = a(n) + 2 + 2*sqrt(a(n)) for a, a(0) = 0",
+ "problem": {
+  "operation": "solve_recurrence",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "a",
+     [
+      "add",
+      "n",
+      1
+     ]
+    ],
+    [
+     "add",
+     [
+      "call",
+      "a",
+      "n"
+     ],
+     2,
+     [
+      "multiply",
+      2,
+      [
+       "sqrt",
+       [
+        "call",
+        "a",
+        "n"
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "a"
+  ],
+  "variable": "n",
+  "initial": [
+   [
+    "a",
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "symbols": {
+  "n": {
+   "domain": "natural"
+  }
+ },
+ "functions": [
+  "a"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_recurrence",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "a",
+        [
+         "add",
+         "n",
+         1
+        ]
+       ],
+       [
+        "add",
+        [
+         "call",
+         "a",
+         "n"
+        ],
+        2,
+        [
+         "multiply",
+         2,
+         [
+          "sqrt",
+          [
+           "call",
+           "a",
+           "n"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "a"
+     ],
+     "variable": "n",
+     "initial": [
+      [
+       "a",
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve a(n + 1) = a(n) + 2 + 2*sqrt(a(n)) for a, a(0) = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "no_closed_form"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Mathematica's formula 2 n^2, as the author reports it, gives 8 at n = 2, but the recurrence gives 4 + 2 sqrt(2)."
+ },
+ "notes": "The sequence begins 0, 2, 4 + 2 sqrt(2).",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/307508",
+  "license": "CC BY-SA 4.0",
+  "sha256": "1b08ea357de75013ed3305b59edabe91f6588a3a5396b8c59ec1e660e726439c"
+ },
+ "converted": "by hand"
+}

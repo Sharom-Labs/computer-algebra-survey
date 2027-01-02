@@ -1,0 +1,140 @@
+{
+ "id": 107,
+ "name": "mathematica-limit-54c464",
+ "title": "Limit of x/(x + 0) + (0^2 + 0)/(x + 0)*i as x goes to 0",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of x/(x + 0) + (0^2 + 0)/(x + 0)*i for x -> 0",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "add",
+   [
+    "divide",
+    "x",
+    [
+     "add",
+     "x",
+     0
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "divide",
+     [
+      "add",
+      [
+       "power",
+       0,
+       2
+      ],
+      0
+     ],
+     [
+      "add",
+      "x",
+      0
+     ]
+    ],
+    [
+     "const",
+     "i"
+    ]
+   ]
+  ],
+  "variable": "x",
+  "to": 0
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "add",
+      [
+       "divide",
+       "x",
+       [
+        "add",
+        "x",
+        0
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "divide",
+        [
+         "add",
+         [
+          "power",
+          0,
+          2
+         ],
+         0
+        ],
+        [
+         "add",
+         "x",
+         0
+        ]
+       ],
+       [
+        "const",
+        "i"
+       ]
+      ]
+     ],
+     "variable": "x",
+     "to": 0
+    }
+   ],
+   "text": [
+    "s1: limit of x/(x + 0) + (0^2 + 0)/(x + 0)*i for x -> 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/312199",
+  "license": "CC BY-SA 4.0",
+  "sha256": "e8926891a71da1ac6db8b0fa5a2863435e78a0396086956808439fb8ca4d554e"
+ },
+ "converted": "by program"
+}

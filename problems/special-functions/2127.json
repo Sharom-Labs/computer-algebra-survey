@@ -1,0 +1,99 @@
+{
+ "id": 2127,
+ "name": "lambert-w-undoes-x-exp-x",
+ "title": "W(x exp(x)) for x >= -1",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [],
+ "subtopic": "Lambert W function",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A simplification that holds only for x >= -1.",
+ "text": "simplify lambert_w(0, x*exp(x)), for x >= -1",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "lambert_w",
+   0,
+   [
+    "multiply",
+    "x",
+    [
+     "exp",
+     "x"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "ge",
+   "x",
+   -1
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "lambert_w",
+      0,
+      [
+       "multiply",
+       "x",
+       [
+        "exp",
+        "x"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify lambert_w(0, x*exp(x))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "x",
+  "short_form": true
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/318703",
+  "license": "CC BY-SA 4.0",
+  "sha256": "90ed0b8a559ca4d5ff593573c54d0d2cb623a8698c5d9e1d910fb72f52ab136b"
+ },
+ "converted": "by hand"
+}

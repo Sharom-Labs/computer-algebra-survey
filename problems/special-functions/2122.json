@@ -1,0 +1,85 @@
+{
+ "id": 2122,
+ "name": "bessel-function-of-order-one-half",
+ "title": "J_(1/2)(x) with elementary functions",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [],
+ "subtopic": "Bessel functions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "A half-integer order.",
+ "text": "simplify bessel_j(1/2, x)",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "bessel_j",
+   [
+    "divide",
+    1,
+    2
+   ],
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "bessel_j",
+      [
+       "divide",
+       1,
+       2
+      ],
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify bessel_j(1/2, x)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "sqrt(2/(pi*x))*sin(x)",
+  "free_of": []
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

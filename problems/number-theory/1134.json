@@ -1,0 +1,79 @@
+{
+ "id": 1134,
+ "name": "next-prime-after-10-to-20",
+ "title": "The first prime after 10^20",
+ "since": "2027.1",
+ "topic": "number-theory",
+ "secondary_topics": [],
+ "subtopic": "primes",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "100000000000000000039.",
+ "text": "compute next_prime(10^20)",
+ "problem": {
+  "operation": "compute",
+  "of": [
+   "next_prime",
+   [
+    "power",
+    10,
+    20
+   ]
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "compute",
+     "of": [
+      "next_prime",
+      [
+       "power",
+       10,
+       20
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: compute next_prime(10^20)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "exact",
+  "value": "100000000000000000039"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "Checkers that compare with 12 digits wouldn't notice a wrong last digit here.",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

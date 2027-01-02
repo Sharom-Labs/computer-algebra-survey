@@ -1,0 +1,134 @@
+{
+ "id": 1116,
+ "name": "power-of-two-minus-power-of-five",
+ "title": "2^x = 5^y + 3",
+ "since": "2027.1",
+ "topic": "number-theory",
+ "secondary_topics": [],
+ "subtopic": "exponential equation",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "(2, 0), (3, 1), and (7, 3).",
+ "text": "solve 2^x = 5^y + 3 for x, y",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "power",
+     2,
+     "x"
+    ],
+    [
+     "add",
+     [
+      "power",
+      5,
+      "y"
+     ],
+     3
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "natural"
+  },
+  "y": {
+   "domain": "natural"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "power",
+        2,
+        "x"
+       ],
+       [
+        "add",
+        [
+         "power",
+         5,
+         "y"
+        ],
+        3
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 2^x = 5^y + 3 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "integer_solutions",
+  "known": [
+   {
+    "x": "2",
+    "y": "0"
+   },
+   {
+    "x": "3",
+    "y": "1"
+   },
+   {
+    "x": "7",
+    "y": "3"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/212336",
+  "license": "CC BY-SA 4.0",
+  "sha256": "3fe8d56fa1de3101a1ecda30f2b711fb541dc30d1f51c9fc7896628c9ff796d8"
+ },
+ "converted": "by hand"
+}

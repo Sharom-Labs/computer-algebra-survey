@@ -1,0 +1,131 @@
+{
+ "id": 159,
+ "name": "fricas-limit-cf387c",
+ "title": "Limit of x^(n + 1)/(n + 1) - 1/(n + 1) as n goes to -1",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of x^(n + 1)/(n + 1) - 1/(n + 1) for n -> -1",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "subtract",
+   [
+    "divide",
+    [
+     "power",
+     "x",
+     [
+      "add",
+      "n",
+      1
+     ]
+    ],
+    [
+     "add",
+     "n",
+     1
+    ]
+   ],
+   [
+    "divide",
+    1,
+    [
+     "add",
+     "n",
+     1
+    ]
+   ]
+  ],
+  "variable": "n",
+  "to": -1
+ },
+ "symbols": {
+  "n": {
+   "domain": "real"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "subtract",
+      [
+       "divide",
+       [
+        "power",
+        "x",
+        [
+         "add",
+         "n",
+         1
+        ]
+       ],
+       [
+        "add",
+        "n",
+        1
+       ]
+      ],
+      [
+       "divide",
+       1,
+       [
+        "add",
+        "n",
+        1
+       ]
+      ]
+     ],
+     "variable": "n",
+     "to": -1
+    }
+   ],
+   "text": [
+    "s1: limit of x^(n + 1)/(n + 1) - 1/(n + 1) for n -> -1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "FriCAS",
+  "site": "FriCAS test files",
+  "url": "https://github.com/fricas/fricas/blob/f6c146ab9517fd88a3ebe49c1e996616aee61c61/src/input/tutchap3.input",
+  "license": "BSD-3-Clause",
+  "sha256": "ae12817b63e36b5a530a4074105b99e37ecdc5495f021f5e96fd2def3b9bd842"
+ },
+ "converted": "by program"
+}

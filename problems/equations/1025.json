@@ -1,0 +1,212 @@
+{
+ "id": 1025,
+ "name": "wrapped-quintic",
+ "title": "A quintic in sqrt(x) with one rational root",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "disguised polynomial",
+ "difficulties": [
+  "completeness",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "tests": "Tests whether solutions of a polynomial in sqrt(x) that belong to negative roots are left out.",
+ "wanted": "1 and 4.",
+ "text": "solve x^(5/2) - 2*x^2 - 5*x^(3/2) + 10*x + 4*sqrt(x) - 8 = 0 for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "subtract",
+       [
+        "subtract",
+        [
+         "power",
+         "x",
+         [
+          "divide",
+          5,
+          2
+         ]
+        ],
+        [
+         "multiply",
+         2,
+         [
+          "power",
+          "x",
+          2
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        5,
+        [
+         "power",
+         "x",
+         [
+          "divide",
+          3,
+          2
+         ]
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       10,
+       "x"
+      ],
+      [
+       "multiply",
+       4,
+       [
+        "sqrt",
+        "x"
+       ]
+      ]
+     ],
+     8
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "subtract",
+          [
+           "subtract",
+           [
+            "power",
+            "x",
+            [
+             "divide",
+             5,
+             2
+            ]
+           ],
+           [
+            "multiply",
+            2,
+            [
+             "power",
+             "x",
+             2
+            ]
+           ]
+          ],
+          [
+           "multiply",
+           5,
+           [
+            "power",
+            "x",
+            [
+             "divide",
+             3,
+             2
+            ]
+           ]
+          ]
+         ],
+         [
+          "multiply",
+          10,
+          "x"
+         ],
+         [
+          "multiply",
+          4,
+          [
+           "sqrt",
+           "x"
+          ]
+         ]
+        ],
+        8
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x^(5/2) - 2*x^2 - 5*x^(3/2) + 10*x + 4*sqrt(x) - 8 = 0 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "known": [
+   {
+    "x": "1"
+   },
+   {
+    "x": "4"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "With s = sqrt(x) the left side is (s - 2)(s^2 - 1)(s^2 - 4); s = -1 and s = -2 are impossible.",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

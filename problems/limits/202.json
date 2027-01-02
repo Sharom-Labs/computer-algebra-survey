@@ -1,0 +1,118 @@
+{
+ "id": 202,
+ "name": "maxima-limit-99dc3d",
+ "title": "Limit of (z^(2*99) - 1)/(z^2 - 1) as z goes to -1",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of (z^(2*99) - 1)/(z^2 - 1) for z -> -1",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "divide",
+   [
+    "subtract",
+    [
+     "power",
+     "z",
+     [
+      "multiply",
+      2,
+      99
+     ]
+    ],
+    1
+   ],
+   [
+    "subtract",
+    [
+     "power",
+     "z",
+     2
+    ],
+    1
+   ]
+  ],
+  "variable": "z",
+  "to": -1
+ },
+ "symbols": {
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "divide",
+      [
+       "subtract",
+       [
+        "power",
+        "z",
+        [
+         "multiply",
+         2,
+         99
+        ]
+       ],
+       1
+      ],
+      [
+       "subtract",
+       [
+        "power",
+        "z",
+        2
+       ],
+       1
+      ]
+     ],
+     "variable": "z",
+     "to": -1
+    }
+   ],
+   "text": [
+    "s1: limit of (z^(2*99) - 1)/(z^2 - 1) for z -> -1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/58696112",
+  "license": "CC BY-SA 4.0",
+  "sha256": "7dd20a0f2a86c0345bab9da763b4ca9c7757af9ec9dff2283cade34b6d9b486a"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,90 @@
+{
+ "id": 121,
+ "name": "maple-differentiate-1074ce",
+ "title": "Derivative of abs(2*x + 5)",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate abs(2*x + 5) by x",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "abs",
+   [
+    "add",
+    [
+     "multiply",
+     2,
+     "x"
+    ],
+    5
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "abs",
+      [
+       "add",
+       [
+        "multiply",
+        2,
+        "x"
+       ],
+       5
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: differentiate abs(2*x + 5) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/67409528",
+  "license": "CC BY-SA 4.0",
+  "sha256": "154f71fb188516b55a2c4674b8f2163b70fc5b9a0badc1e98f928aaf5f24cd8d"
+ },
+ "converted": "by program"
+}

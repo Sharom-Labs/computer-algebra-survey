@@ -1,0 +1,114 @@
+{
+ "id": 2271,
+ "name": "expected-improvement",
+ "title": "E max(f - Y, 0) for a normal Y",
+ "since": "2027.1",
+ "topic": "expectations",
+ "secondary_topics": [],
+ "subtopic": "functions of a normal variable",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The acquisition function of Bayesian optimization.",
+ "text": "expected value of max(f - Y, 0) for Y ~ normal(m, s)",
+ "problem": {
+  "operation": "expectation",
+  "of": [
+   "max",
+   [
+    "subtract",
+    "f",
+    "Y"
+   ],
+   0
+  ],
+  "random": [
+   [
+    "Y",
+    [
+     "normal",
+     "m",
+     "s"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "Y": {
+   "domain": "real"
+  },
+  "f": {
+   "domain": "real"
+  },
+  "m": {
+   "domain": "real"
+  },
+  "s": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "expectation",
+     "of": [
+      "max",
+      [
+       "subtract",
+       "f",
+       "Y"
+      ],
+      0
+     ],
+     "random": [
+      [
+       "Y",
+       [
+        "normal",
+        "m",
+        "s"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: expected value of max(f - Y, 0) for Y ~ normal(m, s)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "(f - m)*(1 + erf((f - m)/(sqrt(2)*s)))/2 + s*exp(-(f - m)^2/(2*s^2))/sqrt(2*pi)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/234715",
+  "license": "CC BY-SA 4.0",
+  "sha256": "021e31ddc49a2195cc83a78353149c6b6765deb5388212b51146f7f5c44950b3"
+ },
+ "converted": "by hand"
+}

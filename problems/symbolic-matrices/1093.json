@@ -1,0 +1,93 @@
+{
+ "id": 1093,
+ "name": "two-letters-eigenvalues",
+ "title": "Eigenvalues of a symmetric matrix with letters",
+ "since": "2027.1",
+ "topic": "symbolic-matrices",
+ "secondary_topics": [],
+ "subtopic": "eigenvalues",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "a + b and a - b.",
+ "text": "eigenvalues matrix([a, b], [b, a])",
+ "problem": {
+  "operation": "eigenvalues",
+  "of": [
+   "matrix",
+   [
+    "list",
+    "a",
+    "b"
+   ],
+   [
+    "list",
+    "b",
+    "a"
+   ]
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "real"
+  },
+  "b": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "eigenvalues",
+     "of": [
+      "matrix",
+      [
+       "list",
+       "a",
+       "b"
+      ],
+      [
+       "list",
+       "b",
+       "a"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: eigenvalues matrix([a, b], [b, a])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "eigenvalues"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker compares with numeric eigenvalues."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

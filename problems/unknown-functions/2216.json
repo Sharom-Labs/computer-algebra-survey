@@ -1,0 +1,162 @@
+{
+ "id": 2216,
+ "name": "euler-equation-of-the-dirichlet-energy",
+ "title": "Euler-Lagrange equation of |grad u|^2/2 in the plane",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "Euler-Lagrange equations",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The same as in one variable, where the system gives -u''.",
+ "text": "Euler-Lagrange equations of the integral of (derivative(u(x, y), x, 1)^2 + derivative(u(x, y), y, 1)^2)/2 by x, y",
+ "problem": {
+  "operation": "euler_lagrange",
+  "of": [
+   "divide",
+   [
+    "add",
+    [
+     "power",
+     [
+      "derivative",
+      [
+       "call",
+       "u",
+       "x",
+       "y"
+      ],
+      "x",
+      1
+     ],
+     2
+    ],
+    [
+     "power",
+     [
+      "derivative",
+      [
+       "call",
+       "u",
+       "x",
+       "y"
+      ],
+      "y",
+      1
+     ],
+     2
+    ]
+   ],
+   2
+  ],
+  "functions": [
+   "u"
+  ],
+  "variables": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "euler_lagrange",
+     "of": [
+      "divide",
+      [
+       "add",
+       [
+        "power",
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "x",
+          "y"
+         ],
+         "x",
+         1
+        ],
+        2
+       ],
+       [
+        "power",
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "x",
+          "y"
+         ],
+         "y",
+         1
+        ],
+        2
+       ]
+      ],
+      2
+     ],
+     "functions": [
+      "u"
+     ],
+     "variables": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: Euler-Lagrange equations of the integral of (derivative(u(x, y), x, 1)^2 + derivative(u(x, y), y, 1)^2)/2 by x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "same_equations",
+  "value": "partial(u, [2, 0], x, y) + partial(u, [0, 2], x, y) = 0",
+  "order": 2
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/268890",
+  "license": "CC BY-SA 4.0",
+  "sha256": "78bafd1a23601d442c8d13710713695577642e5ab833b3ad49a00d07c4024eca"
+ },
+ "converted": "by hand"
+}

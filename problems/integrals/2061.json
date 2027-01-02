@@ -1,0 +1,75 @@
+{
+ "id": 2061,
+ "name": "antiderivative-of-the-hyperbolic-secant",
+ "title": "Antiderivative of sech(x)",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "hyperbolic functions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Two known forms that differ by nothing or by a constant.",
+ "text": "integrate sech(x) by x",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "sech",
+   "x"
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "sech",
+      "x"
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate sech(x) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "antiderivative"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker differentiates the answer."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/178310",
+  "license": "CC BY-SA 4.0",
+  "sha256": "c1b417985c25b4a42eade7e09bb644f44a8f11b21716efc3eb78bd12927eed3f"
+ },
+ "converted": "by hand"
+}

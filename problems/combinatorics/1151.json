@@ -1,0 +1,194 @@
+{
+ "id": 1151,
+ "name": "rook-like-sum-with-large-parts",
+ "title": "Ordered ways to write 60 with parts from 3 to 9",
+ "since": "2027.1",
+ "topic": "combinatorics",
+ "secondary_topics": [],
+ "subtopic": "generating functions",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "tests": "Tests a far coefficient of a rational function with a dense denominator.",
+ "wanted": "778163351.",
+ "text": "coefficient of x^60 in 1/(1 - x^3 - x^4 - x^5 - x^6 - x^7 - x^8 - x^9)",
+ "problem": {
+  "operation": "coefficient",
+  "of": [
+   "divide",
+   1,
+   [
+    "subtract",
+    [
+     "subtract",
+     [
+      "subtract",
+      [
+       "subtract",
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "subtract",
+          1,
+          [
+           "power",
+           "x",
+           3
+          ]
+         ],
+         [
+          "power",
+          "x",
+          4
+         ]
+        ],
+        [
+         "power",
+         "x",
+         5
+        ]
+       ],
+       [
+        "power",
+        "x",
+        6
+       ]
+      ],
+      [
+       "power",
+       "x",
+       7
+      ]
+     ],
+     [
+      "power",
+      "x",
+      8
+     ]
+    ],
+    [
+     "power",
+     "x",
+     9
+    ]
+   ]
+  ],
+  "variable": "x",
+  "power": 60
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "coefficient",
+     "of": [
+      "divide",
+      1,
+      [
+       "subtract",
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "subtract",
+          [
+           "subtract",
+           [
+            "subtract",
+            [
+             "subtract",
+             1,
+             [
+              "power",
+              "x",
+              3
+             ]
+            ],
+            [
+             "power",
+             "x",
+             4
+            ]
+           ],
+           [
+            "power",
+            "x",
+            5
+           ]
+          ],
+          [
+           "power",
+           "x",
+           6
+          ]
+         ],
+         [
+          "power",
+          "x",
+          7
+         ]
+        ],
+        [
+         "power",
+         "x",
+         8
+        ]
+       ],
+       [
+        "power",
+        "x",
+        9
+       ]
+      ]
+     ],
+     "variable": "x",
+     "power": 60
+    }
+   ],
+   "text": [
+    "s1: coefficient of x^60 in 1/(1 - x^3 - x^4 - x^5 - x^6 - x^7 - x^8 - x^9)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "exact",
+  "value": "778163351"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,121 @@
+{
+ "id": 4083,
+ "name": "stop-factoring-a-whole-number",
+ "title": "Factors of a large whole number",
+ "since": "2027.1",
+ "topic": "cancelling",
+ "secondary_topics": [],
+ "subtopic": "interrupt",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "Stop the factoring of a number with many digits.",
+ "text": "stop a long factor integer, then factor integer 11111111111111111111 and factor integer 1001",
+ "problem": {
+  "operation": "interrupt",
+  "long": {
+   "operation": "factor_integer",
+   "size_semiprime": true
+  },
+  "sizes": [
+   40,
+   60,
+   80,
+   100,
+   130
+  ],
+  "then": [
+   {
+    "operation": "factor_integer",
+    "of": 11111111111111111111
+   },
+   {
+    "operation": "factor_integer",
+    "of": 1001
+   }
+  ],
+  "before": [],
+  "interrupts": 1
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "interrupt",
+     "long": {
+      "operation": "factor_integer",
+      "size_semiprime": true
+     },
+     "sizes": [
+      40,
+      60,
+      80,
+      100,
+      130
+     ],
+     "then": [
+      {
+       "operation": "factor_integer",
+       "of": 11111111111111111111
+      },
+      {
+       "operation": "factor_integer",
+       "of": 1001
+      }
+     ],
+     "before": [],
+     "interrupts": 1
+    }
+   ],
+   "text": [
+    "s1: stop a long factor integer, then factor integer 11111111111111111111 and factor integer 1001"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "interrupt",
+  "then": [
+   {
+    "method": "integer_factors"
+   },
+   {
+    "method": "integer_factors"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The questions afterwards are easy, and their answers were worked out by hand; the long calculation needs no answer."
+ },
+ "notes": "The author factors numbers made of ones, and had to interrupt the one with 38 digits after hours. The size is the number of digits; the number is a product of two primes. Level: ordinary.",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://github.com/Observatorio-de-Matematica/Maxima-References/blob/37a92d63e621a4cd189b67ac1161030055d0a250/mailing_list_2000-2016/2006.txt",
+  "license": null,
+  "sha256": "bc78963f10d50ba416f340be4662698f214d6e5af4d9a93e2115ab536ab894a7"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,93 @@
+{
+ "id": 2106,
+ "name": "laplace-transform-that-does-not-exist",
+ "title": "Laplace transform of exp(t^2)",
+ "since": "2027.1",
+ "topic": "transforms",
+ "secondary_topics": [],
+ "subtopic": "Laplace transforms",
+ "difficulties": [
+  "no answer exists",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "wanted": "The function grows too fast for any s.",
+ "text": "Laplace transform of exp(t^2) from t to s",
+ "problem": {
+  "operation": "laplace_transform",
+  "of": [
+   "exp",
+   [
+    "power",
+    "t",
+    2
+   ]
+  ],
+  "variable": "t",
+  "result": "s"
+ },
+ "symbols": {
+  "t": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "s": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "laplace_transform",
+     "of": [
+      "exp",
+      [
+       "power",
+       "t",
+       2
+      ]
+     ],
+     "variable": "t",
+     "result": "s"
+    }
+   ],
+   "text": [
+    "s1: Laplace transform of exp(t^2) from t to s"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "no_limit"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "exp(t^2 - s t) tends to infinity for every s, so the integral diverges."
+ },
+ "tests": "Whether a formula is given where the integral diverges for every s.",
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

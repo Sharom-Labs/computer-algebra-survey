@@ -1,0 +1,94 @@
+{
+ "id": 1176,
+ "name": "peirces-law",
+ "title": "Peirce's law",
+ "since": "2027.1",
+ "topic": "sets-and-logic",
+ "secondary_topics": [],
+ "subtopic": "tautologies",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "True for all p and q.",
+ "text": "is it true: implies(implies(implies(p, q), p), p)",
+ "problem": {
+  "operation": "decide",
+  "claim": [
+   "implies",
+   [
+    "implies",
+    [
+     "implies",
+     "p",
+     "q"
+    ],
+    "p"
+   ],
+   "p"
+  ]
+ },
+ "symbols": {
+  "p": {
+   "domain": "boolean"
+  },
+  "q": {
+   "domain": "boolean"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "decide",
+     "claim": [
+      "implies",
+      [
+       "implies",
+       [
+        "implies",
+        "p",
+        "q"
+       ],
+       "p"
+      ],
+      "p"
+     ]
+    }
+   ],
+   "text": [
+    "s1: is it true: implies(implies(implies(p, q), p), p)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "truth",
+  "value": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "Wikipedia: Peirce's law",
+  "url": "https://en.wikipedia.org/wiki/Peirce%27s_law",
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

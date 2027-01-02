@@ -1,0 +1,244 @@
+{
+ "id": 1054,
+ "name": "ones-minus-identity-of-size-eight",
+ "title": "Determinant of all ones with zeros on the diagonal",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "determinant",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "-7: for n rows it is (n - 1)(-1)^(n - 1).",
+ "text": "determinant matrix([0, 1, 1, 1, 1, 1, 1, 1], [1, 0, 1, 1, 1, 1, 1, 1], [1, 1, 0, 1, 1, 1, 1, 1], [1, 1, 1, 0, 1, 1, 1, 1], [1, 1, 1, 1, 0, 1, 1, 1], [1, 1, 1, 1, 1, 0, 1, 1], [1, 1, 1, 1, 1, 1, 0, 1], [1, 1, 1, 1, 1, 1, 1, 0])",
+ "problem": {
+  "operation": "determinant",
+  "of": [
+   "matrix",
+   [
+    "list",
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    "list",
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    "list",
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    "list",
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    "list",
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1
+   ],
+   [
+    "list",
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1
+   ],
+   [
+    "list",
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1
+   ],
+   [
+    "list",
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0
+   ]
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "determinant",
+     "of": [
+      "matrix",
+      [
+       "list",
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       "list",
+       1,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       "list",
+       1,
+       1,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       "list",
+       1,
+       1,
+       1,
+       0,
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       "list",
+       1,
+       1,
+       1,
+       1,
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "list",
+       1,
+       1,
+       1,
+       1,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "list",
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       0,
+       1
+      ],
+      [
+       "list",
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       0
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: determinant matrix([0, 1, 1, 1, 1, 1, 1, 1], [1, 0, 1, 1, 1, 1, 1, 1], [1, 1, 0, 1, 1, 1, 1, 1], [1, 1, 1, 0, 1, 1, 1, 1], [1, 1, 1, 1, 0, 1, 1, 1], [1, 1, 1, 1, 1, 0, 1, 1], [1, 1, 1, 1, 1, 1, 0, 1], [1, 1, 1, 1, 1, 1, 1, 0])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "exact",
+  "value": "-7"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Sage",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/2392577",
+  "license": "CC BY-SA 3.0",
+  "sha256": "06b7184f25a6ca8e12920c3ad786aa450f8b15200b5af96507071c0e4999f76b"
+ },
+ "converted": "by hand"
+}

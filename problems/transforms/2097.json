@@ -1,0 +1,145 @@
+{
+ "id": 2097,
+ "name": "fourier-transform-of-a-lorentz-curve",
+ "title": "Fourier transform of a Lorentz curve of width c",
+ "since": "2027.1",
+ "topic": "transforms",
+ "secondary_topics": [],
+ "subtopic": "Fourier transforms",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "One short form for both signs of p.",
+ "text": "Fourier transform: integral of 1/sqrt(2*pi)*(sqrt(2/pi)*c/(c^2 + x^2))*exp(i*p*x) by x from -oo to oo",
+ "problem": {
+  "operation": "fourier_transform",
+  "of": [
+   "divide",
+   [
+    "multiply",
+    [
+     "sqrt",
+     [
+      "divide",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    ],
+    "c"
+   ],
+   [
+    "add",
+    [
+     "power",
+     "c",
+     2
+    ],
+    [
+     "power",
+     "x",
+     2
+    ]
+   ]
+  ],
+  "variable": "x",
+  "result": "p",
+  "factor": "1/sqrt(2*pi)",
+  "kernel": "i*p*x"
+ },
+ "symbols": {
+  "c": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "x": {
+   "domain": "real"
+  },
+  "p": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "fourier_transform",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       [
+        "sqrt",
+        [
+         "divide",
+         2,
+         [
+          "const",
+          "pi"
+         ]
+        ]
+       ],
+       "c"
+      ],
+      [
+       "add",
+       [
+        "power",
+        "c",
+        2
+       ],
+       [
+        "power",
+        "x",
+        2
+       ]
+      ]
+     ],
+     "variable": "x",
+     "result": "p",
+     "factor": "1/sqrt(2*pi)",
+     "kernel": "i*p*x"
+    }
+   ],
+   "text": [
+    "s1: Fourier transform: integral of 1/sqrt(2*pi)*(sqrt(2/pi)*c/(c^2 + x^2))*exp(i*p*x) by x from -oo to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "exp(-c*abs(p))"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/284399",
+  "license": "CC BY-SA 4.0",
+  "sha256": "2d8d67591cff6477f40885a5d6ff44484c532cf844459a79586cc90ee5cb2d60"
+ },
+ "converted": "by hand"
+}

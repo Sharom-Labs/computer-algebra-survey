@@ -1,0 +1,217 @@
+{
+ "id": 2088,
+ "name": "gamma-of-halves-over-factorials",
+ "title": "Sum of gamma(k/2)/(2 k!)",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "infinite series",
+ "difficulties": [
+  "clumsy"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Split into even and odd terms.",
+ "text": "sum of gamma(k/2)/(2*factorial(k)) for k from 1 to oo",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "divide",
+   [
+    "gamma",
+    [
+     "divide",
+     "k",
+     2
+    ]
+   ],
+   [
+    "multiply",
+    2,
+    [
+     "factorial",
+     "k"
+    ]
+   ]
+  ],
+  "variable": "k",
+  "from": 1,
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "author",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "divide",
+      [
+       "gamma",
+       [
+        "divide",
+        "k",
+        2
+       ]
+      ],
+      [
+       "multiply",
+       2,
+       [
+        "factorial",
+        "k"
+       ]
+      ]
+     ],
+     "variable": "k",
+     "from": 1,
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: sum of gamma(k/2)/(2*factorial(k)) for k from 1 to oo"
+   ]
+  },
+  {
+   "name": "better",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "divide",
+      [
+       "gamma",
+       "k"
+      ],
+      [
+       "multiply",
+       2,
+       [
+        "factorial",
+        [
+         "multiply",
+         2,
+         "k"
+        ]
+       ]
+      ]
+     ],
+     "variable": "k",
+     "from": 1,
+     "to": [
+      "const",
+      "oo"
+     ]
+    },
+    {
+     "name": "s2",
+     "operation": "sum",
+     "of": [
+      "divide",
+      [
+       "gamma",
+       [
+        "subtract",
+        "k",
+        [
+         "divide",
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       2,
+       [
+        "factorial",
+        [
+         "subtract",
+         [
+          "multiply",
+          2,
+          "k"
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "variable": "k",
+     "from": 1,
+     "to": [
+      "const",
+      "oo"
+     ]
+    },
+    {
+     "name": "s3",
+     "operation": "compute",
+     "of": [
+      "add",
+      [
+       "ref",
+       "s1"
+      ],
+      [
+       "ref",
+       "s2"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: sum of gamma(k)/(2*factorial(2*k)) for k from 1 to oo",
+    "s2: sum of gamma(k - 1/2)/(2*factorial(2*k - 1)) for k from 1 to oo",
+    "s3: compute @s1 + @s2"
+   ]
+  }
+ ],
+ "approach": {
+  "author": "Sums all terms at once.",
+  "better": "Sum the even and the odd terms separately, where the gamma function simplifies, and add."
+ },
+ "check": {
+  "method": "equals",
+  "value": "hyper([1, 1], [3/2, 2], 1/4)/4 + pi*erfi(1/2)/2"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The even and the odd terms are summed separately; the partial sums give the same number."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/99954",
+  "license": "CC BY-SA 3.0",
+  "sha256": "1b6fa034a9f3309cdf3c0b72d40c94f85a34aba9779b7976ef512c1629d707b7"
+ },
+ "converted": "by hand"
+}

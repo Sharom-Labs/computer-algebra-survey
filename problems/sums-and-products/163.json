@@ -1,0 +1,91 @@
+{
+ "id": 163,
+ "name": "sympy-sum-8f2c92",
+ "title": "Sum of 1/factorial(v_i) from 0 to n",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The value of the sum, without a sum sign.",
+ "text": "sum 1/factorial(v_i) for v_i from 0 to n",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "divide",
+   1,
+   [
+    "factorial",
+    "v_i"
+   ]
+  ],
+  "variable": "v_i",
+  "from": 0,
+  "to": "n"
+ },
+ "symbols": {
+  "n": {
+   "domain": "integer"
+  },
+  "v_i": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "divide",
+      1,
+      [
+       "factorial",
+       "v_i"
+      ]
+     ],
+     "variable": "v_i",
+     "from": 0,
+     "to": "n"
+    }
+   ],
+   "text": [
+    "s1: sum 1/factorial(v_i) for v_i from 0 to n"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/74040794",
+  "license": "CC BY-SA 4.0",
+  "sha256": "00857051932685f6d55b84f53b20c971b0cbc3ede904b37db60fd34796344400"
+ },
+ "converted": "by program"
+}

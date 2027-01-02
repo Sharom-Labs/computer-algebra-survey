@@ -1,0 +1,96 @@
+{
+ "id": 154,
+ "name": "sympy-simplify-ec095f",
+ "title": "Simplify gamma(x)/gamma(x - 2)",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [
+  "simplifying"
+ ],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "An equal expression in a shorter form.",
+ "text": "simplify gamma(x)/gamma(x - 2)",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "divide",
+   [
+    "gamma",
+    "x"
+   ],
+   [
+    "gamma",
+    [
+     "subtract",
+     "x",
+     2
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "divide",
+      [
+       "gamma",
+       "x"
+      ],
+      [
+       "gamma",
+       [
+        "subtract",
+        "x",
+        2
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify gamma(x)/gamma(x - 2)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "GitHub",
+  "url": "https://github.com/matyushkin/tiktok/blob/de9058dacb98f99bfc41dd5b381ae02f983244fd/sympy/sympy.ipynb",
+  "license": "MIT",
+  "sha256": "08695de47e8f67e1b2c372339074a659089931db44a2ce9f590da72d43eebd5f"
+ },
+ "converted": "by program"
+}

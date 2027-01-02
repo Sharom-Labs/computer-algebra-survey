@@ -1,0 +1,114 @@
+{
+ "id": 2232,
+ "name": "difference-quotient-at-a-point",
+ "title": "Limit of (f(42 + h) - f(42))/h",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "limits that define a derivative",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "The derivative at 42, for a smooth f.",
+ "text": "limit of (f(42 + h) - f(42))/h as h -> 0",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "divide",
+   [
+    "subtract",
+    [
+     "call",
+     "f",
+     [
+      "add",
+      42,
+      "h"
+     ]
+    ],
+    [
+     "call",
+     "f",
+     42
+    ]
+   ],
+   "h"
+  ],
+  "variable": "h",
+  "to": 0
+ },
+ "symbols": {
+  "h": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "f"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "divide",
+      [
+       "subtract",
+       [
+        "call",
+        "f",
+        [
+         "add",
+         42,
+         "h"
+        ]
+       ],
+       [
+        "call",
+        "f",
+        42
+       ]
+      ],
+      "h"
+     ],
+     "variable": "h",
+     "to": 0
+    }
+   ],
+   "text": [
+    "s1: limit of (f(42 + h) - f(42))/h as h -> 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals_functions",
+  "value": "partial(f, [1], 42)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "Every unknown function here is smooth.",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://sourceforge.net/p/maxima/mailman/message/58842072/",
+  "license": null,
+  "sha256": "2bd8a8980d9c52e61b55cae15378e44d1d4aa8a15fbd7e980ba4182ac49b97e7"
+ },
+ "converted": "by hand"
+}

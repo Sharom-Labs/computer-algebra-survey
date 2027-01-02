@@ -1,0 +1,116 @@
+{
+ "id": 1038,
+ "name": "ten-thousand-over-x",
+ "title": "10000/x - 1 < 0",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "rational",
+ "difficulties": [
+  "completeness",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "x < 0 or x > 10000.",
+ "text": "solve 10000/x - 1 < 0 for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "lt",
+    [
+     "subtract",
+     [
+      "divide",
+      10000,
+      "x"
+     ],
+     1
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "lt",
+       [
+        "subtract",
+        [
+         "divide",
+         10000,
+         "x"
+        ],
+        1
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 10000/x - 1 < 0 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "region",
+  "points": [
+   "0",
+   "1",
+   "9999",
+   "10000",
+   "10001",
+   "50000"
+  ]
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tries the inequality on a grid and at the ends."
+ },
+ "notes": "Multiplying by x without looking at its sign loses a part.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/48284093",
+  "license": "CC BY-SA 4.0",
+  "sha256": "f9630fca2cb51cca9df5a399bea341e72e5dbea02e9e759a9b5e1f3f26239a66"
+ },
+ "converted": "by hand"
+}

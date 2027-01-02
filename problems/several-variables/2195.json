@@ -1,0 +1,122 @@
+{
+ "id": 2195,
+ "name": "infimum-that-is-not-reached",
+ "title": "Infimum of x^2 + (x y - 1)^2",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "extreme values",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The function comes as close to 0 as you like, but is never 0.",
+ "text": "infimum of x^2 + (x*y - 1)^2 over x, y",
+ "problem": {
+  "operation": "infimum",
+  "of": [
+   "add",
+   [
+    "power",
+    "x",
+    2
+   ],
+   [
+    "power",
+    [
+     "subtract",
+     [
+      "multiply",
+      "x",
+      "y"
+     ],
+     1
+    ],
+    2
+   ]
+  ],
+  "variables": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "infimum",
+     "of": [
+      "add",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "power",
+       [
+        "subtract",
+        [
+         "multiply",
+         "x",
+         "y"
+        ],
+        1
+       ],
+       2
+      ]
+     ],
+     "variables": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: infimum of x^2 + (x*y - 1)^2 over x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "0"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "At x = 1/n, y = n the value is 1/n^2."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

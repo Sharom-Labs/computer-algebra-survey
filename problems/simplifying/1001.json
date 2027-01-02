@@ -1,0 +1,218 @@
+{
+ "id": 1001,
+ "name": "r-in-disguise",
+ "title": "A long expression that is just r",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "nested roots",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "r.",
+ "text": "simplify sqrt(2)*r*sqrt((4 + r^2)*(2 + r*(r + sqrt(4 + r^2))))/(4 + r*(r + sqrt(4 + r^2)))",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "divide",
+   [
+    "multiply",
+    [
+     "sqrt",
+     2
+    ],
+    "r",
+    [
+     "sqrt",
+     [
+      "multiply",
+      [
+       "add",
+       4,
+       [
+        "power",
+        "r",
+        2
+       ]
+      ],
+      [
+       "add",
+       2,
+       [
+        "multiply",
+        "r",
+        [
+         "add",
+         "r",
+         [
+          "sqrt",
+          [
+           "add",
+           4,
+           [
+            "power",
+            "r",
+            2
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "add",
+    4,
+    [
+     "multiply",
+     "r",
+     [
+      "add",
+      "r",
+      [
+       "sqrt",
+       [
+        "add",
+        4,
+        [
+         "power",
+         "r",
+         2
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "r": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       [
+        "sqrt",
+        2
+       ],
+       "r",
+       [
+        "sqrt",
+        [
+         "multiply",
+         [
+          "add",
+          4,
+          [
+           "power",
+           "r",
+           2
+          ]
+         ],
+         [
+          "add",
+          2,
+          [
+           "multiply",
+           "r",
+           [
+            "add",
+            "r",
+            [
+             "sqrt",
+             [
+              "add",
+              4,
+              [
+               "power",
+               "r",
+               2
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "add",
+       4,
+       [
+        "multiply",
+        "r",
+        [
+         "add",
+         "r",
+         [
+          "sqrt",
+          [
+           "add",
+           4,
+           [
+            "power",
+            "r",
+            2
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify sqrt(2)*r*sqrt((4 + r^2)*(2 + r*(r + sqrt(4 + r^2))))/(4 + r*(r + sqrt(4 + r^2)))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "r",
+  "short_form": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "With s = r + sqrt(4 + r^2), the square of the whole is r^2.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/16177",
+  "license": "CC BY-SA 3.0",
+  "sha256": "119a9ca39f4da2bf9eeb183a888ef37a6beccb66601ada53b39f1a59b61df400"
+ },
+ "converted": "by hand"
+}

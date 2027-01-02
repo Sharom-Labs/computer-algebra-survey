@@ -1,0 +1,104 @@
+{
+ "id": 2111,
+ "name": "inverse-laplace-transform-of-a-delayed-step",
+ "title": "Inverse of exp(-2s)/s",
+ "since": "2027.1",
+ "topic": "transforms",
+ "secondary_topics": [],
+ "subtopic": "inverse Laplace transforms",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "The step at 2.",
+ "text": "inverse Laplace transform of exp(-2*s)/s from s to t",
+ "problem": {
+  "operation": "inverse_laplace_transform",
+  "of": [
+   "divide",
+   [
+    "exp",
+    [
+     "multiply",
+     -2,
+     "s"
+    ]
+   ],
+   "s"
+  ],
+  "variable": "s",
+  "result": "t"
+ },
+ "symbols": {
+  "s": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "inverse_laplace_transform",
+     "of": [
+      "divide",
+      [
+       "exp",
+       [
+        "multiply",
+        -2,
+        "s"
+       ]
+      ],
+      "s"
+     ],
+     "variable": "s",
+     "result": "t"
+    }
+   ],
+   "text": [
+    "s1: inverse Laplace transform of exp(-2*s)/s from s to t"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "heaviside(t - 2)",
+  "range": {
+   "t": [
+    0.1,
+    4
+   ]
+  }
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://sourceforge.net/p/maxima/mailman/message/35774426/",
+  "license": null,
+  "sha256": "2f9faa1320b8817878f7987c298ed0c2ee5d6d079b4d8503e5458d34ca44a9c8"
+ },
+ "converted": "by hand"
+}

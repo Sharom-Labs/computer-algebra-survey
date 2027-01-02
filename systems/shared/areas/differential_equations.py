@@ -2,6 +2,8 @@
 general solution is put into the conditions, and they are solved for its constants."""
 import sympy as S
 
+import area_files
+
 
 def conditions(system, step, results):
     if "conditions" not in step:
@@ -36,6 +38,10 @@ def with_function(system, conditions, name, function, results):
         system.functions[name] = kept
 
 
-OPERATIONS = {"solve_ode": conditions}
+def eigenproblem(system, step, results):
+    raise area_files.NotOffered("eigenvalue problems: dsolve takes the parameter as given and doesn't look for its values", "https://docs.sympy.org/latest/modules/solvers/ode.html")
+
+
+OPERATIONS = {"solve_ode": conditions, "solve_eigenproblem": eigenproblem}
 READ = {"airyai": lambda system, x: ["airy_ai", system.read(x.args[0])], "airybi": lambda system, x: ["airy_bi", system.read(x.args[0])],
         "Heaviside": lambda system, x: ["heaviside", system.read(x.args[0])]}  # its second argument is only the value at 0

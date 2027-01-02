@@ -1,0 +1,122 @@
+{
+ "id": 2156,
+ "name": "inverse-function-with-a-logarithm",
+ "title": "Inverse of x + x^2 (1 + log(x)) for small values",
+ "since": "2027.1",
+ "topic": "asymptotics",
+ "secondary_topics": [],
+ "subtopic": "inverse functions",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Two orders of the real inverse function.",
+ "text": "solve y = x + x^2*(1 + log(x)) for x as y -> 0, first 3 terms",
+ "problem": {
+  "operation": "asymptotic_inverse",
+  "of": [
+   "add",
+   "x",
+   [
+    "multiply",
+    [
+     "power",
+     "x",
+     2
+    ],
+    [
+     "add",
+     1,
+     [
+      "log",
+      "x"
+     ]
+    ]
+   ]
+  ],
+  "variable": "x",
+  "result": "y",
+  "at": 0,
+  "terms": 3
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "y": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "asymptotic_inverse",
+     "of": [
+      "add",
+      "x",
+      [
+       "multiply",
+       [
+        "power",
+        "x",
+        2
+       ],
+       [
+        "add",
+        1,
+        [
+         "log",
+         "x"
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "result": "y",
+     "at": 0,
+     "terms": 3
+    }
+   ],
+   "text": [
+    "s1: solve y = x + x^2*(1 + log(x)) for x as y -> 0, first 3 terms"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expansion",
+  "value": "y - y^2*(1 + log(y))",
+  "last": "y^2*log(y)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Put x = y - y^2 (1 + log(y)) into the equation: all terms up to y^2 agree."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/236367",
+  "license": "CC BY-SA 4.0",
+  "sha256": "aafd3e276247104cc71410f268fe21a1cfce0aa18a0419c2356a1e01fcf8f556"
+ },
+ "converted": "by hand"
+}

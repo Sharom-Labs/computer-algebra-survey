@@ -1,0 +1,178 @@
+{
+ "id": 185,
+ "name": "sympy-solve-892d9c",
+ "title": "Solve (4 + s)*I2 - 2*I3 = 4; -2*s*I2 + s*(4 + s)*I3 = 8",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "All solutions for I2, I3.",
+ "text": "solve (4 + s)*I2 - 2*I3 = 4, -2*s*I2 + s*(4 + s)*I3 = 8 for I2, I3",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      [
+       "add",
+       4,
+       "s"
+      ],
+      "I2"
+     ],
+     [
+      "multiply",
+      2,
+      "I3"
+     ]
+    ],
+    4
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      -2,
+      "s",
+      "I2"
+     ],
+     [
+      "multiply",
+      "s",
+      [
+       "add",
+       4,
+       "s"
+      ],
+      "I3"
+     ]
+    ],
+    8
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "I2",
+   "I3"
+  ]
+ },
+ "symbols": {
+  "I2": {
+   "domain": "complex"
+  },
+  "I3": {
+   "domain": "complex"
+  },
+  "s": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         [
+          "add",
+          4,
+          "s"
+         ],
+         "I2"
+        ],
+        [
+         "multiply",
+         2,
+         "I3"
+        ]
+       ],
+       4
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         -2,
+         "s",
+         "I2"
+        ],
+        [
+         "multiply",
+         "s",
+         [
+          "add",
+          4,
+          "s"
+         ],
+         "I3"
+        ]
+       ],
+       8
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "I2",
+      "I3"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve (4 + s)*I2 - 2*I3 = 4, -2*s*I2 + s*(4 + s)*I3 = 8 for I2, I3"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "GitHub",
+  "url": "https://github.com/edsonportosilva/ElectricCircuits/blob/9038d32827f6a6ed8483dee1aaa889e6baafba38/Jupyter%20notebooks/11.2%20-%20An%C3%A1lise%20de%20circuitos%20no%20dom%C3%ADnio%20de%20Laplace.py",
+  "license": "MIT",
+  "sha256": "26370d87e2e5e641451e12d8a0d48d622739409c08cbf126352f6cb7b22044b5"
+ },
+ "converted": "by program"
+}

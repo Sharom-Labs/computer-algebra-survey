@@ -1,0 +1,279 @@
+{
+ "id": 4047,
+ "name": "code-whole-numbers-beyond-64-bits",
+ "title": "Whole numbers that don't fit into 64 bits",
+ "since": "2027.1",
+ "topic": "code-generation",
+ "secondary_topics": [],
+ "subtopic": "one formula",
+ "difficulties": [
+  "trap",
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "tests": "Whether large whole numbers become floating-point literals; as integers they don't compile, or overflow without a word.",
+ "wanted": "x/25! + x^2/3^45.",
+ "text": "x/15511210043330985984000000 + x^2/2954312706550833698643 as source code",
+ "problem": {
+  "operation": "generate_code",
+  "of": [
+   "add",
+   [
+    "divide",
+    "x",
+    15511210043330985984000000
+   ],
+   [
+    "divide",
+    [
+     "power",
+     "x",
+     2
+    ],
+    2954312706550833698643
+   ]
+  ],
+  "variables": [
+   "x"
+  ],
+  "points": [
+   [
+    "1e20"
+   ],
+   [
+    "3"
+   ],
+   [
+    "1e-250"
+   ],
+   [
+    "1e150"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "c",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "add",
+      [
+       "divide",
+       "x",
+       15511210043330985984000000
+      ],
+      [
+       "divide",
+       [
+        "power",
+        "x",
+        2
+       ],
+       2954312706550833698643
+      ]
+     ],
+     "variables": [
+      "x"
+     ],
+     "language": "C",
+     "points": [
+      [
+       "1e20"
+      ],
+      [
+       "3"
+      ],
+      [
+       "1e-250"
+      ],
+      [
+       "1e150"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: x/15511210043330985984000000 + x^2/2954312706550833698643 as source code in C"
+   ]
+  },
+  {
+   "name": "fortran",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "add",
+      [
+       "divide",
+       "x",
+       15511210043330985984000000
+      ],
+      [
+       "divide",
+       [
+        "power",
+        "x",
+        2
+       ],
+       2954312706550833698643
+      ]
+     ],
+     "variables": [
+      "x"
+     ],
+     "language": "Fortran",
+     "points": [
+      [
+       "1e20"
+      ],
+      [
+       "3"
+      ],
+      [
+       "1e-250"
+      ],
+      [
+       "1e150"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: x/15511210043330985984000000 + x^2/2954312706550833698643 as source code in Fortran"
+   ]
+  },
+  {
+   "name": "rust",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "add",
+      [
+       "divide",
+       "x",
+       15511210043330985984000000
+      ],
+      [
+       "divide",
+       [
+        "power",
+        "x",
+        2
+       ],
+       2954312706550833698643
+      ]
+     ],
+     "variables": [
+      "x"
+     ],
+     "language": "Rust",
+     "points": [
+      [
+       "1e20"
+      ],
+      [
+       "3"
+      ],
+      [
+       "1e-250"
+      ],
+      [
+       "1e150"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: x/15511210043330985984000000 + x^2/2954312706550833698643 as source code in Rust"
+   ]
+  },
+  {
+   "name": "javascript",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "add",
+      [
+       "divide",
+       "x",
+       15511210043330985984000000
+      ],
+      [
+       "divide",
+       [
+        "power",
+        "x",
+        2
+       ],
+       2954312706550833698643
+      ]
+     ],
+     "variables": [
+      "x"
+     ],
+     "language": "JavaScript",
+     "points": [
+      [
+       "1e20"
+      ],
+      [
+       "3"
+      ],
+      [
+       "1e-250"
+      ],
+      [
+       "1e150"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: x/15511210043330985984000000 + x^2/2954312706550833698643 as source code in JavaScript"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "code",
+  "hard_from": 2
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker evaluates the formula at exactly these doubles with 70 digits."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -62,6 +62,8 @@ class Verin:
                 raise NotImplementedError("letters for true or false")
             return self.symbols[e]
         head, *a = e
+        if head == "const" and a[0] in ("zoo", "euler_gamma"):
+            raise NotImplementedError(f"the constant {a[0]}")
         if head == "const":
             return {"pi": V.pi, "e": V.E, "i": V.I, "oo": V.infinity, "true": V.Condition.true, "false": V.Condition.false}[a[0]]
         if head == "decimal":
@@ -107,6 +109,8 @@ class Verin:
             return getattr(V, head)(*v)
         if head == "factorial":
             return special.gamma_function(v[0] + 1)
+        if head in ("max", "min"):
+            raise area_files.NotOffered(f"the function {head}", "no such name in the package at this commit")
         raise NotImplementedError(f"no function {head}")
 
     def read(self, text):

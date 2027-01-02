@@ -1,0 +1,96 @@
+{
+ "id": 1102,
+ "name": "largest-cosine",
+ "title": "Largest value of cos(x - 1)",
+ "since": "2027.1",
+ "topic": "optimization",
+ "secondary_topics": [],
+ "subtopic": "no conditions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "1, for example at x = 1.",
+ "text": "maximize cos(x - 1) over x",
+ "problem": {
+  "operation": "maximize",
+  "of": [
+   "cos",
+   [
+    "subtract",
+    "x",
+    1
+   ]
+  ],
+  "constraints": [
+   "list"
+  ],
+  "variables": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "maximize",
+     "of": [
+      "cos",
+      [
+       "subtract",
+       "x",
+       1
+      ]
+     ],
+     "constraints": [
+      "list"
+     ],
+     "variables": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: maximize cos(x - 1) over x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "optimum",
+  "value": "1"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/72444",
+  "license": "CC BY-SA 3.0",
+  "sha256": "9e4dec0eff6fe451456a5dff0d6d6558fe5ebabbd4f4e1cf13f0e8b28cde547d"
+ },
+ "converted": "by hand"
+}

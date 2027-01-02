@@ -1,0 +1,144 @@
+{
+ "id": 4022,
+ "name": "function-log-of-a-sum-of-exponentials",
+ "title": "Logarithm of a sum of exponentials",
+ "since": "2027.1",
+ "topic": "fast-numeric-functions",
+ "secondary_topics": [],
+ "subtopic": "numbers and arrays",
+ "difficulties": [
+  "trap",
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "tests": "Whether a range error inside the formula spoils an ordinary value, at both ends of the range.",
+ "wanted": "log(exp(x) + exp(y)), also where the exponentials are too large or too small for a double.",
+ "text": "log(exp(x) + exp(y)) as a function of x, y",
+ "problem": {
+  "operation": "compile_function",
+  "of": [
+   "log",
+   [
+    "add",
+    [
+     "exp",
+     "x"
+    ],
+    [
+     "exp",
+     "y"
+    ]
+   ]
+  ],
+  "variables": [
+   "x",
+   "y"
+  ],
+  "points": [
+   [
+    "1",
+    "2"
+   ],
+   [
+    "0",
+    "-3"
+   ],
+   [
+    "1000",
+    "999"
+   ],
+   [
+    "-1000",
+    "-1001"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "compile_function",
+     "of": [
+      "log",
+      [
+       "add",
+       [
+        "exp",
+        "x"
+       ],
+       [
+        "exp",
+        "y"
+       ]
+      ]
+     ],
+     "variables": [
+      "x",
+      "y"
+     ],
+     "points": [
+      [
+       "1",
+       "2"
+      ],
+      [
+       "0",
+       "-3"
+      ],
+      [
+       "1000",
+       "999"
+      ],
+      [
+       "-1000",
+       "-1001"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: log(exp(x) + exp(y)) as a function of x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "points",
+  "hard_from": 2
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker evaluates the formula at exactly these doubles with 70 digits."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

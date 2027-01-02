@@ -1,0 +1,92 @@
+{
+ "id": 2269,
+ "name": "variance-of-a-uniform-whole-number",
+ "title": "Variance of a uniform whole number from 0 to n",
+ "since": "2027.1",
+ "topic": "expectations",
+ "secondary_topics": [],
+ "subtopic": "discrete distributions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A distribution with a letter for its length.",
+ "text": "variance of X for X ~ discrete_uniform(0, n)",
+ "problem": {
+  "operation": "variance",
+  "of": "X",
+  "random": [
+   [
+    "X",
+    [
+     "discrete_uniform",
+     0,
+     "n"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "natural"
+  },
+  "n": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "variance",
+     "of": "X",
+     "random": [
+      [
+       "X",
+       [
+        "discrete_uniform",
+        0,
+        "n"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: variance of X for X ~ discrete_uniform(0, n)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "n*(n + 2)/12"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/56657649",
+  "license": "CC BY-SA 4.0",
+  "sha256": "b45aa5fa765ac50ed06fba4cc34c2a3fd5940dfb4b3a86d05a9e90fc6e02ed2b"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,122 @@
+{
+ "id": 184,
+ "name": "sage-limit-1b3ddc",
+ "title": "Limit of (2*log(1 + h) - 2*log(1))/h as h goes to 0",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of (2*log(1 + h) - 2*log(1))/h for h -> 0",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "divide",
+   [
+    "subtract",
+    [
+     "multiply",
+     2,
+     [
+      "log",
+      [
+       "add",
+       1,
+       "h"
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     2,
+     [
+      "log",
+      1
+     ]
+    ]
+   ],
+   "h"
+  ],
+  "variable": "h",
+  "to": 0
+ },
+ "symbols": {
+  "h": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "divide",
+      [
+       "subtract",
+       [
+        "multiply",
+        2,
+        [
+         "log",
+         [
+          "add",
+          1,
+          "h"
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        2,
+        [
+         "log",
+         1
+        ]
+       ]
+      ],
+      "h"
+     ],
+     "variable": "h",
+     "to": 0
+    }
+   ],
+   "text": [
+    "s1: limit of (2*log(1 + h) - 2*log(1))/h for h -> 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "GitHub",
+  "url": "https://github.com/johnperry-math/cocalc-examples/blob/394479e972dc2b74211113bbb43bc1ec4ec9978c/tresham-calculus-worksheets/Calculus%201/04%20-%20Tangent%20Lines%20Assignment/Tangent%20Lines%20Notes.sagews",
+  "license": "Apache-2.0, CC-BY-4.0",
+  "sha256": "67a41ec4b5a8359c233fcb26e12fd191fa0f5856711e4dc38b92854a51d9e5d4"
+ },
+ "converted": "by program"
+}

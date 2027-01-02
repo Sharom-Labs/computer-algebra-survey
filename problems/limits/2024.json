@@ -1,0 +1,106 @@
+{
+ "id": 2024,
+ "name": "sixty-fourth-derivative-of-a-flat-function",
+ "title": "The 64th derivative of exp(-1/t^2) at 0",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "flat functions",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A limit that is easy by hand and large for a program.",
+ "text": "limit of derivative(exp(-1/t^2), t, 64) as t -> 0",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "derivative",
+   [
+    "exp",
+    [
+     "divide",
+     -1,
+     [
+      "power",
+      "t",
+      2
+     ]
+    ]
+   ],
+   "t",
+   64
+  ],
+  "variable": "t",
+  "to": 0
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "derivative",
+      [
+       "exp",
+       [
+        "divide",
+        -1,
+        [
+         "power",
+         "t",
+         2
+        ]
+       ]
+      ],
+      "t",
+      64
+     ],
+     "variable": "t",
+     "to": 0
+    }
+   ],
+   "text": [
+    "s1: limit of derivative(exp(-1/t^2), t, 64) as t -> 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "0"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/10270681",
+  "license": "CC BY-SA 3.0",
+  "sha256": "e3931176c5ce4866edac07522f5164d51348f2f4a65532cf481735405c6edb22"
+ },
+ "converted": "by hand"
+}

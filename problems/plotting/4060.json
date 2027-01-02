@@ -1,0 +1,105 @@
+{
+ "id": 4060,
+ "name": "plot-tangent-of-pi-x",
+ "title": "Tangent with four poles",
+ "since": "2027.1",
+ "topic": "plotting",
+ "secondary_topics": [],
+ "subtopic": "one curve",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "tan(pi x) from 0 to 4 without lines at the poles.",
+ "text": "plot tan(pi*x) for x from 0 to 4",
+ "problem": {
+  "operation": "plot",
+  "of": [
+   "tan",
+   [
+    "multiply",
+    [
+     "const",
+     "pi"
+    ],
+    "x"
+   ]
+  ],
+  "variable": "x",
+  "from": 0,
+  "to": 4
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "plot",
+     "of": [
+      "tan",
+      [
+       "multiply",
+       [
+        "const",
+        "pi"
+       ],
+       "x"
+      ]
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": 4
+    }
+   ],
+   "text": [
+    "s1: plot tan(pi*x) for x from 0 to 4"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "plot",
+  "window": [
+   -1,
+   2
+  ],
+  "poles": [
+   "1/2",
+   "3/2",
+   "5/2",
+   "7/2"
+  ]
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker compares the drawn data with the function itself; poles and jumps were found by hand."
+ },
+ "notes": "One of the two curves. Level: easy.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/36674713",
+  "license": "CC BY-SA 3.0",
+  "sha256": "1fcad0b4b8e213eae14311394b09db8315aca43281dc64693121768e858a7f14"
+ },
+ "converted": "by hand"
+}

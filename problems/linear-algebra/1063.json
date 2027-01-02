@@ -1,0 +1,208 @@
+{
+ "id": 1063,
+ "name": "hankel-determinant-of-central-binomials",
+ "title": "Hankel determinant of central binomial coefficients",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "determinant",
+ "difficulties": [],
+ "asked_by": "mathematician",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "64: for n rows it is 2^(n - 1).",
+ "text": "determinant matrix([1, 2, 6, 20, 70, 252, 924], [2, 6, 20, 70, 252, 924, 3432], [6, 20, 70, 252, 924, 3432, 12870], [20, 70, 252, 924, 3432, 12870, 48620], [70, 252, 924, 3432, 12870, 48620, 184756], [252, 924, 3432, 12870, 48620, 184756, 705432], [924, 3432, 12870, 48620, 184756, 705432, 2704156])",
+ "problem": {
+  "operation": "determinant",
+  "of": [
+   "matrix",
+   [
+    "list",
+    1,
+    2,
+    6,
+    20,
+    70,
+    252,
+    924
+   ],
+   [
+    "list",
+    2,
+    6,
+    20,
+    70,
+    252,
+    924,
+    3432
+   ],
+   [
+    "list",
+    6,
+    20,
+    70,
+    252,
+    924,
+    3432,
+    12870
+   ],
+   [
+    "list",
+    20,
+    70,
+    252,
+    924,
+    3432,
+    12870,
+    48620
+   ],
+   [
+    "list",
+    70,
+    252,
+    924,
+    3432,
+    12870,
+    48620,
+    184756
+   ],
+   [
+    "list",
+    252,
+    924,
+    3432,
+    12870,
+    48620,
+    184756,
+    705432
+   ],
+   [
+    "list",
+    924,
+    3432,
+    12870,
+    48620,
+    184756,
+    705432,
+    2704156
+   ]
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "determinant",
+     "of": [
+      "matrix",
+      [
+       "list",
+       1,
+       2,
+       6,
+       20,
+       70,
+       252,
+       924
+      ],
+      [
+       "list",
+       2,
+       6,
+       20,
+       70,
+       252,
+       924,
+       3432
+      ],
+      [
+       "list",
+       6,
+       20,
+       70,
+       252,
+       924,
+       3432,
+       12870
+      ],
+      [
+       "list",
+       20,
+       70,
+       252,
+       924,
+       3432,
+       12870,
+       48620
+      ],
+      [
+       "list",
+       70,
+       252,
+       924,
+       3432,
+       12870,
+       48620,
+       184756
+      ],
+      [
+       "list",
+       252,
+       924,
+       3432,
+       12870,
+       48620,
+       184756,
+       705432
+      ],
+      [
+       "list",
+       924,
+       3432,
+       12870,
+       48620,
+       184756,
+       705432,
+       2704156
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: determinant matrix([1, 2, 6, 20, 70, 252, 924], [2, 6, 20, 70, 252, 924, 3432], [6, 20, 70, 252, 924, 3432, 12870], [20, 70, 252, 924, 3432, 12870, 48620], [70, 252, 924, 3432, 12870, 48620, 184756], [252, 924, 3432, 12870, 48620, 184756, 705432], [924, 3432, 12870, 48620, 184756, 705432, 2704156])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "exact",
+  "value": "64"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "MathOverflow",
+  "url": "https://mathoverflow.net/q/256126",
+  "license": "CC BY-SA 4.0",
+  "sha256": "a4e0edadac94af077eb153df35bb32f15f4c02b5dc85a8110f10fab520887d12"
+ },
+ "converted": "by hand"
+}

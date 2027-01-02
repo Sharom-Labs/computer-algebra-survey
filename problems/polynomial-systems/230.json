@@ -1,0 +1,167 @@
+{
+ "id": 230,
+ "name": "mathematica-solve-eaba5a",
+ "title": "Solve x1*x3 = 1; x2*x3 + x1*x4 = 5; 2*x2*x4 = 12",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for x1, x2, x3, x4.",
+ "text": "solve x1*x3 = 1, x2*x3 + x1*x4 = 5, 2*x2*x4 = 12 for x1, x2, x3, x4",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "multiply",
+     "x1",
+     "x3"
+    ],
+    1
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      "x2",
+      "x3"
+     ],
+     [
+      "multiply",
+      "x1",
+      "x4"
+     ]
+    ],
+    5
+   ],
+   [
+    "eq",
+    [
+     "multiply",
+     2,
+     "x2",
+     "x4"
+    ],
+    12
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x1",
+   "x2",
+   "x3",
+   "x4"
+  ]
+ },
+ "symbols": {
+  "x1": {
+   "domain": "integer"
+  },
+  "x2": {
+   "domain": "integer"
+  },
+  "x3": {
+   "domain": "integer"
+  },
+  "x4": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "multiply",
+        "x1",
+        "x3"
+       ],
+       1
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         "x2",
+         "x3"
+        ],
+        [
+         "multiply",
+         "x1",
+         "x4"
+        ]
+       ],
+       5
+      ],
+      [
+       "eq",
+       [
+        "multiply",
+        2,
+        "x2",
+        "x4"
+       ],
+       12
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x1",
+      "x2",
+      "x3",
+      "x4"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x1*x3 = 1, x2*x3 + x1*x4 = 5, 2*x2*x4 = 12 for x1, x2, x3, x4"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/293930",
+  "license": "CC BY-SA 4.0",
+  "sha256": "ac209479f10bd3089414537614b44e9ef92e9d3dfe456a416e5c677a2bd1ff81"
+ },
+ "converted": "by program"
+}

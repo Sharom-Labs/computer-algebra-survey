@@ -1,0 +1,155 @@
+{
+ "id": 1045,
+ "name": "quadratic-never-negative",
+ "title": "When is a quadratic with letters never negative?",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "for all",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "a > 0 and b^2 <= 4ac, or a = b = 0 and c >= 0.",
+ "text": "when is this true for all real x: a*x^2 + b*x + c >= 0",
+ "problem": {
+  "operation": "for_all",
+  "claim": [
+   "ge",
+   [
+    "add",
+    [
+     "multiply",
+     "a",
+     [
+      "power",
+      "x",
+      2
+     ]
+    ],
+    [
+     "multiply",
+     "b",
+     "x"
+    ],
+    "c"
+   ],
+   0
+  ],
+  "variables": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "a": {
+   "domain": "real"
+  },
+  "b": {
+   "domain": "real"
+  },
+  "c": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "for_all",
+     "claim": [
+      "ge",
+      [
+       "add",
+       [
+        "multiply",
+        "a",
+        [
+         "power",
+         "x",
+         2
+        ]
+       ],
+       [
+        "multiply",
+        "b",
+        "x"
+       ],
+       "c"
+      ],
+      0
+     ],
+     "variables": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: when is this true for all real x: a*x^2 + b*x + c >= 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "condition",
+  "value": "a > 0 and b^2 <= 4*a*c or a = 0 and b = 0 and c >= 0",
+  "points": [
+   {
+    "a": "0",
+    "b": "0",
+    "c": "1"
+   },
+   {
+    "a": "0",
+    "b": "0",
+    "c": "0"
+   },
+   {
+    "a": "0",
+    "b": "1",
+    "c": "0"
+   },
+   {
+    "a": "1",
+    "b": "2",
+    "c": "1"
+   },
+   {
+    "a": "0",
+    "b": "0",
+    "c": "-1"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,79 @@
+{
+ "id": 2143,
+ "name": "dilogarithm-at-one-half",
+ "title": "Li_2(1/2) with elementary constants",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [],
+ "subtopic": "polylogarithms",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "A known value.",
+ "text": "simplify polylog(2, 1/2)",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "polylog",
+   2,
+   [
+    "divide",
+    1,
+    2
+   ]
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "polylog",
+      2,
+      [
+       "divide",
+       1,
+       2
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify polylog(2, 1/2)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "pi^2/12 - log(2)^2/2"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,107 @@
+{
+ "id": 286,
+ "name": "maple-series-9a6ba0",
+ "title": "Series of exp(1/2*lambda*euler_gamma*B)",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The terms of the series up to the given order.",
+ "text": "series of exp(1/2*lambda*euler_gamma*B) in lambda at 0, below order 3",
+ "problem": {
+  "operation": "series",
+  "of": [
+   "exp",
+   [
+    "multiply",
+    [
+     "divide",
+     1,
+     2
+    ],
+    "lambda",
+    [
+     "const",
+     "euler_gamma"
+    ],
+    "B"
+   ]
+  ],
+  "variable": "lambda",
+  "at": 0,
+  "order": 3
+ },
+ "symbols": {
+  "B": {
+   "domain": "complex"
+  },
+  "lambda": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "series",
+     "of": [
+      "exp",
+      [
+       "multiply",
+       [
+        "divide",
+        1,
+        2
+       ],
+       "lambda",
+       [
+        "const",
+        "euler_gamma"
+       ],
+       "B"
+      ]
+     ],
+     "variable": "lambda",
+     "at": 0,
+     "order": 3
+    }
+   ],
+   "text": [
+    "s1: series of exp(1/2*lambda*euler_gamma*B) in lambda at 0, below order 3"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/21001975",
+  "license": "CC BY-SA 3.0",
+  "sha256": "f5960b39336b16eefab337976cec2ef6ef6a36a83fa748297c4cac09062e00de"
+ },
+ "converted": "by program"
+}

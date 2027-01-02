@@ -1,0 +1,121 @@
+{
+ "id": 276,
+ "name": "maple-simplify-419c23",
+ "title": "Simplify r^2*exp(-alph*r^2)^2",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "An equal expression in a shorter form.",
+ "text": "simplify r^2*exp(-alph*r^2)^2",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "multiply",
+   [
+    "power",
+    "r",
+    2
+   ],
+   [
+    "power",
+    [
+     "exp",
+     [
+      "multiply",
+      [
+       "negate",
+       "alph"
+      ],
+      [
+       "power",
+       "r",
+       2
+      ]
+     ]
+    ],
+    2
+   ]
+  ]
+ },
+ "symbols": {
+  "alph": {
+   "domain": "complex"
+  },
+  "r": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "multiply",
+      [
+       "power",
+       "r",
+       2
+      ],
+      [
+       "power",
+       [
+        "exp",
+        [
+         "multiply",
+         [
+          "negate",
+          "alph"
+         ],
+         [
+          "power",
+          "r",
+          2
+         ]
+        ]
+       ],
+       2
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify r^2*exp(-alph*r^2)^2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/14539266",
+  "license": "CC BY-SA 3.0",
+  "sha256": "154d2f0691d88fda7c3639d0ebf3ebc301782ed38a83b83ab823edeea4b8471d"
+ },
+ "converted": "by program"
+}

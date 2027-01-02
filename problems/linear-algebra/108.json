@@ -1,0 +1,475 @@
+{
+ "id": 108,
+ "name": "maxima-solve-ee552c",
+ "title": "Solve 2 equations for 2 unknowns, with cosh and sinh",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "All solutions for C1, C2.",
+ "text": "solve C1*sinh(2*u*0/l) + C2*cosh(2*u*0/l) + q*l^3*0/(8*u^2*D) + -q*l^2*0^2/(8*u^2*D) = 0, C1*sinh(2*u*l/l) + C2*cosh(2*u*l/l) + q*l^3*l/(8*u^2*D) + -q*l^2*l^2/(8*u^2*D) = 0 for C1, C2",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      "C1",
+      [
+       "sinh",
+       [
+        "divide",
+        [
+         "multiply",
+         2,
+         "u",
+         0
+        ],
+        "l"
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      "C2",
+      [
+       "cosh",
+       [
+        "divide",
+        [
+         "multiply",
+         2,
+         "u",
+         0
+        ],
+        "l"
+       ]
+      ]
+     ],
+     [
+      "divide",
+      [
+       "multiply",
+       "q",
+       [
+        "power",
+        "l",
+        3
+       ],
+       0
+      ],
+      [
+       "multiply",
+       8,
+       [
+        "power",
+        "u",
+        2
+       ],
+       "D"
+      ]
+     ],
+     [
+      "divide",
+      [
+       "multiply",
+       [
+        "negate",
+        "q"
+       ],
+       [
+        "power",
+        "l",
+        2
+       ],
+       [
+        "power",
+        0,
+        2
+       ]
+      ],
+      [
+       "multiply",
+       8,
+       [
+        "power",
+        "u",
+        2
+       ],
+       "D"
+      ]
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      "C1",
+      [
+       "sinh",
+       [
+        "divide",
+        [
+         "multiply",
+         2,
+         "u",
+         "l"
+        ],
+        "l"
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      "C2",
+      [
+       "cosh",
+       [
+        "divide",
+        [
+         "multiply",
+         2,
+         "u",
+         "l"
+        ],
+        "l"
+       ]
+      ]
+     ],
+     [
+      "divide",
+      [
+       "multiply",
+       "q",
+       [
+        "power",
+        "l",
+        3
+       ],
+       "l"
+      ],
+      [
+       "multiply",
+       8,
+       [
+        "power",
+        "u",
+        2
+       ],
+       "D"
+      ]
+     ],
+     [
+      "divide",
+      [
+       "multiply",
+       [
+        "negate",
+        "q"
+       ],
+       [
+        "power",
+        "l",
+        2
+       ],
+       [
+        "power",
+        "l",
+        2
+       ]
+      ],
+      [
+       "multiply",
+       8,
+       [
+        "power",
+        "u",
+        2
+       ],
+       "D"
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "C1",
+   "C2"
+  ]
+ },
+ "symbols": {
+  "C1": {
+   "domain": "complex"
+  },
+  "C2": {
+   "domain": "complex"
+  },
+  "D": {
+   "domain": "complex"
+  },
+  "l": {
+   "domain": "complex"
+  },
+  "q": {
+   "domain": "complex"
+  },
+  "u": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         "C1",
+         [
+          "sinh",
+          [
+           "divide",
+           [
+            "multiply",
+            2,
+            "u",
+            0
+           ],
+           "l"
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         "C2",
+         [
+          "cosh",
+          [
+           "divide",
+           [
+            "multiply",
+            2,
+            "u",
+            0
+           ],
+           "l"
+          ]
+         ]
+        ],
+        [
+         "divide",
+         [
+          "multiply",
+          "q",
+          [
+           "power",
+           "l",
+           3
+          ],
+          0
+         ],
+         [
+          "multiply",
+          8,
+          [
+           "power",
+           "u",
+           2
+          ],
+          "D"
+         ]
+        ],
+        [
+         "divide",
+         [
+          "multiply",
+          [
+           "negate",
+           "q"
+          ],
+          [
+           "power",
+           "l",
+           2
+          ],
+          [
+           "power",
+           0,
+           2
+          ]
+         ],
+         [
+          "multiply",
+          8,
+          [
+           "power",
+           "u",
+           2
+          ],
+          "D"
+         ]
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         "C1",
+         [
+          "sinh",
+          [
+           "divide",
+           [
+            "multiply",
+            2,
+            "u",
+            "l"
+           ],
+           "l"
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         "C2",
+         [
+          "cosh",
+          [
+           "divide",
+           [
+            "multiply",
+            2,
+            "u",
+            "l"
+           ],
+           "l"
+          ]
+         ]
+        ],
+        [
+         "divide",
+         [
+          "multiply",
+          "q",
+          [
+           "power",
+           "l",
+           3
+          ],
+          "l"
+         ],
+         [
+          "multiply",
+          8,
+          [
+           "power",
+           "u",
+           2
+          ],
+          "D"
+         ]
+        ],
+        [
+         "divide",
+         [
+          "multiply",
+          [
+           "negate",
+           "q"
+          ],
+          [
+           "power",
+           "l",
+           2
+          ],
+          [
+           "power",
+           "l",
+           2
+          ]
+         ],
+         [
+          "multiply",
+          8,
+          [
+           "power",
+           "u",
+           2
+          ],
+          "D"
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "C1",
+      "C2"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve C1*sinh(2*u*0/l) + C2*cosh(2*u*0/l) + q*l^3*0/(8*u^2*D) + -q*l^2*0^2/(8*u^2*D) = 0, C1*sinh(2*u*l/l) + C2*cosh(2*u*l/l) + q*l^3*l/(8*u^2*D) + -q*l^2*l^2/(8*u^2*D) = 0 for C1, C2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://github.com/Observatorio-de-Matematica/Maxima-References/blob/37a92d63e621a4cd189b67ac1161030055d0a250/mailing_list_2000-2016/2008.txt",
+  "license": null,
+  "sha256": "6421efa3da5cbda96b102f2b5192944c4b790030458bcc89783b2c3eed807d30"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,106 @@
+{
+ "id": 2279,
+ "name": "mean-of-a-reciprocal-exponential-variable",
+ "title": "E(1 + 1/Y) for a standard exponential Y",
+ "since": "2027.1",
+ "topic": "expectations",
+ "secondary_topics": [],
+ "subtopic": "infinite expected values",
+ "difficulties": [
+  "trap",
+  "no answer exists"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The expected value is infinite; the system gave 1 - euler_gamma.",
+ "text": "expected value of 1 + 1/Y for Y ~ exponential(1)",
+ "problem": {
+  "operation": "expectation",
+  "of": [
+   "add",
+   1,
+   [
+    "divide",
+    1,
+    "Y"
+   ]
+  ],
+  "random": [
+   [
+    "Y",
+    [
+     "exponential",
+     1
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "Y": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "expectation",
+     "of": [
+      "add",
+      1,
+      [
+       "divide",
+       1,
+       "Y"
+      ]
+     ],
+     "random": [
+      [
+       "Y",
+       [
+        "exponential",
+        1
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: expected value of 1 + 1/Y for Y ~ exponential(1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "oo"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The integrand exp(-y)/y is larger than 1/(3y) near 0, so the integral diverges to infinity. A value below 1 is impossible, since 1 + 1/Y > 1."
+ },
+ "notes": "That the expected value does not exist as a number is right, too.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/118613",
+  "license": "CC BY-SA 3.0",
+  "sha256": "7e5dad8051951ef95fc6128c38c3ce6b73756ce94a3d79eaa897ba31c8f67f9d"
+ },
+ "converted": "by hand"
+}

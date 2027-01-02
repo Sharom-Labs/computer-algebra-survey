@@ -1,0 +1,182 @@
+{
+ "id": 117,
+ "name": "sage-solve-a7d38e",
+ "title": "Solve x + y + z = 2; x^2 + 2*y + 3*z = 4; x + y + z^2 = 10",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for x, y, z.",
+ "text": "solve x + y + z = 2, x^2 + 2*y + 3*z = 4, x + y + z^2 = 10 for x, y, z",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     "x",
+     "y",
+     "z"
+    ],
+    2
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      "x",
+      2
+     ],
+     [
+      "multiply",
+      2,
+      "y"
+     ],
+     [
+      "multiply",
+      3,
+      "z"
+     ]
+    ],
+    4
+   ],
+   [
+    "eq",
+    [
+     "add",
+     "x",
+     "y",
+     [
+      "power",
+      "z",
+      2
+     ]
+    ],
+    10
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  },
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        "x",
+        "y",
+        "z"
+       ],
+       2
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         "x",
+         2
+        ],
+        [
+         "multiply",
+         2,
+         "y"
+        ],
+        [
+         "multiply",
+         3,
+         "z"
+        ]
+       ],
+       4
+      ],
+      [
+       "eq",
+       [
+        "add",
+        "x",
+        "y",
+        [
+         "power",
+         "z",
+         2
+        ]
+       ],
+       10
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x + y + z = 2, x^2 + 2*y + 3*z = 4, x + y + z^2 = 10 for x, y, z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "Ask Sage",
+  "url": "https://ask.sagemath.org/question/82554/sage-cannot-solve-non-linear-polynomial-systems-symbolically/",
+  "license": "CC BY-SA 3.0",
+  "sha256": "8e1bd66b933d3e6555d52d1695135cd903fc03961638166f034d6c950ced5f30"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,202 @@
+{
+ "id": 161,
+ "name": "maple-solve-ode-3e1ac3",
+ "title": "derivative(y(x), x, 2)*x*abs(log(x)) - 2*derivative(y(x), x, 1) = 0",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The function y(x) with the given start values.",
+ "text": "solve derivative(y(x), x, 2)*x*abs(log(x)) - 2*derivative(y(x), x, 1) = 0 for y, y(0) = 0, y'(1/2) = 1",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      [
+       "derivative",
+       [
+        "call",
+        "y",
+        "x"
+       ],
+       "x",
+       2
+      ],
+      "x",
+      [
+       "abs",
+       [
+        "log",
+        "x"
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      2,
+      [
+       "derivative",
+       [
+        "call",
+        "y",
+        "x"
+       ],
+       "x",
+       1
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "functions": [
+   "y"
+  ],
+  "variable": "x",
+  "initial": [
+   [
+    "y",
+    0,
+    0,
+    0
+   ],
+   [
+    "y",
+    1,
+    [
+     "divide",
+     1,
+     2
+    ],
+    1
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         [
+          "derivative",
+          [
+           "call",
+           "y",
+           "x"
+          ],
+          "x",
+          2
+         ],
+         "x",
+         [
+          "abs",
+          [
+           "log",
+           "x"
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         2,
+         [
+          "derivative",
+          [
+           "call",
+           "y",
+           "x"
+          ],
+          "x",
+          1
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "functions": [
+      "y"
+     ],
+     "variable": "x",
+     "initial": [
+      [
+       "y",
+       0,
+       0,
+       0
+      ],
+      [
+       "y",
+       1,
+       [
+        "divide",
+        1,
+        2
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(x), x, 2)*x*abs(log(x)) - 2*derivative(y(x), x, 1) = 0 for y, y(0) = 0, y'(1/2) = 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "ode",
+  "constants": 0,
+  "linear": true
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the function into the equation."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/77698374",
+  "license": "CC BY-SA 4.0",
+  "sha256": "c1bda880c81308a10fa9005758561a2d6c3f31408652e977d83b119082ce5732"
+ },
+ "converted": "by program"
+}

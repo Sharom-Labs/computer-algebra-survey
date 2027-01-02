@@ -1,0 +1,126 @@
+{
+ "id": 122,
+ "name": "mathematica-limit-8198af",
+ "title": "Limit of sin(pi*sqrt(4*n^2 + n)) as n goes to oo",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of sin(pi*sqrt(4*n^2 + n)) for n -> oo",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "sin",
+   [
+    "multiply",
+    [
+     "const",
+     "pi"
+    ],
+    [
+     "sqrt",
+     [
+      "add",
+      [
+       "multiply",
+       4,
+       [
+        "power",
+        "n",
+        2
+       ]
+      ],
+      "n"
+     ]
+    ]
+   ]
+  ],
+  "variable": "n",
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "n": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "sin",
+      [
+       "multiply",
+       [
+        "const",
+        "pi"
+       ],
+       [
+        "sqrt",
+        [
+         "add",
+         [
+          "multiply",
+          4,
+          [
+           "power",
+           "n",
+           2
+          ]
+         ],
+         "n"
+        ]
+       ]
+      ]
+     ],
+     "variable": "n",
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of sin(pi*sqrt(4*n^2 + n)) for n -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/63912",
+  "license": "CC BY-SA 3.0",
+  "sha256": "27636148baefd9bfe3063f3fc72c4bf6bff6571be11d1f400781eec6ce347414"
+ },
+ "converted": "by program"
+}

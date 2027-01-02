@@ -1,0 +1,123 @@
+{
+ "id": 272,
+ "name": "maxima-differentiate-c89ce9",
+ "title": "Derivative of e^sqrt((x^2 + sin(x))*a)",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate e^sqrt((x^2 + sin(x))*a) by x",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "power",
+   [
+    "const",
+    "e"
+   ],
+   [
+    "sqrt",
+    [
+     "multiply",
+     [
+      "add",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "sin",
+       "x"
+      ]
+     ],
+     "a"
+    ]
+   ]
+  ],
+  "variable": "x",
+  "order": 2
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "power",
+      [
+       "const",
+       "e"
+      ],
+      [
+       "sqrt",
+       [
+        "multiply",
+        [
+         "add",
+         [
+          "power",
+          "x",
+          2
+         ],
+         [
+          "sin",
+          "x"
+         ]
+        ],
+        "a"
+       ]
+      ]
+     ],
+     "variable": "x",
+     "order": 2
+    }
+   ],
+   "text": [
+    "s1: differentiate e^sqrt((x^2 + sin(x))*a) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/61251819",
+  "license": "CC BY-SA 4.0",
+  "sha256": "9b65907c710d46899340e8fb0767167387b6cb767ca699fe9f34cf5412816089"
+ },
+ "converted": "by program"
+}

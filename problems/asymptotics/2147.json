@@ -1,0 +1,92 @@
+{
+ "id": 2147,
+ "name": "hyperbolic-tangent-far-out",
+ "title": "tanh(x) for large x, three terms",
+ "since": "2027.1",
+ "topic": "asymptotics",
+ "secondary_topics": [],
+ "subtopic": "elementary functions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "wanted": "Exponentially small corrections.",
+ "text": "asymptotic expansion of tanh(x) as x -> oo, first 3 terms",
+ "problem": {
+  "operation": "asymptotic_expansion",
+  "of": [
+   "tanh",
+   "x"
+  ],
+  "variable": "x",
+  "at": [
+   "const",
+   "oo"
+  ],
+  "terms": 3
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "asymptotic_expansion",
+     "of": [
+      "tanh",
+      "x"
+     ],
+     "variable": "x",
+     "at": [
+      "const",
+      "oo"
+     ],
+     "terms": 3
+    }
+   ],
+   "text": [
+    "s1: asymptotic expansion of tanh(x) as x -> oo, first 3 terms"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expansion",
+  "value": "1 - 2*exp(-2*x) + 2*exp(-4*x)",
+  "last": "exp(-4*x)",
+  "places": [
+   "5",
+   "10"
+  ]
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "tests": "An expansion whose scale is exp(-2x), where all powers of 1/x have the coefficient 0.",
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,109 @@
+{
+ "id": 2189,
+ "name": "taylor-polynomial-of-a-cosine-of-a-sum",
+ "title": "Taylor polynomial of cos(x + y) to total degree 4",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "Taylor polynomials",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A polynomial for a plot.",
+ "text": "Taylor polynomial of cos(x + y) in x, y at [0, 0], terms of total degree below 5",
+ "problem": {
+  "operation": "series_several",
+  "of": [
+   "cos",
+   [
+    "add",
+    "x",
+    "y"
+   ]
+  ],
+  "variables": [
+   "list",
+   "x",
+   "y"
+  ],
+  "at": [
+   "list",
+   0,
+   0
+  ],
+  "order": 5
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "series_several",
+     "of": [
+      "cos",
+      [
+       "add",
+       "x",
+       "y"
+      ]
+     ],
+     "variables": [
+      "list",
+      "x",
+      "y"
+     ],
+     "at": [
+      "list",
+      0,
+      0
+     ],
+     "order": 5
+    }
+   ],
+   "text": [
+    "s1: Taylor polynomial of cos(x + y) in x, y at [0, 0], terms of total degree below 5"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1 - (x + y)^2/2 + (x + y)^4/24"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/146065",
+  "license": "CC BY-SA 3.0",
+  "sha256": "b44286e05234e5a471eacbd5feff91f44aa30467951df33a3000957557e649e6"
+ },
+ "converted": "by hand"
+}

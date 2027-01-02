@@ -1,0 +1,136 @@
+{
+ "id": 2039,
+ "name": "logarithm-of-a-sum-of-exponentials",
+ "title": "log(exp(a x) + exp(b x))/x",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limits with letters",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "wanted": "The larger of two rates.",
+ "text": "limit of log(exp(a*x) + exp(b*x))/x as x -> oo",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "divide",
+   [
+    "log",
+    [
+     "add",
+     [
+      "exp",
+      [
+       "multiply",
+       "a",
+       "x"
+      ]
+     ],
+     [
+      "exp",
+      [
+       "multiply",
+       "b",
+       "x"
+      ]
+     ]
+    ]
+   ],
+   "x"
+  ],
+  "variable": "x",
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "a": {
+   "domain": "real"
+  },
+  "b": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "divide",
+      [
+       "log",
+       [
+        "add",
+        [
+         "exp",
+         [
+          "multiply",
+          "a",
+          "x"
+         ]
+        ],
+        [
+         "exp",
+         [
+          "multiply",
+          "b",
+          "x"
+         ]
+        ]
+       ]
+      ],
+      "x"
+     ],
+     "variable": "x",
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of log(exp(a*x) + exp(b*x))/x as x -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "max(a, b)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The larger exponential decides; the other one only adds a bounded logarithm."
+ },
+ "tests": "Whether the answer covers both orders of two letters.",
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,80 @@
+{
+ "id": 136,
+ "name": "maxima-series-b3294e",
+ "title": "Series of erf(x)",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [
+  "derivatives-and-series"
+ ],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The terms of the series up to the given order.",
+ "text": "series of erf(x) in x at 0, below order 4",
+ "problem": {
+  "operation": "series",
+  "of": [
+   "erf",
+   "x"
+  ],
+  "variable": "x",
+  "at": 0,
+  "order": 4
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "series",
+     "of": [
+      "erf",
+      "x"
+     ],
+     "variable": "x",
+     "at": 0,
+     "order": 4
+    }
+   ],
+   "text": [
+    "s1: series of erf(x) in x at 0, below order 4"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/29830712",
+  "license": "CC BY-SA 3.0",
+  "sha256": "760cdf7469ed9f1f385f9d9b1a56c703ccaed130b2e415631b7664e34507420a"
+ },
+ "converted": "by program"
+}
