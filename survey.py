@@ -352,7 +352,7 @@ def run(args):
             if v["summary"] not in ("right", "as asked", "not offered", "not supported yet"):
                 raw, v = other_styles(args, home, python, info, p, w, job, raw, v, log, series)
             v = judged(args.system, p, w, raw)
-            rows[key] = {"id": key[0], "number": number(p), "way": key[1], **v, "answer": shown(raw), "date": datetime.date.today().isoformat(), "job": job_hash(job), "adapter": adapter, "raw": raw}
+            rows[key] = shortened({"id": key[0], "number": number(p), "way": key[1], **v, "answer": shown(raw), "date": datetime.date.today().isoformat(), "job": job_hash(job), "adapter": adapter, "raw": raw})
             print(line(p, w, rows[key]), flush=True)
             write(folder_of_run, head, [r for k, r in rows.items() if topics[k[0]] == p["topic"]], topics, [p["topic"]])
 
@@ -365,7 +365,7 @@ def confirmations(system):
 def judging(*more):
     """A hash over the code that judges an answer."""
     from remembered import code_hash
-    return code_hash(*(ROOT / "checker").rglob("*.py"), *more, extra="".join(map(inspect.getsource, (judged, job_for, job_hash, shown, processor_seconds))) + json.dumps([SURVEY["processor_seconds"], SURVEY["converted_by_program_from"]]))
+    return code_hash(*(ROOT / "checker").rglob("*.py"), *more, extra="".join(map(inspect.getsource, (judged, judged_row, shortened, job_for, job_hash, shown, processor_seconds))) + json.dumps([SURVEY["processor_seconds"], SURVEY["converted_by_program_from"]]))
 
 
 def judged(system, p, w, raw):
@@ -377,6 +377,29 @@ def judged(system, p, w, raw):
             why = found["notes"].get("correct_why", "")
             found.update(summary="not confirmed yet", correct="undecided", notes={**found["notes"], "correct_why": f"not confirmed by hand yet: {why}"})
     return found
+
+
+LONGEST = 100_000  # characters of a stored answer
+
+
+def shortened(row):
+    """The row as it is stored: of a very long answer only its beginning, its length, and its hash, with the verdict that it had as a whole."""
+    text = json.dumps(row["raw"], ensure_ascii=False)
+    if len(text) <= LONGEST:
+        return row
+    steps = [{"name": s["name"], "kind": "shortened", **({"call": s["call"][:1500]} if "call" in s else {})} for s in row["raw"]["steps"]]
+    answer = {"beginning": row["answer"][:1000], "characters": len(text), "sha256": hashlib.sha256(text.encode()).hexdigest()}
+    return {**row, "answer": row["answer"][:1000], "raw": {"steps": steps, "shortened": answer}}
+
+
+def judged_row(system, p, w, r):
+    """A stored answer under the present checker. A shortened one keeps its verdict, and only what was repeated by hand since then changes it."""
+    if "shortened" not in r["raw"]:
+        return shortened({**r, **judged(system, p, w, r["raw"]), "answer": shown(r["raw"]), "number": number(p)})
+    r = {**r, "number": number(p)}
+    if r["summary"] == "not confirmed yet" and f"{p['id']} {w['name']}" in confirmations(system):
+        r.update(summary="wrong", correct="no", notes={**r["notes"], "correct_why": r["notes"]["correct_why"].removeprefix("not confirmed by hand yet: ")})
+    return r
 
 
 def other_styles(args, home, python, info, p, w, job, raw, v, log, series=None):
@@ -406,7 +429,7 @@ def judge_some(task):
     """[(key before, row), ...]: some stored answers under the present checker."""
     import extend  # noqa: F401  (more kinds of checks)
     system, some = task
-    return [(k, {**r, **judged(system, p, w, r["raw"]), "answer": shown(r["raw"]), "number": number(p)}) for k, p, w, r in some]
+    return [(k, judged_row(system, p, w, r)) for k, p, w, r in some]
 
 
 def judge_again(jobs, all_of_them, only):

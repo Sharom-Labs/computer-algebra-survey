@@ -1,0 +1,15 @@
+{
+ "survey": "Computer Algebra Survey",
+ "edition": "2027.1-draft",
+ "edition_hash": "6c8c9210f428c2ce3eaf2c88f8d6eee5fdeafcaf9ed534d0fc4403217c2f87f0",
+ "trial": true,
+ "system": "maxima",
+ "name": "Maxima",
+ "version": "5.50.0",
+ "build": "release, on SBCL 2.6.10",
+ "machine": "Darwin arm64",
+ "limits": {
+  "processor_seconds": 60,
+  "megabytes": 3500
+ }
+}

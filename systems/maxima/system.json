@@ -1,0 +1,11 @@
+{
+  "name": "Maxima",
+  "version": "5.50.0",
+  "url": "https://maxima.sourceforge.io",
+  "build": "release, on SBCL 2.6.10",
+  "install": null,
+  "program": ["maxima"],
+  "made_by_us": false,
+  "styles": ["plain", "other"],
+  "how": "Install Maxima 5.50.0 from https://maxima.sourceforge.io. If it isn't found as maxima, give it: python3 survey.py run maxima --program PATH"
+}

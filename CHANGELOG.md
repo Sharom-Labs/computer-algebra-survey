@@ -5,6 +5,7 @@
 Not frozen; anything may still change.
 
 - A problem of code generation counts as right only if the code is right in every language that the system offers. Before, only the code in C counted.
+- Of an answer with more than 100,000 characters, only the beginning, the length, and the hash are stored, with its verdict.
 - The pages load the problems of a topic when it is opened, find a problem by its number, and show the problems drawn at random and those picked by hand apart.
 - Problems from 10000 on are converted by programs, drawn at random, and have a limit of 20 seconds of processor time.
 - `check` and `judge` work in parallel, on what changed since it last passed. `check --all` repeats everything.
@@ -24,7 +25,8 @@ Not frozen; anything may still change.
 - Two corrections to the checker, both in favor of a system: a case that a system leaves unsolved was read as "no solution", and a condition on very small numbers, such as a coefficient of 10^-14 that isn't 0, was taken for one on 0.
 - Both pages let a reader choose which systems their tables show. The choice is part of the address.
 - "No solution" counts as right where the problem has none for general values of its parameters (eight random problems say so now).
-- SymPy 1.14.0 has now run every problem, and its wrong answers were repeated by hand.
+- The checker takes any right continued fraction, not only one form, takes terms smaller than every power in an expansion, and allows for the rounding of large numbers in solutions of records with a tolerance. A compiled function that stops with an error at some points, and is right at the others, is right in part; before, it was wrong.
+- SymPy 1.14.0, Maxima 5.50.0, and FriCAS 1.4.0 have now run every problem, and their wrong answers were repeated by hand.
 - A solution that is right only where an equation without any unknown holds, and doesn't say so, is a dropped condition. If that equation can never hold, the answer is wrong.
 - Mathematica has now run every problem, also those of calculus and probability, and those about several cores.
 - Mathematica has now run the 238 problems drawn at random.

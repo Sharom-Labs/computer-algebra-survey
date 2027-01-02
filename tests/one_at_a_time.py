@@ -80,7 +80,10 @@ def spoil_value(problem, a):
                 if truths:
                     row[truths[-1]] = ["not", row[truths[-1]]]
                 else:
-                    row[name] = bump(row[name], steep)
+                    if "tolerance" in problem["check"]:  # 1/1000 of it, since 1/1000 is less than the rounding of a large number
+                        row[name] = ["add", ["multiply", row[name], ["divide", 1001, 1000]], ["divide", 1, 997]]
+                    else:
+                        row[name] = bump(row[name], steep)
     else:
         return None
     return a
@@ -155,6 +158,9 @@ def faults_of_answer(folder, system, p, way, r):
     where = f"{folder}: {r['id']} [{r['way']}]"
     if r["job"] != job_hash(job_for(p, way)):
         faults.append(f"{where}: the problem changed since the run")
+    if "shortened" in r["raw"]:  # it was judged as a whole, and can't be again
+        tried["a shortened answer, not judged again"] += 1
+        return faults, tried
     new = judged(system, p, way, r["raw"])
     faults += [f"{where}: {k} is stored as {r[k]}, but is now {v}" for k, v in new.items() if r[k] != v]
     if "none" in p["check"]:  # an answer for a special case can't be tested at ordinary points

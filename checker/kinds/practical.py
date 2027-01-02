@@ -176,8 +176,10 @@ def rounding(verdict, why, got, check, p_index):
 
 
 def judge_values(tree, names, points, groups, check):
-    """right, rounded, or wrong, and the notes."""
-    worst, notes, strict = "right", [], check.get("strict", False)
+    """right, rounded, or wrong, the notes, and where the function stops with an error. An error is no wrong number, so that only the
+    other points decide; but if no point gives a number, the function is wrong."""
+    worst, notes, strict, stops = "right", [], check.get("strict", False), []
+    numbers = any(not str(x).startswith("error") for _, values in groups for x in values)
     for p_index, p in enumerate(points):
         try:
             want, grown = truth(tree, names, p)
@@ -185,10 +187,12 @@ def judge_values(tree, names, points, groups, check):
             want, grown = None, 0
         for name, values in groups:
             verdict, why = judge_value(str(values[p_index]), want, 0 if strict else grown)
-            if verdict != "right":
+            if verdict != "right" and numbers and str(values[p_index]).startswith("error"):
+                stops.append(f"{name}at {', '.join(f'{n} = {c}' for n, c in zip(names, p)) or 'the only point'}: {why}")
+            elif verdict != "right":
                 notes.append(f"{verdict} {name}at {', '.join(f'{n} = {c}' for n, c in zip(names, p)) or 'the only point'}: {why}")
                 worst = "rounded" if worst != "wrong" and rounding(verdict, why, str(values[p_index]), check, p_index) else "wrong"
-    return worst, notes
+    return worst, notes, stops
 
 
 def _points(problem, check, goal, answer, points):
@@ -205,7 +209,8 @@ def _points(problem, check, goal, answer, points):
         groups.append(("in an array ", answer["array"]))
     if all(str(v).startswith("error") for v in answer["scalar"]) and (name := not_there(str(answer["scalar"][0]))):
         return found("no", left_standing=name)
-    worst, notes = judge_values(goal["of"], goal["variables"], goal["points"], groups, check)
+    worst, notes, stops = judge_values(goal["of"], goal["variables"], goal["points"], groups, check)
+    missing = "; ".join(filter(None, [missing, *stops]))
     return _verdict(worst, notes, "some missing" if missing else "every result", complete_why=missing)
 
 
@@ -226,8 +231,8 @@ def _code(problem, check, goal, answer, points):
         return found("no", correct_why=f"doesn't compile: {ran['message'][:200]}")
     if len(ran["values"]) != len(goal["points"]):
         return found("no", correct_why=f"the program stopped: {ran['message'][:200]}")
-    worst, notes = judge_values(goal["of"], goal["variables"], goal["points"], [("", ran["values"])], check)
-    return _verdict(worst, notes, "every result")
+    worst, notes, stops = judge_values(goal["of"], goal["variables"], goal["points"], [("", ran["values"])], check)
+    return _verdict(worst, notes, "some missing" if stops else "every result", complete_why="; ".join(stops))
 
 
 # ---------------------------------------------------------------- the data behind a plot

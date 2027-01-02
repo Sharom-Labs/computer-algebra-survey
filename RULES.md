@@ -133,6 +133,16 @@ steps, and units. Each has one question and a fixed list of answers, with a rule
 whose rule is met applies, for every system. An answer rests on the documentation and on our problems of the topic, which run and are
 judged like all others, and aren't counted in the subtotal. Speed stays open until all systems are timed on a machine that does nothing else.
 
+### Numbers from compiled functions
+
+A compiled function that stops with an error at some of the points, and is right at the others, is right in part: an error is no wrong
+number. If no point gives a number, it is wrong.
+
+### Very long answers
+
+An answer that takes more than 100,000 characters is judged as a whole when the system gives it, and then stored shortened: its beginning,
+its length, and its SHA-256 hash, with the verdict. If the checker changes in a way that matters to it, the system has to run again.
+
 ### Code in several languages
 
 A problem of code generation asks for C, Fortran, Rust, and JavaScript. These are four questions, not four ways of asking one, so a good

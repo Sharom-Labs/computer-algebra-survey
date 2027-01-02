@@ -5,6 +5,7 @@ import ast
 from pathlib import Path
 
 ONE_ENTRY = {"systems/mathematica/areas": ("HEADS", "WRITE", "READ"), "systems/shared/areas": ("HEADS", "READ"), "systems/verin/areas": ("HEADS", "READ"),
+             "systems/maxima/areas": ("HEADS", "WRITE", "READ"), "systems/fricas/areas": ("HEADS", "WRITE", "READ"),
              "checker/kinds": ("HEADS", "METHODS")}
 
 

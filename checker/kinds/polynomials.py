@@ -146,6 +146,22 @@ def _partial_fractions(problem, check, goal, answer, points):
     return r
 
 
+def _continued_fraction(problem, check, goal, answer, points):
+    """a0 + 1/(a1 + 1/(a2 + ...)) is the function again, and every part is a polynomial. There is more than one such fraction."""
+    v, x = answer["value"], goal["variable"]
+    if not isinstance(v, list) or v[0] != "list" or len(v) < 3:
+        return found("no", correct_why="not a list of at least two parts")
+    try:
+        for part in v[1:]:
+            polynomial(part, [x])
+    except Unknown:
+        return found("no", correct_why="a part is no polynomial")
+    whole = v[-1]
+    for part in v[-2:0:-1]:
+        whole = ["add", part, ["divide", 1, whole]]
+    return compare([(point_text(p, p), lambda p=p: value(whole, p), lambda p=p: value(goal["of"], p)) for p in points], [], mp.mpf(10) ** -12, True)
+
+
 def _ideal(problem, check, goal, answer, points):
     """A lexicographic Gröbner basis of the same ideal: both sets reduce each other to 0, and so do all S-polynomials of the answer."""
     names = goal["unknowns"][1:]
@@ -187,4 +203,4 @@ def _ideal(problem, check, goal, answer, points):
     return found("yes", "every result", "none needed")
 
 
-METHODS = {"factored": _factored, "proportional": _proportional, "partial_fractions": _partial_fractions, "ideal": _ideal}
+METHODS = {"factored": _factored, "proportional": _proportional, "partial_fractions": _partial_fractions, "continued_fraction": _continued_fraction, "ideal": _ideal}

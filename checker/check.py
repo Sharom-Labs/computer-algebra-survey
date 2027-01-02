@@ -549,7 +549,7 @@ def solutions(problem, check, goal, answer, points, tolerance):
                     return f"{text[:120]} makes the equation undefined{where}: {error}", "", False
                 # relative to the size of the terms, because numbers such as exp(x) can be large
                 close = same(left, right, max(tolerance, mp.mpf(10) ** -12) * 100)
-                if not close and (mp.isinf(left) or mp.isinf(right) or abs(left - right) > 1e-25 * max(terms(x, {**env, **s}) for x in eq[1:])):
+                if not close and (mp.isinf(left) or mp.isinf(right) or abs(left - right) > (1e-12 if "tolerance" in check else 1e-25) * max(terms(x, {**env, **s}) for x in eq[1:])):
                     return f"{text[:120]} is not a solution{where}", "", False
             for u in unknowns:
                 d, x = problem["symbols"].get(u, {}), s[u]

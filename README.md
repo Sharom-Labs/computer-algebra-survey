@@ -28,6 +28,8 @@ python3 survey.py check                  # checks the records, the checker, and 
 | Mathematica 15.0.0 | `run mathematica`, with your own Mathematica or Wolfram Engine | yes |
 | Verin, commit b5702186f | `run verin --python PATH`, with a package you built | yes, from a debug build |
 | SymPy 1.14.0 | `run sympy` | yes |
+| Maxima 5.50.0 | `run maxima` | yes |
+| FriCAS 1.4.0 | `run fricas` | yes |
 
 ## What is where
 

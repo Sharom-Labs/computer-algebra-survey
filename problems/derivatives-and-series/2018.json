@@ -103,8 +103,9 @@
  ],
  "approach": null,
  "check": {
-  "method": "equals",
-  "value": "1 - k*x"
+  "method": "expansion",
+  "value": "1 - k*x",
+  "last": "k*x"
  },
  "reference": {
   "kind": "derived",

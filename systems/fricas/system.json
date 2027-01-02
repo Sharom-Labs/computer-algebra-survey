@@ -1,0 +1,11 @@
+{
+  "name": "FriCAS",
+  "version": "1.4.0",
+  "url": "https://fricas.github.io",
+  "build": "release, on SBCL 2.6.10",
+  "install": null,
+  "program": ["fricas"],
+  "made_by_us": false,
+  "styles": ["other"],
+  "how": "Install FriCAS 1.4.0 from https://fricas.github.io. If it isn't found as fricas, give it: python3 survey.py run fricas --program PATH"
+}

@@ -16,7 +16,7 @@ GROUPS = {"right": "right", "wrong": "wrong", **dict.fromkeys(("as asked", "lose
 GAP, UNCONFIRMED = "not supported yet", "not confirmed yet"  # by the survey: neither right nor wrong
 OPEN = [("wait", "not run yet"), ("gap", GAP), ("check", "perhaps wrong")]  # ours, not the system's: the part of the bar for what is unknown
 SHORT = {"wait": "not run", "gap": "unsupported", "check": "perhaps wrong"}
-SHOWN = ("mathematica", "sympy", "bela", "verin")  # the systems that both pages show at first; a reader can choose others
+SHOWN = ("mathematica", "sympy", "bela", "verin", "maxima", "fricas")  # the systems that both pages show at first; a reader can choose others
 SETS = [("all", "all"), ("random", "drawn at random"), ("chosen", "picked by hand")]  # only the second can say something about success rates
 STATES = {"done": "Done", "now": "In work", "next": "Later"}
 FIELDS = [("are correct", lambda r: r["correct"] == "yes"), ("are not correct", lambda r: r["correct"] == "no"), ("are not correct, and come without any warning or condition", lambda r: r["correct"] == "no" and not r["claims"] and compiles(r)),

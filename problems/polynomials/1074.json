@@ -11,7 +11,7 @@
  "origin": "real-world",
  "origin_kind": "question",
  "drawn": "chosen",
- "wanted": "The parts 1, 2s, 3, 4s.",
+ "wanted": "Parts that give the function when they are put together, such as 1, 2s, 3, 4s.",
  "text": "continued fraction (1 + 18*s + 24*s^2)/(6*s + 24*s^2), variable s",
  "problem": {
   "operation": "continued_fraction",
@@ -125,7 +125,7 @@
  ],
  "approach": null,
  "check": {
-  "method": "matrix",
+  "method": "continued_fraction",
   "value": "[1, 2*s, 3, 4*s]"
  },
  "reference": {
