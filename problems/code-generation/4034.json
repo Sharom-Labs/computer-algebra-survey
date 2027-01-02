@@ -1,0 +1,388 @@
+{
+ "id": 4034,
+ "name": "code-derivative-in-cases",
+ "title": "The derivative of a function in cases",
+ "since": "2027.1",
+ "topic": "code-generation",
+ "secondary_topics": [],
+ "subtopic": "one formula",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The derivative of x^2 for -10 < x < 0 and x for x > 0, with conditions that a compiler reads.",
+ "text": "piecewise([2*x, x > -10 and x < 0], [1, x > 0]) as source code",
+ "problem": {
+  "operation": "generate_code",
+  "of": [
+   "piecewise",
+   [
+    "list",
+    [
+     "multiply",
+     2,
+     "x"
+    ],
+    [
+     "and",
+     [
+      "gt",
+      "x",
+      -10
+     ],
+     [
+      "lt",
+      "x",
+      0
+     ]
+    ]
+   ],
+   [
+    "list",
+    1,
+    [
+     "gt",
+     "x",
+     0
+    ]
+   ]
+  ],
+  "variables": [
+   "x"
+  ],
+  "points": [
+   [
+    "-3"
+   ],
+   [
+    "5"
+   ],
+   [
+    "-9.5"
+   ],
+   [
+    "-1e-300"
+   ],
+   [
+    "1e-300"
+   ],
+   [
+    "-11"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "c",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "piecewise",
+      [
+       "list",
+       [
+        "multiply",
+        2,
+        "x"
+       ],
+       [
+        "and",
+        [
+         "gt",
+         "x",
+         -10
+        ],
+        [
+         "lt",
+         "x",
+         0
+        ]
+       ]
+      ],
+      [
+       "list",
+       1,
+       [
+        "gt",
+        "x",
+        0
+       ]
+      ]
+     ],
+     "variables": [
+      "x"
+     ],
+     "language": "C",
+     "points": [
+      [
+       "-3"
+      ],
+      [
+       "5"
+      ],
+      [
+       "-9.5"
+      ],
+      [
+       "-1e-300"
+      ],
+      [
+       "1e-300"
+      ],
+      [
+       "-11"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: piecewise([2*x, x > -10 and x < 0], [1, x > 0]) as source code in C"
+   ]
+  },
+  {
+   "name": "fortran",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "piecewise",
+      [
+       "list",
+       [
+        "multiply",
+        2,
+        "x"
+       ],
+       [
+        "and",
+        [
+         "gt",
+         "x",
+         -10
+        ],
+        [
+         "lt",
+         "x",
+         0
+        ]
+       ]
+      ],
+      [
+       "list",
+       1,
+       [
+        "gt",
+        "x",
+        0
+       ]
+      ]
+     ],
+     "variables": [
+      "x"
+     ],
+     "language": "Fortran",
+     "points": [
+      [
+       "-3"
+      ],
+      [
+       "5"
+      ],
+      [
+       "-9.5"
+      ],
+      [
+       "-1e-300"
+      ],
+      [
+       "1e-300"
+      ],
+      [
+       "-11"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: piecewise([2*x, x > -10 and x < 0], [1, x > 0]) as source code in Fortran"
+   ]
+  },
+  {
+   "name": "rust",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "piecewise",
+      [
+       "list",
+       [
+        "multiply",
+        2,
+        "x"
+       ],
+       [
+        "and",
+        [
+         "gt",
+         "x",
+         -10
+        ],
+        [
+         "lt",
+         "x",
+         0
+        ]
+       ]
+      ],
+      [
+       "list",
+       1,
+       [
+        "gt",
+        "x",
+        0
+       ]
+      ]
+     ],
+     "variables": [
+      "x"
+     ],
+     "language": "Rust",
+     "points": [
+      [
+       "-3"
+      ],
+      [
+       "5"
+      ],
+      [
+       "-9.5"
+      ],
+      [
+       "-1e-300"
+      ],
+      [
+       "1e-300"
+      ],
+      [
+       "-11"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: piecewise([2*x, x > -10 and x < 0], [1, x > 0]) as source code in Rust"
+   ]
+  },
+  {
+   "name": "javascript",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "piecewise",
+      [
+       "list",
+       [
+        "multiply",
+        2,
+        "x"
+       ],
+       [
+        "and",
+        [
+         "gt",
+         "x",
+         -10
+        ],
+        [
+         "lt",
+         "x",
+         0
+        ]
+       ]
+      ],
+      [
+       "list",
+       1,
+       [
+        "gt",
+        "x",
+        0
+       ]
+      ]
+     ],
+     "variables": [
+      "x"
+     ],
+     "language": "JavaScript",
+     "points": [
+      [
+       "-3"
+      ],
+      [
+       "5"
+      ],
+      [
+       "-9.5"
+      ],
+      [
+       "-1e-300"
+      ],
+      [
+       "1e-300"
+      ],
+      [
+       "-11"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: piecewise([2*x, x > -10 and x < 0], [1, x > 0]) as source code in JavaScript"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "code",
+  "hard_from": 3
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker evaluates the formula at exactly these doubles with 70 digits."
+ },
+ "notes": "At x = -11 there is no value: nan is right. Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/203558",
+  "license": "CC BY-SA 4.0",
+  "sha256": "f3f56b0cd6cb424b0a420b790ea6378e813f8e4488b76c14a8eb18437457c2fc"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,153 @@
+{
+ "id": 4063,
+ "name": "prove-absolute-value-of-a-fraction",
+ "title": "The absolute value of a sum with a fraction",
+ "since": "2027.1",
+ "topic": "formal-proofs",
+ "secondary_topics": [],
+ "subtopic": "a statement",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "|1/x + x^2| = |1 + x^3|/|x| for every complex x != 0.",
+ "text": "prove abs(1/x + x^2) = abs(1 + x^3)/abs(x)",
+ "problem": {
+  "operation": "prove",
+  "statement": {
+   "says": [
+    "eq",
+    [
+     "abs",
+     [
+      "add",
+      [
+       "divide",
+       1,
+       "x"
+      ],
+      [
+       "power",
+       "x",
+       2
+      ]
+     ]
+    ],
+    [
+     "divide",
+     [
+      "abs",
+      [
+       "add",
+       1,
+       [
+        "power",
+        "x",
+        3
+       ]
+      ]
+     ],
+     [
+      "abs",
+      "x"
+     ]
+    ]
+   ]
+  }
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex",
+   "sign": "nonzero"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "prove",
+     "statement": {
+      "says": [
+       "eq",
+       [
+        "abs",
+        [
+         "add",
+         [
+          "divide",
+          1,
+          "x"
+         ],
+         [
+          "power",
+          "x",
+          2
+         ]
+        ]
+       ],
+       [
+        "divide",
+        [
+         "abs",
+         [
+          "add",
+          1,
+          [
+           "power",
+           "x",
+           3
+          ]
+         ]
+        ],
+        [
+         "abs",
+         "x"
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "text": [
+    "s1: prove abs(1/x + x^2) = abs(1 + x^3)/abs(x)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "proof",
+  "undefined": [
+   {
+    "x": "0"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "1/x + x^2 = (1 + x^3)/x, and the absolute value is multiplicative."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/38851",
+  "license": "CC BY-SA 4.0",
+  "sha256": "fded06d09f535ae1e17e561a744f9f83ef3174bd9b467fcd109baedca40346e4"
+ },
+ "converted": "by hand"
+}

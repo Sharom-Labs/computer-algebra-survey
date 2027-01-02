@@ -1,0 +1,107 @@
+{
+ "id": 4052,
+ "name": "plot-fast-oscillation",
+ "title": "A hundred periods",
+ "since": "2027.1",
+ "topic": "plotting",
+ "secondary_topics": [],
+ "subtopic": "one curve",
+ "difficulties": [
+  "trap",
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "sin(100 x) from 0 to 2 pi; too few points show a slow wave that isn't there.",
+ "text": "plot sin(100*x) for x from 0 to 2*pi",
+ "problem": {
+  "operation": "plot",
+  "of": [
+   "sin",
+   [
+    "multiply",
+    100,
+    "x"
+   ]
+  ],
+  "variable": "x",
+  "from": 0,
+  "to": [
+   "multiply",
+   2,
+   [
+    "const",
+    "pi"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "plot",
+     "of": [
+      "sin",
+      [
+       "multiply",
+       100,
+       "x"
+      ]
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: plot sin(100*x) for x from 0 to 2*pi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "plot",
+  "window": [
+   -1.2,
+   1.2
+  ]
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker compares the drawn data with the function itself; poles and jumps were found by hand."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": null,
+  "site": "Standard example of sampling below the Nyquist rate",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

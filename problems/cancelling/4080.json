@@ -1,0 +1,257 @@
+{
+ "id": 4080,
+ "name": "stop-antiderivative",
+ "title": "An antiderivative that takes long",
+ "since": "2027.1",
+ "topic": "cancelling",
+ "secondary_topics": [],
+ "subtopic": "interrupt",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "Stop an integral that doesn't come back; the prompt must return.",
+ "text": "stop a long integrate, then integrate x^3/(x^4 + 1)",
+ "problem": {
+  "operation": "interrupt",
+  "long": {
+   "operation": "integrate",
+   "of": [
+    "multiply",
+    [
+     "divide",
+     [
+      "multiply",
+      [
+       "add",
+       [
+        "power",
+        "x",
+        3
+       ],
+       1
+      ],
+      [
+       "sin",
+       [
+        "power",
+        "x",
+        "n"
+       ]
+      ],
+      [
+       "exp",
+       [
+        "sqrt",
+        "x"
+       ]
+      ]
+     ],
+     [
+      "add",
+      [
+       "power",
+       "x",
+       4
+      ],
+      [
+       "multiply",
+       4,
+       "x"
+      ],
+      1
+     ]
+    ],
+    [
+     "log",
+     [
+      "add",
+      "x",
+      "n"
+     ]
+    ]
+   ],
+   "variable": "x",
+   "from": 0,
+   "to": 1
+  },
+  "sizes": [
+   2,
+   3,
+   5
+  ],
+  "then": [
+   {
+    "operation": "integrate",
+    "of": [
+     "divide",
+     [
+      "power",
+      "x",
+      3
+     ],
+     [
+      "add",
+      [
+       "power",
+       "x",
+       4
+      ],
+      1
+     ]
+    ],
+    "variable": "x",
+    "from": 0,
+    "to": 1
+   }
+  ],
+  "before": [],
+  "interrupts": 1
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "interrupt",
+     "long": {
+      "operation": "integrate",
+      "of": [
+       "multiply",
+       [
+        "divide",
+        [
+         "multiply",
+         [
+          "add",
+          [
+           "power",
+           "x",
+           3
+          ],
+          1
+         ],
+         [
+          "sin",
+          [
+           "power",
+           "x",
+           "n"
+          ]
+         ],
+         [
+          "exp",
+          [
+           "sqrt",
+           "x"
+          ]
+         ]
+        ],
+        [
+         "add",
+         [
+          "power",
+          "x",
+          4
+         ],
+         [
+          "multiply",
+          4,
+          "x"
+         ],
+         1
+        ]
+       ],
+       [
+        "log",
+        [
+         "add",
+         "x",
+         "n"
+        ]
+       ]
+      ],
+      "variable": "x",
+      "from": 0,
+      "to": 1
+     },
+     "sizes": [
+      2,
+      3,
+      5
+     ],
+     "then": [
+      {
+       "operation": "integrate",
+       "of": [
+        "divide",
+        [
+         "power",
+         "x",
+         3
+        ],
+        [
+         "add",
+         [
+          "power",
+          "x",
+          4
+         ],
+         1
+        ]
+       ],
+       "variable": "x",
+       "from": 0,
+       "to": 1
+      }
+     ],
+     "before": [],
+     "interrupts": 1
+    }
+   ],
+   "text": [
+    "s1: stop a long integrate, then integrate x^3/(x^4 + 1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "interrupt",
+  "then": [
+   {
+    "method": "equals",
+    "value": "log(2)/4"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The questions afterwards are easy, and their answers were worked out by hand; the long calculation needs no answer."
+ },
+ "notes": "The author's integral has a short answer; the added factors make it long for every system. Level: ordinary.",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://github.com/Observatorio-de-Matematica/Maxima-References/blob/37a92d63e621a4cd189b67ac1161030055d0a250/mailing_list_2000-2016/2007.txt",
+  "license": null,
+  "sha256": "45237b58591119ffbe01dec04743b33473a1bb93c7481ffd4b0fb87d6b0d06b4"
+ },
+ "converted": "by hand"
+}

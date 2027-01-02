@@ -1,0 +1,123 @@
+{
+ "id": 4008,
+ "name": "integral-of-very-high-powers",
+ "title": "A definite integral far below the smallest double",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "one number",
+ "difficulties": [
+  "trap",
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The integral of x^2000 (1-x)^4000 from 0 to 1, where fixed precision gives 0.",
+ "text": "integral(x^2000*(1 - x)^4000, x, 0, 1) to 10, 30 digits",
+ "problem": {
+  "operation": "evaluate",
+  "of": [
+   "integral",
+   [
+    "multiply",
+    [
+     "power",
+     "x",
+     2000
+    ],
+    [
+     "power",
+     [
+      "subtract",
+      1,
+      "x"
+     ],
+     4000
+    ]
+   ],
+   "x",
+   0,
+   1
+  ],
+  "digits": [
+   10,
+   30
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "evaluate",
+     "of": [
+      "integral",
+      [
+       "multiply",
+       [
+        "power",
+        "x",
+        2000
+       ],
+       [
+        "power",
+        [
+         "subtract",
+         1,
+         "x"
+        ],
+        4000
+       ]
+      ],
+      "x",
+      0,
+      1
+     ],
+     "digits": [
+      10,
+      30
+     ]
+    }
+   ],
+   "text": [
+    "s1: integral(x^2000*(1 - x)^4000, x, 0, 1) to 10, 30 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": "factorial(2000)*factorial(4000)/factorial(6001)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The beta integral m! n!/(m + n + 1)!."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": "MATLAB Symbolic Math Toolbox",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/23521929",
+  "license": "CC BY-SA 3.0",
+  "sha256": "3316b0a781c18bbda933939d7f5ebe0edb50b07971d8bc0e637c1d3e4494a3f8"
+ },
+ "converted": "by hand"
+}

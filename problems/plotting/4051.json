@@ -1,0 +1,96 @@
+{
+ "id": 4051,
+ "name": "plot-cosecant",
+ "title": "A pole at zero",
+ "since": "2027.1",
+ "topic": "plotting",
+ "secondary_topics": [],
+ "subtopic": "one curve",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "1/sin(x) from -1 to 1; the pole at 0 is no error.",
+ "text": "plot 1/sin(x) for x from -1 to 1",
+ "problem": {
+  "operation": "plot",
+  "of": [
+   "divide",
+   1,
+   [
+    "sin",
+    "x"
+   ]
+  ],
+  "variable": "x",
+  "from": -1,
+  "to": 1
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "plot",
+     "of": [
+      "divide",
+      1,
+      [
+       "sin",
+       "x"
+      ]
+     ],
+     "variable": "x",
+     "from": -1,
+     "to": 1
+    }
+   ],
+   "text": [
+    "s1: plot 1/sin(x) for x from -1 to 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "plot",
+  "window": [
+   -20,
+   20
+  ],
+  "poles": [
+   "0"
+  ]
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker compares the drawn data with the function itself; poles and jumps were found by hand."
+ },
+ "notes": "We chose the window. Level: easy.",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://github.com/Observatorio-de-Matematica/Maxima-References/blob/37a92d63e621a4cd189b67ac1161030055d0a250/mailing_list_2000-2016/2012.txt",
+  "license": null,
+  "sha256": "2268ccabf040757ba242a946ad9b5220f935f6e78ab128f77847718e69a77683"
+ },
+ "converted": "by hand"
+}

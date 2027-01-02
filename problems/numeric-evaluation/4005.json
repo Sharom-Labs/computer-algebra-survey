@@ -1,0 +1,106 @@
+{
+ "id": 4005,
+ "name": "floor-of-log2-of-one-half",
+ "title": "Floor of a logarithm that is a whole number",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "one number",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "floor(log2(x)) at x = 1/2, which is -1. Rounding before the floor can give -2 or an error.",
+ "text": "floor(log(1/2)/log(2)) to 15 digits",
+ "problem": {
+  "operation": "evaluate",
+  "of": [
+   "floor",
+   [
+    "divide",
+    [
+     "log",
+     [
+      "divide",
+      1,
+      2
+     ]
+    ],
+    [
+     "log",
+     2
+    ]
+   ]
+  ],
+  "digits": [
+   15
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "evaluate",
+     "of": [
+      "floor",
+      [
+       "divide",
+       [
+        "log",
+        [
+         "divide",
+         1,
+         2
+        ]
+       ],
+       [
+        "log",
+        2
+       ]
+      ]
+     ],
+     "digits": [
+      15
+     ]
+    }
+   ],
+   "text": [
+    "s1: floor(log(1/2)/log(2)) to 15 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": "-1"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "log2(1/2) is exactly -1."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/79995615",
+  "license": "CC BY-SA 4.0",
+  "sha256": "24199f0eeff5faeb120d554dcdb4f81db4961360e1b36ab1c99fe5edd7e8d90f"
+ },
+ "converted": "by hand"
+}

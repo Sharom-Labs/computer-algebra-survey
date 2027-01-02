@@ -1,0 +1,381 @@
+{
+ "id": 4033,
+ "name": "code-comparison-as-number",
+ "title": "A comparison as 0 or 1",
+ "since": "2027.1",
+ "topic": "code-generation",
+ "secondary_topics": [],
+ "subtopic": "one formula",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "0 if the first expression is smaller than the second one, and 1 otherwise.",
+ "text": "piecewise([0, x^2 + y < 3*y], [1, true]) as source code",
+ "problem": {
+  "operation": "generate_code",
+  "of": [
+   "piecewise",
+   [
+    "list",
+    0,
+    [
+     "lt",
+     [
+      "add",
+      [
+       "power",
+       "x",
+       2
+      ],
+      "y"
+     ],
+     [
+      "multiply",
+      3,
+      "y"
+     ]
+    ]
+   ],
+   [
+    "list",
+    1,
+    [
+     "const",
+     "true"
+    ]
+   ]
+  ],
+  "variables": [
+   "x",
+   "y"
+  ],
+  "points": [
+   [
+    "1",
+    "2"
+   ],
+   [
+    "3",
+    "1"
+   ],
+   [
+    "2",
+    "2"
+   ],
+   [
+    "0",
+    "0"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "c",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "piecewise",
+      [
+       "list",
+       0,
+       [
+        "lt",
+        [
+         "add",
+         [
+          "power",
+          "x",
+          2
+         ],
+         "y"
+        ],
+        [
+         "multiply",
+         3,
+         "y"
+        ]
+       ]
+      ],
+      [
+       "list",
+       1,
+       [
+        "const",
+        "true"
+       ]
+      ]
+     ],
+     "variables": [
+      "x",
+      "y"
+     ],
+     "language": "C",
+     "points": [
+      [
+       "1",
+       "2"
+      ],
+      [
+       "3",
+       "1"
+      ],
+      [
+       "2",
+       "2"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: piecewise([0, x^2 + y < 3*y], [1, true]) as source code in C"
+   ]
+  },
+  {
+   "name": "fortran",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "piecewise",
+      [
+       "list",
+       0,
+       [
+        "lt",
+        [
+         "add",
+         [
+          "power",
+          "x",
+          2
+         ],
+         "y"
+        ],
+        [
+         "multiply",
+         3,
+         "y"
+        ]
+       ]
+      ],
+      [
+       "list",
+       1,
+       [
+        "const",
+        "true"
+       ]
+      ]
+     ],
+     "variables": [
+      "x",
+      "y"
+     ],
+     "language": "Fortran",
+     "points": [
+      [
+       "1",
+       "2"
+      ],
+      [
+       "3",
+       "1"
+      ],
+      [
+       "2",
+       "2"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: piecewise([0, x^2 + y < 3*y], [1, true]) as source code in Fortran"
+   ]
+  },
+  {
+   "name": "rust",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "piecewise",
+      [
+       "list",
+       0,
+       [
+        "lt",
+        [
+         "add",
+         [
+          "power",
+          "x",
+          2
+         ],
+         "y"
+        ],
+        [
+         "multiply",
+         3,
+         "y"
+        ]
+       ]
+      ],
+      [
+       "list",
+       1,
+       [
+        "const",
+        "true"
+       ]
+      ]
+     ],
+     "variables": [
+      "x",
+      "y"
+     ],
+     "language": "Rust",
+     "points": [
+      [
+       "1",
+       "2"
+      ],
+      [
+       "3",
+       "1"
+      ],
+      [
+       "2",
+       "2"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: piecewise([0, x^2 + y < 3*y], [1, true]) as source code in Rust"
+   ]
+  },
+  {
+   "name": "javascript",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "piecewise",
+      [
+       "list",
+       0,
+       [
+        "lt",
+        [
+         "add",
+         [
+          "power",
+          "x",
+          2
+         ],
+         "y"
+        ],
+        [
+         "multiply",
+         3,
+         "y"
+        ]
+       ]
+      ],
+      [
+       "list",
+       1,
+       [
+        "const",
+        "true"
+       ]
+      ]
+     ],
+     "variables": [
+      "x",
+      "y"
+     ],
+     "language": "JavaScript",
+     "points": [
+      [
+       "1",
+       "2"
+      ],
+      [
+       "3",
+       "1"
+      ],
+      [
+       "2",
+       "2"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: piecewise([0, x^2 + y < 3*y], [1, true]) as source code in JavaScript"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "code",
+  "hard_from": 2
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker evaluates the formula at exactly these doubles with 70 digits."
+ },
+ "notes": "Two expressions chosen by us; the author's are general. Level: easy.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/34121023",
+  "license": "CC BY-SA 3.0",
+  "sha256": "d91f3d18be2992177fb0b11910a525432f9743860607a298bec51facaa6c520f"
+ },
+ "converted": "by hand"
+}

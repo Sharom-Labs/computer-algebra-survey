@@ -1,0 +1,116 @@
+{
+ "id": 4073,
+ "name": "prove-root-equation-with-a-false-solution",
+ "title": "An equation where squaring adds a false solution",
+ "since": "2027.1",
+ "topic": "formal-proofs",
+ "secondary_topics": [],
+ "subtopic": "solutions",
+ "difficulties": [
+  "trap",
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "sqrt(x) = x - 2 exactly for x = 4, over the real numbers.",
+ "text": "solve sqrt(x) = x - 2 for x, with a proof",
+ "problem": {
+  "operation": "prove",
+  "statement": {
+   "equations": [
+    [
+     "eq",
+     [
+      "sqrt",
+      "x"
+     ],
+     [
+      "subtract",
+      "x",
+      2
+     ]
+    ]
+   ],
+   "unknowns": [
+    "x"
+   ]
+  }
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "prove",
+     "statement": {
+      "equations": [
+       [
+        "eq",
+        [
+         "sqrt",
+         "x"
+        ],
+        [
+         "subtract",
+         "x",
+         2
+        ]
+       ]
+      ],
+      "unknowns": [
+       "x"
+      ]
+     }
+    }
+   ],
+   "text": [
+    "s1: solve sqrt(x) = x - 2 for x, with a proof"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "proof",
+  "tests": [
+   {
+    "x": "4"
+   },
+   {
+    "x": "1"
+   },
+   {
+    "x": "-1"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Squaring gives x = 1 or x = 4; only 4 satisfies the equation."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": null,
+  "site": "Standard exercise with a square root",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,141 @@
+{
+ "id": 4076,
+ "name": "prove-sum-of-roots-is-never-zero",
+ "title": "A sum of square roots that is never zero",
+ "since": "2027.1",
+ "topic": "formal-proofs",
+ "secondary_topics": [],
+ "subtopic": "solutions",
+ "difficulties": [
+  "no answer exists",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "chosen",
+ "wanted": "sqrt(x + 1) + sqrt(x + 7) + 1 = 0 has no complex solution.",
+ "text": "solve sqrt(x + 1) + sqrt(x + 7) + 1 = 0 for x, with a proof",
+ "problem": {
+  "operation": "prove",
+  "statement": {
+   "equations": [
+    [
+     "eq",
+     [
+      "add",
+      [
+       "sqrt",
+       [
+        "add",
+        "x",
+        1
+       ]
+      ],
+      [
+       "sqrt",
+       [
+        "add",
+        "x",
+        7
+       ]
+      ],
+      1
+     ],
+     0
+    ]
+   ],
+   "unknowns": [
+    "x"
+   ]
+  }
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "prove",
+     "statement": {
+      "equations": [
+       [
+        "eq",
+        [
+         "add",
+         [
+          "sqrt",
+          [
+           "add",
+           "x",
+           1
+          ]
+         ],
+         [
+          "sqrt",
+          [
+           "add",
+           "x",
+           7
+          ]
+         ],
+         1
+        ],
+        0
+       ]
+      ],
+      "unknowns": [
+       "x"
+      ]
+     }
+    }
+   ],
+   "text": [
+    "s1: solve sqrt(x + 1) + sqrt(x + 7) + 1 = 0 for x, with a proof"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "proof",
+  "tests": [
+   {
+    "x": "21/4"
+   },
+   {
+    "x": "-1"
+   },
+   {
+    "x": "-7"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The real part of a principal square root is never negative, so the left side has real part at least 1."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "FriCAS",
+  "site": "FriCAS test files",
+  "url": "https://github.com/fricas/fricas/blob/f6c146ab9517fd88a3ebe49c1e996616aee61c61/src/input/solvetra.input",
+  "license": "BSD-3-Clause",
+  "sha256": "5bebf74bd58c5afb2bf608346ffa1c8d8b3fe574afa13632f82d525e27901557"
+ },
+ "converted": "by hand"
+}

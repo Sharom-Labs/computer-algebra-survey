@@ -1,0 +1,78 @@
+{
+ "id": 4016,
+ "name": "zeta-of-two-to-200-digits",
+ "title": "200 digits of zeta(2)",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "one number",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "zeta(2) to 200 digits; the author's digits were wrong after the 16th.",
+ "text": "zeta(2) to 16, 200 digits",
+ "problem": {
+  "operation": "evaluate",
+  "of": [
+   "zeta",
+   2
+  ],
+  "digits": [
+   16,
+   200
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "evaluate",
+     "of": [
+      "zeta",
+      2
+     ],
+     "digits": [
+      16,
+      200
+     ]
+    }
+   ],
+   "text": [
+    "s1: zeta(2) to 16, 200 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": "pi^2/6"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "pi^2/6, and the fast series with central binomials."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": "Sage",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4667229",
+  "license": "CC BY-SA 4.0",
+  "sha256": "33eec7899bb686f3671932d797215a96628418f0010a5c002f4d8bf79ea83fb5"
+ },
+ "converted": "by hand"
+}

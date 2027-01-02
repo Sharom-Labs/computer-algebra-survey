@@ -1,0 +1,98 @@
+{
+ "id": 4064,
+ "name": "prove-antiderivative-of-a-reciprocal",
+ "title": "An antiderivative of 1/x on both sides of zero",
+ "since": "2027.1",
+ "topic": "formal-proofs",
+ "secondary_topics": [],
+ "subtopic": "a statement",
+ "difficulties": [
+  "conditions",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "A function with the derivative 1/x at every real x != 0, also at negative x.",
+ "text": "prove has_derivative(answer, x, 1/x)",
+ "problem": {
+  "operation": "prove",
+  "statement": {
+   "says": [
+    "has_derivative",
+    "answer",
+    "x",
+    [
+     "divide",
+     1,
+     "x"
+    ]
+   ]
+  }
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "nonzero"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "prove",
+     "statement": {
+      "says": [
+       "has_derivative",
+       "answer",
+       "x",
+       [
+        "divide",
+        1,
+        "x"
+       ]
+      ]
+     }
+    }
+   ],
+   "text": [
+    "s1: prove has_derivative(answer, x, 1/x)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "proof",
+  "value": "log(abs(x))",
+  "undefined": [
+   {
+    "x": "0"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "log|x| has the derivative 1/x on both half-lines."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": null,
+  "site": "Standard antiderivative",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

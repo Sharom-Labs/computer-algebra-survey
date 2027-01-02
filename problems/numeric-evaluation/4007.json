@@ -1,0 +1,131 @@
+{
+ "id": 4007,
+ "name": "hidden-zero",
+ "title": "A difference of roots that is exactly zero",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "one number",
+ "difficulties": [
+  "trap",
+  "no answer exists"
+ ],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "tests": "What a system says when every digit cancels: no digit is right, so 0 or a bound is the only honest answer.",
+ "wanted": "sqrt(2) + sqrt(3) - sqrt(5 + 2 sqrt(6)), which is 0.",
+ "text": "sqrt(2) + sqrt(3) - sqrt(5 + 2*sqrt(6)) to 15, 50 digits",
+ "problem": {
+  "operation": "evaluate",
+  "of": [
+   "subtract",
+   [
+    "add",
+    [
+     "sqrt",
+     2
+    ],
+    [
+     "sqrt",
+     3
+    ]
+   ],
+   [
+    "sqrt",
+    [
+     "add",
+     5,
+     [
+      "multiply",
+      2,
+      [
+       "sqrt",
+       6
+      ]
+     ]
+    ]
+   ]
+  ],
+  "digits": [
+   15,
+   50
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "evaluate",
+     "of": [
+      "subtract",
+      [
+       "add",
+       [
+        "sqrt",
+        2
+       ],
+       [
+        "sqrt",
+        3
+       ]
+      ],
+      [
+       "sqrt",
+       [
+        "add",
+        5,
+        [
+         "multiply",
+         2,
+         [
+          "sqrt",
+          6
+         ]
+        ]
+       ]
+      ]
+     ],
+     "digits": [
+      15,
+      50
+     ]
+    }
+   ],
+   "text": [
+    "s1: sqrt(2) + sqrt(3) - sqrt(5 + 2*sqrt(6)) to 15, 50 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": "0"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "(sqrt(2) + sqrt(3))^2 = 5 + 2 sqrt(6), and both sides are positive."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

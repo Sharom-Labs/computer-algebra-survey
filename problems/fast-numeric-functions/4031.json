@@ -1,0 +1,132 @@
+{
+ "id": 4031,
+ "name": "function-sine-plus-maximum",
+ "title": "The larger of a number and zero, element by element",
+ "since": "2027.1",
+ "topic": "fast-numeric-functions",
+ "secondary_topics": [],
+ "subtopic": "numbers and arrays",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "sin(x) + max(x, 0) for each number of an array, not the maximum of the array.",
+ "text": "sin(x) + max(x, 0) as a function of x",
+ "problem": {
+  "operation": "compile_function",
+  "of": [
+   "add",
+   [
+    "sin",
+    "x"
+   ],
+   [
+    "max",
+    "x",
+    0
+   ]
+  ],
+  "variables": [
+   "x"
+  ],
+  "points": [
+   [
+    "1"
+   ],
+   [
+    "2"
+   ],
+   [
+    "-3"
+   ],
+   [
+    "0"
+   ],
+   [
+    "-1e-300"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "compile_function",
+     "of": [
+      "add",
+      [
+       "sin",
+       "x"
+      ],
+      [
+       "max",
+       "x",
+       0
+      ]
+     ],
+     "variables": [
+      "x"
+     ],
+     "points": [
+      [
+       "1"
+      ],
+      [
+       "2"
+      ],
+      [
+       "-3"
+      ],
+      [
+       "0"
+      ],
+      [
+       "-1e-300"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: sin(x) + max(x, 0) as a function of x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "points",
+  "hard_from": 3
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker evaluates the formula at exactly these doubles with 70 digits."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/60723841",
+  "license": "CC BY-SA 4.0",
+  "sha256": "4a79821fc056fdb090d9e98ff6ecf3fff35f2cd8b7d954110635e05a1367e1b5"
+ },
+ "converted": "by hand"
+}

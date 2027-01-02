@@ -1,0 +1,152 @@
+{
+ "id": 4077,
+ "name": "prove-sum-of-squares",
+ "title": "The sum of the first n squares",
+ "since": "2027.1",
+ "topic": "formal-proofs",
+ "secondary_topics": [],
+ "subtopic": "a statement",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "1^2 + 2^2 + ... + n^2 = n(n + 1)(2n + 1)/6 for every natural n, by induction or otherwise.",
+ "text": "prove sum(k^2, k, 1, n) = n*(n + 1)*(2*n + 1)/6",
+ "problem": {
+  "operation": "prove",
+  "statement": {
+   "says": [
+    "eq",
+    [
+     "sum",
+     [
+      "power",
+      "k",
+      2
+     ],
+     "k",
+     1,
+     "n"
+    ],
+    [
+     "divide",
+     [
+      "multiply",
+      "n",
+      [
+       "add",
+       "n",
+       1
+      ],
+      [
+       "add",
+       [
+        "multiply",
+        2,
+        "n"
+       ],
+       1
+      ]
+     ],
+     6
+    ]
+   ]
+  }
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer"
+  },
+  "n": {
+   "domain": "natural"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "prove",
+     "statement": {
+      "says": [
+       "eq",
+       [
+        "sum",
+        [
+         "power",
+         "k",
+         2
+        ],
+        "k",
+        1,
+        "n"
+       ],
+       [
+        "divide",
+        [
+         "multiply",
+         "n",
+         [
+          "add",
+          "n",
+          1
+         ],
+         [
+          "add",
+          [
+           "multiply",
+           2,
+           "n"
+          ],
+          1
+         ]
+        ],
+        6
+       ]
+      ]
+     }
+    }
+   ],
+   "text": [
+    "s1: prove sum(k^2, k, 1, n) = n*(n + 1)*(2*n + 1)/6"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "proof",
+  "tests": [
+   {
+    "n": "0"
+   },
+   {
+    "n": "12"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Induction: the right side grows by (n + 1)^2."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/13325",
+  "license": "CC BY-SA 3.0",
+  "sha256": "25f6e44e621c1beaa39e90004960009262217110b2a8c8b9e62abbc30290f3f4"
+ },
+ "converted": "by hand"
+}

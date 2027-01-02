@@ -1,0 +1,86 @@
+{
+ "id": 4013,
+ "name": "sine-at-a-number-with-47-digits",
+ "title": "Sine at an argument with 47 digits",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "one number",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The sine of 1 + 10^-46, with the last digit of the argument still counted.",
+ "text": "sin(1.0000000000000000000000000000000000000000000001) to 30, 60 digits",
+ "problem": {
+  "operation": "evaluate",
+  "of": [
+   "sin",
+   [
+    "decimal",
+    "1.0000000000000000000000000000000000000000000001"
+   ]
+  ],
+  "digits": [
+   30,
+   60
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "evaluate",
+     "of": [
+      "sin",
+      [
+       "decimal",
+       "1.0000000000000000000000000000000000000000000001"
+      ]
+     ],
+     "digits": [
+      30,
+      60
+     ]
+    }
+   ],
+   "text": [
+    "s1: sin(1.0000000000000000000000000000000000000000000001) to 30, 60 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": "sin(1 + 1/10^46)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Taylor's formula at 1."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/34670991",
+  "license": "CC BY-SA 3.0",
+  "sha256": "283c429f7c679919dab8a8808651be6c3762afbde2f88f1296912ccf3ad47df7"
+ },
+ "converted": "by hand"
+}

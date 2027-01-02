@@ -1,0 +1,161 @@
+{
+ "id": 4029,
+ "name": "function-sine-over-x",
+ "title": "sin(x)/x, with its value at zero",
+ "since": "2027.1",
+ "topic": "fast-numeric-functions",
+ "secondary_topics": [],
+ "subtopic": "numbers and arrays",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "sin(x)/x, and 1 at x = 0, for a whole array.",
+ "text": "piecewise([sin(x)/x, x != 0], [1, true]) as a function of x",
+ "problem": {
+  "operation": "compile_function",
+  "of": [
+   "piecewise",
+   [
+    "list",
+    [
+     "divide",
+     [
+      "sin",
+      "x"
+     ],
+     "x"
+    ],
+    [
+     "ne",
+     "x",
+     0
+    ]
+   ],
+   [
+    "list",
+    1,
+    [
+     "const",
+     "true"
+    ]
+   ]
+  ],
+  "variables": [
+   "x"
+  ],
+  "points": [
+   [
+    "1"
+   ],
+   [
+    "-2"
+   ],
+   [
+    "0"
+   ],
+   [
+    "1e-200"
+   ],
+   [
+    "5e-324"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "compile_function",
+     "of": [
+      "piecewise",
+      [
+       "list",
+       [
+        "divide",
+        [
+         "sin",
+         "x"
+        ],
+        "x"
+       ],
+       [
+        "ne",
+        "x",
+        0
+       ]
+      ],
+      [
+       "list",
+       1,
+       [
+        "const",
+        "true"
+       ]
+      ]
+     ],
+     "variables": [
+      "x"
+     ],
+     "points": [
+      [
+       "1"
+      ],
+      [
+       "-2"
+      ],
+      [
+       "0"
+      ],
+      [
+       "1e-200"
+      ],
+      [
+       "5e-324"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: piecewise([sin(x)/x, x != 0], [1, true]) as a function of x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "points",
+  "hard_from": 2
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker evaluates the formula at exactly these doubles with 70 digits."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": null,
+  "site": "Standard example of a removable singularity",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}
