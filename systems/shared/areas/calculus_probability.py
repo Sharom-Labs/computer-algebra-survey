@@ -4,6 +4,7 @@ An operation that exists but gives up with NotImplementedError is an answer ("ca
 """
 import sympy as S
 import sympy.stats as P
+from area_files import NotOffered
 from expressions import parse
 from sympy.calculus.euler import euler_equations
 
@@ -152,7 +153,7 @@ def _residue(system, step, results):
 def _extreme(system, step, results):
     g = _letters(system, step, results)
     if len(step["variables"]) > 2:
-        raise NotImplementedError("extreme values in several variables")
+        raise NotOffered("extreme values in several variables", "the docstrings of maximum and minimum: one symbol")
     x = g("variables")[0]
     domain = S.Interval.open(0, S.oo) if x.is_positive else S.S.Reals
 
@@ -230,7 +231,15 @@ def _probability(system, step, results):
         system.symbols = there
 
 
+def _lacks(what, where):
+    def operation(system, step, results):
+        raise NotOffered(what, where)
+    return operation
+
+
 OPERATIONS = {
+    "limit_several": _lacks("a limit in several variables", "the docstring of limit: one variable"),
+    **{op: _lacks(what, "no such name in the package") for op, what in {"contour_integral": "contour integrals", "z_transform": "Z-transforms", "inverse_z_transform": "Z-transforms"}.items()},
     **{op: _usual for op in ("integrate", "limit", "sum", "compute", "simplify")}, "differentiate": _differentiate, "series": _series, "series_several": _series_several,
     "product": lambda system, step, results: _asked(system, lambda: S.product(system.build(step["of"], results), tuple(system.build(step[k], results) for k in ("variable", "from", "to")))),
     "converges": _converges, "laplace_transform": _transform, "inverse_laplace_transform": _transform, "mellin_transform": _transform, "fourier_transform": _fourier,

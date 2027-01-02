@@ -100,7 +100,7 @@ def spoil_conditions(a):
 
 def spoil_form(a):
     """e -> (e + e + e + e)/4: the same value, longer."""
-    if a["kind"] != "value" or isinstance(a["value"], list) and a["value"][0] in ("matrix", "list", "const"):
+    if a["kind"] != "value" or isinstance(a["value"], list) and a["value"][0] in ("matrix", "list", "const", "eq", "and"):
         return None
     e = a["value"]
     a["value"] = ["divide", ["add", e, e, e, e], 4]
