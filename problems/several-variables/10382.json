@@ -138,7 +138,7 @@
  "source": {
   "license": "BSD-2-Clause",
   "sha256": "5f14da3052c708cc7948a6e285685ecf9d7d65539e239f05d7a790697c61910b",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/reduce-algebra/reduce-algebra/blob/c15fb7cacb44248067de01d6239beac32b4a06ab/packages/regressions/2019-09-24-defint-with-rounded.tst",
   "written_for": "REDUCE"
  },

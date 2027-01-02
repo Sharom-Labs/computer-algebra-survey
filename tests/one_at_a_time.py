@@ -41,6 +41,8 @@ def faults_of_record(schema, sections, known_operations, p):
         faults.append(f"{p['id']}: clumsy without a better way, or the reverse")
     if p["check"]["method"] not in (*BASIC, *METHODS):
         faults.append(f"{p['id']}: no check {p['check']['method']}")
+    if (p["check"]["method"] == "agreement") != (p["reference"]["kind"] == "open"):
+        faults.append(f"{p['id']}: the check is \"agreement\" exactly where the reference is \"open\"")
     if unknown := undeclared(p):
         faults.append(f"{p['id']}: nothing is said about {', '.join(sorted(unknown))}")
     for step in [p["problem"], *(s for w in p["ways"] for s in w["steps"])]:

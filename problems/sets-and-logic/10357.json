@@ -3,6 +3,8 @@
  "name": "mathematica-decide-f944307535eb",
  "title": "Is it true that implies(p, q)?",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The conversion left the name of an expression in the original standing as an unknown.",
  "topic": "sets-and-logic",
  "secondary_topics": [],
  "subtopic": "decide",
@@ -70,7 +72,7 @@
  "source": {
   "license": "CC BY-SA 3.0",
   "sha256": "28dbf5af03e9510aed9d71ac09661d3b0e2f96da859b9ba37d08f647f05e5c3a",
-  "site": "Stack Exchange",
+  "site": "Mathematica Stack Exchange",
   "url": "https://mathematica.stackexchange.com/q/109390",
   "written_for": "Mathematica"
  },

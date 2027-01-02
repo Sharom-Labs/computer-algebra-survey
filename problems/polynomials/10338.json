@@ -171,7 +171,7 @@
  "source": {
   "license": "MIT",
   "sha256": "557c2a04ce408c4d85f279f0a9f83cc80cb77ca5c9582aca8c536fddc061d8e4",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/giordano/NbodyGradient.jl/blob/04925d6eb7269a448481deec4c54a3e122cabcc9/paper/Notebooks/Gradient_of_r_Kepler_then_Drift.nb",
   "written_for": "Mathematica"
  },

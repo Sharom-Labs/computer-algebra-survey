@@ -116,7 +116,7 @@
  "source": {
   "license": "MIT",
   "sha256": "c1a5dd76e22432572ff483e89527bd761e9e449529d8999f68f9d342da17deea",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/sutoiku/autostat/blob/b0e6588e587450c4cbdb19a021d847f7571ba466/notes/custom_torch_i0e_numerics.nb",
   "written_for": "Mathematica"
  },

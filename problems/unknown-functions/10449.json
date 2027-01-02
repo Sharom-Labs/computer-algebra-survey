@@ -3,6 +3,8 @@
  "name": "mathematica-differentiate-6f70c7d2723e",
  "title": "Derivative of x^2*(y(x) - 1)",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original uses this step inside a larger expression or call, which the conversion left out.",
  "topic": "unknown-functions",
  "secondary_topics": [],
  "subtopic": "differentiate",
@@ -95,7 +97,7 @@
  "source": {
   "license": "CC BY-SA 4.0",
   "sha256": "4974c68faeb83d559346722790c7a82a53be326bfb8c7b27f6191c4c1aaae0ab",
-  "site": "Stack Exchange",
+  "site": "Mathematica Stack Exchange",
   "url": "https://mathematica.stackexchange.com/q/232855",
   "written_for": "Mathematica"
  },

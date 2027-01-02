@@ -196,7 +196,7 @@
  "source": {
   "license": "Apache-2.0",
   "sha256": "ab3edcd997175efe71ec6edaa4b9f0e2039cebeebe0b7728c4635a5bbd958c74",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/dougalsutherland/igms/blob/756301ebb65889f689a0d4d3d524dd152dbc85fd/notes/mmd-simplify.nb",
   "written_for": "Mathematica"
  },

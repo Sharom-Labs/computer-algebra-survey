@@ -130,7 +130,7 @@
  "source": {
   "license": "MIT",
   "sha256": "1a32d0fa988adca8380163634f388252ba141139b2b4e104269bfea202426974",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/garrekds/SymbolicUtils.jl/blob/dcd3b3a5d1769257e7722b2325c3f9065a525e92/test/nf.jl",
   "written_for": "Symbolics.jl"
  },

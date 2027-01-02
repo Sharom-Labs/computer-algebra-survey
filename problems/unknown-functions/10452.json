@@ -3,6 +3,8 @@
  "name": "mathematica-differentiate-d8a3a9c2d7be",
  "title": "Derivative of x^3*y(x)",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original uses this step inside a larger expression or call, which the conversion left out.",
  "topic": "unknown-functions",
  "secondary_topics": [],
  "subtopic": "differentiate",
@@ -87,7 +89,7 @@
  "source": {
   "license": "CC BY-SA 4.0",
   "sha256": "9981fd806656d00f195f5b0bc7645c4c711719448e48bca8ced0b924c24534b1",
-  "site": "Stack Exchange",
+  "site": "Mathematica Stack Exchange",
   "url": "https://mathematica.stackexchange.com/q/232855",
   "written_for": "Mathematica"
  },

@@ -136,7 +136,7 @@
  "source": {
   "license": "BSD-3-Clause",
   "sha256": "d7cb60baeefbcb4ce5dd94bc03b5598f2ff1b2bce2cc8c81a84d63c48c9a7481",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/fricas/fricas/blob/master/src/input/bugs2017.input#L84",
   "written_for": "FriCAS"
  },

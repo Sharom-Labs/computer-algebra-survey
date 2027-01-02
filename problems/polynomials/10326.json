@@ -112,7 +112,7 @@
  "source": {
   "license": "Apache-2.0",
   "sha256": "92154cee5e0cd0763865a99a317e4ee8fc08c62678d20f745d5f4d127433eb25",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/k8s-arya/lizthegrey-adventofcode/blob/73ad13fcf46911231b70b86c41630797a5bc1edd/2019/day22.nb",
   "written_for": "Mathematica"
  },

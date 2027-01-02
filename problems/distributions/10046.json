@@ -3,6 +3,8 @@
  "name": "mathematica-distribution-function-5018543e2d00",
  "title": "Distribution function of X",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original uses this step inside a larger expression or call, which the conversion left out.",
  "topic": "distributions",
  "secondary_topics": [],
  "subtopic": "distribution function",
@@ -96,7 +98,7 @@
  "source": {
   "license": "MIT",
   "sha256": "6c83140860bd503cc1c8a21b4ae70c792bb48e6c0198997fd63b5a75aa634487",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/johannesgerer/MathematicaNotes/blob/642b4949467a975e4483fcb669b828777b9db5ba/finance/postbank%20finance%20award%202008%20hedgefunds/anwendung/fitting1.nb",
   "written_for": "Mathematica"
  },

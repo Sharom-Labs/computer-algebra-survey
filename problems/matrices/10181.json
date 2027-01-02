@@ -114,7 +114,7 @@
  "source": {
   "license": "BSD-2-Clause",
   "sha256": "16083775867ed562242b4e8bc639c48a8a3ef9741055fe9f534f5cfe8db75618",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/daly/axiom/blob/351e6e2beb142071a2b01738f09e0fea7586d5e5/src/input/matrix1.input.pamphlet",
   "written_for": "FriCAS"
  },

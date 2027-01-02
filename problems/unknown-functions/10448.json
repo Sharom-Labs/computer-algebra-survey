@@ -3,6 +3,8 @@
  "name": "mathematica-differentiate-646990667c5f",
  "title": "Derivative of u(x)",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original uses this step inside a larger expression or call, which the conversion left out.",
  "topic": "unknown-functions",
  "secondary_topics": [],
  "subtopic": "differentiate",
@@ -71,7 +73,7 @@
  "source": {
   "license": "CC BY-SA 4.0",
   "sha256": "2e2769535caed06e54e0ebcfafae20f30525e6b2cac4f430c7fdafa830123569",
-  "site": "Stack Exchange",
+  "site": "Computational Science Stack Exchange",
   "url": "https://scicomp.stackexchange.com/q/32496",
   "written_for": "Mathematica"
  },

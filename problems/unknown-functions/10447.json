@@ -3,6 +3,8 @@
  "name": "mathematica-differentiate-5db337182ee3",
  "title": "Derivative of integral(Mx, x) + g(y)",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original solves an equation with this expression. The conversion took only the inner step.",
  "topic": "unknown-functions",
  "secondary_topics": [],
  "subtopic": "differentiate",
@@ -93,7 +95,7 @@
  "source": {
   "license": "CC BY-SA 3.0",
   "sha256": "62ea8bece43fcac9ad8b5c8b1e808b1e493ed53c47a774bf9b7cd7ac2b48a817",
-  "site": "Stack Exchange",
+  "site": "Mathematica Stack Exchange",
   "url": "https://mathematica.stackexchange.com/q/137856",
   "written_for": "Mathematica"
  },

@@ -13,9 +13,9 @@ from survey import EDITION, RESULTS, ROOT, SURVEY, edition_hash, load, number as
 
 LABELS = [("right", "Right"), ("partly", "Right in part"), ("wrong", "Wrong"), ("none", "No answer")]
 GROUPS = {"right": "right", "wrong": "wrong", **dict.fromkeys(("as asked", "loses accuracy", "results missing", "condition dropped", "not simplified", "partly answered"), "partly")}
-GAP, UNCONFIRMED = "not supported yet", "not confirmed yet"  # by the survey: neither right nor wrong
-OPEN = [("wait", "not run yet"), ("gap", GAP), ("check", "perhaps wrong")]  # ours, not the system's: the part of the bar for what is unknown
-SHORT = {"wait": "not run", "gap": "unsupported", "check": "perhaps wrong"}
+GAP, UNCONFIRMED, UNSETTLED = "not supported yet", "not confirmed yet", "not settled"  # by the survey: neither right nor wrong
+OPEN = [("wait", "not run yet"), ("gap", GAP), ("check", "perhaps wrong"), ("unsettled", "not settled")]  # ours, not the system's: the part of the bar for what is unknown
+SHORT = {"wait": "not run", "gap": "unsupported", "check": "perhaps wrong", "unsettled": "not settled"}
 SHOWN = ("mathematica", "sympy", "bela", "verin", "maxima", "fricas")  # the systems that both pages show at first; a reader can choose others
 SETS = [("all", "all"), ("random", "drawn at random"), ("chosen", "picked by hand")]  # only the second can say something about success rates
 STATES = {"done": "Done", "now": "In work", "next": "Later"}
@@ -53,7 +53,7 @@ def shown(stored):
 
 def state(r):
     """Where a stored answer belongs: one of LABELS or OPEN."""
-    return {GAP: "gap", UNCONFIRMED: "check"}.get(r["summary"]) or GROUPS.get(r["summary"], "none")
+    return {GAP: "gap", UNCONFIRMED: "check", UNSETTLED: "unsettled"}.get(r["summary"]) or GROUPS.get(r["summary"], "none")
 
 
 def languages(p):
@@ -96,6 +96,10 @@ def standing(records, d):
     from the documentation counts if it is right. Code is asked for in several languages, and all of them count."""
     rows, out = {(r["id"], r["way"]): r for r in d["results"]}, {}
     for p in records:
+        if p["check"]["method"] == "agreement":  # nobody knows the right answer yet, so that it counts for no system
+            r = rows.get((p["id"], p["ways"][0]["name"]))
+            out[p["id"]] = ("unsettled" if r else "wait", r)
+            continue
         if languages(p):
             have = [rows[p["id"], way] for way in languages(p) if (p["id"], way) in rows]
             out[p["id"]] = all_languages(have) if len(have) == len(languages(p)) else ("wait", None)
@@ -178,7 +182,7 @@ def results(records, stored):
             answers.setdefault(r["id"], {}).setdefault(r["way"], {})[d["system"]] = {**{k: r[k] for k in ("summary", "outcome", "correct", "complete", "conditions", "form", "claims", "notes") if r[k] not in (None, [], {}, "not applicable")}, "group": state(r), "answer": r["answer"][:600], **asked(r["raw"]), **({"confirmed": c} if r["summary"] in ("wrong", "loses accuracy") and (c := repeated(confirmed.get(d["system"], {}), f"{r['id']} {r['way']}")) else {})}
     stands = {d["system"]: standing(records, d) for d in stored}
     each = {d["system"]: {(r["id"], r["way"]): r for r in d["results"]} for d in stored}
-    kept = ("id", "name", "title", "topic", "secondary_topics", "subtopic", "difficulties", "origin", "origin_kind", "wanted", "text", "approach", "drawn")
+    kept = ("id", "name", "title", "topic", "secondary_topics", "subtopic", "difficulties", "origin", "origin_kind", "wanted", "text", "approach", "drawn", "author_answer")
     return [{**{k: p[k] for k in kept if k in p}, "number": full_number(p), **({"symbols": about} if (about := about_the_symbols(p)) else {}), **({"notes": n} if (n := re.sub(r" *Level: \w+\.", "", p.get("notes", "")).strip()) else {}), "reference": p["reference"], "stands": {s: x[p["id"]][0] for s, x in stands.items()}, **({"languages": {s: language_notes(p, x) for s, x in each.items()}} if languages(p) else {}), "ways": [{"name": w["name"], "text": w["text"], "answers": answers.get(p["id"], {}).get(w["name"], {})} for w in p["ways"]],
              "for": p["source"]["written_for"], "site": p["source"]["site"], "url": p["source"]["url"], "license": p["source"]["license"]} for p in records]
 
@@ -294,7 +298,7 @@ def progress_page(sections, records, stored, files):
         origins += f'<tr><th scope="row">{o["title"]} <span class="dim">{kinds}</span></th><td>{f"{sum(here.values()):,}" if here else "none yet"}</td></tr>'
     compared = next(({i for i, (k, _) in s.items() if k in dict(LABELS)} for d, s in zip(stored, stands) if d["system"] == "mathematica"), set())
     kinds = Counter("to be run" if p["reference"]["kind"] == "Mathematica" and p["id"] not in compared else p["reference"]["kind"] for p in records)
-    references = "".join(f'<tr><th scope="row">{text}</th><td>{kinds[k]:,}</td></tr>' for k, text in (("direct", "Checked with the problem itself"), ("derived", "Worked out, or found out where systems differed"), ("Mathematica", "Mathematica\'s answer, and no other system differs"), ("to be run", "To be compared with Mathematica, which has not run yet; until then, our own expectation")))
+    references = "".join(f'<tr><th scope="row">{text}</th><td>{kinds[k]:,}</td></tr>' for k, text in (("direct", "Checked with the problem itself"), ("derived", "Worked out, or found out where systems differed"), ("Mathematica", "Mathematica\'s answer, and no other system differs"), ("agreement", "Independent systems agree, and no system differs"), ("open", "Not settled: nobody knows the right answer yet"), ("to be run", "To be compared with Mathematica, which has not run yet; until then, our own expectation")))
     doubtful = {d["name"]: sum(r["summary"] == UNCONFIRMED for r in d["results"]) for d in stored}
     n_doubtful = sum(doubtful.values())
     unconfirmed = f'<p><strong>{n_doubtful:,} more {'answer' if n_doubtful == 1 else 'answers'} may be wrong</strong> ({", ".join(f"{escape(k)}: {n:,}" for k, n in doubtful.items() if n)}). Our checker says so, but nobody has repeated {'it' if n_doubtful == 1 else 'them'} by hand yet. In the table it says "perhaps wrong", in the purple part.</p>' if any(doubtful.values()) else ""
@@ -328,11 +332,12 @@ def progress_page(sections, records, stored, files):
     dozen, topics_all = sum(n >= 12 for n in filled.values()), len(sections["topics"])
     drawn = sum(p["drawn"] != "chosen" for p in records)
     figures = [(f"{total:,}", "problems so far"), (f"{drawn:,}", "of them drawn at random"), (f"{dozen} of {topics_all}", f"topics with at least a dozen problems; {len(filled)} have one or more"), (f"{real:,}", "from questions, messages, notebooks, and scripts"), (f"{total - real:,}", "from tests and textbooks")]
-    fill("index.template.html", "index.html", chosen=f"{total - drawn:,} problems were picked by hand, often because they are hard or instructive, and {drawn:,} were drawn at random from collected programs. Only the drawn ones can say something about success rates",
+    easy = sum(10000 <= p["id"] <= 10480 for p in records)
+    fill("index.template.html", "index.html", chosen=f"{total - drawn:,} problems were picked by hand, often because they are hard or instructive, and {drawn:,} were drawn at random from collected programs. Only the drawn ones can say something about success rates. {easy:,} of them (10000 to 10480) are easier than what people bring, because they were drawn only from problems whose answer our converter could work out",
          data=json.dumps({"counts": counted(records, {d["system"]: s for d, s in zip(stored, stands)}), "files": files, "words": sorted(questions), "labels": LABELS + OPEN, "short": SHORT, "names": {d["system"]: d["name"] for d in stored}}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"),
          sets="".join(f'<label><input type="radio" name="set" value="{k}"{" checked" if k == "all" else ""}> {label}</label>' for k, label in SETS),
          figures="".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in figures), goal_text=f"{dozen} of {topics_all} topics have at least a dozen problems", goal_width=f"{100 * dozen / topics_all:.1f}",
-         legend="".join(f'<span><i class="{k}"></i>{label}</span>' for k, label in [*LABELS, ("unknown", "Unknown: not run yet, or the survey can't test it yet")]), systems=each(lambda d, s: f' scope="col">{escape(d["name"])} <span class="dim">{escape(d["version"])}</span>', "th"),
+         legend="".join(f'<span><i class="{k}"></i>{label}</span>' for k, label in [*LABELS, ("unknown", "Unknown: not run yet, the survey can't test it yet, or not settled")]), systems=each(lambda d, s: f' scope="col">{escape(d["name"])} <span class="dim">{escape(d["version"])}</span>', "th"),
          choose="".join(f'<label><input type="checkbox" value="{d["system"]}"{" checked" if d["system"] in shown(stored) else ""}> {escape(d["name"])}</label>' for d in stored), columns=str(len(shown(stored))), hide=",".join(f'[data-s="{d["system"]}"]' for d in stored if d["system"] not in shown(stored)) or "[data-s='']",
          topics=topics, unconfirmed=unconfirmed, fields=fields, gaps=gap_rows or '<tr><td colspan="4">none</td></tr>', facts=table, facts_read=facts["read"], api=api, api_note=facts["api"]["note"], references=references, origins=origins, milestones="".join(f'<li><span class="s-{s}">{STATES[s]}</span><span>{escape(a)}<small>{escape(b)}</small></span></li>' for s, a, b in plan["milestones"]),
          collections="".join(f'<li style="grid-template-columns:1fr"><span>{escape(a)}<small>{escape(b)}</small></span></li>' for a, b in plan["collections"]), updated=plan["updated"])

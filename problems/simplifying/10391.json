@@ -3,6 +3,8 @@
  "name": "mathematica-simplify-a5d0cd5fa67c",
  "title": "Shorter form of 2*t^2 - 4.6*t + 1.2 - (1 - 4*t)*(0.3*t - 1)",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original solves an equation with this expression. The conversion took only the inner step.",
  "topic": "simplifying",
  "secondary_topics": [],
  "subtopic": "simplify",
@@ -166,7 +168,7 @@
  "source": {
   "license": "CC BY-SA 3.0",
   "sha256": "1b656e1560aa0823b367c60fa003a58b445a6838bb2b375f1d1c135e5204f22a",
-  "site": "Stack Exchange",
+  "site": "Mathematica Stack Exchange",
   "url": "https://mathematica.stackexchange.com/q/166529",
   "written_for": "Mathematica"
  },

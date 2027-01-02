@@ -3,6 +3,8 @@
  "name": "mathematica-solve-91c951977829",
  "title": "System concentrations = 0, equilibrium = 0, requirements = 0",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The conversion left the name of an expression in the original standing as an unknown.",
  "topic": "linear-algebra",
  "secondary_topics": [
   "equations"
@@ -119,7 +121,7 @@
  "source": {
   "license": "CC BY-SA 3.0",
   "sha256": "fbfca6c2f5f9c2dbfd89a97f121a6d3adcea43e66d5b63253184d54b7919822b",
-  "site": "Stack Exchange",
+  "site": "Mathematica Stack Exchange",
   "url": "https://mathematica.stackexchange.com/q/9823",
   "written_for": "Mathematica"
  },

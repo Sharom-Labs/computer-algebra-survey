@@ -3,6 +3,8 @@
  "name": "mathematica-differentiate-59824a4725dd",
  "title": "Derivative of e^-(x^2/2)*erf(a*x)*erf(b*x)/sqrt(2*pi)",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original uses this step inside a larger expression or call, which the conversion left out.",
  "topic": "special-functions",
  "secondary_topics": [
   "derivatives-and-series"
@@ -170,7 +172,7 @@
  "source": {
   "license": "CC BY-SA 4.0",
   "sha256": "9b31f410a1afd8b80dd9355cd42d5b79819998cfbb9af2f306526d33b4e663fe",
-  "site": "Stack Exchange",
+  "site": "Mathematics Stack Exchange",
   "url": "https://math.stackexchange.com/a/2972179",
   "written_for": "Mathematica"
  },

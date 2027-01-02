@@ -3,6 +3,8 @@
  "name": "mathematica-determinant-00a7d0adb229",
  "title": "Determinant of a 2 by 2 matrix",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original solves an equation with this expression. The conversion took only the inner step.",
  "topic": "matrices",
  "secondary_topics": [
   "special-functions"
@@ -230,7 +232,7 @@
  "source": {
   "license": "CC BY-SA 2.5",
   "sha256": "720ab244b07a20aba6356ec4df38323c3219fed91e1e9c164c01880f8cbf7972",
-  "site": "Stack Exchange",
+  "site": "Mathematics Stack Exchange",
   "url": "https://math.stackexchange.com/a/22968",
   "written_for": "Mathematica"
  },

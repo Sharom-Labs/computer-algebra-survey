@@ -3,6 +3,8 @@
  "name": "mathematica-differentiate-77fd4f0b568e",
  "title": "Derivative of sqrt(2*f/m*(3 - cos(kx*a) - 2*cos(kx*a/2)*cos(sqrt(3)*ky*a/2)))",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original uses this step inside a larger expression or call, which the conversion left out.",
  "topic": "derivatives-and-series",
  "secondary_topics": [],
  "subtopic": "differentiate",
@@ -194,7 +196,7 @@
  "source": {
   "license": "CC BY-SA 4.0",
   "sha256": "8fe8483d642407e4b6761b0a08ceb7b06d93b8a82a75b669dffdeead05975f58",
-  "site": "Stack Exchange",
+  "site": "Physics Stack Exchange",
   "url": "https://physics.stackexchange.com/q/554445",
   "written_for": "Mathematica"
  },

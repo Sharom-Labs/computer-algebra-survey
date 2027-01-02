@@ -292,7 +292,7 @@
  "source": {
   "license": "MIT",
   "sha256": "a72b2570e6d7bca7b6bdc5ff409c8a80016c2fd560cc9ebe83264a1bab432a4d",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/erelsgl/bitcoin-simulations/blob/79bfa0930ab9ad17be59b9cad1ec6e7c3530aa3b/old/market-equilibrium-symbolic.nb",
   "written_for": "Mathematica"
  },

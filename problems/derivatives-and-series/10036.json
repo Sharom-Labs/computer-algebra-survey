@@ -173,7 +173,7 @@
  "source": {
   "license": "MIT",
   "sha256": "8377510417a0b43734b13cec02594874d004fa52eebe5fa711c5962abd8cbed7",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/utensil/mathematica-notebooks/blob/12ef45a9c48180c1c7fb1102fb5a8ae648d7fe45/early-featured/solve-and-dsolve-equations.nb",
   "written_for": "Mathematica"
  },

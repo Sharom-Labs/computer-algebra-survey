@@ -334,7 +334,7 @@
  "source": {
   "license": "BSD-3-Clause",
   "sha256": "85363a853d8342375608dfc2cbd2fcc968436582cc4d84233fb2cfb814945d5d",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/fricas/fricas/blob/master/src/input/bugs2012.input#L22",
   "written_for": "FriCAS"
  },

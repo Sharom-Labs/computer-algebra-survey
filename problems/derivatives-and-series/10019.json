@@ -3,6 +3,8 @@
  "name": "maple-differentiate-b0651fbe0a53",
  "title": "Derivative of a + b*x + c*x^2",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original solves an equation with this expression. The conversion took only the inner step.",
  "topic": "derivatives-and-series",
  "secondary_topics": [],
  "subtopic": "differentiate",
@@ -103,7 +105,7 @@
  "source": {
   "license": "CC BY-SA 3.0",
   "sha256": "d548041ec30f4a878dfe79648390807811c07ef233e574e1f6b647db421f0d01",
-  "site": "Stack Exchange",
+  "site": "Stack Overflow",
   "url": "https://stackoverflow.com/a/36126375",
   "written_for": "Maple"
  },

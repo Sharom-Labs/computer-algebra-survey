@@ -3,6 +3,8 @@
  "name": "mathematica-differentiate-0ed890a93be5",
  "title": "Derivative of u(tau) - v(tau)",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original uses this step inside a larger expression or call, which the conversion left out.",
  "topic": "unknown-functions",
  "secondary_topics": [],
  "subtopic": "differentiate",
@@ -88,7 +90,7 @@
  "source": {
   "license": "CC BY-SA 4.0",
   "sha256": "11b8ca176f39bd5e51d47b0ed1fb1490e5aed30deaa206f9bc9807afd528898f",
-  "site": "Stack Exchange",
+  "site": "Mathematica Stack Exchange",
   "url": "https://mathematica.stackexchange.com/q/297724",
   "written_for": "Mathematica"
  },

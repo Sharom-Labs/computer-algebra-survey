@@ -3,6 +3,8 @@
  "name": "maple-differentiate-3aac4ae45dfa",
  "title": "Derivative of 2/((x3 - x2)/(y3 - y2) + (x2 - x1)/(y2 - y1))",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original solves an equation with this expression. The conversion took only the inner step.",
  "topic": "derivatives-and-series",
  "secondary_topics": [],
  "subtopic": "differentiate",
@@ -139,7 +141,7 @@
  "source": {
   "license": "CC BY-SA 3.0",
   "sha256": "91131aa31b1b065eb8d00d536f7f3b0485864437635d59b58062e0159ef401de",
-  "site": "Stack Exchange",
+  "site": "Stack Overflow",
   "url": "https://stackoverflow.com/a/28507307",
   "written_for": "Maple"
  },

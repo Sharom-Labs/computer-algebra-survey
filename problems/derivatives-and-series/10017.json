@@ -3,6 +3,8 @@
  "name": "maple-differentiate-83f0cddee328",
  "title": "Derivative of a long expression",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original solves an equation with this expression. The conversion took only the inner step.",
  "topic": "derivatives-and-series",
  "secondary_topics": [],
  "subtopic": "differentiate",
@@ -362,7 +364,7 @@
  "source": {
   "license": "CC BY-SA 3.0",
   "sha256": "88e4ffb9d06cbe6a3a865d1e26d544a2063fa38e9106dd490e83d065927cf2b1",
-  "site": "Stack Exchange",
+  "site": "Stack Overflow",
   "url": "https://stackoverflow.com/a/28507307",
   "written_for": "Maple"
  },

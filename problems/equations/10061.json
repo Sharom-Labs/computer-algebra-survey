@@ -3,6 +3,8 @@
  "name": "mathematica-solve-31312ad56991",
  "title": "An equation with many terms",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original gives some of these symbols a number, which the conversion left out.",
  "topic": "equations",
  "secondary_topics": [],
  "subtopic": "solve",
@@ -219,7 +221,7 @@
  "source": {
   "license": "CC BY-SA 3.0",
   "sha256": "f9d85be85c820b8da0118944e30174f6664a9338bba0b24c6c27fc7eeaf3d461",
-  "site": "Stack Exchange",
+  "site": "Stack Overflow",
   "url": "https://stackoverflow.com/q/5955275",
   "written_for": "Mathematica"
  },

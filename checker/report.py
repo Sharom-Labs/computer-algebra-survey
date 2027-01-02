@@ -209,6 +209,8 @@ def summary(problem, way, r):
         return "partly answered"
     if r["notes"].get("correct_why", "").startswith("still contains"):  # a letter that was to be replaced
         return "partly answered"
+    if (way.get("check") or problem["check"])["method"] == "agreement":
+        return "not settled"
     if r["correct"] != "yes":
         return "not supported yet"  # by our checker
     if r["notes"].get("accuracy_why"):

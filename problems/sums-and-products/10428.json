@@ -3,6 +3,8 @@
  "name": "mathematica-sum-b53d65837573",
  "title": "Sum of (-1)^(k - 1)*binomial(30 - 1, k - 1)/zeta(14*i + k/30 - 1/30) from 1 to 30",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original uses this step inside a larger expression or call, which the conversion left out.",
  "topic": "sums-and-products",
  "secondary_topics": [
   "special-functions"
@@ -174,7 +176,7 @@
  "source": {
   "license": "CC BY-SA 4.0",
   "sha256": "3d7f512c5ef5906f366a3c22acb4b10350ba7d75cca3fa628fdfbe0549171611",
-  "site": "Stack Exchange",
+  "site": "Mathematics Stack Exchange",
   "url": "https://math.stackexchange.com/q/3927724",
   "written_for": "Mathematica"
  },

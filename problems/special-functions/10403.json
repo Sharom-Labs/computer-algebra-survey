@@ -3,6 +3,8 @@
  "name": "mathematica-differentiate-5f2506f2877d",
  "title": "Derivative of bessel_j(0, 5.3*r)*sin(2*pi*z)",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original uses this step inside a larger expression or call, which the conversion left out.",
  "topic": "special-functions",
  "secondary_topics": [
   "derivatives-and-series"
@@ -118,7 +120,7 @@
  "source": {
   "license": "CC BY-SA 4.0",
   "sha256": "bdf53c99800de099f23af5326385bf50ae3c4f25ae5c14b060c88f9129ae8ce4",
-  "site": "Stack Exchange",
+  "site": "Mathematica Stack Exchange",
   "url": "https://mathematica.stackexchange.com/q/290311",
   "written_for": "Mathematica"
  },

@@ -95,6 +95,7 @@ The summary on the pages is the first line that fits:
 | wrong | correct is "no" |
 | returned unchanged | nothing was done, and the question isn't its own right answer |
 | partly answered | a part was left undone |
+| not settled | nobody knows the right answer yet |
 | not supported yet | the checker can't decide |
 | loses accuracy | the formula is right, but rounding costs digits |
 | results missing | some results are missing |
@@ -110,8 +111,24 @@ right in part; "wrong" as wrong; and the rest as no answer, except these. We kee
 | not run yet | ours: the problem is in the survey, and the system comes later | purple |
 | not supported by the survey yet | ours: no call in our adapter, an answer that we can't read, or a check that doesn't exist or can't decide; the page lists them with the reason | purple |
 | perhaps wrong, not confirmed yet | ours: our checker calls the answer wrong, and nobody has repeated it by hand yet; the page says how many there are | purple |
+| not settled | ours: nobody knows the right answer yet; it says so for every system, also for those that gave no answer | purple |
 | not offered | the system's: it has no such ability, and the result says where we read that | gray |
 | no answer | the system's: it has the ability, and gave none | gray |
+
+### Problems without a known answer
+
+Most problems have a property that decides an answer: the derivative of an antiderivative, the residual of a solution, or the numerical value of
+an integral, a sum, or a limit. For a problem without one (check "agreement"), we look at what the systems answer. If Mathematica and another system, or
+three systems without it, give the same, and no system differs, that answer becomes the right one, and the record names the systems. SymPy and sympy-Bela count as one
+system for this, since sympy-Bela follows SymPy. If answers differ, someone finds out which is right. Until then the problem is
+"not settled" for every system. If a system later differs from an answer that was settled this way, it isn't wrong before someone has looked at it.
+
+We tried this rule on 607 problems whose answer we know. It settled 489 of them, and none with a wrong value. With any two independent systems it would have
+settled 492, and one of them wrong: SymPy and Maxima both give 0 for the residue of exp(z - 1/z) at 0 (2.9.2180).
+
+To "simplify" without a stated goal is judged by the question and by length. An answer has to be equal to the question, which numbers decide, and at most
+1.5 times as long plus 1 as the shortest correct answer that any system gave. Otherwise it is "not simplified", which is right in part. Such a problem is settled
+as soon as two independent systems gave a correct form. If a system finds a shorter one later, that one becomes the measure, for all systems.
 
 Every number on the pages is out of all problems of its row, for every system, so that the numbers of one row can be compared. What is ours
 stands in parentheses beside it, and is the purple part of the bar, for "unknown". So each problem counts once for each system: the plain question

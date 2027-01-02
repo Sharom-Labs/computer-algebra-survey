@@ -130,7 +130,7 @@
  "source": {
   "license": "MIT",
   "sha256": "e3d48c57b12b11cfa73073ea7eab46047660a20bd18d2aa817426df58f448bbb",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/lucasedng/research_scripts/blob/c9160b9afcd6bcad06d2505e0176d3cbdd53a41b/mathematica_codes/making_poly_to_backtracking.nb",
   "written_for": "Mathematica"
  },

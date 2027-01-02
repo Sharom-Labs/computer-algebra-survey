@@ -3,6 +3,8 @@
  "name": "mathematica-differentiate-2fc6f1e6c21f",
  "title": "Derivative of an expression with bessel j, cosh, and cos",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original uses this step inside a larger expression or call, which the conversion left out.",
  "topic": "special-functions",
  "secondary_topics": [
   "derivatives-and-series"
@@ -208,7 +210,7 @@
  "source": {
   "license": "CC BY-SA 4.0",
   "sha256": "560649e7bde3010a8231b577c178630e2ed6a7a1fc65e889cdde81e7f41a0056",
-  "site": "Stack Exchange",
+  "site": "Mathematica Stack Exchange",
   "url": "https://mathematica.stackexchange.com/q/288527",
   "written_for": "Mathematica"
  },

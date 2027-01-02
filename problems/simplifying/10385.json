@@ -162,7 +162,7 @@
  "source": {
   "license": "BSD-3-Clause",
   "sha256": "99c9c34685b005c9c8d7018d1513d6a8d6194d49902f7e97b5044611362b8707",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/fricas/fricas/blob/master/src/input/bugs2010.input#L21",
   "written_for": "FriCAS"
  },

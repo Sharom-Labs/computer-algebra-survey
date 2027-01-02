@@ -3,6 +3,8 @@
  "name": "mathematica-gradient-40bfa2bdf6ee",
  "title": "Gradient of 1 - x^2 - z^2",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original uses this step inside a larger expression or call, which the conversion left out.",
  "topic": "vector-calculus",
  "secondary_topics": [],
  "subtopic": "gradient",
@@ -108,7 +110,7 @@
  "source": {
   "license": "CC BY-SA 4.0",
   "sha256": "26d05b461b538f2e46cb9d19e43f18ca5110979dbbf5d9bb7ac4ca87a571c4a1",
-  "site": "Stack Exchange",
+  "site": "Mathematica Stack Exchange",
   "url": "https://mathematica.stackexchange.com/q/238053",
   "written_for": "Mathematica"
  },

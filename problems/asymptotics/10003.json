@@ -3,6 +3,8 @@
  "name": "mathematica-asymptotic-expansion-fbca733e229b",
  "title": "Asymptotic expansion of gp0 + 1/L^2*gf0 + δ*(gp1 + 1/L^2*gf1) + δ^2*(gp2 + 1/L^2*gf2)",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original uses this step inside a larger expression or call, which the conversion left out.",
  "topic": "asymptotics",
  "secondary_topics": [],
  "subtopic": "asymptotic expansion",
@@ -217,7 +219,7 @@
  "source": {
   "license": "CC BY-SA 3.0",
   "sha256": "a2b5638522168cc83e910587d05b666183df99a74304f0d2fe942e81f04b13b4",
-  "site": "Stack Exchange",
+  "site": "Mathematica Stack Exchange",
   "url": "https://mathematica.stackexchange.com/q/167615",
   "written_for": "Mathematica"
  },

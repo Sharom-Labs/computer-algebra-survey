@@ -3,6 +3,8 @@
  "name": "mathematica-differentiate-5fcdf2c0fbfc",
  "title": "Derivative of t^a*(1 - t)^b",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original solves an equation with this expression. The conversion took only the inner step.",
  "topic": "derivatives-and-series",
  "secondary_topics": [],
  "subtopic": "differentiate",
@@ -98,7 +100,7 @@
  "source": {
   "license": "CC BY-SA 3.0",
   "sha256": "da1933c8fd3d1dfb1476298a36848db90bbf7aebc1a179f1f0be849e391b576f",
-  "site": "Stack Exchange",
+  "site": "Stack Overflow",
   "url": "https://stackoverflow.com/a/7853815",
   "written_for": "Mathematica"
  },

@@ -132,7 +132,7 @@
  "source": {
   "license": "Apache-2.0",
   "sha256": "4f72d0079c5f7ec0d46235009cd87a93189dcc5884aa6583b329b8351ad252ce",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/freekdh/GeneticRescue/blob/62226b4fd2ba25a1891bf02e3d0272b67897409f/Models/Analytical_models/2Locus_models.nb",
   "written_for": "Mathematica"
  },

@@ -20,7 +20,7 @@ thead th { color: var(--soft); font-weight: 600; font-size: 14px; } tbody th { f
 button { font: inherit; color: inherit; background: none; border: 1px solid transparent; border-radius: 6px; padding: 1px 7px; cursor: pointer; text-align: left; }
 button:hover { border-color: var(--line); background: var(--panel); } button[aria-pressed=true] { border-color: var(--link); background: var(--panel); }
 button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
-.right { color: var(--right); } .partly { color: var(--partly); } .wrong { color: var(--wrong); } .none { color: var(--none); } .wait, .gap, .check { color: #a99de0; }
+.right { color: var(--right); } .partly { color: var(--partly); } .wrong { color: var(--wrong); } .none { color: var(--none); } .wait, .gap, .check, .unsettled { color: #a99de0; }
 .filters { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 10px 0 14px; }
 .filters button { border-color: var(--line); }
 select { font: inherit; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
@@ -64,8 +64,8 @@ select, input#number { font: inherit; color: inherit; background: var(--panel); 
 <script>
 const D = JSON.parse(document.getElementById('data').textContent), $ = id => document.getElementById(id);
 const number = n => n.toLocaleString('en-US');
-const GROUPS = [['right', 'right'], ['partly', 'in part'], ['wrong', 'wrong'], ['none', 'no answer'], ['wait', 'not run'], ['gap', 'unsupported'], ['check', 'perhaps wrong']];
-const OPEN = ['wait', 'gap', 'check'];  // ours, not the system's
+const GROUPS = [['right', 'right'], ['partly', 'in part'], ['wrong', 'wrong'], ['none', 'no answer'], ['wait', 'not run'], ['gap', 'unsupported'], ['check', 'perhaps wrong'], ['unsettled', 'not settled']];
+const OPEN = ['wait', 'gap', 'check', 'unsettled'];  // ours, not the system's
 const group = a => a ? a.group : 'wait';
 const wayOf = (p, name) => p.ways.find(w => w.name === name) || {answers: {}};
 const byWay = name => (p, s) => group(wayOf(p, name).answers[s]);
@@ -189,8 +189,9 @@ function content(p) {
   if (p.approach) { fact("Author's way", p.approach.author); fact('Better way', p.approach.better); }
   fact('Topic', [D.sections.topics[p.topic].title, ...(p.secondary_topics || []).map(t => D.sections.topics[t].title)].join('; '));
   fact('Labels', [p.subtopic, ...p.difficulties].filter(Boolean).join('; '));
-  fact('Right answer', {direct: 'Checked with the problem itself. ', Mathematica: !OPEN.includes(p.stands.mathematica) ? 'Mathematica\'s answer; no other system differs. ' : 'To be compared with Mathematica. ', 'to be run': 'To be compared with Mathematica. ', derived: ''}[p.reference.kind] + p.reference.how);
+  fact('Right answer', {direct: 'Checked with the problem itself. ', Mathematica: !OPEN.includes(p.stands.mathematica) ? 'Mathematica\'s answer; no other system differs. ' : 'To be compared with Mathematica. ', 'to be run': 'To be compared with Mathematica. ', derived: '', agreement: '', open: 'Not settled. '}[p.reference.kind] + p.reference.how);
   if (p.languages) fact('Counted as', ...D.systems.map(s => el('div', {}, `${s.name}: `, el('span', {class: stands(p, s.system)}, GROUPS.find(([k]) => k === stands(p, s.system))[1]), p.languages[s.system] ? ` (${p.languages[s.system]})` : '')));
+  if (p.author_answer) fact("Author's answer", el('code', {}, p.author_answer), ' (not checked)');
   if (p.notes) fact('Notes', p.notes);
   fact('Origin', D.sections.origins[p.origin].title + (p.origin_kind ? ', ' + p.origin_kind : '') + (p.drawn === 'chosen' ? '; picked by hand' : '; drawn at random'));
   fact('Source', p.url ? el('a', {href: p.url, rel: 'noopener'}, p.site) : p.site, (p.for ? `, written for ${p.for}` : '') + (!p.url ? '' : p.license ? `; license of the original: ${p.license}` : '; the original states no license'));

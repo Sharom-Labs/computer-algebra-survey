@@ -94,7 +94,7 @@
  "source": {
   "license": null,
   "sha256": "5f73b28344f6d0dc277f9ce2ba1e34888bedc6f2a9c5bca754cf454fe3ecdc51",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/Foadsf/fricas-pro-cli/blob/c596208bdeeffe4c95f7c310c78b332f7d5e2698/examples/002_polynomials_calculus.input",
   "written_for": "FriCAS"
  },

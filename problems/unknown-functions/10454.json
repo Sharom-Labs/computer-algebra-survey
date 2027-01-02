@@ -3,6 +3,8 @@
  "name": "mathematica-differentiate-fca47272e251",
  "title": "Derivative of y(x)^2 + y(x)",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original uses this step inside a larger expression or call, which the conversion left out.",
  "topic": "unknown-functions",
  "secondary_topics": [],
  "subtopic": "differentiate",
@@ -95,7 +97,7 @@
  "source": {
   "license": "CC BY-SA 4.0",
   "sha256": "d327f0e2f97f2e5a7b30d14359fba4920c1ea6907ecd88e851a945119f1be687",
-  "site": "Stack Exchange",
+  "site": "Mathematica Stack Exchange",
   "url": "https://mathematica.stackexchange.com/q/240832",
   "written_for": "Mathematica"
  },

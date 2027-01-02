@@ -221,8 +221,12 @@
   "check": {
    "$ref": "#/$defs/check"
   },
+  "author_answer": {
+   "description": "What the author gave as the answer, in the survey's notation. It is shown, and nothing is judged by it.",
+   "type": "string"
+  },
   "reference": {
-   "description": "Where the right answer comes from. direct: the checker tests an answer with the problem itself. Mathematica: its answer, where no other system differed. derived: worked out, or from a theorem or a textbook; always so where systems differed. to be run: Mathematica hasn't answered it yet; the value in the check is our own expectation.",
+   "description": "Where the right answer comes from. direct: the checker tests an answer with the problem itself. Mathematica: its answer, where no other system differed. derived: worked out, or from a theorem or a textbook; always so where systems differed. to be run: Mathematica hasn't answered it yet; the value in the check is our own expectation. agreement: independent systems gave the same, and none differed. open: nobody knows it yet, and the check is agreement.",
    "type": "object",
    "additionalProperties": false,
    "required": [
@@ -235,7 +239,9 @@
       "direct",
       "Mathematica",
       "derived",
-      "to be run"
+      "to be run",
+      "agreement",
+      "open"
      ]
     },
     "how": {

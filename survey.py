@@ -6,7 +6,8 @@
     python3 survey.py run verin --python PATH   use an interpreter that already has the system
     python3 survey.py judge                judge the stored answers again, as far as the checker, the record, or the answer changed
     python3 survey.py doubts               answers that failed their check and need a look, in groups by likely cause
-    python3 survey.py confirm maxima "2178 direct" 2177 2180    these have the same cause as the one that was repeated by hand
+    python3 survey.py settle               for problems without a known answer: take what independent systems agree on
+python3 survey.py confirm maxima "2178 direct" 2177 2180    these have the same cause as the one that was repeated by hand
     python3 survey.py page                 write both pages in site/ from the stored results; needs nothing installed
     python3 survey.py check                check the records, the checker, and the results; --all also tests what passed before
     python3 survey.py draft FILE ...       try records that have no id yet
@@ -28,6 +29,7 @@ import sys
 import tempfile
 import time
 import venv
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -98,8 +100,10 @@ def number(problem):
     return f"{sections()['topics'][problem['topic']]['number']}.{problem['id']}"
 
 
-def problems():
-    return sorted((json.loads(p.read_text()) for p in ROOT.glob("problems/*/*.json")), key=lambda p: p["id"])
+def problems(withdrawn=False):
+    """A withdrawn problem keeps its file, and takes no part in anything else."""
+    everything = (json.loads(p.read_text()) for p in ROOT.glob("problems/*/*.json"))
+    return sorted((p for p in everything if withdrawn or "until" not in p), key=lambda p: p["id"])
 
 
 def stored_runs():
@@ -479,6 +483,36 @@ def doubts(args):
     print(f"{sum(map(len, groups.values()))} answers in {len(groups)} groups")
 
 
+def settle(args):
+    """Takes what independent systems agree on as the right answer of the problems that have none, and lists those where answers differ."""
+    sys.path[:0] = [str(ROOT / "checker"), str(ROOT / "systems/shared")]
+    from agreement import SHORTEST, settled
+    from expressions import parse
+    from report import size
+    answers = {}
+    for path in stored_runs():
+        d = load(path, args.only)
+        for r in d["results"]:
+            if r["way"] == "direct":
+                answers.setdefault(r["id"], []).append((d["system"], f"{d['name']} {d['version']}", r))
+    # also those whose value our checker can't calculate for any answer
+    undecided = lambda rows: rows and all(r["summary"] == "not supported yet" and r["correct"] == "undecided" for _, _, r in rows if r["outcome"] == "answered") and any(r["outcome"] == "answered" for _, _, r in rows)
+    waiting = [p for p in problems() if (not args.only or p["topic"] in args.only) and (p["check"]["method"] == "agreement" or p["check"] == {"method": "computed"} and undecided(answers.get(p["id"])) or p["reference"]["how"].startswith(SHORTEST))]
+    counts = Counter()
+    for p in waiting:
+        state, text, how = settled(p, answers.get(p["id"], []))
+        simplify = p["problem"]["operation"] == "simplify"
+        if simplify and "value" in p["check"] and (state != "settled" or size(parse(text, p["functions"])) >= size(parse(p["check"]["value"], p["functions"]))):
+            continue  # nobody has found a shorter form since
+        counts[state] += 1
+        if state == "settled":
+            file = ROOT / "problems" / p["topic"] / f"{p['id']}.json"
+            file.write_text(json.dumps({**p, "check": {"method": "equals", "value": text, **({"short_form": True} if simplify else {})}, "reference": {"kind": "direct" if simplify else "agreement", "how": how}}, indent=1, ensure_ascii=False) + "\n")
+        elif state == "differ" or args.long:
+            print(f"{p['id']} {state}: {p['text'][:150]}\n    {how}")
+    print(", ".join(f"{n} {k}" for k, n in counts.items()) or "no problem waits for an answer", "; now run judge" if counts["settled"] else "", sep="")
+
+
 def confirm(args):
     """Notes in confirmed.json that answers have the same cause as one that was repeated by hand."""
     path, stored = RESULTS / "confirmed.json", {f"{r['id']} {r['way']}": r for p in stored_runs() for d in [load(p)] if d["system"] == args.system for r in d["results"]}
@@ -510,6 +544,9 @@ def main():
     q = commands.add_parser("doubts", help="the answers that failed their check and that nobody has repeated by hand, in groups by likely cause")
     q.add_argument("system", nargs="?")
     q.add_argument("--long", action="store_true", help="show every answer of each group")
+    w = commands.add_parser("settle", help="take what independent systems agree on as the right answer where none is known, and list where they differ")
+    w.add_argument("--only", type=lambda x: x.split(","), help="topics, with commas between them")
+    w.add_argument("--long", action="store_true", help="also list the problems that only one system answers")
     f = commands.add_parser("confirm", help="note that answers have the same cause as one that was repeated by hand")
     f.add_argument("system")
     f.add_argument("like", help='the one that was repeated, such as "2178 direct"')
@@ -546,6 +583,8 @@ def main():
         doubts(parsed)
     elif parsed.command == "confirm":
         confirm(parsed)
+    elif parsed.command == "settle":
+        settle(parsed)
     elif parsed.command == "draft":
         from drafts import main as drafts
         drafts(ROOT, parsed.paths, parsed.kinds)

@@ -1,7 +1,7 @@
 {
  "survey": "Computer Algebra Survey",
  "edition": "2027.1-draft",
- "edition_hash": "9e826ada7f85d7c4bbc44ab17a34747f1b6919bbac04ad3dcf8bd4841dfc8758",
+ "edition_hash": "d1615648f49c6c15c49f127be4baead67e8fe894c09e767220d3c3f7d7d29436",
  "trial": true,
  "system": "fricas",
  "name": "FriCAS",

@@ -3,6 +3,8 @@
  "name": "mathematica-integrate-b0cf760c4603",
  "title": "Double integral of MP",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The conversion left the name of an expression in the original standing as an unknown.",
  "topic": "several-variables",
  "secondary_topics": [],
  "subtopic": "integrate",
@@ -85,7 +87,7 @@
  "source": {
   "license": "CC BY-SA 3.0",
   "sha256": "d971d202fc57bf2bbfd9090f6ed6b22d70a6b4b32471a0fa5a82dc9217956508",
-  "site": "Stack Exchange",
+  "site": "Mathematica Stack Exchange",
   "url": "https://mathematica.stackexchange.com/q/133864",
   "written_for": "Mathematica"
  },

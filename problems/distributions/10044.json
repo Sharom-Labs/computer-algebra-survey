@@ -3,6 +3,8 @@
  "name": "mathematica-density-fa5758076c81",
  "title": "Density of X",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original uses this step inside a larger expression or call, which the conversion left out.",
  "topic": "distributions",
  "secondary_topics": [],
  "subtopic": "density",
@@ -84,7 +86,7 @@
  "source": {
   "license": "CC BY-SA 2.5",
   "sha256": "e9695bae2592e2c9916f532a0d2103aeb2e4109b7c9e7cac835c252ba6a33610",
-  "site": "Stack Exchange",
+  "site": "Stack Overflow",
   "url": "https://stackoverflow.com/q/3791314",
   "written_for": "Mathematica"
  },

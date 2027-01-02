@@ -3,6 +3,8 @@
  "name": "mathematica-integrate-33ffea79613f",
  "title": "Double integral of Ib",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The conversion left the name of an expression in the original standing as an unknown.",
  "topic": "several-variables",
  "secondary_topics": [],
  "subtopic": "integrate",
@@ -113,7 +115,7 @@
  "source": {
   "license": "CC BY-SA 4.0",
   "sha256": "983e4598a3e4249f79f0c610f2aebf9f057b5816f886864060ec7d554f2093fa",
-  "site": "Stack Exchange",
+  "site": "Mathematica Stack Exchange",
   "url": "https://mathematica.stackexchange.com/q/236821",
   "written_for": "Mathematica"
  },

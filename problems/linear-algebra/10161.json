@@ -151,7 +151,7 @@
  "source": {
   "license": "MIT",
   "sha256": "ea734803ba45d3e6fc110cd142040b5ac1f743f2aaaff06e73b210f4fc39dadb",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/ngphloc/mum/blob/e2b2682d9e61cd090b4e6dd0ffbd054ea0b64fbf/articles/ContinuousObservationHMM-Kasmera/artifact/ContinuousObservationHMM-HFSP-1.nb",
   "written_for": "Mathematica"
  },

@@ -3,6 +3,8 @@
  "name": "mathematica-integrate-40a6140956b4",
  "title": "Double integral of integrand",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The conversion left the name of an expression in the original standing as an unknown.",
  "topic": "several-variables",
  "secondary_topics": [],
  "subtopic": "integrate",
@@ -93,7 +95,7 @@
  "source": {
   "license": "CC BY-SA 3.0",
   "sha256": "686ea318380248aef44a898e5a8a668b538c8a768d0a81278edfa308a2c41792",
-  "site": "Stack Exchange",
+  "site": "Mathematics Stack Exchange",
   "url": "https://math.stackexchange.com/a/686225",
   "written_for": "Mathematica"
  },

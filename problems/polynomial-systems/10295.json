@@ -159,7 +159,7 @@
  "source": {
   "license": "BSD-2-Clause",
   "sha256": "5be511a337688d5c07ead1f4aec4a32b87f195753628f7ca7e1388c939ba38d9",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/daly/axiom/blob/351e6e2beb142071a2b01738f09e0fea7586d5e5/src/input/equation2.input.pamphlet",
   "written_for": "FriCAS"
  },

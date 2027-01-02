@@ -3,6 +3,8 @@
  "name": "mathematica-sum-c65ea1ae4cb0",
  "title": "Sum of an expression with sqrt from 1 to 100",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original uses this step inside a larger expression or call, which the conversion left out.",
  "topic": "sums-and-products",
  "secondary_topics": [],
  "subtopic": "sum",
@@ -443,7 +445,7 @@
  "source": {
   "license": "CC BY-SA 3.0",
   "sha256": "3a48cfc9cfd54b63febb16ff4b2c7897ecebe271ccbdbfbd5f5b24fedea293c5",
-  "site": "Stack Exchange",
+  "site": "Mathematics Stack Exchange",
   "url": "https://math.stackexchange.com/q/1592675",
   "written_for": "Mathematica"
  },

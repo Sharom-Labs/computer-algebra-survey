@@ -114,7 +114,7 @@
  "source": {
   "license": "BSD-2-Clause",
   "sha256": "5043918c1a8eb411192884767b39cb61b7b17fdde66075e508eed983ec6820f2",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/daly/axiom/blob/351e6e2beb142071a2b01738f09e0fea7586d5e5/src/input/linalg.input.pamphlet",
   "written_for": "FriCAS"
  },

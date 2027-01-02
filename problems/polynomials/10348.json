@@ -3,6 +3,8 @@
  "name": "symbolics-expand-46732f0b127e",
  "title": "Expanded form of gx - (a*b + b)*x - a*b",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The conversion left the name of an expression in the original standing as an unknown.",
  "topic": "polynomials",
  "secondary_topics": [],
  "subtopic": "expand",
@@ -115,7 +117,7 @@
  "source": {
   "license": "MIT",
   "sha256": "62322b7b969e8d9a75a5e1b6e6a047c9dd6b6b83e9908f474463ad958955916b",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/JuliaSymbolics/Symbolics.jl/blob/e311bf5126cc3450d393ced49e103fe01cd9d269/test/utils.jl",
   "written_for": "Symbolics.jl"
  },

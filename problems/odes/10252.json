@@ -154,7 +154,7 @@
  "source": {
   "license": "MIT",
   "sha256": "ac786c3b5b92ae99027a5f449d719ce40a99a6c7ec0af6e6352627a317a1be50",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/erikpsw/mathematica/blob/6384d7695d513d86fa3c7b9358346a18e9225dbd/Solve.nb",
   "written_for": "Mathematica"
  },

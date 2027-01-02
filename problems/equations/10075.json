@@ -123,7 +123,7 @@
  "source": {
   "license": "BSD-2-Clause",
   "sha256": "0ebdb64ad242eb0d4bef23037b4aa467daf08f591b446d488fd90e39e565a289",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/reduce-algebra/reduce-algebra/blob/c15fb7cacb44248067de01d6239beac32b4a06ab/packages/solve/solve.tst",
   "written_for": "REDUCE"
  },

@@ -3,6 +3,8 @@
  "name": "mathematica-differentiate-bae91e6e2adf",
  "title": "Derivative of g(x)^(-1/2)*u(x)",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original uses this step inside a larger expression or call, which the conversion left out.",
  "topic": "unknown-functions",
  "secondary_topics": [],
  "subtopic": "differentiate",
@@ -104,7 +106,7 @@
  "source": {
   "license": "CC BY-SA 3.0",
   "sha256": "12aed28385bb0a429973efd5c1e34d7b7309dd959ce3356e2d1d1479960b31fe",
-  "site": "Stack Exchange",
+  "site": "Mathematica Stack Exchange",
   "url": "https://mathematica.stackexchange.com/q/160130",
   "written_for": "Mathematica"
  },

@@ -117,7 +117,7 @@
  "source": {
   "license": "MIT",
   "sha256": "8830856ad0f74e291b47fefe14add8cc94acda9b2eb8028b71da647d870650fb",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/BK-Modding/hyperellipticcurve_cryptography/blob/3d517bac3adc4c17b4a709f11c592ceeb786d4aa/mathematica/example_3_ord.nb",
   "written_for": "Mathematica"
  },

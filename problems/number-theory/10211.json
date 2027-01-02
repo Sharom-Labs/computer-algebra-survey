@@ -64,7 +64,7 @@
  "source": {
   "license": null,
   "sha256": "50f93b8626c1909cef668738687ab9717c1d78402b1f0731468fdff791578d47",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/Foadsf/fricas-pro-cli/blob/c596208bdeeffe4c95f7c310c78b332f7d5e2698/examples/003_number_theory.input",
   "written_for": "FriCAS"
  },

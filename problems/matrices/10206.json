@@ -3,6 +3,8 @@
  "name": "mathematica-inverse-e8a6b39db742",
  "title": "Inverse of matrix([-0.5, 0, 0], [3, 1, 0], [1, 0, 1])",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original uses this step inside a larger expression or call, which the conversion left out.",
  "topic": "matrices",
  "secondary_topics": [],
  "subtopic": "inverse",
@@ -106,7 +108,7 @@
  "source": {
   "license": "CC BY-SA 3.0",
   "sha256": "3f3e98ef0d8577a02f5f22e4baa845df751d1bf755dccce83e3d2ce2007dd02d",
-  "site": "Stack Exchange",
+  "site": "Mathematics Stack Exchange",
   "url": "https://math.stackexchange.com/q/334443",
   "written_for": "Mathematica"
  },

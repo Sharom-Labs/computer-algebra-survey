@@ -3,6 +3,8 @@
  "name": "mathematica-differentiate-1f886f03fc2f",
  "title": "Derivative of x^2*f(x)",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original uses this step inside a larger expression or call, which the conversion left out.",
  "topic": "unknown-functions",
  "secondary_topics": [],
  "subtopic": "differentiate",
@@ -87,7 +89,7 @@
  "source": {
   "license": "CC BY-SA 4.0",
   "sha256": "bb9f291dcac2c9cb6f162272c6944330b1223a4ef1d449734a45405cafc13dc9",
-  "site": "Stack Exchange",
+  "site": "Mathematica Stack Exchange",
   "url": "https://mathematica.stackexchange.com/q/172875",
   "written_for": "Mathematica"
  },

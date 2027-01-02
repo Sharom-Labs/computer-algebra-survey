@@ -152,7 +152,7 @@
  "source": {
   "license": "BSD-3-Clause",
   "sha256": "b58ff591c30325809c0d634169a234e0171cbef71ecebda8af2c339a02ace04c",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/fricas/fricas/blob/f6c146ab9517fd88a3ebe49c1e996616aee61c61/src/input/tutchap2.input",
   "written_for": "FriCAS"
  },

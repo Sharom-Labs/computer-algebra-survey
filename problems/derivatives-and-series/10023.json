@@ -3,6 +3,8 @@
  "name": "mathematica-differentiate-0b54d66651df",
  "title": "Second derivative of x^(p + q - 2*(m + n + 1))",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original uses this step inside a larger expression or call, which the conversion left out.",
  "topic": "derivatives-and-series",
  "secondary_topics": [],
  "subtopic": "differentiate",
@@ -116,7 +118,7 @@
  "source": {
   "license": "CC BY-SA 3.0",
   "sha256": "6c5ece12a3eff8060a589d18e0e63fd4170a89e59cfd317c2da67584823224a4",
-  "site": "Stack Exchange",
+  "site": "Mathematics Stack Exchange",
   "url": "https://math.stackexchange.com/q/78996",
   "written_for": "Mathematica"
  },

@@ -132,7 +132,7 @@
  "source": {
   "license": "MIT",
   "sha256": "2db82d4a3418979d09894f126b90bd2855a3fd5414d807c270461eb335da74e0",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/charleskawczynski/Oceananigans.jl/blob/c34e6cd2166bbaa057186ffa795d348c1802485f/validation/convergence_tests/derive_forced_fixed_slip.nb",
   "written_for": "Mathematica"
  },

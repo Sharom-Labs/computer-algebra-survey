@@ -3,6 +3,8 @@
  "name": "mathematica-determinant-d092ee8cab6c",
  "title": "Determinant of a 3 by 3 matrix",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original solves an equation with this expression. The conversion took only the inner step.",
  "topic": "matrices",
  "secondary_topics": [],
  "subtopic": "determinant",
@@ -384,7 +386,7 @@
  "source": {
   "license": "CC BY-SA 3.0",
   "sha256": "691e074817d0c7b332bd13ad301b5b09d19adb032bea7b1f899a6a967867e0f0",
-  "site": "Stack Exchange",
+  "site": "Mathematica Stack Exchange",
   "url": "https://mathematica.stackexchange.com/q/133944",
   "written_for": "Mathematica"
  },

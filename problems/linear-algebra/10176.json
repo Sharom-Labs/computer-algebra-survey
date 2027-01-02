@@ -305,7 +305,7 @@
  "source": {
   "license": "BSD-3-Clause",
   "sha256": "2b0439b98a575e5ecd3e331fd4b6daaf82d6fe6a1844fd6cb1ab1e38a69c1765",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/bxl295/m4extreme/blob/2a4a20ebb5b4e971698f7c981de140d31a5e550c/SRC/External/stlib/packages/numerical/interpolation/Interpolation1D.nb",
   "written_for": "Mathematica"
  },

@@ -112,7 +112,7 @@
  "source": {
   "license": "Unlicense",
   "sha256": "d650671f99ecfedc2b4b93f31789fdcb54beba2c54709f5c16a7a12666ff765c",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/sguzman/collatz-junk/blob/dda1f9378e927c342f632f3a55a7f69828764f4f/notes/collatz_also_patterns.nb",
   "written_for": "Mathematica"
  },

@@ -3,6 +3,8 @@
  "name": "mathematica-differentiate-ef22e7fb6696",
  "title": "Derivative of 12*t^2/(1 + t^3)",
  "since": "2027.1",
+ "until": "2027.1",
+ "withdrawn_because": "The original solves an equation with this expression. The conversion took only the inner step.",
  "topic": "derivatives-and-series",
  "secondary_topics": [],
  "subtopic": "differentiate",
@@ -100,7 +102,7 @@
  "source": {
   "license": "CC BY-SA 4.0",
   "sha256": "8c1cf91316512f027b0498712bd066ce92c299ba6c2b3465b4fe595eedb0bad9",
-  "site": "Stack Exchange",
+  "site": "Stack Overflow",
   "url": "https://stackoverflow.com/q/75955314",
   "written_for": "Mathematica"
  },

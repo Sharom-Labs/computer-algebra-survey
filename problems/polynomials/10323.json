@@ -126,7 +126,7 @@
  "source": {
   "license": "GPL-3.0",
   "sha256": "7f3ba9b6d9f7377b1d64a03bf7f6ef52c8df871617cccca2d26e3270609630c7",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/sagemath/giac/blob/17111557c06948edf2599934d02ba393a54ae8db/check/testcas",
   "written_for": "Giac"
  },

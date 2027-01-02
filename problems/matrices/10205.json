@@ -123,7 +123,7 @@
  "source": {
   "license": "MIT",
   "sha256": "797f5b6f0f82add1a8fa29b63bb065be3b36f9815c319a2dba3cca4c8b2dd64a",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/NeuPhysics/mathematica-codebase/blob/bd7d059909b58a9fd20f45f63625953dbb245e35/dispersion-relation/spherical-harmonics.nb",
   "written_for": "Mathematica"
  },

@@ -109,7 +109,7 @@
  "source": {
   "license": "MIT",
   "sha256": "3b188e32a9f672f1f76b5161c1553acb85be3b1ee6087c8fa8ae62be6c456378",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/huvers/reservoir_computing/blob/feab4f21509979845312e0d355137c8ff4362c9b/ReservoirComputing.nb",
   "written_for": "Mathematica"
  },

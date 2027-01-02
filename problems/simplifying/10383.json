@@ -119,7 +119,7 @@
  "source": {
   "license": "BSD-3-Clause",
   "sha256": "158a60ec0ebf2b45bc2a5fc742a588fe60e80c21d7fe265021f84495e963391c",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/fricas/fricas/blob/master/src/input/bugs2024.input#L20",
   "written_for": "FriCAS"
  },

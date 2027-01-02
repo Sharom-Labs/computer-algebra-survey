@@ -88,7 +88,7 @@
  "source": {
   "license": "MIT",
   "sha256": "7bf63ee0cf7b0b708d2cc49c40904a0826f66405dc99b7edbfd12d4cbeb89293",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/leakec/tfc/blob/f814be4643270498a68bb0859720191ff7216012/examples/TfcBook/Chapter_2/Problem_3.cdf",
   "written_for": "Mathematica"
  },

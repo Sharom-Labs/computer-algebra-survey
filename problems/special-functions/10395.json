@@ -164,7 +164,7 @@
  "source": {
   "license": "BSD-3-Clause",
   "sha256": "f1514d542c1625f7b7f424f1699cd09450c3c37f55b71d5d17d7e9e87a7a917d",
-  "site": "Published program or test",
+  "site": "GitHub",
   "url": "https://github.com/fricas/fricas/blob/f6c146ab9517fd88a3ebe49c1e996616aee61c61/src/input/integ.input",
   "written_for": "FriCAS"
  },

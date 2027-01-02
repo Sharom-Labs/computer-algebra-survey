@@ -14,7 +14,7 @@ import extend  # noqa: F401  (more kinds of checks)
 from build import all_languages
 from check import findings, tree
 from evaluate import value
-from expressions import parse
+from expressions import parse, show
 from mathematica_conversion import offline
 from one_at_a_time import check_answers, check_records
 from remembered import Deciding, Remembered, in_parallel, key, names_outside, parts
@@ -85,7 +85,7 @@ def uneven_rows(everything):
     in_words = {t["topic"] for t in json.loads((ROOT / "site/assessments.json").read_text())["topics"]}
     if seen < len({p["topic"] for p in everything} - in_words):
         faults.append(f"only {seen} rows found on the page")
-    known, number_of = {"right", "partly", "wrong", "none", "wait", "gap", "check"}, Counter()
+    known, number_of = {"right", "partly", "wrong", "none", "wait", "gap", "check", "unsettled"}, Counter()
     results = json.loads(re.search(r'id="data">(.*?)</script>', (ROOT / "site/results.html").read_text(), re.S)[1])
     ours = {p["id"]: p["topic"] for p in everything}
     for path in sorted((ROOT / "site/topics").glob("*.js")):
@@ -116,6 +116,19 @@ def miscounted_languages():
     return [f"code that is {' and '.join(k)} counts as {got}, not {wanted}" for k, wanted in cases.items() if (got := all_languages(list(map(row, k)))[0]) != wanted]
 
 
+def unsettled():
+    """When answers of independent systems become the right one (RULES.md, "Problems without a known answer")."""
+    from agreement import settled
+    x = {"domain": "real", "sign": "positive"}
+    p = {**question("compute", {"method": "agreement"}, {"x": x}, of="x"), "ways": [{"name": "direct", "steps": [{"name": "s1", "operation": "compute", "of": "x"}]}]}
+    two, same, other = ["multiply", 2, "x"], ["add", "x", "x"], ["multiply", 3, "x"]
+    row = lambda system, e: (system, system, {"outcome": "answered", "answer": show(e), "raw": {"steps": [{"name": "s1", "kind": "value", "value": e}]}})
+    cases = [([("mathematica", two)], "too few systems"), ([("mathematica", two), ("maxima", same)], "settled"), ([("sympy", two), ("maxima", same)], "too few systems"),
+             ([("sympy", two), ("bela", same), ("maxima", same)], "too few systems"), ([("sympy", two), ("fricas", same), ("maxima", same)], "settled"),
+             ([("mathematica", two), ("maxima", same), ("verin", other)], "differ"), ([], "no answer")]
+    return [f"the answers {given} are {got}, not {wanted}" for given, wanted in cases if (got := settled(p, [row(*g) for g in given])[0]) != wanted]
+
+
 def main(jobs=1, everything_again=False, only=None):
     schema = json.loads((ROOT / "schema/problem.schema.json").read_text())
     sections = json.loads((ROOT / "schema/sections.json").read_text())
@@ -125,7 +138,9 @@ def main(jobs=1, everything_again=False, only=None):
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         faults += [f"{path.name}: {f}" for f in module.faults()]
-    topics = {p["id"]: p["topic"] for p in everything}
+    files = problems(withdrawn=True)
+    topics = {p["id"]: p["topic"] for p in files}
+    faults += [f"{p['id']}: withdrawn without a reason, or a reason without `until`" for p in files if ("until" in p) != bool(p.get("withdrawn_because"))]
     if unknown := set(only or []) - set(sections["topics"]):
         raise SystemExit(f"no topic {', '.join(sorted(unknown))}")
     wanted = lambda topic: not only or topic in only
@@ -144,7 +159,7 @@ def main(jobs=1, everything_again=False, only=None):
     known.save(not only)
     records_tested = len(new)
     for field in ("id", "name"):
-        faults += [f"{field} used twice: {k}" for k, n in Counter(p[field] for p in everything).items() if n > 1]
+        faults += [f"{field} used twice: {k}" for k, n in Counter(p[field] for p in files).items() if n > 1]
 
     current, tried = {(p["id"], w["name"]): (p, w) for p in everything for w in p["ways"]}, Counter()
     code, answers_tested, answers = judging(ROOT / "tests/one_at_a_time.py"), 0, 0
@@ -214,7 +229,7 @@ def main(jobs=1, everything_again=False, only=None):
         answer_ = {"steps": [{"name": "s1", "kind": "solutions", "cases": [{"solutions": [{"y": parse(text)}], "complete": True}]}]}
         if (got := report(flat, {"name": "direct"}, answer_)["summary"]) != wanted:
             faults.append(f"{text} for y'' = y is judged: {got}, not {wanted}")
-    faults += miscounted_languages() + uneven_rows(everything) + unfounded_assessments(sections, everything)
+    faults += miscounted_languages() + unsettled() + uneven_rows(everything) + unfounded_assessments(sections, everything)
     known = {"x + 1": 2, "-x": 1, "1/2": 1, "sqrt(x)": 2, "exp(-x^2)": 3, "2*sin(x)/3": 4, "1/x": 2}
     faults += [f"size of {k} is {size(tree(k))}, not {n}" for k, n in known.items() if size(tree(k)) != n]
     print(f"{len(everything)} problems, {sum(len(p['ways']) for p in everything)} ways, hash {edition_hash()}")
