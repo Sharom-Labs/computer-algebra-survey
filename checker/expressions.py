@@ -206,7 +206,7 @@ class Reader:
             name = self.take()
             self.take("(")
             args = self.arguments()
-            return ["partial", name, ["list", *(places.count(k + 1) for k in range(len(args)))], *args]
+            return [*(["partial"] if name in self.functions else ["opaque", "partial_derivative"]), name, ["list", *(places.count(k + 1) for k in range(len(args)))], *args]
         if kind != "name":
             raise Unreadable(f"unexpected {text!r}")
         self.take()

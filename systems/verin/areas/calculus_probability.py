@@ -42,7 +42,21 @@ def _elliptic(name, complete, incomplete):
     return read
 
 
+SETS = {"ℝ": lambda x: ["eq", ["im", x], 0], "ℤ": lambda x: ["eq", x, ["floor", ["re", x]]], "ℂ": lambda x: ["const", "true"],
+        **{f"{name}Reals": lambda x, sign=sign: ["and", ["eq", ["im", x], 0], [sign, ["re", x], 0]]
+           for name, sign in (("Positive", "gt"), ("Negative", "lt"), ("Nonnegative", "ge"), ("Nonpositive", "le"))}}
+
+
+def _element(a):
+    """x ∈ ℝ as a condition; the parser hands over the set as text."""
+    for name, condition in SETS.items():
+        if a[1][2] in (name, f"['opaque', 'set', '{name}']"):
+            return condition(a[0])
+    return ["opaque", "element_of", *a]
+
+
 READ = {
+    "element_of": _element, "airy_ai": lambda a: ["airy_ai", *a], "airy_bi": lambda a: ["airy_bi", *a],
     "bessel_first_kind": _swapped("bessel_j"), "bessel_second_kind": _swapped("bessel_y"), "modified_bessel_first_kind": _swapped("bessel_i"),
     "modified_bessel_second_kind": _swapped("bessel_k"), "legendre": _swapped("legendre_p"), "hermite_physicists": _swapped("hermite_h"),
     "chebyshev_first_kind": _swapped("chebyshev_t"), "chebyshev_second_kind": _swapped("chebyshev_u"),
