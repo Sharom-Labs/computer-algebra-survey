@@ -60,6 +60,22 @@
    "call": "FortranForm[Surd[x, 3]]",
    "numbers": "Gives Surd(x,3). gfortran: function 'surd' has no type. Fortran has no such function."
   },
+  "4042 c": {
+   "call": "CForm[51 (Sqrt[1 + 408/103 x^3 + 4 x^6/10609] - 1)/x^3]",
+   "numbers": "The code says what the formula says, and loses digits near 0: at x = 1e-4 it gives 101.0125317, and 101.0097087 is right; at x = 1e-6 it gives 0."
+  },
+  "4042 fortran": {
+   "call": "FortranForm[51 (Sqrt[1 + 408/103 x^3 + 4 x^6/10609] - 1)/x^3]",
+   "numbers": "Gives (51*(-1 + Sqrt(1 + (408*x**3)/103. + (4*x**6)/10609.)))/x**3, which loses digits near 0: at x = 1e-4 it is 101.0125317, and 101.0097087 is right; at x = 1e-6 it is 0."
+  },
+  "4043 fortran": {
+   "call": "FortranForm[3/40007 + 2 t/40007]",
+   "numbers": "Gives 0.00007498687729647311 + (2*t)/40007., without d0, which Fortran reads with 7 digits. At t = 1 the code gives 1.2497812927e-4; with d0 it is 1.2497812883e-4."
+  },
+  "4045 fortran": {
+   "call": "FortranForm[Piecewise[{{1.31446 Tan[1.58986 y] + 0.91209 y, Abs[y] < 0.84136}, {1/(Sign[y] - y), Abs[y] < 1}}, Undefined]]",
+   "numbers": "Gives ConditionalExpression(Piecewise(List(...)), ...) with Sign(y). gfortran doesn't compile it: Fortran has no such functions, and sign needs two arguments."
+  },
   "4047 fortran": {
    "call": "FortranForm[x/15511210043330985984000000 + x^2/2954312706550833698643]",
    "numbers": "Gives x/1.5511210043330986e25 + x**2/2.9543127065508336e21, without d0, which Fortran reads with 7 digits. At x = 3 the code gives 3.0465872857e-21; with d0 it is 3.0465872381e-21."
