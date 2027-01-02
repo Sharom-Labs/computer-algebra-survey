@@ -146,14 +146,6 @@
    "call": "rust_code(51*(sqrt(1 + Rational(408, 103)*x**3 + 4*x**6/10609) - 1)/x**3)",
    "numbers": "Gives (...).sqrt() - 1. rustc: cannot subtract a whole number from f64."
   },
-  "4051 direct": {
-   "call": "plot(1/sin(x), (x, -1, 1), show=False)[0].get_data()",
-   "numbers": "No break in the 1,000 points, so the line joins both sides of x = 0. With detect_poles=True, 99 of the 1,000 points are left out."
-  },
-  "4058 direct": {
-   "call": "plot(1/sin(1/x), (x, Rational(1, 20), 1), show=False)[0].get_data()",
-   "numbers": "No break in the 1,000 points, so the line crosses x = 1/pi. With detect_poles=True, 150 of the 1,000 points are left out."
-  },
   "4088 direct": {
    "call": "simplify(Add(*[cos(k*x)/sin((k + 1)*x)**2/(2 + cos(k*x)) for k in range(1, 13)])), and Ctrl-C after 7 s",
    "numbers": "Still running after 32 more seconds of processor time. Ctrl-C in the first 5 s stops it at once."

@@ -100,7 +100,8 @@ def grown(system, step, n):
         i, j = probe["entry"]
         return str(S.N(e[i - 1, j - 1], probe["digits"]))
     if "at" in probe:
-        e = e.subs(dict.fromkeys(e.free_symbols, probe["at"]["*"]) if "*" in probe["at"] else {system.symbols[v]: x for v, x in probe["at"].items()})
+        # the check, not the question: numbers go straight into the place of the letters, as with Mathematica's /.
+        e = e.xreplace(dict.fromkeys(e.free_symbols, S.Integer(probe["at"]["*"])) if "*" in probe["at"] else {system.symbols[v]: S.sympify(x) for v, x in probe["at"].items()})
     return modular(S.sympify(e), probe["modulo"])
 
 
