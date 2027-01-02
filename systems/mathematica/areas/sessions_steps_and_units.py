@@ -1,6 +1,6 @@
 """Large expressions, saved files, and units with Mathematica.
 
-Sizes: one after the other in one kernel, each with what is left of the time. Saving: Put, and Get in a second kernel. Units: Quantity and UnitConvert.
+Sizes: one after the other in one kernel, each with what is left of the time; each finished size is written out at once, in case the next one ends the kernel. Saving: Put, and Get in a second kernel. Units: Quantity and UnitConvert.
 Processes: ParallelMap with subkernels. Not written yet: threads, and the steps that Wolfram|Alpha gives over the internet.
 """
 import json
@@ -121,15 +121,25 @@ def grow(job, step):
     text = "Module[{survey$left = True, survey$out = {}, survey$a, survey$from = TimeUsed[], survey$e},\n"
     for n in step["sizes"]:
         text += (f'If[survey$left, survey$a = Check[MemoryConstrained[TimeConstrained[{one_size(job, step, n)}, Max[0.1, {TOGETHER} - TimeUsed[] + survey$from], "time"], 3 10^9, "memory"], "message"];\n'
-                 f' If[! StringQ[survey$a], survey$a = "message"]; AppendTo[survey$out, "[{n}," <> survey$string[survey$a] <> "]"]; survey$left = StringMatchQ[survey$a, RegularExpression["-?[0-9.]+(e-?[0-9]+)?"]]];\n')
+                 f' If[! StringQ[survey$a], survey$a = "message"]; WriteString["stdout", "@@{{\\"finished\\":[{n}," <> survey$string[survey$a] <> "]}}\\n"]; AppendTo[survey$out, "[{n}," <> survey$string[survey$a] <> "]"]; survey$left = StringMatchQ[survey$a, RegularExpression["-?[0-9.]+(e-?[0-9]+)?"]]];\n')
     return text + "survey$list[survey$out]]"
 
 
 def grew(job, step, out):
-    got, results = plain(out), []
-    for n, a in got or []:
+    got = plain(out)
+    return described({"kind": "sizes", "results": sizes(got)}) if got else nothing(out)
+
+
+def broken_off(step, finished, ended, why):
+    """The kernel ended during one size: the sizes before it count, and this one gets the reason, as with the other systems."""
+    return described({"kind": "sizes", "results": [*sizes(finished), {"size": step["sizes"][len(finished)], "ended": ended, "why": why}]})
+
+
+def sizes(got):
+    results = []
+    for n, a in got:
         results.append({"size": n, "answer": a} if re.fullmatch(r"-?[\d.]+(e-?\d+)?", a) else {"size": n, "ended": a if a in ("time", "memory") else "clean error", "why": a if a != "message" else "a message instead of an answer"})
-    return described({"kind": "sizes", "results": results}) if got else nothing(out)
+    return results
 
 
 # ---------------------------------------------------------------- saved files
@@ -219,4 +229,5 @@ def show_steps(job, step):
 
 
 CALLS = {f.__name__: f for f in (calculate_units, grow, save, parallel, show_steps)}
+BROKEN_OFF = {"grow": broken_off}
 ANSWERS = {"parallel": paralleled, "calculate_units": calculated, "grow": grew, "save": opened}

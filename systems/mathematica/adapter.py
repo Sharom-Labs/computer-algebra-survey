@@ -26,8 +26,9 @@ import convert
 from convert import Names, Reader, write
 
 # A file in areas/ may define HEADS {head: Wolfram head}, WRITE and READ (see convert.py), HELP (text in the Wolfram Language),
-# CALLS {operation: function(job, step) -> call, or None}, and ANSWERS {operation: function(job, step, out) -> answer, or None}.
-TABLES, STEPS, MODULES = area_files.load(Path(__file__).parent / "areas", ("HEADS", "WRITE", "READ"), ("CALLS", "ANSWERS"))
+# CALLS {operation: function(job, step) -> call, or None}, and ANSWERS {operation: function(job, step, out) -> answer, or None},
+# and BROKEN_OFF {operation: function(step, finished, ended, why) -> answer} for a kernel that ends in the middle of a step with several parts.
+TABLES, STEPS, MODULES = area_files.load(Path(__file__).parent / "areas", ("HEADS", "WRITE", "READ"), ("CALLS", "ANSWERS", "BROKEN_OFF"))
 convert.HEADS.update(TABLES["HEADS"])
 convert.BACK.update({v: k for k, v in TABLES["HEADS"].items()})
 convert.WRITE.update(TABLES["WRITE"])
@@ -82,6 +83,7 @@ def program(given):
 
 class Job:
     def __init__(self, job):
+        self.finished = []  # the finished parts of a step that has several
         p, way = job["problem"], job["way"]
         self.symbols = {**p["symbols"], **way.get("symbols", {})}
         self.options = {**p.get("options", {}), **way.get("options", {})}
@@ -294,10 +296,24 @@ def record(out, work, steps, d):
         out["version"] = d["version"]
     elif "start" in d:
         out["at_step"] = d["start"]
+    elif "finished" in d:
+        work.finished.append(d["finished"])
     else:
         claims = {"claims": [f"warning: {m.removeprefix('HoldForm[').removesuffix(']')}" for m in d["messages"]]} if d["messages"] else {}
         call = work.call_of(d["name"], d["used"])
         out["steps"].append({"name": d["name"], **work.answer(steps[d["name"]], d), **claims, **({"call": call[:4000]} if call else {}), "seconds": d["milliseconds"] / 1000})
+
+
+def broken_off(out, work, code):
+    """After the kernel has ended too early: True if the finished parts of its last step are an answer."""
+    step = work.steps[len(out["steps"])] if len(out["steps"]) < len(work.steps) else None
+    for f in STEPS["BROKEN_OFF"].get(step["operation"], []) if step and code < 0 else []:
+        ended, why = ("time", "processor time") if code in (-signal.SIGXCPU, -signal.SIGKILL) else ("crash", f"the kernel stopped with exit {code}")
+        if len(work.finished) < len(step["sizes"]):
+            out["steps"].append({"name": step["name"], **f(step, work.finished, ended, why)})
+            out.pop("at_step", None)
+            return len(out["steps"]) == len(work.steps)
+    return False
 
 
 def start(path, limit=None):
@@ -357,7 +373,10 @@ def series():
                     if len(out["steps"]) < len(work.steps):
                         print(json.dumps({"at_step": "", **out}), flush=True)
             else:
-                sys.exit(f"the kernel stopped with exit {kernel.wait()}")
+                code = kernel.wait()
+                if not broken_off(out, work, code):
+                    sys.exit(f"the kernel stopped with exit {code}")
+                kernel, _ = patiently(None)
             out.pop("at_step", None)
             print(json.dumps(out), flush=True)
         say("Exit[]")
@@ -388,7 +407,7 @@ def main():
                 if "at_step" in out:
                     show()
         code = kernel.wait()
-    if len(out["steps"]) == len(work.steps):
+    if len(out["steps"]) == len(work.steps) or broken_off(out, work, code):
         out.pop("at_step", None)
         return show()
     if code in (-signal.SIGXCPU, -signal.SIGKILL):  # the same end as for a system in this process
