@@ -306,8 +306,11 @@ def patiently(path, limit=None):
     for _ in range(60):
         kernel = start(path, limit)
         if not path:
-            kernel.stdin.write('WriteString["stdout", "\\n@@ready\\n"];\n')
-            kernel.stdin.flush()
+            try:
+                kernel.stdin.write('WriteString["stdout", "\\n@@ready\\n"];\n')
+                kernel.stdin.flush()
+            except BrokenPipeError:  # it ended at once, without a license
+                pass
         for line in kernel.stdout:
             if line.startswith("@@"):
                 return kernel, line
