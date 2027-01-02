@@ -1,43 +1,128 @@
 {
- "about": "Quick assessments of the practical topics 0.5 to 0.12. Each topic has one question and a fixed list of answers, from worst to best. The highest answer whose rule is met applies. The questions, the answers, and the rules are the same for every system. `systems` stays empty until the answers are confirmed.",
+ "about": "Quick assessments of the practical topics 0.5 to 0.12. Each topic has one question and a fixed list of answers, from worst to best. The highest answer whose rule is met applies. The questions, the answers, and the rules are the same for every system. `why` gives the reason for a limit: what a user notices. `systems` stays empty until the questions are approved.",
  "topics": [
   {
    "topic": "formal-proofs",
    "question": "Can it prove its answers, so that you don't have to trust it?",
    "answers": [
-    {"key": "none", "text": "No", "rule": "No documented way gives a proof that an independent proof checker accepts."},
-    {"key": "some", "text": "For a few kinds of answers", "rule": "With documented calls, an independent proof checker such as Lean accepts a proof of the problem's own claim for at least one of our problems."},
-    {"key": "many", "text": "For many kinds of answers", "rule": "The same for at least half of our problems, from at least three of these: identities, equations, inequalities, derivatives and integrals, limits, sums."},
-    {"key": "most", "text": "For most answers", "rule": "The same for at least nine in ten of our problems."}
+    {
+     "key": "none",
+     "text": "No",
+     "rule": "No documented way gives a proof that an independent proof checker accepts.",
+     "why": "You have to trust the system, or check by yourself."
+    },
+    {
+     "key": "one",
+     "text": "For one kind of answer",
+     "rule": "For one of the kinds, with documented calls, an independent proof checker such as Lean accepts a proof of the problem's own claim. Kinds count, not problems.",
+     "why": "It helps if that is the kind you need, and otherwise not."
+    },
+    {
+     "key": "several",
+     "text": "For several kinds of answers",
+     "rule": "The same for two or more of the kinds, but not for all.",
+     "why": "It is worth trying, and you have to look whether your kind is there."
+    },
+    {
+     "key": "all",
+     "text": "For every kind of answer we ask for",
+     "rule": "The same for all of the kinds.",
+     "why": "You can expect a proof without looking first."
+    }
+   ],
+   "kinds": [
+    "identities",
+    "equations",
+    "inequalities",
+    "derivatives and integrals",
+    "limits",
+    "sums"
    ]
   },
   {
    "topic": "cancelling",
    "question": "Can you stop a long calculation and go on working?",
    "answers": [
-    {"key": "lost", "text": "Only by ending the session", "rule": "In most of our problems the calculation goes on for more than 30 seconds of processor time after you interrupt it, or the session ends."},
-    {"key": "sometimes", "text": "Usually, but not always", "rule": "Most of our calculations stop and the session goes on, but at least one doesn't stop within 30 seconds or ends the session."},
-    {"key": "late", "text": "Always, sometimes after seconds", "rule": "Every calculation stops within 30 seconds and the session goes on, but at least one needs more than 1 second."},
-    {"key": "at-once", "text": "Always, at once", "rule": "Every calculation stops within 1 second and the session goes on."}
+    {
+     "key": "lost",
+     "text": "No: you have to end the session",
+     "rule": "No calculation of ours stops within 30 seconds of processor time after you interrupt it, or the session ends each time.",
+     "why": "After half a minute without a reaction, most people end the program, and with it everything in the session."
+    },
+    {
+     "key": "sometimes",
+     "text": "Usually, but not always",
+     "rule": "At least one calculation stops and the session goes on, and at least one doesn't stop within 30 seconds or ends the session.",
+     "why": "One that doesn't stop is enough to lose the work of the session, so you have to save before."
+    },
+    {
+     "key": "late",
+     "text": "Always, sometimes after a wait",
+     "rule": "Every calculation stops within 30 seconds and the session goes on, but at least one needs more than 1 second.",
+     "why": "Nothing is lost, but for a while you don't know whether it has noticed you."
+    },
+    {
+     "key": "at-once",
+     "text": "Always, at once",
+     "rule": "Every calculation stops within 1 second and the session goes on.",
+     "why": "Up to about a second a person's train of thought isn't interrupted, a common limit in the design of programs."
+    }
    ]
   },
   {
    "topic": "parallelism",
    "question": "Does it use several processor cores?",
    "answers": [
-    {"key": "one", "text": "One core only", "rule": "No documented way gives right answers on several cores at once."},
-    {"key": "asked", "text": "Several cores if you ask for it", "rule": "You have to split the work yourself, with threads, processes, or a parallel function. Measured: more processor time than elapsed time."},
-    {"key": "some", "text": "Several cores by itself, for some operations", "rule": "Without being asked, at least one of our heavy calculations uses more than 1.5 times as much processor time as elapsed time."},
-    {"key": "most", "text": "Several cores by itself, for most heavy operations", "rule": "The same for more than half of our heavy calculations."}
-   ]
+    {
+     "key": "one",
+     "text": "One core only",
+     "rule": "No documented way gives right answers on several cores at once.",
+     "why": "More cores don't help you."
+    },
+    {
+     "key": "asked",
+     "text": "Several cores if you ask for it",
+     "rule": "You split the work yourself, with threads, processes, or a parallel function, and at least two of them do a real share of it, each at least a quarter of the busiest one.",
+     "why": "It helps with many separate calculations, but not with a single long one."
+    },
+    {
+     "key": "some",
+     "text": "Several cores by itself, for some operations",
+     "rule": "Without being asked, a second thread does at least a quarter of the work of the busiest one in at least one kind of heavy calculation.",
+     "why": "A quarter is where a calculation ends noticeably earlier, and not only some housekeeping runs beside it."
+    },
+    {
+     "key": "most",
+     "text": "Several cores by itself, for most heavy operations",
+     "rule": "The same for more than half of the kinds of heavy calculations we ask for.",
+     "why": "You can expect a machine with more cores to be faster."
+    }
+   ],
+   "not_yet": "Not measured yet",
+   "measured": "By the processor time of each thread and process while the calculation runs, not by elapsed time, which other programs on the machine distort."
   },
   {
    "topic": "speed",
    "question": "Is it fast?",
    "answers": [
-    {"key": "slow", "text": "Slow", "rule": "For most of our speed problems, more than 30 times the time of the fastest system."},
-    {"key": "medium", "text": "Medium", "rule": "For most of them, at most 30 times the time of the fastest system."},
-    {"key": "fast", "text": "Fast", "rule": "For most of them, at most 3 times the time of the fastest system, and for none more than 30 times."}
+    {
+     "key": "slow",
+     "text": "Slow",
+     "rule": "For most of our speed problems, it takes more than 30 times as long as the fastest system.",
+     "why": "What takes another system 2 seconds takes more than a minute, so you stop waiting and do something else."
+    },
+    {
+     "key": "medium",
+     "text": "Medium",
+     "rule": "For most of them, it takes at most 30 times as long as the fastest system.",
+     "why": "You notice the wait, but you can work with it."
+    },
+    {
+     "key": "fast",
+     "text": "Fast",
+     "rule": "For most of them, it takes at most 3 times as long as the fastest system, and for none more than 30 times.",
+     "why": "Below about three times, a person hardly feels a difference between two systems."
+    }
    ],
    "not_yet": "Not timed yet"
   },
@@ -45,40 +130,129 @@
    "topic": "expression-size",
    "question": "How large can expressions get?",
    "answers": [
-    {"key": "small", "text": "Thousands of terms", "rule": "In fewer than half of our problems the middle size works within 3.5 GB and 55 seconds."},
-    {"key": "medium", "text": "Tens of thousands of terms", "rule": "The middle size works in at least half of our problems."},
-    {"key": "large", "text": "Up to millions of terms, in memory", "rule": "The largest size works in at least half of our problems."},
-    {"key": "disk", "text": "Larger than memory", "rule": "Its documentation says that expressions may be larger than memory, and a calculation of that kind works."}
+    {
+     "key": "small",
+     "text": "What you can write by hand",
+     "rule": "Fewer than half of our problems work at their middle size, within 3.5 GB and 55 seconds.",
+     "why": "Results that a program generates are often too large."
+    },
+    {
+     "key": "medium",
+     "text": "What a program generates",
+     "rule": "At least half of our problems work at their middle size, mostly about 10,000 terms, letters, digits, or levels.",
+     "why": "Generated expressions of ordinary projects have this size."
+    },
+    {
+     "key": "large",
+     "text": "As much as memory holds",
+     "rule": "At least half of our problems work at their largest size, mostly 100,000 to a million.",
+     "why": "The machine is the limit, not the system."
+    },
+    {
+     "key": "disk",
+     "text": "More than memory holds",
+     "rule": "Its documentation says that expressions may be larger than memory, and a calculation of that kind works.",
+     "why": "Some calculations in physics need it, and for them nothing else will do."
+    }
    ]
   },
   {
    "topic": "saving-and-loading",
-   "question": "Can you save your work and open it safely?",
+   "question": "Can you save your work, open it in a new session, and trust the file?",
    "answers": [
-    {"key": "text", "text": "Only as text", "rule": "There is no documented way to save results so that they come back the same in a new session."},
-    {"key": "trusted", "text": "Yes, but open only files you trust", "rule": "Most of our results come back the same, but opening a file can run code in it."},
-    {"key": "safe", "text": "Yes, and opening a file never runs code", "rule": "Most of our results come back the same, and a file with code in it doesn't run."},
-    {"key": "checked", "text": "Yes, safely, and damaged files are noticed", "rule": "The same, and a file that was cut off or changed is refused."}
-   ]
+    {
+     "key": "no",
+     "text": "No, or not exactly",
+     "rule": "No documented way brings our results back exactly the same. Text that loses something, such as digits or the facts about a letter, is here.",
+     "why": "You have to calculate again, or check what was lost."
+    },
+    {
+     "key": "trusted",
+     "text": "Yes, but open only files you trust",
+     "rule": "Our results come back the same, but opening a file can run code in it.",
+     "why": "A file from somebody else can do anything on your computer."
+    },
+    {
+     "key": "safe",
+     "text": "Yes, and opening a file never runs code",
+     "rule": "Our results come back the same, and a file with code in it doesn't run.",
+     "why": "You can open files from others."
+    },
+    {
+     "key": "checked",
+     "text": "Yes, safely, and damaged files are noticed",
+     "rule": "The same, and a file that was cut off or changed is refused.",
+     "why": "You never go on with a wrong value without knowing it."
+    }
+   ],
+   "counts": "Any documented way counts, also the system's own text form, if the results come back exactly the same: same value, same form, same facts about the letters."
   },
   {
    "topic": "showing-steps",
    "question": "Does it show how it got an answer?",
    "answers": [
-    {"key": "none", "text": "No", "rule": "No documented way gives the steps of a derivation."},
-    {"key": "one", "text": "For one kind of problem", "rule": "Right steps for at least one of our problems, all of one kind, such as antiderivatives."},
-    {"key": "several", "text": "For several kinds of problems", "rule": "Right steps for problems of at least two of these kinds: derivatives, integrals, limits, equations, simplification, matrices."},
-    {"key": "most", "text": "For most problems", "rule": "Right steps for more than three quarters of our problems."}
+    {
+     "key": "none",
+     "text": "No",
+     "rule": "No documented way gives the steps of a derivation.",
+     "why": "You see only the answer."
+    },
+    {
+     "key": "one",
+     "text": "For one kind of problem",
+     "rule": "Right steps for one of the kinds. Kinds count, not problems.",
+     "why": "It helps if that is the kind you need, and otherwise not."
+    },
+    {
+     "key": "several",
+     "text": "For several kinds of problems",
+     "rule": "Right steps for two or more of the kinds, but not for all.",
+     "why": "It is worth trying, and you have to look whether your kind is there."
+    },
+    {
+     "key": "all",
+     "text": "For every kind of problem we ask for",
+     "rule": "Right steps for all of the kinds.",
+     "why": "Someone who learns can rely on it."
+    }
+   ],
+   "kinds": [
+    "derivatives",
+    "integrals",
+    "limits",
+    "equations",
+    "simplification",
+    "matrices"
    ]
   },
   {
    "topic": "units",
    "question": "Can it calculate with units?",
    "answers": [
-    {"key": "none", "text": "No", "rule": "No documented units."},
-    {"key": "convert", "text": "Yes, but it doesn't notice mistakes", "rule": "At least half of our conversions are right, but meters plus seconds isn't refused."},
-    {"key": "checked", "text": "Yes, and it notices mistakes", "rule": "At least half of our conversions are right, and meters plus seconds is refused."},
-    {"key": "complete", "text": "Yes, with mistakes noticed and temperatures too", "rule": "The same, at least nine in ten of our problems are right, and °C and °F are converted as points on a scale."}
+    {
+     "key": "none",
+     "text": "No",
+     "rule": "No documented units.",
+     "why": "You convert by hand."
+    },
+    {
+     "key": "convert",
+     "text": "Yes, but it doesn't notice mistakes",
+     "rule": "It converts units, but leaves meters plus seconds standing without a message.",
+     "why": "The most useful thing about units, finding mistakes, is missing."
+    },
+    {
+     "key": "checked",
+     "text": "Yes, and it notices mistakes",
+     "rule": "It converts units, and refuses meters plus seconds.",
+     "why": "A wrong formula shows itself."
+    },
+    {
+     "key": "complete",
+     "text": "Yes, with mistakes noticed and temperatures too",
+     "rule": "The same, and it converts °C and °F both as points on a scale and as differences.",
+     "why": "Temperatures are where conversions go wrong most often, because their zero is elsewhere."
+    }
    ]
   }
  ],
