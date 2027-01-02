@@ -39,11 +39,17 @@ def build():
     print(f"2 pages: {len(records)} problems, {len(stored)} systems")
 
 
+def asked(raw):
+    """The exact call, so that a reader can repeat it, and what else was asked."""
+    call = "; ".join(s["call"] for s in raw["steps"] if "call" in s)
+    return {**({"call": call[:1500]} if call else {}), **({"also": [{**x, "call": x["call"][:1500]} for x in raw["also_asked"]]} if raw.get("also_asked") else {})}
+
+
 def results_page(sections, records, stored):
     answers = {}
     for d in stored:
         for r in d["results"]:
-            answers.setdefault(r["id"], {}).setdefault(r["way"], {})[d["system"]] = {**{k: r[k] for k in ("summary", "outcome", "correct", "complete", "conditions", "form", "claims", "notes") if r[k] not in (None, [], {}, "not applicable")}, "group": "gap" if r["summary"] == GAP else GROUPS.get(r["summary"], "none"), "answer": r["answer"][:600]}
+            answers.setdefault(r["id"], {}).setdefault(r["way"], {})[d["system"]] = {**{k: r[k] for k in ("summary", "outcome", "correct", "complete", "conditions", "form", "claims", "notes") if r[k] not in (None, [], {}, "not applicable")}, "group": "gap" if r["summary"] == GAP else GROUPS.get(r["summary"], "none"), "answer": r["answer"][:600], **asked(r["raw"])}
     systems = [{**{k: d[k] for k in ("system", "name", "version", "build", "machine")}, "dates": sorted({r["date"] for r in d["results"]})} for d in stored]
     kept = ("id", "name", "title", "topic", "secondary_topics", "subtopic", "difficulties", "origin", "origin_kind", "wanted", "text", "approach")
     rows = [{**{k: p[k] for k in kept if k in p}, "number": full_number(p), "reference": p["reference"], "ways": [{"name": w["name"], "text": w["text"], "answers": answers.get(p["id"], {}).get(w["name"], {})} for w in p["ways"]],
@@ -68,7 +74,9 @@ def progress_page(sections, records, stored):
     plan = json.loads((ROOT / "site/plan.json").read_text())
     counted = {p["id"]: "better" if p["approach"] else p["ways"][0]["name"] for p in records}
     groups = [{r["id"]: GROUPS.get(r["summary"], "none") for r in d["results"] if r["way"] == counted[r["id"]] and r["summary"] != GAP} for d in stored]
-    gaps = [{r["id"] for r in d["results"] if r["way"] == counted[r["id"]] and r["summary"] == GAP} for d in stored]
+    for group, d in zip(groups, stored):  # a second way from the documentation of a system counts if it is right
+        group.update({r["id"]: "right" for r in d["results"] if r["way"] == "documented" and GROUPS.get(r["summary"]) == "right"})
+    gaps = [{r["id"] for r in d["results"] if r["way"] == counted[r["id"]] and r["summary"] == GAP} - {i for i in g if g[i] == "right"} for d, g in zip(stored, groups)]
     numbers = {p["id"]: full_number(p) for p in records}
     total, titles, names = len(records), {p["id"]: p["title"] for p in records}, dict(LABELS)
 

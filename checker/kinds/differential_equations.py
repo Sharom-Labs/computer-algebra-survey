@@ -23,7 +23,7 @@ import mpmath as mp
 from check import conditional, found, same, special_points, tree
 from evaluate import Undefined, Unknown, symbols, value
 from expressions import HEADS as KNOWN
-from expressions import show, walk
+from expressions import heads, show, walk
 
 NEAR = mp.mpf(10) ** -25
 HEADS = {name: entry for name, entry in {"airy_ai": (1, 1, mp.airyai), "airy_bi": (1, 1, mp.airybi)}.items() if name not in KNOWN}  # another file may have them
@@ -40,6 +40,8 @@ def _names(text):
 
 class _Member:
     """One solution out of an answer, with numbers for its constants and concrete functions for its arbitrary functions."""
+
+    signs = {}  # of the symbols
 
     def __init__(self, row, names, variables, declared, rng):
         self.row, self.names, self.variables = row, names, variables
@@ -75,9 +77,11 @@ class _Member:
                 try:
                     return value(self.row[f], here)
                 except Undefined as error:
-                    if "condition" in str(error) or "branch" in str(error):
-                        raise
-                    return value(self.row[f], {**here, **{v: x + NEAR for v, x in zip(self.variables, s)}})  # such as erf(x/sqrt(t)) at t = 0
+                    # such as erf(x/sqrt(t)) at t = 0, or an answer for x > 0 in a condition at x = 0: the limit is meant
+                    try:
+                        return value(self.row[f], {**here, **{v: x + NEAR for v, x in zip(self.variables, s)}})
+                    except Undefined:
+                        raise error from None
             return at
         return {f: solution(f) for f in self.names}
 
@@ -120,6 +124,27 @@ def _fails(goal, member, env):
     return wrong
 
 
+def _inside(e, signs, side):
+    """`e` with the places of its derivatives moved a little into the region."""
+    if not isinstance(e, list):
+        return e
+    if e[0] == "at" and "derivative" in heads(e[1]):
+        step = {"positive": 1, "nonnegative": 1, "negative": -1}.get(signs.get(e[2]), side)
+        return ["at", e[1], e[2], ["add", e[3], ["multiply", step, ["power", 10, -15]]]]
+    return [e[0], *(_inside(x, signs, side) for x in e[1:])]
+
+
+def _holds_at_the_edge(eq, signs, full):
+    """A derivative at the edge of the region is meant from inside. An answer for x > 0, or one with sqrt(x^2), has no other at x = 0."""
+    for side in (1, -1):
+        try:
+            if same(*(value(_inside(x, signs, side), full) for x in eq[1:]), 1e-9):
+                return True
+        except Undefined:
+            pass
+    return False
+
+
 def _differs(goal, member, env):
     fs = member.functions(env)
     full = {**env, **member.numbers, **fs}
@@ -129,6 +154,8 @@ def _differs(goal, member, env):
         if not same(left, right, 1e-9):
             return f"does not satisfy {show(eq)[:100]} at {where}"
     for eq in goal.get("conditions", ["list"])[1:]:
+        if "at" in heads(eq) and _holds_at_the_edge(eq, member.signs, full):
+            continue
         left, right = value(eq[1], full), value(eq[2], full)
         if not same(left, right, 1e-9):
             return f"has {mp.nstr(left, 6)} instead of {mp.nstr(right, 6)} in the condition {show(eq)[:100]} at {where}"
@@ -198,6 +225,7 @@ def _differential(problem, check, goal, answer, points):
         hits = 0
         for p in points[:check.get("points", 6)]:
             m = _Member(row, names, variables, declared, rng)
+            m.signs = {k: d.get("sign") for k, d in problem["symbols"].items()}
             try:
                 wrong = _fails(goal, m, p)
             except Undefined as error:

@@ -299,9 +299,33 @@ def run(args):
             if raw.pop("version", info["version"]) != info["version"]:
                 sys.exit(f"This is another version than system.json says ({info['version']}).")
             v = report(p, w, raw)
+            if v["summary"] not in ("right", "as asked", "not offered", "not supported yet"):
+                raw, v = other_styles(args, home, python, info, p, w, job, raw, v, log)
             rows[key] = {"id": key[0], "number": number(p), "way": key[1], **v, "answer": shown(raw), "date": datetime.date.today().isoformat(), "job": job_hash(job), "adapter": adapter, "raw": raw}
             print(line(p, w, rows[key]), flush=True)
             write(folder_of_run, head, rows.values(), topics, p["topic"])
+
+
+def other_styles(args, home, python, info, p, w, job, raw, v, log):
+    """Before an answer counts as wrong or incomplete, the system is asked again in the other documented styles that its adapter knows.
+    The first right answer stands, otherwise the one in the usual style; the rest are listed in raw["also_asked"]."""
+    from report import report
+    tried, best = [], (raw, v)
+    for style in info.get("styles", []):
+        other, private = run_job(args.system, python, args, home, {**job, "style": style})
+        log.write(json.dumps({"id": p["id"], "way": w["name"], "style": style, **private}) + "\n")
+        other.pop("version", None)
+        if not other["steps"] and "stopped" not in other:
+            continue
+        found = report(p, w, other)
+        tried.append((other, found))
+        if found["summary"] == "right":
+            best = other, found
+            break
+    rest = [x for x in [(raw, v), *tried] if x[0] is not best[0]]
+    if rest:
+        best[0]["also_asked"] = [{"call": "; ".join(s["call"] for s in r["steps"] if "call" in s), "summary": f["summary"], "answer": shown(r)[:400]} for r, f in rest]
+    return best
 
 
 def judge_again():
