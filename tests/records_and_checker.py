@@ -1,5 +1,8 @@
-"""`survey.py check`: the records fit the schema, the checker notices spoiled answers, and stored reports can be repeated."""
-import copy
+"""`survey.py check`: the records fit the schema, the checker notices spoiled answers, and stored reports can be repeated.
+
+Every record and every stored answer is tested, unless the same one passed with the same code before (see remembered.py).
+"""
+import hashlib
 import importlib.util
 import json
 import re
@@ -8,122 +11,15 @@ from collections import Counter
 import jsonschema
 
 import extend  # noqa: F401  (more kinds of checks)
-from check import BASIC, METHODS, findings, put, tree
-from evaluate import symbols, value
-from expressions import HEADS, heads, parse, show
+from build import all_languages
+from check import findings, tree
+from evaluate import value
+from expressions import parse
 from mathematica_conversion import offline
+from one_at_a_time import check_answers, check_records
+from remembered import Remembered, code_hash, in_parallel, key, parts
 from report import report, size
-from survey import ROOT, edition_hash, job_for, job_hash, judged, load, operations, problems, stored_runs
-
-
-
-def formulas(step):
-    """The fields of a step that hold an expression."""
-    return {k: v for k, v in step.items() if isinstance(v, list) and v and isinstance(v[0], str) and v[0] in HEADS}
-
-
-def bump(e, x=None, parts=1000):
-    if isinstance(e, list) and e[0] == "eq":  # an equation as the answer: one side of it
-        return ["eq", bump(e[1], x, parts), e[2]]
-    return ["add", e, ["divide", x or 1, parts]]
-
-
-def spoil_value(problem, a):
-    """1/1000 added somewhere: no longer correct. None if the answer holds no formula."""
-    if problem["check"]["method"] == "no_limit" or a["kind"] == "value" and "oo" in str(a["value"]):
-        return None  # infinity + 1/1000 is infinity
-    if problem["check"]["method"] == "proportional" and not symbols(tree(problem["check"]["value"])):
-        return None  # a constant times another number is still a constant multiple
-    if a["kind"] == "value":
-        if isinstance(a["value"], list) and a["value"][0] == "matrix":
-            a["value"][1][1] = bump(a["value"][1][1])
-        else:
-            a["value"] = ["multiply", a["value"], ["divide", 101, 100]] if problem["check"]["method"] == "expansion" else bump(a["value"], problem["problem"].get("variable") if problem["check"]["method"] == "antiderivative" else problem["problem"]["coordinates"][1] if problem["check"]["method"] == "potential" else None, 1 if "tolerance" in problem["check"] else 1000)
-    elif a["kind"] == "values":
-        a["values"][0] = bump(a["values"][0])
-    elif a["kind"] == "truth":
-        a["value"] = not a["value"]
-    elif a["kind"] == "solutions" and any(c.get("solutions") or c.get("families") for c in a["cases"]):
-        # a constant added to the solution of a differential equation or a recurrence may be another solution
-        goal = problem["problem"]
-        letters = goal["variables"] if goal["operation"] == "solve_pde" else [goal["variable"]] if goal["operation"] == "solve_ode" or goal["operation"] == "solve_recurrence" and problem["check"].get("constants") else []
-        steep = letters and ["exp", ["add", 0, *(["power", v, 2] for v in letters)]]
-        steep = ["divide", 1, steep] if steep else None
-        for c in a["cases"]:
-            for row in c.get("solutions", []) + [f["element"] for f in c.get("families", [])]:
-                name = next(iter(row))
-                truths = [u for u in row if problem["symbols"].get(u, {}).get("domain") == "boolean"]
-                if truths:
-                    row[truths[-1]] = ["not", row[truths[-1]]]
-                else:
-                    row[name] = bump(row[name], steep)
-    else:
-        return None
-    return a
-
-
-def spoil_completeness(problem, a):
-    """One of several solutions, or one constant, taken away."""
-    if a["kind"] == "values":
-        a["values"].pop()
-        return a
-    if a["kind"] != "solutions" or "none" in problem["check"]:
-        return None
-    if problem["problem"]["operation"] == "solve_ode":
-        row = next((s for c in a["cases"] for s in c.get("solutions", [])), None)
-        if not problem["check"].get("constants") or not row:
-            return None
-        for row in (s for c in a["cases"] for s in c.get("solutions", [])):
-            name = next(iter(row))
-            letters = sorted(symbols(row[name]) - set(problem["symbols"]) - {problem["problem"]["variable"]})
-            row[name] = put(row[name], letters[0], 1) if letters else row[name]
-        return a
-    if not any(len(c.get("solutions", [])) > 1 for c in a["cases"]):
-        return None
-    # some solutions are redundant or beyond what was asked; taking away one of the others has to be noticed
-    for c in a["cases"]:
-        for k in range(len(c.get("solutions", [])) if len(c.get("solutions", [])) > 1 else 0):
-            taken = c["solutions"].pop(k)
-            f = findings(problem, {}, a)
-            if f["complete"] == "some missing" or f["correct"] == "no":
-                return a
-            c["solutions"].insert(k, taken)
-    next(c for c in a["cases"] if len(c.get("solutions", [])) > 1)["solutions"].pop()
-    return a
-
-
-def spoil_conditions(a):
-    """The first branch without any condition. A condition outside of a case distinction may be one that isn't needed, and where a
-    part was left undone, the undone part is right everywhere."""
-    def strip(e):
-        if isinstance(e, list) and e[0] == "piecewise" and len(e) > 2:
-            return strip(e[1][1])
-        if isinstance(e, list) and e[:2] == ["opaque", "guard"]:
-            return strip(e[2])
-        return [e[0], *map(strip, e[1:])] if isinstance(e, list) and e[0] not in ("const", "decimal") else e
-    if a["kind"] != "value" or "piecewise" not in heads(a["value"]) or {"integral", "sum", "limit"} & heads(a["value"]):
-        return None
-    a["value"] = strip(a["value"])
-    return a
-
-
-# the first formula of these answers is right in the other cases too, so that nothing is lost without the condition
-CONDITION_NOT_NEEDED = {
-    ("mathematica", 2016): "at n = 1 both formulas are x (2 + 3x) exp(3x)",
-    ("mathematica", 2084): "at n = 0 both are 0",
-    ("mathematica", 2169): "the condition is 0 < 1, written with a - Re(a) - i Im(a)",
-    ("mathematica", 2261): "for y > 2n the binomial coefficient is 0",
-}
-
-
-def spoil_form(a):
-    """e -> (e + e + e + e)/4: the same value, longer."""
-    if a["kind"] != "value" or isinstance(a["value"], list) and a["value"][0] in ("matrix", "list", "const", "eq", "and"):
-        return None
-    e = a["value"]
-    a["value"] = ["divide", ["add", e, e, e, e], 4]
-    return a
-
+from survey import CACHE, ROOT, confirmations, edition_hash, judging, load, operations, problems, stored_runs
 
 def question(operation, check, symbols=None, **fields):
     step = {"operation": operation, **{k: parse(v) if isinstance(v, str) and k != "variable" else v for k, v in fields.items()}}
@@ -176,7 +72,7 @@ def uneven_rows(everything):
     """In the written pages, the states of each system have to add up to the number of problems of the row, and each number is out of it."""
     page, faults, seen = (ROOT / "site/index.html").read_text(), [], 0
     systems = len(list(stored_runs()))
-    for name, total, cells in re.findall(r'<tr class="(?:sub|topic|total)"><th scope="row"[^>]*>(.*?)</th><td>([\d,]+)</td>(.*?)</tr>', page):
+    for name, total, cells in re.findall(r'<tr class="(?:sub|topic|total)"[^>]*><th scope="row"[^>]*>(.*?)</th><td>([\d,]+)</td>(.*?)</tr>', page):
         name, total, cells, seen = re.sub("<[^>]*>", "", name), int(total.replace(",", "")), cells.split("</td>")[:-1], seen + 1
         if len(cells) != systems:
             faults.append(f"{name}: {len(cells)} cells for {systems} systems")
@@ -189,80 +85,97 @@ def uneven_rows(everything):
     in_words = {t["topic"] for t in json.loads((ROOT / "site/assessments.json").read_text())["topics"]}
     if seen < len({p["topic"] for p in everything} - in_words):
         faults.append(f"only {seen} rows found on the page")
-    data = json.loads(re.search(r'id="data">(.*?)</script>', (ROOT / "site/results.html").read_text(), re.S)[1])
-    known = {"right", "partly", "wrong", "none", "wait", "gap", "check"}
-    if len(data["problems"]) != len(everything) or any(len(p["stands"]) != systems or not set(p["stands"].values()) <= known for p in data["problems"]):
-        faults.append("the results page doesn't have one state for each problem and system")
+    known, number_of = {"right", "partly", "wrong", "none", "wait", "gap", "check"}, Counter()
+    results = json.loads(re.search(r'id="data">(.*?)</script>', (ROOT / "site/results.html").read_text(), re.S)[1])
+    ours = {p["id"]: p["topic"] for p in everything}
+    for path in sorted((ROOT / "site/topics").glob("*.js")):
+        text = path.read_text()
+        rows, in_topic = json.loads(text[text.index(",") + 1:text.rindex(")")]), path.stem != "clumsy"
+        if results["files"].get(path.stem) != hashlib.sha256(text.encode()).hexdigest()[:10]:
+            faults.append(f"topics/{path.name} isn't the file that the pages ask for")
+        if any(len(p["stands"]) != systems or not set(p["stands"].values()) <= known for p in rows):
+            faults.append(f"topics/{path.name} doesn't have one state for each problem and system")
+        if in_topic:
+            number_of.update(ours.pop(p["id"], None) == path.stem for p in rows)
+            for system in rows[0]["stands"]:
+                table = sum((Counter(c[4][system]) for c in results["counts"] if c[0] == path.stem), Counter())
+                if table != Counter(p["stands"][system] for p in rows):
+                    faults.append(f"topics/{path.name}: the counts of the results page differ for {system}")
+    if ours or number_of[False]:
+        faults.append(f"the topic files miss {len(ours)} problems, and have {number_of[False]} in a wrong place")
+    lost = [p["id"] for p in everything if not any(a <= p["id"] < a + n for a, n in results["ranges"][p["topic"]])]
+    faults += [f"the results page doesn't find the number {i}" for i in lost]
     return faults
 
 
-def main():
-    schema = jsonschema.Draft202012Validator(json.loads((ROOT / "schema/problem.schema.json").read_text()))
+def miscounted_languages():
+    """One bad language isn't hidden by the good ones (RULES.md, "Code in several languages")."""
+    row = lambda s: {"summary": "wrong" if s == "broken" else s, "outcome": s, "notes": {"correct_why": "doesn't compile: ..."} if s == "broken" else {}}
+    cases = {("right", "right", "not offered"): "right", ("right", "broken"): "partly", ("right", "wrong"): "wrong", ("not supported yet", "wrong"): "wrong", ("right", "not supported yet"): "gap", ("right", "not confirmed yet"): "check",
+             ("right", "loses accuracy"): "partly", ("right", "says it can't"): "partly", ("broken", "broken"): "none", ("not offered", "not offered"): "none"}
+    return [f"code that is {' and '.join(k)} counts as {got}, not {wanted}" for k, wanted in cases.items() if (got := all_languages(list(map(row, k)))[0]) != wanted]
+
+
+def main(jobs=1, everything_again=False, only=None):
+    schema = json.loads((ROOT / "schema/problem.schema.json").read_text())
     sections = json.loads((ROOT / "schema/sections.json").read_text())
-    known_operations, everything, faults = operations(), problems(), offline()
-    for path in sorted((ROOT / "tests/areas").glob("*.py")):  # each has faults() -> [text, ...]
+    known_operations, everything, faults = operations(), problems(), [] if only else offline()
+    for path in [] if only else sorted((ROOT / "tests/areas").glob("*.py")):  # each has faults() -> [text, ...]
         spec = importlib.util.spec_from_file_location(f"test_{path.stem}", path)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         faults += [f"{path.name}: {f}" for f in module.faults()]
-    for p in everything:
-        faults += [f"{p['id']}: {e.message[:200]}" for e in schema.iter_errors(p)]
-        if not (ROOT / "problems" / p["topic"] / f"{p['id']}.json").exists():
-            faults.append(f"{p['id']}: wrong folder or file name")
-        kinds = sections["origins"][p["origin"]]["kinds"]
-        if not {p["topic"], *p["secondary_topics"]} <= set(sections["topics"]):
-            faults.append(f"{p['id']}: no such topic")
-        if (p.get("origin_kind") in kinds) != bool(kinds) or p["topic"] in p["secondary_topics"]:
-            faults.append(f"{p['id']}: origin or topics don't fit together")
-        if ("clumsy" in p["difficulties"]) != bool(p["approach"]):
-            faults.append(f"{p['id']}: clumsy without a better way, or the reverse")
-        if p["check"]["method"] not in (*BASIC, *METHODS):
-            faults.append(f"{p['id']}: no check {p['check']['method']}")
-        for step in [p["problem"], *(s for w in p["ways"] for s in w["steps"])]:
-            if step["operation"] not in known_operations:
-                faults.append(f"{p['id']}: no operation {step['operation']}")
-            for key, e in formulas(step).items():
-                if parse(show(e), p["functions"]) != e or "opaque" in heads(e):
-                    faults.append(f"{p['id']}: {key} can't be written and read back")
-    for key in ("id", "name"):
-        faults += [f"{key} used twice: {k}" for k, n in Counter(p[key] for p in everything).items() if n > 1]
+    topics = {p["id"]: p["topic"] for p in everything}
+    if unknown := set(only or []) - set(sections["topics"]):
+        raise SystemExit(f"no topic {', '.join(sorted(unknown))}")
+    wanted = lambda topic: not only or topic in only
+    for path in ROOT.glob("problems/*/*.json"):
+        if topics.get(int(path.stem) if path.stem.isdigit() else None) != path.parent.name:
+            faults.append(f"{path.relative_to(ROOT)}: wrong folder or file name")
+    code = code_hash(*(ROOT / "checker").rglob("*.py"), ROOT / "tests/one_at_a_time.py")
+    known, rules = Remembered(CACHE / "records.json", everything_again), key(code, schema, sections, known_operations)
+    new = [(k, p) for p in everything if wanted(p["topic"]) and known.get(k := key(rules, p)) is None]
+    for found in in_parallel(check_records, [(schema, sections, known_operations, some) for some in parts(new, 200)], jobs, "records"):
+        for k, wrong in found:
+            faults += wrong
+            if not wrong:
+                known.add(k, 1)
+    known.save(not only)
+    records_tested = len(new)
+    for field in ("id", "name"):
+        faults += [f"{field} used twice: {k}" for k, n in Counter(p[field] for p in everything).items() if n > 1]
 
     current, tried = {(p["id"], w["name"]): (p, w) for p in everything for w in p["ways"]}, Counter()
+    code, answers_tested, answers = judging(ROOT / "tests/one_at_a_time.py"), 0, 0
     for path in stored_runs():
-        d = load(path)
+        d = load(path, only)
         if d["edition_hash"] != edition_hash():
             faults.append(f"{path.name}: belongs to other problems, rules, or checker")
         faults += [f"{path.name}: {id} [{name}] is stored {n} times" for (id, name), n in Counter((r["id"], r["way"]) for r in d["results"]).items() if n > 1]
+        faults += [f"{path.name}: {r['id']} [{r['way']}] belongs to no problem" for r in d["results"] if (r["id"], r["way"]) not in current]
+        known, new, confirmed = Remembered(CACHE / f"check-{path.name}.json", everything_again), [], confirmations(d["system"])
         for r in d["results"]:
+            if (r["id"], r["way"]) not in current:
+                continue
             p, way = current[r["id"], r["way"]]
-            where = f"{path.name}: {r['id']} [{r['way']}]"
-            if r["job"] != job_hash(job_for(p, way)):
-                faults.append(f"{where}: the problem changed since the run")
-            new = judged(d["system"], p, way, r["raw"])
-            faults += [f"{where}: {k} is stored as {r[k]}, but is now {v}" for k, v in new.items() if r[k] != v]
-            if "none" in p["check"]:  # an answer for a special case can't be tested at ordinary points
-                continue
-            if new["correct"] != "yes" or r["raw"]["steps"][-1]["kind"] == "none":
-                continue
-            answer = lambda: copy.deepcopy(r["raw"]["steps"][-1])
-
-            def expect(what, a, accepted):
-                if a is None:
-                    return
-                f = findings(p, way, a)
-                tried[what] += 1
-                if not accepted(f):
-                    faults.append(f"{where}: {what} isn't noticed: {f}")
-            expect("a changed value", spoil_value(p, answer()), lambda f: f["correct"] != "yes" or f["conditions"] == "dropped" or "tolerance" in p["check"] and f["complete"] == "some missing")
-            if new["complete"] == "every result" or p["check"].get("constants"):
-                expect("a missing result", spoil_completeness(p, answer()), lambda f: f["complete"] == "some missing" or f["correct"] == "no")
-            if new["conditions"] == "all stated" and (d["system"], r["id"]) not in CONDITION_NOT_NEEDED:
-                expect("a dropped condition", spoil_conditions(answer()), lambda f: f["conditions"] in ("dropped", "none stated") or f["correct"] == "no")
-            padded = spoil_form(answer())
-            if padded and new["form"] and not new["form"]["unevaluated"]:
-                tried["a padded form"] += 1
-                if size(padded["value"]) <= 2 * size(answer()["value"]) or findings(p, way, padded)["correct"] == "no":
-                    faults.append(f"{where}: a padded form isn't noticed, or is taken for wrong")
+            k = key(code, d["system"], p, way["name"], r, confirmed.get(f"{r['id']} {r['way']}"))
+            if (before := known.get(k)) is not None:
+                tried.update(before)
+            else:
+                new.append((k, p, way, r))
+        for found in in_parallel(check_answers, [(path.name, d["system"], some) for some in parts(new, 10)], jobs, path.name):
+            for k, wrong, counted in found:
+                faults += wrong
+                tried.update(counted)
+                if not wrong:
+                    known.add(k, counted)
+        known.save(not only)
+        answers_tested, answers = answers_tested + len(new), answers + len(d["results"])
+    for system in {d["system"] for path in stored_runs() for d in [json.loads((path / "run.json").read_text())]}:
+        entries = confirmations(system)
+        for k, c in entries.items():
+            if not ({"call", "numbers"} <= set(c) or "call" in entries.get(c.get("like"), {})):
+                faults.append(f"confirmed.json: {system} {k} has neither a call with numbers nor an entry like it that has them")
     for what, p, a, field, wanted in ONCE_MISSED:
         f = findings(p, {}, a)
         if f[field] != wanted:
@@ -300,10 +213,11 @@ def main():
         answer_ = {"steps": [{"name": "s1", "kind": "solutions", "cases": [{"solutions": [{"y": parse(text)}], "complete": True}]}]}
         if (got := report(flat, {"name": "direct"}, answer_)["summary"]) != wanted:
             faults.append(f"{text} for y'' = y is judged: {got}, not {wanted}")
-    faults += uneven_rows(everything) + unfounded_assessments(sections, everything)
+    faults += miscounted_languages() + uneven_rows(everything) + unfounded_assessments(sections, everything)
     known = {"x + 1": 2, "-x": 1, "1/2": 1, "sqrt(x)": 2, "exp(-x^2)": 3, "2*sin(x)/3": 4, "1/x": 2}
     faults += [f"size of {k} is {size(tree(k))}, not {n}" for k, n in known.items() if size(tree(k)) != n]
     print(f"{len(everything)} problems, {sum(len(p['ways']) for p in everything)} ways, hash {edition_hash()}")
+    print(f"tested now: {records_tested} records and {answers_tested} of {answers} answers; the others passed before, with the same code" + (f". Only {', '.join(only)}, so this isn't a complete check" if only else ""))
     for k, n in sorted(tried.items()):
         print(f"{n} times {k}")
     if faults:

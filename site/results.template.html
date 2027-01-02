@@ -29,7 +29,7 @@ summary { cursor: pointer; padding: 9px 14px; } details > div { padding: 0 14px 
 code { font: 14px/1.5 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
 dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 8px 0; } dt { color: var(--soft); } dd { margin: 0; }
 .area { background: #1d2b3d; border-left: 4px solid var(--link); font-size: 18px; }
-#topics td .open button, #clumsy td .open button { padding: 0 1px; }
+select, input#number { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 3px 7px; } .go { border-color: var(--line); } #topics td .open button, #clumsy td .open button { padding: 0 1px; }
 .many .systems td { padding-inline: 3px; } .many .systems td button { font-size: 14px; padding: 0 3px; white-space: nowrap; } .open { font-size: 12.5px; color: var(--soft); padding-left: 7px; }
 .many .systems td .open { padding-left: 3px; font-size: 12px; } .many .systems td .open button { font-size: 12px; padding: 0; }
 @media (max-width: 600px) { .systems { min-width: calc(280px + var(--n) * 120px); } .many .scroll:has(.systems) { width: auto; margin: 0; transform: none; } .many .systems thead th:first-child { width: 170px; } .systems tr > :first-child { position: sticky; left: 0; z-index: 1; } .systems th[scope=row], .systems thead th:first-child { background: var(--page); } dl { grid-template-columns: 1fr; } dd { margin-bottom: 6px; } }
@@ -40,19 +40,21 @@ dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margi
 <h1>{{name}}</h1>
 <p class="soft" id="edition"></p>
 <p><a id="progress" href="index.html">Progress of the survey</a></p>
-<div class="notice" id="trial" hidden>This is a draft, and the counts are <strong>not success rates</strong>: most problems were picked by hand, and those can't show which system is better.</div>
+<div class="notice" id="trial" hidden>This is a draft, and the counts are <strong>not success rates</strong>. Problems picked by hand are often chosen because they are hard or instructive; only those drawn at random can show how often a system is right.</div>
 <p>We make sympy-Bela and Verin, and use this survey to improve them.</p>
 <h2>Topics</h2>
 <fieldset class="choose" id="choose"><legend>Systems in the tables</legend></fieldset>
+<fieldset class="choose" id="sets"><legend>Problems</legend></fieldset>
 <div class="filters"><label>Origin <select id="from"></select></label></div>
-<p>Each problem counts once for each system, and every number is out of all problems of its row. If the author's way was clumsy, the better way counts here. Choose a number to see the problems.</p>
+<p>Each problem counts once for each system, and every number is out of all problems of its row. If the author's way was clumsy, the better way counts here. Code has to be right in every language that the system offers. Choose a number to see the problems.</p>
 <div class="scroll"><table id="topics" class="systems"></table></div>
 <p class="small soft"><span class="right">Right</span> is strong numeric evidence, not a proof. <span class="partly">In part</span> has a dropped condition, missing results, digits lost by rounding, a part left undone, a form that is much longer than asked for, or is right only for the question as the author put it. <span class="none">No answer</span> includes questions returned unchanged, not offered, errors, and limits. "Not run yet" and "not supported yet" (our gap: a missing call, an answer we can't read, or a check that can't decide) are ours, not the system's, and stand in parentheses; so does "perhaps wrong", where nobody has repeated the call by hand yet. Each answer below opens to all fields.</p>
 <h2>Clumsy questions</h2>
-<p>The same problems asked the author's way and a better way.</p>
+<p>The same problems asked the author's way and a better way, whether drawn or picked.</p>
 <div class="scroll"><table id="clumsy" class="systems"></table></div>
 <h2 id="list">Problems</h2>
-<div class="filters"><label>Topic <select id="topic"></select></label><label>Difficulty <select id="difficulty"></select></label><label>Origin <select id="origin"></select></label><button id="reset">Show all</button><span class="soft" id="shown" aria-live="polite"></span></div>
+<form class="filters" id="find"><label>Number <input id="number" size="10" inputmode="decimal" placeholder="2.3.306" autocomplete="off"></label><button class="go">Show</button><span class="soft" id="found" role="status"></span></form>
+<div class="filters"><label>Topic <select id="topic"></select></label><label>Difficulty <select id="difficulty"></select></label><label>Origin <select id="origin"></select></label><button id="reset">Clear</button><span class="soft" id="shown" aria-live="polite"></span></div>
 <div id="problems"></div>
 <h2>Systems</h2>
 <div class="scroll"><table id="systems"></table></div>
@@ -66,9 +68,25 @@ const GROUPS = [['right', 'right'], ['partly', 'in part'], ['wrong', 'wrong'], [
 const OPEN = ['wait', 'gap', 'check'];  // ours, not the system's
 const group = a => a ? a.group : 'wait';
 const wayOf = (p, name) => p.ways.find(w => w.name === name) || {answers: {}};
-const stands = (p, s) => p.stands[s];  // counted by build.py, as on the progress page
 const byWay = name => (p, s) => group(wayOf(p, name).answers[s]);
+const stands = (p, s) => p.stands[s];  // counted by build.py, as on the progress page
 const FILTERS = ['topic', 'difficulty', 'origin'];
+const isIn = (drawn, key) => key === 'all' || (drawn === 'chosen') === (key === 'chosen');
+// The problems of a topic come when they are needed: topics/TOPIC.js calls loaded()
+const files = {};
+window.loaded = (key, rows) => files[key].done(rows);
+function load(key) {
+  if (!files[key]) {
+    const f = files[key] = {};
+    f.rows = new Promise((done, failed) => {
+      f.done = done;
+      const script = el('script', {src: `topics/${key}.js?${D.files[key]}`});
+      script.onerror = () => { delete files[key]; failed(new Error(key)); };
+      document.head.append(script);
+    });
+  }
+  return files[key].rows;
+}
 const MARK = {size: 'size', smallest_known: 'smallest known', unevaluated: 'parts left undone', functions_not_needed: 'functions that aren\'t needed', special_functions: 'special functions', root_objects: 'root objects', complex_numbers_in_a_real_answer: 'complex numbers in a real answer', digits_kept_of_16: 'digits kept of 16'};
 function el(tag, attributes = {}, ...children) {
   const e = document.createElement(tag);
@@ -77,43 +95,52 @@ function el(tag, attributes = {}, ...children) {
   return e;
 }
 const wantedSystems = (new URLSearchParams(location.search).get('systems') || '').split(',').filter(id => D.systems.some(s => s.system === id));
-let chosen = wantedSystems.length ? wantedSystems : D.shown;
+let chosen = wantedSystems.length ? wantedSystems : D.shown, set = new URLSearchParams(location.search).get('problems');
+if (!D.sets.some(([k]) => k === set)) set = 'all';
 const columns = () => D.systems.filter(s => chosen.includes(s.system));
 function choose() {
-  const ids = columns().map(s => s.system), query = ids.join() === D.shown.join() ? '' : '?systems=' + ids.join();
+  const ids = columns().map(s => s.system), query = [ids.join() === D.shown.join() ? '' : 'systems=' + ids.join(), set === 'all' ? '' : 'problems=' + set].filter(Boolean).join('&').replace(/^(?=.)/, '?');
   document.body.style.setProperty('--n', ids.length); document.body.classList.toggle('many', ids.length > 4);
   $('progress').setAttribute('href', 'index.html' + query);
   $('choose').replaceChildren(el('legend', {}, 'Systems in the tables'), ...D.systems.map(s => {
     const box = el('input', {type: 'checkbox', value: s.system, click: () => {
       chosen = box.checked ? [...chosen, s.system] : chosen.filter(id => id !== s.system);
       unpick();
-      const query = choose();
-      try { history.replaceState(null, '', location.pathname + query + location.hash); } catch (e) { /* a page opened from a file */ }
-      grids(); tables(); list();
+      changed();
       $('choose').querySelector(`[value=${s.system}]`).focus();
     }});
     box.checked = ids.includes(s.system); box.disabled = box.checked && ids.length === 1;
     return el('label', {}, box, ' ' + s.name);
   }));
+  $('sets').replaceChildren(el('legend', {}, 'Problems'), ...D.sets.map(([key, text]) => {
+    const box = el('input', {type: 'radio', name: 'set', value: key, click: () => { set = key; unpick(); changed(); $('sets').querySelector(`[value=${key}]`).focus(); }});
+    box.checked = key === set;
+    return el('label', {}, box, ' ' + text);
+  }));
   return query;
+}
+function changed() {
+  const query = choose();
+  try { history.replaceState(null, '', location.pathname + query + location.hash); } catch (e) { /* a page opened from a file */ }
+  grids(); tables(); list();
 }
 let picked = null;
 function unpick() { if (picked) picked.button.setAttribute('aria-pressed', 'false'); picked = null; }
-function cell(rows, system, stateOf, label) {
-  const counts = {right: 0}, td = el('td'), open = [];
-  for (const p of rows) { const g = stateOf(p, system.system); counts[g] = (counts[g] || 0) + 1; }
-  for (const [g, name] of GROUPS) if (counts[g] !== undefined) {
+function cell(counts, total, system, stateOf, label, file) {
+  const td = el('td'), open = [];
+  for (const [g, name] of GROUPS) if (counts[g] || g === 'right') {
     const b = el('button', {class: g, 'aria-pressed': 'false', click: () => {
       const again = picked && picked.button === b;
       unpick();
       for (const k of FILTERS) $(k).value = '';
       if (!again) {
-        picked = {button: b, rows: new Set(rows.filter(p => stateOf(p, system.system) === g)), text: `${system.name}, ${name}, ${label}`};
+        picked = {button: b, file, fits: p => stateOf(p, system.system) === g, text: `${system.name}, ${name}, ${label}`};
+        if (file !== 'clumsy') { $('topic').value = file; $('origin').value = $('from').value; }
         b.setAttribute('aria-pressed', 'true');
       }
       list();
       if (!again) $('list').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-    }}, g === 'right' ? `${number(counts[g])} of ${number(rows.length)} right` : `${number(counts[g])} ${name}`);
+    }}, g === 'right' ? `${number(counts[g] || 0)} of ${number(total)} right` : `${number(counts[g])} ${name}`);
     if (OPEN.includes(g)) open.push(open.length ? ', ' : '(', b); else td.append(b, ' ');
   }
   if (open.length) td.append(el('div', {class: 'open'}, ...open, ')'));
@@ -124,17 +151,18 @@ function grids() {
   const body = el('tbody'), from = $('from').value;
   let area = null;
   for (const [key, topic] of Object.entries(D.sections.topics)) {
-    const rows = D.problems.filter(p => p.topic === key && (!from || p.origin === from));
+    const some = D.counts.filter(([t, origin, drawn]) => t === key && (!from || origin === from) && isIn(drawn, set)), total = some.reduce((a, c) => a + c[3], 0);
+    const counts = s => { const all = {}; for (const c of some) for (const [k, n] of Object.entries(c[4][s])) all[k] = (all[k] || 0) + n; return all; };
     if (topic.group !== area) body.append(el('tr', {}, el('th', {scope: 'colgroup', colspan: 2 + columns().length, class: 'area'}, `${topic.number.split('.')[0]} ${area = topic.group}`)));
-    body.append(el('tr', {}, el('th', {scope: 'row', title: topic.meaning}, `${topic.number} ${topic.title}`), el('td', {class: 'soft'}, number(rows.length)),
-      ...columns().map(s => rows.length ? cell(rows, s, stands, topic.title) : el('td', {class: 'soft'}, 'none yet'))));
+    body.append(el('tr', {}, el('th', {scope: 'row', title: topic.meaning}, `${topic.number} ${topic.title}`), el('td', {class: 'soft'}, number(total)),
+      ...columns().map(s => total ? cell(counts(s.system), total, s, stands, topic.title, key) : el('td', {class: 'soft'}, 'none'))));
   }
   $('topics').replaceChildren(head(['Topic', 'Problems']), body);
 }
 function tables() {
-  const rows = D.problems.filter(p => p.approach && p.ways.some(w => w.name === 'better')), two = el('tbody');
+  const two = el('tbody');
   for (const [name, label] of [['author', "The author's way"], ['better', 'A better way']])
-    two.append(el('tr', {}, el('th', {scope: 'row'}, label), el('td', {class: 'soft'}, number(rows.length)), ...columns().map(s => cell(rows, s, byWay(name), label.toLowerCase()))));
+    two.append(el('tr', {}, el('th', {scope: 'row'}, label), el('td', {class: 'soft'}, number(D.clumsy.n)), ...columns().map(s => cell(D.clumsy.ways[name][s.system], D.clumsy.n, s, byWay(name), label.toLowerCase(), 'clumsy'))));
   $('clumsy').replaceChildren(head(['Asked', 'Problems']), two);
   const facts = el('tbody');
   for (const s of D.systems) facts.append(el('tr', {}, el('th', {scope: 'row'}, s.name), ...[s.version, s.build === 'release' ? 'release' : 'debug', s.machine, s.dates.join(', ')].map(t => el('td', {}, t))));
@@ -149,6 +177,11 @@ function all(a) {
   return el('details', {class: 'small'}, el('summary', {}, 'All fields'), facts);
 }
 function problem(p) {
+  const e = el('details', {id: p.number}, el('summary', {}, el('span', {class: 'soft'}, p.number + ' '), p.title));
+  e.addEventListener('toggle', () => { if (e.open && e.children.length === 1) e.append(content(p)); });
+  return e;
+}
+function content(p) {
   const box = el('div'), facts = el('dl');
   const fact = (k, ...v) => facts.append(el('dt', {}, k), el('dd', {}, ...v));
   fact('Wanted', p.wanted); fact('Problem', el('code', {}, p.text));
@@ -156,41 +189,67 @@ function problem(p) {
   fact('Topic', [D.sections.topics[p.topic].title, ...(p.secondary_topics || []).map(t => D.sections.topics[t].title)].join('; '));
   fact('Labels', [p.subtopic, ...p.difficulties].filter(Boolean).join('; '));
   fact('Right answer', {direct: 'Checked with the problem itself. ', Mathematica: !OPEN.includes(p.stands.mathematica) ? 'Mathematica\'s answer; no other system differs. ' : 'To be compared with Mathematica. ', 'to be run': 'To be compared with Mathematica. ', derived: ''}[p.reference.kind] + p.reference.how);
+  if (p.languages) fact('Counted as', ...D.systems.map(s => el('div', {}, `${s.name}: `, el('span', {class: stands(p, s.system)}, GROUPS.find(([k]) => k === stands(p, s.system))[1]), p.languages[s.system] ? ` (${p.languages[s.system]})` : '')));
   if (p.notes) fact('Notes', p.notes);
-  fact('Origin', D.sections.origins[p.origin].title + (p.origin_kind ? ', ' + p.origin_kind : ''));
+  fact('Origin', D.sections.origins[p.origin].title + (p.origin_kind ? ', ' + p.origin_kind : '') + (p.drawn === 'chosen' ? '; picked by hand' : '; drawn at random'));
   fact('Source', p.url ? el('a', {href: p.url, rel: 'noopener'}, p.site) : p.site, (p.for ? `, written for ${p.for}` : '') + (!p.url ? '' : p.license ? `; license of the original: ${p.license}` : '; the original states no license'));
   box.append(facts);
   for (const w of p.ways) {
     const body = el('tbody');
     for (const s of D.systems) {
       const a = w.answers[s.system];
-      if (a) body.append(el('tr', {}, el('th', {scope: 'row'}, s.name), el('td', {class: group(a)}, a.summary), el('td', {}, el('code', {}, a.answer), a.call ? el('div', {class: 'small soft'}, a.also && a.summary === 'right' ? 'Right in another documented way, not in the first: ' : 'Asked: ', el('code', {}, a.call)) : null, a.confirmed ? el('div', {class: 'small soft'}, 'Repeated by hand: ', el('code', {}, a.confirmed.call), ' ' + a.confirmed.numbers) : null, ...(a.also || []).map(o => el('div', {class: 'small soft'}, `${a.summary === 'right' ? 'Asked first' : 'Also asked'}, ${o.summary}: `, el('code', {}, o.call), ' gave ', el('code', {}, o.answer))), all(a))));
+      if (a) body.append(el('tr', {}, el('th', {scope: 'row'}, s.name), el('td', {class: group(a)}, a.summary), el('td', {}, el('code', {}, a.answer), a.call ? el('div', {class: 'small soft'}, a.also && a.summary === 'right' ? 'Right in another documented way, not in the first: ' : 'Asked: ', el('code', {}, a.call)) : null, a.confirmed ? el('div', {class: 'small soft'}, a.confirmed.like ? `The same cause as problem ${a.confirmed.like}, which was repeated by hand: ` : 'Repeated by hand: ', el('code', {}, a.confirmed.call), ' ' + a.confirmed.numbers) : null, ...(a.also || []).map(o => el('div', {class: 'small soft'}, `${a.summary === 'right' ? 'Asked first' : 'Also asked'}, ${o.summary}: `, el('code', {}, o.call), ' gave ', el('code', {}, o.answer))), all(a))));
       else body.append(el('tr', {}, el('th', {scope: 'row'}, s.name), el('td', {class: 'soft'}, 'not run yet'), el('td')));
     }
     box.append(el('div', {class: 'small soft'}, ['author', 'better'].includes(w.name) ? (w.name === 'author' ? "The author's way: " : 'The better way: ') : p.ways.length > 1 && w.name !== 'documented' ? w.name[0].toUpperCase() + w.name.slice(1) + ': ' : w.name === 'documented' ? 'A second way, as in the documentation of a system: ' : 'Run as: ', el('code', {}, w.text.join('; '))), el('div', {class: 'scroll'}, el('table', {}, body)));
   }
-  return el('details', {id: p.number}, el('summary', {}, el('span', {class: 'soft'}, p.number + ' '), p.title), box);
+  return box;
 }
-function list() {
-  const t = $('topic').value, d = $('difficulty').value, o = $('origin').value;
-  const rows = D.problems.filter(p => (!t || p.topic === t) && (!d || p.difficulties.includes(d)) && (!o || p.origin === o) && (!picked || picked.rows.has(p)));
-  $('problems').replaceChildren(...rows.map(problem));
-  $('shown').textContent = `${number(rows.length)} of ${number(D.problems.length)}` + (picked ? `: ${picked.text}` : '');
+let listing = 0;
+async function list() {
+  const t = $('topic').value, d = $('difficulty').value, o = $('origin').value, file = picked ? picked.file : t, mine = ++listing;
+  if (!file || !D.files[file]) {
+    $('problems').replaceChildren();
+    $('shown').textContent = file ? 'This topic has no problems yet.' : 'Choose a topic, or a number in the table above.';
+    return;
+  }
+  $('shown').textContent = 'Loading …';
+  let rows;
+  try { rows = await load(file); } catch (e) {
+    if (mine === listing) { $('problems').replaceChildren(); $('shown').textContent = "The problems of this topic couldn't be loaded. Choose it again."; }
+    return;
+  }
+  if (mine !== listing) return;  // something else was chosen meanwhile
+  const fit = rows.filter(p => (!d || p.difficulties.includes(d)) && (!o || p.origin === o) && (file === 'clumsy' || isIn(p.drawn, set)) && (!picked || picked.fits(p)));
+  $('problems').replaceChildren(...fit.map(problem));
+  $('shown').textContent = `${number(fit.length)} of ${number(rows.length)}` + (picked ? `: ${picked.text}` : '');
+}
+// 2.2.3, 3, and the older P0003 all find problem 3
+async function find(text) {
+  const id = Number(text.trim().replace(/^#?P?/, '').split('.').pop()), topic = id && Object.keys(D.ranges).find(t => D.ranges[t].some(([from, n]) => id >= from && id < from + n));
+  if (!topic) return false;
+  unpick();
+  for (const k of FILTERS) $(k).value = '';
+  if (set !== 'all') { const p = (await load(topic).catch(() => [])).find(p => p.id === id); if (p && !isIn(p.drawn, set)) { set = 'all'; choose(); grids(); } }
+  $('topic').value = topic;
+  await list();
+  const target = $(`${D.sections.topics[topic].number}.${id}`);
+  if (target) { target.open = true; if (target.children.length === 1) target.dispatchEvent(new Event('toggle')); target.scrollIntoView(); }
+  return true;
 }
 function choices(id, options) { $(id).append(el('option', {value: ''}, 'all'), ...options.map(([v, t]) => el('option', {value: v}, t))); $(id).addEventListener('change', () => { unpick(); list(); }); }
-$('edition').textContent = `Edition ${D.edition}: ${number(D.problems.length)} problems from real questions, messages, and test files`;
+$('edition').textContent = `Edition ${D.edition}: ${number(D.total)} problems from real questions, messages, and test files`;
 $('trial').hidden = !D.trial;
 $('hash').textContent = `Hash of the problems, schema, checker, and rules: ${D.hash}`;
 choices('topic', Object.entries(D.sections.topics).map(([k, v]) => [k, `${v.number} ${v.title}`]));
 choices('difficulty', Object.keys(D.sections.difficulties).map(k => [k, k]));
-for (const id of ['origin', 'from']) choices(id, Object.entries(D.sections.origins).filter(([k]) => D.problems.some(p => p.origin === k)).map(([k, v]) => [k, v.title]));
+for (const id of ['origin', 'from']) choices(id, Object.entries(D.sections.origins).filter(([k]) => D.counts.some(c => c[1] === k)).map(([k, v]) => [k, v.title]));
 $('from').addEventListener('change', grids);
 $('reset').addEventListener('click', () => { unpick(); for (const k of FILTERS) $(k).value = ''; list(); });
-choose(); grids(); tables(); list();
-// #2.2.3, #3, and the older #P0003 all find problem 3
-const asked = location.hash && Number(location.hash.slice(1).replace(/^P/, '').split('.').pop());
-const wantedProblem = asked && D.problems.find(p => p.id === asked), target = wantedProblem && $(wantedProblem.number);
-if (target) { if (target.tagName === 'DETAILS') target.open = true; target.scrollIntoView(); }
+$('find').addEventListener('submit', async e => { e.preventDefault(); $('found').textContent = ''; if (!await find($('number').value)) $('found').textContent = 'There is no problem with this number.'; });
+addEventListener('hashchange', () => { if (location.hash) find(decodeURIComponent(location.hash.slice(1))); });
+choose(); grids(); tables();
+if (!location.hash) list(); else find(decodeURIComponent(location.hash.slice(1))).then(found => found || list());
 </script>
 </body>
 </html>

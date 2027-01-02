@@ -3,5 +3,16 @@
   "edition": "2027.1",
   "status": "draft",
   "trial": true,
-  "hash": null
+  "hash": null,
+  "processor_seconds": {
+    "chosen": 60,
+    "converted_by_program": 20
+  },
+  "converted_by_program_from": 10000,
+  "leaves_out": {
+    "sympy": {
+      "from": 10000,
+      "why": "SymPy runs on these when its next version, 1.15, is released."
+    }
+  }
 }

@@ -4,6 +4,10 @@
 
 Not frozen; anything may still change.
 
+- A problem of code generation counts as right only if the code is right in every language that the system offers. Before, only the code in C counted.
+- The pages load the problems of a topic when it is opened, find a problem by its number, and show the problems drawn at random and those picked by hand apart.
+- Problems from 10000 on are converted by programs, drawn at random, and have a limit of 20 seconds of processor time.
+- `check` and `judge` work in parallel, on what changed since it last passed. `check --all` repeats everything.
 - 55 problems, 1 to 55, picked and converted by hand from programs written for SymPy, Maxima, REDUCE, FriCAS, Mathematica, Maple, and Sage.
 - 26 partial differential equations, 56 to 81, chosen for their topic.
 - 238 problems between 82 and 326, drawn at random from programs for eight systems.

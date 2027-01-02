@@ -11,7 +11,7 @@ a{color:var(--link)}h1{font-size:clamp(28px,4.5vw,42px);line-height:1.1;margin:0
 .systems{table-layout:fixed;min-width:max(720px,calc(300px + var(--n)*108px))}.many .systems thead th:first-child{width:220px}.many .scroll:has(.systems){width:min(1400px,96vw);margin-left:50%;transform:translateX(-50%)}.many .open li:not(.rule){grid-template-columns:1fr;gap:2px}.choose{display:flex;flex-wrap:wrap;gap:6px 16px;border:0;padding:0;margin:10px 0 14px;font-size:15px}.choose legend{float:left;margin-right:16px;padding:0;color:var(--dim)}.choose input{accent-color:var(--link);margin:0 4px 0 0}.systems td small{font-size:11.5px;margin-top:2px}.systems thead th:first-child{width:27%}.systems.counted thead th:nth-child(2){width:80px}
 .broad{width:min(1400px,96vw);margin-left:50%;transform:translateX(-50%)}.wide{min-width:1150px;font-size:14px}.wide td,.wide th{vertical-align:top}.wide tbody th{font-weight:600}
 .say{font-size:14px;line-height:1.4}.say span{display:block}.ask{font-weight:600;margin-top:10px}.open li.rule{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.sub small,.total small{display:block;font-weight:400;font-size:12px}.empty{color:var(--dim)}.n{display:block;font-size:14px}td small{display:block;font-size:12.5px}.bar{display:flex;gap:2px;height:9px;max-width:230px}.bar i{border-radius:2px}.right{background:var(--right)}.partly{background:var(--partly)}.wrong{background:var(--wrong)}.none{background:var(--none)}.unknown,.wait,.gap,.check{background:var(--unknown)}
-@media(max-width:600px){.systems{min-width:calc(270px + var(--n)*110px)}.many .scroll:has(.systems){width:auto;margin:0;transform:none}.many .systems thead th:first-child{width:170px}.systems tr:not(.open)>:first-child{position:sticky;left:0;z-index:1}.systems thead th:first-child,.topic th,.total th,.systems:not(.counted) tbody th{background:var(--bg)}}
+@media(max-width:600px){.open .v,.open .what{white-space:normal}.open>td>*{position:sticky;left:18px;max-width:calc(100vw - 80px)}.open li,.open li.rule{grid-template-columns:1fr!important;gap:2px}.systems{min-width:calc(270px + var(--n)*110px)}.many .scroll:has(.systems){width:auto;margin:0;transform:none}.many .systems thead th:first-child{width:170px}.systems tr:not(.open)>:first-child{position:sticky;left:0;z-index:1}.systems thead th:first-child,.topic th,.total th,.systems:not(.counted) tbody th{background:var(--bg)}}
 ul{list-style:none;padding:0;margin:0}li{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule)}li small{display:block;color:var(--dim);font-size:14px}.s-done{color:var(--right)}.s-now{color:var(--partly)}.s-next{color:var(--dim)}</style><style id="hidden">{{hide}}{display:none!important}</style></head><body style="--n:{{columns}}"><main>
 <h1>Computer Algebra Survey</h1>
 <p>How well do computer algebra systems handle the problems people really bring to them? This page shows how far the survey has come.</p>
@@ -21,7 +21,8 @@ ul{list-style:none;padding:0;margin:0}li{display:grid;grid-template-columns:76px
 <div class="goal" role="img" aria-label="{{goal_text}}"><i style="width:{{goal_width}}%"></i></div>
 <h2 id="topics">Results by topic</h2><p>Choose a topic to see its problems, and a problem to see the answers. Every number is out of all problems of its row, and each problem counts once for each system. The purple part of a bar is ours, not the system's: problems that we haven't run yet, or that <a href="#gaps">the survey doesn't support yet</a>. "No answer" is the system's: it has the ability and gave none, or doesn't offer it. Topics 0.5 to 0.12 have an answer in words instead of a number: choose one to see the question, the rules, and the evidence.</p>
 {{unconfirmed}}
-<fieldset class="choose"><legend>Systems</legend>{{choose}}</fieldset>
+<fieldset class="choose" id="systems"><legend>Systems</legend>{{choose}}</fieldset>
+<fieldset class="choose" id="sets"><legend>Problems</legend>{{sets}}</fieldset>
 <div class="legend">{{legend}}</div>
 <button class="all">Collapse all sections</button>
 <div class="scroll"><table class="systems counted"><thead><tr><th>Topic</th><th>Problems</th>{{systems}}</tr></thead>{{topics}}</table></div>
@@ -47,15 +48,39 @@ ul{list-style:none;padding:0;margin:0}li{display:grid;grid-template-columns:76px
 <h2>Steps</h2><ul>{{milestones}}</ul>
 <h2>Existing test collections</h2><p>These will be run by their own rules and shown separately.</p><ul>{{collections}}</ul>
 <p class="dim" style="margin-top:36px">Updated {{updated}}.</p>
-</main><script>
-const boxes=[...document.querySelectorAll('.choose input')],first=boxes.filter(b=>b.checked).map(b=>b.value);
-function show(write){const on=boxes.filter(b=>b.checked),ids=on.map(b=>b.value),q=ids.join()===first.join()?'':'?systems='+ids.join();
+</main><script type="application/json" id="data">{{data}}</script><script>
+const D=JSON.parse(document.getElementById('data').textContent),boxes=[...document.querySelectorAll('#systems input')],first=boxes.filter(b=>b.checked).map(b=>b.value);
+let part='all';
+function show(write){const on=boxes.filter(b=>b.checked),ids=on.map(b=>b.value),q=[ids.join()===first.join()?'':'systems='+ids.join(),part==='all'?'':'problems='+part].filter(Boolean).join('&').replace(/^(?=.)/,'?');query=q;
 boxes.forEach(b=>b.disabled=on.length===1&&b.checked);document.getElementById('hidden').textContent=(boxes.filter(b=>!b.checked).map(b=>`[data-s="${b.value}"]`).join()||'#none')+'{display:none!important}';
 document.body.style.setProperty('--n',ids.length);document.body.classList.toggle('many',ids.length>4);document.querySelectorAll('.open>td').forEach(c=>c.colSpan=2+ids.length);
-document.querySelectorAll('a[href^="results.html"]').forEach(a=>a.setAttribute('href','results.html'+q+a.hash));if(write)try{history.replaceState(null,'',location.pathname+q+location.hash)}catch(e){}}
+links(document);if(write)try{history.replaceState(null,'',location.pathname+q+location.hash)}catch(e){}}
 const asked=(new URLSearchParams(location.search).get('systems')||'').split(',');if(boxes.some(b=>asked.includes(b.value)))boxes.forEach(b=>b.checked=asked.includes(b.value));
-boxes.forEach(b=>b.onchange=()=>show(true));show(false);
-document.querySelectorAll('.topic button').forEach(b=>b.onclick=()=>{const r=document.getElementById(b.getAttribute('aria-controls'));r.hidden=!r.hidden;b.setAttribute('aria-expanded',String(!r.hidden))})
+boxes.forEach(b=>b.onchange=()=>show(true));
+let query='';const links=e=>e.querySelectorAll('a[href^="results.html"]').forEach(a=>a.setAttribute('href','results.html'+query+a.hash));
+const number=n=>n.toLocaleString('en-US'),waiting={},has=(d,key)=>key==='all'||(d==='chosen')===(key==='chosen');
+// every number of the table for one set of problems, from the same counts that the page was written with
+function count(){const all={};
+const add=(row,n,c)=>{const t=all[row]||=[0,{}];t[0]+=n;for(const s in c)for(const k in c[s]){const x=t[1][s]||={};x[k]=(x[k]||0)+c[s][k]}};
+for(const [topic,,drawn,n,c] of D.counts)if(has(drawn,part)){add(topic,n,c);if(!D.words.includes(topic))add(document.querySelector(`[data-row="${topic}"]`).closest('tbody').querySelector('.sub').dataset.row,n,c)}
+document.querySelectorAll('[data-row]').forEach(r=>{if(D.words.includes(r.dataset.row))return;const [n,c]=all[r.dataset.row]||[0,{}];r.children[1].textContent=n?number(n):'none';r.children[1].className=n?'':'empty';
+r.querySelectorAll('td[data-s]').forEach(td=>{const x=c[td.dataset.s]||{};td.className=n?'':'empty';if(!n){td.textContent='–';return}
+const bar=document.createElement('span'),line=document.createElement('span');line.className='n';line.textContent=`${number(x.right||0)} of ${number(n)} right`;bar.className='bar';
+bar.title=D.labels.filter(([k])=>x[k]).map(([k,l])=>`${l.toLowerCase()}: ${x[k]}`).join(', ');const unknown=Object.keys(D.short).reduce((a,k)=>a+(x[k]||0),0);
+for(const [k,m] of [...D.labels.filter(([k])=>!(k in D.short)).map(([k])=>[k,x[k]]),['unknown',unknown]])if(m){const i=document.createElement('i');i.className=k;i.style.flex=m;bar.append(i)}
+td.replaceChildren(line,bar);if(unknown){const rest=document.createElement('small');rest.className='dim';rest.textContent='('+Object.keys(D.short).filter(k=>x[k]).map(k=>`${number(x[k])} ${D.short[k]}`).join(', ')+')';td.append(rest)}})});
+document.querySelectorAll('tr.total').forEach(r=>r.hidden=part!=='all'&&r.dataset.set!==part);document.querySelectorAll('ul[data-topic]').forEach(u=>{if(!u.closest('tr').hidden)fill(u)})}
+// the problems of a topic come when somebody opens it
+window.loaded=(key,rows)=>waiting[key].done(rows);
+function load(key){if(!waiting[key]){const w=waiting[key]={};w.rows=new Promise((done,failed)=>{w.done=done;const s=document.createElement('script');s.src=`topics/${key}.js?${D.files[key]}`;s.onerror=()=>{delete waiting[key];failed()};document.head.append(s)})}return waiting[key].rows}
+function fill(u){const key=u.dataset.topic,make=(tag,cls,...c)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.append(...c);return e},names=Object.fromEntries(D.labels);
+if(!u.children.length)u.replaceChildren(make('li','dim','Loading the problems …'));
+load(key).then(rows=>{u.replaceChildren(...rows.filter(p=>has(p.drawn,part)).map(p=>{const a=make('a','',p.title);a.href='results.html#'+p.number;const v=make('span','');
+for(const s in D.names){const e=make('span','v',make('i',p.stands[s]),`${D.names[s]}: ${names[p.stands[s]].toLowerCase()}`+(p.languages&&p.languages[s]?` (${p.languages[s]})`:''));e.dataset.s=s;v.append(e)}
+return make('li','',make('span','what',make('span','dim',p.number),' ',a),v)}));if(!u.children.length)u.append(make('li','dim',part==='random'?'None of them was drawn at random.':'None of them was picked by hand.'));links(u)},()=>u.replaceChildren(make('li','dim',"The problems of this topic couldn't be loaded. Close the topic and open it again.")))}
+const sets=[...document.querySelectorAll('#sets input')],wantedSet=new URLSearchParams(location.search).get('problems');
+sets.forEach(b=>{if(b.value===wantedSet){b.checked=true;part=wantedSet}else if(wantedSet&&wantedSet!=='all'&&b.value==='all'&&sets.some(x=>x.value===wantedSet))b.checked=false;b.onchange=()=>{part=b.value;show(true);count()}});show(false);if(part!=='all')count();
+document.querySelectorAll('.topic button').forEach(b=>b.onclick=()=>{const r=document.getElementById(b.getAttribute('aria-controls'));r.hidden=!r.hidden;b.setAttribute('aria-expanded',String(!r.hidden));if(!r.hidden)fill(r.querySelector('ul[data-topic]'))})
 const secs=[...document.querySelectorAll('.sec')],all=document.querySelector('.all'),key='closed-sections',name=s=>s.querySelector('.area button').textContent;
 function set(s,c){s.classList.toggle('closed',c);s.querySelector('.area button').setAttribute('aria-expanded',String(!c))}
 function done(){all.textContent=secs.every(s=>s.classList.contains('closed'))?'Expand all sections':'Collapse all sections';try{localStorage.setItem(key,JSON.stringify(secs.filter(s=>s.classList.contains('closed')).map(name)))}catch(e){}}

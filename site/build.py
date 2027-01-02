@@ -1,7 +1,9 @@
 """Writes both pages from the problems and the stored results of this edition: index.html (progress) and results.html (every answer).
 
-Each page is one file without outside parts. Needs nothing but Python: no network, and nothing to install.
+Both hold only counts. The problems and answers are in topics/, one file per topic, which a page loads when a reader opens the topic. These
+are scripts and not JSON, because a page opened from a folder may load only those. Needs nothing but Python: no network, and nothing to install.
 """
+import hashlib
 import json
 import re
 from collections import Counter
@@ -15,8 +17,9 @@ GAP, UNCONFIRMED = "not supported yet", "not confirmed yet"  # by the survey: ne
 OPEN = [("wait", "not run yet"), ("gap", GAP), ("check", "perhaps wrong")]  # ours, not the system's: the part of the bar for what is unknown
 SHORT = {"wait": "not run", "gap": "unsupported", "check": "perhaps wrong"}
 SHOWN = ("mathematica", "sympy", "bela", "verin")  # the systems that both pages show at first; a reader can choose others
+SETS = [("all", "all"), ("random", "drawn at random"), ("chosen", "picked by hand")]  # only the second can say something about success rates
 STATES = {"done": "Done", "now": "In work", "next": "Later"}
-FIELDS = [("are correct", lambda r: r["correct"] == "yes"), ("are not correct", lambda r: r["correct"] == "no"), ("are not correct, and come without any warning or condition", lambda r: r["correct"] == "no" and not r["claims"]),
+FIELDS = [("are correct", lambda r: r["correct"] == "yes"), ("are not correct", lambda r: r["correct"] == "no"), ("are not correct, and come without any warning or condition", lambda r: r["correct"] == "no" and not r["claims"] and compiles(r)),
           ("lose accuracy by rounding", lambda r: bool(r["notes"].get("accuracy_why"))), ("leave out results", lambda r: r["complete"] == "some missing"), ("drop a condition", lambda r: r["conditions"] == "dropped"), ("state conditions that are too narrow", lambda r: r["conditions"] == "needlessly narrow"),
           ("say that the system can't do it, or return the question", lambda r: r["outcome"] in ("says it can't", "returned unchanged") and r["correct"] != "yes"), ("stop with an error, a crash, or at a limit", lambda r: r["outcome"] in ("error raised", "crashed", "time limit", "memory limit")),
           ("are about something the system doesn't offer", lambda r: r["outcome"] == "not offered")]
@@ -37,8 +40,9 @@ def build():
             raise SystemExit(f"{path.name} belongs to other problems, rules, or checker: run it again, or judge it again")
         stored.append(d)
     stored.sort(key=lambda d: (json.loads((ROOT / "systems" / d["system"] / "system.json").read_text())["made_by_us"], d["system"] != "mathematica", d["name"].lower()))
-    results_page(sections, records, stored)
-    progress_page(sections, records, stored)
+    files = topic_files(sections, records, stored)
+    results_page(sections, records, stored, files)
+    progress_page(sections, records, stored, files)
     print(f"2 pages: {len(records)} problems, {len(stored)} systems")
 
 
@@ -52,11 +56,50 @@ def state(r):
     return {GAP: "gap", UNCONFIRMED: "check"}.get(r["summary"]) or GROUPS.get(r["summary"], "none")
 
 
+def languages(p):
+    """{way: language} if the ways of a problem ask for code in several languages. These are different questions, so that each one counts."""
+    asked = {w["name"]: w["steps"][-1].get("language") for w in p["ways"]}
+    return asked if len(asked) > 1 and all(asked.values()) else {}
+
+
+def compiles(r):
+    return not r["notes"].get("correct_why", "").startswith("doesn't compile")
+
+
+def all_languages(rows):
+    """(state, the row that decides it) for the answers of one system in several languages; see RULES.md, "Code in several languages"."""
+    offered = [r for r in rows if r["outcome"] != "not offered"]
+    of = lambda *states: next((r for r in offered if state(r) in states), None)
+    if not offered:
+        return "none", rows[0]
+    if r := next((r for r in offered if state(r) == "wrong" and compiles(r)), None):
+        return "wrong", r
+    for unknown in ("check", "gap"):
+        if r := of(unknown):
+            return unknown, r
+    if all(state(r) == "right" for r in offered):
+        return "right", offered[0]
+    return ("partly" if of("right", "partly") else "none"), of("wrong") or of("none") or of("partly")
+
+
+def language_notes(p, rows):
+    """What a reader has to know about the languages that aren't simply right, such as "Rust: doesn't compile"."""
+    groups = {}
+    for way, name in languages(p).items():
+        if r := rows.get((p["id"], way)):
+            groups.setdefault(r["summary"] if compiles(r) else "doesn't compile", []).append(name)
+    return "; ".join(f"{', '.join(names[:-1]) + (', and ' if len(names) > 2 else ' and ') + names[-1] if len(names) > 1 else names[0]}: {what}" for what, names in groups.items() if what != "right")
+
+
 def standing(records, d):
     """Each problem once for a system: {id: (state, row)}. The plain question counts, not the author's clumsy way; a second way
-    from the documentation counts if it is right."""
+    from the documentation counts if it is right. Code is asked for in several languages, and all of them count."""
     rows, out = {(r["id"], r["way"]): r for r in d["results"]}, {}
     for p in records:
+        if languages(p):
+            have = [rows[p["id"], way] for way in languages(p) if (p["id"], way) in rows]
+            out[p["id"]] = all_languages(have) if len(have) == len(languages(p)) else ("wait", None)
+            continue
         names = [w["name"] for w in p["ways"] if w["name"] != "documented"]
         plain = "better" if "better" in names else names[-1 if p["approach"] else 0]  # the clearer way stands last
         r, other = rows.get((p["id"], plain)), rows.get((p["id"], "documented"))
@@ -71,17 +114,74 @@ def asked(raw):
     return {**({"call": call[:1500]} if call else {}), **({"also": [{**x, "call": x["call"][:1500]} for x in raw["also_asked"]]} if raw.get("also_asked") else {})}
 
 
-def results_page(sections, records, stored):
+def topic_files(sections, records, stored):
+    """Writes topics/TOPIC.js with everything about its problems, and clumsy.js with those asked in two ways. Returns {name: hash}, which the
+    pages add to the address, so that a browser keeps what didn't change."""
+    folder, files = ROOT / "site/topics", {}
+    folder.mkdir(exist_ok=True)
+    rows = results(records, stored)
+    groups = {key: [r for r in rows if r["topic"] == key] for key in sections["topics"]}
+    groups["clumsy"] = [r for r in rows if {"author", "better"} <= {w["name"] for w in r["ways"]}]
+    for name, some in groups.items():
+        if some:
+            text = f"loaded({json.dumps(name)},[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in some) + "\n])\n"
+            files[name] = hashlib.sha256(text.encode()).hexdigest()[:10]
+            (folder / f"{name}.js").write_text(text)
+    for old in folder.glob("*.js"):
+        if old.stem not in files:
+            old.unlink()
+    return files
+
+
+def counted(records, stands):
+    """[[topic, origin, "random" or "chosen", number of problems, {system: {state: number}}], ...]"""
+    table = {}
+    for p in records:
+        table.setdefault((p["topic"], p["origin"], "chosen" if p["drawn"] == "chosen" else "random"), []).append(p["id"])
+    return [[*k, len(ids), {s: dict(Counter(x[i][0] for i in ids)) for s, x in stands.items()}] for k, ids in table.items()]
+
+
+def ranges(records):
+    """{topic: [[first id, how many follow each other], ...]}, to find the topic of a number."""
+    out = {}
+    for p in records:
+        some = out.setdefault(p["topic"], [])
+        if some and sum(some[-1]) == p["id"]:
+            some[-1][1] += 1
+        else:
+            some.append([p["id"], 1])
+    return out
+
+
+def repeated(confirmed, key):
+    """The call and numbers of an answer that was repeated by hand, or those of the one with the same cause."""
+    entry = confirmed.get(key)
+    return {**confirmed[entry["like"]], "like": entry["like"].split()[0]} if entry and "like" in entry else entry
+
+
+def results(records, stored):
     answers, confirmed = {}, json.loads((RESULTS / "confirmed.json").read_text())
     for d in stored:
         for r in d["results"]:
-            answers.setdefault(r["id"], {}).setdefault(r["way"], {})[d["system"]] = {**{k: r[k] for k in ("summary", "outcome", "correct", "complete", "conditions", "form", "claims", "notes") if r[k] not in (None, [], {}, "not applicable")}, "group": state(r), "answer": r["answer"][:600], **asked(r["raw"]), **({"confirmed": c} if r["summary"] in ("wrong", "loses accuracy") and (c := confirmed.get(d["system"], {}).get(f"{r['id']} {r['way']}")) else {})}
+            answers.setdefault(r["id"], {}).setdefault(r["way"], {})[d["system"]] = {**{k: r[k] for k in ("summary", "outcome", "correct", "complete", "conditions", "form", "claims", "notes") if r[k] not in (None, [], {}, "not applicable")}, "group": state(r), "answer": r["answer"][:600], **asked(r["raw"]), **({"confirmed": c} if r["summary"] in ("wrong", "loses accuracy") and (c := repeated(confirmed.get(d["system"], {}), f"{r['id']} {r['way']}")) else {})}
+    stands = {d["system"]: standing(records, d) for d in stored}
+    each = {d["system"]: {(r["id"], r["way"]): r for r in d["results"]} for d in stored}
+    kept = ("id", "name", "title", "topic", "secondary_topics", "subtopic", "difficulties", "origin", "origin_kind", "wanted", "text", "approach", "drawn")
+    return [{**{k: p[k] for k in kept if k in p}, "number": full_number(p), **({"notes": n} if (n := re.sub(r" *Level: \w+\.", "", p.get("notes", "")).strip()) else {}), "reference": p["reference"], "stands": {s: x[p["id"]][0] for s, x in stands.items()}, **({"languages": {s: language_notes(p, x) for s, x in each.items()}} if languages(p) else {}), "ways": [{"name": w["name"], "text": w["text"], "answers": answers.get(p["id"], {}).get(w["name"], {})} for w in p["ways"]],
+             "for": p["source"]["written_for"], "site": p["source"]["site"], "url": p["source"]["url"], "license": p["source"]["license"]} for p in records]
+
+
+def results_page(sections, records, stored, files):
     systems = [{**{k: d[k] for k in ("system", "name", "version", "build", "machine")}, "dates": sorted({r["date"] for r in d["results"]})} for d in stored]
     stands = {d["system"]: standing(records, d) for d in stored}
-    kept = ("id", "name", "title", "topic", "secondary_topics", "subtopic", "difficulties", "origin", "origin_kind", "wanted", "text", "approach")
-    rows = [{**{k: p[k] for k in kept if k in p}, "number": full_number(p), **({"notes": n} if (n := re.sub(r" *Level: \w+\.", "", p.get("notes", "")).strip()) else {}), "reference": p["reference"], "stands": {s: x[p["id"]][0] for s, x in stands.items()}, "ways": [{"name": w["name"], "text": w["text"], "answers": answers.get(p["id"], {}).get(w["name"], {})} for w in p["ways"]],
-             "for": p["source"]["written_for"], "site": p["source"]["site"], "url": p["source"]["url"], "license": p["source"]["license"]} for p in records]
-    data = {"edition": EDITION, "trial": SURVEY["trial"], "hash": edition_hash(), "systems": systems, "shown": shown(stored), "problems": rows, "sections": sections}
+    two = [p["id"] for p in records if {"author", "better"} <= {w["name"] for w in p["ways"]}]
+    ways = {}
+    for d in stored:
+        rows = {(r["id"], r["way"]): r for r in d["results"]}
+        for name in ("author", "better"):
+            ways.setdefault(name, {})[d["system"]] = dict(Counter(state(rows[i, name]) if (i, name) in rows else "wait" for i in two))
+    data = {"edition": EDITION, "trial": SURVEY["trial"], "hash": edition_hash(), "systems": systems, "shown": shown(stored), "total": len(records), "counts": counted(records, stands), "clumsy": {"n": len(two), "ways": ways},
+            "ranges": ranges(records), "files": files, "sets": SETS, "sections": sections}
     fill("results.template.html", "results.html", name=SURVEY["name"], data=json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"))
 
 
@@ -97,14 +197,14 @@ def gap_of(r):
     return "The checker can't decide: " + why[:110]
 
 
-def progress_page(sections, records, stored):
+def progress_page(sections, records, stored, files):
     plan = json.loads((ROOT / "site/plan.json").read_text())
     stands = [standing(records, d) for d in stored]
     numbers = {p["id"]: full_number(p) for p in records}
     quick = json.loads((ROOT / "site/assessments.json").read_text())
     questions = {t["topic"]: t for t in quick["topics"]}
     points = [p for p in records if p["topic"] not in questions]  # the problems of the others are the evidence for the answers in words
-    total, titles, names = len(records), {p["id"]: p["title"] for p in records}, dict(LABELS + OPEN)
+    total = len(records)
 
     def each(make, tag="td"):
         """One cell for each system, marked with it, so that the page can show some systems and hide others."""
@@ -155,7 +255,7 @@ def progress_page(sections, records, stored):
             apart = [v["number"] for k, v in sections["topics"].items() if v["group"] == area and k in questions]
             number = f"<td>{len(inside):,}</td>" if inside else '<td class="empty">none yet</td>'
             topics += ("</tbody>" if topics else "") + f'<tbody class="sec"><tr class="area"><th scope="rowgroup"><button aria-expanded="true">{t["number"].split(".")[0]} {area}</button></th><td></td>' + each(lambda d, s: f'>{escape(d["name"])}', "th") + "</tr>"
-            topics += f'<tr class="sub"><th scope="row">Subtotal{f'<small class="dim">without {apart[0]} to {apart[-1]}, which are assessed in words</small>' if apart else ""}</th>{number}' + each(lambda d, s: cell(s, inside)) + "</tr>"
+            topics += f'<tr class="sub" data-row="area {t["number"].split(".")[0]}"><th scope="row">Subtotal{f'<small class="dim">without {apart[0]} to {apart[-1]}, which are assessed in words</small>' if apart else ""}</th>{number}' + each(lambda d, s: cell(s, inside)) + "</tr>"
             if t["number"].startswith("0."):
                 topics += "".join(f'<tr class="topic"><th scope="row"><a href="#{k}">{text}</a></th><td class="empty">table</td>' + each(lambda d, s: ">") + "</tr>" for k, text in (("facts", "Facts about each system"), ("functions", "How many functions there are to choose from")))
         ids = [p["id"] for p in records if p["topic"] == key]
@@ -163,11 +263,15 @@ def progress_page(sections, records, stored):
         name = f'<button aria-expanded="false" aria-controls="t-{key}">{t["number"]} {t["title"]}</button>' if ids else f'{t["number"]} {t["title"]}'
         if key in questions:
             number = '<td class="empty">in words</td>'
-        topics += f'<tr class="topic"><th scope="row" title="{escape(t["meaning"])}">{name}</th>{number}' + each(lambda d, s: words(key, d["system"]) if key in questions else cell(s, ids)) + "</tr>"
+        topics += f'<tr class="topic" data-row="{key}"><th scope="row" title="{escape(t["meaning"])}">{name}</th>{number}' + each(lambda d, s: words(key, d["system"]) if key in questions else cell(s, ids)) + "</tr>"
         if ids:
-            rows = "".join(f'<li><span class="what"><span class="dim">{numbers[i]}</span> <a href="results.html#{numbers[i]}">{escape(titles[i])}</a></span><span>' + each(lambda d, s: f' class="v"><i class="{s[i][0]}"></i>{escape(d["name"])}: {names[s[i][0]].lower()}', "span") + "</span></li>" for i in ids)
-            topics += f'<tr id="t-{key}" class="open" hidden><td colspan="{2 + len(shown(stored))}">{behind(key) + "<p>The problems behind it:</p>" if key in questions else ""}<ul>{rows}</ul></td></tr>'
-    topics += f'</tbody><tbody><tr class="total"><th scope="row">All{f'<small class="dim">without the topics in words</small>' if questions else ""}</th><td>{len(points):,}</td>' + each(lambda d, s: cell(s, [p["id"] for p in points])) + "</tr></tbody>"
+            topics += f'<tr id="t-{key}" class="open" hidden><td colspan="{2 + len(shown(stored))}">{behind(key) + "<p>The problems behind it:</p>" if key in questions else ""}<ul data-topic="{key}"></ul></td></tr>'
+    topics += "</tbody><tbody>"
+    for key, label in (("random", "All drawn at random"), ("chosen", "All picked by hand"), ("all", "All")):
+        ids = [p["id"] for p in points if key == "all" or (p["drawn"] == "chosen") == (key == "chosen")]
+        if ids:
+            topics += f'<tr class="total" data-set="{key}"><th scope="row">{label}{f'<small class="dim">without the topics in words</small>' if questions else ""}</th><td>{len(ids):,}</td>' + each(lambda d, s: cell(s, ids)) + "</tr>"
+    topics += "</tbody>"
     judged = {d["system"]: [s[p["id"]][1] for p in points if s[p["id"]][0] in dict(LABELS)] for d, s in zip(stored, stands)}
     fields = "".join(f'<tr><th scope="row">{text}</th>' + each(lambda d, s: f">{sum(map(test, judged[d["system"]])):,} of {len(points):,}") + "</tr>" for text, test in FIELDS)
     fields += '<tr><th scope="row" class="dim">(unknown: not run yet, or the survey can\'t test them yet)</th>' + each(lambda d, s: f' class="dim">({len(points) - len(judged[d["system"]]):,} of {len(points):,})') + "</tr>"
@@ -187,8 +291,11 @@ def progress_page(sections, records, stored):
         for r in d["results"]:
             if r["summary"] == GAP:
                 reasons.setdefault((d["system"], d["name"], gap_of(r)), []).append(numbers[r["id"]])
+    several = sorted(reasons.items(), key=lambda x: (-len(set(x[1])), x[0]))
     gap_rows = "".join(f'<tr data-s="{system}"><th scope="row">{escape(name)}</th><td>{escape(why)}</td><td>{len(set(ids)):,}</td><td>' + ", ".join(f'<a href="results.html#{i}">{i}</a>' for i in sorted(set(ids))[:6]) + (" and more" if len(set(ids)) > 6 else "") + "</td></tr>"
-                       for (system, name, why), ids in sorted(reasons.items(), key=lambda x: (-len(set(x[1])), x[0])))
+                       for (system, name, why), ids in several[:40])
+    if len(several) > 40:
+        gap_rows += f'<tr><th scope="row" class="dim">all systems</th><td class="dim">{len(several) - 40:,} further gaps, each with fewer problems</td><td>{len({i for _, ids in several[40:] for i in ids}):,}</td><td></td></tr>'
     facts = json.loads((ROOT / "site/facts.json").read_text())
 
     for d in stored:  # said once: where a topic has an answer in words, the table of facts points to it
@@ -204,11 +311,14 @@ def progress_page(sections, records, stored):
 
     table = "<thead><tr><th>System</th>" + "".join(f"<th>{c}</th>" for c in facts["columns"]) + "</tr></thead><tbody>" + "".join(f'<tr><th scope="row">{escape(k)}</th>{"".join(map(fact, v))}</tr>' for k, v in facts["systems"].items()) + "</tbody>"
     api = "<thead><tr><th></th>" + "".join(f"<th>{c}</th>" for c in facts["api"]["columns"]) + "</tr></thead><tbody>" + "".join(f'<tr><th scope="row">{k}</th>{"".join(f"<td>{x}</td>" for x in v)}</tr>' for k, v in facts["api"]["rows"]) + "</tbody>"
-    by_hand, real = sum(p["converted"] == "by hand" for p in records), sum(p["origin"] == "real-world" for p in records)
+    real = sum(p["origin"] == "real-world" for p in records)
     filled = Counter(p["topic"] for p in records)
     dozen, topics_all = sum(n >= 12 for n in filled.values()), len(sections["topics"])
-    figures = [(f"{total:,}", "problems so far"), (f"{dozen} of {topics_all}", f"topics with at least a dozen problems; {len(filled)} have one or more"), (f"{real:,}", "from questions, messages, notebooks, and scripts"), (f"{total - real:,}", "from tests and textbooks")]
-    fill("index.template.html", "index.html", chosen=f"{by_hand:,} problems were picked by hand to try out the method" + (f", and {total - by_hand:,} were drawn at random from collected programs" if total > by_hand else ""),
+    drawn = sum(p["drawn"] != "chosen" for p in records)
+    figures = [(f"{total:,}", "problems so far"), (f"{drawn:,}", "of them drawn at random"), (f"{dozen} of {topics_all}", f"topics with at least a dozen problems; {len(filled)} have one or more"), (f"{real:,}", "from questions, messages, notebooks, and scripts"), (f"{total - real:,}", "from tests and textbooks")]
+    fill("index.template.html", "index.html", chosen=f"{total - drawn:,} problems were picked by hand, often because they are hard or instructive, and {drawn:,} were drawn at random from collected programs. Only the drawn ones can say something about success rates",
+         data=json.dumps({"counts": counted(records, {d["system"]: s for d, s in zip(stored, stands)}), "files": files, "words": sorted(questions), "labels": LABELS + OPEN, "short": SHORT, "names": {d["system"]: d["name"] for d in stored}}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"),
+         sets="".join(f'<label><input type="radio" name="set" value="{k}"{" checked" if k == "all" else ""}> {label}</label>' for k, label in SETS),
          figures="".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in figures), goal_text=f"{dozen} of {topics_all} topics have at least a dozen problems", goal_width=f"{100 * dozen / topics_all:.1f}",
          legend="".join(f'<span><i class="{k}"></i>{label}</span>' for k, label in [*LABELS, ("unknown", "Unknown: not run yet, or the survey can't test it yet")]), systems=each(lambda d, s: f' scope="col">{escape(d["name"])} <span class="dim">{escape(d["version"])}</span>', "th"),
          choose="".join(f'<label><input type="checkbox" value="{d["system"]}"{" checked" if d["system"] in shown(stored) else ""}> {escape(d["name"])}</label>' for d in stored), columns=str(len(shown(stored))), hide=",".join(f'[data-s="{d["system"]}"]' for d in stored if d["system"] not in shown(stored)) or "[data-s='']",

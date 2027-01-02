@@ -4,16 +4,20 @@
     python3 survey.py run bela             run one system on every problem, check the answers, and store the results
     python3 survey.py run bela --only 2.2.3 
     python3 survey.py run verin --python PATH   use an interpreter that already has the system
-    python3 survey.py judge                judge the stored answers again
+    python3 survey.py judge                judge the stored answers again, as far as the checker, the record, or the answer changed
+    python3 survey.py doubts               answers that failed their check and need a look, in groups by likely cause
+    python3 survey.py confirm maxima "2178 direct" 2177 2180    these have the same cause as the one that was repeated by hand
     python3 survey.py page                 write both pages in site/ from the stored results; needs nothing installed
-    python3 survey.py check                check the records, the checker, and the results
+    python3 survey.py check                check the records, the checker, and the results; --all also tests what passed before
     python3 survey.py draft FILE ...       try records that have no id yet
     python3 survey.py hash                 the hash over problems, schema, checker, and rules
 """
 import argparse
 import atexit
 import datetime
+import functools
 import hashlib
+import inspect
 import json
 import os
 import platform
@@ -32,10 +36,11 @@ from processes import group_usage
 
 ENVIRONMENTS = ROOT / ".environments"
 IN_PART = ("right", "as asked", "partly answered", "results missing", "condition dropped", "not simplified")
-CPU_SECONDS, WALL_SECONDS, MEMORY_KB = 60, 1500, 3_500_000
+WALL_SECONDS, MEMORY_KB = 1500, 3_500_000
 SURVEY = json.loads((ROOT / "survey.json").read_text())
 EDITION = SURVEY["edition"] + ("-draft" if SURVEY["status"] == "draft" else "")
 RESULTS = ROOT / "results" / EDITION
+CACHE = ROOT / ".cache"  # what passed already; see tests/remembered.py
 
 
 def environment(name, requirements):
@@ -58,13 +63,20 @@ def files_hash(paths):
     return total.hexdigest()
 
 
+@functools.cache
 def edition_hash():
     return files_hash([ROOT / "RULES.md", *ROOT.glob("problems/**/*.json"), *ROOT.glob("schema/**/*.json"), *ROOT.glob("checker/**/*.py"), ROOT / "checker/requirements.txt"])
 
 
+def processor_seconds(problem):
+    """60, but less for the many problems that programs converted (survey.json)."""
+    limits = SURVEY["processor_seconds"]
+    return limits["converted_by_program"] if problem["id"] >= SURVEY["converted_by_program_from"] and sections()["topics"][problem["topic"]]["group"] != "Practical features" else limits["chosen"]
+
+
 def job_for(problem, way):
     """What an adapter gets: the question, and nothing of the check or the expected answer."""
-    return {"problem": {k: problem[k] for k in ("symbols", "functions", "assume", "options")}, "way": {k: way[k] for k in ("steps", "symbols", "options") if k in way}, "cpu_seconds": CPU_SECONDS}
+    return {"problem": {k: problem[k] for k in ("symbols", "functions", "assume", "options")}, "way": {k: way[k] for k in ("steps", "symbols", "options") if k in way}, "cpu_seconds": processor_seconds(problem)}
 
 
 def job_hash(job):
@@ -76,9 +88,14 @@ def system_info(system):
     return json.loads((ROOT / "systems" / system / "system.json").read_text())
 
 
+@functools.cache
+def sections():
+    return json.loads((ROOT / "schema/sections.json").read_text())
+
+
 def number(problem):
     """What people see: area.topic.problem"""
-    return f"{json.loads((ROOT / 'schema/sections.json').read_text())['topics'][problem['topic']]['number']}.{problem['id']}"
+    return f"{sections()['topics'][problem['topic']]['number']}.{problem['id']}"
 
 
 def problems():
@@ -90,8 +107,8 @@ def stored_runs():
     return sorted(p.parent for p in RESULTS.glob("*/run.json"))
 
 
-def load(folder):
-    return {**json.loads((folder / "run.json").read_text()), "results": sorted((r for p in folder.glob("*.json") if p.name != "run.json" for r in json.loads(p.read_text())), key=lambda r: (r["id"], r["way"]))}
+def load(folder, topics=None):
+    return {**json.loads((folder / "run.json").read_text()), "results": sorted((r for p in folder.glob("*.json") if p.name != "run.json" and (not topics or p.stem in topics) for r in json.loads(p.read_text())), key=lambda r: (r["id"], r["way"]))}
 
 
 def operations():
@@ -165,7 +182,7 @@ def run_job(system, python, args, home, job):
     if "at_step" in last or not lines:
         slow = bool(stopped) or code in (-signal.SIGXCPU, -signal.SIGKILL)
         error = err.strip().splitlines()[-1][:200] if err.strip() else ""
-        last["stopped"] = (stopped or f"{CPU_SECONDS} s of processor time") if slow else f"crash, exit {code}: {error}"
+        last["stopped"] = (stopped or f"{job['cpu_seconds']} s of processor time") if slow else f"crash, exit {code}: {error}"
         last["slow"] = slow
     private = {"seconds": [s.pop("seconds", None) for s in last["steps"]], "peak_megabytes": peak // 1024, "wall_seconds": round(time.monotonic() - started, 1)}
     return last, private
@@ -217,7 +234,7 @@ class Series:
             if paused:  # that time doesn't count
                 started += time.monotonic() - tick
             peak = max(peak, memory)
-            why = f"{CPU_SECONDS} s of processor time" if processor and seconds - before > processor else "too much memory" if memory > MEMORY_KB else "too slow (wall time)" if time.monotonic() - started > wall else None
+            why = f"{processor} s of processor time" if processor and seconds - before > processor else "too much memory" if memory > MEMORY_KB else "too slow (wall time)" if time.monotonic() - started > wall else None
             if why:
                 self.end()
                 return {**last, "stopped": why, "slow": True}, peak
@@ -229,7 +246,7 @@ class Series:
         started = time.monotonic()
         self.child.stdin.write(json.dumps(job).encode() + b"\n")
         self.child.stdin.flush()
-        last, peak = self.read(WALL_SECONDS, CPU_SECONDS)
+        last, peak = self.read(WALL_SECONDS, job["cpu_seconds"])
         return last, {"seconds": [s.pop("seconds", None) for s in last["steps"]], "peak_megabytes": peak // 1024, "wall_seconds": round(time.monotonic() - started, 1)}
 
 
@@ -260,15 +277,19 @@ def shown(raw):
 
 
 def write(folder, head, rows, topics, only=None):
-    """One result per line, so that changes are easy to read and to merge. `topics`: {id: topic}"""
+    """One result per line, so that changes are easy to read and to merge. `topics`: {id: topic}; `only`: the topics to write.
+    A file that would stay the same isn't touched, so that several runs can work on different topics."""
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / "run.json").write_text(json.dumps({k: v for k, v in head.items() if k != "results"}, indent=1, ensure_ascii=False) + "\n")
-    files = {p.stem: [] for p in folder.glob("*.json") if p.name != "run.json"}
-    for r in sorted(rows, key=lambda r: (r["id"], r["way"])):
+    texts = {"run.json": json.dumps({k: v for k, v in head.items() if k != "results"}, indent=1, ensure_ascii=False) + "\n"}
+    files = {topic: [] for topic in only or [p.stem for p in folder.glob("*.json") if p.name != "run.json"]}
+    for r in sorted((r for r in rows if not only or topics[r["id"]] in only), key=lambda r: (r["id"], r["way"])):
         files.setdefault(topics[r["id"]], []).append(json.dumps(r, ensure_ascii=False))
-    for topic, lines in files.items():
-        if only in (None, topic):
-            (folder / f"{topic}.json").write_text("[\n " + ",\n ".join(lines) + "\n]\n")
+    texts.update({f"{topic}.json": "[\n " + ",\n ".join(lines) + "\n]\n" for topic, lines in files.items() if lines or (folder / f"{topic}.json").exists()})
+    for name, text in texts.items():
+        if not (folder / name).exists() or (folder / name).read_text() != text:
+            part = folder / f".{name}.{os.getpid()}"  # complete or not at all, also if we are stopped now
+            part.write_text(text)
+            part.replace(folder / name)
 
 
 def line(problem, way, row):
@@ -292,7 +313,7 @@ def run(args):
     folder_of_run = RESULTS / f"{args.system}-{info['version']}"
     adapter = files_hash([*(p for part in ("shared", args.system) for p in (ROOT / "systems" / part).rglob("*") if p.is_file() and "__pycache__" not in p.parts)])[:16]
     head = {"survey": SURVEY["name"], "edition": EDITION, "edition_hash": edition_hash(), "trial": SURVEY["trial"], "system": args.system, "name": info["name"], "version": info["version"], "build": info["build"],
-            "machine": machine, "limits": {"processor_seconds": CPU_SECONDS, "megabytes": MEMORY_KB // 1000}}
+            "machine": machine, "limits": {"processor_seconds": SURVEY["processor_seconds"], "megabytes": MEMORY_KB // 1000}}
     rows = {}
     if (folder_of_run / "run.json").exists():
         old = load(folder_of_run)
@@ -312,6 +333,8 @@ def run(args):
         if series:
             atexit.register(series.end)
         for key, (p, w, job) in sorted(current.items()):
+            if p["id"] >= SURVEY["leaves_out"].get(args.system, {}).get("from", float("inf")):
+                continue  # survey.json says why; they stay "not run yet"
             stands = key in rows and not args.again and not (args.changed and rows[key]["adapter"] != adapter)
             if stands or wanted and not {str(p["id"]), p["name"], p["topic"]} & set(wanted):
                 continue
@@ -331,7 +354,18 @@ def run(args):
             v = judged(args.system, p, w, raw)
             rows[key] = {"id": key[0], "number": number(p), "way": key[1], **v, "answer": shown(raw), "date": datetime.date.today().isoformat(), "job": job_hash(job), "adapter": adapter, "raw": raw}
             print(line(p, w, rows[key]), flush=True)
-            write(folder_of_run, head, rows.values(), topics, p["topic"])
+            write(folder_of_run, head, [r for k, r in rows.items() if topics[k[0]] == p["topic"]], topics, [p["topic"]])
+
+
+def confirmations(system):
+    """{"ID WAY": {"call", "numbers"}}, or {"like": "ID WAY"} for an answer with the same cause as one that was repeated by hand."""
+    return json.loads((RESULTS / "confirmed.json").read_text()).get(system, {})
+
+
+def judging(*more):
+    """A hash over the code that judges an answer."""
+    from remembered import code_hash
+    return code_hash(*(ROOT / "checker").rglob("*.py"), *more, extra="".join(map(inspect.getsource, (judged, job_for, job_hash, shown, processor_seconds))) + json.dumps([SURVEY["processor_seconds"], SURVEY["converted_by_program_from"]]))
 
 
 def judged(system, p, w, raw):
@@ -339,8 +373,7 @@ def judged(system, p, w, raw):
     from report import report
     found = report(p, w, raw)
     if found["summary"] == "wrong":
-        confirmed = json.loads((RESULTS / "confirmed.json").read_text()).get(system, {})
-        if f"{p['id']} {w['name']}" not in confirmed:
+        if f"{p['id']} {w['name']}" not in confirmations(system):
             why = found["notes"].get("correct_why", "")
             found.update(summary="not confirmed yet", correct="undecided", notes={**found["notes"], "correct_why": f"not confirmed by hand yet: {why}"})
     return found
@@ -369,22 +402,72 @@ def other_styles(args, home, python, info, p, w, job, raw, v, log, series=None):
     return best
 
 
-def judge_again():
-    """The stored answers under the present checker. Answers themselves don't change."""
-    current, changed = {(p["id"], w["name"]): (p, w) for p in problems() for w in p["ways"]}, 0
+def judge_some(task):
+    """[(key before, row), ...]: some stored answers under the present checker."""
+    import extend  # noqa: F401  (more kinds of checks)
+    system, some = task
+    return [(k, {**r, **judged(system, p, w, r["raw"]), "answer": shown(r["raw"]), "number": number(p)}) for k, p, w, r in some]
+
+
+def judge_again(jobs, all_of_them, only):
+    """The stored answers under the present checker. Answers themselves don't change. What was judged before by the same code is left out."""
+    from remembered import Remembered, in_parallel, key, parts
+    current, changed, code, judged_now = {(p["id"], w["name"]): (p, w) for p in problems() for w in p["ways"]}, 0, judging(), 0
+    topics = {p["id"]: p["topic"] for p, _ in current.values()}
     for path in stored_runs():
-        d = load(path)
-        d["results"] = [r for r in d["results"] if (r["id"], r["way"]) in current and job_hash(job_for(*current[r["id"], r["way"]])) == r["job"]]
-        for r in d["results"]:
-            p, w = current[r["id"], r["way"]]
-            old, new = r["summary"], judged(d["system"], p, w, r["raw"])
-            r.update(new, answer=shown(r["raw"]), number=number(p))
-            if new["summary"] != old:
-                changed += 1
-                print(f"{d['name']}: {old} -> {line(p, w, r)}")
+        d, confirmed = load(path, only), confirmations(json.loads((path / "run.json").read_text())["system"])
+        rows = {(r["id"], r["way"]): r for r in d["results"] if (r["id"], r["way"]) in current and job_hash(job_for(*current[r["id"], r["way"]])) == r["job"]}
+        known, new = Remembered(CACHE / f"judge-{path.name}.json", all_of_them), []
+        its_key = lambda p, w, r: key(code, d["system"], p, w["name"], r, confirmed.get(f"{r['id']} {r['way']}"))
+        for at, r in rows.items():
+            if known.get(k := its_key(*current[at], r)) is None:
+                new.append((k, *current[at], r))
+        for found in in_parallel(judge_some, [(d["system"], some) for some in parts(new, 10)], jobs, path.name):
+            for _, r in found:
+                at = r["id"], r["way"]
+                known.add(its_key(*current[at], r), 1)
+                if r["summary"] != rows[at]["summary"]:
+                    changed += 1
+                    print(f"{d['name']}: {rows[at]['summary']} -> {line(*current[at], r)}")
+                rows[at] = r
+        judged_now += len(new)
         d["edition_hash"] = edition_hash()
-        write(path, d, d["results"], {p["id"]: p["topic"] for p, _ in current.values()})
-    print(f"{changed} summaries changed")
+        write(path, d, rows.values(), topics, only)
+        known.save(not only)
+    print(f"{judged_now} answers judged, {changed} summaries changed")
+
+
+def doubts(args):
+    """The answers that failed their check and that nobody has looked at, in groups that probably have one cause, the largest first."""
+    sys.path.insert(0, str(ROOT / "tests"))
+    from causes import cause
+    current, groups = {(p["id"], w["name"]): (p, w) for p in problems() for w in p["ways"]}, {}
+    for path in stored_runs():
+        d = load(path, args.only)
+        for r in d["results"]:
+            if r["summary"] == "not confirmed yet" and (not args.system or d["system"] == args.system):
+                groups.setdefault((d["system"], *cause(*current[r["id"], r["way"]], r)), []).append(r)
+    for (system, *why), rows in sorted(groups.items(), key=lambda x: (-len(x[1]), x[0])):
+        print(f"{len(rows)} times {system}: {'; '.join(why)}")
+        for r in rows if args.long else rows[:3]:
+            print(f"    {r['id']} {r['way']}: {current[r['id'], r['way']][0]['text'][:110]}\n        gave {r['answer'][:110]}\n        {r['notes'].get('correct_why', '').removeprefix('not confirmed by hand yet: ')[:160]}")
+        if len(rows) > 3 and not args.long:
+            print("    and " + ", ".join(f"{r['id']} {r['way']}" for r in rows[3:]))
+    print(f"{sum(map(len, groups.values()))} answers in {len(groups)} groups")
+
+
+def confirm(args):
+    """Notes in confirmed.json that answers have the same cause as one that was repeated by hand."""
+    path, stored = RESULTS / "confirmed.json", {f"{r['id']} {r['way']}": r for p in stored_runs() for d in [load(p)] if d["system"] == args.system for r in d["results"]}
+    everything = json.loads(path.read_text())
+    ours, same = everything.setdefault(args.system, {}), [x if " " in x else f"{x} direct" for x in args.same]
+    if "call" not in ours.get(args.like, {}):
+        sys.exit(f"{args.like} isn't in {path.name} with its call and numbers. Repeat it by hand first.")
+    if unknown := [x for x in same if stored.get(x, {}).get("summary") != "not confirmed yet"]:
+        sys.exit(f"not waiting for a look: {', '.join(unknown)}")
+    ours.update({x: {"like": args.like} for x in same})
+    path.write_text(json.dumps(everything, indent=1, ensure_ascii=False) + "\n")
+    print(f"{len(same)} answers noted; now run judge")
 
 
 def main():
@@ -401,7 +484,21 @@ def main():
     d = commands.add_parser("draft", help="try records that have no id yet, with the answers beside them")
     d.add_argument("paths", nargs="+")
     d.add_argument("--kinds", action="append", default=[], help="a folder with further kinds of checks")
-    for name in ("judge", "page", "check", "hash"):
+    q = commands.add_parser("doubts", help="the answers that failed their check and that nobody has repeated by hand, in groups by likely cause")
+    q.add_argument("system", nargs="?")
+    q.add_argument("--long", action="store_true", help="show every answer of each group")
+    f = commands.add_parser("confirm", help="note that answers have the same cause as one that was repeated by hand")
+    f.add_argument("system")
+    f.add_argument("like", help='the one that was repeated, such as "2178 direct"')
+    f.add_argument("same", nargs="+", help='the others, such as 2177 or "2180 better"')
+    for name in ("judge", "check"):
+        c = commands.add_parser(name, help="only what changed since it last passed")
+        c.add_argument("--all", action="store_true", help="everything, whatever passed before")
+        c.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) // 2), help="processes at once (default: half of the cores)")
+        q = [q, c] if not isinstance(q, list) else [*q, c]
+    for c in q:
+        c.add_argument("--only", type=lambda x: x.split(","), help="topics, with commas between them")
+    for name in ("page", "hash"):
         commands.add_parser(name)
     parsed = args.parse_args()
     if parsed.command == "hash":
@@ -421,13 +518,17 @@ def main():
     if parsed.command == "run":
         run(parsed)
     elif parsed.command == "judge":
-        judge_again()
+        judge_again(parsed.jobs, parsed.all, parsed.only)
+    elif parsed.command == "doubts":
+        doubts(parsed)
+    elif parsed.command == "confirm":
+        confirm(parsed)
     elif parsed.command == "draft":
         from drafts import main as drafts
         drafts(ROOT, parsed.paths, parsed.kinds)
     else:
         from records_and_checker import main as check
-        check()
+        check(parsed.jobs, parsed.all, parsed.only)
 
 
 if __name__ == "__main__":

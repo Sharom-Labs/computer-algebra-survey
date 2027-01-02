@@ -32,8 +32,9 @@ there for the authors of every other system.
 
 ## Running
 
-- Every way runs with at most 60 seconds of processor time and 3.5 GB of memory. Starting a system isn't
-  counted. Waiting isn't counted either; only a run that takes more than 1,500 seconds on the clock is stopped.
+- Every way runs with at most 60 seconds of processor time and 3.5 GB of memory. For the problems that programs converted (10000 and
+  up), the limit is 20 seconds, except for practical features. Of the 2,362 right answers of three systems to the first 1,125 problems,
+  8 took longer than that. Starting a system isn't counted. Waiting isn't counted either; only a run that takes more than 1,500 seconds on the clock is stopped.
 - Every way runs in a process of its own. A system whose start takes long may use one process for up to 25 ways, if its adapter
   removes all definitions and clears the caches between them. Then a wrong answer, or none, is repeated in a process of its own,
   and only that one is recorded. This is open to every system; now only Mathematica uses it.
@@ -89,7 +90,7 @@ The summary on the pages is the first line that fits:
 |---|---|
 | time limit, memory limit, crashed, error raised, not offered, not supported yet, says it can't | the outcome is that, and it isn't the right answer to the question |
 | as asked | not right for what was wanted, but right for the question as the author put it |
-| not confirmed yet | correct is "no", and nobody has repeated the call by hand yet; correct is then given as "undecided" |
+| not confirmed yet | correct is "no", and nobody has repeated the call by hand yet, nor one that fails for the same cause; correct is then given as "undecided" |
 | wrong | correct is "no" |
 | returned unchanged | nothing was done, and the question isn't its own right answer |
 | partly answered | a part was left undone |
@@ -132,6 +133,19 @@ steps, and units. Each has one question and a fixed list of answers, with a rule
 whose rule is met applies, for every system. An answer rests on the documentation and on our problems of the topic, which run and are
 judged like all others, and aren't counted in the subtotal. Speed stays open until all systems are timed on a machine that does nothing else.
 
+### Code in several languages
+
+A problem of code generation asks for C, Fortran, Rust, and JavaScript. These are four questions, not four ways of asking one, so a good
+answer in one language doesn't hide a bad one in another. For each system, over the languages that it offers, the problem counts as
+
+1. wrong, if the code in any language runs and calculates something else;
+2. unknown, if the survey can't test one of the languages yet;
+3. right, if the code is right in every language;
+4. right in part, if it is right in a language, or only loses digits there, but doesn't compile or loses digits in another, or there is none;
+5. no answer otherwise.
+
+A language that the system doesn't offer doesn't count against it, but the page names it.
+
 ### Where the right answers come from
 
 Each record says so in `reference`:
@@ -159,8 +173,8 @@ reference wins.
 
 - Results are shown per topic. There is no overall winner. If topics are ever averaged, each one counts the same.
 - Results of different editions are never put into one table.
-- A hand-picked collection is not a sample. Until an edition is drawn at random, its counts are not success rates, and every
-  page that shows them says so.
+- A hand-picked collection is not a sample. The pages show the problems that were drawn at random and those that were picked by hand
+  together or apart, and only the drawn ones can say something about success rates. Until an edition is frozen, no count is a success rate.
 
 ## Editions
 

@@ -11,7 +11,7 @@ import jsonschema
 
 from check import tree
 from expressions import heads, parse, show
-from records_and_checker import formulas
+from one_at_a_time import formulas
 from report import report
 
 
