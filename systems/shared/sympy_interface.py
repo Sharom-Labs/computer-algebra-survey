@@ -189,6 +189,8 @@ class SymPyInterface:
             if isinstance(claim, S.Eq):
                 verdict = S.simplify(claim.lhs - claim.rhs)
                 verdict = True if verdict == 0 else verdict.is_zero
+                if verdict is None:  # the tutorial's second way: numbers at random points can refute a claim
+                    verdict = claim.lhs.equals(claim.rhs)
             else:
                 verdict = S.simplify(claim)
                 verdict = bool(verdict) if verdict in (S.true, S.false) else None
