@@ -8,9 +8,11 @@ import json
 import multiprocessing
 import os
 import platform
+import re
 import sys
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from importlib.metadata import version
+from pathlib import Path
 
 
 def code_hash(*paths, extra=""):
@@ -19,6 +21,54 @@ def code_hash(*paths, extra=""):
     for p in sorted(paths):
         total.update(f"\n{p.name} ".encode() + hashlib.sha256(p.read_bytes()).digest())
     return total.hexdigest()
+
+
+CHECKER = Path(__file__).parents[1] / "checker"
+# Heads of checker/kinds/ that the other files of the checker write too. Each matters only to a record or answer that has the head itself.
+SAID_OUTSIDE = {"hurwitz_zeta", "iff", "implies", "partial", "has_derivative", "has_integral", "has_limit"}
+WRITTEN = {"zeta": "hurwitz_zeta", "∂": "partial"}  # what checker/expressions.py reads as such a head under another name
+
+
+def quoted(text):
+    return set(re.findall(r"""["'](\w+)["']""", text))
+
+
+def called(text):
+    """The kinds of checks that a file calls by name."""
+    return set(re.findall(r"""METHODS\[["'](\w+)["']\]""", text))
+
+
+class Deciding:
+    """The code that decides about one record or answer: everything except the files of checker/kinds/ whose heads it doesn't contain and
+    whose checks it doesn't use. So a change in one of these files repeats only what it can reach."""
+
+    def __init__(self, *more, extra=""):
+        import extend
+        self.always = code_hash(*(p for p in CHECKER.rglob("*.py") if p.parent.name != "kinds"), *more, extra=extra)
+        paths = {p.stem: p for p in (CHECKER / "kinds").glob("*.py")}
+        said = {a: p.read_text() for a, p in paths.items()}
+        direct = {a: {a, *(b for b, (heads, checks) in extend.NAMES.items() if heads & quoted(text) or checks & called(text))} for a, text in said.items()}
+        self.names, self.files = extend.NAMES, {}
+        for a in paths:
+            reached = {a}
+            while further := set().union(*(direct[x] for x in reached)) - reached:
+                reached |= further
+            self.files[a] = code_hash(*(paths[x] for x in reached))
+
+    def about(self, *parts):
+        text = json.dumps(parts, ensure_ascii=False)
+        words = set(re.findall(r"\w+|∂", text))
+        words |= {head for sign, head in WRITTEN.items() if sign in words}
+        checks = set(re.findall(r'"method": "(\w+)"', text)) | ({"recurrence"} if "solve_recurrence" in text else set())
+        return [self.always, *(self.files[a] for a, (heads, kinds) in sorted(self.names.items()) if checks & kinds or words & heads)]
+
+
+def names_outside():
+    """What the rest of the checker takes from checker/kinds/, and `about` doesn't know of."""
+    import extend
+    texts = [p.read_text() for p in CHECKER.glob("*.py")]
+    heads, checks = (set().union(*map(f, texts)) for f in (quoted, called))
+    return [f"checker/ uses {n} of checker/kinds/{a}.py: see Deciding in tests/remembered.py" for a, (h, c) in extend.NAMES.items() for n in sorted(h & heads - SAID_OUTSIDE | c & checks - {"recurrence"})]
 
 
 def key(code, *parts):

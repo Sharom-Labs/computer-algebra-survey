@@ -363,9 +363,9 @@ def confirmations(system):
 
 
 def judging(*more):
-    """A hash over the code that judges an answer."""
-    from remembered import code_hash
-    return code_hash(*(ROOT / "checker").rglob("*.py"), *more, extra="".join(map(inspect.getsource, (judged, judged_row, shortened, job_for, job_hash, shown, processor_seconds))) + json.dumps([SURVEY["processor_seconds"], SURVEY["converted_by_program_from"]]))
+    """The code that judges an answer."""
+    from remembered import Deciding
+    return Deciding(*more, extra="".join(map(inspect.getsource, (judged, judged_row, shortened, job_for, job_hash, shown, processor_seconds))) + json.dumps([SURVEY["processor_seconds"], SURVEY["converted_by_program_from"]]))
 
 
 def judged(system, p, w, raw):
@@ -441,7 +441,7 @@ def judge_again(jobs, all_of_them, only):
         d, confirmed = load(path, only), confirmations(json.loads((path / "run.json").read_text())["system"])
         rows = {(r["id"], r["way"]): r for r in d["results"] if (r["id"], r["way"]) in current and job_hash(job_for(*current[r["id"], r["way"]])) == r["job"]}
         known, new = Remembered(CACHE / f"judge-{path.name}.json", all_of_them), []
-        its_key = lambda p, w, r: key(code, d["system"], p, w["name"], r, confirmed.get(f"{r['id']} {r['way']}"))
+        its_key = lambda p, w, r: key(code.about(p, r), d["system"], p, w["name"], r, confirmed.get(f"{r['id']} {r['way']}"))
         for at, r in rows.items():
             if known.get(k := its_key(*current[at], r)) is None:
                 new.append((k, *current[at], r))

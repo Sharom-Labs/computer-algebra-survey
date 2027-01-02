@@ -17,7 +17,7 @@ from evaluate import value
 from expressions import parse
 from mathematica_conversion import offline
 from one_at_a_time import check_answers, check_records
-from remembered import Remembered, code_hash, in_parallel, key, parts
+from remembered import Deciding, Remembered, in_parallel, key, names_outside, parts
 from report import report, size
 from survey import CACHE, ROOT, confirmations, edition_hash, judging, load, operations, problems, stored_runs
 
@@ -132,9 +132,10 @@ def main(jobs=1, everything_again=False, only=None):
     for path in ROOT.glob("problems/*/*.json"):
         if topics.get(int(path.stem) if path.stem.isdigit() else None) != path.parent.name:
             faults.append(f"{path.relative_to(ROOT)}: wrong folder or file name")
-    code = code_hash(*(ROOT / "checker").rglob("*.py"), ROOT / "tests/one_at_a_time.py")
-    known, rules = Remembered(CACHE / "records.json", everything_again), key(code, schema, sections, known_operations)
-    new = [(k, p) for p in everything if wanted(p["topic"]) and known.get(k := key(rules, p)) is None]
+    faults += names_outside()
+    code = Deciding(ROOT / "tests/one_at_a_time.py")
+    known, rules = Remembered(CACHE / "records.json", everything_again), key("", schema, sections, known_operations)
+    new = [(k, p) for p in everything if wanted(p["topic"]) and known.get(k := key(code.about(p), rules, p)) is None]
     for found in in_parallel(check_records, [(schema, sections, known_operations, some) for some in parts(new, 200)], jobs, "records"):
         for k, wrong in found:
             faults += wrong
@@ -158,7 +159,7 @@ def main(jobs=1, everything_again=False, only=None):
             if (r["id"], r["way"]) not in current:
                 continue
             p, way = current[r["id"], r["way"]]
-            k = key(code, d["system"], p, way["name"], r, confirmed.get(f"{r['id']} {r['way']}"))
+            k = key(code.about(p, r), d["system"], p, way["name"], r, confirmed.get(f"{r['id']} {r['way']}"))
             if (before := known.get(k)) is not None:
                 tried.update(before)
             else:
