@@ -1,0 +1,223 @@
+{
+ "id": 3017,
+ "name": "neumann-eigenvalues",
+ "title": "y'' + k y = 0 with zero slope at 0 and 1",
+ "since": "2027.1",
+ "topic": "boundary-and-eigenvalue-problems",
+ "secondary_topics": [],
+ "subtopic": "eigenvalue problems",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "All k and y, including k = 0.",
+ "text": "find all k and y other than 0 with derivative(y(x), x, 2) + k*y(x) = 0, with at(derivative(y(x), x, 1), x, 0) = 0, at(derivative(y(x), x, 1), x, 1) = 0",
+ "problem": {
+  "operation": "solve_eigenproblem",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "call",
+       "y",
+       "x"
+      ],
+      "x",
+      2
+     ],
+     [
+      "multiply",
+      "k",
+      [
+       "call",
+       "y",
+       "x"
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "parameter": "k",
+  "variable": "x",
+  "conditions": [
+   "list",
+   [
+    "eq",
+    [
+     "at",
+     [
+      "derivative",
+      [
+       "call",
+       "y",
+       "x"
+      ],
+      "x",
+      1
+     ],
+     "x",
+     0
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "at",
+     [
+      "derivative",
+      [
+       "call",
+       "y",
+       "x"
+      ],
+      "x",
+      1
+     ],
+     "x",
+     1
+    ],
+    0
+   ]
+  ],
+  "functions": [
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "k": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_eigenproblem",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "y",
+          "x"
+         ],
+         "x",
+         2
+        ],
+        [
+         "multiply",
+         "k",
+         [
+          "call",
+          "y",
+          "x"
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "parameter": "k",
+     "variable": "x",
+     "conditions": [
+      "list",
+      [
+       "eq",
+       [
+        "at",
+        [
+         "derivative",
+         [
+          "call",
+          "y",
+          "x"
+         ],
+         "x",
+         1
+        ],
+        "x",
+        0
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "at",
+        [
+         "derivative",
+         [
+          "call",
+          "y",
+          "x"
+         ],
+         "x",
+         1
+        ],
+        "x",
+        1
+       ],
+       0
+      ]
+     ],
+     "functions": [
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: find all k and y other than 0 with derivative(y(x), x, 2) + k*y(x) = 0, with at(derivative(y(x), x, 1), x, 0) = 0, at(derivative(y(x), x, 1), x, 1) = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "eigenproblem",
+  "values": "(n*pi)^2",
+  "first": 0
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/8191606",
+  "license": "CC BY-SA 3.0",
+  "sha256": "1d632c69389c99e155407f80792d5dec3aa0930f88d7c95b251cd52b266909ed"
+ },
+ "converted": "by hand"
+}

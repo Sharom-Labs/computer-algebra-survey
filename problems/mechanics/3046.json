@@ -1,0 +1,130 @@
+{
+ "id": 3046,
+ "name": "canonical-transformation",
+ "title": "Is this change of variables canonical?",
+ "since": "2027.1",
+ "topic": "mechanics",
+ "secondary_topics": [],
+ "subtopic": "Poisson brackets",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The bracket of Q = log(sin(p)/q) and P = q cot(p), which is 1.",
+ "text": "Poisson bracket of log(sin(p)/q) and q*cot(p) (positions q, momenta p)",
+ "problem": {
+  "operation": "poisson_bracket",
+  "of": [
+   "list",
+   [
+    "log",
+    [
+     "divide",
+     [
+      "sin",
+      "p"
+     ],
+     "q"
+    ]
+   ],
+   [
+    "multiply",
+    "q",
+    [
+     "cot",
+     "p"
+    ]
+   ]
+  ],
+  "positions": [
+   "list",
+   "q"
+  ],
+  "momenta": [
+   "list",
+   "p"
+  ]
+ },
+ "symbols": {
+  "q": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "p": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "poisson_bracket",
+     "of": [
+      "list",
+      [
+       "log",
+       [
+        "divide",
+        [
+         "sin",
+         "p"
+        ],
+        "q"
+       ]
+      ],
+      [
+       "multiply",
+       "q",
+       [
+        "cot",
+        "p"
+       ]
+      ]
+     ],
+     "positions": [
+      "list",
+      "q"
+     ],
+     "momenta": [
+      "list",
+      "p"
+     ]
+    }
+   ],
+   "text": [
+    "s1: Poisson bracket of log(sin(p)/q) and q*cot(p) (positions q, momenta p)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "notes": "From Goldstein's Classical Mechanics.",
+ "source": {
+  "written_for": null,
+  "site": "Goldstein, Classical Mechanics",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

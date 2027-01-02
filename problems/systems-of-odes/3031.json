@@ -1,0 +1,194 @@
+{
+ "id": 3031,
+ "name": "nonlinear-chain",
+ "title": "x' = -x^2, y' = xy",
+ "since": "2027.1",
+ "topic": "systems-of-odes",
+ "secondary_topics": [],
+ "subtopic": "nonlinear",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The general solution and the one with x = 0.",
+ "text": "solve derivative(x(t), t, 1) = -x(t)^2, derivative(y(t), t, 1) = x(t)*y(t) for x, y",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "x",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "negate",
+     [
+      "power",
+      [
+       "call",
+       "x",
+       "t"
+      ],
+      2
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "y",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "multiply",
+     [
+      "call",
+      "x",
+      "t"
+     ],
+     [
+      "call",
+      "y",
+      "t"
+     ]
+    ]
+   ]
+  ],
+  "variable": "t",
+  "functions": [
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [
+  "x",
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "x",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "negate",
+        [
+         "power",
+         [
+          "call",
+          "x",
+          "t"
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "y",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "multiply",
+        [
+         "call",
+         "x",
+         "t"
+        ],
+        [
+         "call",
+         "y",
+         "t"
+        ]
+       ]
+      ]
+     ],
+     "variable": "t",
+     "functions": [
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(x(t), t, 1) = -x(t)^2, derivative(y(t), t, 1) = x(t)*y(t) for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 2,
+  "also": [
+   {
+    "x": "0",
+    "y": "0"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,185 @@
+{
+ "id": 3002,
+ "name": "circuit-at-resonance",
+ "title": "Charge in a circuit driven at its own frequency",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "linear, second order",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "engineer",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The solution of Q'' + 4Q = 10 sin(2t) from rest; it grows with t.",
+ "text": "solve derivative(Q(t), t, 2) + 4*Q(t) = 10*sin(2*t) for Q, Q(0) = 0, Q'(0) = 0",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "call",
+       "Q",
+       "t"
+      ],
+      "t",
+      2
+     ],
+     [
+      "multiply",
+      4,
+      [
+       "call",
+       "Q",
+       "t"
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     10,
+     [
+      "sin",
+      [
+       "multiply",
+       2,
+       "t"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "variable": "t",
+  "initial": [
+   [
+    "Q",
+    0,
+    0,
+    0
+   ],
+   [
+    "Q",
+    1,
+    0,
+    0
+   ]
+  ],
+  "functions": [
+   "Q"
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "Q"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "Q",
+          "t"
+         ],
+         "t",
+         2
+        ],
+        [
+         "multiply",
+         4,
+         [
+          "call",
+          "Q",
+          "t"
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        10,
+        [
+         "sin",
+         [
+          "multiply",
+          2,
+          "t"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "variable": "t",
+     "initial": [
+      [
+       "Q",
+       0,
+       0,
+       0
+      ],
+      [
+       "Q",
+       1,
+       0,
+       0
+      ]
+     ],
+     "functions": [
+      "Q"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(Q(t), t, 2) + 4*Q(t) = 10*sin(2*t) for Q, Q(0) = 0, Q'(0) = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 0
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "MATLAB",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/21703739",
+  "license": "CC BY-SA 3.0",
+  "sha256": "9d51fc591ff0eae68e7a15a5e6e3284488ed9eb84bdaf23f4dc39504f113641a"
+ },
+ "converted": "by hand"
+}

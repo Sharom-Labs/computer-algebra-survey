@@ -1,0 +1,498 @@
+{
+ "id": 3136,
+ "name": "surface-of-a-rotated-loop",
+ "title": "Area of a rotated loop",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "area",
+ "difficulties": [],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The area of the surface that the loop y^2 = x^3 + x^2, -1 <= x <= 0, makes when it turns around the x-axis.",
+ "text": "area of [t^2 - 1, (t - t^3)*cos(v), (t - t^3)*sin(v)], v from 0 to 2*pi and t from 0 to 1",
+ "problem": {
+  "operation": "surface_area",
+  "surface": [
+   "list",
+   [
+    "subtract",
+    [
+     "power",
+     "t",
+     2
+    ],
+    1
+   ],
+   [
+    "multiply",
+    [
+     "subtract",
+     "t",
+     [
+      "power",
+      "t",
+      3
+     ]
+    ],
+    [
+     "cos",
+     "v"
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "subtract",
+     "t",
+     [
+      "power",
+      "t",
+      3
+     ]
+    ],
+    [
+     "sin",
+     "v"
+    ]
+   ]
+  ],
+  "ranges": [
+   "list",
+   [
+    "list",
+    "v",
+    0,
+    [
+     "multiply",
+     2,
+     [
+      "const",
+      "pi"
+     ]
+    ]
+   ],
+   [
+    "list",
+    "t",
+    0,
+    1
+   ]
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  },
+  "v": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "surface_area",
+     "surface": [
+      "list",
+      [
+       "subtract",
+       [
+        "power",
+        "t",
+        2
+       ],
+       1
+      ],
+      [
+       "multiply",
+       [
+        "subtract",
+        "t",
+        [
+         "power",
+         "t",
+         3
+        ]
+       ],
+       [
+        "cos",
+        "v"
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "subtract",
+        "t",
+        [
+         "power",
+         "t",
+         3
+        ]
+       ],
+       [
+        "sin",
+        "v"
+       ]
+      ]
+     ],
+     "ranges": [
+      "list",
+      [
+       "list",
+       "v",
+       0,
+       [
+        "multiply",
+        2,
+        [
+         "const",
+         "pi"
+        ]
+       ]
+      ],
+      [
+       "list",
+       "t",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: area of [t^2 - 1, (t - t^3)*cos(v), (t - t^3)*sin(v)], v from 0 to 2*pi and t from 0 to 1"
+   ]
+  },
+  {
+   "name": "from the definition",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "integral",
+      [
+       "sqrt",
+       [
+        "add",
+        [
+         "power",
+         [
+          "subtract",
+          [
+           "multiply",
+           [
+            "derivative",
+            [
+             "multiply",
+             [
+              "subtract",
+              "t",
+              [
+               "power",
+               "t",
+               3
+              ]
+             ],
+             [
+              "cos",
+              "v"
+             ]
+            ],
+            "v",
+            1
+           ],
+           [
+            "derivative",
+            [
+             "multiply",
+             [
+              "subtract",
+              "t",
+              [
+               "power",
+               "t",
+               3
+              ]
+             ],
+             [
+              "sin",
+              "v"
+             ]
+            ],
+            "t",
+            1
+           ]
+          ],
+          [
+           "multiply",
+           [
+            "derivative",
+            [
+             "multiply",
+             [
+              "subtract",
+              "t",
+              [
+               "power",
+               "t",
+               3
+              ]
+             ],
+             [
+              "sin",
+              "v"
+             ]
+            ],
+            "v",
+            1
+           ],
+           [
+            "derivative",
+            [
+             "multiply",
+             [
+              "subtract",
+              "t",
+              [
+               "power",
+               "t",
+               3
+              ]
+             ],
+             [
+              "cos",
+              "v"
+             ]
+            ],
+            "t",
+            1
+           ]
+          ]
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          [
+           "multiply",
+           [
+            "derivative",
+            [
+             "multiply",
+             [
+              "subtract",
+              "t",
+              [
+               "power",
+               "t",
+               3
+              ]
+             ],
+             [
+              "sin",
+              "v"
+             ]
+            ],
+            "v",
+            1
+           ],
+           [
+            "derivative",
+            [
+             "subtract",
+             [
+              "power",
+              "t",
+              2
+             ],
+             1
+            ],
+            "t",
+            1
+           ]
+          ],
+          [
+           "multiply",
+           [
+            "derivative",
+            [
+             "subtract",
+             [
+              "power",
+              "t",
+              2
+             ],
+             1
+            ],
+            "v",
+            1
+           ],
+           [
+            "derivative",
+            [
+             "multiply",
+             [
+              "subtract",
+              "t",
+              [
+               "power",
+               "t",
+               3
+              ]
+             ],
+             [
+              "sin",
+              "v"
+             ]
+            ],
+            "t",
+            1
+           ]
+          ]
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          [
+           "multiply",
+           [
+            "derivative",
+            [
+             "subtract",
+             [
+              "power",
+              "t",
+              2
+             ],
+             1
+            ],
+            "v",
+            1
+           ],
+           [
+            "derivative",
+            [
+             "multiply",
+             [
+              "subtract",
+              "t",
+              [
+               "power",
+               "t",
+               3
+              ]
+             ],
+             [
+              "cos",
+              "v"
+             ]
+            ],
+            "t",
+            1
+           ]
+          ],
+          [
+           "multiply",
+           [
+            "derivative",
+            [
+             "multiply",
+             [
+              "subtract",
+              "t",
+              [
+               "power",
+               "t",
+               3
+              ]
+             ],
+             [
+              "cos",
+              "v"
+             ]
+            ],
+            "v",
+            1
+           ],
+           [
+            "derivative",
+            [
+             "subtract",
+             [
+              "power",
+              "t",
+              2
+             ],
+             1
+            ],
+            "t",
+            1
+           ]
+          ]
+         ],
+         2
+        ]
+       ]
+      ],
+      "v",
+      0,
+      [
+       "multiply",
+       2,
+       [
+        "const",
+        "pi"
+       ]
+      ]
+     ],
+     "variable": "t",
+     "from": 0,
+     "to": 1
+    }
+   ],
+   "text": [
+    "s1: integrate integral(sqrt((derivative((t - t^3)*cos(v), v, 1)*derivative((t - t^3)*sin(v), t, 1) - derivative((t - t^3)*sin(v), v, 1)*derivative((t - t^3)*cos(v), t, 1))^2 + (derivative((t - t^3)*sin(v), v, 1)*derivative(t^2 - 1, t, 1) - derivative(t^2 - 1, v, 1)*derivative((t - t^3)*sin(v), t, 1))^2 + (derivative(t^2 - 1, v, 1)*derivative((t - t^3)*cos(v), t, 1) - derivative((t - t^3)*cos(v), v, 1)*derivative(t^2 - 1, t, 1))^2), v, 0, 2*pi) over t from 0 to 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "pi*((16*sqrt(2) + 7)/81 + 32/243*log(4 + 3*sqrt(2)))"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "notes": "The loop is (t^2 - 1, t - t^3) for -1 <= t <= 1; its upper half makes the whole surface. The first part of the question, the length, is an elliptic integral.",
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1237281",
+  "license": "CC BY-SA 3.0",
+  "sha256": "01c92e25f3102682fe9137222646b0e27563eadc6e6cb0fbfb83cab4dd4cca73"
+ },
+ "converted": "by hand"
+}

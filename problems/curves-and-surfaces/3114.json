@@ -1,0 +1,107 @@
+{
+ "id": 3114,
+ "name": "curvature-of-a-logarithm",
+ "title": "Curvature of y = pi log(2x)",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "curvature of curves",
+ "difficulties": [],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The curvature; the author found two forms and took them for different.",
+ "text": "curvature of [x, pi*log(2*x)] at x",
+ "problem": {
+  "operation": "curve_curvature",
+  "curve": [
+   "list",
+   "x",
+   [
+    "multiply",
+    [
+     "const",
+     "pi"
+    ],
+    [
+     "log",
+     [
+      "multiply",
+      2,
+      "x"
+     ]
+    ]
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "curve_curvature",
+     "curve": [
+      "list",
+      "x",
+      [
+       "multiply",
+       [
+        "const",
+        "pi"
+       ],
+       [
+        "log",
+        [
+         "multiply",
+         2,
+         "x"
+        ]
+       ]
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: curvature of [x, pi*log(2*x)] at x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "pi*x/(x^2 + pi^2)^(3/2)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "notes": "Equal for x > 0. For x < 0 they differ in sign, but the curve isn't real there.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1065754",
+  "license": "CC BY-SA 3.0",
+  "sha256": "62640417dd846e63fb99e071a83ca32bdec5ae06dc645081c64a525c7268d96a"
+ },
+ "converted": "by hand"
+}

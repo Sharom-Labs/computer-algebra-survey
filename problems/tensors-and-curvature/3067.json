@@ -1,0 +1,116 @@
+{
+ "id": 3067,
+ "name": "christoffel-symbols-of-the-polar-plane",
+ "title": "Christoffel symbols in polar coordinates",
+ "since": "2027.1",
+ "topic": "tensors-and-curvature",
+ "secondary_topics": [],
+ "subtopic": "connection",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The symbols of the plane; they aren't all zero.",
+ "text": "christoffel of the metric [[1, 0], [0, r^2]] in the coordinates r, theta",
+ "problem": {
+  "operation": "curvature",
+  "quantity": "christoffel",
+  "metric": [
+   "list",
+   [
+    "list",
+    1,
+    0
+   ],
+   [
+    "list",
+    0,
+    [
+     "power",
+     "r",
+     2
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "r",
+   "theta"
+  ]
+ },
+ "symbols": {
+  "r": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "theta": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1",
+  "curvature": "Gamma^k_ij is element [k][i][j]; R^a_bcd = d_c Gamma^a_bd - d_d Gamma^a_bc + Gamma^a_ce Gamma^e_bd - Gamma^a_de Gamma^e_bc is element [a][b][c][d]; R_bd = R^a_bad, so that spheres have positive curvature"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "curvature",
+     "quantity": "christoffel",
+     "metric": [
+      "list",
+      [
+       "list",
+       1,
+       0
+      ],
+      [
+       "list",
+       0,
+       [
+        "power",
+        "r",
+        2
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "r",
+      "theta"
+     ]
+    }
+   ],
+   "text": [
+    "s1: christoffel of the metric [[1, 0], [0, r^2]] in the coordinates r, theta"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "curvature"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "notes": "The author gets zeros everywhere, one of the wrong answers here.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/78150276",
+  "license": "CC BY-SA 4.0",
+  "sha256": "f83da51aed5948063a71c989711dfc20396eca8abf4966fca9783fe85e50af6c"
+ },
+ "converted": "by hand"
+}

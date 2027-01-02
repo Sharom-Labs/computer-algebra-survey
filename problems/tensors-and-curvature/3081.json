@@ -1,0 +1,197 @@
+{
+ "id": 3081,
+ "name": "metric-of-a-torus",
+ "title": "Metric of a torus in space",
+ "since": "2027.1",
+ "topic": "tensors-and-curvature",
+ "secondary_topics": [],
+ "subtopic": "metrics",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The induced metric; it is diagonal.",
+ "text": "metric that [(2 + cos(u))*cos(v), (2 + cos(u))*sin(v), sin(u)] takes over from the space with the metric [[1, 0, 0], [0, 1, 0], [0, 0, 1]], in the coordinates u, v",
+ "problem": {
+  "operation": "induced_metric",
+  "surface": [
+   "list",
+   [
+    "multiply",
+    [
+     "add",
+     2,
+     [
+      "cos",
+      "u"
+     ]
+    ],
+    [
+     "cos",
+     "v"
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "add",
+     2,
+     [
+      "cos",
+      "u"
+     ]
+    ],
+    [
+     "sin",
+     "v"
+    ]
+   ],
+   [
+    "sin",
+    "u"
+   ]
+  ],
+  "metric": [
+   "list",
+   [
+    "list",
+    1,
+    0,
+    0
+   ],
+   [
+    "list",
+    0,
+    1,
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    1
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "u",
+   "v"
+  ]
+ },
+ "symbols": {
+  "u": {
+   "domain": "real"
+  },
+  "v": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "induced_metric",
+     "surface": [
+      "list",
+      [
+       "multiply",
+       [
+        "add",
+        2,
+        [
+         "cos",
+         "u"
+        ]
+       ],
+       [
+        "cos",
+        "v"
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "add",
+        2,
+        [
+         "cos",
+         "u"
+        ]
+       ],
+       [
+        "sin",
+        "v"
+       ]
+      ],
+      [
+       "sin",
+       "u"
+      ]
+     ],
+     "metric": [
+      "list",
+      [
+       "list",
+       1,
+       0,
+       0
+      ],
+      [
+       "list",
+       0,
+       1,
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       1
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "u",
+      "v"
+     ]
+    }
+   ],
+   "text": [
+    "s1: metric that [(2 + cos(u))*cos(v), (2 + cos(u))*sin(v), sin(u)] takes over from the space with the metric [[1, 0, 0], [0, 1, 0], [0, 0, 1]], in the coordinates u, v"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "array",
+  "value": "[[1, 0], [0, (2 + cos(u))^2]]"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "J^T J with the Jacobian matrix J. Not compared with Mathematica yet."
+ },
+ "notes": "The author kept the 2 when differentiating 2 + cos(u); that result is a wrong answer here.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/3126036",
+  "license": "CC BY-SA 4.0",
+  "sha256": "d64689a0e622fd63ea2c09e8ac801078bf3f2979f70ba70564d8b5d87597022f"
+ },
+ "converted": "by hand"
+}

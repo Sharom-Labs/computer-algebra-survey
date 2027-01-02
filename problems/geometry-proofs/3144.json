@@ -1,0 +1,185 @@
+{
+ "id": 3144,
+ "name": "circle-seen-from-far-away",
+ "title": "Distance to a circle whose center moves away",
+ "since": "2027.1",
+ "topic": "geometry-proofs",
+ "secondary_topics": [],
+ "subtopic": "limits of figures",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "engineer",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The limit for d -> oo of the distance to a circle with radius d - k along the direction h: k/cos(h).",
+ "text": "limit of d*cos(h) - sqrt((d - k)^2 - d^2*sin(h)^2) for d -> oo",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "subtract",
+   [
+    "multiply",
+    "d",
+    [
+     "cos",
+     "h"
+    ]
+   ],
+   [
+    "sqrt",
+    [
+     "subtract",
+     [
+      "power",
+      [
+       "subtract",
+       "d",
+       "k"
+      ],
+      2
+     ],
+     [
+      "multiply",
+      [
+       "power",
+       "d",
+       2
+      ],
+      [
+       "power",
+       [
+        "sin",
+        "h"
+       ],
+       2
+      ]
+     ]
+    ]
+   ]
+  ],
+  "variable": "d",
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "d": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "h": {
+   "domain": "real"
+  },
+  "k": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "gt",
+   [
+    "cos",
+    "h"
+   ],
+   0
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "subtract",
+      [
+       "multiply",
+       "d",
+       [
+        "cos",
+        "h"
+       ]
+      ],
+      [
+       "sqrt",
+       [
+        "subtract",
+        [
+         "power",
+         [
+          "subtract",
+          "d",
+          "k"
+         ],
+         2
+        ],
+        [
+         "multiply",
+         [
+          "power",
+          "d",
+          2
+         ],
+         [
+          "power",
+          [
+           "sin",
+           "h"
+          ],
+          2
+         ]
+        ]
+       ]
+      ]
+     ],
+     "variable": "d",
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of d*cos(h) - sqrt((d - k)^2 - d^2*sin(h)^2) for d -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "k/cos(h)",
+  "range": {
+   "h": [
+    -1.3,
+    1.3
+   ]
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The circle becomes a straight line at the distance k. Not compared with Mathematica yet."
+ },
+ "notes": "The author's limit k cos(h) is a wrong answer here.",
+ "source": {
+  "written_for": "MATLAB",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4734982",
+  "license": "CC BY-SA 4.0",
+  "sha256": "1eae0086ca37969353406ff543cd927828eb695674d73b2c1241d512e0890007"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,140 @@
+{
+ "id": 3139,
+ "name": "tangent-plane-of-a-level-surface",
+ "title": "Tangent plane of xyz = 1",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "tangents",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The plane at the point (a, b, 1/(ab)).",
+ "text": "tangent to x*y*z = 1 at [a, b, 1/(a*b)]",
+ "problem": {
+  "operation": "tangent",
+  "of": [
+   "eq",
+   [
+    "multiply",
+    "x",
+    "y",
+    "z"
+   ],
+   1
+  ],
+  "at": [
+   "list",
+   "a",
+   "b",
+   [
+    "divide",
+    1,
+    [
+     "multiply",
+     "a",
+     "b"
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "b": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "tangent",
+     "of": [
+      "eq",
+      [
+       "multiply",
+       "x",
+       "y",
+       "z"
+      ],
+      1
+     ],
+     "at": [
+      "list",
+      "a",
+      "b",
+      [
+       "divide",
+       1,
+       [
+        "multiply",
+        "a",
+        "b"
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: tangent to x*y*z = 1 at [a, b, 1/(a*b)]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "locus",
+  "equation": "x/a + y/b + a*b*z - 3"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "notes": "The question asks for the normal vector, which is the gradient (1/a, 1/b, ab).",
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/973864",
+  "license": "CC BY-SA 3.0",
+  "sha256": "1868c2bc31c27b94e98d99bf10380c0503caf371ce4720f691f9a3064fcc177b"
+ },
+ "converted": "by hand"
+}

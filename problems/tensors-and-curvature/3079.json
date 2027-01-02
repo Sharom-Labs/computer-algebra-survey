@@ -1,0 +1,257 @@
+{
+ "id": 3079,
+ "name": "kretschmann-scalar-of-schwarzschild",
+ "title": "Kretschmann scalar of the Schwarzschild metric",
+ "since": "2027.1",
+ "topic": "tensors-and-curvature",
+ "secondary_topics": [],
+ "subtopic": "invariants",
+ "difficulties": [],
+ "asked_by": "physicist",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "R_abcd R^abcd; it is finite at the horizon r = 2M.",
+ "text": "kretschmann of the metric [[-(1 - 2*M/r), 0, 0, 0], [0, 1/(1 - 2*M/r), 0, 0], [0, 0, r^2, 0], [0, 0, 0, r^2*sin(theta)^2]] in the coordinates t, r, theta, phi",
+ "problem": {
+  "operation": "curvature",
+  "quantity": "kretschmann",
+  "metric": [
+   "list",
+   [
+    "list",
+    [
+     "negate",
+     [
+      "subtract",
+      1,
+      [
+       "divide",
+       [
+        "multiply",
+        2,
+        "M"
+       ],
+       "r"
+      ]
+     ]
+    ],
+    0,
+    0,
+    0
+   ],
+   [
+    "list",
+    0,
+    [
+     "divide",
+     1,
+     [
+      "subtract",
+      1,
+      [
+       "divide",
+       [
+        "multiply",
+        2,
+        "M"
+       ],
+       "r"
+      ]
+     ]
+    ],
+    0,
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    [
+     "power",
+     "r",
+     2
+    ],
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    0,
+    [
+     "multiply",
+     [
+      "power",
+      "r",
+      2
+     ],
+     [
+      "power",
+      [
+       "sin",
+       "theta"
+      ],
+      2
+     ]
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "t",
+   "r",
+   "theta",
+   "phi"
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  },
+  "r": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "theta": {
+   "domain": "real"
+  },
+  "phi": {
+   "domain": "real"
+  },
+  "M": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1",
+  "curvature": "Gamma^k_ij is element [k][i][j]; R^a_bcd = d_c Gamma^a_bd - d_d Gamma^a_bc + Gamma^a_ce Gamma^e_bd - Gamma^a_de Gamma^e_bc is element [a][b][c][d]; R_bd = R^a_bad, so that spheres have positive curvature"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "curvature",
+     "quantity": "kretschmann",
+     "metric": [
+      "list",
+      [
+       "list",
+       [
+        "negate",
+        [
+         "subtract",
+         1,
+         [
+          "divide",
+          [
+           "multiply",
+           2,
+           "M"
+          ],
+          "r"
+         ]
+        ]
+       ],
+       0,
+       0,
+       0
+      ],
+      [
+       "list",
+       0,
+       [
+        "divide",
+        1,
+        [
+         "subtract",
+         1,
+         [
+          "divide",
+          [
+           "multiply",
+           2,
+           "M"
+          ],
+          "r"
+         ]
+        ]
+       ],
+       0,
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       [
+        "power",
+        "r",
+        2
+       ],
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       0,
+       [
+        "multiply",
+        [
+         "power",
+         "r",
+         2
+        ],
+        [
+         "power",
+         [
+          "sin",
+          "theta"
+         ],
+         2
+        ]
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "t",
+      "r",
+      "theta",
+      "phi"
+     ]
+    }
+   ],
+   "text": [
+    "s1: kretschmann of the metric [[-(1 - 2*M/r), 0, 0, 0], [0, 1/(1 - 2*M/r), 0, 0], [0, 0, r^2, 0], [0, 0, 0, r^2*sin(theta)^2]] in the coordinates t, r, theta, phi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "curvature"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Physics Stack Exchange",
+  "url": "https://physics.stackexchange.com/q/552652",
+  "license": "CC BY-SA 4.0",
+  "sha256": "946e5f49dc1101a01cc9935378170c7b62151163175f85f80bab67ca8929045b"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,302 @@
+{
+ "id": 3104,
+ "name": "potential-with-arctangent",
+ "title": "Potential of a field with three inverse functions",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "potentials",
+ "difficulties": [],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A function with the given gradient.",
+ "text": "a potential of [y/(1 + x^2*y^2), x/(1 + x^2*y^2) + z/sqrt(1 - y^2*z^2), y/sqrt(1 - y^2*z^2) + 1/z]",
+ "problem": {
+  "operation": "potential",
+  "of": [
+   "list",
+   [
+    "divide",
+    "y",
+    [
+     "add",
+     1,
+     [
+      "multiply",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "power",
+       "y",
+       2
+      ]
+     ]
+    ]
+   ],
+   [
+    "add",
+    [
+     "divide",
+     "x",
+     [
+      "add",
+      1,
+      [
+       "multiply",
+       [
+        "power",
+        "x",
+        2
+       ],
+       [
+        "power",
+        "y",
+        2
+       ]
+      ]
+     ]
+    ],
+    [
+     "divide",
+     "z",
+     [
+      "sqrt",
+      [
+       "subtract",
+       1,
+       [
+        "multiply",
+        [
+         "power",
+         "y",
+         2
+        ],
+        [
+         "power",
+         "z",
+         2
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "add",
+    [
+     "divide",
+     "y",
+     [
+      "sqrt",
+      [
+       "subtract",
+       1,
+       [
+        "multiply",
+        [
+         "power",
+         "y",
+         2
+        ],
+        [
+         "power",
+         "z",
+         2
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "divide",
+     1,
+     "z"
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "potential",
+     "of": [
+      "list",
+      [
+       "divide",
+       "y",
+       [
+        "add",
+        1,
+        [
+         "multiply",
+         [
+          "power",
+          "x",
+          2
+         ],
+         [
+          "power",
+          "y",
+          2
+         ]
+        ]
+       ]
+      ],
+      [
+       "add",
+       [
+        "divide",
+        "x",
+        [
+         "add",
+         1,
+         [
+          "multiply",
+          [
+           "power",
+           "x",
+           2
+          ],
+          [
+           "power",
+           "y",
+           2
+          ]
+         ]
+        ]
+       ],
+       [
+        "divide",
+        "z",
+        [
+         "sqrt",
+         [
+          "subtract",
+          1,
+          [
+           "multiply",
+           [
+            "power",
+            "y",
+            2
+           ],
+           [
+            "power",
+            "z",
+            2
+           ]
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "add",
+       [
+        "divide",
+        "y",
+        [
+         "sqrt",
+         [
+          "subtract",
+          1,
+          [
+           "multiply",
+           [
+            "power",
+            "y",
+            2
+           ],
+           [
+            "power",
+            "z",
+            2
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "divide",
+        1,
+        "z"
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: a potential of [y/(1 + x^2*y^2), x/(1 + x^2*y^2) + z/sqrt(1 - y^2*z^2), y/sqrt(1 - y^2*z^2) + 1/z]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "potential",
+  "range": {
+   "y": [
+    -0.9,
+    0.9
+   ],
+   "z": [
+    0.1,
+    0.9
+   ]
+  }
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "notes": "The question goes on with a line integral, but y z becomes larger than 1 on its curve, where the field isn't real.",
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1737939",
+  "license": "CC BY-SA 3.0",
+  "sha256": "1e72c1a91a4fb8268abab0a5601e88454623c7d73a47b54fea913d41f8dc3dc2"
+ },
+ "converted": "by hand"
+}

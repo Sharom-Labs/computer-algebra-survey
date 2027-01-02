@@ -1,0 +1,225 @@
+{
+ "id": 3110,
+ "name": "area-of-a-sphere",
+ "title": "Area of a sphere",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "area",
+ "difficulties": [
+  "clumsy"
+ ],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "4 pi r^2, by rotating the graph of sqrt(r^2 - x^2).",
+ "text": "integrate 2*pi*sqrt(r^2 - x^2)*sqrt(1 + derivative(sqrt(r^2 - x^2), x, 1)^2) over x from -r to r",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "multiply",
+   2,
+   [
+    "const",
+    "pi"
+   ],
+   [
+    "sqrt",
+    [
+     "subtract",
+     [
+      "power",
+      "r",
+      2
+     ],
+     [
+      "power",
+      "x",
+      2
+     ]
+    ]
+   ],
+   [
+    "sqrt",
+    [
+     "add",
+     1,
+     [
+      "power",
+      [
+       "derivative",
+       [
+        "sqrt",
+        [
+         "subtract",
+         [
+          "power",
+          "r",
+          2
+         ],
+         [
+          "power",
+          "x",
+          2
+         ]
+        ]
+       ],
+       "x",
+       1
+      ],
+      2
+     ]
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": [
+   "negate",
+   "r"
+  ],
+  "to": "r"
+ },
+ "symbols": {
+  "r": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "as the author writes it",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ],
+      [
+       "sqrt",
+       [
+        "subtract",
+        [
+         "power",
+         "r",
+         2
+        ],
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ],
+      [
+       "sqrt",
+       [
+        "add",
+        1,
+        [
+         "power",
+         [
+          "derivative",
+          [
+           "sqrt",
+           [
+            "subtract",
+            [
+             "power",
+             "r",
+             2
+            ],
+            [
+             "power",
+             "x",
+             2
+            ]
+           ]
+          ],
+          "x",
+          1
+         ],
+         2
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": [
+      "negate",
+      "r"
+     ],
+     "to": "r"
+    }
+   ],
+   "text": [
+    "s1: integrate 2*pi*sqrt(r^2 - x^2)*sqrt(1 + derivative(sqrt(r^2 - x^2), x, 1)^2) over x from -r to r"
+   ]
+  },
+  {
+   "name": "simplified first",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ],
+      "r"
+     ],
+     "variable": "x",
+     "from": [
+      "negate",
+      "r"
+     ],
+     "to": "r"
+    }
+   ],
+   "text": [
+    "s1: integrate 2*pi*r over x from -r to r"
+   ]
+  }
+ ],
+ "approach": {
+  "author": "Integrates a product of two roots whose derivative is infinite at both ends.",
+  "better": "The product of the roots is r, which leaves a constant to integrate."
+ },
+ "check": {
+  "method": "equals",
+  "value": "4*pi*r^2"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/75130738",
+  "license": "CC BY-SA 4.0",
+  "sha256": "990379c9502eb1c3de39904acf137a6be523d53a81ee3e6a22ac9661fdbeda0f"
+ },
+ "converted": "by hand"
+}

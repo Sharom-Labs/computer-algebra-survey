@@ -1,0 +1,135 @@
+{
+ "id": 3050,
+ "name": "free-fall-from-a-lagrangian",
+ "title": "Motion in a constant field",
+ "since": "2027.1",
+ "topic": "mechanics",
+ "secondary_topics": [],
+ "subtopic": "equations of motion",
+ "difficulties": [],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "x'' for L = m v^2/2 - m g x.",
+ "text": "accelerations of x (velocities v) for the Lagrangian m*v^2/2 - m*g*x",
+ "problem": {
+  "operation": "accelerations",
+  "of": [
+   "subtract",
+   [
+    "divide",
+    [
+     "multiply",
+     "m",
+     [
+      "power",
+      "v",
+      2
+     ]
+    ],
+    2
+   ],
+   [
+    "multiply",
+    "m",
+    "g",
+    "x"
+   ]
+  ],
+  "positions": [
+   "list",
+   "x"
+  ],
+  "velocities": [
+   "list",
+   "v"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "v": {
+   "domain": "real"
+  },
+  "m": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "g": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "accelerations",
+     "of": [
+      "subtract",
+      [
+       "divide",
+       [
+        "multiply",
+        "m",
+        [
+         "power",
+         "v",
+         2
+        ]
+       ],
+       2
+      ],
+      [
+       "multiply",
+       "m",
+       "g",
+       "x"
+      ]
+     ],
+     "positions": [
+      "list",
+      "x"
+     ],
+     "velocities": [
+      "list",
+      "v"
+     ]
+    }
+   ],
+   "text": [
+    "s1: accelerations of x (velocities v) for the Lagrangian m*v^2/2 - m*g*x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "accelerations"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/3014868",
+  "license": "CC BY-SA 4.0",
+  "sha256": "f38f12333a2b37c10b3e473800589dd33428e727281b5d9b63ffda6a9d1f8ccb"
+ },
+ "converted": "by hand"
+}

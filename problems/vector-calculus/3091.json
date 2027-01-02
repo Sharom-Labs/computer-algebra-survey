@@ -1,0 +1,179 @@
+{
+ "id": 3091,
+ "name": "curl-of-a-radiation-field",
+ "title": "Curl of a dipole field in spherical coordinates",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "operators in curved coordinates",
+ "difficulties": [],
+ "asked_by": "physicist",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The curl of a field that only has a phi component.",
+ "text": "curl of [0, 0, sin(theta)/r*(1 - i/(k*r))*exp(i*k*r)] in spherical coordinates",
+ "problem": {
+  "operation": "curl",
+  "of": [
+   "list",
+   0,
+   0,
+   [
+    "multiply",
+    [
+     "divide",
+     [
+      "sin",
+      "theta"
+     ],
+     "r"
+    ],
+    [
+     "subtract",
+     1,
+     [
+      "divide",
+      [
+       "const",
+       "i"
+      ],
+      [
+       "multiply",
+       "k",
+       "r"
+      ]
+     ]
+    ],
+    [
+     "exp",
+     [
+      "multiply",
+      [
+       "const",
+       "i"
+      ],
+      "k",
+      "r"
+     ]
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "r",
+   "theta",
+   "phi"
+  ],
+  "system": "spherical"
+ },
+ "symbols": {
+  "r": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "theta": {
+   "domain": "real"
+  },
+  "phi": {
+   "domain": "real"
+  },
+  "k": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1",
+  "components": "along the unit vectors of the coordinates",
+  "angles": "the second coordinate is measured from the z-axis"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "curl",
+     "of": [
+      "list",
+      0,
+      0,
+      [
+       "multiply",
+       [
+        "divide",
+        [
+         "sin",
+         "theta"
+        ],
+        "r"
+       ],
+       [
+        "subtract",
+        1,
+        [
+         "divide",
+         [
+          "const",
+          "i"
+         ],
+         [
+          "multiply",
+          "k",
+          "r"
+         ]
+        ]
+       ],
+       [
+        "exp",
+        [
+         "multiply",
+         [
+          "const",
+          "i"
+         ],
+         "k",
+         "r"
+        ]
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "r",
+      "theta",
+      "phi"
+     ],
+     "system": "spherical"
+    }
+   ],
+   "text": [
+    "s1: curl of [0, 0, sin(theta)/r*(1 - i/(k*r))*exp(i*k*r)] in spherical coordinates"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "vector_operation"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/5269111",
+  "license": "CC BY-SA 3.0",
+  "sha256": "3c371e68206ca6d497e2dbd01d16878ae8fd02acad8d3f0806f3382f748d154d"
+ },
+ "converted": "by hand"
+}

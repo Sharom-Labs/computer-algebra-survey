@@ -1,0 +1,135 @@
+{
+ "id": 3135,
+ "name": "slope-of-a-logarithmic-spiral",
+ "title": "Slope of a curve in polar coordinates",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "tangents",
+ "difficulties": [],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "dy/dx for r = e^h in terms of the angle h.",
+ "text": "compute derivative(exp(h)*sin(h), h, 1)/derivative(exp(h)*cos(h), h, 1)",
+ "problem": {
+  "operation": "compute",
+  "of": [
+   "divide",
+   [
+    "derivative",
+    [
+     "multiply",
+     [
+      "exp",
+      "h"
+     ],
+     [
+      "sin",
+      "h"
+     ]
+    ],
+    "h",
+    1
+   ],
+   [
+    "derivative",
+    [
+     "multiply",
+     [
+      "exp",
+      "h"
+     ],
+     [
+      "cos",
+      "h"
+     ]
+    ],
+    "h",
+    1
+   ]
+  ]
+ },
+ "symbols": {
+  "h": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "compute",
+     "of": [
+      "divide",
+      [
+       "derivative",
+       [
+        "multiply",
+        [
+         "exp",
+         "h"
+        ],
+        [
+         "sin",
+         "h"
+        ]
+       ],
+       "h",
+       1
+      ],
+      [
+       "derivative",
+       [
+        "multiply",
+        [
+         "exp",
+         "h"
+        ],
+        [
+         "cos",
+         "h"
+        ]
+       ],
+       "h",
+       1
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: compute derivative(exp(h)*sin(h), h, 1)/derivative(exp(h)*cos(h), h, 1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "(sin(h) + cos(h))/(cos(h) - sin(h))"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1401323",
+  "license": "CC BY-SA 4.0",
+  "sha256": "df950178ccb9c75338ee1181bb2522706284cd0e5788e2179722feaecccead96"
+ },
+ "converted": "by hand"
+}

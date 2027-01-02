@@ -1,0 +1,201 @@
+{
+ "id": 3009,
+ "name": "square-hidden-in-the-right-side",
+ "title": "y' = (4ax - y^2)^2/y",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "nonlinear, first order",
+ "difficulties": [
+  "completeness",
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "All solutions for a = b^2 > 0; with w = y^2 - 4ax it becomes w' = 2w^2 - 4a.",
+ "text": "solve derivative(y(x), x, 1) = (4*b^2*x - y(x)^2)^2/y(x) for y",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "y",
+      "x"
+     ],
+     "x",
+     1
+    ],
+    [
+     "divide",
+     [
+      "power",
+      [
+       "subtract",
+       [
+        "multiply",
+        4,
+        [
+         "power",
+         "b",
+         2
+        ],
+        "x"
+       ],
+       [
+        "power",
+        [
+         "call",
+         "y",
+         "x"
+        ],
+        2
+       ]
+      ],
+      2
+     ],
+     [
+      "call",
+      "y",
+      "x"
+     ]
+    ]
+   ]
+  ],
+  "variable": "x",
+  "functions": [
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "b": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "y",
+         "x"
+        ],
+        "x",
+        1
+       ],
+       [
+        "divide",
+        [
+         "power",
+         [
+          "subtract",
+          [
+           "multiply",
+           4,
+           [
+            "power",
+            "b",
+            2
+           ],
+           "x"
+          ],
+          [
+           "power",
+           [
+            "call",
+            "y",
+            "x"
+           ],
+           2
+          ]
+         ],
+         2
+        ],
+        [
+         "call",
+         "y",
+         "x"
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "functions": [
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(x), x, 1) = (4*b^2*x - y(x)^2)^2/y(x) for y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 1,
+  "also": [
+   {
+    "y": "sqrt(4*b^2*x + sqrt(2)*b)"
+   },
+   {
+    "y": "-sqrt(4*b^2*x - sqrt(2)*b)"
+   }
+  ],
+  "range": {
+   "b": [
+    0.5,
+    1.5
+   ],
+   "x": [
+    1,
+    2
+   ]
+  }
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "notes": "a is written as b^2, so that its root is real. w = -+sqrt(2) b tanh(2 sqrt(2) b x + C) and the two constant values of w.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/5119279",
+  "license": "CC BY-SA 4.0",
+  "sha256": "bd9a0e655fc9d869a89da6a6ec0810b6cf259143108918ab3bcfdb748602e773"
+ },
+ "converted": "by hand"
+}

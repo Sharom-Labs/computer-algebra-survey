@@ -1,0 +1,571 @@
+{
+ "id": 3105,
+ "name": "surface-area-of-a-torus",
+ "title": "Surface area of a torus",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "surface integrals",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The area for the radii a > b.",
+ "text": "area of [(a + b*cos(u))*cos(v), (a + b*cos(u))*sin(v), b*sin(u)], u from 0 to 2*pi and v from 0 to 2*pi",
+ "problem": {
+  "operation": "surface_area",
+  "surface": [
+   "list",
+   [
+    "multiply",
+    [
+     "add",
+     "a",
+     [
+      "multiply",
+      "b",
+      [
+       "cos",
+       "u"
+      ]
+     ]
+    ],
+    [
+     "cos",
+     "v"
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "add",
+     "a",
+     [
+      "multiply",
+      "b",
+      [
+       "cos",
+       "u"
+      ]
+     ]
+    ],
+    [
+     "sin",
+     "v"
+    ]
+   ],
+   [
+    "multiply",
+    "b",
+    [
+     "sin",
+     "u"
+    ]
+   ]
+  ],
+  "ranges": [
+   "list",
+   [
+    "list",
+    "u",
+    0,
+    [
+     "multiply",
+     2,
+     [
+      "const",
+      "pi"
+     ]
+    ]
+   ],
+   [
+    "list",
+    "v",
+    0,
+    [
+     "multiply",
+     2,
+     [
+      "const",
+      "pi"
+     ]
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "b": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "u": {
+   "domain": "real"
+  },
+  "v": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "gt",
+   "a",
+   "b"
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "surface_area",
+     "surface": [
+      "list",
+      [
+       "multiply",
+       [
+        "add",
+        "a",
+        [
+         "multiply",
+         "b",
+         [
+          "cos",
+          "u"
+         ]
+        ]
+       ],
+       [
+        "cos",
+        "v"
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "add",
+        "a",
+        [
+         "multiply",
+         "b",
+         [
+          "cos",
+          "u"
+         ]
+        ]
+       ],
+       [
+        "sin",
+        "v"
+       ]
+      ],
+      [
+       "multiply",
+       "b",
+       [
+        "sin",
+        "u"
+       ]
+      ]
+     ],
+     "ranges": [
+      "list",
+      [
+       "list",
+       "u",
+       0,
+       [
+        "multiply",
+        2,
+        [
+         "const",
+         "pi"
+        ]
+       ]
+      ],
+      [
+       "list",
+       "v",
+       0,
+       [
+        "multiply",
+        2,
+        [
+         "const",
+         "pi"
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: area of [(a + b*cos(u))*cos(v), (a + b*cos(u))*sin(v), b*sin(u)], u from 0 to 2*pi and v from 0 to 2*pi"
+   ]
+  },
+  {
+   "name": "from the definition",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "integral",
+      [
+       "sqrt",
+       [
+        "add",
+        [
+         "power",
+         [
+          "subtract",
+          [
+           "multiply",
+           [
+            "derivative",
+            [
+             "multiply",
+             [
+              "add",
+              "a",
+              [
+               "multiply",
+               "b",
+               [
+                "cos",
+                "u"
+               ]
+              ]
+             ],
+             [
+              "sin",
+              "v"
+             ]
+            ],
+            "u",
+            1
+           ],
+           [
+            "derivative",
+            [
+             "multiply",
+             "b",
+             [
+              "sin",
+              "u"
+             ]
+            ],
+            "v",
+            1
+           ]
+          ],
+          [
+           "multiply",
+           [
+            "derivative",
+            [
+             "multiply",
+             "b",
+             [
+              "sin",
+              "u"
+             ]
+            ],
+            "u",
+            1
+           ],
+           [
+            "derivative",
+            [
+             "multiply",
+             [
+              "add",
+              "a",
+              [
+               "multiply",
+               "b",
+               [
+                "cos",
+                "u"
+               ]
+              ]
+             ],
+             [
+              "sin",
+              "v"
+             ]
+            ],
+            "v",
+            1
+           ]
+          ]
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          [
+           "multiply",
+           [
+            "derivative",
+            [
+             "multiply",
+             "b",
+             [
+              "sin",
+              "u"
+             ]
+            ],
+            "u",
+            1
+           ],
+           [
+            "derivative",
+            [
+             "multiply",
+             [
+              "add",
+              "a",
+              [
+               "multiply",
+               "b",
+               [
+                "cos",
+                "u"
+               ]
+              ]
+             ],
+             [
+              "cos",
+              "v"
+             ]
+            ],
+            "v",
+            1
+           ]
+          ],
+          [
+           "multiply",
+           [
+            "derivative",
+            [
+             "multiply",
+             [
+              "add",
+              "a",
+              [
+               "multiply",
+               "b",
+               [
+                "cos",
+                "u"
+               ]
+              ]
+             ],
+             [
+              "cos",
+              "v"
+             ]
+            ],
+            "u",
+            1
+           ],
+           [
+            "derivative",
+            [
+             "multiply",
+             "b",
+             [
+              "sin",
+              "u"
+             ]
+            ],
+            "v",
+            1
+           ]
+          ]
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          [
+           "multiply",
+           [
+            "derivative",
+            [
+             "multiply",
+             [
+              "add",
+              "a",
+              [
+               "multiply",
+               "b",
+               [
+                "cos",
+                "u"
+               ]
+              ]
+             ],
+             [
+              "cos",
+              "v"
+             ]
+            ],
+            "u",
+            1
+           ],
+           [
+            "derivative",
+            [
+             "multiply",
+             [
+              "add",
+              "a",
+              [
+               "multiply",
+               "b",
+               [
+                "cos",
+                "u"
+               ]
+              ]
+             ],
+             [
+              "sin",
+              "v"
+             ]
+            ],
+            "v",
+            1
+           ]
+          ],
+          [
+           "multiply",
+           [
+            "derivative",
+            [
+             "multiply",
+             [
+              "add",
+              "a",
+              [
+               "multiply",
+               "b",
+               [
+                "cos",
+                "u"
+               ]
+              ]
+             ],
+             [
+              "sin",
+              "v"
+             ]
+            ],
+            "u",
+            1
+           ],
+           [
+            "derivative",
+            [
+             "multiply",
+             [
+              "add",
+              "a",
+              [
+               "multiply",
+               "b",
+               [
+                "cos",
+                "u"
+               ]
+              ]
+             ],
+             [
+              "cos",
+              "v"
+             ]
+            ],
+            "v",
+            1
+           ]
+          ]
+         ],
+         2
+        ]
+       ]
+      ],
+      "u",
+      0,
+      [
+       "multiply",
+       2,
+       [
+        "const",
+        "pi"
+       ]
+      ]
+     ],
+     "variable": "v",
+     "from": 0,
+     "to": [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate integral(sqrt((derivative((a + b*cos(u))*sin(v), u, 1)*derivative(b*sin(u), v, 1) - derivative(b*sin(u), u, 1)*derivative((a + b*cos(u))*sin(v), v, 1))^2 + (derivative(b*sin(u), u, 1)*derivative((a + b*cos(u))*cos(v), v, 1) - derivative((a + b*cos(u))*cos(v), u, 1)*derivative(b*sin(u), v, 1))^2 + (derivative((a + b*cos(u))*cos(v), u, 1)*derivative((a + b*cos(u))*sin(v), v, 1) - derivative((a + b*cos(u))*sin(v), u, 1)*derivative((a + b*cos(u))*cos(v), v, 1))^2), u, 0, 2*pi) over v from 0 to 2*pi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "4*pi^2*a*b",
+  "range": {
+   "a": [
+    2,
+    4
+   ],
+   "b": [
+    0.5,
+    1.5
+   ]
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Integrated from the definition. Not compared with Mathematica yet."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,160 @@
+{
+ "id": 3016,
+ "name": "many-solutions-between-two-zeros",
+ "title": "y'' + y = 0 with y(0) = 0 and y(pi) = 0",
+ "since": "2027.1",
+ "topic": "boundary-and-eigenvalue-problems",
+ "secondary_topics": [],
+ "subtopic": "two-point problems",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "All solutions, C sin(x).",
+ "text": "solve derivative(y(x), x, 2) + y(x) = 0 for y, y(0) = 0, y(pi) = 0",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "call",
+       "y",
+       "x"
+      ],
+      "x",
+      2
+     ],
+     [
+      "call",
+      "y",
+      "x"
+     ]
+    ],
+    0
+   ]
+  ],
+  "variable": "x",
+  "initial": [
+   [
+    "y",
+    0,
+    0,
+    0
+   ],
+   [
+    "y",
+    0,
+    [
+     "const",
+     "pi"
+    ],
+    0
+   ]
+  ],
+  "functions": [
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "y",
+          "x"
+         ],
+         "x",
+         2
+        ],
+        [
+         "call",
+         "y",
+         "x"
+        ]
+       ],
+       0
+      ]
+     ],
+     "variable": "x",
+     "initial": [
+      [
+       "y",
+       0,
+       0,
+       0
+      ],
+      [
+       "y",
+       0,
+       [
+        "const",
+        "pi"
+       ],
+       0
+      ]
+     ],
+     "functions": [
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(x), x, 2) + y(x) = 0 for y, y(0) = 0, y(pi) = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 1
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

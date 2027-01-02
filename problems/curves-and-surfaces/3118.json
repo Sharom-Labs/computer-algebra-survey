@@ -1,0 +1,143 @@
+{
+ "id": 3118,
+ "name": "envelope-of-growing-circles",
+ "title": "Envelope of a family of circles",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "envelopes",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The curve that touches every circle (x - t)^2 + y^2 = t^2/2.",
+ "text": "envelope of the curves (x - t)^2 + y^2 - t^2/2 with the parameter t",
+ "problem": {
+  "operation": "envelope",
+  "of": [
+   "subtract",
+   [
+    "add",
+    [
+     "power",
+     [
+      "subtract",
+      "x",
+      "t"
+     ],
+     2
+    ],
+    [
+     "power",
+     "y",
+     2
+    ]
+   ],
+   [
+    "divide",
+    [
+     "power",
+     "t",
+     2
+    ],
+    2
+   ]
+  ],
+  "variable": "t",
+  "coordinates": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "envelope",
+     "of": [
+      "subtract",
+      [
+       "add",
+       [
+        "power",
+        [
+         "subtract",
+         "x",
+         "t"
+        ],
+        2
+       ],
+       [
+        "power",
+        "y",
+        2
+       ]
+      ],
+      [
+       "divide",
+       [
+        "power",
+        "t",
+        2
+       ],
+       2
+      ]
+     ],
+     "variable": "t",
+     "coordinates": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: envelope of the curves (x - t)^2 + y^2 - t^2/2 with the parameter t"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "locus",
+  "equation": "x^2 - y^2"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/126696",
+  "license": "CC BY-SA 3.0",
+  "sha256": "11dc63f68a18dff9ce4480c1648b9b68967698c8602ec05f823f57290f769927"
+ },
+ "converted": "by hand"
+}

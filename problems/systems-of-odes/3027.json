@@ -1,0 +1,212 @@
+{
+ "id": 3027,
+ "name": "charge-in-a-magnetic-field",
+ "title": "Velocity of a charge in a constant magnetic field",
+ "since": "2027.1",
+ "topic": "systems-of-odes",
+ "secondary_topics": [],
+ "subtopic": "linear, constant coefficients",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The general solution for the field (0, 0, w).",
+ "text": "solve derivative(u(t), t, 1) = w*v(t), derivative(v(t), t, 1) = -w*u(t), derivative(s(t), t, 1) = 0 for u, v, s",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "u",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "multiply",
+     "w",
+     [
+      "call",
+      "v",
+      "t"
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "v",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "multiply",
+     [
+      "negate",
+      "w"
+     ],
+     [
+      "call",
+      "u",
+      "t"
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "s",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    0
+   ]
+  ],
+  "variable": "t",
+  "functions": [
+   "u",
+   "v",
+   "s"
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  },
+  "w": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [
+  "u",
+  "v",
+  "s"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "u",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "multiply",
+        "w",
+        [
+         "call",
+         "v",
+         "t"
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "v",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "multiply",
+        [
+         "negate",
+         "w"
+        ],
+        [
+         "call",
+         "u",
+         "t"
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "s",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       0
+      ]
+     ],
+     "variable": "t",
+     "functions": [
+      "u",
+      "v",
+      "s"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(u(t), t, 1) = w*v(t), derivative(v(t), t, 1) = -w*u(t), derivative(s(t), t, 1) = 0 for u, v, s"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 3
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

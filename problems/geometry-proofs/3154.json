@@ -1,0 +1,170 @@
+{
+ "id": 3154,
+ "name": "morley-angle-identity",
+ "title": "Identity behind Morley's triangle",
+ "since": "2027.1",
+ "topic": "geometry-proofs",
+ "secondary_topics": [],
+ "subtopic": "metric relations",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "Whether sin(3t) = 4 sin(t) sin(60 deg + t) sin(120 deg + t). It is true.",
+ "text": "is it true: sin(3*t) = 4*sin(t)*sin(pi/3 + t)*sin(2*pi/3 + t)",
+ "problem": {
+  "operation": "decide",
+  "claim": [
+   "eq",
+   [
+    "sin",
+    [
+     "multiply",
+     3,
+     "t"
+    ]
+   ],
+   [
+    "multiply",
+    4,
+    [
+     "sin",
+     "t"
+    ],
+    [
+     "sin",
+     [
+      "add",
+      [
+       "divide",
+       [
+        "const",
+        "pi"
+       ],
+       3
+      ],
+      "t"
+     ]
+    ],
+    [
+     "sin",
+     [
+      "add",
+      [
+       "divide",
+       [
+        "multiply",
+        2,
+        [
+         "const",
+         "pi"
+        ]
+       ],
+       3
+      ],
+      "t"
+     ]
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "decide",
+     "claim": [
+      "eq",
+      [
+       "sin",
+       [
+        "multiply",
+        3,
+        "t"
+       ]
+      ],
+      [
+       "multiply",
+       4,
+       [
+        "sin",
+        "t"
+       ],
+       [
+        "sin",
+        [
+         "add",
+         [
+          "divide",
+          [
+           "const",
+           "pi"
+          ],
+          3
+         ],
+         "t"
+        ]
+       ],
+       [
+        "sin",
+        [
+         "add",
+         [
+          "divide",
+          [
+           "multiply",
+           2,
+           [
+            "const",
+            "pi"
+           ]
+          ],
+          3
+         ],
+         "t"
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: is it true: sin(3*t) = 4*sin(t)*sin(pi/3 + t)*sin(2*pi/3 + t)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "truth",
+  "value": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Product formula of the sine."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,156 @@
+{
+ "id": 3137,
+ "name": "tangent-at-a-singular-point",
+ "title": "Tangent at a singular point",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "tangents",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The tangent of x^2 y^2 = 4x^5 + y^3 at the origin, where implicit differentiation gives 0/0.",
+ "text": "tangent to x^2*y^2 = 4*x^5 + y^3 at [0, 0]",
+ "problem": {
+  "operation": "tangent",
+  "of": [
+   "eq",
+   [
+    "multiply",
+    [
+     "power",
+     "x",
+     2
+    ],
+    [
+     "power",
+     "y",
+     2
+    ]
+   ],
+   [
+    "add",
+    [
+     "multiply",
+     4,
+     [
+      "power",
+      "x",
+      5
+     ]
+    ],
+    [
+     "power",
+     "y",
+     3
+    ]
+   ]
+  ],
+  "at": [
+   "list",
+   0,
+   0
+  ],
+  "coordinates": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "tangent",
+     "of": [
+      "eq",
+      [
+       "multiply",
+       [
+        "power",
+        "x",
+        2
+       ],
+       [
+        "power",
+        "y",
+        2
+       ]
+      ],
+      [
+       "add",
+       [
+        "multiply",
+        4,
+        [
+         "power",
+         "x",
+         5
+        ]
+       ],
+       [
+        "power",
+        "y",
+        3
+       ]
+      ]
+     ],
+     "at": [
+      "list",
+      0,
+      0
+     ],
+     "coordinates": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: tangent to x^2*y^2 = 4*x^5 + y^3 at [0, 0]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "locus",
+  "equation": "y"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The terms of lowest degree are y^3, so y = 0 is the only tangent (three times)."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/659847",
+  "license": "CC BY-SA 3.0",
+  "sha256": "2bd502cba3dcf94bc436ac9ca2b131b0db14e9280b2612905d86f4227296765d"
+ },
+ "converted": "by hand"
+}

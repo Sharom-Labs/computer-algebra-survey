@@ -1,0 +1,187 @@
+{
+ "id": 3013,
+ "name": "condition-on-the-integral",
+ "title": "y'' - y = x^2 with a given integral",
+ "since": "2027.1",
+ "topic": "boundary-and-eigenvalue-problems",
+ "secondary_topics": [],
+ "subtopic": "integral conditions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The solution with y(0) = 1 and integral 5 from 0 to 2.",
+ "text": "solve derivative(y(x), x, 2) - y(x) = x^2 for y, with y(0) = 1, integral(y(x), x, 0, 2) = 5",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "derivative",
+      [
+       "call",
+       "y",
+       "x"
+      ],
+      "x",
+      2
+     ],
+     [
+      "call",
+      "y",
+      "x"
+     ]
+    ],
+    [
+     "power",
+     "x",
+     2
+    ]
+   ]
+  ],
+  "variable": "x",
+  "conditions": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "y",
+     0
+    ],
+    1
+   ],
+   [
+    "eq",
+    [
+     "integral",
+     [
+      "call",
+      "y",
+      "x"
+     ],
+     "x",
+     0,
+     2
+    ],
+    5
+   ]
+  ],
+  "functions": [
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "derivative",
+         [
+          "call",
+          "y",
+          "x"
+         ],
+         "x",
+         2
+        ],
+        [
+         "call",
+         "y",
+         "x"
+        ]
+       ],
+       [
+        "power",
+        "x",
+        2
+       ]
+      ]
+     ],
+     "variable": "x",
+     "conditions": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "y",
+        0
+       ],
+       1
+      ],
+      [
+       "eq",
+       [
+        "integral",
+        [
+         "call",
+         "y",
+         "x"
+        ],
+        "x",
+        0,
+        2
+       ],
+       5
+      ]
+     ],
+     "functions": [
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(x), x, 2) - y(x) = x^2 for y, with y(0) = 1, integral(y(x), x, 0, 2) = 5"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 0
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/86403",
+  "license": "CC BY-SA 3.0",
+  "sha256": "b128b2d3e57bdb8aafd884d2225a6aaa407df17162ed282b22a00480335e2686"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,115 @@
+{
+ "id": 3141,
+ "name": "torsion-of-a-helix",
+ "title": "Torsion of a helix",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "curvature of curves",
+ "difficulties": [],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The torsion of (2 cos t, 2 sin t, t/2); it is constant.",
+ "text": "torsion of [2*cos(t), 2*sin(t), t/2] at t",
+ "problem": {
+  "operation": "curve_torsion",
+  "curve": [
+   "list",
+   [
+    "multiply",
+    2,
+    [
+     "cos",
+     "t"
+    ]
+   ],
+   [
+    "multiply",
+    2,
+    [
+     "sin",
+     "t"
+    ]
+   ],
+   [
+    "divide",
+    "t",
+    2
+   ]
+  ],
+  "variable": "t"
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "curve_torsion",
+     "curve": [
+      "list",
+      [
+       "multiply",
+       2,
+       [
+        "cos",
+        "t"
+       ]
+      ],
+      [
+       "multiply",
+       2,
+       [
+        "sin",
+        "t"
+       ]
+      ],
+      [
+       "divide",
+       "t",
+       2
+      ]
+     ],
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: torsion of [2*cos(t), 2*sin(t), t/2] at t"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "2/17"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4346996",
+  "license": "CC BY-SA 4.0",
+  "sha256": "3f7c695988fa6af24e7e8d5841431137525ff81dbd70394b0b87622a0d4194a9"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,158 @@
+{
+ "id": 3068,
+ "name": "conformal-metric-in-two-dimensions",
+ "title": "Scalar curvature of a conformal metric",
+ "since": "2027.1",
+ "topic": "tensors-and-curvature",
+ "secondary_topics": [],
+ "subtopic": "invariants",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The Ricci scalar of exp(2b sigma^2)(d tau^2 + d sigma^2).",
+ "text": "ricci scalar of the metric [[exp(2*b*sigma^2), 0], [0, exp(2*b*sigma^2)]] in the coordinates tau, sigma",
+ "problem": {
+  "operation": "curvature",
+  "quantity": "ricci_scalar",
+  "metric": [
+   "list",
+   [
+    "list",
+    [
+     "exp",
+     [
+      "multiply",
+      2,
+      "b",
+      [
+       "power",
+       "sigma",
+       2
+      ]
+     ]
+    ],
+    0
+   ],
+   [
+    "list",
+    0,
+    [
+     "exp",
+     [
+      "multiply",
+      2,
+      "b",
+      [
+       "power",
+       "sigma",
+       2
+      ]
+     ]
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "tau",
+   "sigma"
+  ]
+ },
+ "symbols": {
+  "tau": {
+   "domain": "real"
+  },
+  "sigma": {
+   "domain": "real"
+  },
+  "b": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1",
+  "curvature": "Gamma^k_ij is element [k][i][j]; R^a_bcd = d_c Gamma^a_bd - d_d Gamma^a_bc + Gamma^a_ce Gamma^e_bd - Gamma^a_de Gamma^e_bc is element [a][b][c][d]; R_bd = R^a_bad, so that spheres have positive curvature"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "curvature",
+     "quantity": "ricci_scalar",
+     "metric": [
+      "list",
+      [
+       "list",
+       [
+        "exp",
+        [
+         "multiply",
+         2,
+         "b",
+         [
+          "power",
+          "sigma",
+          2
+         ]
+        ]
+       ],
+       0
+      ],
+      [
+       "list",
+       0,
+       [
+        "exp",
+        [
+         "multiply",
+         2,
+         "b",
+         [
+          "power",
+          "sigma",
+          2
+         ]
+        ]
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "tau",
+      "sigma"
+     ]
+    }
+   ],
+   "text": [
+    "s1: ricci scalar of the metric [[exp(2*b*sigma^2), 0], [0, exp(2*b*sigma^2)]] in the coordinates tau, sigma"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "curvature"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "notes": "The question has an open function phi(sigma); b sigma^2 is our choice.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/8895",
+  "license": "CC BY-SA 4.0",
+  "sha256": "fa40c0068bed6e597ea61a600770650da8739a8a0e928cfce127c0236ac0a671"
+ },
+ "converted": "by hand"
+}

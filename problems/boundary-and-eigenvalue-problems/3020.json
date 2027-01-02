@@ -1,0 +1,227 @@
+{
+ "id": 3020,
+ "name": "rod-on-a-spring",
+ "title": "Rod that ends in a spring",
+ "since": "2027.1",
+ "topic": "boundary-and-eigenvalue-problems",
+ "secondary_topics": [],
+ "subtopic": "two-point problems",
+ "difficulties": [],
+ "asked_by": "engineer",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The solution of S u'' + q = 0 with u(l) = 0 and u'(0) = c u(0).",
+ "text": "solve q + S*derivative(y(x), x, 2) = 0 for y, with y(l) = 0, at(derivative(y(x), x, 1), x, 0) - c*y(0) = 0",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     "q",
+     [
+      "multiply",
+      "S",
+      [
+       "derivative",
+       [
+        "call",
+        "y",
+        "x"
+       ],
+       "x",
+       2
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "variable": "x",
+  "conditions": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "y",
+     "l"
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "at",
+      [
+       "derivative",
+       [
+        "call",
+        "y",
+        "x"
+       ],
+       "x",
+       1
+      ],
+      "x",
+      0
+     ],
+     [
+      "multiply",
+      "c",
+      [
+       "call",
+       "y",
+       0
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "functions": [
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "S": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "q": {
+   "domain": "real"
+  },
+  "l": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "c": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        "q",
+        [
+         "multiply",
+         "S",
+         [
+          "derivative",
+          [
+           "call",
+           "y",
+           "x"
+          ],
+          "x",
+          2
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "variable": "x",
+     "conditions": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "y",
+        "l"
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "at",
+         [
+          "derivative",
+          [
+           "call",
+           "y",
+           "x"
+          ],
+          "x",
+          1
+         ],
+         "x",
+         0
+        ],
+        [
+         "multiply",
+         "c",
+         [
+          "call",
+          "y",
+          0
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "functions": [
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve q + S*derivative(y(x), x, 2) = 0 for y, with y(l) = 0, at(derivative(y(x), x, 1), x, 0) - c*y(0) = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 0
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "notes": "S stands for EA, and c for the number 100000 in the question.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/74095721",
+  "license": "CC BY-SA 4.0",
+  "sha256": "37502939fb5e7406377781e4e81bac06e6cbf018644b1bb5541119dc7834d70b"
+ },
+ "converted": "by hand"
+}

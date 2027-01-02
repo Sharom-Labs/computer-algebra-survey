@@ -1,0 +1,213 @@
+{
+ "id": 3041,
+ "name": "two-populations-with-an-open-rate",
+ "title": "Two coupled densities with an open rate",
+ "since": "2027.1",
+ "topic": "systems-of-odes",
+ "secondary_topics": [],
+ "subtopic": "linear, constant coefficients",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "physicist",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The general solution for g > 0; the exponents contain sqrt(g^2 - 6g + 1).",
+ "text": "solve derivative(a(t), t, 1) = -2*g*(a(t) - b(t)), derivative(b(t), t, 1) = -2*(b(t) + a(t)) for a, b",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "a",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "multiply",
+     -2,
+     "g",
+     [
+      "subtract",
+      [
+       "call",
+       "a",
+       "t"
+      ],
+      [
+       "call",
+       "b",
+       "t"
+      ]
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "b",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "multiply",
+     -2,
+     [
+      "add",
+      [
+       "call",
+       "b",
+       "t"
+      ],
+      [
+       "call",
+       "a",
+       "t"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "variable": "t",
+  "functions": [
+   "a",
+   "b"
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  },
+  "g": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [
+  "a",
+  "b"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "a",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "multiply",
+        -2,
+        "g",
+        [
+         "subtract",
+         [
+          "call",
+          "a",
+          "t"
+         ],
+         [
+          "call",
+          "b",
+          "t"
+         ]
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "b",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "multiply",
+        -2,
+        [
+         "add",
+         [
+          "call",
+          "b",
+          "t"
+         ],
+         [
+          "call",
+          "a",
+          "t"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "variable": "t",
+     "functions": [
+      "a",
+      "b"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(a(t), t, 1) = -2*g*(a(t) - b(t)), derivative(b(t), t, 1) = -2*(b(t) + a(t)) for a, b"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 2
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "notes": "For g = 3 + 2 sqrt(2) and g = 3 - 2 sqrt(2) the two exponents agree, and a term with t is needed.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/64304951",
+  "license": "CC BY-SA 4.0",
+  "sha256": "86b77a6aaf36e820616c5e6c53df5b18461b9e4852b537b16ce629efa5400310"
+ },
+ "converted": "by hand"
+}

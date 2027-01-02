@@ -1,0 +1,207 @@
+{
+ "id": 3023,
+ "name": "term-that-is-zero",
+ "title": "z'' = -z + cos(2x) with zeros at -pi/4 and pi/4",
+ "since": "2027.1",
+ "topic": "boundary-and-eigenvalue-problems",
+ "secondary_topics": [],
+ "subtopic": "two-point problems",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The solution; a leftover term with cos(pi/2) is zero.",
+ "text": "solve derivative(y(x), x, 2) = -y(x) + cos(2*x) for y, y(-pi/4) = 0, y(pi/4) = 0",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "y",
+      "x"
+     ],
+     "x",
+     2
+    ],
+    [
+     "add",
+     [
+      "negate",
+      [
+       "call",
+       "y",
+       "x"
+      ]
+     ],
+     [
+      "cos",
+      [
+       "multiply",
+       2,
+       "x"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "variable": "x",
+  "initial": [
+   [
+    "y",
+    0,
+    [
+     "divide",
+     [
+      "negate",
+      [
+       "const",
+       "pi"
+      ]
+     ],
+     4
+    ],
+    0
+   ],
+   [
+    "y",
+    0,
+    [
+     "divide",
+     [
+      "const",
+      "pi"
+     ],
+     4
+    ],
+    0
+   ]
+  ],
+  "functions": [
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "y",
+         "x"
+        ],
+        "x",
+        2
+       ],
+       [
+        "add",
+        [
+         "negate",
+         [
+          "call",
+          "y",
+          "x"
+         ]
+        ],
+        [
+         "cos",
+         [
+          "multiply",
+          2,
+          "x"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "initial": [
+      [
+       "y",
+       0,
+       [
+        "divide",
+        [
+         "negate",
+         [
+          "const",
+          "pi"
+         ]
+        ],
+        4
+       ],
+       0
+      ],
+      [
+       "y",
+       0,
+       [
+        "divide",
+        [
+         "const",
+         "pi"
+        ],
+        4
+       ],
+       0
+      ]
+     ],
+     "functions": [
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(x), x, 2) = -y(x) + cos(2*x) for y, y(-pi/4) = 0, y(pi/4) = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 0
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/3683101",
+  "license": "CC BY-SA 4.0",
+  "sha256": "c4be7865c022b3336dc1f934b41d8af01644c91269675cb7d472d0ed6b4522aa"
+ },
+ "converted": "by hand"
+}

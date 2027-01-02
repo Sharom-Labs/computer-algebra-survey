@@ -1,0 +1,281 @@
+{
+ "id": 3047,
+ "name": "double-pendulum",
+ "title": "Double pendulum",
+ "since": "2027.1",
+ "topic": "mechanics",
+ "secondary_topics": [],
+ "subtopic": "equations of motion",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "a'' and b'' for two masses on rods of the lengths l and L.",
+ "text": "accelerations of a, b (velocities u, v) for the Lagrangian (m + M)/2*l^2*u^2 + M/2*L^2*v^2 + M*l*L*u*v*cos(a - b) + (m + M)*g*l*cos(a) + M*g*L*cos(b)",
+ "problem": {
+  "operation": "accelerations",
+  "of": [
+   "add",
+   [
+    "multiply",
+    [
+     "divide",
+     [
+      "add",
+      "m",
+      "M"
+     ],
+     2
+    ],
+    [
+     "power",
+     "l",
+     2
+    ],
+    [
+     "power",
+     "u",
+     2
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "divide",
+     "M",
+     2
+    ],
+    [
+     "power",
+     "L",
+     2
+    ],
+    [
+     "power",
+     "v",
+     2
+    ]
+   ],
+   [
+    "multiply",
+    "M",
+    "l",
+    "L",
+    "u",
+    "v",
+    [
+     "cos",
+     [
+      "subtract",
+      "a",
+      "b"
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "add",
+     "m",
+     "M"
+    ],
+    "g",
+    "l",
+    [
+     "cos",
+     "a"
+    ]
+   ],
+   [
+    "multiply",
+    "M",
+    "g",
+    "L",
+    [
+     "cos",
+     "b"
+    ]
+   ]
+  ],
+  "positions": [
+   "list",
+   "a",
+   "b"
+  ],
+  "velocities": [
+   "list",
+   "u",
+   "v"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "real"
+  },
+  "b": {
+   "domain": "real"
+  },
+  "u": {
+   "domain": "real"
+  },
+  "v": {
+   "domain": "real"
+  },
+  "m": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "M": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "l": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "L": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "g": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "accelerations",
+     "of": [
+      "add",
+      [
+       "multiply",
+       [
+        "divide",
+        [
+         "add",
+         "m",
+         "M"
+        ],
+        2
+       ],
+       [
+        "power",
+        "l",
+        2
+       ],
+       [
+        "power",
+        "u",
+        2
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "divide",
+        "M",
+        2
+       ],
+       [
+        "power",
+        "L",
+        2
+       ],
+       [
+        "power",
+        "v",
+        2
+       ]
+      ],
+      [
+       "multiply",
+       "M",
+       "l",
+       "L",
+       "u",
+       "v",
+       [
+        "cos",
+        [
+         "subtract",
+         "a",
+         "b"
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "add",
+        "m",
+        "M"
+       ],
+       "g",
+       "l",
+       [
+        "cos",
+        "a"
+       ]
+      ],
+      [
+       "multiply",
+       "M",
+       "g",
+       "L",
+       [
+        "cos",
+        "b"
+       ]
+      ]
+     ],
+     "positions": [
+      "list",
+      "a",
+      "b"
+     ],
+     "velocities": [
+      "list",
+      "u",
+      "v"
+     ]
+    }
+   ],
+   "text": [
+    "s1: accelerations of a, b (velocities u, v) for the Lagrangian (m + M)/2*l^2*u^2 + M/2*L^2*v^2 + M*l*L*u*v*cos(a - b) + (m + M)*g*l*cos(a) + M*g*L*cos(b)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "accelerations"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/37891551",
+  "license": "CC BY-SA 3.0",
+  "sha256": "15245f6b90f4627761136cfff229370a24c7add024bf22235285bf669885b2fd"
+ },
+ "converted": "by hand"
+}
