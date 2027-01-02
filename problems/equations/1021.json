@@ -87,8 +87,8 @@
   ]
  },
  "reference": {
-  "kind": "derived",
-  "how": "Worked out by hand."
+  "kind": "Mathematica",
+  "how": "Worked out by hand; Mathematica 15.0.0 gives the same."
  },
  "notes": "x^x falls and rises with the value 1 at 0 and at 1, so 2 is reached once.",
  "source": {

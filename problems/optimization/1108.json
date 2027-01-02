@@ -231,7 +231,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "Worked out by hand."
+  "how": "Worked out by hand: 1/(sin^2 b cos^2 b) is at least 4, and sec^2 a + 4 csc^2 a is at least 9 by the inequality of Cauchy and Schwarz."
  },
  "notes": "The product sin(b)^2 cos(b)^2 is at most 1/4, and 1/cos^2 + 4/sin^2 is at least (1 + 2)^2.",
  "source": {

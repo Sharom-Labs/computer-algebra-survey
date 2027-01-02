@@ -210,8 +210,8 @@
   "short_form": true
  },
  "reference": {
-  "kind": "derived",
-  "how": "Worked out by hand."
+  "kind": "Mathematica",
+  "how": "Worked out by hand; Mathematica 15.0.0 gives the same."
  },
  "notes": "3 + sqrt(3) i is 2 sqrt(3) exp(i pi/6), so the two terms are conjugates of absolute value sqrt(3)/6.",
  "source": {

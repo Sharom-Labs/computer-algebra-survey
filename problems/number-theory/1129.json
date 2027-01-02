@@ -157,8 +157,8 @@
   ]
  },
  "reference": {
-  "kind": "derived",
-  "how": "Worked out by hand."
+  "kind": "Mathematica",
+  "how": "Worked out by hand; Mathematica 15.0.0 gives the same."
  },
  "notes": "All solutions are known by a theorem (Ljunggren); the list was also compared with a search up to 2000.",
  "source": {

@@ -6,6 +6,7 @@ Every system is judged by the same rules. "Not offered" never gets here: an adap
 import math
 import re
 import sys
+from fractions import Fraction
 
 import mpmath as mp
 
@@ -28,6 +29,16 @@ def unit(want, n):
     return mp.mpf(10) ** (int(mp.floor(mp.log10(abs(want)))) + 1 - n)
 
 
+def sharpness(low, high):
+    """How many digits the two bounds have in common: to compare them with a value, it must be known to more."""
+    size, width = max(abs(low), abs(high)), high - low
+    if not size:
+        return 0
+    if width <= 0:  # one exact number
+        return len(str(size.numerator)) + len(str(size.denominator))
+    return max(0, len(str(int(size / width))))
+
+
 def given_digits(text):
     """How many digits a printed number claims."""
     return max(1, len(re.sub(r"[eE*`].*$|[^0-9]", "", text).lstrip("0")))
@@ -38,13 +49,13 @@ def _digits(problem, check, goal, answer, points):
     missing = []
     for r in answer["results"]:
         n = r["asked"]
-        with mp.workdps(max(n, 15) + 150):
+        with mp.workdps(max(n, 15) + 40 if "low" not in r else max(n, 15, sharpness(Fraction(r["low"]), Fraction(r["high"]))) + 40):
             want = real(value(parse(check["value"]) if isinstance(check["value"], str) else check["value"], {}))
             if "why" in r:
                 missing.append(f"{n} digits: {r['why'][:100]}")
                 continue
             if "low" in r:  # guaranteed bounds
-                low, high = mp.mpf(r["low"]), mp.mpf(r["high"])
+                low, high = (mp.mpf(x.numerator) / x.denominator for x in (Fraction(r["low"]), Fraction(r["high"])))
                 if not low <= want <= high:
                     return found("no", correct_why=f"the bounds for {n} digits don't contain the value")
                 if high - low > (2 * unit(want, n) if want else mp.mpf(10) ** -n):

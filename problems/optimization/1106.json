@@ -155,8 +155,8 @@
   "value": "1"
  },
  "reference": {
-  "kind": "derived",
-  "how": "Worked out by hand."
+  "kind": "Mathematica",
+  "how": "Worked out by hand; Mathematica 15.0.0 gives the same."
  },
  "notes": "One of the two places is an end of the interval.",
  "source": {

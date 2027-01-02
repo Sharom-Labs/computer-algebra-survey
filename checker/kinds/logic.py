@@ -6,7 +6,7 @@ condition    true at the same points as `value`; `points`: further ones to try
 """
 import itertools
 
-from check import found, point_text, samples, tree
+from check import found, outside, point_text, samples, tree
 from evaluate import Undefined, Unknown, symbols, value
 from expressions import show
 
@@ -63,7 +63,8 @@ def _assignments(problem, check, goal, answer, points):
 
 
 def _condition(problem, check, goal, answer, points):
-    """A condition on letters that is true at exactly the same points as `value`: 400 random ones and those in `points`."""
+    """A condition on letters that is true at exactly the same points as `value`: 400 random ones, those in `points`,
+    and points of the answer's own solutions, because random points never lie on a line or a curve."""
     want = tree(check["value"])
     if answer["kind"] == "solutions":
         cases = answer["cases"]
@@ -87,8 +88,19 @@ def _condition(problem, check, goal, answer, points):
             return bool(value(e, p))
         except Undefined:
             return False
+    drawn = samples({"assume": problem.get("assume", [])}, declared, 400, check.get("range"))
+    for c in answer.get("cases", []):
+        for row, p in itertools.product(c.get("solutions", []), drawn[:20]):
+            try:
+                if c.get("condition") is not None and not value(c["condition"], p):
+                    continue
+                q = {**p, **{u: value(x, p) for u, x in row.items() if u in names}}
+            except (Undefined, KeyError):
+                continue
+            if not any(outside(q[u], declared[u]) for u in names if u in row) and not holds_at(want, q):
+                return found("no", "not known", correct_why=f"{point_text(q, names)} doesn't belong to it")
     missing, hits = "", 0
-    for p in [*some, *samples({"assume": problem.get("assume", [])}, declared, 400, check.get("range"))]:
+    for p in [*some, *drawn]:
         a, b = holds_at(got, p), holds_at(want, p)
         hits += b
         if a and not b:

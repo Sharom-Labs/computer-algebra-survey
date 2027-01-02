@@ -4,6 +4,8 @@ They judge the answers only. Time, and how many cores were busy, are facts besid
 """
 import sys
 
+import mpmath as mp
+
 from check import _findings, found
 from evaluate import Unknown
 from expressions import show
@@ -67,6 +69,17 @@ def _parallel(problem, check, goal, answer, points):
     return found("yes", "some missing" if missing else "every result", complete_why=missing)
 
 
+def same_digits(got, want):
+    """Whole numbers exactly; others to two units of the last digit that is known."""
+    if "." not in want:
+        return got == want
+    with mp.workdps(len(want) + 20):
+        try:
+            return abs(mp.mpf(got) - mp.mpf(want)) <= 2 * mp.mpf(10) ** -len(want.split(".")[1])
+        except ValueError:
+            return False
+
+
 def _sizes(problem, check, goal, answer, points):
     """answer: {"kind": "sizes", "results": [{"size": 10000, "answer": "50005000"} or {"size": 1000000, "ended": "clean error" | "crash" | "memory" | "time", "why": "..."}]}"""
     done, broken = [], []
@@ -74,7 +87,7 @@ def _sizes(problem, check, goal, answer, points):
         want = check["expected"][str(r["size"])]
         if "answer" not in r:
             broken.append(f"{r['size']:,}: {r['ended']}{' (' + r['why'][:80] + ')' if r.get('why') else ''}")
-        elif r["answer"] != want:
+        elif not same_digits(r["answer"], want):
             return found("no", correct_why=f"size {r['size']:,}: {r['answer'][:40]} instead of {want[:40]}")
         else:
             done.append(r["size"])

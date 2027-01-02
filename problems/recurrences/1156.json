@@ -154,8 +154,8 @@
   "from": 0
  },
  "reference": {
-  "kind": "direct",
-  "how": "The checker puts the formula into the recurrence and the start values."
+  "kind": "derived",
+  "how": "Worked out by hand, and put into the recurrence. Mathematica 15.0.0 leaves it as it is, with a message about boundary conditions."
  },
  "notes": "",
  "source": {

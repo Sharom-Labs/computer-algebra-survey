@@ -167,7 +167,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "Worked out by hand."
+  "how": "At x = y = 1 the left side is -1/100."
  },
  "notes": "",
  "source": {

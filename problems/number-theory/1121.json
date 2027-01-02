@@ -64,8 +64,8 @@
   "value": "143"
  },
  "reference": {
-  "kind": "derived",
-  "how": "Worked out by hand."
+  "kind": "Mathematica",
+  "how": "Worked out by hand; Mathematica 15.0.0 gives the same."
  },
  "notes": "7 times the number is 7^10000, which is 1 modulo 1000, and 7 * 143 = 1001.",
  "source": {

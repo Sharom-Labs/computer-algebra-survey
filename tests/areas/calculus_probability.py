@@ -39,7 +39,7 @@ KERNEL = [  # full form of the kernel, and what it has to become
     ([[["Derivative", 1, 0], "f00"], "v00", 3], ["partial", "f", ["list", 1, 0], "x", 3]), (["Sinc", "v00"], "piecewise([1, x = 0], [sin(x)/x, true])"), (["Zeta", 2, "v00"], ["hurwitz_zeta", 2, "x"]),
     (["LaguerreL", 2, 3, "v00"], ["laguerre_l", 2, "x", 3]), (["Beta", "v00", 2, 3], ["opaque", "Beta", "x", 2, 3]),
 ]
-VERIN = [("∂₂∂₁f(x, 3)", ["partial", "f", ["list", 1, 1], "x", 3]), ("polylog(x, 2)", ["polylog", 2, "x"]), ("gamma_upper(x, 3)", ["gamma_upper", 3, "x"]), ("zeta_function(2, x)", ["hurwitz_zeta", 2, "x"]),
+VERIN = [("zeta_function′(0)", ["opaque", "derivative_of", "zeta_function", 1, 0]), ("∂₂∂₁f(x, 3)", ["partial", "f", ["list", 1, 1], "x", 3]), ("polylog(x, 2)", ["polylog", 2, "x"]), ("gamma_upper(x, 3)", ["gamma_upper", 3, "x"]), ("zeta_function(2, x)", ["hurwitz_zeta", 2, "x"]),
          ("∂₂legendre(x, 3)", ["opaque", "partial_derivative", "legendre", ["list", 0, 1], "x", 3])]
 SAMPLES = {  # arguments for tests/mathematica_conversion.py
     "airy_ai": [["1/3"]], "airy_bi": [["1/3"]], "airy_ai_prime": [["1/3"]], "airy_bi_prime": [["1/3"]], "legendre_p": [[3, "1/3"]], "hermite_h": [[3, "1/3"]], "laguerre_l": [[3, "1/3"], [3, "1/3", 2]],

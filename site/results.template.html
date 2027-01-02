@@ -127,6 +127,7 @@ function problem(p) {
   fact('Topic', [D.sections.topics[p.topic].title, ...(p.secondary_topics || []).map(t => D.sections.topics[t].title)].join('; '));
   fact('Labels', [p.subtopic, ...p.difficulties].filter(Boolean).join('; '));
   fact('Right answer', {direct: 'Checked with the problem itself. ', Mathematica: plain(p).answers.mathematica ? 'Mathematica\'s answer; no other system differs. ' : 'To be compared with Mathematica. ', 'to be run': 'To be compared with Mathematica. ', derived: ''}[p.reference.kind] + p.reference.how);
+  if (p.notes) fact('Notes', p.notes);
   fact('Origin', D.sections.origins[p.origin].title + (p.origin_kind ? ', ' + p.origin_kind : ''));
   fact('Source', p.url ? el('a', {href: p.url, rel: 'noopener'}, p.site) : p.site, (p.for ? `, written for ${p.for}` : '') + (!p.url ? '' : p.license ? `; license of the original: ${p.license}` : '; the original states no license'));
   box.append(facts);
@@ -134,7 +135,7 @@ function problem(p) {
     const body = el('tbody');
     for (const s of D.systems) {
       const a = w.answers[s.system];
-      if (a) body.append(el('tr', {}, el('th', {scope: 'row'}, s.name), el('td', {class: group(a)}, a.summary), el('td', {}, el('code', {}, a.answer), a.call ? el('div', {class: 'small soft'}, a.also && a.summary === 'right' ? 'Right in another documented way, not in the first: ' : 'Asked: ', el('code', {}, a.call)) : null, ...(a.also || []).map(o => el('div', {class: 'small soft'}, `${a.summary === 'right' ? 'Asked first' : 'Also asked'}, ${o.summary}: `, el('code', {}, o.call), ' gave ', el('code', {}, o.answer))), all(a))));
+      if (a) body.append(el('tr', {}, el('th', {scope: 'row'}, s.name), el('td', {class: group(a)}, a.summary), el('td', {}, el('code', {}, a.answer), a.call ? el('div', {class: 'small soft'}, a.also && a.summary === 'right' ? 'Right in another documented way, not in the first: ' : 'Asked: ', el('code', {}, a.call)) : null, a.confirmed ? el('div', {class: 'small soft'}, 'Repeated by hand: ', el('code', {}, a.confirmed.call), ' ' + a.confirmed.numbers) : null, ...(a.also || []).map(o => el('div', {class: 'small soft'}, `${a.summary === 'right' ? 'Asked first' : 'Also asked'}, ${o.summary}: `, el('code', {}, o.call), ' gave ', el('code', {}, o.answer))), all(a))));
       else body.append(el('tr', {}, el('th', {scope: 'row'}, s.name), el('td', {class: 'soft'}, 'not run yet'), el('td')));
     }
     box.append(el('div', {class: 'small soft'}, p.approach ? (w.name === 'author' ? "The author's way: " : 'The better way: ') : w.name === 'documented' ? 'A second way, as in the documentation of a system: ' : 'Run as: ', el('code', {}, w.text.join('; '))), el('div', {class: 'scroll'}, el('table', {}, body)));

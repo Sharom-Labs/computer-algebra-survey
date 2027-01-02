@@ -1,6 +1,7 @@
 """Special functions, derivatives of unknown functions, products, and expansions. Verin has no transforms, residues, contour integrals,
 extreme values, variational calculus, or probability, so those operations are not offered."""
 import verin as V
+from area_files import NotOffered
 from expressions import walk
 from verin import special
 
@@ -105,7 +106,7 @@ def _product(system, step, results):
 
 def _differentiate(system, step, results):
     if isinstance(step.get("order"), (str, list)):
-        raise NotImplementedError("a derivative whose order is a letter")
+        raise NotOffered("a derivative whose order is a letter", "the docstring of derivative: how many times, at least 0; a letter is refused")
     return _usual(system, step, results)
 
 
@@ -134,5 +135,18 @@ def _expansion(system, step, results):
     return x, answer
 
 
-OPERATIONS = {**{op: _usual for op in ("integrate", "limit", "sum", "compute", "simplify")}, "differentiate": _differentiate, "series": _series, "series_several": _series_several,
+def _lacks(what, where="no such name in the package at this commit"):
+    def operation(system, step, results):
+        raise NotOffered(what, where)
+    return operation
+
+
+LACKS = {
+    "residue": "residues", "contour_integral": "contour integrals", "minimum": "extreme values", "maximum": "extreme values", "infimum": "extreme values", "euler_lagrange": "variational calculus",
+    "converges": "the convergence of a series", **{op: "integral transforms" for op in ("laplace_transform", "inverse_laplace_transform", "fourier_transform", "mellin_transform")},
+    "z_transform": "Z-transforms", "inverse_z_transform": "Z-transforms",
+    **{op: "probability" for op in ("probability", "expectation", "variance", "covariance", "density", "mass", "distribution_function", "quantile")},
+}
+
+OPERATIONS = {**{op: _lacks(what) for op, what in LACKS.items()}, "limit_several": _lacks("a limit in several variables", "the docstring of limit: one variable"), **{op: _usual for op in ("integrate", "limit", "sum", "compute", "simplify")}, "differentiate": _differentiate, "series": _series, "series_several": _series_several,
               "product": _product, "asymptotic_expansion": _expansion}

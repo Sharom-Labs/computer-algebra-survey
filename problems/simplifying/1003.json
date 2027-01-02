@@ -154,7 +154,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "Worked out by hand."
+  "how": "Worked out by hand: log(1 + 1/x) is log(1 + x) - log(x), so the exponent is log(1 + x) + log(x)."
  },
  "notes": "The quotient is log(1 + x) + log(x), because log(1 + 1/x) is the difference of these logarithms.",
  "source": {

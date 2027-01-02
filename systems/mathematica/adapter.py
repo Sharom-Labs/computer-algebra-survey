@@ -64,6 +64,7 @@ survey$used = "";
 survey$solve[all_, unknowns_, domain___] := Module[{first, second, lost = False},
   survey$used = "";
   Check[first = Solve[all, unknowns, domain], lost = True, {Solve::ifun, Solve::nsmet, Solve::inex}];
+  If[first === {{}}, survey$used = "Reduce"; Return[Reduce[all, unknowns, domain]]];  (* Solve's sign for a solution set with an interior *)
   If[Head[first] === List && ! lost, first,
     second = Solve[all, unknowns, domain, Method -> Reduce];
     If[Head[second] === List, survey$used = ", Method -> Reduce"; second, first]]];
@@ -143,7 +144,7 @@ class Job:
 
     def call_of(self, name, used=""):
         """What was asked, for the reader."""
-        call = re.sub(r"survey\$solve\[(.*)\]$", lambda m: f"Solve[{m[1]}{used}]", self.asked[name], flags=re.S)
+        call = re.sub(r"survey\$solve\[(.*)\]$", lambda m: f"Reduce[{m[1]}]" if used == "Reduce" else f"Solve[{m[1]}{used}]", self.asked[name], flags=re.S)
         if "survey$" in call:
             return None
         facts = [] if self.style != "usual" or call.startswith("DSolve") else [*self.facts.values(), *self.assume]
@@ -215,12 +216,12 @@ class Job:
 
     def answer(self, s, out):
         tree, op, r = out["tree"], s["operation"], self.reader.read
-        shown = self.readable(out["text"])[:2000]
+        shown = self.readable(re.sub(r"^survey\$unchanged\[(.*)\]$", r"\1", out["text"], flags=re.S))[:2000]
         kind = tree[0] if isinstance(tree, list) else None
         if given := area_files.first(STEPS["ANSWERS"].get(op, []), self, s, out):
             return {"shown": shown, **given}
         unsolved = {"kind": "none", "why": f"unsolved: {shown[:200]}", "shown": shown}
-        if op == "solve" and inequality(s):
+        if op == "solve" and (inequality(s) or kind in ("Inequality", "And", "Or", "Less", "LessEqual", "Greater", "GreaterEqual")):
             return unsolved if kind == "Reduce" else {"kind": "solutions", "cases": [{"region": r(tree), "solutions": [], "complete": True}], "shown": shown}
         if op in ("solve", "solve_numerically"):
             if kind != "List":

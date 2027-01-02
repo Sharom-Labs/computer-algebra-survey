@@ -223,7 +223,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "Worked out by hand."
+  "how": "Worked out by hand: b^2 - 4 (3 b - 1)/9 is (b - 2/3)^2, so the first logarithm is at least 2 log(b)/log(a), and then the inequality of the means applies."
  },
  "notes": "4(3b - 1)/9 is at most b^2, so with u = log_a(b) - 1 the value is at least 2u + 8/u^2 + 1, which is 7 at u = 2.",
  "source": {
