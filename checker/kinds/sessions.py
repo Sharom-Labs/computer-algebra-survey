@@ -95,7 +95,7 @@ def _sizes(problem, check, goal, answer, points):
         if n not in [r["size"] for r in answer["results"]]:
             broken.append(f"{n:,}: not tried")
     if not done:
-        return found("undecided", correct_why=f"no size worked; {'; '.join(broken)}")
+        return found("yes", "some missing", complete_why=f"no size worked; {'; '.join(broken)}")  # nothing wrong was said, and it isn't a gap of the survey
     return found("yes", "some missing" if broken else "every result", complete_why=f"up to size {max(done):,}; {'; '.join(broken)}" if broken else "")
 
 

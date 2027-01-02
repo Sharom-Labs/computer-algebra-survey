@@ -4,5 +4,6 @@
   "url": "https://github.com/Sharom-Labs/Bela",
   "build": "release",
   "install": "requirements.txt",
-  "made_by_us": true
+  "made_by_us": true,
+  "styles": ["poles"]
 }

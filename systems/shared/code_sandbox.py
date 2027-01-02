@@ -48,7 +48,7 @@ def program(language, code, form, names, points, prelude=""):
         return f"program main\n  use, intrinsic :: ieee_arithmetic\n  implicit none\n" + "".join(f"  real(8), parameter :: {k} = {v}d0\n" for k, v in constants.items()) + prelude + \
             "".join(f"  print '(ES26.17E3)', {f}({c})\n  flush(6)\n" for c in calls) + f"contains\n{function}end program\n"
     if language == "Rust":
-        function = code if form == "function" else f"fn f({', '.join(n + ': f64' for n in names)}) -> f64 {{\n" + (f"    {code}\n" if form == "expression" else f"    let result: f64;\n{code}\n    result\n") + "}\n"
+        function = code if form == "function" else f"fn f({', '.join(n + ': f64' for n in names)}) -> f64 {{\n" + (f"    let value = {code};\n    value as f64\n" if form == "expression" else f"    let result: f64;\n{code}\n    result\n") + "}\n"
         return f"#![allow(warnings)]\nuse std::f64::consts::*;\nuse std::f64::{{NAN, INFINITY}};\n{prelude}{function}fn main() {{\n" + "".join(f'    println!("{{:e}}", f({c}));\n' for c in calls) + "}\n"
     function = code if form == "function" else f"function f({', '.join(names)}) {{\n" + (f"  return {code};\n" if form == "expression" else f"  let result;\n{code}\n  return result;\n") + "}\n"
     return f"{prelude}{function}" + "".join(f"console.log(Number(f({c})).toPrecision(17));\n" for c in calls)

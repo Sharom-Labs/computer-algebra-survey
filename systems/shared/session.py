@@ -264,6 +264,8 @@ def grow(system, step, seconds):
         left -= after.ru_utime + after.ru_stime - before.ru_utime - before.ru_stime
         if line and "none" in line:
             return {"kind": "none", "why": line["none"]}
+        if not line and not ended and child.returncode > 0:  # Python ended by an error outside the calculation: ours
+            return {"kind": "none", "why": f"not supported yet: our own session ended with exit {child.returncode}"}
         if line and "answer" in line:
             out.append({"size": n, "answer": line["answer"]})
             continue

@@ -107,6 +107,17 @@ def operations():
 
 # ---------------------------------------------------------------- running
 
+STARTED = []  # our process groups
+
+
+def end_all(*_):
+    """Stopped from outside: take along what we started, which would hold a license and a processor otherwise."""
+    for child in STARTED:
+        if child.poll() is None:
+            os.killpg(child.pid, signal.SIGKILL)
+    sys.exit("stopped")
+
+
 def run_job(system, python, args, home, job):
     path = [ROOT / "checker", ROOT / "systems/shared", *([Path(args.library).resolve()] if args.library else [])]
     env = {"PATH": "/usr/bin:/bin", "HOME": home, "RAYON_NUM_THREADS": "1", "PYTHONHASHSEED": "0", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONIOENCODING": "utf-8", "PYTHONPATH": ":".join(map(str, path)),
@@ -116,6 +127,7 @@ def run_job(system, python, args, home, job):
     output, errors = tempfile.TemporaryFile("w+", encoding="utf-8", errors="replace"), tempfile.TemporaryFile("w+", encoding="utf-8", errors="replace")
     child = subprocess.Popen(["nice", "-n", "10", python, str(ROOT / "systems" / system / "adapter.py")], stdin=subprocess.PIPE, stdout=output,
                              stderr=errors, text=True, env=env, cwd=home, start_new_session=True)
+    STARTED[:] = [c for c in STARTED if c.poll() is None] + [child]
     try:
         child.stdin.write(json.dumps(job))
         child.stdin.close()
@@ -159,6 +171,7 @@ class Series:
         self.end()
         env = {"PATH": "/usr/bin:/bin", "HOME": self.home, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONIOENCODING": "utf-8", "PYTHONPATH": f"{ROOT / 'checker'}:{ROOT / 'systems/shared'}", **({"SURVEY_PROGRAM": self.args.program} if self.args.program else {})}
         self.child = subprocess.Popen(["nice", "-n", "10", sys.executable, str(ROOT / "systems" / self.system / "adapter.py"), "series"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, env=env, start_new_session=True)
+        STARTED[:] = [c for c in STARTED if c.poll() is None] + [self.child]
         self.left = self.size
         self.read(1800, None)  # ready
 
@@ -252,6 +265,8 @@ def line(problem, way, row):
 
 def run(args):
     from report import report
+    for s in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+        signal.signal(s, end_all)
     info = system_info(args.system)
     if SURVEY["status"] == "frozen" and edition_hash() != SURVEY["hash"]:
         sys.exit("The edition is frozen, but its files have changed. Results would not belong to it.")

@@ -16,11 +16,16 @@ import warnings
 from area_files import why_none
 from processes import megabytes
 
+STYLES = {"poles": "plot"}  # other documented ways to ask (survey.py's other_styles), and the operation that knows them
 
 def run(system, job, out, progress):
     """Runs the steps of one job; `out` always holds what is known so far."""
-    problem, way = job["problem"], job["way"]
+    problem, way, style = job["problem"], job["way"], job.get("style")
+    if style and STYLES[style] not in {step["operation"] for step in way["steps"]}:
+        out.pop("at_step", None)
+        return  # nothing else to ask in this style
     engine = system({**problem["symbols"], **way.get("symbols", {})}, problem.get("functions", []), problem.get("assume", []), {**problem.get("options", {}), **way.get("options", {})})
+    engine.style = style
     results = {}
     for step in way["steps"]:
         out["at_step"] = step["name"]
@@ -42,7 +47,7 @@ def run(system, job, out, progress):
         out["steps"].append({"name": step["name"], **answer})
         if answer["kind"] == "none":
             break
-    del out["at_step"]
+    out.pop("at_step", None)
 
 
 def main(system):
