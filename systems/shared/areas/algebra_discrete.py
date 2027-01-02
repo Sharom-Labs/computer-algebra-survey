@@ -62,6 +62,18 @@ def solve(system, step, results):
         return region, {"kind": "solutions", "cases": [{"region": system.read(region.as_relational(unknowns[0])), "solutions": [], "complete": True}]}
     if len(unknowns) > 1 and len(equations) == 1 and isinstance(equations[0], S.Eq) and all(u.is_integer for u in unknowns) and equations[0].free_symbols <= set(unknowns):
         return whole(system, equations[0], unknowns)
+    if len(unknowns) == len(equations) == 1 and unknowns[0].is_real and isinstance(equations[0], S.Eq):
+        return intervals(system, equations[0], unknowns[0])
+    return None
+
+
+def intervals(system, equation, x):
+    """`solve` says itself when the solutions fill an interval, which it can't represent. `solveset` can."""
+    try:
+        S.solve(equation, x, dict=True)
+    except NotImplementedError as error:
+        if "interval" in str(error) and not (found := S.solveset(equation, x, S.Reals)).has(S.ConditionSet):
+            return found, {"kind": "solutions", "cases": [{"region": system.read(found.as_relational(x)), "solutions": [], "complete": True}]}
     return None
 
 

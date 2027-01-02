@@ -23,7 +23,7 @@ def no_gcd(*a):
 
 HEADS = {"totient": whole("euler_totient", number_theory.euler_totient), "is_prime": whole("is_prime", number_theory.is_prime), "next_prime": whole("next_prime", number_theory.next_prime),
          "gcd": no_gcd}
-READ = {"element_of": lambda a: ["eq", ["im", a[0]], 0] if a[1] in (["opaque", "set", "ℝ"], ["opaque", "set", ["opaque", "set", "ℝ"]]) else ["opaque", "element_of", *a]}
+READ = {"element_of": lambda a: ["eq", ["im", a[0]], 0] if a[1][-1] in ("ℝ", str(["opaque", "set", "ℝ"])) else ["opaque", "element_of", *a]}
 
 
 
