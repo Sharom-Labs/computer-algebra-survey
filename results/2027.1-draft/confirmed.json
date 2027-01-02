@@ -132,15 +132,15 @@
   },
   "4042 c": {
    "call": "ccode(51*(sqrt(1 + Rational(408, 103)*x**3 + 4*x**6/10609) - 1)/x**3)",
-   "numbers": "At x = 1e-4 the formula as written gives 101.01253 with 16 digits. With 60 digits it is 101.00971."
+   "numbers": "Compiled and run at x = 1e-4, the code gives 101.01253. With 60 digits it is 101.00971."
   },
   "4042 fortran": {
    "call": "fcode(51*(sqrt(1 + Rational(408, 103)*x**3 + 4*x**6/10609) - 1)/x**3)",
-   "numbers": "At x = 1e-4 the formula as written gives 101.01253 with 16 digits. With 60 digits it is 101.00971."
+   "numbers": "Compiled and run at x = 1e-4, the code gives 101.01076. With 60 digits it is 101.00971."
   },
   "4042 javascript": {
    "call": "jscode(51*(sqrt(1 + Rational(408, 103)*x**3 + 4*x**6/10609) - 1)/x**3)",
-   "numbers": "At x = 1e-4 the formula as written gives 101.01253 with 16 digits. With 60 digits it is 101.00971."
+   "numbers": "Run at x = 1e-4, the code gives 101.01076. With 60 digits it is 101.00971."
   },
   "4042 rust": {
    "call": "rust_code(51*(sqrt(1 + Rational(408, 103)*x**3 + 4*x**6/10609) - 1)/x**3)",
