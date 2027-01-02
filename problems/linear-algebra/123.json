@@ -1,0 +1,102 @@
+{
+ "id": 123,
+ "name": "sage-determinant-bae0fe",
+ "title": "Determinant of a 3 by 3 matrix",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "The determinant.",
+ "text": "determinant matrix([3, 0, -2], [1, -1, 3], [0, -1, 1])",
+ "problem": {
+  "operation": "determinant",
+  "of": [
+   "matrix",
+   [
+    "list",
+    3,
+    0,
+    -2
+   ],
+   [
+    "list",
+    1,
+    -1,
+    3
+   ],
+   [
+    "list",
+    0,
+    -1,
+    1
+   ]
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "determinant",
+     "of": [
+      "matrix",
+      [
+       "list",
+       3,
+       0,
+       -2
+      ],
+      [
+       "list",
+       1,
+       -1,
+       3
+      ],
+      [
+       "list",
+       0,
+       -1,
+       1
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: determinant matrix([3, 0, -2], [1, -1, 3], [0, -1, 1])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "GitHub",
+  "url": "https://github.com/StevenClontz/exploring-math-technology/blob/2b8705294499f930b30d4643c3579ad3240cc924/source/files/properties-determinants-3d.sage",
+  "license": "MIT",
+  "sha256": "41eb22fb01e9779ef7adf0e27b9e85b3953a2efee6ae42574ecbfaac496f1965"
+ },
+ "converted": "by program"
+}

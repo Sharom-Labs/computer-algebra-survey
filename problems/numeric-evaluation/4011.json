@@ -1,0 +1,186 @@
+{
+ "id": 4011,
+ "name": "product-of-differences-at-one",
+ "title": "A rational function at a whole number, with many precisions",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "one number",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "1/((x-9)(x-8)(x-7)(x-4)^2(x-3)^3(x-2)) at x = 1. For some precisions the author got 0.",
+ "text": "at(1/((x - 9)*(x - 8)*(x - 7)*(x - 4)^2*(x - 3)^3*(x - 2)), x, 1) to 5, 10, 15, 16, 20, 30, 50 digits",
+ "problem": {
+  "operation": "evaluate",
+  "of": [
+   "at",
+   [
+    "divide",
+    1,
+    [
+     "multiply",
+     [
+      "subtract",
+      "x",
+      9
+     ],
+     [
+      "subtract",
+      "x",
+      8
+     ],
+     [
+      "subtract",
+      "x",
+      7
+     ],
+     [
+      "power",
+      [
+       "subtract",
+       "x",
+       4
+      ],
+      2
+     ],
+     [
+      "power",
+      [
+       "subtract",
+       "x",
+       3
+      ],
+      3
+     ],
+     [
+      "subtract",
+      "x",
+      2
+     ]
+    ]
+   ],
+   "x",
+   1
+  ],
+  "digits": [
+   5,
+   10,
+   15,
+   16,
+   20,
+   30,
+   50
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "evaluate",
+     "of": [
+      "at",
+      [
+       "divide",
+       1,
+       [
+        "multiply",
+        [
+         "subtract",
+         "x",
+         9
+        ],
+        [
+         "subtract",
+         "x",
+         8
+        ],
+        [
+         "subtract",
+         "x",
+         7
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          "x",
+          4
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          "x",
+          3
+         ],
+         3
+        ],
+        [
+         "subtract",
+         "x",
+         2
+        ]
+       ]
+      ],
+      "x",
+      1
+     ],
+     "digits": [
+      5,
+      10,
+      15,
+      16,
+      20,
+      30,
+      50
+     ]
+    }
+   ],
+   "text": [
+    "s1: at(1/((x - 9)*(x - 8)*(x - 7)*(x - 4)^2*(x - 3)^3*(x - 2)), x, 1) to 5, 10, 15, 16, 20, 30, 50 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": "-1/24192"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand: -1/24192."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/65556360",
+  "license": "CC BY-SA 4.0",
+  "sha256": "f9f33117d245d95363ea4db02c53894310331db554a6643c024867bde9eabdcf"
+ },
+ "converted": "by hand"
+}

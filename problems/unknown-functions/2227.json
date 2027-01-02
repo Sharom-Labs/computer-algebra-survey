@@ -1,0 +1,254 @@
+{
+ "id": 2227,
+ "name": "two-masses-and-a-spring",
+ "title": "Equations of motion of two masses with a spring",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "equations of motion",
+ "difficulties": [],
+ "asked_by": "physicist",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The equations of motion from the Lagrangian.",
+ "text": "Euler-Lagrange equations of the integral of m1*derivative(x(t), t, 1)^2/2 + m2*derivative(y(t), t, 1)^2/2 - k*(y(t) - x(t) - L)^2/2 by t",
+ "problem": {
+  "operation": "euler_lagrange",
+  "of": [
+   "subtract",
+   [
+    "add",
+    [
+     "divide",
+     [
+      "multiply",
+      "m1",
+      [
+       "power",
+       [
+        "derivative",
+        [
+         "call",
+         "x",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       2
+      ]
+     ],
+     2
+    ],
+    [
+     "divide",
+     [
+      "multiply",
+      "m2",
+      [
+       "power",
+       [
+        "derivative",
+        [
+         "call",
+         "y",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       2
+      ]
+     ],
+     2
+    ]
+   ],
+   [
+    "divide",
+    [
+     "multiply",
+     "k",
+     [
+      "power",
+      [
+       "subtract",
+       [
+        "subtract",
+        [
+         "call",
+         "y",
+         "t"
+        ],
+        [
+         "call",
+         "x",
+         "t"
+        ]
+       ],
+       "L"
+      ],
+      2
+     ]
+    ],
+    2
+   ]
+  ],
+  "functions": [
+   "x",
+   "y"
+  ],
+  "variable": "t"
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  },
+  "m1": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "m2": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "k": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "L": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [
+  "x",
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "euler_lagrange",
+     "of": [
+      "subtract",
+      [
+       "add",
+       [
+        "divide",
+        [
+         "multiply",
+         "m1",
+         [
+          "power",
+          [
+           "derivative",
+           [
+            "call",
+            "x",
+            "t"
+           ],
+           "t",
+           1
+          ],
+          2
+         ]
+        ],
+        2
+       ],
+       [
+        "divide",
+        [
+         "multiply",
+         "m2",
+         [
+          "power",
+          [
+           "derivative",
+           [
+            "call",
+            "y",
+            "t"
+           ],
+           "t",
+           1
+          ],
+          2
+         ]
+        ],
+        2
+       ]
+      ],
+      [
+       "divide",
+       [
+        "multiply",
+        "k",
+        [
+         "power",
+         [
+          "subtract",
+          [
+           "subtract",
+           [
+            "call",
+            "y",
+            "t"
+           ],
+           [
+            "call",
+            "x",
+            "t"
+           ]
+          ],
+          "L"
+         ],
+         2
+        ]
+       ],
+       2
+      ]
+     ],
+     "functions": [
+      "x",
+      "y"
+     ],
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: Euler-Lagrange equations of the integral of m1*derivative(x(t), t, 1)^2/2 + m2*derivative(y(t), t, 1)^2/2 - k*(y(t) - x(t) - L)^2/2 by t"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "same_equations",
+  "value": "[m1*partial(x, [2], t) = k*(y(t) - x(t) - L), m2*partial(y, [2], t) = -k*(y(t) - x(t) - L)]",
+  "order": 2
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/43346",
+  "license": "CC BY-SA 3.0",
+  "sha256": "5a176bb0a4af150e943986bc9039ee9bc2e7b5b96815a638c9908e54a2c496d0"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,306 @@
+{
+ "id": 188,
+ "name": "maxima-expand-7b0815",
+ "title": "Expand an expression without functions",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The expression multiplied out.",
+ "text": "expand a1 + (1 + ga)*(w^2*(d0 + v0 + (1/2 - gb)*a0 + gb*a1) + 2*gz*w*(d0 + v0 + (1/2 - gb)*a0 + gb*a1 - d0)) - ga*(w^2*d0 + 2*gz*w*(d0 - g0))",
+ "problem": {
+  "operation": "expand",
+  "of": [
+   "subtract",
+   [
+    "add",
+    "a1",
+    [
+     "multiply",
+     [
+      "add",
+      1,
+      "ga"
+     ],
+     [
+      "add",
+      [
+       "multiply",
+       [
+        "power",
+        "w",
+        2
+       ],
+       [
+        "add",
+        "d0",
+        "v0",
+        [
+         "multiply",
+         [
+          "subtract",
+          [
+           "divide",
+           1,
+           2
+          ],
+          "gb"
+         ],
+         "a0"
+        ],
+        [
+         "multiply",
+         "gb",
+         "a1"
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       2,
+       "gz",
+       "w",
+       [
+        "subtract",
+        [
+         "add",
+         "d0",
+         "v0",
+         [
+          "multiply",
+          [
+           "subtract",
+           [
+            "divide",
+            1,
+            2
+           ],
+           "gb"
+          ],
+          "a0"
+         ],
+         [
+          "multiply",
+          "gb",
+          "a1"
+         ]
+        ],
+        "d0"
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    "ga",
+    [
+     "add",
+     [
+      "multiply",
+      [
+       "power",
+       "w",
+       2
+      ],
+      "d0"
+     ],
+     [
+      "multiply",
+      2,
+      "gz",
+      "w",
+      [
+       "subtract",
+       "d0",
+       "g0"
+      ]
+     ]
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "a0": {
+   "domain": "complex"
+  },
+  "a1": {
+   "domain": "complex"
+  },
+  "d0": {
+   "domain": "complex"
+  },
+  "g0": {
+   "domain": "complex"
+  },
+  "ga": {
+   "domain": "complex"
+  },
+  "gb": {
+   "domain": "complex"
+  },
+  "gz": {
+   "domain": "complex"
+  },
+  "v0": {
+   "domain": "complex"
+  },
+  "w": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "expand",
+     "of": [
+      "subtract",
+      [
+       "add",
+       "a1",
+       [
+        "multiply",
+        [
+         "add",
+         1,
+         "ga"
+        ],
+        [
+         "add",
+         [
+          "multiply",
+          [
+           "power",
+           "w",
+           2
+          ],
+          [
+           "add",
+           "d0",
+           "v0",
+           [
+            "multiply",
+            [
+             "subtract",
+             [
+              "divide",
+              1,
+              2
+             ],
+             "gb"
+            ],
+            "a0"
+           ],
+           [
+            "multiply",
+            "gb",
+            "a1"
+           ]
+          ]
+         ],
+         [
+          "multiply",
+          2,
+          "gz",
+          "w",
+          [
+           "subtract",
+           [
+            "add",
+            "d0",
+            "v0",
+            [
+             "multiply",
+             [
+              "subtract",
+              [
+               "divide",
+               1,
+               2
+              ],
+              "gb"
+             ],
+             "a0"
+            ],
+            [
+             "multiply",
+             "gb",
+             "a1"
+            ]
+           ],
+           "d0"
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       "ga",
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "power",
+          "w",
+          2
+         ],
+         "d0"
+        ],
+        [
+         "multiply",
+         2,
+         "gz",
+         "w",
+         [
+          "subtract",
+          "d0",
+          "g0"
+         ]
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: expand a1 + (1 + ga)*(w^2*(d0 + v0 + (1/2 - gb)*a0 + gb*a1) + 2*gz*w*(d0 + v0 + (1/2 - gb)*a0 + gb*a1 - d0)) - ga*(w^2*d0 + 2*gz*w*(d0 - g0))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/41822903",
+  "license": "CC BY-SA 3.0",
+  "sha256": "a08790276980767906bc2015d75d2a6551e4afc513fd20dd460857c105650b46"
+ },
+ "converted": "by program"
+}

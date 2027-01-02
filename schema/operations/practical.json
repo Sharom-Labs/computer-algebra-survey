@@ -1,0 +1,14 @@
+{
+ "evaluate": "The value of a number with each of the numbers of decimal places in `digits`",
+ "compile_function": "A fast function of the `variables`, called with the numbers in `points`, one by one and all at once",
+ "generate_code": "Source code in the `language` for a function of the `variables`, which is then compiled and called with the numbers in `points`",
+ "plot": "The points and lines that the system would draw between `from` and `to`",
+ "prove": "A proof of the `statement` that an independent proof checker accepts",
+ "interrupt": "Stop the calculation `long` with the documented interrupt, then answer `then` in the same session",
+ "list_permutations": "How many permutations of 1, 2, ..., `of` begin with 1, found by listing all of them",
+ "parallel": "Answer the questions in `jobs`, several at once with `workers` threads or processes, or one that the system splits up by itself",
+ "grow": "Build an expression of each of the `sizes`, do `then` with it, and give what `probe` asks for, which is small",
+ "save": "Save an expression or a result, open it in a fresh process, and go on with it",
+ "show_steps": "The steps from the question in `task` to its answer",
+ "calculate_units": "Calculate with quantities, and give the result in the unit `in`"
+}

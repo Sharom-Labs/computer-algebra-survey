@@ -1,0 +1,160 @@
+{
+ "id": 93,
+ "name": "fricas-differentiate-e5bfdd",
+ "title": "Derivative of an expression with log",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate (x + sqrt(x))*log(sqrt(x + sqrt(x)) + 1)*log(sqrt(x + sqrt(x)) + x) by x",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "multiply",
+   [
+    "add",
+    "x",
+    [
+     "sqrt",
+     "x"
+    ]
+   ],
+   [
+    "log",
+    [
+     "add",
+     [
+      "sqrt",
+      [
+       "add",
+       "x",
+       [
+        "sqrt",
+        "x"
+       ]
+      ]
+     ],
+     1
+    ]
+   ],
+   [
+    "log",
+    [
+     "add",
+     [
+      "sqrt",
+      [
+       "add",
+       "x",
+       [
+        "sqrt",
+        "x"
+       ]
+      ]
+     ],
+     "x"
+    ]
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "multiply",
+      [
+       "add",
+       "x",
+       [
+        "sqrt",
+        "x"
+       ]
+      ],
+      [
+       "log",
+       [
+        "add",
+        [
+         "sqrt",
+         [
+          "add",
+          "x",
+          [
+           "sqrt",
+           "x"
+          ]
+         ]
+        ],
+        1
+       ]
+      ],
+      [
+       "log",
+       [
+        "add",
+        [
+         "sqrt",
+         [
+          "add",
+          "x",
+          [
+           "sqrt",
+           "x"
+          ]
+         ]
+        ],
+        "x"
+       ]
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: differentiate (x + sqrt(x))*log(sqrt(x + sqrt(x)) + 1)*log(sqrt(x + sqrt(x)) + x) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "FriCAS",
+  "site": "FriCAS test files",
+  "url": "https://github.com/fricas/fricas/blob/f6c146ab9517fd88a3ebe49c1e996616aee61c61/src/input/integ.input",
+  "license": "BSD-3-Clause",
+  "sha256": "44ec1d6bb9eff1642f150b47b5151ea314b49051191ff46723888bbc73d29079"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,99 @@
+{
+ "id": 2040,
+ "name": "power-with-base-between-0-and-1",
+ "title": "x^n for 0 < x < 1",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limits with letters",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A limit that needs the assumption about the base.",
+ "text": "limit of x^n as n -> oo, for x < 1",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "power",
+   "x",
+   "n"
+  ],
+  "variable": "n",
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "n": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "lt",
+   "x",
+   1
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "power",
+      "x",
+      "n"
+     ],
+     "variable": "n",
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of x^n as n -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "0"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/27587985",
+  "license": "CC BY-SA 3.0",
+  "sha256": "e35d9b397312fb7a442784afcdb922de1ddba9c9cd2c84754e334a8ee5e06b58"
+ },
+ "converted": "by hand"
+}

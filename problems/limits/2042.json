@@ -1,0 +1,151 @@
+{
+ "id": 2042,
+ "name": "turan-quotient-of-bessel-k-at-0",
+ "title": "1 - K_m(w)^2/(K_(m-1)(w) K_(m+1)(w)) for w -> 0",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limits with special functions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Show that the limit is 1/m.",
+ "text": "limit of 1 - bessel_k(m, w)^2/(bessel_k(m - 1, w)*bessel_k(m + 1, w)) as w -> 0 from the right",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "subtract",
+   1,
+   [
+    "divide",
+    [
+     "power",
+     [
+      "bessel_k",
+      "m",
+      "w"
+     ],
+     2
+    ],
+    [
+     "multiply",
+     [
+      "bessel_k",
+      [
+       "subtract",
+       "m",
+       1
+      ],
+      "w"
+     ],
+     [
+      "bessel_k",
+      [
+       "add",
+       "m",
+       1
+      ],
+      "w"
+     ]
+    ]
+   ]
+  ],
+  "variable": "w",
+  "to": 0,
+  "side": "right"
+ },
+ "symbols": {
+  "w": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "m": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "subtract",
+      1,
+      [
+       "divide",
+       [
+        "power",
+        [
+         "bessel_k",
+         "m",
+         "w"
+        ],
+        2
+       ],
+       [
+        "multiply",
+        [
+         "bessel_k",
+         [
+          "subtract",
+          "m",
+          1
+         ],
+         "w"
+        ],
+        [
+         "bessel_k",
+         [
+          "add",
+          "m",
+          1
+         ],
+         "w"
+        ]
+       ]
+      ]
+     ],
+     "variable": "w",
+     "to": 0,
+     "side": "right"
+    }
+   ],
+   "text": [
+    "s1: limit of 1 - bessel_k(m, w)^2/(bessel_k(m - 1, w)*bessel_k(m + 1, w)) as w -> 0 from the right"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1/m"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "K_m(w) behaves as (m-1)!/2 (2/w)^m for m > 0 and K_0 as -log(w), which gives (m-1)/m for the quotient, also for m = 1."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/240300",
+  "license": "CC BY-SA 4.0",
+  "sha256": "579a4ae5b0e7b609d66090e1b15358208a4fa2d55e777d5eb1593098657686d8"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,159 @@
+{
+ "id": 2154,
+ "name": "fourier-transform-of-a-quartic-exponential",
+ "title": "Integral of exp(-x^4 + i k x) for large k",
+ "since": "2027.1",
+ "topic": "asymptotics",
+ "secondary_topics": [],
+ "subtopic": "integrals with a large parameter",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The decay and the oscillation of the transform.",
+ "text": "leading term of integral(exp(-x^4 + i*k*x), x, -oo, oo) as k -> oo",
+ "problem": {
+  "operation": "asymptotic_expansion",
+  "of": [
+   "integral",
+   [
+    "exp",
+    [
+     "add",
+     [
+      "negate",
+      [
+       "power",
+       "x",
+       4
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "const",
+       "i"
+      ],
+      "k",
+      "x"
+     ]
+    ]
+   ],
+   "x",
+   [
+    "negate",
+    [
+     "const",
+     "oo"
+    ]
+   ],
+   [
+    "const",
+    "oo"
+   ]
+  ],
+  "variable": "k",
+  "at": [
+   "const",
+   "oo"
+  ],
+  "terms": 1
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "k": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "asymptotic_expansion",
+     "of": [
+      "integral",
+      [
+       "exp",
+       [
+        "add",
+        [
+         "negate",
+         [
+          "power",
+          "x",
+          4
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "const",
+          "i"
+         ],
+         "k",
+         "x"
+        ]
+       ]
+      ],
+      "x",
+      [
+       "negate",
+       [
+        "const",
+        "oo"
+       ]
+      ],
+      [
+       "const",
+       "oo"
+      ]
+     ],
+     "variable": "k",
+     "at": [
+      "const",
+      "oo"
+     ],
+     "terms": 1
+    }
+   ],
+   "text": [
+    "s1: leading term of integral(exp(-x^4 + i*k*x), x, -oo, oo) as k -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expansion",
+  "value": "2*sqrt(pi/6)*(4/k)^(1/3)*exp(-3/8*k*(k/4)^(1/3))*cos(3*sqrt(3)/8*k*(k/4)^(1/3) - pi/6)",
+  "last": "k^(-1/3)*exp(-3/8*k*(k/4)^(1/3))"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Two saddle points at (k/4)^(1/3) exp(i pi/6) and (k/4)^(1/3) exp(5 i pi/6) contribute conjugate terms."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/149682",
+  "license": "CC BY-SA 3.0",
+  "sha256": "e7c5b3602a4a30674939ef93761e6a13bf4f1569d98a9da56b8b63024fd08412"
+ },
+ "converted": "by hand"
+}

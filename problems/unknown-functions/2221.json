@@ -1,0 +1,84 @@
+{
+ "id": 2221,
+ "name": "taylor-polynomial-of-an-unknown-function",
+ "title": "Taylor polynomial of y(t) at 0",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "Taylor polynomials",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The general Taylor polynomial.",
+ "text": "series of y(t) in t at 0, terms below order 4",
+ "problem": {
+  "operation": "series",
+  "of": [
+   "call",
+   "y",
+   "t"
+  ],
+  "variable": "t",
+  "at": 0,
+  "order": 4
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "series",
+     "of": [
+      "call",
+      "y",
+      "t"
+     ],
+     "variable": "t",
+     "at": 0,
+     "order": 4
+    }
+   ],
+   "text": [
+    "s1: series of y(t) in t at 0, terms below order 4"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals_functions",
+  "value": "y(0) + partial(y, [1], 0)*t + partial(y, [2], 0)*t^2/2 + partial(y, [3], 0)*t^3/6"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/42178171",
+  "license": "CC BY-SA 3.0",
+  "sha256": "991897e34a9d6f9d902630d9f56a203727d50a03ba782be2d5bf10a6c3135972"
+ },
+ "converted": "by hand"
+}

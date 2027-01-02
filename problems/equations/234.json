@@ -1,0 +1,209 @@
+{
+ "id": 234,
+ "name": "maple-solve-3ec6a1",
+ "title": "Solve 1 equation for 1 unknown, with roots",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions",
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for x.",
+ "text": "solve sqrt((x - a1)^2 + (y - a2)^2) + sqrt((x - b1)^2 + (y - b2)^2) = r for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "sqrt",
+      [
+       "add",
+       [
+        "power",
+        [
+         "subtract",
+         "x",
+         "a1"
+        ],
+        2
+       ],
+       [
+        "power",
+        [
+         "subtract",
+         "y",
+         "a2"
+        ],
+        2
+       ]
+      ]
+     ],
+     [
+      "sqrt",
+      [
+       "add",
+       [
+        "power",
+        [
+         "subtract",
+         "x",
+         "b1"
+        ],
+        2
+       ],
+       [
+        "power",
+        [
+         "subtract",
+         "y",
+         "b2"
+        ],
+        2
+       ]
+      ]
+     ]
+    ],
+    "r"
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "a1": {
+   "domain": "complex"
+  },
+  "a2": {
+   "domain": "complex"
+  },
+  "b1": {
+   "domain": "complex"
+  },
+  "b2": {
+   "domain": "complex"
+  },
+  "r": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "sqrt",
+         [
+          "add",
+          [
+           "power",
+           [
+            "subtract",
+            "x",
+            "a1"
+           ],
+           2
+          ],
+          [
+           "power",
+           [
+            "subtract",
+            "y",
+            "a2"
+           ],
+           2
+          ]
+         ]
+        ],
+        [
+         "sqrt",
+         [
+          "add",
+          [
+           "power",
+           [
+            "subtract",
+            "x",
+            "b1"
+           ],
+           2
+          ],
+          [
+           "power",
+           [
+            "subtract",
+            "y",
+            "b2"
+           ],
+           2
+          ]
+         ]
+        ]
+       ],
+       "r"
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve sqrt((x - a1)^2 + (y - a2)^2) + sqrt((x - b1)^2 + (y - b2)^2) = r for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4202262",
+  "license": "CC BY-SA 4.0",
+  "sha256": "b45c2b023e9e25135ca7777a2a92201da10b70bdc2255b61f28093b4c43cf033"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,121 @@
+{
+ "id": 2284,
+ "name": "covariance-of-a-count-and-its-thinned-count",
+ "title": "Covariance of a Poisson count and a binomial share of it",
+ "since": "2027.1",
+ "topic": "expectations",
+ "secondary_topics": [],
+ "subtopic": "random parameters",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A binomial variable whose number of trials is random.",
+ "text": "covariance of the entries of [K, Y] for K ~ poisson(10), Y ~ binomial_distribution(K, 1/2)",
+ "problem": {
+  "operation": "covariance",
+  "of": [
+   "list",
+   "K",
+   "Y"
+  ],
+  "random": [
+   [
+    "K",
+    [
+     "poisson",
+     10
+    ]
+   ],
+   [
+    "Y",
+    [
+     "binomial_distribution",
+     "K",
+     [
+      "divide",
+      1,
+      2
+     ]
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "K": {
+   "domain": "natural"
+  },
+  "Y": {
+   "domain": "natural"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "covariance",
+     "of": [
+      "list",
+      "K",
+      "Y"
+     ],
+     "random": [
+      [
+       "K",
+       [
+        "poisson",
+        10
+       ]
+      ],
+      [
+       "Y",
+       [
+        "binomial_distribution",
+        "K",
+        [
+         "divide",
+         1,
+         2
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: covariance of the entries of [K, Y] for K ~ poisson(10), Y ~ binomial_distribution(K, 1/2)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "5"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "E(K Y) = E(K^2)/2 = 55 and E(K) E(Y) = 50."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/45989561",
+  "license": "CC BY-SA 3.0",
+  "sha256": "cda81012a2f2adc6d20e84cf9885269da0d980b260c82494465dc75c5c44f95c"
+ },
+ "converted": "by hand"
+}

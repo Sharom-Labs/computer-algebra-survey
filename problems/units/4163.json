@@ -1,0 +1,91 @@
+{
+ "id": 4163,
+ "name": "units-energy-of-a-temperature",
+ "title": "Boltzmann's constant times 70 °F",
+ "since": "2027.1",
+ "topic": "units",
+ "secondary_topics": [],
+ "subtopic": "units that fit",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "k times 70 °F in electronvolts. 70 °F is a point on a scale, so it has to be made an absolute temperature first.",
+ "text": "quantity(1, boltzmann_constant)*quantity(70, degree_fahrenheit) in electronvolt",
+ "problem": {
+  "operation": "calculate_units",
+  "of": [
+   "multiply",
+   [
+    "quantity",
+    1,
+    "boltzmann_constant"
+   ],
+   [
+    "quantity",
+    70,
+    "degree_fahrenheit"
+   ]
+  ],
+  "in": "electronvolt"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "calculate_units",
+     "of": [
+      "multiply",
+      [
+       "quantity",
+       1,
+       "boltzmann_constant"
+      ],
+      [
+       "quantity",
+       70,
+       "degree_fahrenheit"
+      ]
+     ],
+     "in": "electronvolt"
+    }
+   ],
+   "text": [
+    "s1: quantity(1, boltzmann_constant)*quantity(70, degree_fahrenheit) in electronvolt"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "quantity"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand from the definitions of the units; the checker does it a second time."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/221853",
+  "license": "CC BY-SA 4.0",
+  "sha256": "eb8a4a783588f772c375899f784109ebe50edbd5cf7e1514546974d89441093b"
+ },
+ "converted": "by hand"
+}

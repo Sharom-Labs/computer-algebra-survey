@@ -1,0 +1,217 @@
+{
+ "id": 94,
+ "name": "mathematica-solve-dd4039",
+ "title": "Solve 4 equations for 1 unknown, without functions",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [
+  "derivatives-and-series"
+ ],
+ "subtopic": "",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All values for x.",
+ "text": "solve derivative(x^3 - 5*x - 10, x, 1) = 0, derivative(x^3 - 5*x - 10, x, 2) > 0, -5 <= x, x <= 5 for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "subtract",
+      [
+       "subtract",
+       [
+        "power",
+        "x",
+        3
+       ],
+       [
+        "multiply",
+        5,
+        "x"
+       ]
+      ],
+      10
+     ],
+     "x",
+     1
+    ],
+    0
+   ],
+   [
+    "gt",
+    [
+     "derivative",
+     [
+      "subtract",
+      [
+       "subtract",
+       [
+        "power",
+        "x",
+        3
+       ],
+       [
+        "multiply",
+        5,
+        "x"
+       ]
+      ],
+      10
+     ],
+     "x",
+     2
+    ],
+    0
+   ],
+   [
+    "le",
+    -5,
+    "x"
+   ],
+   [
+    "le",
+    "x",
+    5
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "subtract",
+      [
+       "subtract",
+       [
+        "power",
+        "x",
+        3
+       ],
+       [
+        "multiply",
+        5,
+        "x"
+       ]
+      ],
+      10
+     ],
+     "variable": "x"
+    },
+    {
+     "name": "s2",
+     "operation": "differentiate",
+     "of": [
+      "subtract",
+      [
+       "subtract",
+       [
+        "power",
+        "x",
+        3
+       ],
+       [
+        "multiply",
+        5,
+        "x"
+       ]
+      ],
+      10
+     ],
+     "variable": "x",
+     "order": 2
+    },
+    {
+     "name": "s3",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "ref",
+        "s1"
+       ],
+       0
+      ],
+      [
+       "gt",
+       [
+        "ref",
+        "s2"
+       ],
+       0
+      ],
+      [
+       "le",
+       -5,
+       "x"
+      ],
+      [
+       "le",
+       "x",
+       5
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: differentiate x^3 - 5*x - 10 by x",
+    "s2: differentiate x^3 - 5*x - 10 by x",
+    "s3: solve @s1 = 0, @s2 > 0, -5 <= x, x <= 5 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "region"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tries points inside and outside."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/286186",
+  "license": "CC BY-SA 4.0",
+  "sha256": "faa7dfc988e5b9db8f78bdc587b8b5207afc4ef680da27d0594e1de5b3eb2bdc"
+ },
+ "converted": "by program"
+}

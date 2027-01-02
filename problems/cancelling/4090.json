@@ -1,0 +1,199 @@
+{
+ "id": 4090,
+ "name": "stop-symbolic-inverse",
+ "title": "The inverse of a large matrix with letters",
+ "since": "2027.1",
+ "topic": "cancelling",
+ "secondary_topics": [],
+ "subtopic": "interrupt",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Stop the inversion of a matrix with letters.",
+ "text": "stop a long inverse, then inverse matrix([x, 1], [1, 2]) and determinant matrix([x, 1], [1, 2])",
+ "problem": {
+  "operation": "interrupt",
+  "long": {
+   "operation": "inverse",
+   "size_matrix": [
+    "divide",
+    1,
+    [
+     "add",
+     "x",
+     "p",
+     [
+      "multiply",
+      "q",
+      "y"
+     ]
+    ]
+   ]
+  },
+  "sizes": [
+   5,
+   8,
+   11,
+   15,
+   24
+  ],
+  "then": [
+   {
+    "operation": "inverse",
+    "of": [
+     "matrix",
+     [
+      "list",
+      "x",
+      1
+     ],
+     [
+      "list",
+      1,
+      2
+     ]
+    ]
+   },
+   {
+    "operation": "determinant",
+    "of": [
+     "matrix",
+     [
+      "list",
+      "x",
+      1
+     ],
+     [
+      "list",
+      1,
+      2
+     ]
+    ]
+   }
+  ],
+  "before": [],
+  "interrupts": 1
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "interrupt",
+     "long": {
+      "operation": "inverse",
+      "size_matrix": [
+       "divide",
+       1,
+       [
+        "add",
+        "x",
+        "p",
+        [
+         "multiply",
+         "q",
+         "y"
+        ]
+       ]
+      ]
+     },
+     "sizes": [
+      5,
+      8,
+      11,
+      15,
+      24
+     ],
+     "then": [
+      {
+       "operation": "inverse",
+       "of": [
+        "matrix",
+        [
+         "list",
+         "x",
+         1
+        ],
+        [
+         "list",
+         1,
+         2
+        ]
+       ]
+      },
+      {
+       "operation": "determinant",
+       "of": [
+        "matrix",
+        [
+         "list",
+         "x",
+         1
+        ],
+        [
+         "list",
+         1,
+         2
+        ]
+       ]
+      }
+     ],
+     "before": [],
+     "interrupts": 1
+    }
+   ],
+   "text": [
+    "s1: stop a long inverse, then inverse matrix([x, 1], [1, 2]) and determinant matrix([x, 1], [1, 2])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "interrupt",
+  "then": [
+   {
+    "method": "inverse"
+   },
+   {
+    "method": "equals",
+    "value": "2*x - 1"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The questions afterwards are easy, and their answers were worked out by hand; the long calculation needs no answer."
+ },
+ "notes": "The matrix is ours. Level: hard.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/68688223",
+  "license": "CC BY-SA 4.0",
+  "sha256": "0281970e87a486d19e673b8be9a25487579c4c9187269112e196866a24c0ec88"
+ },
+ "converted": "by hand"
+}

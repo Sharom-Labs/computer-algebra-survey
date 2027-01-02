@@ -1,0 +1,207 @@
+{
+ "id": 3035,
+ "name": "rotation-with-growing-radius",
+ "title": "x' = x/t - y, y' = x + y/t",
+ "since": "2027.1",
+ "topic": "systems-of-odes",
+ "secondary_topics": [],
+ "subtopic": "linear, variable coefficients",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The general solution, t times a rotation.",
+ "text": "solve derivative(x(t), t, 1) = x(t)/t - y(t), derivative(y(t), t, 1) = x(t) + y(t)/t for x, y",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "x",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "subtract",
+     [
+      "divide",
+      [
+       "call",
+       "x",
+       "t"
+      ],
+      "t"
+     ],
+     [
+      "call",
+      "y",
+      "t"
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "y",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "add",
+     [
+      "call",
+      "x",
+      "t"
+     ],
+     [
+      "divide",
+      [
+       "call",
+       "y",
+       "t"
+      ],
+      "t"
+     ]
+    ]
+   ]
+  ],
+  "variable": "t",
+  "functions": [
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [
+  "x",
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "x",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "subtract",
+        [
+         "divide",
+         [
+          "call",
+          "x",
+          "t"
+         ],
+         "t"
+        ],
+        [
+         "call",
+         "y",
+         "t"
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "y",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "add",
+        [
+         "call",
+         "x",
+         "t"
+        ],
+        [
+         "divide",
+         [
+          "call",
+          "y",
+          "t"
+         ],
+         "t"
+        ]
+       ]
+      ]
+     ],
+     "variable": "t",
+     "functions": [
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(x(t), t, 1) = x(t)/t - y(t), derivative(y(t), t, 1) = x(t) + y(t)/t for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 2
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/134533",
+  "license": "CC BY-SA 3.0",
+  "sha256": "316635b311cc466224bed492590fb034bbdb667892e4a20dfab519e11bb97dfa"
+ },
+ "converted": "by hand"
+}

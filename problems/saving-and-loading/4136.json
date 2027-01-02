@@ -1,0 +1,133 @@
+{
+ "id": 4136,
+ "name": "save-a-long-sum",
+ "title": "Save a sum with 20,000 terms",
+ "since": "2027.1",
+ "topic": "saving-and-loading",
+ "secondary_topics": [],
+ "subtopic": "same value again",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Save and open something large.",
+ "text": "save save a sum with 20,000 terms, and open it in a new session",
+ "problem": {
+  "operation": "save",
+  "grow": {
+   "build": {
+    "sum": [
+     "multiply",
+     "k",
+     [
+      "power",
+      "x",
+      "k"
+     ]
+    ],
+    "index": "k"
+   },
+   "size": 20000
+  },
+  "then": [
+   {
+    "operation": "substitute",
+    "of": [
+     "ref",
+     "saved"
+    ],
+    "replace": [
+     [
+      "x",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "save",
+     "grow": {
+      "build": {
+       "sum": [
+        "multiply",
+        "k",
+        [
+         "power",
+         "x",
+         "k"
+        ]
+       ],
+       "index": "k"
+      },
+      "size": 20000
+     },
+     "then": [
+      {
+       "operation": "substitute",
+       "of": [
+        "ref",
+        "saved"
+       ],
+       "replace": [
+        [
+         "x",
+         1
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "text": [
+    "s1: save save a sum with 20,000 terms, and open it in a new session"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "saved",
+  "then": [
+   {
+    "method": "equals",
+    "value": "200010000"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "1 + 2 + ... + 20,000."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Sage",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/20294628",
+  "license": "CC BY-SA 3.0",
+  "sha256": "f5af8104ed549c5dc9dadf09ea0b955bd67d6f3ef2953f3cf00e91f446e62c9c"
+ },
+ "converted": "by hand"
+}

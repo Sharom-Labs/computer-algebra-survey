@@ -1,0 +1,232 @@
+{
+ "id": 135,
+ "name": "maxima-solve-26f9f2",
+ "title": "Solve a*b = (-ma^2/2 + Ea*Eb)^2; a = Ea^2 - ma^2; b = Eb^2 - mb^2",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions",
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "All solutions for Eb, a, b.",
+ "text": "solve a*b = (-ma^2/2 + Ea*Eb)^2, a = Ea^2 - ma^2, b = Eb^2 - mb^2 for Eb, a, b",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "multiply",
+     "a",
+     "b"
+    ],
+    [
+     "power",
+     [
+      "add",
+      [
+       "divide",
+       [
+        "negate",
+        [
+         "power",
+         "ma",
+         2
+        ]
+       ],
+       2
+      ],
+      [
+       "multiply",
+       "Ea",
+       "Eb"
+      ]
+     ],
+     2
+    ]
+   ],
+   [
+    "eq",
+    "a",
+    [
+     "subtract",
+     [
+      "power",
+      "Ea",
+      2
+     ],
+     [
+      "power",
+      "ma",
+      2
+     ]
+    ]
+   ],
+   [
+    "eq",
+    "b",
+    [
+     "subtract",
+     [
+      "power",
+      "Eb",
+      2
+     ],
+     [
+      "power",
+      "mb",
+      2
+     ]
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "Eb",
+   "a",
+   "b"
+  ]
+ },
+ "symbols": {
+  "Ea": {
+   "domain": "complex"
+  },
+  "Eb": {
+   "domain": "complex"
+  },
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "ma": {
+   "domain": "complex"
+  },
+  "mb": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "multiply",
+        "a",
+        "b"
+       ],
+       [
+        "power",
+        [
+         "add",
+         [
+          "divide",
+          [
+           "negate",
+           [
+            "power",
+            "ma",
+            2
+           ]
+          ],
+          2
+         ],
+         [
+          "multiply",
+          "Ea",
+          "Eb"
+         ]
+        ],
+        2
+       ]
+      ],
+      [
+       "eq",
+       "a",
+       [
+        "subtract",
+        [
+         "power",
+         "Ea",
+         2
+        ],
+        [
+         "power",
+         "ma",
+         2
+        ]
+       ]
+      ],
+      [
+       "eq",
+       "b",
+       [
+        "subtract",
+        [
+         "power",
+         "Eb",
+         2
+        ],
+        [
+         "power",
+         "mb",
+         2
+        ]
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "Eb",
+      "a",
+      "b"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve a*b = (-ma^2/2 + Ea*Eb)^2, a = Ea^2 - ma^2, b = Eb^2 - mb^2 for Eb, a, b"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://github.com/Observatorio-de-Matematica/Maxima-References/blob/37a92d63e621a4cd189b67ac1161030055d0a250/mailing_list_2000-2016/2011.txt",
+  "license": null,
+  "sha256": "7c066dce6b427e7323c27a347e90df1e176d98e8368cb81dd328ed37c7067702"
+ },
+ "converted": "by program"
+}

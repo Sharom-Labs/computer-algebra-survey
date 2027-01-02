@@ -1,0 +1,104 @@
+{
+ "id": 2023,
+ "name": "quotient-with-conjugate-at-1",
+ "title": "(1 - z)/(1 - conj(z)) for complex z -> 1",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "complex limits",
+ "difficulties": [
+  "no answer exists",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The value depends on the direction; the system said 1.",
+ "text": "limit of (1 - z)/(1 - conjugate(z)) as z -> 1",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "divide",
+   [
+    "subtract",
+    1,
+    "z"
+   ],
+   [
+    "subtract",
+    1,
+    [
+     "conjugate",
+     "z"
+    ]
+   ]
+  ],
+  "variable": "z",
+  "to": 1
+ },
+ "symbols": {
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "divide",
+      [
+       "subtract",
+       1,
+       "z"
+      ],
+      [
+       "subtract",
+       1,
+       [
+        "conjugate",
+        "z"
+       ]
+      ]
+     ],
+     "variable": "z",
+     "to": 1
+    }
+   ],
+   "text": [
+    "s1: limit of (1 - z)/(1 - conjugate(z)) as z -> 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "no_limit"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Along z = 1 + t the quotient is 1, and along z = 1 + i t it is -1."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/72260",
+  "license": "CC BY-SA 3.0",
+  "sha256": "7c287be8aa8c143979d47c0b20d64d7243af483d9bcfc342e90ba5b7786a53bc"
+ },
+ "converted": "by hand"
+}

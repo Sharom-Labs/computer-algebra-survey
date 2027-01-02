@@ -1,0 +1,157 @@
+{
+ "id": 3127,
+ "name": "one-ellipse-of-two-cylinders",
+ "title": "Parametric form of the cut of two cylinders",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "equations of curves",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A parametric form of points with x^2 + z^2 = 4 and x^2 + y^2 = 4; one of the two ellipses is enough.",
+ "text": "parametric form of x^2 + z^2 = 4, x^2 + y^2 = 4, in x, y, z",
+ "problem": {
+  "operation": "parametrize",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      "x",
+      2
+     ],
+     [
+      "power",
+      "z",
+      2
+     ]
+    ],
+    4
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      "x",
+      2
+     ],
+     [
+      "power",
+      "y",
+      2
+     ]
+    ],
+    4
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "parametrize",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         "x",
+         2
+        ],
+        [
+         "power",
+         "z",
+         2
+        ]
+       ],
+       4
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         "x",
+         2
+        ],
+        [
+         "power",
+         "y",
+         2
+        ]
+       ],
+       4
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: parametric form of x^2 + z^2 = 4, x^2 + y^2 = 4, in x, y, z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "parametrization",
+  "dimension": 1
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4200928",
+  "license": "CC BY-SA 4.0",
+  "sha256": "fef636816f49720babea5e8ca6b9c8451c108c1f50fc442ef93ac06ed3dbb85a"
+ },
+ "converted": "by hand"
+}

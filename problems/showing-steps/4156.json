@@ -1,0 +1,93 @@
+{
+ "id": 4156,
+ "name": "steps-sine-squared",
+ "title": "Integral of sin(x)^2",
+ "since": "2027.1",
+ "topic": "showing-steps",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "How the integral of sin(x)^2 is found; the key is 2 sin(x)^2 = 1 - cos(2x).",
+ "text": "the steps of: integrate sin(x)^2",
+ "problem": {
+  "operation": "show_steps",
+  "task": {
+   "operation": "integrate",
+   "of": [
+    "power",
+    [
+     "sin",
+     "x"
+    ],
+    2
+   ],
+   "variable": "x"
+  }
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "show_steps",
+     "task": {
+      "operation": "integrate",
+      "of": [
+       "power",
+       [
+        "sin",
+        "x"
+       ],
+       2
+      ],
+      "variable": "x"
+     }
+    }
+   ],
+   "text": [
+    "s1: the steps of: integrate sin(x)^2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "steps",
+  "answer": {
+   "method": "antiderivative"
+  },
+  "least": 2
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "By hand."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/22224672",
+  "license": "CC BY-SA 3.0",
+  "sha256": "f7983941fb09c0f686ca776fd5eb33be0acb71774d13c14d758f988a2ec2e93d"
+ },
+ "converted": "by hand"
+}

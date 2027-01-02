@@ -1,0 +1,137 @@
+{
+ "id": 311,
+ "name": "sympy-solve-ode-70e75e",
+ "title": "derivative(f(z), z, 2) + v_e*f(z) = 0",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The functions f(z).",
+ "text": "solve derivative(f(z), z, 2) + v_e*f(z) = 0 for f",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "call",
+       "f",
+       "z"
+      ],
+      "z",
+      2
+     ],
+     [
+      "multiply",
+      "v_e",
+      [
+       "call",
+       "f",
+       "z"
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "functions": [
+   "f"
+  ],
+  "variable": "z"
+ },
+ "symbols": {
+  "v_e": {
+   "domain": "complex"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "f"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "f",
+          "z"
+         ],
+         "z",
+         2
+        ],
+        [
+         "multiply",
+         "v_e",
+         [
+          "call",
+          "f",
+          "z"
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "functions": [
+      "f"
+     ],
+     "variable": "z"
+    }
+   ],
+   "text": [
+    "s1: solve derivative(f(z), z, 2) + v_e*f(z) = 0 for f"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "ode",
+  "constants": 2,
+  "linear": true
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the function into the equation."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/79663680",
+  "license": "CC BY-SA 4.0",
+  "sha256": "06db08a37d53940638242ccee90fb4905fee4a2b8c53965b7c7b22c36c8ce0e1"
+ },
+ "converted": "by program"
+}

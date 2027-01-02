@@ -1,0 +1,134 @@
+{
+ "id": 191,
+ "name": "fricas-solve-63b8d1",
+ "title": "Solve 2*tan(x) + 2*tan(2*x) = 0",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "All solutions for x.",
+ "text": "solve 2*tan(x) + 2*tan(2*x) = 0 for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      2,
+      [
+       "tan",
+       "x"
+      ]
+     ],
+     [
+      "multiply",
+      2,
+      [
+       "tan",
+       [
+        "multiply",
+        2,
+        "x"
+       ]
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         2,
+         [
+          "tan",
+          "x"
+         ]
+        ],
+        [
+         "multiply",
+         2,
+         [
+          "tan",
+          [
+           "multiply",
+           2,
+           "x"
+          ]
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 2*tan(x) + 2*tan(2*x) = 0 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "FriCAS",
+  "site": "FriCAS test files",
+  "url": "https://github.com/fricas/fricas/blob/f6c146ab9517fd88a3ebe49c1e996616aee61c61/src/input/tanatan.input",
+  "license": "BSD-3-Clause",
+  "sha256": "39e8b140a03d12af405d53460a53b08edc435271c1a054070cf34dbf19de6111"
+ },
+ "converted": "by program"
+}

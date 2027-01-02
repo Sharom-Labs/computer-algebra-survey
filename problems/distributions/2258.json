@@ -1,0 +1,119 @@
+{
+ "id": 2258,
+ "name": "quotient-of-two-normal-variables",
+ "title": "Density of X/Y for standard normal variables",
+ "since": "2027.1",
+ "topic": "distributions",
+ "secondary_topics": [],
+ "subtopic": "quotients of random variables",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The Cauchy distribution.",
+ "text": "density at z of X/Y for X ~ normal(0, 1), Y ~ normal(0, 1)",
+ "problem": {
+  "operation": "density",
+  "of": [
+   "divide",
+   "X",
+   "Y"
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "normal",
+     0,
+     1
+    ]
+   ],
+   [
+    "Y",
+    [
+     "normal",
+     0,
+     1
+    ]
+   ]
+  ],
+  "variable": "z"
+ },
+ "symbols": {
+  "X": {
+   "domain": "real"
+  },
+  "Y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "density",
+     "of": [
+      "divide",
+      "X",
+      "Y"
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "normal",
+        0,
+        1
+       ]
+      ],
+      [
+       "Y",
+       [
+        "normal",
+        0,
+        1
+       ]
+      ]
+     ],
+     "variable": "z"
+    }
+   ],
+   "text": [
+    "s1: density at z of X/Y for X ~ normal(0, 1), Y ~ normal(0, 1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1/(pi*(1 + z^2))"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,130 @@
+{
+ "id": 3140,
+ "name": "tangent-to-a-parabola",
+ "title": "Tangent to a parabola",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "tangents",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "The tangent to y = x^2 - 2x - 3 at (2, -3).",
+ "text": "tangent to y = x^2 - 2*x - 3 at [2, -3]",
+ "problem": {
+  "operation": "tangent",
+  "of": [
+   "eq",
+   "y",
+   [
+    "subtract",
+    [
+     "subtract",
+     [
+      "power",
+      "x",
+      2
+     ],
+     [
+      "multiply",
+      2,
+      "x"
+     ]
+    ],
+    3
+   ]
+  ],
+  "at": [
+   "list",
+   2,
+   -3
+  ],
+  "coordinates": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "tangent",
+     "of": [
+      "eq",
+      "y",
+      [
+       "subtract",
+       [
+        "subtract",
+        [
+         "power",
+         "x",
+         2
+        ],
+        [
+         "multiply",
+         2,
+         "x"
+        ]
+       ],
+       3
+      ]
+     ],
+     "at": [
+      "list",
+      2,
+      -3
+     ],
+     "coordinates": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: tangent to y = x^2 - 2*x - 3 at [2, -3]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "locus",
+  "equation": "y - 2*x + 7"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://github.com/Observatorio-de-Matematica/Maxima-References/blob/37a92d63e621a4cd189b67ac1161030055d0a250/mailing_list_2000-2016/2013.txt",
+  "license": null,
+  "sha256": "e2cb62513d38ece2e62de961176c0ed3d42301fa4a2929b9c08d5b9c6652dfe4"
+ },
+ "converted": "by hand"
+}

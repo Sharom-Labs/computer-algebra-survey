@@ -1,0 +1,98 @@
+{
+ "id": 2011,
+ "name": "derivative-of-arctan-sum",
+ "title": "Derivative of arctan(x) + arctan(1/x)",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "derivatives",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The sum is constant on each side of 0.",
+ "text": "differentiate arctan(x) + arctan(1/x) by x",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "add",
+   [
+    "arctan",
+    "x"
+   ],
+   [
+    "arctan",
+    [
+     "divide",
+     1,
+     "x"
+    ]
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "nonzero"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "add",
+      [
+       "arctan",
+       "x"
+      ],
+      [
+       "arctan",
+       [
+        "divide",
+        1,
+        "x"
+       ]
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: differentiate arctan(x) + arctan(1/x) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "0"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

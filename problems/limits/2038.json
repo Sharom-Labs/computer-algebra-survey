@@ -1,0 +1,107 @@
+{
+ "id": 2038,
+ "name": "logarithm-against-a-power",
+ "title": "log(x)/x^k for k > 0",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limits with letters",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A limit that needs the sign of k.",
+ "text": "limit of log(x)/x^k as x -> oo",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "divide",
+   [
+    "log",
+    "x"
+   ],
+   [
+    "power",
+    "x",
+    "k"
+   ]
+  ],
+  "variable": "x",
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "k": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "divide",
+      [
+       "log",
+       "x"
+      ],
+      [
+       "power",
+       "x",
+       "k"
+      ]
+     ],
+     "variable": "x",
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of log(x)/x^k as x -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "0"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/22749270",
+  "license": "CC BY-SA 3.0",
+  "sha256": "c344dda3470f1a9152ad7e71c0ad7d86c2dbe0a28ac2c3f733b315a8065c8db0"
+ },
+ "converted": "by hand"
+}

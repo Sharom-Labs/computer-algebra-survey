@@ -1,0 +1,90 @@
+{
+ "id": 2017,
+ "name": "inverse-of-x-plus-sine-as-a-series",
+ "title": "Solve x + sin(x) = y for x as a series",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "inverse series",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "Reversion of a power series.",
+ "text": "solve y = x + sin(x) for x as a series in y at 0, terms below order 6",
+ "problem": {
+  "operation": "inverse_series",
+  "of": [
+   "add",
+   "x",
+   [
+    "sin",
+    "x"
+   ]
+  ],
+  "variable": "x",
+  "result": "y",
+  "order": 6
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "inverse_series",
+     "of": [
+      "add",
+      "x",
+      [
+       "sin",
+       "x"
+      ]
+     ],
+     "variable": "x",
+     "result": "y",
+     "order": 6
+    }
+   ],
+   "text": [
+    "s1: solve y = x + sin(x) for x as a series in y at 0, terms below order 6"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "y/2 + y^3/96 + y^5/1920"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

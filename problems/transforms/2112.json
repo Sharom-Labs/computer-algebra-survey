@@ -1,0 +1,119 @@
+{
+ "id": 2112,
+ "name": "inverse-laplace-transform-of-a-squared-quadratic",
+ "title": "Inverse of 1/(s^2 + a^2)^2",
+ "since": "2027.1",
+ "topic": "transforms",
+ "secondary_topics": [],
+ "subtopic": "inverse Laplace transforms",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The convolution of a sine with itself.",
+ "text": "inverse Laplace transform of 1/(s^2 + a^2)^2 from s to t",
+ "problem": {
+  "operation": "inverse_laplace_transform",
+  "of": [
+   "divide",
+   1,
+   [
+    "power",
+    [
+     "add",
+     [
+      "power",
+      "s",
+      2
+     ],
+     [
+      "power",
+      "a",
+      2
+     ]
+    ],
+    2
+   ]
+  ],
+  "variable": "s",
+  "result": "t"
+ },
+ "symbols": {
+  "s": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "inverse_laplace_transform",
+     "of": [
+      "divide",
+      1,
+      [
+       "power",
+       [
+        "add",
+        [
+         "power",
+         "s",
+         2
+        ],
+        [
+         "power",
+         "a",
+         2
+        ]
+       ],
+       2
+      ]
+     ],
+     "variable": "s",
+     "result": "t"
+    }
+   ],
+   "text": [
+    "s1: inverse Laplace transform of 1/(s^2 + a^2)^2 from s to t"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "(sin(a*t) - a*t*cos(a*t))/(2*a^3)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

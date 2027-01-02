@@ -1,0 +1,177 @@
+{
+ "id": 3069,
+ "name": "conformally-flat-half-space",
+ "title": "Scalar curvature of a conformally flat metric",
+ "since": "2027.1",
+ "topic": "tensors-and-curvature",
+ "secondary_topics": [],
+ "subtopic": "invariants",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The metric for which z^2 d/dx, z^2 d/dy, and z^2 d/dz are orthonormal.",
+ "text": "ricci scalar of the metric [[1/z^4, 0, 0], [0, 1/z^4, 0], [0, 0, 1/z^4]] in the coordinates x, y, z",
+ "problem": {
+  "operation": "curvature",
+  "quantity": "ricci_scalar",
+  "metric": [
+   "list",
+   [
+    "list",
+    [
+     "divide",
+     1,
+     [
+      "power",
+      "z",
+      4
+     ]
+    ],
+    0,
+    0
+   ],
+   [
+    "list",
+    0,
+    [
+     "divide",
+     1,
+     [
+      "power",
+      "z",
+      4
+     ]
+    ],
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    [
+     "divide",
+     1,
+     [
+      "power",
+      "z",
+      4
+     ]
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1",
+  "curvature": "Gamma^k_ij is element [k][i][j]; R^a_bcd = d_c Gamma^a_bd - d_d Gamma^a_bc + Gamma^a_ce Gamma^e_bd - Gamma^a_de Gamma^e_bc is element [a][b][c][d]; R_bd = R^a_bad, so that spheres have positive curvature"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "curvature",
+     "quantity": "ricci_scalar",
+     "metric": [
+      "list",
+      [
+       "list",
+       [
+        "divide",
+        1,
+        [
+         "power",
+         "z",
+         4
+        ]
+       ],
+       0,
+       0
+      ],
+      [
+       "list",
+       0,
+       [
+        "divide",
+        1,
+        [
+         "power",
+         "z",
+         4
+        ]
+       ],
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       [
+        "divide",
+        1,
+        [
+         "power",
+         "z",
+         4
+        ]
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: ricci scalar of the metric [[1/z^4, 0, 0], [0, 1/z^4, 0], [0, 0, 1/z^4]] in the coordinates x, y, z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "curvature"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "notes": "The question asks for one connection coefficient of this metric. Its expected value belongs to the fields z d/dx, ...; the scalar curvature is our choice.",
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1155709",
+  "license": "CC BY-SA 3.0",
+  "sha256": "89d6be15ce7ba9f5c52da7576e80f0561b2ca89bafb2e41d2e2f2264000fd552"
+ },
+ "converted": "by hand"
+}

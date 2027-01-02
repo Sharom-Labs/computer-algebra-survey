@@ -1,0 +1,155 @@
+{
+ "id": 269,
+ "name": "maple-simplify-2baa38",
+ "title": "Simplify 2*sqrt(x)*exp(-sqrt(x)^2/2)/2*derivative(sqrt(x), x, 1)",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [
+  "derivatives-and-series"
+ ],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "An equal expression in a shorter form.",
+ "text": "simplify 2*sqrt(x)*exp(-sqrt(x)^2/2)/2*derivative(sqrt(x), x, 1)",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "multiply",
+   [
+    "divide",
+    [
+     "multiply",
+     2,
+     [
+      "sqrt",
+      "x"
+     ],
+     [
+      "exp",
+      [
+       "divide",
+       [
+        "negate",
+        [
+         "power",
+         [
+          "sqrt",
+          "x"
+         ],
+         2
+        ]
+       ],
+       2
+      ]
+     ]
+    ],
+    2
+   ],
+   [
+    "derivative",
+    [
+     "sqrt",
+     "x"
+    ],
+    "x",
+    1
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "sqrt",
+      "x"
+     ],
+     "variable": "x"
+    },
+    {
+     "name": "s2",
+     "operation": "simplify",
+     "of": [
+      "multiply",
+      [
+       "divide",
+       [
+        "multiply",
+        2,
+        [
+         "sqrt",
+         "x"
+        ],
+        [
+         "exp",
+         [
+          "divide",
+          [
+           "negate",
+           [
+            "power",
+            [
+             "sqrt",
+             "x"
+            ],
+            2
+           ]
+          ],
+          2
+         ]
+        ]
+       ],
+       2
+      ],
+      [
+       "ref",
+       "s1"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: differentiate sqrt(x) by x",
+    "s2: simplify 2*sqrt(x)*exp(-sqrt(x)^2/2)/2*@s1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "GitHub",
+  "url": "https://github.com/vmchale/hakaru/blob/78922e13876e449d6812a55a11bf84c8eb0af4d6/tests/RoundTrip2/t_gamma_to_rayleigh.proof.mpl",
+  "license": "BSD-3-Clause",
+  "sha256": "8fdabc62d8e09b33d217c446cbe9d322ff7d5decfb5f0a3cb6f8e5e23d84baeb"
+ },
+ "converted": "by program"
+}

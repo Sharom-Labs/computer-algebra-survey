@@ -1,0 +1,106 @@
+{
+ "id": 149,
+ "name": "reduce-limit-cb103c",
+ "title": "Limit of exp(2*x)/x^2 as x goes to oo",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of exp(2*x)/x^2 for x -> oo",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "divide",
+   [
+    "exp",
+    [
+     "multiply",
+     2,
+     "x"
+    ]
+   ],
+   [
+    "power",
+    "x",
+    2
+   ]
+  ],
+  "variable": "x",
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "divide",
+      [
+       "exp",
+       [
+        "multiply",
+        2,
+        "x"
+       ]
+      ],
+      [
+       "power",
+       "x",
+       2
+      ]
+     ],
+     "variable": "x",
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of exp(2*x)/x^2 for x -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE test files",
+  "url": "https://github.com/reduce-algebra/reduce-algebra/blob/c15fb7cacb44248067de01d6239beac32b4a06ab/packages/regressions/2015-04-25-sub-with-invalid-subexpressions.tst",
+  "license": "BSD-2-Clause",
+  "sha256": "62bb58fa3d1a145f2b1e55dca3d42f519e29e8d09a654d9465cdae145fe7c98a"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,181 @@
+{
+ "id": 3024,
+ "name": "third-order-with-a-mean-value",
+ "title": "f''' = 1 with a condition on the integral",
+ "since": "2027.1",
+ "topic": "boundary-and-eigenvalue-problems",
+ "secondary_topics": [],
+ "subtopic": "integral conditions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The solution with f(-1) = f(1) = 0 and integral 0 over -1 <= x <= 1.",
+ "text": "solve derivative(y(x), x, 3) = 1 for y, with y(-1) = 0, y(1) = 0, integral(y(x), x, -1, 1) = 0",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "y",
+      "x"
+     ],
+     "x",
+     3
+    ],
+    1
+   ]
+  ],
+  "variable": "x",
+  "conditions": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "y",
+     -1
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "call",
+     "y",
+     1
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "integral",
+     [
+      "call",
+      "y",
+      "x"
+     ],
+     "x",
+     -1,
+     1
+    ],
+    0
+   ]
+  ],
+  "functions": [
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "y",
+         "x"
+        ],
+        "x",
+        3
+       ],
+       1
+      ]
+     ],
+     "variable": "x",
+     "conditions": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "y",
+        -1
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "call",
+        "y",
+        1
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "integral",
+        [
+         "call",
+         "y",
+         "x"
+        ],
+        "x",
+        -1,
+        1
+       ],
+       0
+      ]
+     ],
+     "functions": [
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(x), x, 3) = 1 for y, with y(-1) = 0, y(1) = 0, integral(y(x), x, -1, 1) = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 0
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/19356626",
+  "license": "CC BY-SA 3.0",
+  "sha256": "fecd8b00f23e4b581fec95aa1e5599e39bdd6edc288f61ce12ee7f040d9e52f8"
+ },
+ "converted": "by hand"
+}

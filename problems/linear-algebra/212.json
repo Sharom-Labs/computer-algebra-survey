@@ -1,0 +1,143 @@
+{
+ "id": 212,
+ "name": "sympy-determinant-8376b1",
+ "title": "Determinant of a 2 by 2 matrix with letters",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "The determinant.",
+ "text": "determinant matrix([H0 + H1, H2 + H3], [H4 + H5, H6 + H7])",
+ "problem": {
+  "operation": "determinant",
+  "of": [
+   "matrix",
+   [
+    "list",
+    [
+     "add",
+     "H0",
+     "H1"
+    ],
+    [
+     "add",
+     "H2",
+     "H3"
+    ]
+   ],
+   [
+    "list",
+    [
+     "add",
+     "H4",
+     "H5"
+    ],
+    [
+     "add",
+     "H6",
+     "H7"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "H0": {
+   "domain": "complex"
+  },
+  "H1": {
+   "domain": "complex"
+  },
+  "H2": {
+   "domain": "complex"
+  },
+  "H3": {
+   "domain": "complex"
+  },
+  "H4": {
+   "domain": "complex"
+  },
+  "H5": {
+   "domain": "complex"
+  },
+  "H6": {
+   "domain": "complex"
+  },
+  "H7": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "determinant",
+     "of": [
+      "matrix",
+      [
+       "list",
+       [
+        "add",
+        "H0",
+        "H1"
+       ],
+       [
+        "add",
+        "H2",
+        "H3"
+       ]
+      ],
+      [
+       "list",
+       [
+        "add",
+        "H4",
+        "H5"
+       ],
+       [
+        "add",
+        "H6",
+        "H7"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: determinant matrix([H0 + H1, H2 + H3], [H4 + H5, H6 + H7])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "GitHub",
+  "url": "https://github.com/hmvege/GluonicLQCD/blob/9bb7466fce408bf51cb98d65f639acd37d034d62/scripts/determinant_printer.py",
+  "license": "MIT",
+  "sha256": "834032b9989a27adb131c5a32062a1aaadf9d15fe64a78063397777658cc76f5"
+ },
+ "converted": "by program"
+}

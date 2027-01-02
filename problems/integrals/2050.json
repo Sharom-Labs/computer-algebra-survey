@@ -1,0 +1,102 @@
+{
+ "id": 2050,
+ "name": "product-of-two-logarithms",
+ "title": "Integral of log(x) log(1 - x) from 0 to 1",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "definite integrals",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "An integral that leads to zeta(2).",
+ "text": "integrate log(x)*log(1 - x) by x from 0 to 1",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "multiply",
+   [
+    "log",
+    "x"
+   ],
+   [
+    "log",
+    [
+     "subtract",
+     1,
+     "x"
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": 0,
+  "to": 1
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "multiply",
+      [
+       "log",
+       "x"
+      ],
+      [
+       "log",
+       [
+        "subtract",
+        1,
+        "x"
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": 1
+    }
+   ],
+   "text": [
+    "s1: integrate log(x)*log(1 - x) by x from 0 to 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "2 - pi^2/6"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

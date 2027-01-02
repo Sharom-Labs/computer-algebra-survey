@@ -1,0 +1,96 @@
+{
+ "id": 128,
+ "name": "maxima-series-f8ba95",
+ "title": "Series of bessel_i(0, 2*sqrt(r))",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [
+  "derivatives-and-series"
+ ],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "The terms of the series up to the given order.",
+ "text": "series of bessel_i(0, 2*sqrt(r)) in r at 0, below order 9",
+ "problem": {
+  "operation": "series",
+  "of": [
+   "bessel_i",
+   0,
+   [
+    "multiply",
+    2,
+    [
+     "sqrt",
+     "r"
+    ]
+   ]
+  ],
+  "variable": "r",
+  "at": 0,
+  "order": 9
+ },
+ "symbols": {
+  "r": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "series",
+     "of": [
+      "bessel_i",
+      0,
+      [
+       "multiply",
+       2,
+       [
+        "sqrt",
+        "r"
+       ]
+      ]
+     ],
+     "variable": "r",
+     "at": 0,
+     "order": 9
+    }
+   ],
+   "text": [
+    "s1: series of bessel_i(0, 2*sqrt(r)) in r at 0, below order 9"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://sourceforge.net/p/maxima/mailman/message/36505478/",
+  "license": null,
+  "sha256": "7e06ae3e160e78ec6367b1178d2e29fa0f34821118b56d758e56d97505f2d2aa"
+ },
+ "converted": "by program"
+}

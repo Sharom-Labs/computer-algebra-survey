@@ -1,0 +1,116 @@
+{
+ "id": 183,
+ "name": "reduce-integrate-b11b4f",
+ "title": "Integral of x^3*(x^2 + 1)^(9/14)",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "An antiderivative.",
+ "text": "integrate x^3*(x^2 + 1)^(9/14) over x",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "multiply",
+   [
+    "power",
+    "x",
+    3
+   ],
+   [
+    "power",
+    [
+     "add",
+     [
+      "power",
+      "x",
+      2
+     ],
+     1
+    ],
+    [
+     "divide",
+     9,
+     14
+    ]
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "multiply",
+      [
+       "power",
+       "x",
+       3
+      ],
+      [
+       "power",
+       [
+        "add",
+        [
+         "power",
+         "x",
+         2
+        ],
+        1
+       ],
+       [
+        "divide",
+        9,
+        14
+       ]
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate x^3*(x^2 + 1)^(9/14) over x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "antiderivative"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker differentiates the answer."
+ },
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE developers' mailing list",
+  "url": "https://sourceforge.net/p/reduce-algebra/mailman/message/58720894/",
+  "license": null,
+  "sha256": "929d58e018c42901093de11f18e1ed95066d493a488d4c9d0fae5b207def5d9f"
+ },
+ "converted": "by program"
+}

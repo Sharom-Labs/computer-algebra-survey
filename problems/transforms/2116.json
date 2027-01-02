@@ -1,0 +1,149 @@
+{
+ "id": 2116,
+ "name": "inverse-laplace-transform-with-roots-and-cosine",
+ "title": "Inverse of exp(-sqrt(a s)) cos(sqrt(a s))/sqrt(s)",
+ "since": "2027.1",
+ "topic": "transforms",
+ "secondary_topics": [],
+ "subtopic": "inverse Laplace transforms",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A table entry that two systems left undone.",
+ "text": "inverse Laplace transform of exp(-sqrt(a*s))*cos(sqrt(a*s))/sqrt(s) from s to t",
+ "problem": {
+  "operation": "inverse_laplace_transform",
+  "of": [
+   "divide",
+   [
+    "multiply",
+    [
+     "exp",
+     [
+      "negate",
+      [
+       "sqrt",
+       [
+        "multiply",
+        "a",
+        "s"
+       ]
+      ]
+     ]
+    ],
+    [
+     "cos",
+     [
+      "sqrt",
+      [
+       "multiply",
+       "a",
+       "s"
+      ]
+     ]
+    ]
+   ],
+   [
+    "sqrt",
+    "s"
+   ]
+  ],
+  "variable": "s",
+  "result": "t"
+ },
+ "symbols": {
+  "s": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "t": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "inverse_laplace_transform",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       [
+        "exp",
+        [
+         "negate",
+         [
+          "sqrt",
+          [
+           "multiply",
+           "a",
+           "s"
+          ]
+         ]
+        ]
+       ],
+       [
+        "cos",
+        [
+         "sqrt",
+         [
+          "multiply",
+          "a",
+          "s"
+         ]
+        ]
+       ]
+      ],
+      [
+       "sqrt",
+       "s"
+      ]
+     ],
+     "variable": "s",
+     "result": "t"
+    }
+   ],
+   "text": [
+    "s1: inverse Laplace transform of exp(-sqrt(a*s))*cos(sqrt(a*s))/sqrt(s) from s to t"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "cos(a/(2*t))/sqrt(pi*t)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Write the cosine with exponentials: the real part of the known inverse exp(-b^2/(4t))/sqrt(pi t) of exp(-b sqrt(s))/sqrt(s), with b^2 = a (1 + i)^2 = 2 i a."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/804257",
+  "license": "CC BY-SA 3.0",
+  "sha256": "1392acd8d76d69f85ef0296857665c239fe057108a871a8f8b49b40da1547c82"
+ },
+ "converted": "by hand"
+}

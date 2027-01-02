@@ -1,0 +1,129 @@
+{
+ "id": 2201,
+ "name": "smallest-square-in-a-linear-equation",
+ "title": "Least t^2 with 3t + 16u = 1 for whole numbers",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "extreme values over whole numbers",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The least value over whole numbers.",
+ "text": "minimum of t^2 over t, u with 3*t + 16*u = 1",
+ "problem": {
+  "operation": "minimum",
+  "of": [
+   "power",
+   "t",
+   2
+  ],
+  "variables": [
+   "list",
+   "t",
+   "u"
+  ],
+  "subject_to": [
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      3,
+      "t"
+     ],
+     [
+      "multiply",
+      16,
+      "u"
+     ]
+    ],
+    1
+   ]
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "integer"
+  },
+  "u": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "minimum",
+     "of": [
+      "power",
+      "t",
+      2
+     ],
+     "variables": [
+      "list",
+      "t",
+      "u"
+     ],
+     "subject_to": [
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         3,
+         "t"
+        ],
+        [
+         "multiply",
+         16,
+         "u"
+        ]
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: minimum of t^2 over t, u with 3*t + 16*u = 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "25"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/26614",
+  "license": "CC BY-SA 3.0",
+  "sha256": "90a0eb760e1150593c2804e7f9db5d886d5bf6b035bf73c90508357989557cfa"
+ },
+ "converted": "by hand"
+}

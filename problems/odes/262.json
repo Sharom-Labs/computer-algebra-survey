@@ -1,0 +1,155 @@
+{
+ "id": 262,
+ "name": "maple-solve-ode-83f43b",
+ "title": "derivative(y(x), x, 1) + y(x)^2 = a*x + b",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The functions y(x).",
+ "text": "solve derivative(y(x), x, 1) + y(x)^2 = a*x + b for y",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "call",
+       "y",
+       "x"
+      ],
+      "x",
+      1
+     ],
+     [
+      "power",
+      [
+       "call",
+       "y",
+       "x"
+      ],
+      2
+     ]
+    ],
+    [
+     "add",
+     [
+      "multiply",
+      "a",
+      "x"
+     ],
+     "b"
+    ]
+   ]
+  ],
+  "functions": [
+   "y"
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "y",
+          "x"
+         ],
+         "x",
+         1
+        ],
+        [
+         "power",
+         [
+          "call",
+          "y",
+          "x"
+         ],
+         2
+        ]
+       ],
+       [
+        "add",
+        [
+         "multiply",
+         "a",
+         "x"
+        ],
+        "b"
+       ]
+      ]
+     ],
+     "functions": [
+      "y"
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(x), x, 1) + y(x)^2 = a*x + b for y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "ode",
+  "constants": 1
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the function into the equation."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/24093684",
+  "license": "CC BY-SA 3.0",
+  "sha256": "e7599ff191636c9796f869ae87e86eb05b72f31919f22454b20134ddf1369ebc"
+ },
+ "converted": "by program"
+}

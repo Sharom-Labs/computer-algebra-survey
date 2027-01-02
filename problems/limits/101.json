@@ -1,0 +1,118 @@
+{
+ "id": 101,
+ "name": "maple-limit-e638f9",
+ "title": "Limit of n^2/(n^2 + 30*n + 189) as n goes to oo",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of n^2/(n^2 + 30*n + 189) for n -> oo",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "divide",
+   [
+    "power",
+    "n",
+    2
+   ],
+   [
+    "add",
+    [
+     "power",
+     "n",
+     2
+    ],
+    [
+     "multiply",
+     30,
+     "n"
+    ],
+    189
+   ]
+  ],
+  "variable": "n",
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "n": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "divide",
+      [
+       "power",
+       "n",
+       2
+      ],
+      [
+       "add",
+       [
+        "power",
+        "n",
+        2
+       ],
+       [
+        "multiply",
+        30,
+        "n"
+       ],
+       189
+      ]
+     ],
+     "variable": "n",
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of n^2/(n^2 + 30*n + 189) for n -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1688389",
+  "license": "CC BY-SA 3.0",
+  "sha256": "cdb1c23ab4e7f10c2712a07f02ea705e966b54781366b5b532d498f8c36dd392"
+ },
+ "converted": "by program"
+}

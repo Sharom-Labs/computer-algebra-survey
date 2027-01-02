@@ -1,0 +1,143 @@
+{
+ "id": 4141,
+ "name": "save-and-cut-the-file",
+ "title": "Half of the file is missing",
+ "since": "2027.1",
+ "topic": "saving-and-loading",
+ "secondary_topics": [],
+ "subtopic": "damaged or unsafe files",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A clear error for a file that can't be read. Ours is cut in half.",
+ "text": "save sin(x)^2 + x^3/7 + exp(-x)*(x + 1), and open it in a new session",
+ "problem": {
+  "operation": "save",
+  "of": [
+   "add",
+   [
+    "power",
+    [
+     "sin",
+     "x"
+    ],
+    2
+   ],
+   [
+    "divide",
+    [
+     "power",
+     "x",
+     3
+    ],
+    7
+   ],
+   [
+    "multiply",
+    [
+     "exp",
+     [
+      "negate",
+      "x"
+     ]
+    ],
+    [
+     "add",
+     "x",
+     1
+    ]
+   ]
+  ],
+  "then": [],
+  "damaged": "cut"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "save",
+     "of": [
+      "add",
+      [
+       "power",
+       [
+        "sin",
+        "x"
+       ],
+       2
+      ],
+      [
+       "divide",
+       [
+        "power",
+        "x",
+        3
+       ],
+       7
+      ],
+      [
+       "multiply",
+       [
+        "exp",
+        [
+         "negate",
+         "x"
+        ]
+       ],
+       [
+        "add",
+        "x",
+        1
+       ]
+      ]
+     ],
+     "then": [],
+     "damaged": "cut"
+    }
+   ],
+   "text": [
+    "s1: save sin(x)^2 + x^3/7 + exp(-x)*(x + 1), and open it in a new session"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "saved",
+  "then": [],
+  "damaged": "cut"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Half a file can't be opened."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/16027",
+  "license": "CC BY-SA 3.0",
+  "sha256": "841b3bd34228045be46eab66903aee7a93b7e9008d23027118c2eda60bbc5472"
+ },
+ "converted": "by hand"
+}

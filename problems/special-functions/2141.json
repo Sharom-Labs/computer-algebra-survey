@@ -1,0 +1,125 @@
+{
+ "id": 2141,
+ "name": "integral-of-two-legendre-polynomials",
+ "title": "Integral of P_1 P_(2l+1) from -1 to 1",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [],
+ "subtopic": "orthogonal polynomials",
+ "difficulties": [
+  "conditions",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Orthogonality with the exceptional case; the system gave 0 for every l.",
+ "text": "integrate legendre_p(1, x)*legendre_p(2*l + 1, x) by x from -1 to 1",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "multiply",
+   [
+    "legendre_p",
+    1,
+    "x"
+   ],
+   [
+    "legendre_p",
+    [
+     "add",
+     [
+      "multiply",
+      2,
+      "l"
+     ],
+     1
+    ],
+    "x"
+   ]
+  ],
+  "variable": "x",
+  "from": -1,
+  "to": 1
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "l": {
+   "domain": "natural"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "multiply",
+      [
+       "legendre_p",
+       1,
+       "x"
+      ],
+      [
+       "legendre_p",
+       [
+        "add",
+        [
+         "multiply",
+         2,
+         "l"
+        ],
+        1
+       ],
+       "x"
+      ]
+     ],
+     "variable": "x",
+     "from": -1,
+     "to": 1
+    }
+   ],
+   "text": [
+    "s1: integrate legendre_p(1, x)*legendre_p(2*l + 1, x) by x from -1 to 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "piecewise([2/3, l = 0], [0, true])",
+  "special": [
+   {
+    "l": "0"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/231472",
+  "license": "CC BY-SA 4.0",
+  "sha256": "476c088dfbe43b06820b7a1c002c3e7e87c04fbb99f2899df9652d6a09117416"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,85 @@
+{
+ "id": 137,
+ "name": "fricas-sum-298f01",
+ "title": "Sum of m^4 from 1 to k",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The value of the sum, without a sum sign.",
+ "text": "sum m^4 for m from 1 to k",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "power",
+   "m",
+   4
+  ],
+  "variable": "m",
+  "from": 1,
+  "to": "k"
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer"
+  },
+  "m": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "power",
+      "m",
+      4
+     ],
+     "variable": "m",
+     "from": 1,
+     "to": "k"
+    }
+   ],
+   "text": [
+    "s1: sum m^4 for m from 1 to k"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "FriCAS",
+  "site": "FriCAS test files",
+  "url": "https://github.com/fricas/fricas/blob/f6c146ab9517fd88a3ebe49c1e996616aee61c61/src/input/calculus2.input",
+  "license": "BSD-3-Clause",
+  "sha256": "634e45b9e3f889c8c255643396d91dd06e85ff1927c5f7928481430b214420fd"
+ },
+ "converted": "by program"
+}

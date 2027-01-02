@@ -4,6 +4,7 @@
 "Correct" is strong numeric evidence at many points, not a proof; "not correct" comes with a point that shows it.
 """
 import random
+import signal
 
 import mpmath as mp
 
@@ -215,12 +216,20 @@ def truth(goal, env):
     if op == "integrate":
         return real(integral(f, real(value(goal["from"], env)), real(value(goal["to"], env))))
     if op == "sum":
-        low, high = value(goal["from"], env), value(goal["to"], env)
+        low, high = real(value(goal["from"], env)), real(value(goal["to"], env))
+        if isinstance(low, mp.mpc) or isinstance(high, mp.mpc):
+            raise Undefined("a limit of the sum isn't real")
         if not mp.isinf(high) and (high < low or high - low > 2000):
             raise Undefined("empty or long sum")
         if mp.isinf(high):
             with mp.workdps(30):
-                total, error = mp.nsum(lambda k: f(mp.mpf(int(k))), [int(low), mp.inf], error=True)
+                settled = mp.nsum(lambda k: f(mp.mpf(int(k))), [int(low), mp.inf], error=True)
+            # with one of its methods, nsum returns the sum alone although the error was asked for
+            total, error = settled if isinstance(settled, tuple) else (settled, None)
+            if error is None:
+                with mp.workdps(45):
+                    again = mp.nsum(lambda k: f(mp.mpf(int(k))), [int(low), mp.inf])
+                error = abs(again - total)
             if error > 1e-12 * (1 + abs(total)):
                 raise Undefined("the sum doesn't settle")
             return total
@@ -240,6 +249,8 @@ def truth(goal, env):
             c = mp.taylor(f, at, goal["order"] - 1)
         except (ZeroDivisionError, ValueError) as error:
             raise Undefined(str(error)) from None
+        if max(map(abs, c)) > mp.mpf(10) ** 20:
+            raise Undefined("no Taylor series there")
         return mp.fsum(a * (env[x] - at) ** k for k, a in enumerate(c))
     if op == "determinant":
         return real(mp.det(value(goal["of"], env)))
@@ -262,15 +273,29 @@ def exactly(v, known, goal):
 # ---------------------------------------------------------------- judging by kind of problem
 
 def findings(problem, way, answer):
-    """correct, complete, and conditions of an answer that has a value, a truth value, values, or solutions."""
+    """correct, complete, and conditions of an answer that has a value, a truth value, values, or solutions.
+
+    An answer only counts as wrong if it is also wrong when calculated with three times as many digits: differences of large
+    numbers can lose more digits than we start with. The checker may take as long for an answer as a system may take for it."""
+    def stop(*_):
+        raise TimeoutError("more than 60 s of processor time")
+    before = signal.signal(signal.SIGVTALRM, stop)
+    signal.setitimer(signal.ITIMER_VIRTUAL, 60)
     try:
-        return _findings(problem, way, answer)
+        first = _findings(problem, way, answer)
+        if first["correct"] != "no":
+            return first
+        with mp.workdps(3 * mp.mp.dps):
+            return _findings(problem, way, answer)
     except Unknown as error:
         return found("undecided", "not known", correct_why=f"can't evaluate: {error}")
     except Undefined as error:
         return found("undecided", "not known", correct_why=f"undefined: {error}")
-    except (mp.libmp.NoConvergence, ValueError, TypeError, ArithmeticError, KeyError, IndexError) as error:
+    except (mp.libmp.NoConvergence, ValueError, TypeError, ArithmeticError, KeyError, IndexError, TimeoutError) as error:
         return found("undecided", "not known", correct_why=f"checker: {type(error).__name__}: {error}")
+    finally:
+        signal.setitimer(signal.ITIMER_VIRTUAL, 0)
+        signal.signal(signal.SIGVTALRM, before)
 
 
 def _findings(problem, way, answer):
@@ -291,7 +316,7 @@ def _findings(problem, way, answer):
         flat = [x for c in answer.get("cases", []) for x in c.get("solutions", [])]
         return found("yes") if not flat or all(u in symbols(x[u]) for x in flat) else found("undecided", correct_why="gives a formula where we know of none; look at it")
     if method == "no_limit":
-        return found("yes") if v == ["const", "zoo"] or "no_limit" in show(v) else found("no", conditions="none stated", correct_why=f"said {show(v)}, but the one-sided limits differ")
+        return found("yes") if v == ["const", "zoo"] or "no_limit" in show(v) else found("no", conditions="none stated", correct_why=f"said {show(v)}, but no such value exists")
     if method in ("equals", "computed"):
         known = tree(check["value"]) if method == "equals" else None
         f = exactly(v, known, goal)
@@ -379,7 +404,10 @@ def search(problem, goal, env):
         return [], False
     u = unknowns[0]
     d = problem["symbols"].get(u, {"domain": "complex"})
-    f = lambda t: value(equations[0][1], {**env, u: t}) - value(equations[0][2], {**env, u: t})
+    def f(t):
+        if abs(t) > 10**6:
+            raise ValueError("the search runs away")  # the tangent of a gigantic number would take forever
+        return value(equations[0][1], {**env, u: t}) - value(equations[0][2], {**env, u: t})
     allowed = lambda t: not outside(real(t), d)
     with mp.workdps(30):
         if polynomial(equations[0], u):
@@ -497,8 +525,8 @@ def solutions(problem, check, goal, answer, points, tolerance):
             raise Undefined("says that there is no solution, which we can't confirm")
         return "", "", whole or "count" in check
 
-    good, whole, missing, left_out, note = 0, True, "", "", "no parameter point"
-    for p in points if "known" in check and check["known"] is not None or "count" in check else points[:5]:
+    good, whole, missing, left_out, note, fails = 0, True, "", "", "no parameter point", ""
+    for p in points:
         try:
             wrong, lacks, all_known = at(p, check.get("known"))
         except Excluded:
@@ -508,11 +536,14 @@ def solutions(problem, check, goal, answer, points, tolerance):
             note = str(error)
             continue
         if wrong:
-            return found("no", "not known", "stated but wrong" if states else "none stated", correct_why=wrong)
+            fails = fails or wrong
+            continue
         good, whole, missing = good + 1, whole and all_known, missing or lacks
+    if fails and not good:
+        return found("no", "not known", "stated but wrong" if states else "none stated", correct_why=fails)
     if not good:
         return found("undecided", "not known", "needlessly narrow" if left_out else "not known", correct_why=left_out or note, conditions_why=left_out)
-    dropped = ""
+    dropped = fails  # solutions for a part of the values of the letters, and the answer doesn't say so
     for p, known in special_points(check, samples(problem, problem["symbols"])):
         try:
             wrong, lacks, _ = at(p, known, listed=bool(known))
@@ -532,6 +563,16 @@ def region(goal, check, answer):
     x, claims = goal["unknowns"][1], goal["equations"][1:]
     grid = [mp.mpf(k) / 7 + mp.mpf("0.013") for k in range(-60, 61)] + [value(tree(p), {}) for p in check.get("points", [])]
     case, missing = answer["cases"][0], ""
+    # single points lie between the places of the grid: those that the answer names, and the roots of the equations
+    grid += [value(s[x], {}) for s in case["solutions"]] if "region" not in case else []
+    for c in claims:
+        if c[0] == "eq":
+            for start in range(-9, 10, 2):
+                try:
+                    root = mp.findroot(lambda t: value(c[1], {x: t}) - value(c[2], {x: t}), mp.mpf(start) + mp.mpf("0.013"))
+                except (ValueError, ZeroDivisionError, Undefined, TypeError):
+                    continue
+                grid += [root] if isinstance(root, mp.mpf) else []
 
     def inside(t):
         if "region" in case:
@@ -566,6 +607,32 @@ def in_interval(domain, t):
     return (t > low or (t == low and not open_low)) and (t < high or (t == high and not open_high))
 
 
+def independent(row, names, variable, constants, env):
+    """In how many independent directions the constants change the functions: the rank of the derivatives by the constants, at several
+    places. C1*exp(x) + C2*exp(x) has two letters, but only one direction."""
+    places, h, table, rank = [env[variable] * (1 + mp.mpf(k) / 11) for k in range(3 * len(constants) + 2)], mp.mpf(10) ** -12, [], 0
+    for c in constants:
+        line = []
+        for f in names:
+            for s in places:
+                try:
+                    up, down = (value(row[f], {**env, variable: s, c: env[c] + d}) for d in (h, -h))
+                except Undefined:
+                    line.append(None)
+                else:
+                    line.append((up - down) / (2 * h))
+        table.append(line)
+    table = [list(column) for column in zip(*table) if None not in column]  # one row for each place, one column for each constant
+    table = [[x / size for x in r] for r in table for size in [max((abs(x) for x in r), default=0)] if size > 1e-20]
+    while table:  # elimination with the largest pivot
+        i, j = max(((i, j) for i, r in enumerate(table) for j in range(len(r))), key=lambda ij: abs(table[ij[0]][ij[1]]))
+        if abs(table[i][j]) < 1e-13:
+            break
+        pivot, rank = table[i], rank + 1
+        table = [[x - r[j] / pivot[j] * y for x, y in zip(r, pivot)] for k, r in enumerate(table) if k != i]
+    return rank
+
+
 def ode(problem, check, goal, answer, points):
     t, names = goal["variable"], goal["functions"]
     rows = [s for c in answer["cases"] for s in c.get("solutions", [])] + [f["element"] for c in answer["cases"] for f in c.get("families", [])]
@@ -576,7 +643,7 @@ def ode(problem, check, goal, answer, points):
     for row in rows:
         declared = set(problem["symbols"]) | {t}
         constants = sorted(set().union(*(symbols(row[f]) for f in names)) - declared)
-        most, states = max(most, len(constants)), states or any(conditional(row[f]) for f in names)
+        states, rank = states or any(conditional(row[f]) for f in names), 0
         for p in points:
             env = {**p, **{c: mp.mpf(rng.uniform(0.2, 2)) for c in constants}}
             funcs = {f: (lambda s, f=f: value(row[f], {**env, t: s})) for f in names}
@@ -588,6 +655,9 @@ def ode(problem, check, goal, answer, points):
                 good += 1
             except Undefined:
                 continue
+            if rank < len(constants):
+                rank = max(rank, independent(row, names, t, constants, env))
+        most = max(most, rank)
         for f, order, at, want in goal.get("initial", []):
             p = points[0]
             g = lambda s: value(row[f], {**p, t: s})
@@ -599,7 +669,7 @@ def ode(problem, check, goal, answer, points):
                 return found("no", "not known", correct_why=f"{f} has the value {mp.nstr(got, 6) if got is not None else 'undefined'} at the start")
     if not good:
         return found("undecided", "not known", correct_why="undefined at every point")
-    missing = f"{most} of {check['constants']} constants" if most < check["constants"] else ""
+    missing = f"{most} of {check['constants']} independent constants" if most < check["constants"] else ""
     # all constants are there; a nonlinear equation may still have singular solutions
     return found("yes", "some missing" if missing else "every result" if check.get("linear") or goal.get("initial") else "not known", "all stated" if states else "not known" if set(problem["symbols"]) - {t} else "none needed",
                  complete_why=missing or ("" if check.get("linear") or goal.get("initial") else "has all constants; further single solutions weren't looked for"))

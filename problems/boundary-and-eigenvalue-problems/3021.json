@@ -1,0 +1,247 @@
+{
+ "id": 3021,
+ "name": "shifted-neumann-eigenvalues",
+ "title": "y'' + 3y + k y = 0 with zero slope at both ends",
+ "since": "2027.1",
+ "topic": "boundary-and-eigenvalue-problems",
+ "secondary_topics": [],
+ "subtopic": "eigenvalue problems",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "All k and y on 0 <= x <= pi; the first k is -3, with a constant y.",
+ "text": "find all k and y other than 0 with derivative(y(x), x, 2) + 3*y(x) + k*y(x) = 0, with at(derivative(y(x), x, 1), x, 0) = 0, at(derivative(y(x), x, 1), x, pi) = 0",
+ "problem": {
+  "operation": "solve_eigenproblem",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "call",
+       "y",
+       "x"
+      ],
+      "x",
+      2
+     ],
+     [
+      "multiply",
+      3,
+      [
+       "call",
+       "y",
+       "x"
+      ]
+     ],
+     [
+      "multiply",
+      "k",
+      [
+       "call",
+       "y",
+       "x"
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "parameter": "k",
+  "variable": "x",
+  "conditions": [
+   "list",
+   [
+    "eq",
+    [
+     "at",
+     [
+      "derivative",
+      [
+       "call",
+       "y",
+       "x"
+      ],
+      "x",
+      1
+     ],
+     "x",
+     0
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "at",
+     [
+      "derivative",
+      [
+       "call",
+       "y",
+       "x"
+      ],
+      "x",
+      1
+     ],
+     "x",
+     [
+      "const",
+      "pi"
+     ]
+    ],
+    0
+   ]
+  ],
+  "functions": [
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "k": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_eigenproblem",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "y",
+          "x"
+         ],
+         "x",
+         2
+        ],
+        [
+         "multiply",
+         3,
+         [
+          "call",
+          "y",
+          "x"
+         ]
+        ],
+        [
+         "multiply",
+         "k",
+         [
+          "call",
+          "y",
+          "x"
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "parameter": "k",
+     "variable": "x",
+     "conditions": [
+      "list",
+      [
+       "eq",
+       [
+        "at",
+        [
+         "derivative",
+         [
+          "call",
+          "y",
+          "x"
+         ],
+         "x",
+         1
+        ],
+        "x",
+        0
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "at",
+        [
+         "derivative",
+         [
+          "call",
+          "y",
+          "x"
+         ],
+         "x",
+         1
+        ],
+        "x",
+        [
+         "const",
+         "pi"
+        ]
+       ],
+       0
+      ]
+     ],
+     "functions": [
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: find all k and y other than 0 with derivative(y(x), x, 2) + 3*y(x) + k*y(x) = 0, with at(derivative(y(x), x, 1), x, 0) = 0, at(derivative(y(x), x, 1), x, pi) = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "eigenproblem",
+  "values": "n^2 - 3",
+  "first": 0
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/38441",
+  "license": "CC BY-SA 3.0",
+  "sha256": "9ff01f5b87df9811eef57a244d6fda3c1d153b39a727a5cbca5a4aa18d55e2e3"
+ },
+ "converted": "by hand"
+}

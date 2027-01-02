@@ -1,0 +1,80 @@
+{
+ "id": 97,
+ "name": "reduce-series-d0de1f",
+ "title": "Series of gamma(x)",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [
+  "derivatives-and-series"
+ ],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "The terms of the series up to the given order.",
+ "text": "series of gamma(x) in x at 1, below order 7",
+ "problem": {
+  "operation": "series",
+  "of": [
+   "gamma",
+   "x"
+  ],
+  "variable": "x",
+  "at": 1,
+  "order": 7
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "series",
+     "of": [
+      "gamma",
+      "x"
+     ],
+     "variable": "x",
+     "at": 1,
+     "order": 7
+    }
+   ],
+   "text": [
+    "s1: series of gamma(x) in x at 1, below order 7"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE developers' mailing list",
+  "url": "https://sourceforge.net/p/reduce-algebra/mailman/message/34597273/",
+  "license": null,
+  "sha256": "978de1a29edd0eb8c3d99a53ff5cf9237f0738eb9f4e1a49dd8a91efd0c96085"
+ },
+ "converted": "by program"
+}

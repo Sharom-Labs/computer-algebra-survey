@@ -1,0 +1,94 @@
+{
+ "id": 2074,
+ "name": "convergence-of-the-logarithmic-series",
+ "title": "Does the sum of 1/(n log(n)) converge?",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "convergence",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The integral test decides; the ratio and root tests do not.",
+ "text": "does the sum of 1/(n*log(n)) for n from 2 to oo converge?",
+ "problem": {
+  "operation": "converges",
+  "of": [
+   "divide",
+   1,
+   [
+    "multiply",
+    "n",
+    [
+     "log",
+     "n"
+    ]
+   ]
+  ],
+  "variable": "n",
+  "from": 2
+ },
+ "symbols": {
+  "n": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "converges",
+     "of": [
+      "divide",
+      1,
+      [
+       "multiply",
+       "n",
+       [
+        "log",
+        "n"
+       ]
+      ]
+     ],
+     "variable": "n",
+     "from": 2
+    }
+   ],
+   "text": [
+    "s1: does the sum of 1/(n*log(n)) for n from 2 to oo converge?"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "truth",
+  "value": false
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The integral of 1/(x log(x)) is log(log(x)), which grows without bound. Mathematica 15.0 agrees."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,88 @@
+{
+ "id": 4166,
+ "name": "units-meters-plus-seconds",
+ "title": "Three meters plus two seconds",
+ "since": "2027.1",
+ "topic": "units",
+ "secondary_topics": [],
+ "subtopic": "units that don't fit",
+ "difficulties": [
+  "no answer exists"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "A length plus a time, which has to be refused.",
+ "text": "quantity(3, meter) + quantity(2, second)",
+ "problem": {
+  "operation": "calculate_units",
+  "of": [
+   "add",
+   [
+    "quantity",
+    3,
+    "meter"
+   ],
+   [
+    "quantity",
+    2,
+    "second"
+   ]
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "calculate_units",
+     "of": [
+      "add",
+      [
+       "quantity",
+       3,
+       "meter"
+      ],
+      [
+       "quantity",
+       2,
+       "second"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: quantity(3, meter) + quantity(2, second)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "quantity"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The two have different dimensions."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": null,
+  "site": "physics",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

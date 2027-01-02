@@ -1,0 +1,207 @@
+{
+ "id": 3019,
+ "name": "particle-in-a-centered-box",
+ "title": "Particle in a box around the origin",
+ "since": "2027.1",
+ "topic": "boundary-and-eigenvalue-problems",
+ "secondary_topics": [],
+ "subtopic": "eigenvalue problems",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "physicist",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "All k and y with -y'' = k y and y = 0 at -L/2 and L/2; sines and cosines alternate.",
+ "text": "find all k and y other than 0 with -derivative(y(x), x, 2) = k*y(x), with y(-L/2) = 0, y(L/2) = 0",
+ "problem": {
+  "operation": "solve_eigenproblem",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "negate",
+     [
+      "derivative",
+      [
+       "call",
+       "y",
+       "x"
+      ],
+      "x",
+      2
+     ]
+    ],
+    [
+     "multiply",
+     "k",
+     [
+      "call",
+      "y",
+      "x"
+     ]
+    ]
+   ]
+  ],
+  "parameter": "k",
+  "variable": "x",
+  "conditions": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "y",
+     [
+      "divide",
+      [
+       "negate",
+       "L"
+      ],
+      2
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "call",
+     "y",
+     [
+      "divide",
+      "L",
+      2
+     ]
+    ],
+    0
+   ]
+  ],
+  "functions": [
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "L": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "k": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_eigenproblem",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "negate",
+        [
+         "derivative",
+         [
+          "call",
+          "y",
+          "x"
+         ],
+         "x",
+         2
+        ]
+       ],
+       [
+        "multiply",
+        "k",
+        [
+         "call",
+         "y",
+         "x"
+        ]
+       ]
+      ]
+     ],
+     "parameter": "k",
+     "variable": "x",
+     "conditions": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "y",
+        [
+         "divide",
+         [
+          "negate",
+          "L"
+         ],
+         2
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "call",
+        "y",
+        [
+         "divide",
+         "L",
+         2
+        ]
+       ],
+       0
+      ]
+     ],
+     "functions": [
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: find all k and y other than 0 with -derivative(y(x), x, 2) = k*y(x), with y(-L/2) = 0, y(L/2) = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "eigenproblem",
+  "values": "(n*pi/L)^2"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "notes": "The question starts from the eigenfunctions; the problem behind them is ours to state.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/39378",
+  "license": "CC BY-SA 3.0",
+  "sha256": "47d95dbfa1097c71ad196710d0d1b353f1090c178306f7b6eb01685512a1fe86"
+ },
+ "converted": "by hand"
+}

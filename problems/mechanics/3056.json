@@ -1,0 +1,351 @@
+{
+ "id": 3056,
+ "name": "runge-lenz-vector-is-conserved",
+ "title": "A conserved vector of planetary motion",
+ "since": "2027.1",
+ "topic": "mechanics",
+ "secondary_topics": [],
+ "subtopic": "conserved quantities",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The Poisson bracket of the first component of the Runge-Lenz vector and the energy, which is zero.",
+ "text": "Poisson bracket of q*(x*q - y*p) - r*(z*p - x*r) - k*x/sqrt(x^2 + y^2 + z^2) and (p^2 + q^2 + r^2)/2 - k/sqrt(x^2 + y^2 + z^2) (positions x, y, z, momenta p, q, r)",
+ "problem": {
+  "operation": "poisson_bracket",
+  "of": [
+   "list",
+   [
+    "subtract",
+    [
+     "subtract",
+     [
+      "multiply",
+      "q",
+      [
+       "subtract",
+       [
+        "multiply",
+        "x",
+        "q"
+       ],
+       [
+        "multiply",
+        "y",
+        "p"
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      "r",
+      [
+       "subtract",
+       [
+        "multiply",
+        "z",
+        "p"
+       ],
+       [
+        "multiply",
+        "x",
+        "r"
+       ]
+      ]
+     ]
+    ],
+    [
+     "divide",
+     [
+      "multiply",
+      "k",
+      "x"
+     ],
+     [
+      "sqrt",
+      [
+       "add",
+       [
+        "power",
+        "x",
+        2
+       ],
+       [
+        "power",
+        "y",
+        2
+       ],
+       [
+        "power",
+        "z",
+        2
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "subtract",
+    [
+     "divide",
+     [
+      "add",
+      [
+       "power",
+       "p",
+       2
+      ],
+      [
+       "power",
+       "q",
+       2
+      ],
+      [
+       "power",
+       "r",
+       2
+      ]
+     ],
+     2
+    ],
+    [
+     "divide",
+     "k",
+     [
+      "sqrt",
+      [
+       "add",
+       [
+        "power",
+        "x",
+        2
+       ],
+       [
+        "power",
+        "y",
+        2
+       ],
+       [
+        "power",
+        "z",
+        2
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "positions": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ],
+  "momenta": [
+   "list",
+   "p",
+   "q",
+   "r"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  },
+  "p": {
+   "domain": "real"
+  },
+  "q": {
+   "domain": "real"
+  },
+  "r": {
+   "domain": "real"
+  },
+  "k": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "poisson_bracket",
+     "of": [
+      "list",
+      [
+       "subtract",
+       [
+        "subtract",
+        [
+         "multiply",
+         "q",
+         [
+          "subtract",
+          [
+           "multiply",
+           "x",
+           "q"
+          ],
+          [
+           "multiply",
+           "y",
+           "p"
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         "r",
+         [
+          "subtract",
+          [
+           "multiply",
+           "z",
+           "p"
+          ],
+          [
+           "multiply",
+           "x",
+           "r"
+          ]
+         ]
+        ]
+       ],
+       [
+        "divide",
+        [
+         "multiply",
+         "k",
+         "x"
+        ],
+        [
+         "sqrt",
+         [
+          "add",
+          [
+           "power",
+           "x",
+           2
+          ],
+          [
+           "power",
+           "y",
+           2
+          ],
+          [
+           "power",
+           "z",
+           2
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "subtract",
+       [
+        "divide",
+        [
+         "add",
+         [
+          "power",
+          "p",
+          2
+         ],
+         [
+          "power",
+          "q",
+          2
+         ],
+         [
+          "power",
+          "r",
+          2
+         ]
+        ],
+        2
+       ],
+       [
+        "divide",
+        "k",
+        [
+         "sqrt",
+         [
+          "add",
+          [
+           "power",
+           "x",
+           2
+          ],
+          [
+           "power",
+           "y",
+           2
+          ],
+          [
+           "power",
+           "z",
+           2
+          ]
+         ]
+        ]
+       ]
+      ]
+     ],
+     "positions": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ],
+     "momenta": [
+      "list",
+      "p",
+      "q",
+      "r"
+     ]
+    }
+   ],
+   "text": [
+    "s1: Poisson bracket of q*(x*q - y*p) - r*(z*p - x*r) - k*x/sqrt(x^2 + y^2 + z^2) and (p^2 + q^2 + r^2)/2 - k/sqrt(x^2 + y^2 + z^2) (positions x, y, z, momenta p, q, r)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "0"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

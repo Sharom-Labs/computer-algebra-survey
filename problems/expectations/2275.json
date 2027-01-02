@@ -1,0 +1,120 @@
+{
+ "id": 2275,
+ "name": "mean-of-the-later-of-two-exponential-times",
+ "title": "E max(X, Y) for exponential variables with rates a and b",
+ "since": "2027.1",
+ "topic": "expectations",
+ "secondary_topics": [],
+ "subtopic": "functions of two variables",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "max = X + Y - min.",
+ "text": "expected value of max(X, Y) for X ~ exponential(a), Y ~ exponential(b)",
+ "problem": {
+  "operation": "expectation",
+  "of": [
+   "max",
+   "X",
+   "Y"
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "exponential",
+     "a"
+    ]
+   ],
+   [
+    "Y",
+    [
+     "exponential",
+     "b"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "Y": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "b": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "expectation",
+     "of": [
+      "max",
+      "X",
+      "Y"
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "exponential",
+        "a"
+       ]
+      ],
+      [
+       "Y",
+       [
+        "exponential",
+        "b"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: expected value of max(X, Y) for X ~ exponential(a), Y ~ exponential(b)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1/a + 1/b - 1/(a + b)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

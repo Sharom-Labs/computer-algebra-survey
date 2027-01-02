@@ -1,0 +1,140 @@
+{
+ "id": 3121,
+ "name": "gaussian-curvature-of-a-bump",
+ "title": "Curvature of an axisymmetric bump",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "curvature of surfaces",
+ "difficulties": [],
+ "asked_by": "engineer",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The Gaussian curvature of z = exp(-r^2), in terms of r.",
+ "text": "Gaussian curvature of [r*cos(u), r*sin(u), exp(-r^2)]",
+ "problem": {
+  "operation": "gaussian_curvature",
+  "surface": [
+   "list",
+   [
+    "multiply",
+    "r",
+    [
+     "cos",
+     "u"
+    ]
+   ],
+   [
+    "multiply",
+    "r",
+    [
+     "sin",
+     "u"
+    ]
+   ],
+   [
+    "exp",
+    [
+     "negate",
+     [
+      "power",
+      "r",
+      2
+     ]
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "r",
+   "u"
+  ]
+ },
+ "symbols": {
+  "r": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "u": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "gaussian_curvature",
+     "surface": [
+      "list",
+      [
+       "multiply",
+       "r",
+       [
+        "cos",
+        "u"
+       ]
+      ],
+      [
+       "multiply",
+       "r",
+       [
+        "sin",
+        "u"
+       ]
+      ],
+      [
+       "exp",
+       [
+        "negate",
+        [
+         "power",
+         "r",
+         2
+        ]
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "r",
+      "u"
+     ]
+    }
+   ],
+   "text": [
+    "s1: Gaussian curvature of [r*cos(u), r*sin(u), exp(-r^2)]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "(4 - 8*r^2)*exp(-r^2)^2/(1 + 4*r^2*exp(-r^2)^2)^2"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "notes": "The question has an open profile f(r); exp(-r^2) is our choice.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/101959",
+  "license": "CC BY-SA 3.0",
+  "sha256": "5be83eeca1d88bc023760b702a7128234520019609fcf0ba06bffb7b803c3390"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,121 @@
+{
+ "id": 197,
+ "name": "reduce-simplify-e453d2",
+ "title": "Simplify sin(x/(2*y)) + sin(y/(3*x))",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "An equal expression in a shorter form.",
+ "text": "simplify sin(x/(2*y)) + sin(y/(3*x))",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "add",
+   [
+    "sin",
+    [
+     "divide",
+     "x",
+     [
+      "multiply",
+      2,
+      "y"
+     ]
+    ]
+   ],
+   [
+    "sin",
+    [
+     "divide",
+     "y",
+     [
+      "multiply",
+      3,
+      "x"
+     ]
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "add",
+      [
+       "sin",
+       [
+        "divide",
+        "x",
+        [
+         "multiply",
+         2,
+         "y"
+        ]
+       ]
+      ],
+      [
+       "sin",
+       [
+        "divide",
+        "y",
+        [
+         "multiply",
+         3,
+         "x"
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify sin(x/(2*y)) + sin(y/(3*x))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE test files",
+  "url": "https://github.com/reduce-algebra/reduce-algebra/blob/c15fb7cacb44248067de01d6239beac32b4a06ab/packages/regressions/2013-06-29-trigsimp.tst",
+  "license": "BSD-2-Clause",
+  "sha256": "8ac0eb5e6d89c02cb1af57f4d1af89548c5a3143126a8d60cea3e45b81250ce2"
+ },
+ "converted": "by program"
+}

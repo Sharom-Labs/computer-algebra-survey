@@ -1,0 +1,144 @@
+{
+ "id": 4094,
+ "name": "parallel-eigenvalues",
+ "title": "Does an eigenvalue problem use several cores?",
+ "since": "2027.1",
+ "topic": "parallelism",
+ "secondary_topics": [],
+ "subtopic": "by itself",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The eigenvalues of a symmetric matrix of numbers. The author has a 5,000 by 5,000 matrix; ours is small enough to be checked.",
+ "text": "Does an eigenvalue problem use several cores?: 1 question",
+ "problem": {
+  "operation": "parallel",
+  "jobs": [
+   {
+    "operation": "eigenvalues",
+    "of": [
+     "matrix",
+     [
+      "list",
+      2,
+      -1,
+      0,
+      0
+     ],
+     [
+      "list",
+      -1,
+      2,
+      -1,
+      0
+     ],
+     [
+      "list",
+      0,
+      -1,
+      2,
+      -1
+     ],
+     [
+      "list",
+      0,
+      0,
+      -1,
+      2
+     ]
+    ]
+   }
+  ],
+  "workers": 4,
+  "rounds": 1,
+  "how": "by itself"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "parallel",
+     "jobs": [
+      {
+       "operation": "eigenvalues",
+       "of": [
+        "matrix",
+        [
+         "list",
+         2,
+         -1,
+         0,
+         0
+        ],
+        [
+         "list",
+         -1,
+         2,
+         -1,
+         0
+        ],
+        [
+         "list",
+         0,
+         -1,
+         2,
+         -1
+        ],
+        [
+         "list",
+         0,
+         0,
+         -1,
+         2
+        ]
+       ]
+      }
+     ],
+     "workers": 4,
+     "rounds": 1,
+     "how": "by itself"
+    }
+   ],
+   "text": [
+    "s1: Does an eigenvalue problem use several cores?: 1 question"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "parallel",
+  "jobs": [
+   {
+    "method": "eigenvalues"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The eigenvalues of this matrix are 2 - 2 cos(k pi/5)."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/26243",
+  "license": "CC BY-SA 3.0",
+  "sha256": "450b8a460a1849286361d3d8717aedde0e486ca95c9a4de766970f2068b8816b"
+ },
+ "converted": "by hand"
+}

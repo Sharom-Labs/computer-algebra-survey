@@ -1,0 +1,296 @@
+{
+ "id": 3038,
+ "name": "start-values-against-an-algebraic-equation",
+ "title": "Circuit with impossible start values",
+ "since": "2027.1",
+ "topic": "systems-of-odes",
+ "secondary_topics": [],
+ "subtopic": "with algebraic equations",
+ "difficulties": [
+  "no answer exists"
+ ],
+ "asked_by": "engineer",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The statement that no solution has both currents equal to 1 at the start.",
+ "text": "solve -4*(a(t) - 2) - 12*(a(t) - b(t)) = 0, -12*(b(t) - a(t)) - 4*b(t) - 3.5*derivative(b(t), t, 1) = 0 for a, b, a(0) = 1, b(0) = 1",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      -4,
+      [
+       "subtract",
+       [
+        "call",
+        "a",
+        "t"
+       ],
+       2
+      ]
+     ],
+     [
+      "multiply",
+      12,
+      [
+       "subtract",
+       [
+        "call",
+        "a",
+        "t"
+       ],
+       [
+        "call",
+        "b",
+        "t"
+       ]
+      ]
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "subtract",
+      [
+       "multiply",
+       -12,
+       [
+        "subtract",
+        [
+         "call",
+         "b",
+         "t"
+        ],
+        [
+         "call",
+         "a",
+         "t"
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       4,
+       [
+        "call",
+        "b",
+        "t"
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "decimal",
+       "3.5"
+      ],
+      [
+       "derivative",
+       [
+        "call",
+        "b",
+        "t"
+       ],
+       "t",
+       1
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "variable": "t",
+  "initial": [
+   [
+    "a",
+    0,
+    0,
+    1
+   ],
+   [
+    "b",
+    0,
+    0,
+    1
+   ]
+  ],
+  "functions": [
+   "a",
+   "b"
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "a",
+  "b"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         -4,
+         [
+          "subtract",
+          [
+           "call",
+           "a",
+           "t"
+          ],
+          2
+         ]
+        ],
+        [
+         "multiply",
+         12,
+         [
+          "subtract",
+          [
+           "call",
+           "a",
+           "t"
+          ],
+          [
+           "call",
+           "b",
+           "t"
+          ]
+         ]
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "multiply",
+          -12,
+          [
+           "subtract",
+           [
+            "call",
+            "b",
+            "t"
+           ],
+           [
+            "call",
+            "a",
+            "t"
+           ]
+          ]
+         ],
+         [
+          "multiply",
+          4,
+          [
+           "call",
+           "b",
+           "t"
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "decimal",
+          "3.5"
+         ],
+         [
+          "derivative",
+          [
+           "call",
+           "b",
+           "t"
+          ],
+          "t",
+          1
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "variable": "t",
+     "initial": [
+      [
+       "a",
+       0,
+       0,
+       1
+      ],
+      [
+       "b",
+       0,
+       0,
+       1
+      ]
+     ],
+     "functions": [
+      "a",
+      "b"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve -4*(a(t) - 2) - 12*(a(t) - b(t)) = 0, -12*(b(t) - a(t)) - 4*b(t) - 3.5*derivative(b(t), t, 1) = 0 for a, b, a(0) = 1, b(0) = 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 0,
+  "none": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The first equation at t = 0 says -16 + 8 + 12 = 0."
+ },
+ "notes": "The first equation has no derivative; it fixes the first current at the start to 5/4 when the second one is 1.",
+ "source": {
+  "written_for": "Maple",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/13339958",
+  "license": "CC BY-SA 3.0",
+  "sha256": "37b7feac664df73466f007bc379f5fe4faa50dc118d3834192d571e7d84faa45"
+ },
+ "converted": "by hand"
+}

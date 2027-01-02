@@ -1,0 +1,102 @@
+{
+ "id": 3097,
+ "name": "field-without-a-potential",
+ "title": "A field that has no potential",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "potentials",
+ "difficulties": [
+  "no answer exists"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The statement that (y, -x, z) is not a gradient.",
+ "text": "a potential of [y, -x, z]",
+ "problem": {
+  "operation": "potential",
+  "of": [
+   "list",
+   "y",
+   [
+    "negate",
+    "x"
+   ],
+   "z"
+  ],
+  "coordinates": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "potential",
+     "of": [
+      "list",
+      "y",
+      [
+       "negate",
+       "x"
+      ],
+      "z"
+     ],
+     "coordinates": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: a potential of [y, -x, z]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "potential",
+  "none": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The curl is (0, 0, -2)."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

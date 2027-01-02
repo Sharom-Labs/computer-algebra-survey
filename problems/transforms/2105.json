@@ -1,0 +1,101 @@
+{
+ "id": 2105,
+ "name": "laplace-transform-of-t-cosine",
+ "title": "Laplace transform of t cos(a t)",
+ "since": "2027.1",
+ "topic": "transforms",
+ "secondary_topics": [],
+ "subtopic": "Laplace transforms",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The rule for a factor t.",
+ "text": "Laplace transform of t*cos(a*t) from t to s",
+ "problem": {
+  "operation": "laplace_transform",
+  "of": [
+   "multiply",
+   "t",
+   [
+    "cos",
+    [
+     "multiply",
+     "a",
+     "t"
+    ]
+   ]
+  ],
+  "variable": "t",
+  "result": "s"
+ },
+ "symbols": {
+  "t": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "s": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "a": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "laplace_transform",
+     "of": [
+      "multiply",
+      "t",
+      [
+       "cos",
+       [
+        "multiply",
+        "a",
+        "t"
+       ]
+      ]
+     ],
+     "variable": "t",
+     "result": "s"
+    }
+   ],
+   "text": [
+    "s1: Laplace transform of t*cos(a*t) from t to s"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "(s^2 - a^2)/(s^2 + a^2)^2"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

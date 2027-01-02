@@ -1,0 +1,130 @@
+{
+ "id": 2047,
+ "name": "cosine-of-a-complex-exponential-over-a-period",
+ "title": "Integral of i cos(exp(i x)) from 0 to 2 pi",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "complex integrands",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "An integral around a circle; one system said 0.",
+ "text": "integrate i*cos(exp(i*x)) by x from 0 to 2*pi",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "multiply",
+   [
+    "const",
+    "i"
+   ],
+   [
+    "cos",
+    [
+     "exp",
+     [
+      "multiply",
+      [
+       "const",
+       "i"
+      ],
+      "x"
+     ]
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": 0,
+  "to": [
+   "multiply",
+   2,
+   [
+    "const",
+    "pi"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "multiply",
+      [
+       "const",
+       "i"
+      ],
+      [
+       "cos",
+       [
+        "exp",
+        [
+         "multiply",
+         [
+          "const",
+          "i"
+         ],
+         "x"
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate i*cos(exp(i*x)) by x from 0 to 2*pi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "2*pi*i"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://sourceforge.net/p/maxima/mailman/message/37308179/",
+  "license": null,
+  "sha256": "cae4a9f121681584285f711ce68cb295119b38bf99ab26ac961e885739233078"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,242 @@
+{
+ "id": 3134,
+ "name": "singular-points-of-a-cubic",
+ "title": "Singular points of a cubic curve",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "singular points",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The points of (x + y + 1)^3 = 27xy where both derivatives vanish as well; there is one.",
+ "text": "solve (x + y + 1)^3 - 27*x*y = 0, 3*(x + y + 1)^2 - 27*y = 0, 3*(x + y + 1)^2 - 27*x = 0 for x, y",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "power",
+      [
+       "add",
+       "x",
+       "y",
+       1
+      ],
+      3
+     ],
+     [
+      "multiply",
+      27,
+      "x",
+      "y"
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      3,
+      [
+       "power",
+       [
+        "add",
+        "x",
+        "y",
+        1
+       ],
+       2
+      ]
+     ],
+     [
+      "multiply",
+      27,
+      "y"
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      3,
+      [
+       "power",
+       [
+        "add",
+        "x",
+        "y",
+        1
+       ],
+       2
+      ]
+     ],
+     [
+      "multiply",
+      27,
+      "x"
+     ]
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "power",
+         [
+          "add",
+          "x",
+          "y",
+          1
+         ],
+         3
+        ],
+        [
+         "multiply",
+         27,
+         "x",
+         "y"
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         3,
+         [
+          "power",
+          [
+           "add",
+           "x",
+           "y",
+           1
+          ],
+          2
+         ]
+        ],
+        [
+         "multiply",
+         27,
+         "y"
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         3,
+         [
+          "power",
+          [
+           "add",
+           "x",
+           "y",
+           1
+          ],
+          2
+         ]
+        ],
+        [
+         "multiply",
+         27,
+         "x"
+        ]
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve (x + y + 1)^3 - 27*x*y = 0, 3*(x + y + 1)^2 - 27*y = 0, 3*(x + y + 1)^2 - 27*x = 0 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "known": [
+   {
+    "x": "1",
+    "y": "1"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "notes": "In the affine part Z = 1. (1/4, 1/4) satisfies the two derivatives but isn't on the curve.",
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/2605345",
+  "license": "CC BY-SA 3.0",
+  "sha256": "4fa30fd8aa1bd27c230494192cba62ea283e8e6c6b6520a33da8f185dce1b62c"
+ },
+ "converted": "by hand"
+}

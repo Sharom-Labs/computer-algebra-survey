@@ -1,0 +1,119 @@
+{
+ "id": 4003,
+ "name": "dawson-integral-at-30",
+ "title": "A tiny factor times a huge one",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "one number",
+ "difficulties": [
+  "trap",
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Dawson's integral exp(-x^2) times the integral of exp(t^2) from 0 to x, at x = 30. In double precision one factor is 0 and the other is infinite.",
+ "text": "sqrt(pi)/2*exp(-900)*erfi(30) to 6, 16, 30 digits",
+ "problem": {
+  "operation": "evaluate",
+  "of": [
+   "multiply",
+   [
+    "divide",
+    [
+     "sqrt",
+     [
+      "const",
+      "pi"
+     ]
+    ],
+    2
+   ],
+   [
+    "exp",
+    -900
+   ],
+   [
+    "erfi",
+    30
+   ]
+  ],
+  "digits": [
+   6,
+   16,
+   30
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "evaluate",
+     "of": [
+      "multiply",
+      [
+       "divide",
+       [
+        "sqrt",
+        [
+         "const",
+         "pi"
+        ]
+       ],
+       2
+      ],
+      [
+       "exp",
+       -900
+      ],
+      [
+       "erfi",
+       30
+      ]
+     ],
+     "digits": [
+      6,
+      16,
+      30
+     ]
+    }
+   ],
+   "text": [
+    "s1: sqrt(pi)/2*exp(-900)*erfi(30) to 6, 16, 30 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": "sqrt(pi)/2*exp(-900)*erfi(30)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Quadrature of the integral itself."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/182241",
+  "license": "CC BY-SA 4.0",
+  "sha256": "3be2137fd3610ec7e67753b391543594000be19df168018ebafd1f6b64d52378"
+ },
+ "converted": "by hand"
+}

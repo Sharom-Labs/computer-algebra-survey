@@ -1,0 +1,180 @@
+{
+ "id": 138,
+ "name": "reduce-differentiate-8f8c0c",
+ "title": "Derivative of z*(z - 2*pi*i)*(z - pi*i/2)^2/(sinh(z) - i)",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate z*(z - 2*pi*i)*(z - pi*i/2)^2/(sinh(z) - i) by z",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "divide",
+   [
+    "multiply",
+    "z",
+    [
+     "subtract",
+     "z",
+     [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ],
+      [
+       "const",
+       "i"
+      ]
+     ]
+    ],
+    [
+     "power",
+     [
+      "subtract",
+      "z",
+      [
+       "divide",
+       [
+        "multiply",
+        [
+         "const",
+         "pi"
+        ],
+        [
+         "const",
+         "i"
+        ]
+       ],
+       2
+      ]
+     ],
+     2
+    ]
+   ],
+   [
+    "subtract",
+    [
+     "sinh",
+     "z"
+    ],
+    [
+     "const",
+     "i"
+    ]
+   ]
+  ],
+  "variable": "z"
+ },
+ "symbols": {
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       "z",
+       [
+        "subtract",
+        "z",
+        [
+         "multiply",
+         2,
+         [
+          "const",
+          "pi"
+         ],
+         [
+          "const",
+          "i"
+         ]
+        ]
+       ],
+       [
+        "power",
+        [
+         "subtract",
+         "z",
+         [
+          "divide",
+          [
+           "multiply",
+           [
+            "const",
+            "pi"
+           ],
+           [
+            "const",
+            "i"
+           ]
+          ],
+          2
+         ]
+        ],
+        2
+       ]
+      ],
+      [
+       "subtract",
+       [
+        "sinh",
+        "z"
+       ],
+       [
+        "const",
+        "i"
+       ]
+      ]
+     ],
+     "variable": "z"
+    }
+   ],
+   "text": [
+    "s1: differentiate z*(z - 2*pi*i)*(z - pi*i/2)^2/(sinh(z) - i) by z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE test files",
+  "url": "https://github.com/reduce-algebra/reduce-algebra/blob/c15fb7cacb44248067de01d6239beac32b4a06ab/packages/regressions/2011-08-30-divide-0-by-0-in-sub.tst",
+  "license": "BSD-2-Clause",
+  "sha256": "ba582b6cf31e25e60685cd9f437fc9853637fa91ad1cd0e3ec9b7785763ce49a"
+ },
+ "converted": "by program"
+}

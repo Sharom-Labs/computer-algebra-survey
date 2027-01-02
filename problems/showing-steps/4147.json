@@ -1,0 +1,111 @@
+{
+ "id": 4147,
+ "name": "steps-derivative-of-a-sum",
+ "title": "Derivative of log(x) + 2x^2",
+ "since": "2027.1",
+ "topic": "showing-steps",
+ "secondary_topics": [],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The steps of the derivative of log(x) + 2x^2.",
+ "text": "the steps of: differentiate log(x) + 2*x^2",
+ "problem": {
+  "operation": "show_steps",
+  "task": {
+   "operation": "differentiate",
+   "of": [
+    "add",
+    [
+     "log",
+     "x"
+    ],
+    [
+     "multiply",
+     2,
+     [
+      "power",
+      "x",
+      2
+     ]
+    ]
+   ],
+   "variable": "x"
+  }
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "show_steps",
+     "task": {
+      "operation": "differentiate",
+      "of": [
+       "add",
+       [
+        "log",
+        "x"
+       ],
+       [
+        "multiply",
+        2,
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ],
+      "variable": "x"
+     }
+    }
+   ],
+   "text": [
+    "s1: the steps of: differentiate log(x) + 2*x^2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "steps",
+  "answer": {
+   "method": "equals",
+   "value": "1/x + 4*x"
+  },
+  "least": 2
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "By hand."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/38444491",
+  "license": "CC BY-SA 3.0",
+  "sha256": "3ef3b16639b169207c990131a90978c863570302d862a2f223b1312f24edce54"
+ },
+ "converted": "by hand"
+}

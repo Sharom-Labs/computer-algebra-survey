@@ -1,0 +1,69 @@
+{
+ "id": 4111,
+ "name": "speed-integer-with-two-large-factors",
+ "title": "Heavy: factor a number with 50 digits",
+ "since": "2027.1",
+ "topic": "speed",
+ "secondary_topics": [],
+ "subtopic": "heavy",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The two primes of a number with 50 digits.",
+ "text": "Factor a number with 50 digits",
+ "problem": {
+  "operation": "factor_integer",
+  "of": 34368163797023704969542858971245681904709504898693
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "factor_integer",
+     "of": 34368163797023704969542858971245681904709504898693
+    }
+   ],
+   "text": [
+    "s1: Factor a number with 50 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "integer_factors",
+  "timing": {
+   "class": "heavy",
+   "runs": 3,
+   "repeat_within_a_run": 1,
+   "processor_seconds": 600,
+   "megabytes": 3500
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The number was made by multiplying two primes."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": null,
+  "site": "number theory",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,278 @@
+{
+ "id": 3156,
+ "name": "ptolemy-theorem",
+ "title": "Ptolemy's theorem",
+ "since": "2027.1",
+ "topic": "geometry-proofs",
+ "secondary_topics": [],
+ "subtopic": "metric relations",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "Whether AC * BD = AB * CD + BC * AD for four points in order on a circle. It holds.",
+ "text": "is it true: 2*sin((c - a)/2)*(2*sin((d - b)/2)) = 2*sin((b - a)/2)*(2*sin((d - c)/2)) + 2*sin((c - b)/2)*(2*sin((d - a)/2))",
+ "problem": {
+  "operation": "decide",
+  "claim": [
+   "eq",
+   [
+    "multiply",
+    2,
+    [
+     "sin",
+     [
+      "divide",
+      [
+       "subtract",
+       "c",
+       "a"
+      ],
+      2
+     ]
+    ],
+    [
+     "multiply",
+     2,
+     [
+      "sin",
+      [
+       "divide",
+       [
+        "subtract",
+        "d",
+        "b"
+       ],
+       2
+      ]
+     ]
+    ]
+   ],
+   [
+    "add",
+    [
+     "multiply",
+     2,
+     [
+      "sin",
+      [
+       "divide",
+       [
+        "subtract",
+        "b",
+        "a"
+       ],
+       2
+      ]
+     ],
+     [
+      "multiply",
+      2,
+      [
+       "sin",
+       [
+        "divide",
+        [
+         "subtract",
+         "d",
+         "c"
+        ],
+        2
+       ]
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     2,
+     [
+      "sin",
+      [
+       "divide",
+       [
+        "subtract",
+        "c",
+        "b"
+       ],
+       2
+      ]
+     ],
+     [
+      "multiply",
+      2,
+      [
+       "sin",
+       [
+        "divide",
+        [
+         "subtract",
+         "d",
+         "a"
+        ],
+        2
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "real"
+  },
+  "b": {
+   "domain": "real"
+  },
+  "c": {
+   "domain": "real"
+  },
+  "d": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "decide",
+     "claim": [
+      "eq",
+      [
+       "multiply",
+       2,
+       [
+        "sin",
+        [
+         "divide",
+         [
+          "subtract",
+          "c",
+          "a"
+         ],
+         2
+        ]
+       ],
+       [
+        "multiply",
+        2,
+        [
+         "sin",
+         [
+          "divide",
+          [
+           "subtract",
+           "d",
+           "b"
+          ],
+          2
+         ]
+        ]
+       ]
+      ],
+      [
+       "add",
+       [
+        "multiply",
+        2,
+        [
+         "sin",
+         [
+          "divide",
+          [
+           "subtract",
+           "b",
+           "a"
+          ],
+          2
+         ]
+        ],
+        [
+         "multiply",
+         2,
+         [
+          "sin",
+          [
+           "divide",
+           [
+            "subtract",
+            "d",
+            "c"
+           ],
+           2
+          ]
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        2,
+        [
+         "sin",
+         [
+          "divide",
+          [
+           "subtract",
+           "c",
+           "b"
+          ],
+          2
+         ]
+        ],
+        [
+         "multiply",
+         2,
+         [
+          "sin",
+          [
+           "divide",
+           [
+            "subtract",
+            "d",
+            "a"
+           ],
+           2
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: is it true: 2*sin((c - a)/2)*(2*sin((d - b)/2)) = 2*sin((b - a)/2)*(2*sin((d - c)/2)) + 2*sin((c - b)/2)*(2*sin((d - a)/2))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "truth",
+  "value": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "A classical theorem."
+ },
+ "notes": "Chords of the unit circle between the angles a < b < c < d < a + 2 pi.",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

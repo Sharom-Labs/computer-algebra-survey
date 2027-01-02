@@ -1,0 +1,148 @@
+{
+ "id": 2247,
+ "name": "maximum-of-n-uniform-numbers",
+ "title": "Distribution of the maximum of three uniform numbers",
+ "since": "2027.1",
+ "topic": "distributions",
+ "secondary_topics": [],
+ "subtopic": "order statistics",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "An order statistic.",
+ "text": "probability that max(X, Y, Z) <= x, as a function of x, for X ~ uniform(0, 1), Y ~ uniform(0, 1), Z ~ uniform(0, 1)",
+ "problem": {
+  "operation": "distribution_function",
+  "of": [
+   "max",
+   "X",
+   "Y",
+   "Z"
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "uniform",
+     0,
+     1
+    ]
+   ],
+   [
+    "Y",
+    [
+     "uniform",
+     0,
+     1
+    ]
+   ],
+   [
+    "Z",
+    [
+     "uniform",
+     0,
+     1
+    ]
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "X": {
+   "domain": "real"
+  },
+  "Y": {
+   "domain": "real"
+  },
+  "Z": {
+   "domain": "real"
+  },
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "distribution_function",
+     "of": [
+      "max",
+      "X",
+      "Y",
+      "Z"
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "uniform",
+        0,
+        1
+       ]
+      ],
+      [
+       "Y",
+       [
+        "uniform",
+        0,
+        1
+       ]
+      ],
+      [
+       "Z",
+       [
+        "uniform",
+        0,
+        1
+       ]
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: probability that max(X, Y, Z) <= x, as a function of x, for X ~ uniform(0, 1), Y ~ uniform(0, 1), Z ~ uniform(0, 1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "piecewise([0, x < 0], [x^3, x < 1], [1, true])",
+  "range": {
+   "x": [
+    -1,
+    2
+   ]
+  }
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

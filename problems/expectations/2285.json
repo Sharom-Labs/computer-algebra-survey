@@ -1,0 +1,144 @@
+{
+ "id": 2285,
+ "name": "variance-of-a-weighted-sum",
+ "title": "Variance of a X + b Y for independent normal variables",
+ "since": "2027.1",
+ "topic": "expectations",
+ "secondary_topics": [],
+ "subtopic": "variances",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Calculate with random variables by letters.",
+ "text": "variance of a*X + b*Y for X ~ normal(m, s), Y ~ normal(m, s)",
+ "problem": {
+  "operation": "variance",
+  "of": [
+   "add",
+   [
+    "multiply",
+    "a",
+    "X"
+   ],
+   [
+    "multiply",
+    "b",
+    "Y"
+   ]
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "normal",
+     "m",
+     "s"
+    ]
+   ],
+   [
+    "Y",
+    [
+     "normal",
+     "m",
+     "s"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "real"
+  },
+  "Y": {
+   "domain": "real"
+  },
+  "a": {
+   "domain": "real"
+  },
+  "b": {
+   "domain": "real"
+  },
+  "m": {
+   "domain": "real"
+  },
+  "s": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "variance",
+     "of": [
+      "add",
+      [
+       "multiply",
+       "a",
+       "X"
+      ],
+      [
+       "multiply",
+       "b",
+       "Y"
+      ]
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "normal",
+        "m",
+        "s"
+       ]
+      ],
+      [
+       "Y",
+       [
+        "normal",
+        "m",
+        "s"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: variance of a*X + b*Y for X ~ normal(m, s), Y ~ normal(m, s)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "(a^2 + b^2)*s^2"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/246925",
+  "license": "CC BY-SA 4.0",
+  "sha256": "3bb1dd9cd2dd2b006cfb259bc5a8a3e2c07f4dcebc5eb06619079763aa4a5a15"
+ },
+ "converted": "by hand"
+}

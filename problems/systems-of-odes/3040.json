@@ -1,0 +1,293 @@
+{
+ "id": 3040,
+ "name": "triangular-system-with-powers-of-t",
+ "title": "Triangular system with coefficients that depend on t",
+ "since": "2027.1",
+ "topic": "systems-of-odes",
+ "secondary_topics": [],
+ "subtopic": "linear, variable coefficients",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "The general solution of x' = x + t^2 z, y' = 2x + ty + 4z, z' = 3z; one step needs the error function.",
+ "text": "solve derivative(x(t), t, 1) = x(t) + t^2*z(t), derivative(y(t), t, 1) = 2*x(t) + t*y(t) + 4*z(t), derivative(z(t), t, 1) = 3*z(t) for x, y, z",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "x",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "add",
+     [
+      "call",
+      "x",
+      "t"
+     ],
+     [
+      "multiply",
+      [
+       "power",
+       "t",
+       2
+      ],
+      [
+       "call",
+       "z",
+       "t"
+      ]
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "y",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "add",
+     [
+      "multiply",
+      2,
+      [
+       "call",
+       "x",
+       "t"
+      ]
+     ],
+     [
+      "multiply",
+      "t",
+      [
+       "call",
+       "y",
+       "t"
+      ]
+     ],
+     [
+      "multiply",
+      4,
+      [
+       "call",
+       "z",
+       "t"
+      ]
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "z",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "multiply",
+     3,
+     [
+      "call",
+      "z",
+      "t"
+     ]
+    ]
+   ]
+  ],
+  "variable": "t",
+  "functions": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "x",
+  "y",
+  "z"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "x",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "add",
+        [
+         "call",
+         "x",
+         "t"
+        ],
+        [
+         "multiply",
+         [
+          "power",
+          "t",
+          2
+         ],
+         [
+          "call",
+          "z",
+          "t"
+         ]
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "y",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "add",
+        [
+         "multiply",
+         2,
+         [
+          "call",
+          "x",
+          "t"
+         ]
+        ],
+        [
+         "multiply",
+         "t",
+         [
+          "call",
+          "y",
+          "t"
+         ]
+        ],
+        [
+         "multiply",
+         4,
+         [
+          "call",
+          "z",
+          "t"
+         ]
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "z",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "multiply",
+        3,
+        [
+         "call",
+         "z",
+         "t"
+        ]
+       ]
+      ]
+     ],
+     "variable": "t",
+     "functions": [
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(x(t), t, 1) = x(t) + t^2*z(t), derivative(y(t), t, 1) = 2*x(t) + t*y(t) + 4*z(t), derivative(z(t), t, 1) = 3*z(t) for x, y, z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 3,
+  "range": {
+   "t": [
+    -1,
+    1
+   ]
+  }
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://github.com/Observatorio-de-Matematica/Maxima-References/blob/37a92d63e621a4cd189b67ac1161030055d0a250/mailing_list_2000-2016/2008.txt",
+  "license": null,
+  "sha256": "99d719e0c7ad5c46c41a8b9ec59c33ed49e8408816c52c57d5837175e5e2868d"
+ },
+ "converted": "by hand"
+}

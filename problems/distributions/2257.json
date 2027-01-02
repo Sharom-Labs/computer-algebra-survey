@@ -1,0 +1,98 @@
+{
+ "id": 2257,
+ "name": "median-of-a-weibull-variable",
+ "title": "Median of a Weibull variable",
+ "since": "2027.1",
+ "topic": "distributions",
+ "secondary_topics": [],
+ "subtopic": "quantiles",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "Solve F(x) = 1/2.",
+ "text": "quantile at 1/2 of X for X ~ weibull(k, c)",
+ "problem": {
+  "operation": "quantile",
+  "of": "X",
+  "random": [
+   [
+    "X",
+    [
+     "weibull",
+     "k",
+     "c"
+    ]
+   ]
+  ],
+  "variable": "1/2"
+ },
+ "symbols": {
+  "X": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "k": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "c": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "quantile",
+     "of": "X",
+     "random": [
+      [
+       "X",
+       [
+        "weibull",
+        "k",
+        "c"
+       ]
+      ]
+     ],
+     "variable": "1/2"
+    }
+   ],
+   "text": [
+    "s1: quantile at 1/2 of X for X ~ weibull(k, c)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "c*log(2)^(1/k)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,296 @@
+{
+ "id": 293,
+ "name": "maxima-differentiate-0dfb48",
+ "title": "Derivative of an expression with sin",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [
+  "integrals"
+ ],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate integral((derivative(1*sin(omega*t), t, 2) + 9.80665/1*sin(1*sin(omega*t)))*(derivative(1*sin(omega*t), t, 2) + 9.80665/1*sin(1*sin(omega*t))), t, 0, 2*pi/omega) by omega",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "integral",
+   [
+    "multiply",
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "multiply",
+       1,
+       [
+        "sin",
+        [
+         "multiply",
+         "omega",
+         "t"
+        ]
+       ]
+      ],
+      "t",
+      2
+     ],
+     [
+      "multiply",
+      [
+       "divide",
+       [
+        "decimal",
+        "9.80665"
+       ],
+       1
+      ],
+      [
+       "sin",
+       [
+        "multiply",
+        1,
+        [
+         "sin",
+         [
+          "multiply",
+          "omega",
+          "t"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "multiply",
+       1,
+       [
+        "sin",
+        [
+         "multiply",
+         "omega",
+         "t"
+        ]
+       ]
+      ],
+      "t",
+      2
+     ],
+     [
+      "multiply",
+      [
+       "divide",
+       [
+        "decimal",
+        "9.80665"
+       ],
+       1
+      ],
+      [
+       "sin",
+       [
+        "multiply",
+        1,
+        [
+         "sin",
+         [
+          "multiply",
+          "omega",
+          "t"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   "t",
+   0,
+   [
+    "divide",
+    [
+     "multiply",
+     2,
+     [
+      "const",
+      "pi"
+     ]
+    ],
+    "omega"
+   ]
+  ],
+  "variable": "omega"
+ },
+ "symbols": {
+  "omega": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "t": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "multiply",
+      1,
+      [
+       "sin",
+       [
+        "multiply",
+        "omega",
+        "t"
+       ]
+      ]
+     ],
+     "variable": "t",
+     "order": 2
+    },
+    {
+     "name": "s2",
+     "operation": "integrate",
+     "of": [
+      "multiply",
+      [
+       "add",
+       [
+        "ref",
+        "s1"
+       ],
+       [
+        "multiply",
+        [
+         "divide",
+         [
+          "decimal",
+          "9.80665"
+         ],
+         1
+        ],
+        [
+         "sin",
+         [
+          "multiply",
+          1,
+          [
+           "sin",
+           [
+            "multiply",
+            "omega",
+            "t"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "add",
+       [
+        "ref",
+        "s1"
+       ],
+       [
+        "multiply",
+        [
+         "divide",
+         [
+          "decimal",
+          "9.80665"
+         ],
+         1
+        ],
+        [
+         "sin",
+         [
+          "multiply",
+          1,
+          [
+           "sin",
+           [
+            "multiply",
+            "omega",
+            "t"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ],
+     "variable": "t",
+     "from": 0,
+     "to": [
+      "divide",
+      [
+       "multiply",
+       2,
+       [
+        "const",
+        "pi"
+       ]
+      ],
+      "omega"
+     ]
+    },
+    {
+     "name": "s3",
+     "operation": "differentiate",
+     "of": [
+      "ref",
+      "s2"
+     ],
+     "variable": "omega"
+    }
+   ],
+   "text": [
+    "s1: differentiate 1*sin(omega*t) by t",
+    "s2: integrate (@s1 + 9.80665/1*sin(1*sin(omega*t)))*(@s1 + 9.80665/1*sin(1*sin(omega*t))) over t from 0 to 2*pi/omega",
+    "s3: differentiate @s2 by omega"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/71864689",
+  "license": "CC BY-SA 4.0",
+  "sha256": "e1802f8ce903fbc28d92c40c120e24dd45008c632b51540fd93c00e5e415d145"
+ },
+ "converted": "by program"
+}

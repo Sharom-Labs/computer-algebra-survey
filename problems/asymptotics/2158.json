@@ -1,0 +1,117 @@
+{
+ "id": 2158,
+ "name": "solutions-of-tan-x-equals-x",
+ "title": "Large solutions of tan(x) = x",
+ "since": "2027.1",
+ "topic": "asymptotics",
+ "secondary_topics": [],
+ "subtopic": "solutions of equations",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "An expansion in the place q of the pole.",
+ "text": "solve tan(x) = x for x next to q, as q -> oo, first 3 terms",
+ "problem": {
+  "operation": "asymptotic_solution",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "tan",
+     "x"
+    ],
+    "x"
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ],
+  "variable": "q",
+  "at": [
+   "const",
+   "oo"
+  ],
+  "terms": 3,
+  "note": "x is the solution next to q = (n + 1/2) pi, just below it"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "q": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "asymptotic_solution",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "tan",
+        "x"
+       ],
+       "x"
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ],
+     "variable": "q",
+     "at": [
+      "const",
+      "oo"
+     ],
+     "terms": 3,
+     "note": "x is the solution next to q = (n + 1/2) pi, just below it"
+    }
+   ],
+   "text": [
+    "s1: solve tan(x) = x for x next to q, as q -> oo, first 3 terms"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expansion",
+  "value": "q - 1/q - 2/(3*q^3)",
+  "last": "1/q^3"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "With x = q - u the equation is cot(u) = q - u; solve for u as a series in 1/q."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,212 @@
+{
+ "id": 181,
+ "name": "maxima-differentiate-32c77d",
+ "title": "Derivative of an expression with arcosh and exp",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate e^-arcosh(a/2)/a*b*exp(x/sqrt(b) + -(x - arcosh(a/2)*sqrt(b))/sqrt(b)) by x",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "multiply",
+   [
+    "divide",
+    [
+     "power",
+     [
+      "const",
+      "e"
+     ],
+     [
+      "negate",
+      [
+       "arcosh",
+       [
+        "divide",
+        "a",
+        2
+       ]
+      ]
+     ]
+    ],
+    "a"
+   ],
+   "b",
+   [
+    "exp",
+    [
+     "add",
+     [
+      "divide",
+      "x",
+      [
+       "sqrt",
+       "b"
+      ]
+     ],
+     [
+      "divide",
+      [
+       "negate",
+       [
+        "subtract",
+        "x",
+        [
+         "multiply",
+         [
+          "arcosh",
+          [
+           "divide",
+           "a",
+           2
+          ]
+         ],
+         [
+          "sqrt",
+          "b"
+         ]
+        ]
+       ]
+      ],
+      [
+       "sqrt",
+       "b"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "variable": "x",
+  "order": 2
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "multiply",
+      [
+       "divide",
+       [
+        "power",
+        [
+         "const",
+         "e"
+        ],
+        [
+         "negate",
+         [
+          "arcosh",
+          [
+           "divide",
+           "a",
+           2
+          ]
+         ]
+        ]
+       ],
+       "a"
+      ],
+      "b",
+      [
+       "exp",
+       [
+        "add",
+        [
+         "divide",
+         "x",
+         [
+          "sqrt",
+          "b"
+         ]
+        ],
+        [
+         "divide",
+         [
+          "negate",
+          [
+           "subtract",
+           "x",
+           [
+            "multiply",
+            [
+             "arcosh",
+             [
+              "divide",
+              "a",
+              2
+             ]
+            ],
+            [
+             "sqrt",
+             "b"
+            ]
+           ]
+          ]
+         ],
+         [
+          "sqrt",
+          "b"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "order": 2
+    }
+   ],
+   "text": [
+    "s1: differentiate e^-arcosh(a/2)/a*b*exp(x/sqrt(b) + -(x - arcosh(a/2)*sqrt(b))/sqrt(b)) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://sourceforge.net/p/maxima/mailman/message/36951760/",
+  "license": null,
+  "sha256": "09a5e6c7c79ffe5fb3540be89915e2f9433f7afd3e8d3ece2a90b67f25b29153"
+ },
+ "converted": "by program"
+}

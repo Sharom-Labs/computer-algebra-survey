@@ -1,0 +1,146 @@
+{
+ "id": 289,
+ "name": "sage-solve-ec5a79",
+ "title": "Solve x + y = 10; x - y = 5; x + y + z = 1",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "All solutions for x, y, z.",
+ "text": "solve x + y = 10, x - y = 5, x + y + z = 1 for x, y, z",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     "x",
+     "y"
+    ],
+    10
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     "x",
+     "y"
+    ],
+    5
+   ],
+   [
+    "eq",
+    [
+     "add",
+     "x",
+     "y",
+     "z"
+    ],
+    1
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  },
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        "x",
+        "y"
+       ],
+       10
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        "x",
+        "y"
+       ],
+       5
+      ],
+      [
+       "eq",
+       [
+        "add",
+        "x",
+        "y",
+        "z"
+       ],
+       1
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x + y = 10, x - y = 5, x + y + z = 1 for x, y, z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "GitHub",
+  "url": "https://github.com/mastering-python/code_2/blob/441af8b67402c8216c482cca7c002e1d7f0f1baa/CH_15_scientific_python/T_08_sagemath.sage",
+  "license": "MIT",
+  "sha256": "09be4d985e6c22d06349ece53460f55021ba80c124451d69fa1bbc8c1f1ec7e7"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,152 @@
+{
+ "id": 3122,
+ "name": "gaussian-curvature-of-a-sphere",
+ "title": "Gaussian curvature of a sphere",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "curvature of surfaces",
+ "difficulties": [],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "1/r^2.",
+ "text": "Gaussian curvature of [r*sin(theta)*cos(phi), r*sin(theta)*sin(phi), r*cos(theta)]",
+ "problem": {
+  "operation": "gaussian_curvature",
+  "surface": [
+   "list",
+   [
+    "multiply",
+    "r",
+    [
+     "sin",
+     "theta"
+    ],
+    [
+     "cos",
+     "phi"
+    ]
+   ],
+   [
+    "multiply",
+    "r",
+    [
+     "sin",
+     "theta"
+    ],
+    [
+     "sin",
+     "phi"
+    ]
+   ],
+   [
+    "multiply",
+    "r",
+    [
+     "cos",
+     "theta"
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "theta",
+   "phi"
+  ]
+ },
+ "symbols": {
+  "r": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "theta": {
+   "domain": "real"
+  },
+  "phi": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "gaussian_curvature",
+     "surface": [
+      "list",
+      [
+       "multiply",
+       "r",
+       [
+        "sin",
+        "theta"
+       ],
+       [
+        "cos",
+        "phi"
+       ]
+      ],
+      [
+       "multiply",
+       "r",
+       [
+        "sin",
+        "theta"
+       ],
+       [
+        "sin",
+        "phi"
+       ]
+      ],
+      [
+       "multiply",
+       "r",
+       [
+        "cos",
+        "theta"
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "theta",
+      "phi"
+     ]
+    }
+   ],
+   "text": [
+    "s1: Gaussian curvature of [r*sin(theta)*cos(phi), r*sin(theta)*sin(phi), r*cos(theta)]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1/r^2"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4575489",
+  "license": "CC BY-SA 4.0",
+  "sha256": "5e147d82922c399db4204a67667e588720697c4c017d2093df03b315882ceefd"
+ },
+ "converted": "by hand"
+}

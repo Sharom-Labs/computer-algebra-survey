@@ -1,0 +1,169 @@
+{
+ "id": 3072,
+ "name": "flat-space-in-spherical-coordinates",
+ "title": "Riemann tensor of flat space in spherical coordinates",
+ "since": "2027.1",
+ "topic": "tensors-and-curvature",
+ "secondary_topics": [],
+ "subtopic": "curvature",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "All 81 components; each is zero.",
+ "text": "riemann of the metric [[1, 0, 0], [0, r^2, 0], [0, 0, r^2*sin(theta)^2]] in the coordinates r, theta, phi",
+ "problem": {
+  "operation": "curvature",
+  "quantity": "riemann",
+  "metric": [
+   "list",
+   [
+    "list",
+    1,
+    0,
+    0
+   ],
+   [
+    "list",
+    0,
+    [
+     "power",
+     "r",
+     2
+    ],
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    [
+     "multiply",
+     [
+      "power",
+      "r",
+      2
+     ],
+     [
+      "power",
+      [
+       "sin",
+       "theta"
+      ],
+      2
+     ]
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "r",
+   "theta",
+   "phi"
+  ]
+ },
+ "symbols": {
+  "r": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "theta": {
+   "domain": "real"
+  },
+  "phi": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1",
+  "curvature": "Gamma^k_ij is element [k][i][j]; R^a_bcd = d_c Gamma^a_bd - d_d Gamma^a_bc + Gamma^a_ce Gamma^e_bd - Gamma^a_de Gamma^e_bc is element [a][b][c][d]; R_bd = R^a_bad, so that spheres have positive curvature"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "curvature",
+     "quantity": "riemann",
+     "metric": [
+      "list",
+      [
+       "list",
+       1,
+       0,
+       0
+      ],
+      [
+       "list",
+       0,
+       [
+        "power",
+        "r",
+        2
+       ],
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       [
+        "multiply",
+        [
+         "power",
+         "r",
+         2
+        ],
+        [
+         "power",
+         [
+          "sin",
+          "theta"
+         ],
+         2
+        ]
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "r",
+      "theta",
+      "phi"
+     ]
+    }
+   ],
+   "text": [
+    "s1: riemann of the metric [[1, 0, 0], [0, r^2, 0], [0, 0, r^2*sin(theta)^2]] in the coordinates r, theta, phi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "curvature"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "notes": "Coordinates that are curved don't make the space curved.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/32924945",
+  "license": "CC BY-SA 3.0",
+  "sha256": "7b9bdd317c97f52348cf2d9cdcf3342ca00838f37e55ac5b0cdf5844e114ccde"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,406 @@
+{
+ "id": 4036,
+ "name": "code-gaussian-with-decimals",
+ "title": "Decimals with many digits",
+ "since": "2027.1",
+ "topic": "code-generation",
+ "secondary_topics": [],
+ "subtopic": "one formula",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A formula with an exponential for another program; the constant keeps its digits.",
+ "text": "1/0.123456789*x^2 + exp(-z^2/0.123456789) as source code",
+ "problem": {
+  "operation": "generate_code",
+  "of": [
+   "add",
+   [
+    "multiply",
+    [
+     "divide",
+     1,
+     [
+      "decimal",
+      "0.123456789"
+     ]
+    ],
+    [
+     "power",
+     "x",
+     2
+    ]
+   ],
+   [
+    "exp",
+    [
+     "divide",
+     [
+      "negate",
+      [
+       "power",
+       "z",
+       2
+      ]
+     ],
+     [
+      "decimal",
+      "0.123456789"
+     ]
+    ]
+   ]
+  ],
+  "variables": [
+   "x",
+   "z"
+  ],
+  "points": [
+   [
+    "0.5",
+    "0.25"
+   ],
+   [
+    "2",
+    "-1"
+   ],
+   [
+    "0",
+    "40"
+   ],
+   [
+    "1e160",
+    "0"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "c",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "add",
+      [
+       "multiply",
+       [
+        "divide",
+        1,
+        [
+         "decimal",
+         "0.123456789"
+        ]
+       ],
+       [
+        "power",
+        "x",
+        2
+       ]
+      ],
+      [
+       "exp",
+       [
+        "divide",
+        [
+         "negate",
+         [
+          "power",
+          "z",
+          2
+         ]
+        ],
+        [
+         "decimal",
+         "0.123456789"
+        ]
+       ]
+      ]
+     ],
+     "variables": [
+      "x",
+      "z"
+     ],
+     "language": "C",
+     "points": [
+      [
+       "0.5",
+       "0.25"
+      ],
+      [
+       "2",
+       "-1"
+      ],
+      [
+       "0",
+       "40"
+      ],
+      [
+       "1e160",
+       "0"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: 1/0.123456789*x^2 + exp(-z^2/0.123456789) as source code in C"
+   ]
+  },
+  {
+   "name": "fortran",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "add",
+      [
+       "multiply",
+       [
+        "divide",
+        1,
+        [
+         "decimal",
+         "0.123456789"
+        ]
+       ],
+       [
+        "power",
+        "x",
+        2
+       ]
+      ],
+      [
+       "exp",
+       [
+        "divide",
+        [
+         "negate",
+         [
+          "power",
+          "z",
+          2
+         ]
+        ],
+        [
+         "decimal",
+         "0.123456789"
+        ]
+       ]
+      ]
+     ],
+     "variables": [
+      "x",
+      "z"
+     ],
+     "language": "Fortran",
+     "points": [
+      [
+       "0.5",
+       "0.25"
+      ],
+      [
+       "2",
+       "-1"
+      ],
+      [
+       "0",
+       "40"
+      ],
+      [
+       "1e160",
+       "0"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: 1/0.123456789*x^2 + exp(-z^2/0.123456789) as source code in Fortran"
+   ]
+  },
+  {
+   "name": "rust",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "add",
+      [
+       "multiply",
+       [
+        "divide",
+        1,
+        [
+         "decimal",
+         "0.123456789"
+        ]
+       ],
+       [
+        "power",
+        "x",
+        2
+       ]
+      ],
+      [
+       "exp",
+       [
+        "divide",
+        [
+         "negate",
+         [
+          "power",
+          "z",
+          2
+         ]
+        ],
+        [
+         "decimal",
+         "0.123456789"
+        ]
+       ]
+      ]
+     ],
+     "variables": [
+      "x",
+      "z"
+     ],
+     "language": "Rust",
+     "points": [
+      [
+       "0.5",
+       "0.25"
+      ],
+      [
+       "2",
+       "-1"
+      ],
+      [
+       "0",
+       "40"
+      ],
+      [
+       "1e160",
+       "0"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: 1/0.123456789*x^2 + exp(-z^2/0.123456789) as source code in Rust"
+   ]
+  },
+  {
+   "name": "javascript",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "add",
+      [
+       "multiply",
+       [
+        "divide",
+        1,
+        [
+         "decimal",
+         "0.123456789"
+        ]
+       ],
+       [
+        "power",
+        "x",
+        2
+       ]
+      ],
+      [
+       "exp",
+       [
+        "divide",
+        [
+         "negate",
+         [
+          "power",
+          "z",
+          2
+         ]
+        ],
+        [
+         "decimal",
+         "0.123456789"
+        ]
+       ]
+      ]
+     ],
+     "variables": [
+      "x",
+      "z"
+     ],
+     "language": "JavaScript",
+     "points": [
+      [
+       "0.5",
+       "0.25"
+      ],
+      [
+       "2",
+       "-1"
+      ],
+      [
+       "0",
+       "40"
+      ],
+      [
+       "1e160",
+       "0"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: 1/0.123456789*x^2 + exp(-z^2/0.123456789) as source code in JavaScript"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "code",
+  "hard_from": 2
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker evaluates the formula at exactly these doubles with 70 digits."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/175094",
+  "license": "CC BY-SA 4.0",
+  "sha256": "f2825a4eb0fd649fae9d778ee45e84a6438d70179f22887500ea6aae8e363c63"
+ },
+ "converted": "by hand"
+}

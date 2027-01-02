@@ -1,0 +1,180 @@
+{
+ "id": 2003,
+ "name": "low-order-expansion-of-a-trigonometric-quotient",
+ "title": "Expansion of a 0/0 quotient of powers of sine and cosine",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "Taylor series",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The first terms of the series; the system gave 0 for low orders.",
+ "text": "series of sin(x)^6/(8 - 15*cos(x) + 10*cos(x)^3 - 3*cos(x)^5) in x at 0, terms below order 5",
+ "problem": {
+  "operation": "series",
+  "of": [
+   "divide",
+   [
+    "power",
+    [
+     "sin",
+     "x"
+    ],
+    6
+   ],
+   [
+    "subtract",
+    [
+     "add",
+     [
+      "subtract",
+      8,
+      [
+       "multiply",
+       15,
+       [
+        "cos",
+        "x"
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      10,
+      [
+       "power",
+       [
+        "cos",
+        "x"
+       ],
+       3
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     3,
+     [
+      "power",
+      [
+       "cos",
+       "x"
+      ],
+      5
+     ]
+    ]
+   ]
+  ],
+  "variable": "x",
+  "at": 0,
+  "order": 5
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "series",
+     "of": [
+      "divide",
+      [
+       "power",
+       [
+        "sin",
+        "x"
+       ],
+       6
+      ],
+      [
+       "subtract",
+       [
+        "add",
+        [
+         "subtract",
+         8,
+         [
+          "multiply",
+          15,
+          [
+           "cos",
+           "x"
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         10,
+         [
+          "power",
+          [
+           "cos",
+           "x"
+          ],
+          3
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        3,
+        [
+         "power",
+         [
+          "cos",
+          "x"
+         ],
+         5
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "at": 0,
+     "order": 5
+    }
+   ],
+   "text": [
+    "s1: series of sin(x)^6/(8 - 15*cos(x) + 10*cos(x)^3 - 3*cos(x)^5) in x at 0, terms below order 5"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "2/5 - 3*x^2/20 + 13*x^4/800"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Sage",
+  "site": "Ask Sage",
+  "url": "https://ask.sagemath.org/question/79842/low-order-taylor-expansion/",
+  "license": "CC BY-SA 3.0",
+  "sha256": "cadfa5b90e53923e16655c42769773926aefb7978c103447f019b407810af2b7"
+ },
+ "converted": "by hand"
+}

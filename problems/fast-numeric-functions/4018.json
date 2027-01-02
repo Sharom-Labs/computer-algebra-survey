@@ -1,0 +1,98 @@
+{
+ "id": 4018,
+ "name": "function-constant-one",
+ "title": "A constant as a function of an array",
+ "since": "2027.1",
+ "topic": "fast-numeric-functions",
+ "secondary_topics": [],
+ "subtopic": "numbers and arrays",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "As many ones as there are numbers in the array, although the formula is the constant 1.",
+ "text": "1 as a function of t",
+ "problem": {
+  "operation": "compile_function",
+  "of": 1,
+  "variables": [
+   "t"
+  ],
+  "points": [
+   [
+    "1"
+   ],
+   [
+    "2"
+   ],
+   [
+    "3"
+   ]
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "compile_function",
+     "of": 1,
+     "variables": [
+      "t"
+     ],
+     "points": [
+      [
+       "1"
+      ],
+      [
+       "2"
+      ],
+      [
+       "3"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: 1 as a function of t"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "points",
+  "hard_from": 3
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker evaluates the formula at exactly these doubles with 70 digits."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/59757573",
+  "license": "CC BY-SA 4.0",
+  "sha256": "0a74494e57256aefa128635c00ee6d2795b27d2d56ab0e6b381599a1087c6a63"
+ },
+ "converted": "by hand"
+}

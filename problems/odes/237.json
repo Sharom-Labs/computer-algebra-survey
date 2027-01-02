@@ -1,0 +1,181 @@
+{
+ "id": 237,
+ "name": "mathematica-solve-ode-d827f2",
+ "title": "x*y(x) - 2 + (x^2 - x*y(x))*derivative(y(x), x, 1) = 0",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The functions y(x).",
+ "text": "solve x*y(x) - 2 + (x^2 - x*y(x))*derivative(y(x), x, 1) = 0 for y",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "multiply",
+       "x",
+       [
+        "call",
+        "y",
+        "x"
+       ]
+      ],
+      2
+     ],
+     [
+      "multiply",
+      [
+       "subtract",
+       [
+        "power",
+        "x",
+        2
+       ],
+       [
+        "multiply",
+        "x",
+        [
+         "call",
+         "y",
+         "x"
+        ]
+       ]
+      ],
+      [
+       "derivative",
+       [
+        "call",
+        "y",
+        "x"
+       ],
+       "x",
+       1
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "functions": [
+   "y"
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "multiply",
+          "x",
+          [
+           "call",
+           "y",
+           "x"
+          ]
+         ],
+         2
+        ],
+        [
+         "multiply",
+         [
+          "subtract",
+          [
+           "power",
+           "x",
+           2
+          ],
+          [
+           "multiply",
+           "x",
+           [
+            "call",
+            "y",
+            "x"
+           ]
+          ]
+         ],
+         [
+          "derivative",
+          [
+           "call",
+           "y",
+           "x"
+          ],
+          "x",
+          1
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "functions": [
+      "y"
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: solve x*y(x) - 2 + (x^2 - x*y(x))*derivative(y(x), x, 1) = 0 for y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "ode",
+  "constants": 1
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the function into the equation."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/73766",
+  "license": "CC BY-SA 3.0",
+  "sha256": "a891f028afe1d54f64966a19f348e21db0615e2b427ad248778bcb57cf83381d"
+ },
+ "converted": "by program"
+}

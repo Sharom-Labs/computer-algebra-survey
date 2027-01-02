@@ -1,0 +1,82 @@
+{
+ "id": 143,
+ "name": "reduce-factor-84ba27",
+ "title": "Factor x^2 - 1",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The expression as a product.",
+ "text": "factor x^2 - 1",
+ "problem": {
+  "operation": "factor",
+  "of": [
+   "subtract",
+   [
+    "power",
+    "x",
+    2
+   ],
+   1
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "factor",
+     "of": [
+      "subtract",
+      [
+       "power",
+       "x",
+       2
+      ],
+      1
+     ]
+    }
+   ],
+   "text": [
+    "s1: factor x^2 - 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE test files",
+  "url": "https://github.com/reduce-algebra/reduce-algebra/blob/c15fb7cacb44248067de01d6239beac32b4a06ab/packages/factor/factor.tst",
+  "license": "BSD-2-Clause",
+  "sha256": "48f9cceabba3f82fb76bb7e8995e1adf48ca328d924ce043550b2b50b1a04d00"
+ },
+ "converted": "by program"
+}

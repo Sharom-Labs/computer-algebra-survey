@@ -1,0 +1,207 @@
+{
+ "id": 226,
+ "name": "sage-solve-3b02ea",
+ "title": "Solve 1 equation for 1 unknown, with log",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [
+  "derivatives-and-series"
+ ],
+ "subtopic": "",
+ "difficulties": [
+  "conditions",
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "All solutions for p11.",
+ "text": "solve derivative(n00*log(p00) + n01*log(1 - p00) + n11*log(p11) + n10*log(1 - p11), p11, 1) = 0 for p11",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "add",
+      [
+       "multiply",
+       "n00",
+       [
+        "log",
+        "p00"
+       ]
+      ],
+      [
+       "multiply",
+       "n01",
+       [
+        "log",
+        [
+         "subtract",
+         1,
+         "p00"
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       "n11",
+       [
+        "log",
+        "p11"
+       ]
+      ],
+      [
+       "multiply",
+       "n10",
+       [
+        "log",
+        [
+         "subtract",
+         1,
+         "p11"
+        ]
+       ]
+      ]
+     ],
+     "p11",
+     1
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "p11"
+  ]
+ },
+ "symbols": {
+  "n00": {
+   "domain": "complex"
+  },
+  "n01": {
+   "domain": "complex"
+  },
+  "n10": {
+   "domain": "complex"
+  },
+  "n11": {
+   "domain": "complex"
+  },
+  "p00": {
+   "domain": "complex"
+  },
+  "p11": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "add",
+      [
+       "multiply",
+       "n00",
+       [
+        "log",
+        "p00"
+       ]
+      ],
+      [
+       "multiply",
+       "n01",
+       [
+        "log",
+        [
+         "subtract",
+         1,
+         "p00"
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       "n11",
+       [
+        "log",
+        "p11"
+       ]
+      ],
+      [
+       "multiply",
+       "n10",
+       [
+        "log",
+        [
+         "subtract",
+         1,
+         "p11"
+        ]
+       ]
+      ]
+     ],
+     "variable": "p11"
+    },
+    {
+     "name": "s2",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "ref",
+        "s1"
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "p11"
+     ]
+    }
+   ],
+   "text": [
+    "s1: differentiate n00*log(p00) + n01*log(1 - p00) + n11*log(p11) + n10*log(1 - p11) by p11",
+    "s2: solve @s1 = 0 for p11"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "GitHub",
+  "url": "https://github.com/r-e-x-a-g-o-n/scalable-data-science/blob/a97451a768cf12eec9a20fbe5552bbcaf215d662/_in/2019/jp/13.ipynb",
+  "license": "Unlicense",
+  "sha256": "b4167f608733592a63af6594eae870b9f003858778aa2c496d30c528934d572e"
+ },
+ "converted": "by program"
+}

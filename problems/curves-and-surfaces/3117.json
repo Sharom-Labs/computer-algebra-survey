@@ -1,0 +1,148 @@
+{
+ "id": 3117,
+ "name": "envelope-of-a-sliding-ladder",
+ "title": "Envelope of a sliding ladder",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "envelopes",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The equation without roots of the curve that all segments of length 1 between the axes touch.",
+ "text": "envelope of the curves x*sin(t) + y*cos(t) - sin(t)*cos(t) with the parameter t",
+ "problem": {
+  "operation": "envelope",
+  "of": [
+   "subtract",
+   [
+    "add",
+    [
+     "multiply",
+     "x",
+     [
+      "sin",
+      "t"
+     ]
+    ],
+    [
+     "multiply",
+     "y",
+     [
+      "cos",
+      "t"
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "sin",
+     "t"
+    ],
+    [
+     "cos",
+     "t"
+    ]
+   ]
+  ],
+  "variable": "t",
+  "coordinates": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "envelope",
+     "of": [
+      "subtract",
+      [
+       "add",
+       [
+        "multiply",
+        "x",
+        [
+         "sin",
+         "t"
+        ]
+       ],
+       [
+        "multiply",
+        "y",
+        [
+         "cos",
+         "t"
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "sin",
+        "t"
+       ],
+       [
+        "cos",
+        "t"
+       ]
+      ]
+     ],
+     "variable": "t",
+     "coordinates": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: envelope of the curves x*sin(t) + y*cos(t) - sin(t)*cos(t) with the parameter t"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "locus",
+  "equation": "(x^2 + y^2 - 1)^3 + 27*x^2*y^2"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

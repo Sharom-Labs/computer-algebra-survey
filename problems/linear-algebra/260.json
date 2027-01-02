@@ -1,0 +1,292 @@
+{
+ "id": 260,
+ "name": "maxima-solve-3be51e",
+ "title": "Solve 2 equations for 2 unknowns, without functions",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "All solutions for at0, adt0.",
+ "text": "solve AS = adt0*(t0/2 - 1/(2*t0)) + at0*(t0/2 + 1/(2*t0)), AdS = adt0*(t0/2 + 1/(2*t0)) + at0*(t0/2 - 1/(2*t0)) for at0, adt0",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    "AS",
+    [
+     "add",
+     [
+      "multiply",
+      "adt0",
+      [
+       "subtract",
+       [
+        "divide",
+        "t0",
+        2
+       ],
+       [
+        "divide",
+        1,
+        [
+         "multiply",
+         2,
+         "t0"
+        ]
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      "at0",
+      [
+       "add",
+       [
+        "divide",
+        "t0",
+        2
+       ],
+       [
+        "divide",
+        1,
+        [
+         "multiply",
+         2,
+         "t0"
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "eq",
+    "AdS",
+    [
+     "add",
+     [
+      "multiply",
+      "adt0",
+      [
+       "add",
+       [
+        "divide",
+        "t0",
+        2
+       ],
+       [
+        "divide",
+        1,
+        [
+         "multiply",
+         2,
+         "t0"
+        ]
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      "at0",
+      [
+       "subtract",
+       [
+        "divide",
+        "t0",
+        2
+       ],
+       [
+        "divide",
+        1,
+        [
+         "multiply",
+         2,
+         "t0"
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "at0",
+   "adt0"
+  ]
+ },
+ "symbols": {
+  "AS": {
+   "domain": "complex"
+  },
+  "AdS": {
+   "domain": "complex"
+  },
+  "adt0": {
+   "domain": "complex"
+  },
+  "at0": {
+   "domain": "complex"
+  },
+  "t0": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       "AS",
+       [
+        "add",
+        [
+         "multiply",
+         "adt0",
+         [
+          "subtract",
+          [
+           "divide",
+           "t0",
+           2
+          ],
+          [
+           "divide",
+           1,
+           [
+            "multiply",
+            2,
+            "t0"
+           ]
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         "at0",
+         [
+          "add",
+          [
+           "divide",
+           "t0",
+           2
+          ],
+          [
+           "divide",
+           1,
+           [
+            "multiply",
+            2,
+            "t0"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "eq",
+       "AdS",
+       [
+        "add",
+        [
+         "multiply",
+         "adt0",
+         [
+          "add",
+          [
+           "divide",
+           "t0",
+           2
+          ],
+          [
+           "divide",
+           1,
+           [
+            "multiply",
+            2,
+            "t0"
+           ]
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         "at0",
+         [
+          "subtract",
+          [
+           "divide",
+           "t0",
+           2
+          ],
+          [
+           "divide",
+           1,
+           [
+            "multiply",
+            2,
+            "t0"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "at0",
+      "adt0"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve AS = adt0*(t0/2 - 1/(2*t0)) + at0*(t0/2 + 1/(2*t0)), AdS = adt0*(t0/2 + 1/(2*t0)) + at0*(t0/2 - 1/(2*t0)) for at0, adt0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://sourceforge.net/p/maxima/mailman/message/36974042/",
+  "license": null,
+  "sha256": "c3dcdbbd81f0135d6ffa2e2f096bf50ada5a9115540e45fa9a63f84c09b4aad0"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,111 @@
+{
+ "id": 2281,
+ "name": "moment-generating-function-of-a-normal-variable",
+ "title": "E(exp(t X)) for a normal variable",
+ "since": "2027.1",
+ "topic": "expectations",
+ "secondary_topics": [],
+ "subtopic": "moment generating functions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The moment generating function.",
+ "text": "expected value of exp(t*X) for X ~ normal(m, s)",
+ "problem": {
+  "operation": "expectation",
+  "of": [
+   "exp",
+   [
+    "multiply",
+    "t",
+    "X"
+   ]
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "normal",
+     "m",
+     "s"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "real"
+  },
+  "t": {
+   "domain": "real"
+  },
+  "m": {
+   "domain": "real"
+  },
+  "s": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "expectation",
+     "of": [
+      "exp",
+      [
+       "multiply",
+       "t",
+       "X"
+      ]
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "normal",
+        "m",
+        "s"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: expected value of exp(t*X) for X ~ normal(m, s)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "exp(m*t + s^2*t^2/2)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

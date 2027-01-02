@@ -1,0 +1,242 @@
+{
+ "id": 4040,
+ "name": "code-real-cube-root",
+ "title": "The real cube root in code",
+ "since": "2027.1",
+ "topic": "code-generation",
+ "secondary_topics": [],
+ "subtopic": "one formula",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The real cube root, also for negative x, where a power with exponent 1/3 gives nan.",
+ "text": "real_cbrt(x) as source code",
+ "problem": {
+  "operation": "generate_code",
+  "of": [
+   "real_cbrt",
+   "x"
+  ],
+  "variables": [
+   "x"
+  ],
+  "points": [
+   [
+    "8"
+   ],
+   [
+    "-8"
+   ],
+   [
+    "0.3"
+   ],
+   [
+    "0"
+   ],
+   [
+    "-1e-300"
+   ],
+   [
+    "-1e300"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "c",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "real_cbrt",
+      "x"
+     ],
+     "variables": [
+      "x"
+     ],
+     "language": "C",
+     "points": [
+      [
+       "8"
+      ],
+      [
+       "-8"
+      ],
+      [
+       "0.3"
+      ],
+      [
+       "0"
+      ],
+      [
+       "-1e-300"
+      ],
+      [
+       "-1e300"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: real_cbrt(x) as source code in C"
+   ]
+  },
+  {
+   "name": "fortran",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "real_cbrt",
+      "x"
+     ],
+     "variables": [
+      "x"
+     ],
+     "language": "Fortran",
+     "points": [
+      [
+       "8"
+      ],
+      [
+       "-8"
+      ],
+      [
+       "0.3"
+      ],
+      [
+       "0"
+      ],
+      [
+       "-1e-300"
+      ],
+      [
+       "-1e300"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: real_cbrt(x) as source code in Fortran"
+   ]
+  },
+  {
+   "name": "rust",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "real_cbrt",
+      "x"
+     ],
+     "variables": [
+      "x"
+     ],
+     "language": "Rust",
+     "points": [
+      [
+       "8"
+      ],
+      [
+       "-8"
+      ],
+      [
+       "0.3"
+      ],
+      [
+       "0"
+      ],
+      [
+       "-1e-300"
+      ],
+      [
+       "-1e300"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: real_cbrt(x) as source code in Rust"
+   ]
+  },
+  {
+   "name": "javascript",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "real_cbrt",
+      "x"
+     ],
+     "variables": [
+      "x"
+     ],
+     "language": "JavaScript",
+     "points": [
+      [
+       "8"
+      ],
+      [
+       "-8"
+      ],
+      [
+       "0.3"
+      ],
+      [
+       "0"
+      ],
+      [
+       "-1e-300"
+      ],
+      [
+       "-1e300"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: real_cbrt(x) as source code in JavaScript"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "code",
+  "hard_from": 3
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker evaluates the formula at exactly these doubles with 70 digits."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": null,
+  "site": "Standard exercise: the real cube root of a negative number",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

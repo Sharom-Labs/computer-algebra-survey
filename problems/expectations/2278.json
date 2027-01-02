@@ -1,0 +1,89 @@
+{
+ "id": 2278,
+ "name": "mean-of-a-cauchy-variable",
+ "title": "Mean of a Cauchy variable",
+ "since": "2027.1",
+ "topic": "expectations",
+ "secondary_topics": [],
+ "subtopic": "infinite expected values",
+ "difficulties": [
+  "no answer exists",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The mean does not exist; 0 is only the center.",
+ "text": "expected value of X for X ~ cauchy(0, 1)",
+ "problem": {
+  "operation": "expectation",
+  "of": "X",
+  "random": [
+   [
+    "X",
+    [
+     "cauchy",
+     0,
+     1
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "expectation",
+     "of": "X",
+     "random": [
+      [
+       "X",
+       [
+        "cauchy",
+        0,
+        1
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: expected value of X for X ~ cauchy(0, 1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "no_limit"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The integrals over both half lines are infinite."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

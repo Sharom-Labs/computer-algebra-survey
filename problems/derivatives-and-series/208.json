@@ -1,0 +1,134 @@
+{
+ "id": 208,
+ "name": "reduce-differentiate-d2ecf7",
+ "title": "Derivative of e^(-(x - mu)^2/(2*sigma^2))",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate e^(-(x - mu)^2/(2*sigma^2)) by x",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "power",
+   [
+    "const",
+    "e"
+   ],
+   [
+    "divide",
+    [
+     "negate",
+     [
+      "power",
+      [
+       "subtract",
+       "x",
+       "mu"
+      ],
+      2
+     ]
+    ],
+    [
+     "multiply",
+     2,
+     [
+      "power",
+      "sigma",
+      2
+     ]
+    ]
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "mu": {
+   "domain": "complex"
+  },
+  "sigma": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "power",
+      [
+       "const",
+       "e"
+      ],
+      [
+       "divide",
+       [
+        "negate",
+        [
+         "power",
+         [
+          "subtract",
+          "x",
+          "mu"
+         ],
+         2
+        ]
+       ],
+       [
+        "multiply",
+        2,
+        [
+         "power",
+         "sigma",
+         2
+        ]
+       ]
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: differentiate e^(-(x - mu)^2/(2*sigma^2)) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE test files",
+  "url": "https://github.com/reduce-algebra/reduce-algebra/blob/c15fb7cacb44248067de01d6239beac32b4a06ab/packages/regressions/2015-04-21-evalgreaterp-in-limits.tst",
+  "license": "BSD-2-Clause",
+  "sha256": "0b37cbba88f4f540f17ad3d15ca35b2a351fe424115a8ca8687268771a32fa1e"
+ },
+ "converted": "by program"
+}

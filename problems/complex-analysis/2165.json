@@ -1,0 +1,141 @@
+{
+ "id": 2165,
+ "name": "arctangent-of-an-imaginary-argument",
+ "title": "Jump of arctan across its branch cut at 2i",
+ "since": "2027.1",
+ "topic": "complex-analysis",
+ "secondary_topics": [],
+ "subtopic": "branch cuts",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "wanted": "The cut lies above i on the imaginary axis.",
+ "text": "limit of arctan(2*i + x) - arctan(2*i - x) as x -> 0 from the right",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "subtract",
+   [
+    "arctan",
+    [
+     "add",
+     [
+      "multiply",
+      2,
+      [
+       "const",
+       "i"
+      ]
+     ],
+     "x"
+    ]
+   ],
+   [
+    "arctan",
+    [
+     "subtract",
+     [
+      "multiply",
+      2,
+      [
+       "const",
+       "i"
+      ]
+     ],
+     "x"
+    ]
+   ]
+  ],
+  "variable": "x",
+  "to": 0,
+  "side": "right"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "subtract",
+      [
+       "arctan",
+       [
+        "add",
+        [
+         "multiply",
+         2,
+         [
+          "const",
+          "i"
+         ]
+        ],
+        "x"
+       ]
+      ],
+      [
+       "arctan",
+       [
+        "subtract",
+        [
+         "multiply",
+         2,
+         [
+          "const",
+          "i"
+         ]
+        ],
+        "x"
+       ]
+      ]
+     ],
+     "variable": "x",
+     "to": 0,
+     "side": "right"
+    }
+   ],
+   "text": [
+    "s1: limit of arctan(2*i + x) - arctan(2*i - x) as x -> 0 from the right"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "pi"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "tests": "Whether a limit across a branch cut is computed by inserting the point.",
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

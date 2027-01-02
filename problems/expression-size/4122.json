@@ -1,0 +1,131 @@
+{
+ "id": 4122,
+ "name": "size-derivative-of-a-nested-product",
+ "title": "Derivative of a deeply nested expression",
+ "since": "2027.1",
+ "topic": "expression-size",
+ "secondary_topics": [],
+ "subtopic": "one growing expression",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Work with an expression so deep that the author's system ran out of room for its calls. Ours is y(y(y(...x + 1) + 1) + 1); we ask for its derivative.",
+ "text": "Derivative of a deeply nested expression, sizes 100, 10,000, 100,000",
+ "problem": {
+  "operation": "grow",
+  "build": {
+   "nest": [
+    "add",
+    [
+     "multiply",
+     "y",
+     "z"
+    ],
+    1
+   ],
+   "start": "x"
+  },
+  "then": {
+   "operation": "differentiate",
+   "variable": "x"
+  },
+  "probe": {
+   "kind": "value",
+   "at": {
+    "x": 1,
+    "y": 2
+   },
+   "modulo": 2147483647
+  },
+  "sizes": [
+   100,
+   10000,
+   100000
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "grow",
+     "build": {
+      "nest": [
+       "add",
+       [
+        "multiply",
+        "y",
+        "z"
+       ],
+       1
+      ],
+      "start": "x"
+     },
+     "then": {
+      "operation": "differentiate",
+      "variable": "x"
+     },
+     "probe": {
+      "kind": "value",
+      "at": {
+       "x": 1,
+       "y": 2
+      },
+      "modulo": 2147483647
+     },
+     "sizes": [
+      100,
+      10000,
+      100000
+     ]
+    }
+   ],
+   "text": [
+    "s1: Derivative of a deeply nested expression, sizes 100, 10,000, 100,000"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "sizes",
+  "expected": {
+   "100": "128",
+   "10000": "262144",
+   "100000": "33554432"
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The derivative is y^n."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/79082143",
+  "license": "CC BY-SA 4.0",
+  "sha256": "df59f0d000cc5340c82ad20866aa5e4ba74d76bf3f403122609366c10e27aae4"
+ },
+ "converted": "by hand"
+}

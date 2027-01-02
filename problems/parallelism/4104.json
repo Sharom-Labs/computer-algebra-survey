@@ -1,0 +1,149 @@
+{
+ "id": 4104,
+ "name": "parallel-primes-of-whole-numbers",
+ "title": "Factor several whole numbers at once",
+ "since": "2027.1",
+ "topic": "parallelism",
+ "secondary_topics": [],
+ "subtopic": "several at once",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The prime factors of several whole numbers, with several workers.",
+ "text": "Factor several whole numbers at once: 4 questions",
+ "problem": {
+  "operation": "parallel",
+  "jobs": [
+   {
+    "operation": "factor_integer",
+    "of": 1001
+   },
+   {
+    "operation": "factor_integer",
+    "of": 11111111111111111111
+   },
+   {
+    "operation": "factor_integer",
+    "of": 1000000007
+   },
+   {
+    "operation": "factor_integer",
+    "of": 600851475143
+   }
+  ],
+  "workers": 4,
+  "rounds": 1,
+  "how": "threads"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "threads",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "parallel",
+     "jobs": [
+      {
+       "operation": "factor_integer",
+       "of": 1001
+      },
+      {
+       "operation": "factor_integer",
+       "of": 11111111111111111111
+      },
+      {
+       "operation": "factor_integer",
+       "of": 1000000007
+      },
+      {
+       "operation": "factor_integer",
+       "of": 600851475143
+      }
+     ],
+     "workers": 4,
+     "rounds": 1,
+     "how": "threads"
+    }
+   ],
+   "text": [
+    "s1: Factor several whole numbers at once: 4 questions, by threads"
+   ]
+  },
+  {
+   "name": "processes",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "parallel",
+     "jobs": [
+      {
+       "operation": "factor_integer",
+       "of": 1001
+      },
+      {
+       "operation": "factor_integer",
+       "of": 11111111111111111111
+      },
+      {
+       "operation": "factor_integer",
+       "of": 1000000007
+      },
+      {
+       "operation": "factor_integer",
+       "of": 600851475143
+      }
+     ],
+     "workers": 4,
+     "rounds": 1,
+     "how": "processes"
+    }
+   ],
+   "text": [
+    "s1: Factor several whole numbers at once: 4 questions, by processes"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "parallel",
+  "jobs": [
+   {
+    "method": "integer_factors"
+   },
+   {
+    "method": "integer_factors"
+   },
+   {
+    "method": "integer_factors"
+   },
+   {
+    "method": "integer_factors"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The products were multiplied out, and the factors tested by trial division."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": null,
+  "site": "number theory",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

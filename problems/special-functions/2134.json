@@ -1,0 +1,158 @@
+{
+ "id": 2134,
+ "name": "gamma-at-half-integers",
+ "title": "gamma(n + 1/2)/gamma(1/2) with factorials",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [],
+ "subtopic": "gamma function",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The duplication formula.",
+ "text": "simplify gamma(n + 1/2)/gamma(1/2)*4^n*factorial(n)/factorial(2*n)",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "divide",
+   [
+    "multiply",
+    [
+     "divide",
+     [
+      "gamma",
+      [
+       "add",
+       "n",
+       [
+        "divide",
+        1,
+        2
+       ]
+      ]
+     ],
+     [
+      "gamma",
+      [
+       "divide",
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     "power",
+     4,
+     "n"
+    ],
+    [
+     "factorial",
+     "n"
+    ]
+   ],
+   [
+    "factorial",
+    [
+     "multiply",
+     2,
+     "n"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "n": {
+   "domain": "natural"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       [
+        "divide",
+        [
+         "gamma",
+         [
+          "add",
+          "n",
+          [
+           "divide",
+           1,
+           2
+          ]
+         ]
+        ],
+        [
+         "gamma",
+         [
+          "divide",
+          1,
+          2
+         ]
+        ]
+       ],
+       [
+        "power",
+        4,
+        "n"
+       ],
+       [
+        "factorial",
+        "n"
+       ]
+      ],
+      [
+       "factorial",
+       [
+        "multiply",
+        2,
+        "n"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify gamma(n + 1/2)/gamma(1/2)*4^n*factorial(n)/factorial(2*n)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1",
+  "short_form": true
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,143 @@
+{
+ "id": 2277,
+ "name": "share-of-one-of-two-uniform-numbers",
+ "title": "E(sqrt(X)/(sqrt(X) + sqrt(Y))) for two uniform numbers",
+ "since": "2027.1",
+ "topic": "expectations",
+ "secondary_topics": [],
+ "subtopic": "functions of two variables",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Symmetry gives the value.",
+ "text": "expected value of sqrt(X)/(sqrt(X) + sqrt(Y)) for X ~ uniform(0, 1), Y ~ uniform(0, 1)",
+ "problem": {
+  "operation": "expectation",
+  "of": [
+   "divide",
+   [
+    "sqrt",
+    "X"
+   ],
+   [
+    "add",
+    [
+     "sqrt",
+     "X"
+    ],
+    [
+     "sqrt",
+     "Y"
+    ]
+   ]
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "uniform",
+     0,
+     1
+    ]
+   ],
+   [
+    "Y",
+    [
+     "uniform",
+     0,
+     1
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "Y": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "expectation",
+     "of": [
+      "divide",
+      [
+       "sqrt",
+       "X"
+      ],
+      [
+       "add",
+       [
+        "sqrt",
+        "X"
+       ],
+       [
+        "sqrt",
+        "Y"
+       ]
+      ]
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "uniform",
+        0,
+        1
+       ]
+      ],
+      [
+       "Y",
+       [
+        "uniform",
+        0,
+        1
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: expected value of sqrt(X)/(sqrt(X) + sqrt(Y)) for X ~ uniform(0, 1), Y ~ uniform(0, 1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1/2"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/58572164",
+  "license": "CC BY-SA 4.0",
+  "sha256": "9dd112c687c39b3b262ceefe6213892db256e9afdf4a9fb4e2b365b70dc3b101"
+ },
+ "converted": "by hand"
+}

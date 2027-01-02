@@ -1,0 +1,376 @@
+{
+ "id": 4039,
+ "name": "code-power-of-three-halves",
+ "title": "A power of 3/2",
+ "since": "2027.1",
+ "topic": "code-generation",
+ "secondary_topics": [],
+ "subtopic": "one formula",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "One term of a long sum, with a power of 3/2 and small decimals.",
+ "text": "0.00000000274341/(0.000363856 + (0.611425 + z)^2)^(3/2) as source code",
+ "problem": {
+  "operation": "generate_code",
+  "of": [
+   "divide",
+   [
+    "decimal",
+    "0.00000000274341"
+   ],
+   [
+    "power",
+    [
+     "add",
+     [
+      "decimal",
+      "0.000363856"
+     ],
+     [
+      "power",
+      [
+       "add",
+       [
+        "decimal",
+        "0.611425"
+       ],
+       "z"
+      ],
+      2
+     ]
+    ],
+    [
+     "divide",
+     3,
+     2
+    ]
+   ]
+  ],
+  "variables": [
+   "z"
+  ],
+  "points": [
+   [
+    "0"
+   ],
+   [
+    "1"
+   ],
+   [
+    "-2"
+   ],
+   [
+    "-0.611425"
+   ],
+   [
+    "1e100"
+   ]
+  ]
+ },
+ "symbols": {
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "c",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "divide",
+      [
+       "decimal",
+       "0.00000000274341"
+      ],
+      [
+       "power",
+       [
+        "add",
+        [
+         "decimal",
+         "0.000363856"
+        ],
+        [
+         "power",
+         [
+          "add",
+          [
+           "decimal",
+           "0.611425"
+          ],
+          "z"
+         ],
+         2
+        ]
+       ],
+       [
+        "divide",
+        3,
+        2
+       ]
+      ]
+     ],
+     "variables": [
+      "z"
+     ],
+     "language": "C",
+     "points": [
+      [
+       "0"
+      ],
+      [
+       "1"
+      ],
+      [
+       "-2"
+      ],
+      [
+       "-0.611425"
+      ],
+      [
+       "1e100"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: 0.00000000274341/(0.000363856 + (0.611425 + z)^2)^(3/2) as source code in C"
+   ]
+  },
+  {
+   "name": "fortran",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "divide",
+      [
+       "decimal",
+       "0.00000000274341"
+      ],
+      [
+       "power",
+       [
+        "add",
+        [
+         "decimal",
+         "0.000363856"
+        ],
+        [
+         "power",
+         [
+          "add",
+          [
+           "decimal",
+           "0.611425"
+          ],
+          "z"
+         ],
+         2
+        ]
+       ],
+       [
+        "divide",
+        3,
+        2
+       ]
+      ]
+     ],
+     "variables": [
+      "z"
+     ],
+     "language": "Fortran",
+     "points": [
+      [
+       "0"
+      ],
+      [
+       "1"
+      ],
+      [
+       "-2"
+      ],
+      [
+       "-0.611425"
+      ],
+      [
+       "1e100"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: 0.00000000274341/(0.000363856 + (0.611425 + z)^2)^(3/2) as source code in Fortran"
+   ]
+  },
+  {
+   "name": "rust",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "divide",
+      [
+       "decimal",
+       "0.00000000274341"
+      ],
+      [
+       "power",
+       [
+        "add",
+        [
+         "decimal",
+         "0.000363856"
+        ],
+        [
+         "power",
+         [
+          "add",
+          [
+           "decimal",
+           "0.611425"
+          ],
+          "z"
+         ],
+         2
+        ]
+       ],
+       [
+        "divide",
+        3,
+        2
+       ]
+      ]
+     ],
+     "variables": [
+      "z"
+     ],
+     "language": "Rust",
+     "points": [
+      [
+       "0"
+      ],
+      [
+       "1"
+      ],
+      [
+       "-2"
+      ],
+      [
+       "-0.611425"
+      ],
+      [
+       "1e100"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: 0.00000000274341/(0.000363856 + (0.611425 + z)^2)^(3/2) as source code in Rust"
+   ]
+  },
+  {
+   "name": "javascript",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "divide",
+      [
+       "decimal",
+       "0.00000000274341"
+      ],
+      [
+       "power",
+       [
+        "add",
+        [
+         "decimal",
+         "0.000363856"
+        ],
+        [
+         "power",
+         [
+          "add",
+          [
+           "decimal",
+           "0.611425"
+          ],
+          "z"
+         ],
+         2
+        ]
+       ],
+       [
+        "divide",
+        3,
+        2
+       ]
+      ]
+     ],
+     "variables": [
+      "z"
+     ],
+     "language": "JavaScript",
+     "points": [
+      [
+       "0"
+      ],
+      [
+       "1"
+      ],
+      [
+       "-2"
+      ],
+      [
+       "-0.611425"
+      ],
+      [
+       "1e100"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: 0.00000000274341/(0.000363856 + (0.611425 + z)^2)^(3/2) as source code in JavaScript"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "code",
+  "hard_from": 3
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker evaluates the formula at exactly these doubles with 70 digits."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/34516",
+  "license": "CC BY-SA 3.0",
+  "sha256": "8f4389749797f98137ecd9e407381968209ec65164d644e3f7a7fa1b44e686fe"
+ },
+ "converted": "by hand"
+}

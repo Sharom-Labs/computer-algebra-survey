@@ -1,0 +1,354 @@
+{
+ "id": 312,
+ "name": "sympy-solve-5f76fe",
+ "title": "Solve 2 equations for 2 unknowns, without functions",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "All solutions for x, y.",
+ "text": "solve 0.04*(1 - y - 2*x) - 0.01*y - 0.0032*y*(1 - y - 2*x) + 0.001*x - 0.95*(1 - y - 2*x)^2*y = 0, 0.0032*y*(1 - y - 2*x) - 0.001*x = 0 for x, y",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "subtract",
+       [
+        "subtract",
+        [
+         "multiply",
+         [
+          "decimal",
+          "0.04"
+         ],
+         [
+          "subtract",
+          [
+           "subtract",
+           1,
+           "y"
+          ],
+          [
+           "multiply",
+           2,
+           "x"
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "decimal",
+          "0.01"
+         ],
+         "y"
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "decimal",
+         "0.0032"
+        ],
+        "y",
+        [
+         "subtract",
+         [
+          "subtract",
+          1,
+          "y"
+         ],
+         [
+          "multiply",
+          2,
+          "x"
+         ]
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "decimal",
+        "0.001"
+       ],
+       "x"
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "decimal",
+       "0.95"
+      ],
+      [
+       "power",
+       [
+        "subtract",
+        [
+         "subtract",
+         1,
+         "y"
+        ],
+        [
+         "multiply",
+         2,
+         "x"
+        ]
+       ],
+       2
+      ],
+      "y"
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      [
+       "decimal",
+       "0.0032"
+      ],
+      "y",
+      [
+       "subtract",
+       [
+        "subtract",
+        1,
+        "y"
+       ],
+       [
+        "multiply",
+        2,
+        "x"
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "decimal",
+       "0.001"
+      ],
+      "x"
+     ]
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "subtract",
+          [
+           "subtract",
+           [
+            "multiply",
+            [
+             "decimal",
+             "0.04"
+            ],
+            [
+             "subtract",
+             [
+              "subtract",
+              1,
+              "y"
+             ],
+             [
+              "multiply",
+              2,
+              "x"
+             ]
+            ]
+           ],
+           [
+            "multiply",
+            [
+             "decimal",
+             "0.01"
+            ],
+            "y"
+           ]
+          ],
+          [
+           "multiply",
+           [
+            "decimal",
+            "0.0032"
+           ],
+           "y",
+           [
+            "subtract",
+            [
+             "subtract",
+             1,
+             "y"
+            ],
+            [
+             "multiply",
+             2,
+             "x"
+            ]
+           ]
+          ]
+         ],
+         [
+          "multiply",
+          [
+           "decimal",
+           "0.001"
+          ],
+          "x"
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "decimal",
+          "0.95"
+         ],
+         [
+          "power",
+          [
+           "subtract",
+           [
+            "subtract",
+            1,
+            "y"
+           ],
+           [
+            "multiply",
+            2,
+            "x"
+           ]
+          ],
+          2
+         ],
+         "y"
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         [
+          "decimal",
+          "0.0032"
+         ],
+         "y",
+         [
+          "subtract",
+          [
+           "subtract",
+           1,
+           "y"
+          ],
+          [
+           "multiply",
+           2,
+           "x"
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "decimal",
+          "0.001"
+         ],
+         "x"
+        ]
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 0.04*(1 - y - 2*x) - 0.01*y - 0.0032*y*(1 - y - 2*x) + 0.001*x - 0.95*(1 - y - 2*x)^2*y = 0, 0.0032*y*(1 - y - 2*x) - 0.001*x = 0 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "GitHub",
+  "url": "https://github.com/ChesnakovKonstantin/Test-Example/blob/0e34c7aff82a084cbb096063c9aba4ceeefb4d1c/Python%20projects/PythonApplication4_2/PythonApplication4/PythonApplication4.py",
+  "license": "MIT",
+  "sha256": "a43811333783d52d8650bca5c5e0f92d2911ae07ab68286992a8ddbc5d990d9f"
+ },
+ "converted": "by program"
+}

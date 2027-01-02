@@ -1,0 +1,153 @@
+{
+ "id": 242,
+ "name": "maxima-solve-41258e",
+ "title": "Solve matrix([a, b], [c, d]) = matrix([1, 2], [3, 4])",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for a, b, c, d.",
+ "text": "solve matrix([a, b], [c, d]) = matrix([1, 2], [3, 4]) for a, b, c, d",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "matrix",
+     [
+      "list",
+      "a",
+      "b"
+     ],
+     [
+      "list",
+      "c",
+      "d"
+     ]
+    ],
+    [
+     "matrix",
+     [
+      "list",
+      1,
+      2
+     ],
+     [
+      "list",
+      3,
+      4
+     ]
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "a",
+   "b",
+   "c",
+   "d"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  },
+  "d": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "matrix",
+        [
+         "list",
+         "a",
+         "b"
+        ],
+        [
+         "list",
+         "c",
+         "d"
+        ]
+       ],
+       [
+        "matrix",
+        [
+         "list",
+         1,
+         2
+        ],
+        [
+         "list",
+         3,
+         4
+        ]
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "a",
+      "b",
+      "c",
+      "d"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve matrix([a, b], [c, d]) = matrix([1, 2], [3, 4]) for a, b, c, d"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/55511198",
+  "license": "CC BY-SA 4.0",
+  "sha256": "5b19ff8011bf0d61fd3b65adda955daf26a86d61d2ca127ec234785112840ce8"
+ },
+ "converted": "by program"
+}

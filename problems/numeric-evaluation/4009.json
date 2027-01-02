@@ -1,0 +1,106 @@
+{
+ "id": 4009,
+ "name": "log-of-one-plus-tiny",
+ "title": "Logarithm of a number next to 1",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "one number",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "log(1 + 10^-15) without loss of digits.",
+ "text": "log(1 + 1/10^15) to 10, 16, 30 digits",
+ "problem": {
+  "operation": "evaluate",
+  "of": [
+   "log",
+   [
+    "add",
+    1,
+    [
+     "divide",
+     1,
+     [
+      "power",
+      10,
+      15
+     ]
+    ]
+   ]
+  ],
+  "digits": [
+   10,
+   16,
+   30
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "evaluate",
+     "of": [
+      "log",
+      [
+       "add",
+       1,
+       [
+        "divide",
+        1,
+        [
+         "power",
+         10,
+         15
+        ]
+       ]
+      ]
+     ],
+     "digits": [
+      10,
+      16,
+      30
+     ]
+    }
+   ],
+   "text": [
+    "s1: log(1 + 1/10^15) to 10, 16, 30 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": "log(1 + 1/10^15)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Four terms of the series of log(1 + x)."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/39126",
+  "license": "CC BY-SA 3.0",
+  "sha256": "7f82ed514863c81e7bb5de9b0f54d39c990d3293a3b576b0f54388bf24337e4e"
+ },
+ "converted": "by hand"
+}

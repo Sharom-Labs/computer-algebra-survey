@@ -1,0 +1,248 @@
+{
+ "id": 3092,
+ "name": "curl-proportional-to-the-field",
+ "title": "Curl of a rotating field",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "operators in Cartesian coordinates",
+ "difficulties": [],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The curl; it is alpha times the field.",
+ "text": "curl of [0, B0*sin(alpha*x), B0*cos(alpha*x)]",
+ "problem": {
+  "operation": "curl",
+  "of": [
+   "list",
+   0,
+   [
+    "multiply",
+    "B0",
+    [
+     "sin",
+     [
+      "multiply",
+      "alpha",
+      "x"
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    "B0",
+    [
+     "cos",
+     [
+      "multiply",
+      "alpha",
+      "x"
+     ]
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  },
+  "B0": {
+   "domain": "real"
+  },
+  "alpha": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "curl",
+     "of": [
+      "list",
+      0,
+      [
+       "multiply",
+       "B0",
+       [
+        "sin",
+        [
+         "multiply",
+         "alpha",
+         "x"
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       "B0",
+       [
+        "cos",
+        [
+         "multiply",
+         "alpha",
+         "x"
+        ]
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: curl of [0, B0*sin(alpha*x), B0*cos(alpha*x)]"
+   ]
+  },
+  {
+   "name": "from the definition",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "compute",
+     "of": [
+      "list",
+      [
+       "subtract",
+       [
+        "derivative",
+        [
+         "multiply",
+         "B0",
+         [
+          "cos",
+          [
+           "multiply",
+           "alpha",
+           "x"
+          ]
+         ]
+        ],
+        "y",
+        1
+       ],
+       [
+        "derivative",
+        [
+         "multiply",
+         "B0",
+         [
+          "sin",
+          [
+           "multiply",
+           "alpha",
+           "x"
+          ]
+         ]
+        ],
+        "z",
+        1
+       ]
+      ],
+      [
+       "subtract",
+       [
+        "derivative",
+        0,
+        "z",
+        1
+       ],
+       [
+        "derivative",
+        [
+         "multiply",
+         "B0",
+         [
+          "cos",
+          [
+           "multiply",
+           "alpha",
+           "x"
+          ]
+         ]
+        ],
+        "x",
+        1
+       ]
+      ],
+      [
+       "subtract",
+       [
+        "derivative",
+        [
+         "multiply",
+         "B0",
+         [
+          "sin",
+          [
+           "multiply",
+           "alpha",
+           "x"
+          ]
+         ]
+        ],
+        "x",
+        1
+       ],
+       [
+        "derivative",
+        0,
+        "y",
+        1
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: compute [derivative(B0*cos(alpha*x), y, 1) - derivative(B0*sin(alpha*x), z, 1), derivative(0, z, 1) - derivative(B0*cos(alpha*x), x, 1), derivative(B0*sin(alpha*x), x, 1) - derivative(0, y, 1)]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "vector_operation"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/55765239",
+  "license": "CC BY-SA 4.0",
+  "sha256": "ddd18b5386d93f40eb2817515c88a492b0f0b7c589b8cfdc09241ba7fd9d5274"
+ },
+ "converted": "by hand"
+}

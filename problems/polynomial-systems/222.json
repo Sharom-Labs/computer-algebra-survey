@@ -1,0 +1,446 @@
+{
+ "id": 222,
+ "name": "mathematica-solve-66e2d9",
+ "title": "Solve 9 equations for 9 unknowns, without functions",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions",
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for h1, w1, h2, w2, h3, y12, y11, y22, y0.",
+ "text": "solve h1*w1 = c1, h2*w2 = c2, h3*(1 - w1 - w2) = c3, h1*h2*y12 = c12, -h1*h3*y11 - h1*h3*y12 = c13, -h2*h3*y22 - h2*h3*y12 = c23, h1^2*y11 + y0 = c11, h2^2*y22 + y0 = c22, h3^2*(y11 + y22 + 2*y12) + y0 = c33 for h1, w1, h2, w2, h3, y12, y11, y22, y0",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "multiply",
+     "h1",
+     "w1"
+    ],
+    "c1"
+   ],
+   [
+    "eq",
+    [
+     "multiply",
+     "h2",
+     "w2"
+    ],
+    "c2"
+   ],
+   [
+    "eq",
+    [
+     "multiply",
+     "h3",
+     [
+      "subtract",
+      [
+       "subtract",
+       1,
+       "w1"
+      ],
+      "w2"
+     ]
+    ],
+    "c3"
+   ],
+   [
+    "eq",
+    [
+     "multiply",
+     "h1",
+     "h2",
+     "y12"
+    ],
+    "c12"
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      [
+       "negate",
+       "h1"
+      ],
+      "h3",
+      "y11"
+     ],
+     [
+      "multiply",
+      "h1",
+      "h3",
+      "y12"
+     ]
+    ],
+    "c13"
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      [
+       "negate",
+       "h2"
+      ],
+      "h3",
+      "y22"
+     ],
+     [
+      "multiply",
+      "h2",
+      "h3",
+      "y12"
+     ]
+    ],
+    "c23"
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      [
+       "power",
+       "h1",
+       2
+      ],
+      "y11"
+     ],
+     "y0"
+    ],
+    "c11"
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      [
+       "power",
+       "h2",
+       2
+      ],
+      "y22"
+     ],
+     "y0"
+    ],
+    "c22"
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      [
+       "power",
+       "h3",
+       2
+      ],
+      [
+       "add",
+       "y11",
+       "y22",
+       [
+        "multiply",
+        2,
+        "y12"
+       ]
+      ]
+     ],
+     "y0"
+    ],
+    "c33"
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "h1",
+   "w1",
+   "h2",
+   "w2",
+   "h3",
+   "y12",
+   "y11",
+   "y22",
+   "y0"
+  ]
+ },
+ "symbols": {
+  "c1": {
+   "domain": "complex"
+  },
+  "c11": {
+   "domain": "complex"
+  },
+  "c12": {
+   "domain": "complex"
+  },
+  "c13": {
+   "domain": "complex"
+  },
+  "c2": {
+   "domain": "complex"
+  },
+  "c22": {
+   "domain": "complex"
+  },
+  "c23": {
+   "domain": "complex"
+  },
+  "c3": {
+   "domain": "complex"
+  },
+  "c33": {
+   "domain": "complex"
+  },
+  "h1": {
+   "domain": "complex"
+  },
+  "h2": {
+   "domain": "complex"
+  },
+  "h3": {
+   "domain": "complex"
+  },
+  "w1": {
+   "domain": "complex"
+  },
+  "w2": {
+   "domain": "complex"
+  },
+  "y0": {
+   "domain": "complex"
+  },
+  "y11": {
+   "domain": "complex"
+  },
+  "y12": {
+   "domain": "complex"
+  },
+  "y22": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "multiply",
+        "h1",
+        "w1"
+       ],
+       "c1"
+      ],
+      [
+       "eq",
+       [
+        "multiply",
+        "h2",
+        "w2"
+       ],
+       "c2"
+      ],
+      [
+       "eq",
+       [
+        "multiply",
+        "h3",
+        [
+         "subtract",
+         [
+          "subtract",
+          1,
+          "w1"
+         ],
+         "w2"
+        ]
+       ],
+       "c3"
+      ],
+      [
+       "eq",
+       [
+        "multiply",
+        "h1",
+        "h2",
+        "y12"
+       ],
+       "c12"
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         [
+          "negate",
+          "h1"
+         ],
+         "h3",
+         "y11"
+        ],
+        [
+         "multiply",
+         "h1",
+         "h3",
+         "y12"
+        ]
+       ],
+       "c13"
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         [
+          "negate",
+          "h2"
+         ],
+         "h3",
+         "y22"
+        ],
+        [
+         "multiply",
+         "h2",
+         "h3",
+         "y12"
+        ]
+       ],
+       "c23"
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "power",
+          "h1",
+          2
+         ],
+         "y11"
+        ],
+        "y0"
+       ],
+       "c11"
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "power",
+          "h2",
+          2
+         ],
+         "y22"
+        ],
+        "y0"
+       ],
+       "c22"
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "power",
+          "h3",
+          2
+         ],
+         [
+          "add",
+          "y11",
+          "y22",
+          [
+           "multiply",
+           2,
+           "y12"
+          ]
+         ]
+        ],
+        "y0"
+       ],
+       "c33"
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "h1",
+      "w1",
+      "h2",
+      "w2",
+      "h3",
+      "y12",
+      "y11",
+      "y22",
+      "y0"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve h1*w1 = c1, h2*w2 = c2, h3*(1 - w1 - w2) = c3, h1*h2*y12 = c12, -h1*h3*y11 - h1*h3*y12 = c13, -h2*h3*y22 - h2*h3*y12 = c23, h1^2*y11 + y0 = c11, h2^2*y22 + y0 = c22, h3^2*(y11 + y22 + 2*y12) + y0 = c33 for h1, w1, h2, w2, h3, y12, y11, y22, y0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/86769",
+  "license": "CC BY-SA 3.0",
+  "sha256": "4aaa041eb40687600121d90d1256ccd209fc06fad6cb678c2ee026afe16e1c29"
+ },
+ "converted": "by program"
+}

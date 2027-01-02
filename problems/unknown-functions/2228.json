@@ -1,0 +1,101 @@
+{
+ "id": 2228,
+ "name": "derivative-of-an-integral-of-a-root-of-f",
+ "title": "Derivative of the integral of sqrt(f(y)) up to x",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "fundamental theorem",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The fundamental theorem; the system asked for the sign of x.",
+ "text": "differentiate integral(sqrt(f(y)), y, 0, x) by x",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "integral",
+   [
+    "sqrt",
+    [
+     "call",
+     "f",
+     "y"
+    ]
+   ],
+   "y",
+   0,
+   "x"
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "f"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "integral",
+      [
+       "sqrt",
+       [
+        "call",
+        "f",
+        "y"
+       ]
+      ],
+      "y",
+      0,
+      "x"
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: differentiate integral(sqrt(f(y)), y, 0, x) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals_functions",
+  "value": "sqrt(f(x))"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/67817175",
+  "license": "CC BY-SA 4.0",
+  "sha256": "26536b05604ae14c6c34348ca0edc4d6a1975edb515fe7a93609ead436a6daca"
+ },
+ "converted": "by hand"
+}

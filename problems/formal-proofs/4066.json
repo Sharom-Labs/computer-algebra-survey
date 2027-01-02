@@ -1,0 +1,136 @@
+{
+ "id": 4066,
+ "name": "prove-cubic-has-no-extremum",
+ "title": "A cubic without a real extremum",
+ "since": "2027.1",
+ "topic": "formal-proofs",
+ "secondary_topics": [],
+ "subtopic": "solutions",
+ "difficulties": [
+  "no answer exists"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The derivative of 9 x^3 - 7 x^2 + 3 x + 10 has no real zero.",
+ "text": "solve 27*x^2 - 14*x + 3 = 0 for x, with a proof",
+ "problem": {
+  "operation": "prove",
+  "statement": {
+   "equations": [
+    [
+     "eq",
+     [
+      "add",
+      [
+       "subtract",
+       [
+        "multiply",
+        27,
+        [
+         "power",
+         "x",
+         2
+        ]
+       ],
+       [
+        "multiply",
+        14,
+        "x"
+       ]
+      ],
+      3
+     ],
+     0
+    ]
+   ],
+   "unknowns": [
+    "x"
+   ]
+  }
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "prove",
+     "statement": {
+      "equations": [
+       [
+        "eq",
+        [
+         "add",
+         [
+          "subtract",
+          [
+           "multiply",
+           27,
+           [
+            "power",
+            "x",
+            2
+           ]
+          ],
+          [
+           "multiply",
+           14,
+           "x"
+          ]
+         ],
+         3
+        ],
+        0
+       ]
+      ],
+      "unknowns": [
+       "x"
+      ]
+     }
+    }
+   ],
+   "text": [
+    "s1: solve 27*x^2 - 14*x + 3 = 0 for x, with a proof"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "proof",
+  "tests": [
+   {
+    "x": "7/27"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The discriminant 14^2 - 4*27*3 = -128 is negative."
+ },
+ "notes": "The derivative is worked out: 27 x^2 - 14 x + 3. Level: easy.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/72823975",
+  "license": "CC BY-SA 4.0",
+  "sha256": "d908d6b833fdb26c30ef03fba364c02e624f27d3a95491ae9a9184dccd187ed5"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,156 @@
+{
+ "id": 2259,
+ "name": "density-of-the-mean-of-two-uniform-numbers",
+ "title": "Density of (A + B)/2 for two uniform numbers on (L, H)",
+ "since": "2027.1",
+ "topic": "distributions",
+ "secondary_topics": [],
+ "subtopic": "sums of random variables",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A triangle between L and H.",
+ "text": "density at z of (A + B)/2 for A ~ uniform(L, H), B ~ uniform(L, H), for L < H",
+ "problem": {
+  "operation": "density",
+  "of": [
+   "divide",
+   [
+    "add",
+    "A",
+    "B"
+   ],
+   2
+  ],
+  "random": [
+   [
+    "A",
+    [
+     "uniform",
+     "L",
+     "H"
+    ]
+   ],
+   [
+    "B",
+    [
+     "uniform",
+     "L",
+     "H"
+    ]
+   ]
+  ],
+  "variable": "z"
+ },
+ "symbols": {
+  "A": {
+   "domain": "real"
+  },
+  "B": {
+   "domain": "real"
+  },
+  "L": {
+   "domain": "real"
+  },
+  "H": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "lt",
+   "L",
+   "H"
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "density",
+     "of": [
+      "divide",
+      [
+       "add",
+       "A",
+       "B"
+      ],
+      2
+     ],
+     "random": [
+      [
+       "A",
+       [
+        "uniform",
+        "L",
+        "H"
+       ]
+      ],
+      [
+       "B",
+       [
+        "uniform",
+        "L",
+        "H"
+       ]
+      ]
+     ],
+     "variable": "z"
+    }
+   ],
+   "text": [
+    "s1: density at z of (A + B)/2 for A ~ uniform(L, H), B ~ uniform(L, H)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "piecewise([4*(z - L)/(H - L)^2, L < z and z <= (L + H)/2], [4*(H - z)/(H - L)^2, (L + H)/2 < z and z < H], [0, true])",
+  "range": {
+   "L": [
+    -3,
+    -0.5
+   ],
+   "H": [
+    0,
+    3
+   ],
+   "z": [
+    -2.5,
+    2.5
+   ]
+  }
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/193838",
+  "license": "CC BY-SA 4.0",
+  "sha256": "41b120509079bc6ee8f11eb35b936bec2a4f5fc7f90c44212bbf1d82a9351029"
+ },
+ "converted": "by hand"
+}

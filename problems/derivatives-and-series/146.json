@@ -1,0 +1,90 @@
+{
+ "id": 146,
+ "name": "fricas-differentiate-bfbdb4",
+ "title": "Derivative of y^5*sin(y)",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate y^5*sin(y) by y",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "multiply",
+   [
+    "power",
+    "y",
+    5
+   ],
+   [
+    "sin",
+    "y"
+   ]
+  ],
+  "variable": "y"
+ },
+ "symbols": {
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "multiply",
+      [
+       "power",
+       "y",
+       5
+      ],
+      [
+       "sin",
+       "y"
+      ]
+     ],
+     "variable": "y"
+    }
+   ],
+   "text": [
+    "s1: differentiate y^5*sin(y) by y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "FriCAS",
+  "site": "GitHub",
+  "url": "https://github.com/scios/fricas_kernel/blob/1520c9b1fb864ac75b251cad2e11cf666797616e/screenshots/test1.ipynb",
+  "license": "BSD-2-Clause",
+  "sha256": "ba9738623dd2efe6f1d264cadb0fbb1cf877f0d07934fbd9e05bd5ffc451ea9e"
+ },
+ "converted": "by program"
+}

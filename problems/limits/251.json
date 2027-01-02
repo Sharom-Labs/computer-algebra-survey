@@ -1,0 +1,109 @@
+{
+ "id": 251,
+ "name": "sage-limit-32bc82",
+ "title": "Limit of cos(theta)*exp(-rho^2) as rho goes to 0",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of cos(theta)*exp(-rho^2) for rho -> 0",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "multiply",
+   [
+    "cos",
+    "theta"
+   ],
+   [
+    "exp",
+    [
+     "negate",
+     [
+      "power",
+      "rho",
+      2
+     ]
+    ]
+   ]
+  ],
+  "variable": "rho",
+  "to": 0
+ },
+ "symbols": {
+  "rho": {
+   "domain": "real"
+  },
+  "theta": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "multiply",
+      [
+       "cos",
+       "theta"
+      ],
+      [
+       "exp",
+       [
+        "negate",
+        [
+         "power",
+         "rho",
+         2
+        ]
+       ]
+      ]
+     ],
+     "variable": "rho",
+     "to": 0
+    }
+   ],
+   "text": [
+    "s1: limit of cos(theta)*exp(-rho^2) for rho -> 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "Ask Sage",
+  "url": "https://ask.sagemath.org/question/79602/a-limit-trivial-in-polar-coordinates-cannot-be-computed-in-cartesian-coordinates-why/",
+  "license": "CC BY-SA 3.0",
+  "sha256": "9f59f24cff82a32def7a668aac4c2e0187f28bdae1f6e8ae6b6f09fe9949826e"
+ },
+ "converted": "by program"
+}

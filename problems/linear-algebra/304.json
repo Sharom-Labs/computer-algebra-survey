@@ -1,0 +1,199 @@
+{
+ "id": 304,
+ "name": "maxima-solve-10e1e9",
+ "title": "Solve x*a*b = i; y*c = d*f; z*(i*a + 1) = 0",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "All solutions for x, y, z.",
+ "text": "solve x*a*b = i, y*c = d*f, z*(i*a + 1) = 0 for x, y, z",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "multiply",
+     "x",
+     "a",
+     "b"
+    ],
+    [
+     "const",
+     "i"
+    ]
+   ],
+   [
+    "eq",
+    [
+     "multiply",
+     "y",
+     "c"
+    ],
+    [
+     "multiply",
+     "d",
+     "f"
+    ]
+   ],
+   [
+    "eq",
+    [
+     "multiply",
+     "z",
+     [
+      "add",
+      [
+       "multiply",
+       [
+        "const",
+        "i"
+       ],
+       "a"
+      ],
+      1
+     ]
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  },
+  "d": {
+   "domain": "complex"
+  },
+  "f": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  },
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "multiply",
+        "x",
+        "a",
+        "b"
+       ],
+       [
+        "const",
+        "i"
+       ]
+      ],
+      [
+       "eq",
+       [
+        "multiply",
+        "y",
+        "c"
+       ],
+       [
+        "multiply",
+        "d",
+        "f"
+       ]
+      ],
+      [
+       "eq",
+       [
+        "multiply",
+        "z",
+        [
+         "add",
+         [
+          "multiply",
+          [
+           "const",
+           "i"
+          ],
+          "a"
+         ],
+         1
+        ]
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x*a*b = i, y*c = d*f, z*(i*a + 1) = 0 for x, y, z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://sourceforge.net/p/maxima/mailman/message/37725595/",
+  "license": null,
+  "sha256": "5961caf7938a6ff68292d05825efaca186df33ff1dd279558ce269432d3944b9"
+ },
+ "converted": "by program"
+}

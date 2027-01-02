@@ -1,0 +1,118 @@
+{
+ "id": 2119,
+ "name": "inverse-laplace-transform-left-of-both-poles",
+ "title": "Inverse of 1/(s (s + 1)) for re(s) < -1",
+ "since": "2027.1",
+ "topic": "transforms",
+ "secondary_topics": [],
+ "subtopic": "two-sided Laplace transforms",
+ "difficulties": [
+  "conditions",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The function that belongs to the region of convergence left of both poles.",
+ "text": "inverse Laplace transform of 1/(s*(s + 1)) from s to t for re(s) < -1",
+ "problem": {
+  "operation": "inverse_laplace_transform",
+  "of": [
+   "divide",
+   1,
+   [
+    "multiply",
+    "s",
+    [
+     "add",
+     "s",
+     1
+    ]
+   ]
+  ],
+  "variable": "s",
+  "result": "t",
+  "region": [
+   "lt",
+   [
+    "re",
+    "s"
+   ],
+   -1
+  ]
+ },
+ "symbols": {
+  "s": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "inverse_laplace_transform",
+     "of": [
+      "divide",
+      1,
+      [
+       "multiply",
+       "s",
+       [
+        "add",
+        "s",
+        1
+       ]
+      ]
+     ],
+     "variable": "s",
+     "result": "t",
+     "region": [
+      "lt",
+      [
+       "re",
+       "s"
+      ],
+      -1
+     ]
+    }
+   ],
+   "text": [
+    "s1: inverse Laplace transform of 1/(s*(s + 1)) from s to t for re(s) < -1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "(exp(-t) - 1)*heaviside(-t)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/61390190",
+  "license": "CC BY-SA 4.0",
+  "sha256": "c30dca65154c730fbc2a1787a3d2165097ab88bd977c61ba065df6d763c9ed05"
+ },
+ "converted": "by hand"
+}

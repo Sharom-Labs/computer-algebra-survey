@@ -1,0 +1,697 @@
+{
+ "id": 179,
+ "name": "maple-solve-dea4c2",
+ "title": "Solve 6 equations for 6 unknowns, without functions",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions",
+  "completeness",
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for c, d, v_e, f, g, h.",
+ "text": "solve s*(c + d + v_e + f + g + h) = 0, (t - s*(c + d + v_e + f + g + h)/s)*(d + v_e + f + g + h) + c*(v_e + f + g + h) + d*(f + g + h) + v_e*(g + h) + f*h = 0, s*(c*(g + v_e + f + h) + d*(f + g + h) + v_e*(g + h) + f*h) = 0, (t - s*(c + d + v_e + f + g + h)/s)*(d*(f + g + h) + v_e*(g + h) + f*h) + c*(v_e*(g + h) + f*h) + d*f*h = 0, s*(c*(v_e*g + v_e*h + f*h) + d*f*h) = 0, (t - s*(c + d + v_e + f + g + h)/s)*d*f*h = 0 for c, d, v_e, f, g, h",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "multiply",
+     "s",
+     [
+      "add",
+      "c",
+      "d",
+      "v_e",
+      "f",
+      "g",
+      "h"
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      [
+       "subtract",
+       "t",
+       [
+        "divide",
+        [
+         "multiply",
+         "s",
+         [
+          "add",
+          "c",
+          "d",
+          "v_e",
+          "f",
+          "g",
+          "h"
+         ]
+        ],
+        "s"
+       ]
+      ],
+      [
+       "add",
+       "d",
+       "v_e",
+       "f",
+       "g",
+       "h"
+      ]
+     ],
+     [
+      "multiply",
+      "c",
+      [
+       "add",
+       "v_e",
+       "f",
+       "g",
+       "h"
+      ]
+     ],
+     [
+      "multiply",
+      "d",
+      [
+       "add",
+       "f",
+       "g",
+       "h"
+      ]
+     ],
+     [
+      "multiply",
+      "v_e",
+      [
+       "add",
+       "g",
+       "h"
+      ]
+     ],
+     [
+      "multiply",
+      "f",
+      "h"
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "multiply",
+     "s",
+     [
+      "add",
+      [
+       "multiply",
+       "c",
+       [
+        "add",
+        "g",
+        "v_e",
+        "f",
+        "h"
+       ]
+      ],
+      [
+       "multiply",
+       "d",
+       [
+        "add",
+        "f",
+        "g",
+        "h"
+       ]
+      ],
+      [
+       "multiply",
+       "v_e",
+       [
+        "add",
+        "g",
+        "h"
+       ]
+      ],
+      [
+       "multiply",
+       "f",
+       "h"
+      ]
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      [
+       "subtract",
+       "t",
+       [
+        "divide",
+        [
+         "multiply",
+         "s",
+         [
+          "add",
+          "c",
+          "d",
+          "v_e",
+          "f",
+          "g",
+          "h"
+         ]
+        ],
+        "s"
+       ]
+      ],
+      [
+       "add",
+       [
+        "multiply",
+        "d",
+        [
+         "add",
+         "f",
+         "g",
+         "h"
+        ]
+       ],
+       [
+        "multiply",
+        "v_e",
+        [
+         "add",
+         "g",
+         "h"
+        ]
+       ],
+       [
+        "multiply",
+        "f",
+        "h"
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      "c",
+      [
+       "add",
+       [
+        "multiply",
+        "v_e",
+        [
+         "add",
+         "g",
+         "h"
+        ]
+       ],
+       [
+        "multiply",
+        "f",
+        "h"
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      "d",
+      "f",
+      "h"
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "multiply",
+     "s",
+     [
+      "add",
+      [
+       "multiply",
+       "c",
+       [
+        "add",
+        [
+         "multiply",
+         "v_e",
+         "g"
+        ],
+        [
+         "multiply",
+         "v_e",
+         "h"
+        ],
+        [
+         "multiply",
+         "f",
+         "h"
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       "d",
+       "f",
+       "h"
+      ]
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "multiply",
+     [
+      "subtract",
+      "t",
+      [
+       "divide",
+       [
+        "multiply",
+        "s",
+        [
+         "add",
+         "c",
+         "d",
+         "v_e",
+         "f",
+         "g",
+         "h"
+        ]
+       ],
+       "s"
+      ]
+     ],
+     "d",
+     "f",
+     "h"
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "c",
+   "d",
+   "v_e",
+   "f",
+   "g",
+   "h"
+  ]
+ },
+ "symbols": {
+  "c": {
+   "domain": "complex"
+  },
+  "d": {
+   "domain": "complex"
+  },
+  "f": {
+   "domain": "complex"
+  },
+  "g": {
+   "domain": "complex"
+  },
+  "h": {
+   "domain": "complex"
+  },
+  "s": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "complex"
+  },
+  "v_e": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "multiply",
+        "s",
+        [
+         "add",
+         "c",
+         "d",
+         "v_e",
+         "f",
+         "g",
+         "h"
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "subtract",
+          "t",
+          [
+           "divide",
+           [
+            "multiply",
+            "s",
+            [
+             "add",
+             "c",
+             "d",
+             "v_e",
+             "f",
+             "g",
+             "h"
+            ]
+           ],
+           "s"
+          ]
+         ],
+         [
+          "add",
+          "d",
+          "v_e",
+          "f",
+          "g",
+          "h"
+         ]
+        ],
+        [
+         "multiply",
+         "c",
+         [
+          "add",
+          "v_e",
+          "f",
+          "g",
+          "h"
+         ]
+        ],
+        [
+         "multiply",
+         "d",
+         [
+          "add",
+          "f",
+          "g",
+          "h"
+         ]
+        ],
+        [
+         "multiply",
+         "v_e",
+         [
+          "add",
+          "g",
+          "h"
+         ]
+        ],
+        [
+         "multiply",
+         "f",
+         "h"
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "multiply",
+        "s",
+        [
+         "add",
+         [
+          "multiply",
+          "c",
+          [
+           "add",
+           "g",
+           "v_e",
+           "f",
+           "h"
+          ]
+         ],
+         [
+          "multiply",
+          "d",
+          [
+           "add",
+           "f",
+           "g",
+           "h"
+          ]
+         ],
+         [
+          "multiply",
+          "v_e",
+          [
+           "add",
+           "g",
+           "h"
+          ]
+         ],
+         [
+          "multiply",
+          "f",
+          "h"
+         ]
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "subtract",
+          "t",
+          [
+           "divide",
+           [
+            "multiply",
+            "s",
+            [
+             "add",
+             "c",
+             "d",
+             "v_e",
+             "f",
+             "g",
+             "h"
+            ]
+           ],
+           "s"
+          ]
+         ],
+         [
+          "add",
+          [
+           "multiply",
+           "d",
+           [
+            "add",
+            "f",
+            "g",
+            "h"
+           ]
+          ],
+          [
+           "multiply",
+           "v_e",
+           [
+            "add",
+            "g",
+            "h"
+           ]
+          ],
+          [
+           "multiply",
+           "f",
+           "h"
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         "c",
+         [
+          "add",
+          [
+           "multiply",
+           "v_e",
+           [
+            "add",
+            "g",
+            "h"
+           ]
+          ],
+          [
+           "multiply",
+           "f",
+           "h"
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         "d",
+         "f",
+         "h"
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "multiply",
+        "s",
+        [
+         "add",
+         [
+          "multiply",
+          "c",
+          [
+           "add",
+           [
+            "multiply",
+            "v_e",
+            "g"
+           ],
+           [
+            "multiply",
+            "v_e",
+            "h"
+           ],
+           [
+            "multiply",
+            "f",
+            "h"
+           ]
+          ]
+         ],
+         [
+          "multiply",
+          "d",
+          "f",
+          "h"
+         ]
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "multiply",
+        [
+         "subtract",
+         "t",
+         [
+          "divide",
+          [
+           "multiply",
+           "s",
+           [
+            "add",
+            "c",
+            "d",
+            "v_e",
+            "f",
+            "g",
+            "h"
+           ]
+          ],
+          "s"
+         ]
+        ],
+        "d",
+        "f",
+        "h"
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "c",
+      "d",
+      "v_e",
+      "f",
+      "g",
+      "h"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve s*(c + d + v_e + f + g + h) = 0, (t - s*(c + d + v_e + f + g + h)/s)*(d + v_e + f + g + h) + c*(v_e + f + g + h) + d*(f + g + h) + v_e*(g + h) + f*h = 0, s*(c*(g + v_e + f + h) + d*(f + g + h) + v_e*(g + h) + f*h) = 0, (t - s*(c + d + v_e + f + g + h)/s)*(d*(f + g + h) + v_e*(g + h) + f*h) + c*(v_e*(g + h) + f*h) + d*f*h = 0, s*(c*(v_e*g + v_e*h + f*h) + d*f*h) = 0, (t - s*(c + d + v_e + f + g + h)/s)*d*f*h = 0 for c, d, v_e, f, g, h"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/2144406",
+  "license": "CC BY-SA 3.0",
+  "sha256": "077a9f92969be77e2d13c4dff5951e4181f5463b000c9d60a985bc498bf8d074"
+ },
+ "converted": "by program"
+}

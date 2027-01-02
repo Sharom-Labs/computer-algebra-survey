@@ -1,0 +1,114 @@
+{
+ "id": 2015,
+ "name": "nth-derivative-of-a-power-of-a-linear-function",
+ "title": "The n-th derivative of (a x + b)^k",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "derivatives of symbolic order",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A formula for a symbolic order of differentiation.",
+ "text": "differentiate (a*x + b)^k by x, n times",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "power",
+   [
+    "add",
+    [
+     "multiply",
+     "a",
+     "x"
+    ],
+    "b"
+   ],
+   "k"
+  ],
+  "variable": "x",
+  "order": "n"
+ },
+ "symbols": {
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "b": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "k": {
+   "domain": "integer",
+   "sign": "positive"
+  },
+  "n": {
+   "domain": "natural"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "power",
+      [
+       "add",
+       [
+        "multiply",
+        "a",
+        "x"
+       ],
+       "b"
+      ],
+      "k"
+     ],
+     "variable": "x",
+     "order": "n"
+    }
+   ],
+   "text": [
+    "s1: differentiate (a*x + b)^k by x, n times"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "a^n*binomial(k, n)*factorial(n)*(a*x + b)^(k - n)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Each differentiation brings down the exponent and a factor a."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/189871",
+  "license": "CC BY-SA 4.0",
+  "sha256": "d7f048801bcab63e4fa6b0dec229d072876c588ce5d09cfc4d26e51d1777e26c"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,106 @@
+{
+ "id": 2266,
+ "name": "covariance-of-a-normal-variable-and-its-cube",
+ "title": "cov(X, X^3) for X normal with mean 1 and deviation 1",
+ "since": "2027.1",
+ "topic": "expectations",
+ "secondary_topics": [],
+ "subtopic": "covariances",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Two dependent variables; treating them as independent gives 0.",
+ "text": "covariance of the entries of [X, X^3] for X ~ normal(1, 1)",
+ "problem": {
+  "operation": "covariance",
+  "of": [
+   "list",
+   "X",
+   [
+    "power",
+    "X",
+    3
+   ]
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "normal",
+     1,
+     1
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "covariance",
+     "of": [
+      "list",
+      "X",
+      [
+       "power",
+       "X",
+       3
+      ]
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "normal",
+        1,
+        1
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: covariance of the entries of [X, X^3] for X ~ normal(1, 1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "6"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/26451",
+  "license": "CC BY-SA 3.0",
+  "sha256": "1caea72530828bb62e676d89f5839448a004fd436a00101a385ab8fc687cb6c6"
+ },
+ "converted": "by hand"
+}

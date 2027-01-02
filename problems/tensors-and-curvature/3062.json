@@ -1,0 +1,301 @@
+{
+ "id": 3062,
+ "name": "christoffel-symbols-of-a-black-hole",
+ "title": "Christoffel symbols of the Schwarzschild metric",
+ "since": "2027.1",
+ "topic": "tensors-and-curvature",
+ "secondary_topics": [],
+ "subtopic": "connection",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "All 64 symbols, with G and c written out.",
+ "text": "christoffel of the metric [[-(1 - 2*G*M/(c^2*r)), 0, 0, 0], [0, 1/(1 - 2*G*M/(c^2*r)), 0, 0], [0, 0, r^2, 0], [0, 0, 0, r^2*sin(theta)^2]] in the coordinates t, r, theta, phi",
+ "problem": {
+  "operation": "curvature",
+  "quantity": "christoffel",
+  "metric": [
+   "list",
+   [
+    "list",
+    [
+     "negate",
+     [
+      "subtract",
+      1,
+      [
+       "divide",
+       [
+        "multiply",
+        2,
+        "G",
+        "M"
+       ],
+       [
+        "multiply",
+        [
+         "power",
+         "c",
+         2
+        ],
+        "r"
+       ]
+      ]
+     ]
+    ],
+    0,
+    0,
+    0
+   ],
+   [
+    "list",
+    0,
+    [
+     "divide",
+     1,
+     [
+      "subtract",
+      1,
+      [
+       "divide",
+       [
+        "multiply",
+        2,
+        "G",
+        "M"
+       ],
+       [
+        "multiply",
+        [
+         "power",
+         "c",
+         2
+        ],
+        "r"
+       ]
+      ]
+     ]
+    ],
+    0,
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    [
+     "power",
+     "r",
+     2
+    ],
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    0,
+    [
+     "multiply",
+     [
+      "power",
+      "r",
+      2
+     ],
+     [
+      "power",
+      [
+       "sin",
+       "theta"
+      ],
+      2
+     ]
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "t",
+   "r",
+   "theta",
+   "phi"
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  },
+  "r": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "theta": {
+   "domain": "real"
+  },
+  "phi": {
+   "domain": "real"
+  },
+  "G": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "M": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "c": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1",
+  "curvature": "Gamma^k_ij is element [k][i][j]; R^a_bcd = d_c Gamma^a_bd - d_d Gamma^a_bc + Gamma^a_ce Gamma^e_bd - Gamma^a_de Gamma^e_bc is element [a][b][c][d]; R_bd = R^a_bad, so that spheres have positive curvature"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "curvature",
+     "quantity": "christoffel",
+     "metric": [
+      "list",
+      [
+       "list",
+       [
+        "negate",
+        [
+         "subtract",
+         1,
+         [
+          "divide",
+          [
+           "multiply",
+           2,
+           "G",
+           "M"
+          ],
+          [
+           "multiply",
+           [
+            "power",
+            "c",
+            2
+           ],
+           "r"
+          ]
+         ]
+        ]
+       ],
+       0,
+       0,
+       0
+      ],
+      [
+       "list",
+       0,
+       [
+        "divide",
+        1,
+        [
+         "subtract",
+         1,
+         [
+          "divide",
+          [
+           "multiply",
+           2,
+           "G",
+           "M"
+          ],
+          [
+           "multiply",
+           [
+            "power",
+            "c",
+            2
+           ],
+           "r"
+          ]
+         ]
+        ]
+       ],
+       0,
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       [
+        "power",
+        "r",
+        2
+       ],
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       0,
+       [
+        "multiply",
+        [
+         "power",
+         "r",
+         2
+        ],
+        [
+         "power",
+         [
+          "sin",
+          "theta"
+         ],
+         2
+        ]
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "t",
+      "r",
+      "theta",
+      "phi"
+     ]
+    }
+   ],
+   "text": [
+    "s1: christoffel of the metric [[-(1 - 2*G*M/(c^2*r)), 0, 0, 0], [0, 1/(1 - 2*G*M/(c^2*r)), 0, 0], [0, 0, r^2, 0], [0, 0, 0, r^2*sin(theta)^2]] in the coordinates t, r, theta, phi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "curvature"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/67387247",
+  "license": "CC BY-SA 4.0",
+  "sha256": "c6e59111a18c848834b284432917e6241655d795d2b2c8e9ab9967df6f739bd1"
+ },
+ "converted": "by hand"
+}

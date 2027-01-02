@@ -1,0 +1,100 @@
+{
+ "id": 113,
+ "name": "reduce-series-46aad2",
+ "title": "Series of sqrt((x - y)^2)",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "The terms of the series up to the given order.",
+ "text": "series of sqrt((x - y)^2) in s at 0, below order 2",
+ "problem": {
+  "operation": "series",
+  "of": [
+   "sqrt",
+   [
+    "power",
+    [
+     "subtract",
+     "x",
+     "y"
+    ],
+    2
+   ]
+  ],
+  "variable": "s",
+  "at": 0,
+  "order": 2
+ },
+ "symbols": {
+  "s": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "series",
+     "of": [
+      "sqrt",
+      [
+       "power",
+       [
+        "subtract",
+        "x",
+        "y"
+       ],
+       2
+      ]
+     ],
+     "variable": "s",
+     "at": 0,
+     "order": 2
+    }
+   ],
+   "text": [
+    "s1: series of sqrt((x - y)^2) in s at 0, below order 2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE developers' mailing list",
+  "url": "https://sourceforge.net/p/reduce-algebra/mailman/message/59161326/",
+  "license": null,
+  "sha256": "1fecd29e94bd9359cc9e4d0537d0ad9ec5df11b4135e20c0f694de48c6e1428e"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,97 @@
+{
+ "id": 2149,
+ "name": "central-binomial-coefficient",
+ "title": "binomial(2n, n) for large n, two terms",
+ "since": "2027.1",
+ "topic": "asymptotics",
+ "secondary_topics": [],
+ "subtopic": "factorials",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The leading term and its correction.",
+ "text": "asymptotic expansion of binomial(2*n, n) as n -> oo, first 2 terms",
+ "problem": {
+  "operation": "asymptotic_expansion",
+  "of": [
+   "binomial",
+   [
+    "multiply",
+    2,
+    "n"
+   ],
+   "n"
+  ],
+  "variable": "n",
+  "at": [
+   "const",
+   "oo"
+  ],
+  "terms": 2
+ },
+ "symbols": {
+  "n": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "asymptotic_expansion",
+     "of": [
+      "binomial",
+      [
+       "multiply",
+       2,
+       "n"
+      ],
+      "n"
+     ],
+     "variable": "n",
+     "at": [
+      "const",
+      "oo"
+     ],
+     "terms": 2
+    }
+   ],
+   "text": [
+    "s1: asymptotic expansion of binomial(2*n, n) as n -> oo, first 2 terms"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expansion",
+  "value": "4^n/sqrt(pi*n)*(1 - 1/(8*n))",
+  "last": "4^n/n^(3/2)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,122 @@
+{
+ "id": 203,
+ "name": "sage-eigenvalues-56ce7c",
+ "title": "Eigenvalues of a 4 by 4 matrix",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The eigenvalues, each as often as it occurs.",
+ "text": "eigenvalues matrix([-1, -1, -2, -2], [-1, -1, -2, -2], [-2, -2, -1, -1], [-2, -2, -1, -1])",
+ "problem": {
+  "operation": "eigenvalues",
+  "of": [
+   "matrix",
+   [
+    "list",
+    -1,
+    -1,
+    -2,
+    -2
+   ],
+   [
+    "list",
+    -1,
+    -1,
+    -2,
+    -2
+   ],
+   [
+    "list",
+    -2,
+    -2,
+    -1,
+    -1
+   ],
+   [
+    "list",
+    -2,
+    -2,
+    -1,
+    -1
+   ]
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "eigenvalues",
+     "of": [
+      "matrix",
+      [
+       "list",
+       -1,
+       -1,
+       -2,
+       -2
+      ],
+      [
+       "list",
+       -1,
+       -1,
+       -2,
+       -2
+      ],
+      [
+       "list",
+       -2,
+       -2,
+       -1,
+       -1
+      ],
+      [
+       "list",
+       -2,
+       -2,
+       -1,
+       -1
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: eigenvalues matrix([-1, -1, -2, -2], [-1, -1, -2, -2], [-2, -2, -1, -1], [-2, -2, -1, -1])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "eigenvalues"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker compares with the numeric eigenvalues."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "Ask Sage",
+  "url": "https://ask.sagemath.org/question/82276/receiving-signalerror-illegal-instruction-calculating-jordan_form-for-matrices-larger-than-4x4/",
+  "license": "CC BY-SA 3.0",
+  "sha256": "07a75ed8260fe6532f1ec91caf03fe155f1fe978a180209841b8c0ea8bce8d9c"
+ },
+ "converted": "by program"
+}

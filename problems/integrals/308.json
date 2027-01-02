@@ -1,0 +1,114 @@
+{
+ "id": 308,
+ "name": "sage-integrate-39d86b",
+ "title": "Integral of log(1 - cos(x) + 1/4) from 0 to pi",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "The value of the integral.",
+ "text": "integrate log(1 - cos(x) + 1/4) over x from 0 to pi",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "log",
+   [
+    "add",
+    [
+     "subtract",
+     1,
+     [
+      "cos",
+      "x"
+     ]
+    ],
+    [
+     "divide",
+     1,
+     4
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": 0,
+  "to": [
+   "const",
+   "pi"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "log",
+      [
+       "add",
+       [
+        "subtract",
+        1,
+        [
+         "cos",
+         "x"
+        ]
+       ],
+       [
+        "divide",
+        1,
+        4
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": [
+      "const",
+      "pi"
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate log(1 - cos(x) + 1/4) over x from 0 to pi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "sage-support mailing list",
+  "url": "https://www.mail-archive.com/sage-support%40googlegroups.com/msg45400.html",
+  "license": null,
+  "sha256": "55e52bf6f5934cd2981dd797d6ec1f5cfe306d39ef80e207de428cbab625e0b6"
+ },
+ "converted": "by program"
+}

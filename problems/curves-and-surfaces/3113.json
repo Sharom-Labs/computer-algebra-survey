@@ -1,0 +1,186 @@
+{
+ "id": 3113,
+ "name": "curvature-of-a-conic",
+ "title": "Curvature of a conic in polar coordinates",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "curvature of curves",
+ "difficulties": [],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The curvature of r = l/(1 + e cos h) at the angle h.",
+ "text": "curvature of [l*cos(h)/(1 + e0*cos(h)), l*sin(h)/(1 + e0*cos(h))] at h",
+ "problem": {
+  "operation": "curve_curvature",
+  "curve": [
+   "list",
+   [
+    "divide",
+    [
+     "multiply",
+     "l",
+     [
+      "cos",
+      "h"
+     ]
+    ],
+    [
+     "add",
+     1,
+     [
+      "multiply",
+      "e0",
+      [
+       "cos",
+       "h"
+      ]
+     ]
+    ]
+   ],
+   [
+    "divide",
+    [
+     "multiply",
+     "l",
+     [
+      "sin",
+      "h"
+     ]
+    ],
+    [
+     "add",
+     1,
+     [
+      "multiply",
+      "e0",
+      [
+       "cos",
+       "h"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "variable": "h"
+ },
+ "symbols": {
+  "h": {
+   "domain": "real"
+  },
+  "l": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "e0": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "lt",
+   "e0",
+   1
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "curve_curvature",
+     "curve": [
+      "list",
+      [
+       "divide",
+       [
+        "multiply",
+        "l",
+        [
+         "cos",
+         "h"
+        ]
+       ],
+       [
+        "add",
+        1,
+        [
+         "multiply",
+         "e0",
+         [
+          "cos",
+          "h"
+         ]
+        ]
+       ]
+      ],
+      [
+       "divide",
+       [
+        "multiply",
+        "l",
+        [
+         "sin",
+         "h"
+        ]
+       ],
+       [
+        "add",
+        1,
+        [
+         "multiply",
+         "e0",
+         [
+          "cos",
+          "h"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "variable": "h"
+    }
+   ],
+   "text": [
+    "s1: curvature of [l*cos(h)/(1 + e0*cos(h)), l*sin(h)/(1 + e0*cos(h))] at h"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "(1 + e0*cos(h))^3/(l*(1 + 2*e0*cos(h) + e0^2)^(3/2))",
+  "range": {
+   "e0": [
+    0.1,
+    0.9
+   ]
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "notes": "e0 is the eccentricity. The author wants the reciprocal, the radius of curvature, but differentiates only once where the formula has the second derivative.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/75331609",
+  "license": "CC BY-SA 4.0",
+  "sha256": "6b35d79e22b5659fde0494b3094248a7997184ea26fbe0a83615a2a576ff003f"
+ },
+ "converted": "by hand"
+}

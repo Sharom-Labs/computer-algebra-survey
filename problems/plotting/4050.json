@@ -1,0 +1,233 @@
+{
+ "id": 4050,
+ "name": "plot-continuous-in-pieces",
+ "title": "A continuous function in pieces",
+ "since": "2027.1",
+ "topic": "plotting",
+ "secondary_topics": [],
+ "subtopic": "one curve",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The overlap of a box and a triangle: no gap, because the function is continuous.",
+ "text": "plot piecewise([0, abs(a) >= 3/2], [1/2*(3/2 - abs(a))^2, abs(a) >= 1/2], [3/4 - a^2, true]) for a from -2 to 2",
+ "problem": {
+  "operation": "plot",
+  "of": [
+   "piecewise",
+   [
+    "list",
+    0,
+    [
+     "ge",
+     [
+      "abs",
+      "a"
+     ],
+     [
+      "divide",
+      3,
+      2
+     ]
+    ]
+   ],
+   [
+    "list",
+    [
+     "multiply",
+     [
+      "divide",
+      1,
+      2
+     ],
+     [
+      "power",
+      [
+       "subtract",
+       [
+        "divide",
+        3,
+        2
+       ],
+       [
+        "abs",
+        "a"
+       ]
+      ],
+      2
+     ]
+    ],
+    [
+     "ge",
+     [
+      "abs",
+      "a"
+     ],
+     [
+      "divide",
+      1,
+      2
+     ]
+    ]
+   ],
+   [
+    "list",
+    [
+     "subtract",
+     [
+      "divide",
+      3,
+      4
+     ],
+     [
+      "power",
+      "a",
+      2
+     ]
+    ],
+    [
+     "const",
+     "true"
+    ]
+   ]
+  ],
+  "variable": "a",
+  "from": -2,
+  "to": 2
+ },
+ "symbols": {
+  "a": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "plot",
+     "of": [
+      "piecewise",
+      [
+       "list",
+       0,
+       [
+        "ge",
+        [
+         "abs",
+         "a"
+        ],
+        [
+         "divide",
+         3,
+         2
+        ]
+       ]
+      ],
+      [
+       "list",
+       [
+        "multiply",
+        [
+         "divide",
+         1,
+         2
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          [
+           "divide",
+           3,
+           2
+          ],
+          [
+           "abs",
+           "a"
+          ]
+         ],
+         2
+        ]
+       ],
+       [
+        "ge",
+        [
+         "abs",
+         "a"
+        ],
+        [
+         "divide",
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       "list",
+       [
+        "subtract",
+        [
+         "divide",
+         3,
+         4
+        ],
+        [
+         "power",
+         "a",
+         2
+        ]
+       ],
+       [
+        "const",
+        "true"
+       ]
+      ]
+     ],
+     "variable": "a",
+     "from": -2,
+     "to": 2
+    }
+   ],
+   "text": [
+    "s1: plot piecewise([0, abs(a) >= 3/2], [1/2*(3/2 - abs(a))^2, abs(a) >= 1/2], [3/4 - a^2, true]) for a from -2 to 2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "plot",
+  "window": [
+   -0.1,
+   1
+  ]
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker compares the drawn data with the function itself; poles and jumps were found by hand."
+ },
+ "notes": "The value of the author's integral, derived by us. Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/19877",
+  "license": "CC BY-SA 3.0",
+  "sha256": "dec89613320282132a49f7298b0a5cb6d861862514ad72d5004bd4de1e03869f"
+ },
+ "converted": "by hand"
+}

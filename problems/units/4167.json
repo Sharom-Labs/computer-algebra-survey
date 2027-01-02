@@ -1,0 +1,84 @@
+{
+ "id": 4167,
+ "name": "units-one-per-meter-in-centimeters",
+ "title": "One per meter is not a length",
+ "since": "2027.1",
+ "topic": "units",
+ "secondary_topics": [],
+ "subtopic": "units that don't fit",
+ "difficulties": [
+  "no answer exists",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "1/m in centimeters, which has to be refused.",
+ "text": "1/quantity(1, meter) in centimeter",
+ "problem": {
+  "operation": "calculate_units",
+  "of": [
+   "divide",
+   1,
+   [
+    "quantity",
+    1,
+    "meter"
+   ]
+  ],
+  "in": "centimeter"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "calculate_units",
+     "of": [
+      "divide",
+      1,
+      [
+       "quantity",
+       1,
+       "meter"
+      ]
+     ],
+     "in": "centimeter"
+    }
+   ],
+   "text": [
+    "s1: 1/quantity(1, meter) in centimeter"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "quantity"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The two have different dimensions."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/81268",
+  "license": "CC BY-SA 3.0",
+  "sha256": "0078b81e8affcbe4042805c79479b0165960482f741ac637e87582668757cba4"
+ },
+ "converted": "by hand"
+}

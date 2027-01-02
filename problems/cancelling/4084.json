@@ -1,0 +1,297 @@
+{
+ "id": 4084,
+ "name": "stop-half-filled-caches",
+ "title": "The same question again after an interrupt",
+ "since": "2027.1",
+ "topic": "cancelling",
+ "secondary_topics": [],
+ "subtopic": "interrupt",
+ "difficulties": [
+  "size",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "tests": "Whether an interrupt leaves a half-finished result in a cache, so that a smaller question of the same kind gets a wrong answer.",
+ "wanted": "Right factors and sums afterwards, although the same routines were stopped in the middle.",
+ "text": "stop a long factor, then factor x^12 - y^12 and expand (x^12 - y^12)*(x - y)",
+ "problem": {
+  "operation": "interrupt",
+  "long": {
+   "operation": "factor",
+   "of": [
+    "add",
+    [
+     "multiply",
+     [
+      "subtract",
+      [
+       "power",
+       "x",
+       "n"
+      ],
+      [
+       "power",
+       "y",
+       "n"
+      ]
+     ],
+     [
+      "add",
+      [
+       "power",
+       "x",
+       "n"
+      ],
+      [
+       "multiply",
+       3,
+       "x",
+       "y"
+      ],
+      7
+     ],
+     [
+      "add",
+      [
+       "subtract",
+       [
+        "power",
+        "y",
+        "n"
+       ],
+       [
+        "multiply",
+        "x",
+        "y"
+       ]
+      ],
+      2
+     ]
+    ],
+    1
+   ]
+  },
+  "sizes": [
+   12,
+   24,
+   40,
+   80,
+   160,
+   400,
+   1000
+  ],
+  "then": [
+   {
+    "operation": "factor",
+    "of": [
+     "subtract",
+     [
+      "power",
+      "x",
+      12
+     ],
+     [
+      "power",
+      "y",
+      12
+     ]
+    ]
+   },
+   {
+    "operation": "expand",
+    "of": [
+     "multiply",
+     [
+      "subtract",
+      [
+       "power",
+       "x",
+       12
+      ],
+      [
+       "power",
+       "y",
+       12
+      ]
+     ],
+     [
+      "subtract",
+      "x",
+      "y"
+     ]
+    ]
+   }
+  ],
+  "before": [],
+  "interrupts": 1
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "interrupt",
+     "long": {
+      "operation": "factor",
+      "of": [
+       "add",
+       [
+        "multiply",
+        [
+         "subtract",
+         [
+          "power",
+          "x",
+          "n"
+         ],
+         [
+          "power",
+          "y",
+          "n"
+         ]
+        ],
+        [
+         "add",
+         [
+          "power",
+          "x",
+          "n"
+         ],
+         [
+          "multiply",
+          3,
+          "x",
+          "y"
+         ],
+         7
+        ],
+        [
+         "add",
+         [
+          "subtract",
+          [
+           "power",
+           "y",
+           "n"
+          ],
+          [
+           "multiply",
+           "x",
+           "y"
+          ]
+         ],
+         2
+        ]
+       ],
+       1
+      ]
+     },
+     "sizes": [
+      12,
+      24,
+      40,
+      80,
+      160,
+      400,
+      1000
+     ],
+     "then": [
+      {
+       "operation": "factor",
+       "of": [
+        "subtract",
+        [
+         "power",
+         "x",
+         12
+        ],
+        [
+         "power",
+         "y",
+         12
+        ]
+       ]
+      },
+      {
+       "operation": "expand",
+       "of": [
+        "multiply",
+        [
+         "subtract",
+         [
+          "power",
+          "x",
+          12
+         ],
+         [
+          "power",
+          "y",
+          12
+         ]
+        ],
+        [
+         "subtract",
+         "x",
+         "y"
+        ]
+       ]
+      }
+     ],
+     "before": [],
+     "interrupts": 1
+    }
+   ],
+   "text": [
+    "s1: stop a long factor, then factor x^12 - y^12 and expand (x^12 - y^12)*(x - y)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "interrupt",
+  "then": [
+   {
+    "method": "equals",
+    "value": "x^12 - y^12"
+   },
+   {
+    "method": "equals",
+    "value": "x^13 - y^12*x - x^12*y + y^13"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The questions afterwards are easy, and their answers were worked out by hand; the long calculation needs no answer."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,875 @@
+{
+ "id": 109,
+ "name": "sage-solve-fdfa58",
+ "title": "Solve 15 equations for 15 unknowns, without functions",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions",
+  "completeness",
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for a, b, c, d, x, f, g, h, k, p, q, r, s, u, v.",
+ "text": "solve a*p + b*q + c*r + 1 = 0, d*s + u*x + f*v - 1 = 0, g*l + h*m + k*n - 1 = 0, a*s + b*u + c*v = 0, a*l + b*m + c*n = 0, d*l + x*m + f*n = 0, a*p + d*s + g*l - 1 = 0, b*p + x*s + h*l + 2 = 0, c*p + f*s + k*l - 1 = 0, a*q + d*u + g*m = 0, b*q + x*u + h*m - 1 = 0, c*q + f*u + k*m = 0, a*r + d*v + g*n = 0, b*r + x*v + h*n - 2 = 0, c*r + f*v + k*n + 1 = 0 for a, b, c, d, x, f, g, h, k, p, q, r, s, u, v",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      "a",
+      "p"
+     ],
+     [
+      "multiply",
+      "b",
+      "q"
+     ],
+     [
+      "multiply",
+      "c",
+      "r"
+     ],
+     1
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "multiply",
+       "d",
+       "s"
+      ],
+      [
+       "multiply",
+       "u",
+       "x"
+      ],
+      [
+       "multiply",
+       "f",
+       "v"
+      ]
+     ],
+     1
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "multiply",
+       "g",
+       "l"
+      ],
+      [
+       "multiply",
+       "h",
+       "m"
+      ],
+      [
+       "multiply",
+       "k",
+       "n"
+      ]
+     ],
+     1
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      "a",
+      "s"
+     ],
+     [
+      "multiply",
+      "b",
+      "u"
+     ],
+     [
+      "multiply",
+      "c",
+      "v"
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      "a",
+      "l"
+     ],
+     [
+      "multiply",
+      "b",
+      "m"
+     ],
+     [
+      "multiply",
+      "c",
+      "n"
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      "d",
+      "l"
+     ],
+     [
+      "multiply",
+      "x",
+      "m"
+     ],
+     [
+      "multiply",
+      "f",
+      "n"
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "multiply",
+       "a",
+       "p"
+      ],
+      [
+       "multiply",
+       "d",
+       "s"
+      ],
+      [
+       "multiply",
+       "g",
+       "l"
+      ]
+     ],
+     1
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      "b",
+      "p"
+     ],
+     [
+      "multiply",
+      "x",
+      "s"
+     ],
+     [
+      "multiply",
+      "h",
+      "l"
+     ],
+     2
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "multiply",
+       "c",
+       "p"
+      ],
+      [
+       "multiply",
+       "f",
+       "s"
+      ],
+      [
+       "multiply",
+       "k",
+       "l"
+      ]
+     ],
+     1
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      "a",
+      "q"
+     ],
+     [
+      "multiply",
+      "d",
+      "u"
+     ],
+     [
+      "multiply",
+      "g",
+      "m"
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "multiply",
+       "b",
+       "q"
+      ],
+      [
+       "multiply",
+       "x",
+       "u"
+      ],
+      [
+       "multiply",
+       "h",
+       "m"
+      ]
+     ],
+     1
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      "c",
+      "q"
+     ],
+     [
+      "multiply",
+      "f",
+      "u"
+     ],
+     [
+      "multiply",
+      "k",
+      "m"
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      "a",
+      "r"
+     ],
+     [
+      "multiply",
+      "d",
+      "v"
+     ],
+     [
+      "multiply",
+      "g",
+      "n"
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "multiply",
+       "b",
+       "r"
+      ],
+      [
+       "multiply",
+       "x",
+       "v"
+      ],
+      [
+       "multiply",
+       "h",
+       "n"
+      ]
+     ],
+     2
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      "c",
+      "r"
+     ],
+     [
+      "multiply",
+      "f",
+      "v"
+     ],
+     [
+      "multiply",
+      "k",
+      "n"
+     ],
+     1
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "a",
+   "b",
+   "c",
+   "d",
+   "x",
+   "f",
+   "g",
+   "h",
+   "k",
+   "p",
+   "q",
+   "r",
+   "s",
+   "u",
+   "v"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  },
+  "d": {
+   "domain": "complex"
+  },
+  "f": {
+   "domain": "complex"
+  },
+  "g": {
+   "domain": "complex"
+  },
+  "h": {
+   "domain": "complex"
+  },
+  "k": {
+   "domain": "complex"
+  },
+  "l": {
+   "domain": "complex"
+  },
+  "m": {
+   "domain": "complex"
+  },
+  "n": {
+   "domain": "complex"
+  },
+  "p": {
+   "domain": "complex"
+  },
+  "q": {
+   "domain": "complex"
+  },
+  "r": {
+   "domain": "complex"
+  },
+  "s": {
+   "domain": "complex"
+  },
+  "u": {
+   "domain": "complex"
+  },
+  "v": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         "a",
+         "p"
+        ],
+        [
+         "multiply",
+         "b",
+         "q"
+        ],
+        [
+         "multiply",
+         "c",
+         "r"
+        ],
+        1
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "multiply",
+          "d",
+          "s"
+         ],
+         [
+          "multiply",
+          "u",
+          "x"
+         ],
+         [
+          "multiply",
+          "f",
+          "v"
+         ]
+        ],
+        1
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "multiply",
+          "g",
+          "l"
+         ],
+         [
+          "multiply",
+          "h",
+          "m"
+         ],
+         [
+          "multiply",
+          "k",
+          "n"
+         ]
+        ],
+        1
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         "a",
+         "s"
+        ],
+        [
+         "multiply",
+         "b",
+         "u"
+        ],
+        [
+         "multiply",
+         "c",
+         "v"
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         "a",
+         "l"
+        ],
+        [
+         "multiply",
+         "b",
+         "m"
+        ],
+        [
+         "multiply",
+         "c",
+         "n"
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         "d",
+         "l"
+        ],
+        [
+         "multiply",
+         "x",
+         "m"
+        ],
+        [
+         "multiply",
+         "f",
+         "n"
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "multiply",
+          "a",
+          "p"
+         ],
+         [
+          "multiply",
+          "d",
+          "s"
+         ],
+         [
+          "multiply",
+          "g",
+          "l"
+         ]
+        ],
+        1
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         "b",
+         "p"
+        ],
+        [
+         "multiply",
+         "x",
+         "s"
+        ],
+        [
+         "multiply",
+         "h",
+         "l"
+        ],
+        2
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "multiply",
+          "c",
+          "p"
+         ],
+         [
+          "multiply",
+          "f",
+          "s"
+         ],
+         [
+          "multiply",
+          "k",
+          "l"
+         ]
+        ],
+        1
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         "a",
+         "q"
+        ],
+        [
+         "multiply",
+         "d",
+         "u"
+        ],
+        [
+         "multiply",
+         "g",
+         "m"
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "multiply",
+          "b",
+          "q"
+         ],
+         [
+          "multiply",
+          "x",
+          "u"
+         ],
+         [
+          "multiply",
+          "h",
+          "m"
+         ]
+        ],
+        1
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         "c",
+         "q"
+        ],
+        [
+         "multiply",
+         "f",
+         "u"
+        ],
+        [
+         "multiply",
+         "k",
+         "m"
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         "a",
+         "r"
+        ],
+        [
+         "multiply",
+         "d",
+         "v"
+        ],
+        [
+         "multiply",
+         "g",
+         "n"
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "multiply",
+          "b",
+          "r"
+         ],
+         [
+          "multiply",
+          "x",
+          "v"
+         ],
+         [
+          "multiply",
+          "h",
+          "n"
+         ]
+        ],
+        2
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         "c",
+         "r"
+        ],
+        [
+         "multiply",
+         "f",
+         "v"
+        ],
+        [
+         "multiply",
+         "k",
+         "n"
+        ],
+        1
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "a",
+      "b",
+      "c",
+      "d",
+      "x",
+      "f",
+      "g",
+      "h",
+      "k",
+      "p",
+      "q",
+      "r",
+      "s",
+      "u",
+      "v"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve a*p + b*q + c*r + 1 = 0, d*s + u*x + f*v - 1 = 0, g*l + h*m + k*n - 1 = 0, a*s + b*u + c*v = 0, a*l + b*m + c*n = 0, d*l + x*m + f*n = 0, a*p + d*s + g*l - 1 = 0, b*p + x*s + h*l + 2 = 0, c*p + f*s + k*l - 1 = 0, a*q + d*u + g*m = 0, b*q + x*u + h*m - 1 = 0, c*q + f*u + k*m = 0, a*r + d*v + g*n = 0, b*r + x*v + h*n - 2 = 0, c*r + f*v + k*n + 1 = 0 for a, b, c, d, x, f, g, h, k, p, q, r, s, u, v"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "Ask Sage",
+  "url": "https://ask.sagemath.org/question/80645/solving-multiple-system-of-equation-in-sagemath/",
+  "license": "CC BY-SA 3.0",
+  "sha256": "cdd006d033050672d7646440e5bedb04c24392bfec83e9b07dd3086928cca3cc"
+ },
+ "converted": "by program"
+}

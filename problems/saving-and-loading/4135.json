@@ -1,0 +1,129 @@
+{
+ "id": 4135,
+ "name": "save-a-long-calculation",
+ "title": "Keep the result of a long calculation",
+ "since": "2027.1",
+ "topic": "saving-and-loading",
+ "secondary_topics": [],
+ "subtopic": "same value again",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Save a symbolic result, open it in a new session, and go on with it. Ours is the integral of x^2 e^(-x).",
+ "text": "save keep the result of a long calculation, and open it in a new session",
+ "problem": {
+  "operation": "save",
+  "first": {
+   "operation": "integrate",
+   "of": [
+    "multiply",
+    [
+     "power",
+     "x",
+     2
+    ],
+    [
+     "exp",
+     [
+      "negate",
+      "x"
+     ]
+    ]
+   ],
+   "variable": "x"
+  },
+  "then": [
+   {
+    "operation": "differentiate",
+    "of": [
+     "ref",
+     "saved"
+    ],
+    "variable": "x"
+   }
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "save",
+     "first": {
+      "operation": "integrate",
+      "of": [
+       "multiply",
+       [
+        "power",
+        "x",
+        2
+       ],
+       [
+        "exp",
+        [
+         "negate",
+         "x"
+        ]
+       ]
+      ],
+      "variable": "x"
+     },
+     "then": [
+      {
+       "operation": "differentiate",
+       "of": [
+        "ref",
+        "saved"
+       ],
+       "variable": "x"
+      }
+     ]
+    }
+   ],
+   "text": [
+    "s1: save keep the result of a long calculation, and open it in a new session"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "saved",
+  "then": [
+   {
+    "method": "equals",
+    "value": "x^2*exp(-x)"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The derivative of an antiderivative is the function."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/5938880",
+  "license": "CC BY-SA 3.0",
+  "sha256": "4e369740b792791eb429c29e1e2ac04a63d1b16226fc36c174658bca3c0c4060"
+ },
+ "converted": "by hand"
+}

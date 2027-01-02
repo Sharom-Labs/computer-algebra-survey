@@ -1,0 +1,239 @@
+{
+ "id": 111,
+ "name": "maxima-solve-15b6f2",
+ "title": "Solve 1 equation for 1 unknown, with erf",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "",
+ "difficulties": [
+  "conditions",
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for x.",
+ "text": "solve (sqrt(pi)*(25*2^(3/2)*p - 25*sqrt(2))*erf(1/(25*2^(3/2)*x))*x + 1)/(25*p) = 0.04 for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "divide",
+     [
+      "add",
+      [
+       "multiply",
+       [
+        "sqrt",
+        [
+         "const",
+         "pi"
+        ]
+       ],
+       [
+        "subtract",
+        [
+         "multiply",
+         25,
+         [
+          "power",
+          2,
+          [
+           "divide",
+           3,
+           2
+          ]
+         ],
+         "p"
+        ],
+        [
+         "multiply",
+         25,
+         [
+          "sqrt",
+          2
+         ]
+        ]
+       ],
+       [
+        "erf",
+        [
+         "divide",
+         1,
+         [
+          "multiply",
+          25,
+          [
+           "power",
+           2,
+           [
+            "divide",
+            3,
+            2
+           ]
+          ],
+          "x"
+         ]
+        ]
+       ],
+       "x"
+      ],
+      1
+     ],
+     [
+      "multiply",
+      25,
+      "p"
+     ]
+    ],
+    [
+     "decimal",
+     "0.04"
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "p": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "divide",
+        [
+         "add",
+         [
+          "multiply",
+          [
+           "sqrt",
+           [
+            "const",
+            "pi"
+           ]
+          ],
+          [
+           "subtract",
+           [
+            "multiply",
+            25,
+            [
+             "power",
+             2,
+             [
+              "divide",
+              3,
+              2
+             ]
+            ],
+            "p"
+           ],
+           [
+            "multiply",
+            25,
+            [
+             "sqrt",
+             2
+            ]
+           ]
+          ],
+          [
+           "erf",
+           [
+            "divide",
+            1,
+            [
+             "multiply",
+             25,
+             [
+              "power",
+              2,
+              [
+               "divide",
+               3,
+               2
+              ]
+             ],
+             "x"
+            ]
+           ]
+          ],
+          "x"
+         ],
+         1
+        ],
+        [
+         "multiply",
+         25,
+         "p"
+        ]
+       ],
+       [
+        "decimal",
+        "0.04"
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve (sqrt(pi)*(25*2^(3/2)*p - 25*sqrt(2))*erf(1/(25*2^(3/2)*x))*x + 1)/(25*p) = 0.04 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/55654218",
+  "license": "CC BY-SA 4.0",
+  "sha256": "87bf10023d6030632d5550c03074e5c424a824481dca731db576c3fb8cf74deb"
+ },
+ "converted": "by program"
+}

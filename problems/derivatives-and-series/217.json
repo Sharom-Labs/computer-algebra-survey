@@ -1,0 +1,149 @@
+{
+ "id": 217,
+ "name": "sympy-differentiate-ef5b55",
+ "title": "Derivative of sqrt(p/k/2)*tanh((c1 + t)*sqrt(2*k*p))",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate sqrt(p/k/2)*tanh((c1 + t)*sqrt(2*k*p)) by t",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "multiply",
+   [
+    "sqrt",
+    [
+     "divide",
+     [
+      "divide",
+      "p",
+      "k"
+     ],
+     2
+    ]
+   ],
+   [
+    "tanh",
+    [
+     "multiply",
+     [
+      "add",
+      "c1",
+      "t"
+     ],
+     [
+      "sqrt",
+      [
+       "multiply",
+       2,
+       "k",
+       "p"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "variable": "t"
+ },
+ "symbols": {
+  "c1": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "k": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "p": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "t": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "multiply",
+      [
+       "sqrt",
+       [
+        "divide",
+        [
+         "divide",
+         "p",
+         "k"
+        ],
+        2
+       ]
+      ],
+      [
+       "tanh",
+       [
+        "multiply",
+        [
+         "add",
+         "c1",
+         "t"
+        ],
+        [
+         "sqrt",
+         [
+          "multiply",
+          2,
+          "k",
+          "p"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: differentiate sqrt(p/k/2)*tanh((c1 + t)*sqrt(2*k*p)) by t"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "GitHub",
+  "url": "https://github.com/bertiewooster/chempy/blob/115adc1d570aa1631baff4374f3128ce23fa7776/examples/_kinetics_radiolysis_analytic.ipynb",
+  "license": "BSD-2-Clause",
+  "sha256": "9241fabbd1269a89f36caf98e99a9e42cafe29503c5497483a3e6868406cf735"
+ },
+ "converted": "by program"
+}

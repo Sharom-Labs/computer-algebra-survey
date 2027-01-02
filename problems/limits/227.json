@@ -1,0 +1,141 @@
+{
+ "id": 227,
+ "name": "sympy-limit-5e387c",
+ "title": "Limit of (3 - (5 + x)^0.5)/(1 - (5 - x)^0.5) as x goes to 4",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of (3 - (5 + x)^0.5)/(1 - (5 - x)^0.5) for x -> 4 from the right",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "divide",
+   [
+    "subtract",
+    3,
+    [
+     "power",
+     [
+      "add",
+      5,
+      "x"
+     ],
+     [
+      "decimal",
+      "0.5"
+     ]
+    ]
+   ],
+   [
+    "subtract",
+    1,
+    [
+     "power",
+     [
+      "subtract",
+      5,
+      "x"
+     ],
+     [
+      "decimal",
+      "0.5"
+     ]
+    ]
+   ]
+  ],
+  "variable": "x",
+  "to": 4,
+  "side": "right"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "divide",
+      [
+       "subtract",
+       3,
+       [
+        "power",
+        [
+         "add",
+         5,
+         "x"
+        ],
+        [
+         "decimal",
+         "0.5"
+        ]
+       ]
+      ],
+      [
+       "subtract",
+       1,
+       [
+        "power",
+        [
+         "subtract",
+         5,
+         "x"
+        ],
+        [
+         "decimal",
+         "0.5"
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "to": 4,
+     "side": "right"
+    }
+   ],
+   "text": [
+    "s1: limit of (3 - (5 + x)^0.5)/(1 - (5 - x)^0.5) for x -> 4 from the right"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "GitHub",
+  "url": "https://github.com/jonathan-tauan/calculo-limite/blob/bddc3042dba7d2bd083e6c2f02b246f9c3441cc8/QUESTAO206.py",
+  "license": "MIT",
+  "sha256": "cddd38a266831edcaa2918f943ceea9a6583b5843c0c0bb5a9d20589a99fdf08"
+ },
+ "converted": "by program"
+}

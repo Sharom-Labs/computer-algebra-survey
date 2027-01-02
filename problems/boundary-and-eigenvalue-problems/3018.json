@@ -1,0 +1,161 @@
+{
+ "id": 3018,
+ "name": "no-solution-between-two-zeros",
+ "title": "y'' + y = 0 with y(0) = 0 and y(pi) = 1",
+ "since": "2027.1",
+ "topic": "boundary-and-eigenvalue-problems",
+ "secondary_topics": [],
+ "subtopic": "two-point problems",
+ "difficulties": [
+  "no answer exists"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The statement that there is none.",
+ "text": "solve derivative(y(x), x, 2) + y(x) = 0 for y, y(0) = 0, y(pi) = 1",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "call",
+       "y",
+       "x"
+      ],
+      "x",
+      2
+     ],
+     [
+      "call",
+      "y",
+      "x"
+     ]
+    ],
+    0
+   ]
+  ],
+  "variable": "x",
+  "initial": [
+   [
+    "y",
+    0,
+    0,
+    0
+   ],
+   [
+    "y",
+    0,
+    [
+     "const",
+     "pi"
+    ],
+    1
+   ]
+  ],
+  "functions": [
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "y",
+          "x"
+         ],
+         "x",
+         2
+        ],
+        [
+         "call",
+         "y",
+         "x"
+        ]
+       ],
+       0
+      ]
+     ],
+     "variable": "x",
+     "initial": [
+      [
+       "y",
+       0,
+       0,
+       0
+      ],
+      [
+       "y",
+       0,
+       [
+        "const",
+        "pi"
+       ],
+       1
+      ]
+     ],
+     "functions": [
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(x), x, 2) + y(x) = 0 for y, y(0) = 0, y(pi) = 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 0,
+  "none": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "y(0) = 0 leaves C sin(x), which is 0 at pi."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

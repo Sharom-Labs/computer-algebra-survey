@@ -1,0 +1,235 @@
+{
+ "id": 4012,
+ "name": "rumps-polynomial",
+ "title": "Rump's polynomial",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "one number",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The value at a = 77617, b = 33096. Terms of size 10^36 cancel; single, double, and quadruple precision agree on a wrong sign.",
+ "text": "333.75*33096^6 + 77617^2*(11*77617^2*33096^2 - 33096^6 - 121*33096^4 - 2) + 5.5*33096^8 + 77617/(2*33096) to 10, 30 digits",
+ "problem": {
+  "operation": "evaluate",
+  "of": [
+   "add",
+   [
+    "multiply",
+    [
+     "decimal",
+     "333.75"
+    ],
+    [
+     "power",
+     33096,
+     6
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "power",
+     77617,
+     2
+    ],
+    [
+     "subtract",
+     [
+      "subtract",
+      [
+       "subtract",
+       [
+        "multiply",
+        11,
+        [
+         "power",
+         77617,
+         2
+        ],
+        [
+         "power",
+         33096,
+         2
+        ]
+       ],
+       [
+        "power",
+        33096,
+        6
+       ]
+      ],
+      [
+       "multiply",
+       121,
+       [
+        "power",
+        33096,
+        4
+       ]
+      ]
+     ],
+     2
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "decimal",
+     "5.5"
+    ],
+    [
+     "power",
+     33096,
+     8
+    ]
+   ],
+   [
+    "divide",
+    77617,
+    [
+     "multiply",
+     2,
+     33096
+    ]
+   ]
+  ],
+  "digits": [
+   10,
+   30
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "evaluate",
+     "of": [
+      "add",
+      [
+       "multiply",
+       [
+        "decimal",
+        "333.75"
+       ],
+       [
+        "power",
+        33096,
+        6
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "power",
+        77617,
+        2
+       ],
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "subtract",
+          [
+           "multiply",
+           11,
+           [
+            "power",
+            77617,
+            2
+           ],
+           [
+            "power",
+            33096,
+            2
+           ]
+          ],
+          [
+           "power",
+           33096,
+           6
+          ]
+         ],
+         [
+          "multiply",
+          121,
+          [
+           "power",
+           33096,
+           4
+          ]
+         ]
+        ],
+        2
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "decimal",
+        "5.5"
+       ],
+       [
+        "power",
+        33096,
+        8
+       ]
+      ],
+      [
+       "divide",
+       77617,
+       [
+        "multiply",
+        2,
+        33096
+       ]
+      ]
+     ],
+     "digits": [
+      10,
+      30
+     ]
+    }
+   ],
+   "text": [
+    "s1: 333.75*33096^6 + 77617^2*(11*77617^2*33096^2 - 33096^6 - 121*33096^4 - 2) + 5.5*33096^8 + 77617/(2*33096) to 10, 30 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": "-54767/66192"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Exact fractions: -54767/66192."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": null,
+  "site": "Siegfried M. Rump, Algorithms for verified inclusions, in Reliability in Computing, 1988",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

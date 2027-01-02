@@ -1,0 +1,349 @@
+{
+ "id": 102,
+ "name": "mathematica-solve-5621b3",
+ "title": "Solve 8 equations for 1 unknown, without functions",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for ifluid.",
+ "text": "solve (T1 - Tc)/(R1 + R2) = i1, (Tc - V1 + V2 - Th)/R3 = i1, i1 + i2 + i3 = i4, (Th - THE)/R3 = i4, (THE - Tf)/R4 = ifluid, (THE - Ta)/R5 = ia, i4 = ifluid + ia, Th - Tc = dT for ifluid",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "divide",
+     [
+      "subtract",
+      "T1",
+      "Tc"
+     ],
+     [
+      "add",
+      "R1",
+      "R2"
+     ]
+    ],
+    "i1"
+   ],
+   [
+    "eq",
+    [
+     "divide",
+     [
+      "subtract",
+      [
+       "add",
+       [
+        "subtract",
+        "Tc",
+        "V1"
+       ],
+       "V2"
+      ],
+      "Th"
+     ],
+     "R3"
+    ],
+    "i1"
+   ],
+   [
+    "eq",
+    [
+     "add",
+     "i1",
+     "i2",
+     "i3"
+    ],
+    "i4"
+   ],
+   [
+    "eq",
+    [
+     "divide",
+     [
+      "subtract",
+      "Th",
+      "THE"
+     ],
+     "R3"
+    ],
+    "i4"
+   ],
+   [
+    "eq",
+    [
+     "divide",
+     [
+      "subtract",
+      "THE",
+      "Tf"
+     ],
+     "R4"
+    ],
+    "ifluid"
+   ],
+   [
+    "eq",
+    [
+     "divide",
+     [
+      "subtract",
+      "THE",
+      "Ta"
+     ],
+     "R5"
+    ],
+    "ia"
+   ],
+   [
+    "eq",
+    "i4",
+    [
+     "add",
+     "ifluid",
+     "ia"
+    ]
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     "Th",
+     "Tc"
+    ],
+    "dT"
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "ifluid"
+  ]
+ },
+ "symbols": {
+  "R1": {
+   "domain": "complex"
+  },
+  "R2": {
+   "domain": "complex"
+  },
+  "R3": {
+   "domain": "complex"
+  },
+  "R4": {
+   "domain": "complex"
+  },
+  "R5": {
+   "domain": "complex"
+  },
+  "T1": {
+   "domain": "complex"
+  },
+  "THE": {
+   "domain": "complex"
+  },
+  "Ta": {
+   "domain": "complex"
+  },
+  "Tc": {
+   "domain": "complex"
+  },
+  "Tf": {
+   "domain": "complex"
+  },
+  "Th": {
+   "domain": "complex"
+  },
+  "V1": {
+   "domain": "complex"
+  },
+  "V2": {
+   "domain": "complex"
+  },
+  "dT": {
+   "domain": "complex"
+  },
+  "i1": {
+   "domain": "complex"
+  },
+  "i2": {
+   "domain": "complex"
+  },
+  "i3": {
+   "domain": "complex"
+  },
+  "i4": {
+   "domain": "complex"
+  },
+  "ia": {
+   "domain": "complex"
+  },
+  "ifluid": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "divide",
+        [
+         "subtract",
+         "T1",
+         "Tc"
+        ],
+        [
+         "add",
+         "R1",
+         "R2"
+        ]
+       ],
+       "i1"
+      ],
+      [
+       "eq",
+       [
+        "divide",
+        [
+         "subtract",
+         [
+          "add",
+          [
+           "subtract",
+           "Tc",
+           "V1"
+          ],
+          "V2"
+         ],
+         "Th"
+        ],
+        "R3"
+       ],
+       "i1"
+      ],
+      [
+       "eq",
+       [
+        "add",
+        "i1",
+        "i2",
+        "i3"
+       ],
+       "i4"
+      ],
+      [
+       "eq",
+       [
+        "divide",
+        [
+         "subtract",
+         "Th",
+         "THE"
+        ],
+        "R3"
+       ],
+       "i4"
+      ],
+      [
+       "eq",
+       [
+        "divide",
+        [
+         "subtract",
+         "THE",
+         "Tf"
+        ],
+        "R4"
+       ],
+       "ifluid"
+      ],
+      [
+       "eq",
+       [
+        "divide",
+        [
+         "subtract",
+         "THE",
+         "Ta"
+        ],
+        "R5"
+       ],
+       "ia"
+      ],
+      [
+       "eq",
+       "i4",
+       [
+        "add",
+        "ifluid",
+        "ia"
+       ]
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        "Th",
+        "Tc"
+       ],
+       "dT"
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "ifluid"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve (T1 - Tc)/(R1 + R2) = i1, (Tc - V1 + V2 - Th)/R3 = i1, i1 + i2 + i3 = i4, (Th - THE)/R3 = i4, (THE - Tf)/R4 = ifluid, (THE - Ta)/R5 = ia, i4 = ifluid + ia, Th - Tc = dT for ifluid"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/47479082",
+  "license": "CC BY-SA 3.0",
+  "sha256": "45756bd4f60684bc80b29fee78a0dbec79910bd163afcf4ca7a15abc1f3dcd1e"
+ },
+ "converted": "by program"
+}

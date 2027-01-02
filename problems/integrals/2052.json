@@ -1,0 +1,120 @@
+{
+ "id": 2052,
+ "name": "root-over-sum-of-squares",
+ "title": "Integral of sqrt(1 - x^2)/(1 + x^2) from -1 to 1",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "definite integrals",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A closed form.",
+ "text": "integrate sqrt(1 - x^2)/(1 + x^2) by x from -1 to 1",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "divide",
+   [
+    "sqrt",
+    [
+     "subtract",
+     1,
+     [
+      "power",
+      "x",
+      2
+     ]
+    ]
+   ],
+   [
+    "add",
+    1,
+    [
+     "power",
+     "x",
+     2
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": -1,
+  "to": 1
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "divide",
+      [
+       "sqrt",
+       [
+        "subtract",
+        1,
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ],
+      [
+       "add",
+       1,
+       [
+        "power",
+        "x",
+        2
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": -1,
+     "to": 1
+    }
+   ],
+   "text": [
+    "s1: integrate sqrt(1 - x^2)/(1 + x^2) by x from -1 to 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "pi*(sqrt(2) - 1)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/78963154",
+  "license": "CC BY-SA 4.0",
+  "sha256": "ad1e93c5cad52f32e6cd052e87fd8f404aafcf927b3da05084140af0554affc7"
+ },
+ "converted": "by hand"
+}

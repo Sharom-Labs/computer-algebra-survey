@@ -1,0 +1,204 @@
+{
+ "id": 3043,
+ "name": "bead-on-a-turning-hoop",
+ "title": "Bead on a turning hoop",
+ "since": "2027.1",
+ "topic": "mechanics",
+ "secondary_topics": [],
+ "subtopic": "equations of motion",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "h'' of a bead on a hoop with radius R that turns around its vertical diameter with the speed O.",
+ "text": "accelerations of h (velocities w) for the Lagrangian m*R^2/2*(w^2 + O^2*sin(h)^2) + m*g*R*cos(h)",
+ "problem": {
+  "operation": "accelerations",
+  "of": [
+   "add",
+   [
+    "multiply",
+    [
+     "divide",
+     [
+      "multiply",
+      "m",
+      [
+       "power",
+       "R",
+       2
+      ]
+     ],
+     2
+    ],
+    [
+     "add",
+     [
+      "power",
+      "w",
+      2
+     ],
+     [
+      "multiply",
+      [
+       "power",
+       "O",
+       2
+      ],
+      [
+       "power",
+       [
+        "sin",
+        "h"
+       ],
+       2
+      ]
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    "m",
+    "g",
+    "R",
+    [
+     "cos",
+     "h"
+    ]
+   ]
+  ],
+  "positions": [
+   "list",
+   "h"
+  ],
+  "velocities": [
+   "list",
+   "w"
+  ]
+ },
+ "symbols": {
+  "h": {
+   "domain": "real"
+  },
+  "w": {
+   "domain": "real"
+  },
+  "m": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "R": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "O": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "g": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "accelerations",
+     "of": [
+      "add",
+      [
+       "multiply",
+       [
+        "divide",
+        [
+         "multiply",
+         "m",
+         [
+          "power",
+          "R",
+          2
+         ]
+        ],
+        2
+       ],
+       [
+        "add",
+        [
+         "power",
+         "w",
+         2
+        ],
+        [
+         "multiply",
+         [
+          "power",
+          "O",
+          2
+         ],
+         [
+          "power",
+          [
+           "sin",
+           "h"
+          ],
+          2
+         ]
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       "m",
+       "g",
+       "R",
+       [
+        "cos",
+        "h"
+       ]
+      ]
+     ],
+     "positions": [
+      "list",
+      "h"
+     ],
+     "velocities": [
+      "list",
+      "w"
+     ]
+    }
+   ],
+   "text": [
+    "s1: accelerations of h (velocities w) for the Lagrangian m*R^2/2*(w^2 + O^2*sin(h)^2) + m*g*R*cos(h)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "accelerations"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,3 @@
+{
+ "solve_eigenproblem": "Every value of `parameter` for which the equations and `conditions` have a solution other than 0, with that solution"
+}

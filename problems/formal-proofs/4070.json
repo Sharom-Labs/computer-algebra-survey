@@ -1,0 +1,113 @@
+{
+ "id": 4070,
+ "name": "prove-quarter-of-pi",
+ "title": "The integral that gives pi/4",
+ "since": "2027.1",
+ "topic": "formal-proofs",
+ "secondary_topics": [],
+ "subtopic": "a statement",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The integral of 1/(1 + x^2) from 0 to 1 exists and is pi/4.",
+ "text": "prove has_integral(1/(1 + x^2), x, 0, 1, answer)",
+ "problem": {
+  "operation": "prove",
+  "statement": {
+   "says": [
+    "has_integral",
+    [
+     "divide",
+     1,
+     [
+      "add",
+      1,
+      [
+       "power",
+       "x",
+       2
+      ]
+     ]
+    ],
+    "x",
+    0,
+    1,
+    "answer"
+   ],
+   "bound": "x"
+  }
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "prove",
+     "statement": {
+      "says": [
+       "has_integral",
+       [
+        "divide",
+        1,
+        [
+         "add",
+         1,
+         [
+          "power",
+          "x",
+          2
+         ]
+        ]
+       ],
+       "x",
+       0,
+       1,
+       "answer"
+      ],
+      "bound": "x"
+     }
+    }
+   ],
+   "text": [
+    "s1: prove has_integral(1/(1 + x^2), x, 0, 1, answer)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "proof",
+  "value": "pi/4"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "arctan is an antiderivative."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": null,
+  "site": "Standard integral",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

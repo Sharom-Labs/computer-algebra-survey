@@ -1,0 +1,104 @@
+{
+ "id": 240,
+ "name": "reduce-integrate-1190d4",
+ "title": "Integral of x*(4 - (x - 1)^2) from -1 to 3",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "The value of the integral.",
+ "text": "integrate x*(4 - (x - 1)^2) over x from -1 to 3",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "multiply",
+   "x",
+   [
+    "subtract",
+    4,
+    [
+     "power",
+     [
+      "subtract",
+      "x",
+      1
+     ],
+     2
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": -1,
+  "to": 3
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "multiply",
+      "x",
+      [
+       "subtract",
+       4,
+       [
+        "power",
+        [
+         "subtract",
+         "x",
+         1
+        ],
+        2
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": -1,
+     "to": 3
+    }
+   ],
+   "text": [
+    "s1: integrate x*(4 - (x - 1)^2) over x from -1 to 3"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE developers' mailing list",
+  "url": "https://sourceforge.net/p/reduce-algebra/mailman/message/30342324/",
+  "license": null,
+  "sha256": "99c10abb4250ca40de3d8a5aaed1bcd5211d1212704f9454dce86901020070bf"
+ },
+ "converted": "by program"
+}

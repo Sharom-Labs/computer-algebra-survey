@@ -66,8 +66,13 @@
     "text": "yes"
    },
    null,
-   null,
-   null
+   {
+    "text": "yes, when asked to: for lists of independent calculations, polynomials, matrices, and factoring whole numbers",
+    "link": "https://github.com/Sharom-Labs/Bela/blob/main/docs/user/independent-calls.md"
+   },
+   {
+    "text": "no, in memory only"
+   }
   ],
   "Verin": [
    {
@@ -91,8 +96,13 @@
     "text": "yes"
    },
    null,
-   null,
-   null
+   {
+    "text": "yes, two by default: for matrices and polynomials",
+    "link": "https://github.com/Sharom-Labs/Verin/blob/main/docs/design/parallelism.md"
+   },
+   {
+    "text": "no, in memory only"
+   }
   ],
   "SymPy": [
    {

@@ -1,0 +1,106 @@
+{
+ "id": 2085,
+ "name": "product-of-cosines-of-halved-angles",
+ "title": "Product of cos(x/2^k) from 1 to oo",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "infinite products",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "A product that goes back to Viete.",
+ "text": "product of cos(x/2^k) for k from 1 to oo",
+ "problem": {
+  "operation": "product",
+  "of": [
+   "cos",
+   [
+    "divide",
+    "x",
+    [
+     "power",
+     2,
+     "k"
+    ]
+   ]
+  ],
+  "variable": "k",
+  "from": 1,
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "nonzero"
+  },
+  "k": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "product",
+     "of": [
+      "cos",
+      [
+       "divide",
+       "x",
+       [
+        "power",
+        2,
+        "k"
+       ]
+      ]
+     ],
+     "variable": "k",
+     "from": 1,
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: product of cos(x/2^k) for k from 1 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "sin(x)/x"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Multiply by sin(x/2^n) and use the double angle n times."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

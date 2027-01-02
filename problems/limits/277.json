@@ -1,0 +1,112 @@
+{
+ "id": 277,
+ "name": "sympy-limit-7b052e",
+ "title": "Limit of (x^9 - 1)/(x^5 - 1) as x goes to 1",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of (x^9 - 1)/(x^5 - 1) for x -> 1 from the right",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "divide",
+   [
+    "subtract",
+    [
+     "power",
+     "x",
+     9
+    ],
+    1
+   ],
+   [
+    "subtract",
+    [
+     "power",
+     "x",
+     5
+    ],
+    1
+   ]
+  ],
+  "variable": "x",
+  "to": 1,
+  "side": "right"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "divide",
+      [
+       "subtract",
+       [
+        "power",
+        "x",
+        9
+       ],
+       1
+      ],
+      [
+       "subtract",
+       [
+        "power",
+        "x",
+        5
+       ],
+       1
+      ]
+     ],
+     "variable": "x",
+     "to": 1,
+     "side": "right"
+    }
+   ],
+   "text": [
+    "s1: limit of (x^9 - 1)/(x^5 - 1) for x -> 1 from the right"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "GitHub",
+  "url": "https://github.com/aschleg/aaronschlegel.me/blob/2f2e143218445da0b6298671c67f9c4afa055d59/content/posts/L%27Hospital%27s%20Rule%20for%20Calculating%20Limits%20and%20Indeterminate%20Forms.ipynb",
+  "license": "MIT",
+  "sha256": "34bcab20100052a69d05d49a4d3c509178b2f5d74a219a6fd6516f416b16f6bc"
+ },
+ "converted": "by program"
+}

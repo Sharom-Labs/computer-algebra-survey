@@ -1,0 +1,122 @@
+{
+ "id": 2128,
+ "name": "lower-branch-of-lambert-w-at-its-branch-point",
+ "title": "Series of W_(-1)(x) at -1/e",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [],
+ "subtopic": "Lambert W function",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The expansion of the lower branch, in powers of the square root.",
+ "text": "series of lambert_w(-1, x) in x at -1/e, terms below order 2, for x > -1/e and x < 0",
+ "problem": {
+  "operation": "series",
+  "of": [
+   "lambert_w",
+   -1,
+   "x"
+  ],
+  "variable": "x",
+  "at": [
+   "divide",
+   -1,
+   [
+    "const",
+    "e"
+   ]
+  ],
+  "order": 2
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "gt",
+   "x",
+   [
+    "divide",
+    -1,
+    [
+     "const",
+     "e"
+    ]
+   ]
+  ],
+  [
+   "lt",
+   "x",
+   0
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "series",
+     "of": [
+      "lambert_w",
+      -1,
+      "x"
+     ],
+     "variable": "x",
+     "at": [
+      "divide",
+      -1,
+      [
+       "const",
+       "e"
+      ]
+     ],
+     "order": 2
+    }
+   ],
+   "text": [
+    "s1: series of lambert_w(-1, x) in x at -1/e, terms below order 2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "-1 - sqrt(2*e*(x + 1/e)) - 2*e*(x + 1/e)/3 - 11*sqrt(2)*(e*(x + 1/e))^(3/2)/36",
+  "range": {
+   "x": [
+    -0.36,
+    -0.01
+   ]
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Both branches have the same series in p = sqrt(2 (e x + 1)), with p for the upper and -p for the lower branch: W = -1 + p - p^2/3 + 11 p^3/72 - ..."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/202194",
+  "license": "CC BY-SA 4.0",
+  "sha256": "b23429e5ef85229c51fe60c794c7c81829115bceacc4c54bdeb39596c37b9644"
+ },
+ "converted": "by hand"
+}

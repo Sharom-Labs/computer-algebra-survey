@@ -1,0 +1,117 @@
+{
+ "id": 2251,
+ "name": "one-normal-below-another",
+ "title": "P(X < Y) for two standard normal variables",
+ "since": "2027.1",
+ "topic": "distributions",
+ "secondary_topics": [],
+ "subtopic": "probabilities with two variables",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The value 1/2; going over to the quotient X/Y gives 3/4, because Y can be negative.",
+ "text": "probability of X < Y for X ~ normal(0, 1), Y ~ normal(0, 1)",
+ "problem": {
+  "operation": "probability",
+  "of": [
+   "lt",
+   "X",
+   "Y"
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "normal",
+     0,
+     1
+    ]
+   ],
+   [
+    "Y",
+    [
+     "normal",
+     0,
+     1
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "real"
+  },
+  "Y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "probability",
+     "of": [
+      "lt",
+      "X",
+      "Y"
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "normal",
+        0,
+        1
+       ]
+      ],
+      [
+       "Y",
+       [
+        "normal",
+        0,
+        1
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: probability of X < Y for X ~ normal(0, 1), Y ~ normal(0, 1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1/2"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/67417",
+  "license": "CC BY-SA 3.0",
+  "sha256": "798daa99855101419f0414e9057ce595817fa59374a072d9def8b1aa4a16b32e"
+ },
+ "converted": "by hand"
+}

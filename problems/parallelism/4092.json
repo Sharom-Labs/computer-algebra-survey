@@ -1,0 +1,228 @@
+{
+ "id": 4092,
+ "name": "parallel-derivatives-of-one-expression",
+ "title": "Many workers use the same expression",
+ "since": "2027.1",
+ "topic": "parallelism",
+ "secondary_topics": [],
+ "subtopic": "several at once",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "tests": "Whether caches and shared expressions stay right when many workers ask for related things again and again.",
+ "wanted": "Derivatives of related expressions, five times over.",
+ "text": "Many workers use the same expression: 8 questions, 5 times over",
+ "problem": {
+  "operation": "parallel",
+  "jobs": [
+   {
+    "operation": "differentiate",
+    "of": [
+     "multiply",
+     [
+      "sin",
+      [
+       "multiply",
+       "n",
+       "x"
+      ]
+     ],
+     [
+      "exp",
+      "x"
+     ]
+    ],
+    "variable": "x",
+    "for": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  ],
+  "workers": 4,
+  "rounds": 5,
+  "how": "threads"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "threads",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "parallel",
+     "jobs": [
+      {
+       "operation": "differentiate",
+       "of": [
+        "multiply",
+        [
+         "sin",
+         [
+          "multiply",
+          "n",
+          "x"
+         ]
+        ],
+        [
+         "exp",
+         "x"
+        ]
+       ],
+       "variable": "x",
+       "for": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      }
+     ],
+     "workers": 4,
+     "rounds": 5,
+     "how": "threads"
+    }
+   ],
+   "text": [
+    "s1: Many workers use the same expression: 8 questions, 5 times over, by threads"
+   ]
+  },
+  {
+   "name": "processes",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "parallel",
+     "jobs": [
+      {
+       "operation": "differentiate",
+       "of": [
+        "multiply",
+        [
+         "sin",
+         [
+          "multiply",
+          "n",
+          "x"
+         ]
+        ],
+        [
+         "exp",
+         "x"
+        ]
+       ],
+       "variable": "x",
+       "for": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      }
+     ],
+     "workers": 4,
+     "rounds": 5,
+     "how": "processes"
+    }
+   ],
+   "text": [
+    "s1: Many workers use the same expression: 8 questions, 5 times over, by processes"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "parallel",
+  "jobs": [
+   {
+    "method": "equals",
+    "value": [
+     "add",
+     [
+      "multiply",
+      "n",
+      [
+       "cos",
+       [
+        "multiply",
+        "n",
+        "x"
+       ]
+      ],
+      [
+       "exp",
+       "x"
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "sin",
+       [
+        "multiply",
+        "n",
+        "x"
+       ]
+      ],
+      [
+       "exp",
+       "x"
+      ]
+     ]
+    ],
+    "for": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Product rule."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

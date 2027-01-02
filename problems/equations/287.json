@@ -1,0 +1,198 @@
+{
+ "id": 287,
+ "name": "mathematica-solve-5b12c8",
+ "title": "Solve 27^x - (a + 30)*9^x + 3^(x + 4) = a*(81 - 10*3^(x + 1))",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions",
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for x.",
+ "text": "solve 27^x - (a + 30)*9^x + 3^(x + 4) = a*(81 - 10*3^(x + 1)) for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "power",
+       27,
+       "x"
+      ],
+      [
+       "multiply",
+       [
+        "add",
+        "a",
+        30
+       ],
+       [
+        "power",
+        9,
+        "x"
+       ]
+      ]
+     ],
+     [
+      "power",
+      3,
+      [
+       "add",
+       "x",
+       4
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     "a",
+     [
+      "subtract",
+      81,
+      [
+       "multiply",
+       10,
+       [
+        "power",
+        3,
+        [
+         "add",
+         "x",
+         1
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "power",
+          27,
+          "x"
+         ],
+         [
+          "multiply",
+          [
+           "add",
+           "a",
+           30
+          ],
+          [
+           "power",
+           9,
+           "x"
+          ]
+         ]
+        ],
+        [
+         "power",
+         3,
+         [
+          "add",
+          "x",
+          4
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        "a",
+        [
+         "subtract",
+         81,
+         [
+          "multiply",
+          10,
+          [
+           "power",
+           3,
+           [
+            "add",
+            "x",
+            1
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 27^x - (a + 30)*9^x + 3^(x + 4) = a*(81 - 10*3^(x + 1)) for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/189679",
+  "license": "CC BY-SA 4.0",
+  "sha256": "b4d5e59a9fac350d9f5729c1653cf03d757a3c771741153bb45b4c840f2c3756"
+ },
+ "converted": "by program"
+}

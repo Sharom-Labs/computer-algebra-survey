@@ -1,0 +1,120 @@
+{
+ "id": 4057,
+ "name": "plot-one-point-apart",
+ "title": "One point apart from the line",
+ "since": "2027.1",
+ "topic": "plotting",
+ "secondary_topics": [],
+ "subtopic": "one curve",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "1 everywhere, but 0 at x = 1, and that point is visible.",
+ "text": "plot piecewise([1, x != 1], [0, true]) for x from 0 to 2",
+ "problem": {
+  "operation": "plot",
+  "of": [
+   "piecewise",
+   [
+    "list",
+    1,
+    [
+     "ne",
+     "x",
+     1
+    ]
+   ],
+   [
+    "list",
+    0,
+    [
+     "const",
+     "true"
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": 0,
+  "to": 2
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "plot",
+     "of": [
+      "piecewise",
+      [
+       "list",
+       1,
+       [
+        "ne",
+        "x",
+        1
+       ]
+      ],
+      [
+       "list",
+       0,
+       [
+        "const",
+        "true"
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": 2
+    }
+   ],
+   "text": [
+    "s1: plot piecewise([1, x != 1], [0, true]) for x from 0 to 2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "plot",
+  "window": [
+   -0.1,
+   1.1
+  ],
+  "single": [
+   "1"
+  ]
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker compares the drawn data with the function itself; poles and jumps were found by hand."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/166895",
+  "license": "CC BY-SA 3.0",
+  "sha256": "ddf4a04c8dbe249d89f965c30b76c5c0b8554881b70395a7c4493a17af228c19"
+ },
+ "converted": "by hand"
+}

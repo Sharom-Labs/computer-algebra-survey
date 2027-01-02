@@ -1,0 +1,404 @@
+{
+ "id": 284,
+ "name": "sage-simplify-7170e7",
+ "title": "Simplify an expression without functions",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "An equal expression in a shorter form.",
+ "text": "simplify (u^(2*g - 1)*(u + t)^(2*g - 1)*(u^2 + t)*(u - t^2) + t^(8*g - 1)*(u - 1)*(u + t)^(2*g - 1)*(u + 1)^(2*g) - u^(2*g - 1)*(u - t)*(u + t)^(4*g))/((u - 1)*(u - t)*(u - t^2))",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "divide",
+   [
+    "subtract",
+    [
+     "add",
+     [
+      "multiply",
+      [
+       "power",
+       "u",
+       [
+        "subtract",
+        [
+         "multiply",
+         2,
+         "g"
+        ],
+        1
+       ]
+      ],
+      [
+       "power",
+       [
+        "add",
+        "u",
+        "t"
+       ],
+       [
+        "subtract",
+        [
+         "multiply",
+         2,
+         "g"
+        ],
+        1
+       ]
+      ],
+      [
+       "add",
+       [
+        "power",
+        "u",
+        2
+       ],
+       "t"
+      ],
+      [
+       "subtract",
+       "u",
+       [
+        "power",
+        "t",
+        2
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "power",
+       "t",
+       [
+        "subtract",
+        [
+         "multiply",
+         8,
+         "g"
+        ],
+        1
+       ]
+      ],
+      [
+       "subtract",
+       "u",
+       1
+      ],
+      [
+       "power",
+       [
+        "add",
+        "u",
+        "t"
+       ],
+       [
+        "subtract",
+        [
+         "multiply",
+         2,
+         "g"
+        ],
+        1
+       ]
+      ],
+      [
+       "power",
+       [
+        "add",
+        "u",
+        1
+       ],
+       [
+        "multiply",
+        2,
+        "g"
+       ]
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     [
+      "power",
+      "u",
+      [
+       "subtract",
+       [
+        "multiply",
+        2,
+        "g"
+       ],
+       1
+      ]
+     ],
+     [
+      "subtract",
+      "u",
+      "t"
+     ],
+     [
+      "power",
+      [
+       "add",
+       "u",
+       "t"
+      ],
+      [
+       "multiply",
+       4,
+       "g"
+      ]
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "subtract",
+     "u",
+     1
+    ],
+    [
+     "subtract",
+     "u",
+     "t"
+    ],
+    [
+     "subtract",
+     "u",
+     [
+      "power",
+      "t",
+      2
+     ]
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "g": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "complex"
+  },
+  "u": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "divide",
+      [
+       "subtract",
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "power",
+          "u",
+          [
+           "subtract",
+           [
+            "multiply",
+            2,
+            "g"
+           ],
+           1
+          ]
+         ],
+         [
+          "power",
+          [
+           "add",
+           "u",
+           "t"
+          ],
+          [
+           "subtract",
+           [
+            "multiply",
+            2,
+            "g"
+           ],
+           1
+          ]
+         ],
+         [
+          "add",
+          [
+           "power",
+           "u",
+           2
+          ],
+          "t"
+         ],
+         [
+          "subtract",
+          "u",
+          [
+           "power",
+           "t",
+           2
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "power",
+          "t",
+          [
+           "subtract",
+           [
+            "multiply",
+            8,
+            "g"
+           ],
+           1
+          ]
+         ],
+         [
+          "subtract",
+          "u",
+          1
+         ],
+         [
+          "power",
+          [
+           "add",
+           "u",
+           "t"
+          ],
+          [
+           "subtract",
+           [
+            "multiply",
+            2,
+            "g"
+           ],
+           1
+          ]
+         ],
+         [
+          "power",
+          [
+           "add",
+           "u",
+           1
+          ],
+          [
+           "multiply",
+           2,
+           "g"
+          ]
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "power",
+         "u",
+         [
+          "subtract",
+          [
+           "multiply",
+           2,
+           "g"
+          ],
+          1
+         ]
+        ],
+        [
+         "subtract",
+         "u",
+         "t"
+        ],
+        [
+         "power",
+         [
+          "add",
+          "u",
+          "t"
+         ],
+         [
+          "multiply",
+          4,
+          "g"
+         ]
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "subtract",
+        "u",
+        1
+       ],
+       [
+        "subtract",
+        "u",
+        "t"
+       ],
+       [
+        "subtract",
+        "u",
+        [
+         "power",
+         "t",
+         2
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify (u^(2*g - 1)*(u + t)^(2*g - 1)*(u^2 + t)*(u - t^2) + t^(8*g - 1)*(u - 1)*(u + t)^(2*g - 1)*(u + 1)^(2*g) - u^(2*g - 1)*(u - t)*(u + t)^(4*g))/((u - 1)*(u - t)*(u - t^2))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4860910",
+  "license": "CC BY-SA 4.0",
+  "sha256": "c445c1a676cff7b5c78e8d515fd596dc24576444ed1d4502a7dbdefc4f2c361b"
+ },
+ "converted": "by program"
+}

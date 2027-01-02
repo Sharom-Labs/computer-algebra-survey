@@ -1,0 +1,101 @@
+{
+ "id": 4001,
+ "name": "almost-a-whole-number",
+ "title": "A power of e next to a whole number",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "one number",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "exp(pi sqrt(163)); twelve nines follow the decimal point, so fewer than 31 digits suggest a whole number.",
+ "text": "exp(pi*sqrt(163)) to 18, 31, 50 digits",
+ "problem": {
+  "operation": "evaluate",
+  "of": [
+   "exp",
+   [
+    "multiply",
+    [
+     "const",
+     "pi"
+    ],
+    [
+     "sqrt",
+     163
+    ]
+   ]
+  ],
+  "digits": [
+   18,
+   31,
+   50
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "evaluate",
+     "of": [
+      "exp",
+      [
+       "multiply",
+       [
+        "const",
+        "pi"
+       ],
+       [
+        "sqrt",
+        163
+       ]
+      ]
+     ],
+     "digits": [
+      18,
+      31,
+      50
+     ]
+    }
+   ],
+   "text": [
+    "s1: exp(pi*sqrt(163)) to 18, 31, 50 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": "exp(pi*sqrt(163))"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Two ways of evaluation with more digits; 262537412640768743.99999999999925... is the published value."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": null,
+  "site": "Srinivasa Ramanujan, Modular equations and approximations to pi, 1914",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

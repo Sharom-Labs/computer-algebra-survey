@@ -1,0 +1,118 @@
+{
+ "id": 2020,
+ "name": "series-of-an-integral-with-a-half-integer-power",
+ "title": "Series of the integral of log(1 + t^(3/2))",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "series with fractional powers",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The expansion of an integral that has no need of a closed form.",
+ "text": "series of integral(log(1 + sqrt(t^3)), t, 0, x) in x at 0, terms below order 5",
+ "problem": {
+  "operation": "series",
+  "of": [
+   "integral",
+   [
+    "log",
+    [
+     "add",
+     1,
+     [
+      "sqrt",
+      [
+       "power",
+       "t",
+       3
+      ]
+     ]
+    ]
+   ],
+   "t",
+   0,
+   "x"
+  ],
+  "variable": "x",
+  "at": 0,
+  "order": 5
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "series",
+     "of": [
+      "integral",
+      [
+       "log",
+       [
+        "add",
+        1,
+        [
+         "sqrt",
+         [
+          "power",
+          "t",
+          3
+         ]
+        ]
+       ]
+      ],
+      "t",
+      0,
+      "x"
+     ],
+     "variable": "x",
+     "at": 0,
+     "order": 5
+    }
+   ],
+   "text": [
+    "s1: series of integral(log(1 + sqrt(t^3)), t, 0, x) in x at 0, terms below order 5"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "2*x^(5/2)/5 - x^4/8"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/227748",
+  "license": "CC BY-SA 4.0",
+  "sha256": "eed68e70e60a43fde1e5135e6daf68a7908c1b455f76b45f406727e3f67cbe91"
+ },
+ "converted": "by hand"
+}

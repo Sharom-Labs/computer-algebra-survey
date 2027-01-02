@@ -1,0 +1,168 @@
+{
+ "id": 3052,
+ "name": "hamiltonian-of-a-relativistic-particle",
+ "title": "Hamiltonian of a fast particle",
+ "since": "2027.1",
+ "topic": "mechanics",
+ "secondary_topics": [],
+ "subtopic": "Hamiltonians",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "H(p) for L = -m c^2 sqrt(1 - v^2/c^2).",
+ "text": "Hamiltonian in x, p for the Lagrangian -m*c^2*sqrt(1 - v^2/c^2) (velocities v)",
+ "problem": {
+  "operation": "hamiltonian",
+  "of": [
+   "multiply",
+   [
+    "negate",
+    "m"
+   ],
+   [
+    "power",
+    "c",
+    2
+   ],
+   [
+    "sqrt",
+    [
+     "subtract",
+     1,
+     [
+      "divide",
+      [
+       "power",
+       "v",
+       2
+      ],
+      [
+       "power",
+       "c",
+       2
+      ]
+     ]
+    ]
+   ]
+  ],
+  "positions": [
+   "list",
+   "x"
+  ],
+  "velocities": [
+   "list",
+   "v"
+  ],
+  "momenta": [
+   "list",
+   "p"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "v": {
+   "domain": "real"
+  },
+  "p": {
+   "domain": "real"
+  },
+  "m": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "c": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "hamiltonian",
+     "of": [
+      "multiply",
+      [
+       "negate",
+       "m"
+      ],
+      [
+       "power",
+       "c",
+       2
+      ],
+      [
+       "sqrt",
+       [
+        "subtract",
+        1,
+        [
+         "divide",
+         [
+          "power",
+          "v",
+          2
+         ],
+         [
+          "power",
+          "c",
+          2
+         ]
+        ]
+       ]
+      ]
+     ],
+     "positions": [
+      "list",
+      "x"
+     ],
+     "velocities": [
+      "list",
+      "v"
+     ],
+     "momenta": [
+      "list",
+      "p"
+     ]
+    }
+   ],
+   "text": [
+    "s1: Hamiltonian in x, p for the Lagrangian -m*c^2*sqrt(1 - v^2/c^2) (velocities v)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "sqrt(p^2*c^2 + m^2*c^4)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

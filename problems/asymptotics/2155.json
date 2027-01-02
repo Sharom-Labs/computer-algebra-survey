@@ -1,0 +1,124 @@
+{
+ "id": 2155,
+ "name": "integral-of-a-high-power-of-cosine",
+ "title": "Integral of cos(x)^n from 0 to pi/2 for large n",
+ "since": "2027.1",
+ "topic": "asymptotics",
+ "secondary_topics": [],
+ "subtopic": "integrals with a large parameter",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The method of Laplace.",
+ "text": "asymptotic expansion of integral(cos(x)^n, x, 0, pi/2) as n -> oo, first 2 terms",
+ "problem": {
+  "operation": "asymptotic_expansion",
+  "of": [
+   "integral",
+   [
+    "power",
+    [
+     "cos",
+     "x"
+    ],
+    "n"
+   ],
+   "x",
+   0,
+   [
+    "divide",
+    [
+     "const",
+     "pi"
+    ],
+    2
+   ]
+  ],
+  "variable": "n",
+  "at": [
+   "const",
+   "oo"
+  ],
+  "terms": 2
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "n": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "asymptotic_expansion",
+     "of": [
+      "integral",
+      [
+       "power",
+       [
+        "cos",
+        "x"
+       ],
+       "n"
+      ],
+      "x",
+      0,
+      [
+       "divide",
+       [
+        "const",
+        "pi"
+       ],
+       2
+      ]
+     ],
+     "variable": "n",
+     "at": [
+      "const",
+      "oo"
+     ],
+     "terms": 2
+    }
+   ],
+   "text": [
+    "s1: asymptotic expansion of integral(cos(x)^n, x, 0, pi/2) as n -> oo, first 2 terms"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expansion",
+  "value": "sqrt(pi/(2*n))*(1 - 1/(4*n))",
+  "last": "1/n^(3/2)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

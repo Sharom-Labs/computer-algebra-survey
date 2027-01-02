@@ -1,0 +1,166 @@
+{
+ "id": 285,
+ "name": "sympy-solve-c1d788",
+ "title": "Solve 198 = (c1*13.0184 + c2)^2; 71 = (c1*8.18377 + c2)^2",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "All solutions for c1, c2.",
+ "text": "solve 198 = (c1*13.0184 + c2)^2, 71 = (c1*8.18377 + c2)^2 for c1, c2",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    198,
+    [
+     "power",
+     [
+      "add",
+      [
+       "multiply",
+       "c1",
+       [
+        "decimal",
+        "13.0184"
+       ]
+      ],
+      "c2"
+     ],
+     2
+    ]
+   ],
+   [
+    "eq",
+    71,
+    [
+     "power",
+     [
+      "add",
+      [
+       "multiply",
+       "c1",
+       [
+        "decimal",
+        "8.18377"
+       ]
+      ],
+      "c2"
+     ],
+     2
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "c1",
+   "c2"
+  ]
+ },
+ "symbols": {
+  "c1": {
+   "domain": "complex"
+  },
+  "c2": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       198,
+       [
+        "power",
+        [
+         "add",
+         [
+          "multiply",
+          "c1",
+          [
+           "decimal",
+           "13.0184"
+          ]
+         ],
+         "c2"
+        ],
+        2
+       ]
+      ],
+      [
+       "eq",
+       71,
+       [
+        "power",
+        [
+         "add",
+         [
+          "multiply",
+          "c1",
+          [
+           "decimal",
+           "8.18377"
+          ]
+         ],
+         "c2"
+        ],
+        2
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "c1",
+      "c2"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 198 = (c1*13.0184 + c2)^2, 71 = (c1*8.18377 + c2)^2 for c1, c2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "GitHub",
+  "url": "https://github.com/summiee/jupyter_demos/blob/5a0c6c802a29d74cfda14fb4412b9df4aaebdfcf/solve_eq_sympy.ipynb",
+  "license": "MIT",
+  "sha256": "91e8f4ca8754fab0289f59e9f3a46c9c0d3240d63ac69e087a7a057b73e994e0"
+ },
+ "converted": "by program"
+}

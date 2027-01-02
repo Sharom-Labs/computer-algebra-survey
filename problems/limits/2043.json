@@ -1,0 +1,82 @@
+{
+ "id": 2043,
+ "name": "reciprocal-from-both-sides",
+ "title": "1/x at 0 from both sides",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "no limit",
+ "difficulties": [
+  "no answer exists",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A two-sided limit; the system took one side only.",
+ "text": "limit of 1/x as x -> 0",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "divide",
+   1,
+   "x"
+  ],
+  "variable": "x",
+  "to": 0
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "divide",
+      1,
+      "x"
+     ],
+     "variable": "x",
+     "to": 0
+    }
+   ],
+   "text": [
+    "s1: limit of 1/x as x -> 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "no_limit"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The one-sided limits are -oo and oo. Mathematica 15.0 agrees."
+ },
+ "notes": "The limit asked for is the two-sided one on the real line.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/39672198",
+  "license": "CC BY-SA 3.0",
+  "sha256": "ad2dffea626e535816733739966450c50a88c13323267dea16226a05e84e3248"
+ },
+ "converted": "by hand"
+}

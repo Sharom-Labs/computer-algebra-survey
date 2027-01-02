@@ -1,0 +1,108 @@
+{
+ "id": 2167,
+ "name": "log-of-z-plus-log-of-1-over-z",
+ "title": "log(z) + log(1/z) for complex z",
+ "since": "2027.1",
+ "topic": "complex-analysis",
+ "secondary_topics": [],
+ "subtopic": "branch cuts",
+ "difficulties": [
+  "trap",
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "It is 0 except on the branch cut.",
+ "text": "simplify log(z) + log(1/z)",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "add",
+   [
+    "log",
+    "z"
+   ],
+   [
+    "log",
+    [
+     "divide",
+     1,
+     "z"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "z": {
+   "domain": "complex",
+   "sign": "nonzero"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "add",
+      [
+       "log",
+       "z"
+      ],
+      [
+       "log",
+       [
+        "divide",
+        1,
+        "z"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify log(z) + log(1/z)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "piecewise([2*pi*i, im(z) = 0 and re(z) < 0], [0, true])",
+  "special": [
+   {
+    "z": "-1"
+   },
+   {
+    "z": "-2"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "The branch is the principal one, with log(-1) = i pi.",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://github.com/Observatorio-de-Matematica/Maxima-References/blob/37a92d63e621a4cd189b67ac1161030055d0a250/mailing_list_2000-2016/2008.txt",
+  "license": null,
+  "sha256": "46bd6fc8126eaae1fc7d0785ea53dafcd33f2ebff4f8197343c6d9c5159d94fc"
+ },
+ "converted": "by hand"
+}

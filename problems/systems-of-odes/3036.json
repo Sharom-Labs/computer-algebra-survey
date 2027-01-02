@@ -1,0 +1,191 @@
+{
+ "id": 3036,
+ "name": "spiral-general",
+ "title": "x' = y, y' = -10x - 2y",
+ "since": "2027.1",
+ "topic": "systems-of-odes",
+ "secondary_topics": [],
+ "subtopic": "linear, constant coefficients",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The general solution, with two free constants.",
+ "text": "solve derivative(x(t), t, 1) = y(t), derivative(y(t), t, 1) = -10*x(t) - 2*y(t) for x, y",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "x",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "call",
+     "y",
+     "t"
+    ]
+   ],
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "y",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "subtract",
+     [
+      "multiply",
+      -10,
+      [
+       "call",
+       "x",
+       "t"
+      ]
+     ],
+     [
+      "multiply",
+      2,
+      [
+       "call",
+       "y",
+       "t"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "variable": "t",
+  "functions": [
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "x",
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "x",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "call",
+        "y",
+        "t"
+       ]
+      ],
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "y",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "subtract",
+        [
+         "multiply",
+         -10,
+         [
+          "call",
+          "x",
+          "t"
+         ]
+        ],
+        [
+         "multiply",
+         2,
+         [
+          "call",
+          "y",
+          "t"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "variable": "t",
+     "functions": [
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(x(t), t, 1) = y(t), derivative(y(t), t, 1) = -10*x(t) - 2*y(t) for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 2
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "notes": "The author's system kept a start value from an earlier call and gave a family with one constant; that is a wrong answer here.",
+ "source": {
+  "written_for": "Sage",
+  "site": "Ask SageMath",
+  "url": "https://ask.sagemath.org/question/80275/strange-constants-in-desolve_system-result-for-first-order-linear-system/",
+  "license": "CC BY-SA 3.0",
+  "sha256": "a1fd53bd6e45e82956fdab77ce9618c9a74ef0ccbaedc88d9479acb59546607c"
+ },
+ "converted": "by hand"
+}

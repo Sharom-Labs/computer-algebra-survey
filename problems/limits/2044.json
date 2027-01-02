@@ -1,0 +1,85 @@
+{
+ "id": 2044,
+ "name": "sine-at-infinity",
+ "title": "sin(x) for x -> oo",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "no limit",
+ "difficulties": [
+  "no answer exists"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The function keeps oscillating.",
+ "text": "limit of sin(x) as x -> oo",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "sin",
+   "x"
+  ],
+  "variable": "x",
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "sin",
+      "x"
+     ],
+     "variable": "x",
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of sin(x) as x -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "no_limit"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "sin takes the values 1 and -1 arbitrarily far out. Mathematica 15.0 agrees."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/33824961",
+  "license": "CC BY-SA 3.0",
+  "sha256": "7d6de944d13aede2f074c2d4b1cf0eecc42d14cd3b0cdb955d16ee2347666583"
+ },
+ "converted": "by hand"
+}

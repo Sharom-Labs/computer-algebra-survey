@@ -1,0 +1,244 @@
+{
+ "id": 104,
+ "name": "maple-simplify-b07998",
+ "title": "Simplify an expression with exp and gamma",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [
+  "simplifying"
+ ],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "An equal expression in a shorter form.",
+ "text": "simplify (x/(t/2))^(2*k/2 - 1)*exp(-(x/(t/2))/2)/(2^(2*k/2)*gamma(2*k/2))/(t/2)",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "divide",
+   [
+    "divide",
+    [
+     "multiply",
+     [
+      "power",
+      [
+       "divide",
+       "x",
+       [
+        "divide",
+        "t",
+        2
+       ]
+      ],
+      [
+       "subtract",
+       [
+        "divide",
+        [
+         "multiply",
+         2,
+         "k"
+        ],
+        2
+       ],
+       1
+      ]
+     ],
+     [
+      "exp",
+      [
+       "divide",
+       [
+        "negate",
+        [
+         "divide",
+         "x",
+         [
+          "divide",
+          "t",
+          2
+         ]
+        ]
+       ],
+       2
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     [
+      "power",
+      2,
+      [
+       "divide",
+       [
+        "multiply",
+        2,
+        "k"
+       ],
+       2
+      ]
+     ],
+     [
+      "gamma",
+      [
+       "divide",
+       [
+        "multiply",
+        2,
+        "k"
+       ],
+       2
+      ]
+     ]
+    ]
+   ],
+   [
+    "divide",
+    "t",
+    2
+   ]
+  ]
+ },
+ "symbols": {
+  "k": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "divide",
+      [
+       "divide",
+       [
+        "multiply",
+        [
+         "power",
+         [
+          "divide",
+          "x",
+          [
+           "divide",
+           "t",
+           2
+          ]
+         ],
+         [
+          "subtract",
+          [
+           "divide",
+           [
+            "multiply",
+            2,
+            "k"
+           ],
+           2
+          ],
+          1
+         ]
+        ],
+        [
+         "exp",
+         [
+          "divide",
+          [
+           "negate",
+           [
+            "divide",
+            "x",
+            [
+             "divide",
+             "t",
+             2
+            ]
+           ]
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "power",
+         2,
+         [
+          "divide",
+          [
+           "multiply",
+           2,
+           "k"
+          ],
+          2
+         ]
+        ],
+        [
+         "gamma",
+         [
+          "divide",
+          [
+           "multiply",
+           2,
+           "k"
+          ],
+          2
+         ]
+        ]
+       ]
+      ],
+      [
+       "divide",
+       "t",
+       2
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify (x/(t/2))^(2*k/2 - 1)*exp(-(x/(t/2))/2)/(2^(2*k/2)*gamma(2*k/2))/(t/2)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "GitHub",
+  "url": "https://github.com/vmchale/hakaru/blob/78922e13876e449d6812a55a11bf84c8eb0af4d6/tests/RoundTrip/t_stdChiSq_to_gamma.proof.mpl",
+  "license": "BSD-3-Clause",
+  "sha256": "4f0ec7b0c1222e90be6c4d9a8ffb77b55f09890512da0da07c9be2c4ae1f81ff"
+ },
+ "converted": "by program"
+}

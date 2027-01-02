@@ -1,0 +1,111 @@
+{
+ "id": 2067,
+ "name": "antiderivative-of-a-quartic-reciprocal",
+ "title": "Antiderivative of 1/(2 (x^4 + x^2 + 1))",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "rational functions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A real form by partial fractions; the system answered with complex numbers.",
+ "text": "integrate 1/(2*(x^4 + x^2 + 1)) by x",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "divide",
+   1,
+   [
+    "multiply",
+    2,
+    [
+     "add",
+     [
+      "power",
+      "x",
+      4
+     ],
+     [
+      "power",
+      "x",
+      2
+     ],
+     1
+    ]
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "divide",
+      1,
+      [
+       "multiply",
+       2,
+       [
+        "add",
+        [
+         "power",
+         "x",
+         4
+        ],
+        [
+         "power",
+         "x",
+         2
+        ],
+        1
+       ]
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate 1/(2*(x^4 + x^2 + 1)) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "antiderivative"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker differentiates the answer."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/305637",
+  "license": "CC BY-SA 4.0",
+  "sha256": "b7eee7e6646cc2e74bfb9a200511c004e3696a6d4d1ee018f6f8871c0dc67f70"
+ },
+ "converted": "by hand"
+}

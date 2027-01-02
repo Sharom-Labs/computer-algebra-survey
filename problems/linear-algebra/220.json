@@ -1,0 +1,367 @@
+{
+ "id": 220,
+ "name": "sage-determinant-13be27",
+ "title": "Determinant of a 7 by 7 matrix with letters",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "The determinant.",
+ "text": "determinant matrix([E, -E*x, E*c, 0, 0, 0, 0], [0, E, -E*x, E*d, 0, 0, 0], [0, 0, E, -E*x, E*e, 0, 0], [0, 0, 0, E, -E*x, E*f, 0], [0, 0, 0, 0, E, -E*x, E*g], [a, 0, 0, 0, 0, E, -E*x], [-x, b, 0, 0, 0, 0, E])",
+ "problem": {
+  "operation": "determinant",
+  "of": [
+   "matrix",
+   [
+    "list",
+    "E",
+    [
+     "multiply",
+     [
+      "negate",
+      "E"
+     ],
+     "x"
+    ],
+    [
+     "multiply",
+     "E",
+     "c"
+    ],
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "list",
+    0,
+    "E",
+    [
+     "multiply",
+     [
+      "negate",
+      "E"
+     ],
+     "x"
+    ],
+    [
+     "multiply",
+     "E",
+     "d"
+    ],
+    0,
+    0,
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    "E",
+    [
+     "multiply",
+     [
+      "negate",
+      "E"
+     ],
+     "x"
+    ],
+    [
+     "multiply",
+     "E",
+     [
+      "const",
+      "e"
+     ]
+    ],
+    0,
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    0,
+    "E",
+    [
+     "multiply",
+     [
+      "negate",
+      "E"
+     ],
+     "x"
+    ],
+    [
+     "multiply",
+     "E",
+     "f"
+    ],
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    0,
+    0,
+    "E",
+    [
+     "multiply",
+     [
+      "negate",
+      "E"
+     ],
+     "x"
+    ],
+    [
+     "multiply",
+     "E",
+     "g"
+    ]
+   ],
+   [
+    "list",
+    "a",
+    0,
+    0,
+    0,
+    0,
+    "E",
+    [
+     "multiply",
+     [
+      "negate",
+      "E"
+     ],
+     "x"
+    ]
+   ],
+   [
+    "list",
+    [
+     "negate",
+     "x"
+    ],
+    "b",
+    0,
+    0,
+    0,
+    0,
+    "E"
+   ]
+  ]
+ },
+ "symbols": {
+  "E": {
+   "domain": "complex"
+  },
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  },
+  "d": {
+   "domain": "complex"
+  },
+  "f": {
+   "domain": "complex"
+  },
+  "g": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "determinant",
+     "of": [
+      "matrix",
+      [
+       "list",
+       "E",
+       [
+        "multiply",
+        [
+         "negate",
+         "E"
+        ],
+        "x"
+       ],
+       [
+        "multiply",
+        "E",
+        "c"
+       ],
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       "list",
+       0,
+       "E",
+       [
+        "multiply",
+        [
+         "negate",
+         "E"
+        ],
+        "x"
+       ],
+       [
+        "multiply",
+        "E",
+        "d"
+       ],
+       0,
+       0,
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       "E",
+       [
+        "multiply",
+        [
+         "negate",
+         "E"
+        ],
+        "x"
+       ],
+       [
+        "multiply",
+        "E",
+        [
+         "const",
+         "e"
+        ]
+       ],
+       0,
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       0,
+       "E",
+       [
+        "multiply",
+        [
+         "negate",
+         "E"
+        ],
+        "x"
+       ],
+       [
+        "multiply",
+        "E",
+        "f"
+       ],
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       0,
+       0,
+       "E",
+       [
+        "multiply",
+        [
+         "negate",
+         "E"
+        ],
+        "x"
+       ],
+       [
+        "multiply",
+        "E",
+        "g"
+       ]
+      ],
+      [
+       "list",
+       "a",
+       0,
+       0,
+       0,
+       0,
+       "E",
+       [
+        "multiply",
+        [
+         "negate",
+         "E"
+        ],
+        "x"
+       ]
+      ],
+      [
+       "list",
+       [
+        "negate",
+        "x"
+       ],
+       "b",
+       0,
+       0,
+       0,
+       0,
+       "E"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: determinant matrix([E, -E*x, E*c, 0, 0, 0, 0], [0, E, -E*x, E*d, 0, 0, 0], [0, 0, E, -E*x, E*e, 0, 0], [0, 0, 0, E, -E*x, E*f, 0], [0, 0, 0, 0, E, -E*x, E*g], [a, 0, 0, 0, 0, E, -E*x], [-x, b, 0, 0, 0, 0, E])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "GitHub",
+  "url": "https://github.com/drdeford/Tree_Eigenvalues/blob/a15eca64aef40262ecf8902d1e4eb76d0b5d1eb3/Tree_Software/truncated_trees.sage",
+  "license": "MIT",
+  "sha256": "da5f2e47d97d8c9a56714d061f13bf715e212069d06675a44fa88bf9786ae075"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,79 @@
+{
+ "id": 2012,
+ "name": "derivative-of-lambert-w",
+ "title": "Derivative of the Lambert W function",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "derivatives",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "An explicit derivative that can be evaluated numerically.",
+ "text": "differentiate lambert_w(0, x) by x",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "lambert_w",
+   0,
+   "x"
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "lambert_w",
+      0,
+      "x"
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: differentiate lambert_w(0, x) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "lambert_w(0, x)/(x*(1 + lambert_w(0, x)))"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/79710760",
+  "license": "CC BY-SA 4.0",
+  "sha256": "ff6aacf7ab55b60d11b609d2db8f7d8d1d7a03281b3da9ab9759014ac5af96d9"
+ },
+ "converted": "by hand"
+}

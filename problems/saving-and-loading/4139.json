@@ -1,0 +1,249 @@
+{
+ "id": 4139,
+ "name": "save-an-expression-with-sines",
+ "title": "Save an expression with sines",
+ "since": "2027.1",
+ "topic": "saving-and-loading",
+ "secondary_topics": [],
+ "subtopic": "same value again",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Save an expression with several letters and sines, and use it in another program.",
+ "text": "save h*sin(3*t)/24 - h*sin(3*t)*k/24 + h*sin(t)/24 - h*k*sin(t)/24, and open it in a new session",
+ "problem": {
+  "operation": "save",
+  "of": [
+   "subtract",
+   [
+    "add",
+    [
+     "subtract",
+     [
+      "divide",
+      [
+       "multiply",
+       "h",
+       [
+        "sin",
+        [
+         "multiply",
+         3,
+         "t"
+        ]
+       ]
+      ],
+      24
+     ],
+     [
+      "divide",
+      [
+       "multiply",
+       "h",
+       [
+        "sin",
+        [
+         "multiply",
+         3,
+         "t"
+        ]
+       ],
+       "k"
+      ],
+      24
+     ]
+    ],
+    [
+     "divide",
+     [
+      "multiply",
+      "h",
+      [
+       "sin",
+       "t"
+      ]
+     ],
+     24
+    ]
+   ],
+   [
+    "divide",
+    [
+     "multiply",
+     "h",
+     "k",
+     [
+      "sin",
+      "t"
+     ]
+    ],
+    24
+   ]
+  ],
+  "then": [
+   {
+    "operation": "substitute",
+    "of": [
+     "ref",
+     "saved"
+    ],
+    "replace": [
+     [
+      "k",
+      0
+     ],
+     [
+      "h",
+      24
+     ]
+    ]
+   }
+  ]
+ },
+ "symbols": {
+  "h": {
+   "domain": "real"
+  },
+  "k": {
+   "domain": "real"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "save",
+     "of": [
+      "subtract",
+      [
+       "add",
+       [
+        "subtract",
+        [
+         "divide",
+         [
+          "multiply",
+          "h",
+          [
+           "sin",
+           [
+            "multiply",
+            3,
+            "t"
+           ]
+          ]
+         ],
+         24
+        ],
+        [
+         "divide",
+         [
+          "multiply",
+          "h",
+          [
+           "sin",
+           [
+            "multiply",
+            3,
+            "t"
+           ]
+          ],
+          "k"
+         ],
+         24
+        ]
+       ],
+       [
+        "divide",
+        [
+         "multiply",
+         "h",
+         [
+          "sin",
+          "t"
+         ]
+        ],
+        24
+       ]
+      ],
+      [
+       "divide",
+       [
+        "multiply",
+        "h",
+        "k",
+        [
+         "sin",
+         "t"
+        ]
+       ],
+       24
+      ]
+     ],
+     "then": [
+      {
+       "operation": "substitute",
+       "of": [
+        "ref",
+        "saved"
+       ],
+       "replace": [
+        [
+         "k",
+         0
+        ],
+        [
+         "h",
+         24
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "text": [
+    "s1: save h*sin(3*t)/24 - h*sin(3*t)*k/24 + h*sin(t)/24 - h*k*sin(t)/24, and open it in a new session"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "saved",
+  "then": [
+   {
+    "method": "equals",
+    "value": "sin(3*t) + sin(t)"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Put in by hand."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": "MATLAB Symbolic Math Toolbox",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/3262901",
+  "license": "CC BY-SA 2.5",
+  "sha256": "1617cfaa9d231170558c44d3e3e0677e633f74b470e891917c5ccd3b66e52a2b"
+ },
+ "converted": "by hand"
+}

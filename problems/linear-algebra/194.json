@@ -1,0 +1,208 @@
+{
+ "id": 194,
+ "name": "sage-inverse-7fa919",
+ "title": "Inverse of a 4 by 4 matrix with letters",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The inverse matrix.",
+ "text": "inverse matrix([0, 0, 0, e^-h + e^h], [1, 0, 1, 0], [-e^h, 0, e^-h, 0], [0, 1, 0, 0])",
+ "problem": {
+  "operation": "inverse",
+  "of": [
+   "matrix",
+   [
+    "list",
+    0,
+    0,
+    0,
+    [
+     "add",
+     [
+      "power",
+      [
+       "const",
+       "e"
+      ],
+      [
+       "negate",
+       "h"
+      ]
+     ],
+     [
+      "power",
+      [
+       "const",
+       "e"
+      ],
+      "h"
+     ]
+    ]
+   ],
+   [
+    "list",
+    1,
+    0,
+    1,
+    0
+   ],
+   [
+    "list",
+    [
+     "negate",
+     [
+      "power",
+      [
+       "const",
+       "e"
+      ],
+      "h"
+     ]
+    ],
+    0,
+    [
+     "power",
+     [
+      "const",
+      "e"
+     ],
+     [
+      "negate",
+      "h"
+     ]
+    ],
+    0
+   ],
+   [
+    "list",
+    0,
+    1,
+    0,
+    0
+   ]
+  ]
+ },
+ "symbols": {
+  "h": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "inverse",
+     "of": [
+      "matrix",
+      [
+       "list",
+       0,
+       0,
+       0,
+       [
+        "add",
+        [
+         "power",
+         [
+          "const",
+          "e"
+         ],
+         [
+          "negate",
+          "h"
+         ]
+        ],
+        [
+         "power",
+         [
+          "const",
+          "e"
+         ],
+         "h"
+        ]
+       ]
+      ],
+      [
+       "list",
+       1,
+       0,
+       1,
+       0
+      ],
+      [
+       "list",
+       [
+        "negate",
+        [
+         "power",
+         [
+          "const",
+          "e"
+         ],
+         "h"
+        ]
+       ],
+       0,
+       [
+        "power",
+        [
+         "const",
+         "e"
+        ],
+        [
+         "negate",
+         "h"
+        ]
+       ],
+       0
+      ],
+      [
+       "list",
+       0,
+       1,
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: inverse matrix([0, 0, 0, e^-h + e^h], [1, 0, 1, 0], [-e^h, 0, e^-h, 0], [0, 1, 0, 0])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "inverse"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker multiplies the matrix with the answer."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4742928",
+  "license": "CC BY-SA 4.0",
+  "sha256": "5e608f8a761b330bd712d71910d9f827a04faba474f8806f89169de8ca188b02"
+ },
+ "converted": "by program"
+}

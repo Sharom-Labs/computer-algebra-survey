@@ -1,0 +1,255 @@
+{
+ "id": 3034,
+ "name": "radioactive-decay-chain",
+ "title": "Decay chain of two nuclei",
+ "since": "2027.1",
+ "topic": "systems-of-odes",
+ "secondary_topics": [],
+ "subtopic": "linear, constant coefficients",
+ "difficulties": [],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Both amounts, when only the first kind is there at the start.",
+ "text": "solve derivative(M(t), t, 1) = -k*M(t), derivative(N(t), t, 1) = -q*N(t) + k*M(t) for M, N, M(0) = M0, N(0) = 0",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "M",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "multiply",
+     [
+      "negate",
+      "k"
+     ],
+     [
+      "call",
+      "M",
+      "t"
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "N",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "add",
+     [
+      "multiply",
+      [
+       "negate",
+       "q"
+      ],
+      [
+       "call",
+       "N",
+       "t"
+      ]
+     ],
+     [
+      "multiply",
+      "k",
+      [
+       "call",
+       "M",
+       "t"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "variable": "t",
+  "initial": [
+   [
+    "M",
+    0,
+    0,
+    "M0"
+   ],
+   [
+    "N",
+    0,
+    0,
+    0
+   ]
+  ],
+  "functions": [
+   "M",
+   "N"
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  },
+  "k": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "q": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "M0": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [
+  "M",
+  "N"
+ ],
+ "assume": [
+  [
+   "ne",
+   "k",
+   "q"
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "M",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "multiply",
+        [
+         "negate",
+         "k"
+        ],
+        [
+         "call",
+         "M",
+         "t"
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "N",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "negate",
+          "q"
+         ],
+         [
+          "call",
+          "N",
+          "t"
+         ]
+        ],
+        [
+         "multiply",
+         "k",
+         [
+          "call",
+          "M",
+          "t"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "variable": "t",
+     "initial": [
+      [
+       "M",
+       0,
+       0,
+       "M0"
+      ],
+      [
+       "N",
+       0,
+       0,
+       0
+      ]
+     ],
+     "functions": [
+      "M",
+      "N"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(M(t), t, 1) = -k*M(t), derivative(N(t), t, 1) = -q*N(t) + k*M(t) for M, N, M(0) = M0, N(0) = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 0
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "notes": "The author thinks that one system has k and q swapped, but both forms in the question are equal.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/66067597",
+  "license": "CC BY-SA 4.0",
+  "sha256": "b8a96b746725ca0645ef730748591462976194766de188d16659192b71e1b0e9"
+ },
+ "converted": "by hand"
+}

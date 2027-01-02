@@ -1,0 +1,108 @@
+{
+ "id": 2124,
+ "name": "integral-of-bessel-functions-of-odd-order",
+ "title": "Integral of J_(2m+1) from 0 to oo",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [],
+ "subtopic": "Bessel functions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The same value for every order.",
+ "text": "integrate bessel_j(2*m + 1, x) by x from 0 to oo",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "bessel_j",
+   [
+    "add",
+    [
+     "multiply",
+     2,
+     "m"
+    ],
+    1
+   ],
+   "x"
+  ],
+  "variable": "x",
+  "from": 0,
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "m": {
+   "domain": "natural"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "bessel_j",
+      [
+       "add",
+       [
+        "multiply",
+        2,
+        "m"
+       ],
+       1
+      ],
+      "x"
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate bessel_j(2*m + 1, x) by x from 0 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/97154",
+  "license": "CC BY-SA 3.0",
+  "sha256": "2bdf2932dc2a0dda456c30860260fbe83cfbff01fd706187689862d6663c800c"
+ },
+ "converted": "by hand"
+}

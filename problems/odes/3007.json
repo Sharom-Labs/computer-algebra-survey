@@ -1,0 +1,213 @@
+{
+ "id": 3007,
+ "name": "homogeneous-equation-with-a-root",
+ "title": "x' = (x^2 + t sqrt(t^2 + x^2))/(tx)",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "nonlinear, first order",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The general solution for t, x > 0; the author's t log t + ct is wrong.",
+ "text": "solve derivative(x(t), t, 1) = (x(t)^2 + t*sqrt(t^2 + x(t)^2))/(t*x(t)) for x",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "x",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "divide",
+     [
+      "add",
+      [
+       "power",
+       [
+        "call",
+        "x",
+        "t"
+       ],
+       2
+      ],
+      [
+       "multiply",
+       "t",
+       [
+        "sqrt",
+        [
+         "add",
+         [
+          "power",
+          "t",
+          2
+         ],
+         [
+          "power",
+          [
+           "call",
+           "x",
+           "t"
+          ],
+          2
+         ]
+        ]
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      "t",
+      [
+       "call",
+       "x",
+       "t"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "variable": "t",
+  "functions": [
+   "x"
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [
+  "x"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "x",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "divide",
+        [
+         "add",
+         [
+          "power",
+          [
+           "call",
+           "x",
+           "t"
+          ],
+          2
+         ],
+         [
+          "multiply",
+          "t",
+          [
+           "sqrt",
+           [
+            "add",
+            [
+             "power",
+             "t",
+             2
+            ],
+            [
+             "power",
+             [
+              "call",
+              "x",
+              "t"
+             ],
+             2
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         "t",
+         [
+          "call",
+          "x",
+          "t"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "variable": "t",
+     "functions": [
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(x(t), t, 1) = (x(t)^2 + t*sqrt(t^2 + x(t)^2))/(t*x(t)) for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 1,
+  "range": {
+   "t": [
+    2,
+    5
+   ]
+  }
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "notes": "With x = t v, v v'/sqrt(1 + v^2) = 1/t, so sqrt(1 + v^2) = log t + C, for values of C where this is larger than 1.",
+ "source": {
+  "written_for": null,
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/3346541",
+  "license": "CC BY-SA 4.0",
+  "sha256": "712f0333c6b57c88999a7c971d98bd61d280f710ae42c2b91fb3d5cdffabddb5"
+ },
+ "converted": "by hand"
+}

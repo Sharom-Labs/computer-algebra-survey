@@ -1,0 +1,156 @@
+{
+ "id": 3125,
+ "name": "mean-curvature-of-a-sphere",
+ "title": "Mean curvature of a sphere",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "curvature of surfaces",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "-1/r for the outward normal.",
+ "text": "mean curvature of [r*sin(theta)*cos(phi), r*sin(theta)*sin(phi), r*cos(theta)]",
+ "problem": {
+  "operation": "mean_curvature",
+  "surface": [
+   "list",
+   [
+    "multiply",
+    "r",
+    [
+     "sin",
+     "theta"
+    ],
+    [
+     "cos",
+     "phi"
+    ]
+   ],
+   [
+    "multiply",
+    "r",
+    [
+     "sin",
+     "theta"
+    ],
+    [
+     "sin",
+     "phi"
+    ]
+   ],
+   [
+    "multiply",
+    "r",
+    [
+     "cos",
+     "theta"
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "theta",
+   "phi"
+  ]
+ },
+ "symbols": {
+  "r": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "theta": {
+   "domain": "real"
+  },
+  "phi": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1",
+  "mean curvature": "half the sum of the principal curvatures, for the normal of the given parameters"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "mean_curvature",
+     "surface": [
+      "list",
+      [
+       "multiply",
+       "r",
+       [
+        "sin",
+        "theta"
+       ],
+       [
+        "cos",
+        "phi"
+       ]
+      ],
+      [
+       "multiply",
+       "r",
+       [
+        "sin",
+        "theta"
+       ],
+       [
+        "sin",
+        "phi"
+       ]
+      ],
+      [
+       "multiply",
+       "r",
+       [
+        "cos",
+        "theta"
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "theta",
+      "phi"
+     ]
+    }
+   ],
+   "text": [
+    "s1: mean curvature of [r*sin(theta)*cos(phi), r*sin(theta)*sin(phi), r*cos(theta)]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "-1/r"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "notes": "The question uses the sum of the principal curvatures, -2/r.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4575489",
+  "license": "CC BY-SA 4.0",
+  "sha256": "ab4388962fb6941f3e1c294fef2a20807519f9221abb1fc270b1086fb594ae11"
+ },
+ "converted": "by hand"
+}

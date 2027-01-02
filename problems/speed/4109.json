@@ -1,0 +1,93 @@
+{
+ "id": 4109,
+ "name": "speed-expand-a-small-power",
+ "title": "Everyday: expand a small power",
+ "since": "2027.1",
+ "topic": "speed",
+ "secondary_topics": [],
+ "subtopic": "everyday",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "(x + y)^5 multiplied out.",
+ "text": "Expand a small power",
+ "problem": {
+  "operation": "expand",
+  "of": [
+   "power",
+   [
+    "add",
+    "x",
+    "y"
+   ],
+   5
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "expand",
+     "of": [
+      "power",
+      [
+       "add",
+       "x",
+       "y"
+      ],
+      5
+     ]
+    }
+   ],
+   "text": [
+    "s1: Expand a small power"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "x^5 + 5*x^4*y + 10*x^3*y^2 + 10*x^2*y^3 + 5*x*y^4 + y^5",
+  "timing": {
+   "class": "everyday",
+   "runs": 30,
+   "repeat_within_a_run": 1000,
+   "processor_seconds": 60,
+   "megabytes": 3500
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Pascal's triangle."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": null,
+  "site": "algebra",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

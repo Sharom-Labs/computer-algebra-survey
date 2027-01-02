@@ -9,7 +9,8 @@
 
 - `system.json`: name, exact version, link, and how it is installed;
 - `adapter.py`: reads a job as JSON from standard input, and writes one line of JSON. In Python, `systems/shared/worker.py` does
-  that part, and the adapter only translates expressions and operations. An operation that the system doesn't have raises `NotImplementedError`.
+  that part, and the adapter only translates expressions and operations. A call that is missing in the adapter raises
+  `NotImplementedError`, which is a gap of the survey. Only if the documentation confirms that the system has no such ability, raise `NotOffered` with the place where you read it.
 
 **More operations or functions**: one file per area of mathematics in each of these folders, with the same name, so that several
 people can add areas at the same time:

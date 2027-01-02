@@ -1,0 +1,115 @@
+{
+ "id": 3120,
+ "name": "frenet-frame-of-a-helix",
+ "title": "Frenet frame of a helix",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "curvature of curves",
+ "difficulties": [],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Tangent, normal, and binormal, each of length 1.",
+ "text": "tangent, normal, and binormal of [2*cos(t), 2*sin(t), t/2] at t",
+ "problem": {
+  "operation": "frenet_frame",
+  "curve": [
+   "list",
+   [
+    "multiply",
+    2,
+    [
+     "cos",
+     "t"
+    ]
+   ],
+   [
+    "multiply",
+    2,
+    [
+     "sin",
+     "t"
+    ]
+   ],
+   [
+    "divide",
+    "t",
+    2
+   ]
+  ],
+  "variable": "t"
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "frenet_frame",
+     "curve": [
+      "list",
+      [
+       "multiply",
+       2,
+       [
+        "cos",
+        "t"
+       ]
+      ],
+      [
+       "multiply",
+       2,
+       [
+        "sin",
+        "t"
+       ]
+      ],
+      [
+       "divide",
+       "t",
+       2
+      ]
+     ],
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: tangent, normal, and binormal of [2*cos(t), 2*sin(t), t/2] at t"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "array",
+  "value": "[[-4*sin(t)/sqrt(17), 4*cos(t)/sqrt(17), 1/sqrt(17)], [-cos(t), -sin(t), 0], [sin(t)/sqrt(17), -cos(t)/sqrt(17), 4/sqrt(17)]]"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4346996",
+  "license": "CC BY-SA 4.0",
+  "sha256": "3f7c695988fa6af24e7e8d5841431137525ff81dbd70394b0b87622a0d4194a9"
+ },
+ "converted": "by hand"
+}

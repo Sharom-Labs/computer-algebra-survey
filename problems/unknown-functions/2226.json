@@ -1,0 +1,304 @@
+{
+ "id": 2226,
+ "name": "pendulum-on-a-sliding-cart",
+ "title": "Equations of motion of a pendulum on a sliding cart",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "equations of motion",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "physicist",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The pair of equations that the author solves numerically, with letters.",
+ "text": "Euler-Lagrange equations of the integral of (M + m)*derivative(x(t), t, 1)^2/2 + m*l*derivative(x(t), t, 1)*derivative(q(t), t, 1)*cos(q(t)) + m*l^2*derivative(q(t), t, 1)^2/2 + m*g*l*cos(q(t)) by t",
+ "problem": {
+  "operation": "euler_lagrange",
+  "of": [
+   "add",
+   [
+    "divide",
+    [
+     "multiply",
+     [
+      "add",
+      "M",
+      "m"
+     ],
+     [
+      "power",
+      [
+       "derivative",
+       [
+        "call",
+        "x",
+        "t"
+       ],
+       "t",
+       1
+      ],
+      2
+     ]
+    ],
+    2
+   ],
+   [
+    "multiply",
+    "m",
+    "l",
+    [
+     "derivative",
+     [
+      "call",
+      "x",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "derivative",
+     [
+      "call",
+      "q",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "cos",
+     [
+      "call",
+      "q",
+      "t"
+     ]
+    ]
+   ],
+   [
+    "divide",
+    [
+     "multiply",
+     "m",
+     [
+      "power",
+      "l",
+      2
+     ],
+     [
+      "power",
+      [
+       "derivative",
+       [
+        "call",
+        "q",
+        "t"
+       ],
+       "t",
+       1
+      ],
+      2
+     ]
+    ],
+    2
+   ],
+   [
+    "multiply",
+    "m",
+    "g",
+    "l",
+    [
+     "cos",
+     [
+      "call",
+      "q",
+      "t"
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "x",
+   "q"
+  ],
+  "variable": "t"
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  },
+  "M": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "m": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "l": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "g": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [
+  "x",
+  "q"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "euler_lagrange",
+     "of": [
+      "add",
+      [
+       "divide",
+       [
+        "multiply",
+        [
+         "add",
+         "M",
+         "m"
+        ],
+        [
+         "power",
+         [
+          "derivative",
+          [
+           "call",
+           "x",
+           "t"
+          ],
+          "t",
+          1
+         ],
+         2
+        ]
+       ],
+       2
+      ],
+      [
+       "multiply",
+       "m",
+       "l",
+       [
+        "derivative",
+        [
+         "call",
+         "x",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "derivative",
+        [
+         "call",
+         "q",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "cos",
+        [
+         "call",
+         "q",
+         "t"
+        ]
+       ]
+      ],
+      [
+       "divide",
+       [
+        "multiply",
+        "m",
+        [
+         "power",
+         "l",
+         2
+        ],
+        [
+         "power",
+         [
+          "derivative",
+          [
+           "call",
+           "q",
+           "t"
+          ],
+          "t",
+          1
+         ],
+         2
+        ]
+       ],
+       2
+      ],
+      [
+       "multiply",
+       "m",
+       "g",
+       "l",
+       [
+        "cos",
+        [
+         "call",
+         "q",
+         "t"
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "x",
+      "q"
+     ],
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: Euler-Lagrange equations of the integral of (M + m)*derivative(x(t), t, 1)^2/2 + m*l*derivative(x(t), t, 1)*derivative(q(t), t, 1)*cos(q(t)) + m*l^2*derivative(q(t), t, 1)^2/2 + m*g*l*cos(q(t)) by t"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "same_equations",
+  "value": "[(M + m)*partial(x, [2], t) + m*l*(partial(q, [2], t)*cos(q(t)) - partial(q, [1], t)^2*sin(q(t))) = 0, l*partial(q, [2], t) + partial(x, [2], t)*cos(q(t)) + g*sin(q(t)) = 0]",
+  "order": 2
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/215501",
+  "license": "CC BY-SA 4.0",
+  "sha256": "0fb1b17c3620cd6f8e380bc804d20d03e9179c538c4a443ef0e3e629ee38ac33"
+ },
+ "converted": "by hand"
+}

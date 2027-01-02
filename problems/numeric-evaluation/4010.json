@@ -1,0 +1,148 @@
+{
+ "id": 4010,
+ "name": "percent-error-of-pi-times-ten-million",
+ "title": "Two digits of a small difference",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "one number",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "By how many percent pi times 10^7 seconds differs from a year, to two digits: 0.45. The author got 0.52.",
+ "text": "100*(365.24219*86400 - pi*10^7)/(365.24219*86400) to 2, 5 digits",
+ "problem": {
+  "operation": "evaluate",
+  "of": [
+   "divide",
+   [
+    "multiply",
+    100,
+    [
+     "subtract",
+     [
+      "multiply",
+      [
+       "decimal",
+       "365.24219"
+      ],
+      86400
+     ],
+     [
+      "multiply",
+      [
+       "const",
+       "pi"
+      ],
+      [
+       "power",
+       10,
+       7
+      ]
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "decimal",
+     "365.24219"
+    ],
+    86400
+   ]
+  ],
+  "digits": [
+   2,
+   5
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "evaluate",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       100,
+       [
+        "subtract",
+        [
+         "multiply",
+         [
+          "decimal",
+          "365.24219"
+         ],
+         86400
+        ],
+        [
+         "multiply",
+         [
+          "const",
+          "pi"
+         ],
+         [
+          "power",
+          10,
+          7
+         ]
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "decimal",
+        "365.24219"
+       ],
+       86400
+      ]
+     ],
+     "digits": [
+      2,
+      5
+     ]
+    }
+   ],
+   "text": [
+    "s1: 100*(365.24219*86400 - pi*10^7)/(365.24219*86400) to 2, 5 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": "100*(1 - pi*10^7/31556925.216)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The year of the author's program is 365.24219 days, that is 31556925.216 s."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/77030027",
+  "license": "CC BY-SA 4.0",
+  "sha256": "1a563084555fca4f58e77c2c53223c7f6f28aed2903837759097b3c45c5f7396"
+ },
+ "converted": "by hand"
+}

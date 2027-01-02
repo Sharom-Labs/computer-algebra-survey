@@ -1,0 +1,122 @@
+{
+ "id": 157,
+ "name": "reduce-solve-007263",
+ "title": "Solve a^7 - 13*a + 5 = 0",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "All solutions for a.",
+ "text": "solve a^7 - 13*a + 5 = 0 for a",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "power",
+       "a",
+       7
+      ],
+      [
+       "multiply",
+       13,
+       "a"
+      ]
+     ],
+     5
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "a"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "power",
+          "a",
+          7
+         ],
+         [
+          "multiply",
+          13,
+          "a"
+         ]
+        ],
+        5
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "a"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve a^7 - 13*a + 5 = 0 for a"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE test files",
+  "url": "https://github.com/reduce-algebra/reduce-algebra/blob/c15fb7cacb44248067de01d6239beac32b4a06ab/packages/misc/rlfi.tst",
+  "license": "BSD-2-Clause",
+  "sha256": "8f575b044ed78ed4ea390ef249c1f47a895c4cd96d4cfb95ef314719ecabfe11"
+ },
+ "converted": "by program"
+}

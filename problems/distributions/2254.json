@@ -1,0 +1,137 @@
+{
+ "id": 2254,
+ "name": "two-uniform-numbers-far-apart",
+ "title": "P(|X - Y| > 1/2) for two uniform numbers",
+ "since": "2027.1",
+ "topic": "distributions",
+ "secondary_topics": [],
+ "subtopic": "probabilities with two variables",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A probability where the program stopped with an error.",
+ "text": "probability of abs(X - Y) > 1/2 for X ~ uniform(0, 1), Y ~ uniform(0, 1)",
+ "problem": {
+  "operation": "probability",
+  "of": [
+   "gt",
+   [
+    "abs",
+    [
+     "subtract",
+     "X",
+     "Y"
+    ]
+   ],
+   [
+    "divide",
+    1,
+    2
+   ]
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "uniform",
+     0,
+     1
+    ]
+   ],
+   [
+    "Y",
+    [
+     "uniform",
+     0,
+     1
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "real"
+  },
+  "Y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "probability",
+     "of": [
+      "gt",
+      [
+       "abs",
+       [
+        "subtract",
+        "X",
+        "Y"
+       ]
+      ],
+      [
+       "divide",
+       1,
+       2
+      ]
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "uniform",
+        0,
+        1
+       ]
+      ],
+      [
+       "Y",
+       [
+        "uniform",
+        0,
+        1
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: probability of abs(X - Y) > 1/2 for X ~ uniform(0, 1), Y ~ uniform(0, 1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1/4"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/63732219",
+  "license": "CC BY-SA 4.0",
+  "sha256": "fb1fe9d9d2705527104502ec2ee65aa0f449bececbbaf21ea70e9eee00d4dacf"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,184 @@
+{
+ "id": 2117,
+ "name": "inverse-laplace-transform-with-two-delays",
+ "title": "Inverse of (15 exp(-3s) + 15 exp(-2s) - 15)/(2s^2 + 4s + 34)",
+ "since": "2027.1",
+ "topic": "transforms",
+ "secondary_topics": [],
+ "subtopic": "inverse Laplace transforms",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "Exponentials in s become delays.",
+ "text": "inverse Laplace transform of (15*exp(-3*s) + 15*exp(-2*s) - 15)/(2*s^2 + 4*s + 34) from s to t",
+ "problem": {
+  "operation": "inverse_laplace_transform",
+  "of": [
+   "divide",
+   [
+    "subtract",
+    [
+     "add",
+     [
+      "multiply",
+      15,
+      [
+       "exp",
+       [
+        "multiply",
+        -3,
+        "s"
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      15,
+      [
+       "exp",
+       [
+        "multiply",
+        -2,
+        "s"
+       ]
+      ]
+     ]
+    ],
+    15
+   ],
+   [
+    "add",
+    [
+     "multiply",
+     2,
+     [
+      "power",
+      "s",
+      2
+     ]
+    ],
+    [
+     "multiply",
+     4,
+     "s"
+    ],
+    34
+   ]
+  ],
+  "variable": "s",
+  "result": "t"
+ },
+ "symbols": {
+  "s": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "inverse_laplace_transform",
+     "of": [
+      "divide",
+      [
+       "subtract",
+       [
+        "add",
+        [
+         "multiply",
+         15,
+         [
+          "exp",
+          [
+           "multiply",
+           -3,
+           "s"
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         15,
+         [
+          "exp",
+          [
+           "multiply",
+           -2,
+           "s"
+          ]
+         ]
+        ]
+       ],
+       15
+      ],
+      [
+       "add",
+       [
+        "multiply",
+        2,
+        [
+         "power",
+         "s",
+         2
+        ]
+       ],
+       [
+        "multiply",
+        4,
+        "s"
+       ],
+       34
+      ]
+     ],
+     "variable": "s",
+     "result": "t"
+    }
+   ],
+   "text": [
+    "s1: inverse Laplace transform of (15*exp(-3*s) + 15*exp(-2*s) - 15)/(2*s^2 + 4*s + 34) from s to t"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "15/8*(heaviside(t - 3)*exp(3 - t)*sin(4*t - 12) + heaviside(t - 2)*exp(2 - t)*sin(4*t - 8) - exp(-t)*sin(4*t))",
+  "range": {
+   "t": [
+    0.2,
+    7
+   ]
+  }
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://github.com/Observatorio-de-Matematica/Maxima-References/blob/37a92d63e621a4cd189b67ac1161030055d0a250/mailing_list_2000-2016/2010.txt",
+  "license": null,
+  "sha256": "793c7fbd6b59b4ef8eff0503c1418cb369a81820cf9ae01f7495c91ba4f91731"
+ },
+ "converted": "by hand"
+}

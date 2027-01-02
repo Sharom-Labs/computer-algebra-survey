@@ -1,0 +1,138 @@
+{
+ "id": 261,
+ "name": "sage-simplify-d7ae58",
+ "title": "Simplify -Tq^2 + Wq^2 + Xq^2 + Yq^2 + Zq^2",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "An equal expression in a shorter form.",
+ "text": "simplify -Tq^2 + Wq^2 + Xq^2 + Yq^2 + Zq^2",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "add",
+   [
+    "negate",
+    [
+     "power",
+     "Tq",
+     2
+    ]
+   ],
+   [
+    "power",
+    "Wq",
+    2
+   ],
+   [
+    "power",
+    "Xq",
+    2
+   ],
+   [
+    "power",
+    "Yq",
+    2
+   ],
+   [
+    "power",
+    "Zq",
+    2
+   ]
+  ]
+ },
+ "symbols": {
+  "Tq": {
+   "domain": "complex"
+  },
+  "Wq": {
+   "domain": "complex"
+  },
+  "Xq": {
+   "domain": "complex"
+  },
+  "Yq": {
+   "domain": "complex"
+  },
+  "Zq": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "add",
+      [
+       "negate",
+       [
+        "power",
+        "Tq",
+        2
+       ]
+      ],
+      [
+       "power",
+       "Wq",
+       2
+      ],
+      [
+       "power",
+       "Xq",
+       2
+      ],
+      [
+       "power",
+       "Yq",
+       2
+      ],
+      [
+       "power",
+       "Zq",
+       2
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify -Tq^2 + Wq^2 + Xq^2 + Yq^2 + Zq^2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "GitHub",
+  "url": "https://github.com/sagemathinc/cocalc-example-files/blob/3420f3feabb9d2fb1c9dd40ded331344dab9348d/sage/SageManifolds/SM_de_Sitter.sagews",
+  "license": "Apache-2.0",
+  "sha256": "53e64a6a25121e4efc0045799688a67c68a26a6f247a32714ffc1e4ca303e259"
+ },
+ "converted": "by program"
+}

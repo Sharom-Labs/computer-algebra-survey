@@ -1,0 +1,198 @@
+{
+ "id": 2030,
+ "name": "integral-of-exponential-against-its-approximation",
+ "title": "Integral of exp(-x) (1 - x/n)^n for n -> oo",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limits of integrals",
+ "difficulties": [
+  "clumsy"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The limit of the integrals.",
+ "text": "limit of integral(exp(-x)*(1 - x/n)^n, x, 0, n) as n -> oo",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "integral",
+   [
+    "multiply",
+    [
+     "exp",
+     [
+      "negate",
+      "x"
+     ]
+    ],
+    [
+     "power",
+     [
+      "subtract",
+      1,
+      [
+       "divide",
+       "x",
+       "n"
+      ]
+     ],
+     "n"
+    ]
+   ],
+   "x",
+   0,
+   "n"
+  ],
+  "variable": "n",
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "n": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "author",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "integral",
+      [
+       "multiply",
+       [
+        "exp",
+        [
+         "negate",
+         "x"
+        ]
+       ],
+       [
+        "power",
+        [
+         "subtract",
+         1,
+         [
+          "divide",
+          "x",
+          "n"
+         ]
+        ],
+        "n"
+       ]
+      ],
+      "x",
+      0,
+      "n"
+     ],
+     "variable": "n",
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of integral(exp(-x)*(1 - x/n)^n, x, 0, n) as n -> oo"
+   ]
+  },
+  {
+   "name": "better",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "multiply",
+      [
+       "exp",
+       [
+        "negate",
+        "x"
+       ]
+      ],
+      [
+       "power",
+       [
+        "subtract",
+        1,
+        [
+         "divide",
+         "x",
+         "n"
+        ]
+       ],
+       "n"
+      ]
+     ],
+     "variable": "n",
+     "to": [
+      "const",
+      "oo"
+     ]
+    },
+    {
+     "name": "s2",
+     "operation": "integrate",
+     "of": [
+      "ref",
+      "s1"
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of exp(-x)*(1 - x/n)^n as n -> oo",
+    "s2: integrate @s1 by x from 0 to oo"
+   ]
+  }
+ ],
+ "approach": {
+  "author": "Integrates to an incomplete gamma function with negative arguments first and then takes the limit.",
+  "better": "Take the limit of the integrand, which increases to exp(-2x), and integrate that."
+ },
+ "check": {
+  "method": "equals",
+  "value": "1/2"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The integrands increase to exp(-2x) as n grows, so the limit is the integral of exp(-2x)."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/200861",
+  "license": "CC BY-SA 4.0",
+  "sha256": "28ec0524e2bf5b0eac4227d4630984354a824ff04e28f42e89625dd9e01210f2"
+ },
+ "converted": "by hand"
+}

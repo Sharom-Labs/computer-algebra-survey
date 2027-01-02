@@ -1,0 +1,94 @@
+{
+ "id": 2029,
+ "name": "whole-part-of-sine-quotient",
+ "title": "floor(sin(x)/x) at 0",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "jumps",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The limit of a whole part, which is not the whole part of the limit.",
+ "text": "limit of floor(sin(x)/x) as x -> 0",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "floor",
+   [
+    "divide",
+    [
+     "sin",
+     "x"
+    ],
+    "x"
+   ]
+  ],
+  "variable": "x",
+  "to": 0
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "floor",
+      [
+       "divide",
+       [
+        "sin",
+        "x"
+       ],
+       "x"
+      ]
+     ],
+     "variable": "x",
+     "to": 0
+    }
+   ],
+   "text": [
+    "s1: limit of floor(sin(x)/x) as x -> 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "0"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "sin(x)/x is below 1 and above 0 near 0, so its whole part is 0 there."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/5630",
+  "license": "CC BY-SA 3.0",
+  "sha256": "43e08c989e6ed7560a238cb756ada214ac1667eccfc3c85aff6c7cb2a8fb8d10"
+ },
+ "converted": "by hand"
+}

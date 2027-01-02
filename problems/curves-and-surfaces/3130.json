@@ -1,0 +1,192 @@
+{
+ "id": 3130,
+ "name": "perimeter-of-an-ellipse",
+ "title": "Perimeter of an ellipse",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "length",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The length of (a cos t, b sin t) for one turn; a complete elliptic integral.",
+ "text": "length of [a*cos(t), b*sin(t)], t from 0 to 2*pi",
+ "problem": {
+  "operation": "arc_length",
+  "curve": [
+   "list",
+   [
+    "multiply",
+    "a",
+    [
+     "cos",
+     "t"
+    ]
+   ],
+   [
+    "multiply",
+    "b",
+    [
+     "sin",
+     "t"
+    ]
+   ]
+  ],
+  "variable": "t",
+  "from": 0,
+  "to": [
+   "multiply",
+   2,
+   [
+    "const",
+    "pi"
+   ]
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "b": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "arc_length",
+     "curve": [
+      "list",
+      [
+       "multiply",
+       "a",
+       [
+        "cos",
+        "t"
+       ]
+      ],
+      [
+       "multiply",
+       "b",
+       [
+        "sin",
+        "t"
+       ]
+      ]
+     ],
+     "variable": "t",
+     "from": 0,
+     "to": [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: length of [a*cos(t), b*sin(t)], t from 0 to 2*pi"
+   ]
+  },
+  {
+   "name": "from the definition",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "sqrt",
+      [
+       "add",
+       [
+        "power",
+        [
+         "derivative",
+         [
+          "multiply",
+          "a",
+          [
+           "cos",
+           "t"
+          ]
+         ],
+         "t",
+         1
+        ],
+        2
+       ],
+       [
+        "power",
+        [
+         "derivative",
+         [
+          "multiply",
+          "b",
+          [
+           "sin",
+           "t"
+          ]
+         ],
+         "t",
+         1
+        ],
+        2
+       ]
+      ]
+     ],
+     "variable": "t",
+     "from": 0,
+     "to": [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate sqrt(derivative(a*cos(t), t, 1)^2 + derivative(b*sin(t), t, 1)^2) over t from 0 to 2*pi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "4*a*elliptic_e(1 - b^2/a^2)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

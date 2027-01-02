@@ -1,0 +1,155 @@
+{
+ "id": 2215,
+ "name": "euler-equation-of-the-brachistochrone",
+ "title": "Euler-Lagrange equation of the brachistochrone",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "Euler-Lagrange equations",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The differential equation of the cycloid.",
+ "text": "Euler-Lagrange equations of the integral of sqrt(1 + derivative(y(x), x, 1)^2)/sqrt(2*g*y(x)) by x",
+ "problem": {
+  "operation": "euler_lagrange",
+  "of": [
+   "divide",
+   [
+    "sqrt",
+    [
+     "add",
+     1,
+     [
+      "power",
+      [
+       "derivative",
+       [
+        "call",
+        "y",
+        "x"
+       ],
+       "x",
+       1
+      ],
+      2
+     ]
+    ]
+   ],
+   [
+    "sqrt",
+    [
+     "multiply",
+     2,
+     "g",
+     [
+      "call",
+      "y",
+      "x"
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "y"
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "g": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "euler_lagrange",
+     "of": [
+      "divide",
+      [
+       "sqrt",
+       [
+        "add",
+        1,
+        [
+         "power",
+         [
+          "derivative",
+          [
+           "call",
+           "y",
+           "x"
+          ],
+          "x",
+          1
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       "sqrt",
+       [
+        "multiply",
+        2,
+        "g",
+        [
+         "call",
+         "y",
+         "x"
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "y"
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: Euler-Lagrange equations of the integral of sqrt(1 + derivative(y(x), x, 1)^2)/sqrt(2*g*y(x)) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "same_equations",
+  "value": "2*y(x)*partial(y, [2], x) + partial(y, [1], x)^2 + 1 = 0",
+  "order": 2
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/140353",
+  "license": "CC BY-SA 3.0",
+  "sha256": "1e8639816d0549a84fe9181b7ae06ce6edd21129f7208dff0f3703bf21e366a5"
+ },
+ "converted": "by hand"
+}

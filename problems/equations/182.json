@@ -1,0 +1,170 @@
+{
+ "id": 182,
+ "name": "fricas-solve-6eb111",
+ "title": "Solve 1 equation for 1 unknown, without functions",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "All solutions for x.",
+ "text": "solve x^4 - 2729960418308000*x^3 - 395258439243352250000*x^2 - 55499520947716391500000000*x - 345363656226658026765625000000 = 0 for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "subtract",
+      [
+       "subtract",
+       [
+        "subtract",
+        [
+         "power",
+         "x",
+         4
+        ],
+        [
+         "multiply",
+         2729960418308000,
+         [
+          "power",
+          "x",
+          3
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        395258439243352250000,
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       55499520947716391500000000,
+       "x"
+      ]
+     ],
+     345363656226658026765625000000
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "subtract",
+          [
+           "subtract",
+           [
+            "power",
+            "x",
+            4
+           ],
+           [
+            "multiply",
+            2729960418308000,
+            [
+             "power",
+             "x",
+             3
+            ]
+           ]
+          ],
+          [
+           "multiply",
+           395258439243352250000,
+           [
+            "power",
+            "x",
+            2
+           ]
+          ]
+         ],
+         [
+          "multiply",
+          55499520947716391500000000,
+          "x"
+         ]
+        ],
+        345363656226658026765625000000
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x^4 - 2729960418308000*x^3 - 395258439243352250000*x^2 - 55499520947716391500000000*x - 345363656226658026765625000000 = 0 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "FriCAS",
+  "site": "FriCAS test files",
+  "url": "https://github.com/fricas/fricas/blob/f6c146ab9517fd88a3ebe49c1e996616aee61c61/src/input/bugs2024.input",
+  "license": "BSD-3-Clause",
+  "sha256": "a1d0870fa81e88ead8224bd0b15b816e566499f05f896530caca6f2e3efc104b"
+ },
+ "converted": "by program"
+}

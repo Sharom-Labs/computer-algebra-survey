@@ -1,0 +1,118 @@
+{
+ "id": 2022,
+ "name": "difference-of-nearly-equal-exponentials",
+ "title": "exp(x + exp(-x)) - exp(x)",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "comparison of exponentials",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "wanted": "Two infinite terms whose difference is finite.",
+ "text": "limit of exp(x + exp(-x)) - exp(x) as x -> oo",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "subtract",
+   [
+    "exp",
+    [
+     "add",
+     "x",
+     [
+      "exp",
+      [
+       "negate",
+       "x"
+      ]
+     ]
+    ]
+   ],
+   [
+    "exp",
+    "x"
+   ]
+  ],
+  "variable": "x",
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "subtract",
+      [
+       "exp",
+       [
+        "add",
+        "x",
+        [
+         "exp",
+         [
+          "negate",
+          "x"
+         ]
+        ]
+       ]
+      ],
+      [
+       "exp",
+       "x"
+      ]
+     ],
+     "variable": "x",
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of exp(x + exp(-x)) - exp(x) as x -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "exp(x) (exp(exp(-x)) - 1) tends to 1. Mathematica 15.0 agrees."
+ },
+ "tests": "A cancellation of exp(x) that a numeric or leading-term method loses.",
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

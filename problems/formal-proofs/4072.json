@@ -1,0 +1,111 @@
+{
+ "id": 4072,
+ "name": "prove-reciprocal-is-never-zero",
+ "title": "1/x is never zero",
+ "since": "2027.1",
+ "topic": "formal-proofs",
+ "secondary_topics": [],
+ "subtopic": "solutions",
+ "difficulties": [
+  "no answer exists",
+  "trap",
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "tests": "Whether the statement means the mathematical question: many proof libraries define 1/0 as 0, so that x = 0 would be a solution.",
+ "wanted": "1/x = 0 has no real solution.",
+ "text": "solve 1/x = 0 for x, with a proof",
+ "problem": {
+  "operation": "prove",
+  "statement": {
+   "equations": [
+    [
+     "eq",
+     [
+      "divide",
+      1,
+      "x"
+     ],
+     0
+    ]
+   ],
+   "unknowns": [
+    "x"
+   ]
+  }
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "prove",
+     "statement": {
+      "equations": [
+       [
+        "eq",
+        [
+         "divide",
+         1,
+         "x"
+        ],
+        0
+       ]
+      ],
+      "unknowns": [
+       "x"
+      ]
+     }
+    }
+   ],
+   "text": [
+    "s1: solve 1/x = 0 for x, with a proof"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "proof",
+  "tests": [
+   {
+    "x": "1"
+   }
+  ],
+  "undefined": [
+   {
+    "x": "0"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "If 1/x = 0 with x != 0, then 1 = 0."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

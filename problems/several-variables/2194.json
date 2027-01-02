@@ -1,0 +1,181 @@
+{
+ "id": 2194,
+ "name": "critical-points-of-a-cubic",
+ "title": "Critical points of x^3 + y^3 - 3xy",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [
+  "polynomial-systems"
+ ],
+ "subtopic": "critical points",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "A saddle and a minimum.",
+ "text": "solve 3*x^2 - 3*y = 0, 3*y^2 - 3*x = 0 for x, y",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      3,
+      [
+       "power",
+       "x",
+       2
+      ]
+     ],
+     [
+      "multiply",
+      3,
+      "y"
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      3,
+      [
+       "power",
+       "y",
+       2
+      ]
+     ],
+     [
+      "multiply",
+      3,
+      "x"
+     ]
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         3,
+         [
+          "power",
+          "x",
+          2
+         ]
+        ],
+        [
+         "multiply",
+         3,
+         "y"
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         3,
+         [
+          "power",
+          "y",
+          2
+         ]
+        ],
+        [
+         "multiply",
+         3,
+         "x"
+        ]
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 3*x^2 - 3*y = 0, 3*y^2 - 3*x = 0 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "known": [
+   {
+    "x": "0",
+    "y": "0"
+   },
+   {
+    "x": "1",
+    "y": "1"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

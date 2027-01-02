@@ -1,0 +1,103 @@
+{
+ "id": 2056,
+ "name": "divergent-integral-with-absolute-value",
+ "title": "Integral of |cos(x^4)| from 0 to oo",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "divergent integrals",
+ "difficulties": [
+  "trap",
+  "no answer exists"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The absolute value destroys the cancellation; the system gave the value without it.",
+ "text": "integrate abs(cos(x^4)) by x from 0 to oo",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "abs",
+   [
+    "cos",
+    [
+     "power",
+     "x",
+     4
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": 0,
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "abs",
+      [
+       "cos",
+       [
+        "power",
+        "x",
+        4
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate abs(cos(x^4)) by x from 0 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "oo"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "With u = x^4 the integrand is |cos(u)| u^(-3/4)/4, whose integral over each half period is about u^(-3/4)/2, and these add up to infinity."
+ },
+ "notes": "That the integral diverges is right, too.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/220506",
+  "license": "CC BY-SA 4.0",
+  "sha256": "1c12769979fb4e657067d022ce80339d96c11ad869124bcdc46826c297508830"
+ },
+ "converted": "by hand"
+}

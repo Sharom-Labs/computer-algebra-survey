@@ -18,7 +18,8 @@ HEADS = {
     "sqrt": (1, 1), "real_cbrt": (1, 1), "exp": (1, 1), "log": (1, 1),
     **{f: (1, 1) for f in "sin cos tan sec csc cot arcsin arccos arctan sinh cosh tanh sech csch coth "
        "arsinh arcosh artanh arccot abs sign re im conjugate arg floor ceiling factorial gamma log_gamma "
-       "erf erfc erfi Ei Si Ci Shi Chi li heaviside zeta".split()},
+       "erf erfc erfi Ei Si Ci Shi Chi li zeta".split()},
+    "heaviside": (1, 2),      # heaviside(x), or heaviside(x, value at 0); without it the value at 0 is 1/2
     "lambert_w": (2, 2),      # lambert_w(branch, argument)
     "digamma": (1, 1), "polygamma": (2, 2), "polylog": (2, 2), "gamma_upper": (2, 2), "gamma_lower": (2, 2),
     "bessel_j": (2, 2), "bessel_y": (2, 2), "bessel_i": (2, 2), "bessel_k": (2, 2),  # (order, argument)
@@ -37,12 +38,13 @@ HEADS = {
 }
 RELATIONS = {"=": "eq", "!=": "ne", "<": "lt", "<=": "le", ">": "gt", ">=": "ge", "≠": "ne", "≤": "le", "≥": "ge"}
 SUPER = dict(zip("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-"))
+SUBSCRIPT = dict(zip("₀₁₂₃₄₅₆₇₈₉", "0123456789"))
 VERIN = {"real_part": "re", "imaginary_part": "im", "gamma_function": "gamma", "error_function": "erf",
          "complementary_error_function": "erfc", "imaginary_error_function": "erfi", "phase": "arg",
          "exponential_integral": "Ei", "sine_integral": "Si", "cosine_integral": "Ci",
          "logarithmic_integral": "li", "hyperbolic_sine_integral": "Shi", "hyperbolic_cosine_integral": "Chi",
          "zeta_function": "zeta", "fresnel_sine": "fresnel_s", "fresnel_cosine": "fresnel_c"}
-TOKEN = re.compile(r"\s*(?:(\d+\.\d+…?|\d+)|(@\w+)|([A-Za-zα-ωΑ-Ω_][A-Za-z0-9_]*)|([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)|([′″‴⁗]+)"
+TOKEN = re.compile(r"\s*(?:(\d+\.\d+…?|\d+)|(@\w+)|([A-Za-zα-ωΑ-Ω_][A-Za-z0-9_]*)|([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)|([′″‴⁗]+)|((?:∂[₀-₉]+)+)"
                    r"|(!=|<=|>=|\*\*|[-+*/^()\[\],=<>|·≠≤≥√∛∜ⅈℯ∞π∧∨¬∈ℝℂℤℕℚ↦±]))")
 
 
@@ -58,7 +60,7 @@ class Reader:
             m = TOKEN.match(text, at)
             if not m:
                 raise Unreadable(f"at {text[at:at + 20]!r}")
-            kind = ("number", "ref", "name", "super", "prime", "op")[m.lastindex - 1]
+            kind = ("number", "ref", "name", "super", "prime", "partial", "op")[m.lastindex - 1]
             self.tokens.append((kind, m.group(m.lastindex), m.start(m.lastindex), m.end()))
             at = m.end()
         self.at = 0
@@ -145,7 +147,7 @@ class Reader:
         base = self.postfix()
         if self.peek()[0] == "super":
             exponent = int("".join(SUPER[c] for c in self.take()))
-            base = ["power", base, exponent]
+            base = self.guarded(["power", base, exponent])
         if self.peek()[1] in ("^", "**"):
             self.take()
             return ["power", base, self.unary()]
@@ -163,7 +165,9 @@ class Reader:
         return out
 
     def postfix(self):
-        value = self.atom()
+        return self.guarded(self.atom())
+
+    def guarded(self, value):
         while self.verin and self.peek()[1] == "(" and self.at and not self.tight():  # a guard: `value  (condition)`
             self.take()
             conditions = self.arguments()
@@ -199,6 +203,12 @@ class Reader:
             inner = self.arguments()
             # a function value in Verin's text: (t ↦ body)
             return inner[0] if len(inner) == 1 and self.tokens[self.at - 2][1] != "," else ["list", *inner]
+        if kind == "partial":  # ∂₂∂₁f(x, y): by the second and the first argument
+            places = [int("".join(SUBSCRIPT[c] for c in p)) for p in self.take()[1:].split("∂")]
+            name = self.take()
+            self.take("(")
+            args = self.arguments()
+            return [*(["partial"] if name in self.functions else ["opaque", "partial_derivative"]), name, ["list", *(places.count(k + 1) for k in range(len(args)))], *args]
         if kind != "name":
             raise Unreadable(f"unexpected {text!r}")
         self.take()
@@ -231,8 +241,10 @@ class Reader:
         args = self.arguments()
         if self.verin:
             name = VERIN.get(name, name)
-            if name == "lambert_w":
+            if name in ("lambert_w", "polylog", "polygamma", "gamma_upper", "gamma_lower"):  # the order comes last in Verin's text
                 args = args[::-1]
+            if name == "zeta" and len(args) == 2:
+                return ["hurwitz_zeta", *args]
             if name in ("integral", "sum", "product") and len(args) == 3 and value_is(args[2], "list"):
                 args = [*args[:2], *args[2][1:]]
             if name in ("integral", "sum", "product") and len(args) == 3 and value_is(args[0], "opaque") and args[0][1] == "function":
@@ -323,5 +335,5 @@ if __name__ == "__main__":
         assert parse(show(t), ("y",)) == t, (s, t, show(t))
     for s in ("-3·x/(2·y)", "1  (x ≠ 0)", "√(-4·a·c)/2", "-√5/2 + 1/2", "FiniteSet(-√2, √2)", "Piecewise((0, n < 1), otherwise=n·(n + 1)/2)",
               "ImageSet(_0·π, _0)", "|a - b|", "x⁻²", "qz^(2/3)", "solve((q(t) + q″(t) = 0,), (q,))", "root((t ↦ -t + t⁵ - 1), 0)", "ImageSet((t ↦ _0·exp(t)), _0)",
-              "matrix((-2/(x - 4), 1), (1, 2))  (-x + 4 ≠ 0)", "integral(exp(-x²), x, (-∞, ∞))", "(FiniteSet(0)  (qa ≠ 0))"):
+              "matrix((-2/(x - 4), 1), (1, 2))  (-x + 4 ≠ 0)", "integral(exp(-x²), x, (-∞, ∞))", "(FiniteSet(0)  (qa ≠ 0))", "2·x²  (x ≠ 0)"):
         print(s, "=>", parse(s, ("q",), "verin"))

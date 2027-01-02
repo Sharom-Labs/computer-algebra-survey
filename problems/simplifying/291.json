@@ -1,0 +1,133 @@
+{
+ "id": 291,
+ "name": "maple-simplify-982bf2",
+ "title": "Simplify derivative(1/derivative(x/(1 - x/rv), x, 1), x, 1)",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [
+  "derivatives-and-series"
+ ],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "An equal expression in a shorter form.",
+ "text": "simplify derivative(1/derivative(x/(1 - x/rv), x, 1), x, 1)",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "derivative",
+   [
+    "divide",
+    1,
+    [
+     "derivative",
+     [
+      "divide",
+      "x",
+      [
+       "subtract",
+       1,
+       [
+        "divide",
+        "x",
+        "rv"
+       ]
+      ]
+     ],
+     "x",
+     1
+    ]
+   ],
+   "x",
+   1
+  ]
+ },
+ "symbols": {
+  "rv": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "divide",
+      "x",
+      [
+       "subtract",
+       1,
+       [
+        "divide",
+        "x",
+        "rv"
+       ]
+      ]
+     ],
+     "variable": "x"
+    },
+    {
+     "name": "s2",
+     "operation": "differentiate",
+     "of": [
+      "divide",
+      1,
+      [
+       "ref",
+       "s1"
+      ]
+     ],
+     "variable": "x"
+    },
+    {
+     "name": "s3",
+     "operation": "simplify",
+     "of": [
+      "ref",
+      "s2"
+     ]
+    }
+   ],
+   "text": [
+    "s1: differentiate x/(1 - x/rv) by x",
+    "s2: differentiate 1/@s1 by x",
+    "s3: simplify @s2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "GitHub",
+  "url": "https://github.com/rmanak/bssn_spher/blob/b91104fd6b9b7cf1ba08e35efd65ff219ab7a5a9/ctfm.mpl",
+  "license": "MIT",
+  "sha256": "d96f2b5c23be4b13bac953fd14f363ca749258f56e3e645accdfef44e05b42ff"
+ },
+ "converted": "by program"
+}

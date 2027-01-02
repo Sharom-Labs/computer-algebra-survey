@@ -1,0 +1,223 @@
+{
+ "id": 3005,
+ "name": "damped-oscillator-with-periodic-force",
+ "title": "Steady motion of a driven, damped oscillator",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "linear, second order",
+ "difficulties": [],
+ "asked_by": "engineer",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The general solution of h'' + 2zw h' + w^2 h = c sin(pt) for 0 < z < 1.",
+ "text": "solve derivative(h(t), t, 2) + 2*z*w*derivative(h(t), t, 1) + w^2*h(t) = c*sin(p*t) for h",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "call",
+       "h",
+       "t"
+      ],
+      "t",
+      2
+     ],
+     [
+      "multiply",
+      2,
+      "z",
+      "w",
+      [
+       "derivative",
+       [
+        "call",
+        "h",
+        "t"
+       ],
+       "t",
+       1
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "power",
+       "w",
+       2
+      ],
+      [
+       "call",
+       "h",
+       "t"
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     "c",
+     [
+      "sin",
+      [
+       "multiply",
+       "p",
+       "t"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "variable": "t",
+  "functions": [
+   "h"
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "w": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "p": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "c": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "h"
+ ],
+ "assume": [
+  [
+   "lt",
+   "z",
+   1
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "h",
+          "t"
+         ],
+         "t",
+         2
+        ],
+        [
+         "multiply",
+         2,
+         "z",
+         "w",
+         [
+          "derivative",
+          [
+           "call",
+           "h",
+           "t"
+          ],
+          "t",
+          1
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "power",
+          "w",
+          2
+         ],
+         [
+          "call",
+          "h",
+          "t"
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        "c",
+        [
+         "sin",
+         [
+          "multiply",
+          "p",
+          "t"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "variable": "t",
+     "functions": [
+      "h"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(h(t), t, 2) + 2*z*w*derivative(h(t), t, 1) + w^2*h(t) = c*sin(p*t) for h"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 2,
+  "range": {
+   "z": [
+    0.1,
+    0.9
+   ]
+  }
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "notes": "c = C_i/m, and the phase is taken as 0.",
+ "source": {
+  "written_for": "MATLAB",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1445410",
+  "license": "CC BY-SA 3.0",
+  "sha256": "958c472c3a0e14945c641c5389ecadde00c2421ec18a7b8a4369ec17a2e0ead5"
+ },
+ "converted": "by hand"
+}

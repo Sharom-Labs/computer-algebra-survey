@@ -1,0 +1,218 @@
+{
+ "id": 3131,
+ "name": "place-of-largest-curvature",
+ "title": "Place of the largest curvature",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "curvature of curves",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The x >= 0 where the curvature of y = Q exp(-a x) is largest; it depends on a Q.",
+ "text": "place where Q*a^2*exp(-a*x)/(1 + a^2*Q^2*exp(-2*a*x))^(3/2) is largest for x >= 0",
+ "problem": {
+  "operation": "argmax",
+  "of": [
+   "divide",
+   [
+    "multiply",
+    "Q",
+    [
+     "power",
+     "a",
+     2
+    ],
+    [
+     "exp",
+     [
+      "multiply",
+      [
+       "negate",
+       "a"
+      ],
+      "x"
+     ]
+    ]
+   ],
+   [
+    "power",
+    [
+     "add",
+     1,
+     [
+      "multiply",
+      [
+       "power",
+       "a",
+       2
+      ],
+      [
+       "power",
+       "Q",
+       2
+      ],
+      [
+       "exp",
+       [
+        "multiply",
+        -2,
+        "a",
+        "x"
+       ]
+      ]
+     ]
+    ],
+    [
+     "divide",
+     3,
+     2
+    ]
+   ]
+  ],
+  "variable": "x",
+  "conditions": [
+   "list",
+   [
+    "ge",
+    "x",
+    0
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "nonnegative"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "Q": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "argmax",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       "Q",
+       [
+        "power",
+        "a",
+        2
+       ],
+       [
+        "exp",
+        [
+         "multiply",
+         [
+          "negate",
+          "a"
+         ],
+         "x"
+        ]
+       ]
+      ],
+      [
+       "power",
+       [
+        "add",
+        1,
+        [
+         "multiply",
+         [
+          "power",
+          "a",
+          2
+         ],
+         [
+          "power",
+          "Q",
+          2
+         ],
+         [
+          "exp",
+          [
+           "multiply",
+           -2,
+           "a",
+           "x"
+          ]
+         ]
+        ]
+       ],
+       [
+        "divide",
+        3,
+        2
+       ]
+      ]
+     ],
+     "variable": "x",
+     "conditions": [
+      "list",
+      [
+       "ge",
+       "x",
+       0
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: place where Q*a^2*exp(-a*x)/(1 + a^2*Q^2*exp(-2*a*x))^(3/2) is largest for x >= 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "max(0, log(sqrt(2)*a*Q)/a)",
+  "special": [
+   {
+    "a": "1",
+    "Q": "1/2"
+   },
+   {
+    "a": "1",
+    "Q": "3"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The derivative of the curvature has the single root log(sqrt(2) a Q)/a; the curvature falls after it."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4647301",
+  "license": "CC BY-SA 4.0",
+  "sha256": "b8b52b397af64e7b34e9e628eb328c3c87388ff9d05aa72773314af70e8ebe1d"
+ },
+ "converted": "by hand"
+}

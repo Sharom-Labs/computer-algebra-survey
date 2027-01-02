@@ -1,0 +1,149 @@
+{
+ "id": 2142,
+ "name": "second-moment-of-a-hermite-function",
+ "title": "Integral of x^2 H_n(x)^2 exp(-x^2)",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [],
+ "subtopic": "orthogonal polynomials",
+ "difficulties": [],
+ "asked_by": "physicist",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The mean square position of the quantum oscillator, for a symbolic n.",
+ "text": "integrate x^2*hermite_h(n, x)^2*exp(-x^2) by x from -oo to oo",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "multiply",
+   [
+    "power",
+    "x",
+    2
+   ],
+   [
+    "power",
+    [
+     "hermite_h",
+     "n",
+     "x"
+    ],
+    2
+   ],
+   [
+    "exp",
+    [
+     "negate",
+     [
+      "power",
+      "x",
+      2
+     ]
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": [
+   "negate",
+   [
+    "const",
+    "oo"
+   ]
+  ],
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "n": {
+   "domain": "natural"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "multiply",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "power",
+       [
+        "hermite_h",
+        "n",
+        "x"
+       ],
+       2
+      ],
+      [
+       "exp",
+       [
+        "negate",
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": [
+      "negate",
+      [
+       "const",
+       "oo"
+      ]
+     ],
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate x^2*hermite_h(n, x)^2*exp(-x^2) by x from -oo to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "sqrt(pi)*2^n*factorial(n)*(n + 1/2)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "x H_n = H_(n+1)/2 + n H_(n-1), and the norms are sqrt(pi) 2^n n!."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/78576304",
+  "license": "CC BY-SA 4.0",
+  "sha256": "2a8d071c565b4972da58a47cacffaa5a6cccea2ce0abdbc4147af5cdfb8a13a3"
+ },
+ "converted": "by hand"
+}
