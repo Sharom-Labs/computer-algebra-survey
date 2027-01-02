@@ -1,0 +1,86 @@
+{
+ "about": "Quick assessments of the practical topics 0.5 to 0.12. Each topic has one question and a fixed list of answers, from worst to best. The highest answer whose rule is met applies. The questions, the answers, and the rules are the same for every system. `systems` stays empty until the answers are confirmed.",
+ "topics": [
+  {
+   "topic": "formal-proofs",
+   "question": "Can it prove its answers, so that you don't have to trust it?",
+   "answers": [
+    {"key": "none", "text": "No", "rule": "No documented way gives a proof that an independent proof checker accepts."},
+    {"key": "some", "text": "For a few kinds of answers", "rule": "With documented calls, an independent proof checker such as Lean accepts a proof of the problem's own claim for at least one of our problems."},
+    {"key": "many", "text": "For many kinds of answers", "rule": "The same for at least half of our problems, from at least three of these: identities, equations, inequalities, derivatives and integrals, limits, sums."},
+    {"key": "most", "text": "For most answers", "rule": "The same for at least nine in ten of our problems."}
+   ]
+  },
+  {
+   "topic": "cancelling",
+   "question": "Can you stop a long calculation and go on working?",
+   "answers": [
+    {"key": "lost", "text": "Only by ending the session", "rule": "In most of our problems the calculation goes on for more than 30 seconds of processor time after you interrupt it, or the session ends."},
+    {"key": "sometimes", "text": "Usually, but not always", "rule": "Most of our calculations stop and the session goes on, but at least one doesn't stop within 30 seconds or ends the session."},
+    {"key": "late", "text": "Always, sometimes after seconds", "rule": "Every calculation stops within 30 seconds and the session goes on, but at least one needs more than 1 second."},
+    {"key": "at-once", "text": "Always, at once", "rule": "Every calculation stops within 1 second and the session goes on."}
+   ]
+  },
+  {
+   "topic": "parallelism",
+   "question": "Does it use several processor cores?",
+   "answers": [
+    {"key": "one", "text": "One core only", "rule": "No documented way gives right answers on several cores at once."},
+    {"key": "asked", "text": "Several cores if you ask for it", "rule": "You have to split the work yourself, with threads, processes, or a parallel function. Measured: more processor time than elapsed time."},
+    {"key": "some", "text": "Several cores by itself, for some operations", "rule": "Without being asked, at least one of our heavy calculations uses more than 1.5 times as much processor time as elapsed time."},
+    {"key": "most", "text": "Several cores by itself, for most heavy operations", "rule": "The same for more than half of our heavy calculations."}
+   ]
+  },
+  {
+   "topic": "speed",
+   "question": "Is it fast?",
+   "answers": [
+    {"key": "slow", "text": "Slow", "rule": "For most of our speed problems, more than 30 times the time of the fastest system."},
+    {"key": "medium", "text": "Medium", "rule": "For most of them, at most 30 times the time of the fastest system."},
+    {"key": "fast", "text": "Fast", "rule": "For most of them, at most 3 times the time of the fastest system, and for none more than 30 times."}
+   ],
+   "not_yet": "Not timed yet"
+  },
+  {
+   "topic": "expression-size",
+   "question": "How large can expressions get?",
+   "answers": [
+    {"key": "small", "text": "Thousands of terms", "rule": "In fewer than half of our problems the middle size works within 3.5 GB and 55 seconds."},
+    {"key": "medium", "text": "Tens of thousands of terms", "rule": "The middle size works in at least half of our problems."},
+    {"key": "large", "text": "Up to millions of terms, in memory", "rule": "The largest size works in at least half of our problems."},
+    {"key": "disk", "text": "Larger than memory", "rule": "Its documentation says that expressions may be larger than memory, and a calculation of that kind works."}
+   ]
+  },
+  {
+   "topic": "saving-and-loading",
+   "question": "Can you save your work and open it safely?",
+   "answers": [
+    {"key": "text", "text": "Only as text", "rule": "There is no documented way to save results so that they come back the same in a new session."},
+    {"key": "trusted", "text": "Yes, but open only files you trust", "rule": "Most of our results come back the same, but opening a file can run code in it."},
+    {"key": "safe", "text": "Yes, and opening a file never runs code", "rule": "Most of our results come back the same, and a file with code in it doesn't run."},
+    {"key": "checked", "text": "Yes, safely, and damaged files are noticed", "rule": "The same, and a file that was cut off or changed is refused."}
+   ]
+  },
+  {
+   "topic": "showing-steps",
+   "question": "Does it show how it got an answer?",
+   "answers": [
+    {"key": "none", "text": "No", "rule": "No documented way gives the steps of a derivation."},
+    {"key": "one", "text": "For one kind of problem", "rule": "Right steps for at least one of our problems, all of one kind, such as antiderivatives."},
+    {"key": "several", "text": "For several kinds of problems", "rule": "Right steps for problems of at least two of these kinds: derivatives, integrals, limits, equations, simplification, matrices."},
+    {"key": "most", "text": "For most problems", "rule": "Right steps for more than three quarters of our problems."}
+   ]
+  },
+  {
+   "topic": "units",
+   "question": "Can it calculate with units?",
+   "answers": [
+    {"key": "none", "text": "No", "rule": "No documented units."},
+    {"key": "convert", "text": "Yes, but it doesn't notice mistakes", "rule": "At least half of our conversions are right, but meters plus seconds isn't refused."},
+    {"key": "checked", "text": "Yes, and it notices mistakes", "rule": "At least half of our conversions are right, and meters plus seconds is refused."},
+    {"key": "complete", "text": "Yes, with mistakes noticed and temperatures too", "rule": "The same, at least nine in ten of our problems are right, and °C and °F are converted as points on a scale."}
+   ]
+  }
+ ],
+ "systems": {}
+}
