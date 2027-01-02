@@ -285,6 +285,8 @@ def _eigenproblem(problem, check, goal, answer, points):
     if not families:
         return found("no", correct_why="gives no eigenvalues")
     for row, letters in families:
+        if parameter not in row and all(row[f] == 0 for f in names):
+            continue  # zero is no eigenfunction
         for n in range(-3, 9) if letters else [0]:
             if n < 1 and any(d == "positive" or d == "natural" and n < 0 for d in letters.values()):
                 continue
