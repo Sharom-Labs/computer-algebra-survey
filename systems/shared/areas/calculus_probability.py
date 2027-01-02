@@ -43,6 +43,7 @@ def _zeta(system, x):
 
 
 READ = {
+    "ConditionSet": lambda system, x: ["opaque", "ConditionSet", *map(system.read, x.args[:2])],  # an equation that is left unsolved
     "Derivative": _derivative, "Subs": _at, "zeta": _zeta, "beta": _renamed("beta"),
     "atan2": lambda system, x: ["arg", ["add", system.read(x.args[1]), ["multiply", ["const", "i"], system.read(x.args[0])]]],
     "legendre": _renamed("legendre_p"), "hermite": _renamed("hermite_h"), "laguerre": _renamed("laguerre_l"), "chebyshevt": _renamed("chebyshev_t"), "chebyshevu": _renamed("chebyshev_u"),
