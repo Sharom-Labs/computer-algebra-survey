@@ -1,6 +1,19 @@
-"""Algebra and whole numbers with Verin. It has no formulas of logic, recurrences, quantifiers, or optimization yet."""
+"""Algebra and whole numbers with Verin.
+
+It has no formulas of logic, recurrences, or optimization yet: `NAMES` were looked for in the package at this commit."""
 import verin as V
+from area_files import NotOffered
 from verin import number_theory
+
+
+NAMES = "no such name in the package at this commit"
+
+
+def lacks(what, where=NAMES):
+    """An entry for something that Verin doesn't have."""
+    def refuse(*_):
+        raise NotOffered(what, where)
+    return refuse
 
 
 def number(x):
@@ -11,19 +24,16 @@ def whole(name, f):
     """For functions that take whole numbers, but no letters."""
     def g(*a):
         if not all(isinstance(x, V.Integer) for x in a):
-            raise NotImplementedError(f"{name} of letters")
+            raise NotOffered(f"{name} of letters", "its help: the argument is a whole number")
         r = f(*map(number, a))
         return r if isinstance(r, bool) else V.Integer(r) if isinstance(r, int) else r
     return g
 
 
-def no_gcd(*a):
-    raise NotImplementedError("the greatest common divisor of whole numbers: gcd is for polynomials")
-
-
 HEADS = {"totient": whole("euler_totient", number_theory.euler_totient), "is_prime": whole("is_prime", number_theory.is_prime), "next_prime": whole("next_prime", number_theory.next_prime),
-         "gcd": no_gcd}
-READ = {"element_of": lambda a: ["eq", ["im", a[0]], 0] if a[1][-1] in ("ℝ", str(["opaque", "set", "ℝ"])) else ["opaque", "element_of", *a]}
+         "gcd": lacks("the greatest common divisor of whole numbers", "the help of gcd: it is for polynomials"),
+         **{f: lacks(f"the function {f}") for f in ("stirling1", "stirling2", "partition_count", "bell_number", "catalan_number", "fibonacci", "mod", "power_mod", "inverse_mod", "lcm", "multiplicative_order",
+                                                    "jacobi_symbol", "prime_count", "xor", "implies", "iff", "real_cbrt")}}
 
 
 
@@ -76,7 +86,7 @@ def decide(system, step, results):
 
 def factor(system, step, results):
     if "modulus" in step or "extension" in step:
-        raise NotImplementedError("factoring over anything but the rational numbers")
+        raise NotOffered("factors over extensions and finite fields", "the help of Expression.factor: it has no option for the field, and it refuses elements of a PolynomialRing")
 
 
 def factor_integer(system, step, results):
@@ -103,7 +113,7 @@ def names(e):
 
 def coefficient(system, step, results):
     if not isinstance(step["power"], int):
-        raise NotImplementedError("a coefficient with a letter for the power")
+        raise NotOffered("a coefficient with a letter for the power", "the help of Expression.series_expansion")
     f, x = built(system, step, results, "of", "variable")
     return give(system, f.series_expansion(x, at=0, up_to=step["power"]).coefficient_of(x ** step["power"]))
 
@@ -131,13 +141,13 @@ def decomposition(kind, *parts):
 
 def power(system, step, results):
     if not isinstance(step["exponent"], int):
-        raise NotImplementedError("a power of a matrix with a letter for the exponent")
+        raise NotOffered("a power of a matrix with a letter for the exponent", "the help of Expression.matrix_power: the exponent is a whole number")
     return give(system, system.build(step["of"], results).matrix_power(step["exponent"]))
 
 
 def partial_fractions(system, step, results):
     if "extension" in step:
-        raise NotImplementedError("partial fractions over anything but the rational numbers")
+        raise NotOffered("partial fractions over extensions", "the help of Expression.apart: it has no option for the field")
     f, x = built(system, step, results, "of", "variable")
     return give(system, f.apart(x))
 
@@ -155,7 +165,33 @@ def division(system, step, results):
     return give(system, [((f - rest) / g).cancel(), rest])
 
 
+def solve_mod(system, step, results):
+    unknowns = system.build(step["unknowns"], results)
+    return system.solutions(system.conjunction(system.build(step["equations"], results)).solve(*unknowns, modulus=step["modulus"]), step["unknowns"][1:])
+
+
+def solve(system, step, results):
+    """`solve` takes equations joined by and, and single inequalities."""
+    if "or" in heads(step["equations"]) or "not" in heads(step["equations"]):
+        raise NotOffered("solving conditions joined by or and not", "the message of solve: it takes an equation, a conjunction of equations, or an expression")
+
+
+def for_all(system, step, results):
+    """`solve` has an option for an identity in one symbol; it takes inequalities too, but leaves them unsolved."""
+    variables, letters = step["variables"][1:], [x for x in system.symbols if x in set(names(step["claim"])) - set(step["variables"][1:])]
+    if len(variables) > 1:
+        raise NotOffered("for all values of several letters", "the help of Expression.solve: for_all is one symbol")
+    return system.solutions(system.build(step["claim"], results).solve(*(system.symbols[x] for x in letters), for_all=system.symbols[variables[0]]), letters)
+
+
+def heads(e):
+    return {e[0], *(h for x in e[1:] for h in heads(x))} if isinstance(e, list) else set()
+
+
 OPERATIONS = {
+    "solve_mod": solve_mod, "solve": solve, "for_all": for_all, "exists": lacks("there is a value"), "solve_recurrence": lacks("recurrences"), "minimize": lacks("optimization"), "maximize": lacks("optimization"),
+    "simplify_logic": lacks("letters for true or false"), "conjunctive_form": lacks("letters for true or false"), "pseudoinverse": lacks("the pseudoinverse"), "least_squares": lacks("least squares"),
+    "matrix_square_root": lacks("the square root of a matrix"), "group_order": lacks("groups of permutations"), "count_solutions": lacks("counting solutions"), "continued_fraction": lacks("continued fractions"),
     "decide": decide, "factor": factor, "factor_integer": factor_integer, "groebner_basis": groebner, "eliminate": eliminate, "coefficient": coefficient, "eigenvectors": eigenvectors, "nullspace": nullspace,
     "rank": lambda system, step, results: give(system, system.build(step["of"], results).rank()),
     "jordan_form": decomposition("jordan", "P", "J"), "qr_decomposition": decomposition("qr", "Q", "R"), "cholesky": decomposition("cholesky", "L"), "matrix_power": power,

@@ -59,7 +59,7 @@ class Verin:
             return V.Integer(e)
         if isinstance(e, str):
             if self.symbols[e] is None:
-                raise NotImplementedError("letters for true or false")
+                raise area_files.NotOffered("letters for true or false", "no such domain in the package at this commit")
             return self.symbols[e]
         head, *a = e
         if head == "const" and a[0] in ("zoo", "euler_gamma"):

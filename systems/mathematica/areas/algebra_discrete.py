@@ -1,10 +1,10 @@
 """Algebra, logic, whole numbers, recurrences, and optimization."""
+from area_files import NotOffered
+
 HEADS = {"gcd": "GCD", "lcm": "LCM", "mod": "Mod", "power_mod": "PowerMod", "inverse_mod": "ModularInverse", "totient": "EulerPhi", "divisor_sum": "DivisorSigma", "is_prime": "PrimeQ", "next_prime": "NextPrime",
          "prime_count": "PrimePi", "multiplicative_order": "MultiplicativeOrder", "jacobi_symbol": "JacobiSymbol", "fibonacci": "Fibonacci", "catalan_number": "CatalanNumber", "stirling2": "StirlingS2", "stirling1": "StirlingS1",
          "partition_count": "PartitionsP", "bell_number": "BellB", "xor": "Xor", "implies": "Implies", "iff": "Equivalent"}
-READ = {"LucasL": lambda r, a: ["add", ["fibonacci", ["subtract", r(a[0]), 1]], ["fibonacci", ["add", r(a[0]), 1]]] if len(a) == 1 else ["opaque", "LucasL"],
-        "Pochhammer": lambda r, a: ["divide", ["gamma", ["add", r(a[0]), r(a[1])]], ["gamma", r(a[0])]],
-        "KroneckerDelta": lambda r, a: ["piecewise", ["list", 1, ["eq", r(a[0]), r(a[1]) if len(a) > 1 else 0]], ["list", 0, ["const", "true"]]] if len(a) < 3 else ["opaque", "KroneckerDelta"]}
+READ = {"LucasL": lambda r, a: ["add", ["fibonacci", ["subtract", r(a[0]), 1]], ["fibonacci", ["add", r(a[0]), 1]]] if len(a) == 1 else ["opaque", "LucasL"]}
 HELP = r"""
 survey$decide[claim_, names_, facts_] := Module[{first = FullSimplify[claim], second},  (* Resolve is the function for quantifiers over the reals *)
   If[BooleanQ[first], Return[first]];
@@ -111,7 +111,14 @@ def filled(form):
     return lambda job, s: form.format(**{k: job.w(v) for k, v in s.items() if k not in ("name", "operation", "modulus", "order")}, **{k: s[k] for k in ("modulus",) if k in s})
 
 
+def continued_fraction(job, s):
+    if letters(s["of"]):
+        raise NotOffered("continued fractions of rational functions", "https://reference.wolfram.com/language/ref/ContinuedFraction.html: of numbers")
+    return f"ContinuedFraction[{job.w(s['of'])}]"
+
+
 CALLS = {
+    "continued_fraction": continued_fraction,
     "solve": solve, "decide": decide, "factor": factor, "count_solutions": count, "groebner_basis": groebner, "exists": quantified("Exists"), "for_all": quantified("ForAll"),
     "solve_recurrence": recurrence, "minimize": optimum("Minimize"), "maximize": optimum("Maximize"),
     "solve_mod": filled("survey$modulo[{equations}, {unknowns}, {modulus}]"),

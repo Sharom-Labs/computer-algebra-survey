@@ -1,5 +1,6 @@
 """Algebra, logic, whole numbers, recurrences, and optimization with SymPy's interface."""
 import sympy as S
+from area_files import NotOffered
 from sympy.calculus.util import maximum, minimum
 from sympy.combinatorics import Permutation, PermutationGroup
 from sympy.functions.combinatorial.numbers import stirling
@@ -12,7 +13,7 @@ def numbers_only(name, f):
     """For functions that take whole numbers, but no letters."""
     def g(*a):
         if not all(S.sympify(x).is_Integer for x in a):
-            raise NotImplementedError(f"{name} of letters")
+            raise NotOffered(f"{name} of letters", "https://docs.sympy.org/latest/modules/ntheory.html and https://docs.sympy.org/latest/modules/functions/combinatorial.html: it takes whole numbers")
         return S.sympify(f(*map(int, a)))
     return g
 
@@ -99,7 +100,7 @@ def whole(system, equation, unknowns):
 def solve_mod(system, step, results):
     unknowns, equations = system.build(step["unknowns"], results), differences(system, step, results)
     if len(unknowns) != 1 or len(equations) != 1:
-        raise NotImplementedError("polynomial_congruence takes one equation with one unknown")
+        raise NotOffered("several equations modulo a number: polynomial_congruence takes one with one unknown", "https://docs.sympy.org/latest/modules/ntheory.html")
     found = polynomial_congruence(equations[0], step["modulus"])
     return found, {"kind": "solutions", "cases": [{"solutions": [{unknowns[0].name: int(r)} for r in found], "complete": True}]}
 
@@ -146,7 +147,7 @@ def group_order(system, step, results):
 
 def recurrence(system, step, results):
     if len(step["functions"]) > 1 or len(step["equations"]) > 2:
-        raise NotImplementedError("rsolve takes one equation for one sequence")
+        raise NotOffered("recurrences for several sequences: rsolve takes one equation for one", "https://docs.sympy.org/latest/modules/solvers/solvers.html")
     name, n = step["functions"][0], system.symbols[step["variable"]]
     y = system.functions[name]
     equation = equal_to_zero(system.build(step["equations"], results)[0])
@@ -166,10 +167,10 @@ def optimum(one, linear):
             best, place = linear(f, conditions)
             return system.value([best, [place.get(u, S.Integer(0)) for u in names]])
         if len(names) > 1:
-            raise NotImplementedError("optimization with several unknowns, unless it is linear")
+            raise NotOffered("optimization with several unknowns, unless it is linear", "https://docs.sympy.org/latest/modules/calculus/index.html: maximum takes one symbol")
         x = names[0]
         if x.is_integer:
-            raise NotImplementedError("optimization over whole numbers")
+            raise NotOffered("optimization over whole numbers", "https://docs.sympy.org/latest/modules/calculus/index.html: the domain is a part of the real numbers")
         region = S.Reals
         for c in conditions:
             region = region.intersect(S.solveset(c, x, S.Reals))
@@ -201,7 +202,16 @@ def factor(system, step, results):
     return system.value(S.factor(system.build(step["of"], results), **extension(system, step, results))) if "extension" in step or "modulus" in step else None
 
 
+def lacks(what, where):
+    """An entry for something that SymPy doesn't have."""
+    def refuse(*_):
+        raise NotOffered(what, where)
+    return refuse
+
+
 OPERATIONS = {
+    "exists": lacks("quantifiers", "https://docs.sympy.org/latest/modules/logic.html"), "for_all": lacks("quantifiers", "https://docs.sympy.org/latest/modules/logic.html"), "count_solutions": lacks("counting solutions", "https://docs.sympy.org/latest/modules/solvers/diophantine.html"),
+    "continued_fraction": lacks("continued fractions of rational functions", "https://docs.sympy.org/latest/modules/ntheory.html: of numbers"),
     "solve": solve, "solve_mod": solve_mod, "decide": decide, "groebner_basis": groebner, "eliminate": eliminate, "coefficient": coefficient, "group_order": group_order, "solve_recurrence": recurrence,
     "minimize": optimum(minimum, lpmin), "maximize": optimum(maximum, lpmax), "eigenvectors": eigenvectors, "factor": factor,
     "partial_fractions": lambda system, step, results: system.value(S.apart(system.build(step["of"], results), system.symbols[step["variable"]], **extension(system, step, results))),
