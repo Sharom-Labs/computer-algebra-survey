@@ -316,7 +316,7 @@ def run(args):
                 continue
             raw, private = series.run(job) if series else run_job(args.system, python, args, home, job)
             log.write(json.dumps({"id": key[0], "way": key[1], **private}) + "\n")
-            if "stopped" in raw or series and report(p, w, raw)["summary"] not in IN_PART:  # once more, in a process of its own, before it is recorded
+            if "stopped" in raw or series and report(p, w, raw)["summary"] not in (*IN_PART, "not offered", "not supported yet"):  # once more, in a process of its own, before it is recorded
                 if series:
                     series.end()
                 raw, private = run_job(args.system, python, args, home, job)
