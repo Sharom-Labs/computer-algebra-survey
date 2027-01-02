@@ -265,11 +265,28 @@
  "approach": null,
  "check": {
   "method": "solutions",
-  "none": "for general values of the parameters"
+  "none": "for general values of the parameters",
+  "special": [
+   {
+    "a": "5",
+    "x": "3",
+    "y": "4",
+    "z": "-4",
+    "s": "3",
+    "r": "5",
+    "t": "0",
+    "known": [
+     {
+      "d": "0",
+      "c": "0"
+     }
+    ]
+   }
+  ]
  },
  "reference": {
   "kind": "derived",
-  "how": "Three points have one circle through them, and its radius is a only for special points. Mathematica and sympy-Bela say so too."
+  "how": "Three points have one circle through them, and its radius is a only for special points. So there is no solution in general, but there is one for such points, and an answer has to say so."
  },
  "source": {
   "written_for": "Maxima",

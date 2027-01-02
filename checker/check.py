@@ -530,6 +530,8 @@ def solutions(problem, check, goal, answer, points, tolerance):
         for s in case.get("solutions", []):
             # an unknown that is missing, or equal to itself, may have any value: take the one of this point
             free = [u for u in unknowns if s.get(u, u) == u]
+            if any(x[:2] == ["opaque", "guard"] and never(x[3], env, unknowns) for u in s for x in walk(s[u]) if isinstance(x, list)):
+                continue  # its own condition about the parameters doesn't hold here
             if len(free) < len(unknowns) and not any(u in symbols(s[u]) for u in unknowns if u not in free):
                 before = len(got)
                 for t in [{u: here[u] for u in free}, *tries(free)]:  # the first values that the answer's own condition allows
@@ -637,6 +639,16 @@ def solutions(problem, check, goal, answer, points, tolerance):
     complete = "some missing" if missing else "every result" if whole else "not known"
     conditions = "dropped" if dropped else "needlessly narrow" if left_out and check.get("known") else "all stated" if states else "none needed" if not params or check.get("special") else "not known"
     return found("yes", complete, conditions, complete_why=lost(missing) or ("" if whole else "a search found no others" if says_all else "the system gives one solution of possibly several"), conditions_why=dropped or left_out)
+
+
+def never(condition, env, unknowns):
+    """Is a condition false for these parameters, whatever the unknowns are?"""
+    if isinstance(condition, list) and condition[0] in ("and", "or"):
+        return (any if condition[0] == "and" else all)(never(c, env, unknowns) for c in condition[1:])
+    try:
+        return not symbols(condition) & set(unknowns) and value(condition, env) is False
+    except (Undefined, Excluded):
+        return False
 
 
 def lost(text):

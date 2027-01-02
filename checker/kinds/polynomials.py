@@ -146,6 +146,26 @@ def _partial_fractions(problem, check, goal, answer, points):
     return r
 
 
+def _expanded(problem, check, goal, answer, points):
+    """The same value, and no sum is left that is multiplied with something or raised to a power such as 2. A number in front of everything,
+    a sum in a denominator, and a sum with a symbol as its exponent may stay."""
+    v = answer["value"]
+    r = compare([(point_text(p, p), lambda p=p: value(v, p), lambda p=p: value(goal["of"], p)) for p in points], [], mp.mpf(10) ** -12, conditional(v))
+
+    def left(e):
+        if isinstance(e, list) and e[0] in ("add", "subtract", "negate"):
+            return next(filter(None, map(left, e[1:])), None)
+        if isinstance(e, list) and e[0] == "divide" and not symbols(e[2]):
+            return left(e[1])
+        factors = [(x, k) for x, k in factors_of(e) if symbols(x) and k > 0]
+        if len(factors) == 1 and factors[0][1] == 1 and factors[0][0] != e:
+            return left(factors[0][0])
+        return next((show(x) for x, k in factors if isinstance(x, list) and x[0] in ("add", "subtract") and (k > 1 or len(factors) > 1)), None)
+    if r["correct"] == "yes" and (rest := left(v)):
+        return found("yes", "some missing", complete_why=f"{rest[:100]} isn't multiplied out")
+    return r
+
+
 def _continued_fraction(problem, check, goal, answer, points):
     """a0 + 1/(a1 + 1/(a2 + ...)) is the function again, and every part is a polynomial. There is more than one such fraction."""
     v, x = answer["value"], goal["variable"]
@@ -203,4 +223,4 @@ def _ideal(problem, check, goal, answer, points):
     return found("yes", "every result", "none needed")
 
 
-METHODS = {"factored": _factored, "proportional": _proportional, "partial_fractions": _partial_fractions, "continued_fraction": _continued_fraction, "ideal": _ideal}
+METHODS = {"factored": _factored, "proportional": _proportional, "partial_fractions": _partial_fractions, "continued_fraction": _continued_fraction, "expanded": _expanded, "ideal": _ideal}

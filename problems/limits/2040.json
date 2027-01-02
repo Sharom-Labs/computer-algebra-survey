@@ -14,7 +14,7 @@
  "origin_kind": "question",
  "drawn": "chosen",
  "wanted": "A limit that needs the assumption about the base.",
- "text": "limit of x^n as n -> oo, for x < 1",
+ "text": "limit of x^n as n -> oo, for 0 < x < 1",
  "problem": {
   "operation": "limit",
   "of": [

@@ -3,7 +3,7 @@
 The assumptions of a problem are given once, as $Assumptions, which Integrate, Sum, Limit, FullSimplify, Refine, and Solve use.
 DSolve is asked without any, because its Assumptions are meant for parameters, and $Assumptions about the variables can spoil its answer.
 An answer that isn't right is asked for again in two other styles: "plain", without assumptions, and "option", with the
-assumptions as the option of the function. survey.py keeps the first that is right, and lists the others with it.
+assumptions as the option of the function, and for Solve with MaxExtraConditions -> All. survey.py keeps the first that is right, and lists the others with it.
 Every answer carries its call, with the names of the problem, so that a reader can repeat it.
 If Solve returns unevaluated, or says that inverse functions may have lost solutions, it is asked again with Method -> Reduce,
 as its message recommends.
@@ -124,6 +124,8 @@ class Job:
         """The same call with the assumptions as its option. DSolve's are about parameters, so the variables are left out."""
         if s["operation"] == "decide" and s["claim"][0] == "eq" and not s.get("structural"):  # a claim about a formula can be refuted with numbers
             return f"If[PossibleZeroQ[{self.w(['subtract', *s['claim'][1:]])}], {call}, False]"
+        if s["operation"] == "solve" and call.startswith("survey$solve["):  # by default, Solve leaves out solutions that need a condition on the parameters
+            return f"{call[7:][0].upper()}{call[8:-1]}, MaxExtraConditions -> All]"
         outer = call.split("[")[0]
         if outer not in OWN_OPTION or not call.endswith("]") or "Assumptions ->" in call:
             return call

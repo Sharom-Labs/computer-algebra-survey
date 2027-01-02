@@ -141,7 +141,7 @@
  ],
  "approach": null,
  "check": {
-  "method": "computed"
+  "method": "expanded"
  },
  "reference": {
   "kind": "direct",

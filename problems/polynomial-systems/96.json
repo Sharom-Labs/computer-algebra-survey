@@ -478,11 +478,31 @@
  "approach": null,
  "check": {
   "method": "solutions",
-  "none": "for general values of the parameters"
+  "none": "for general values of the parameters",
+  "special": [
+   {
+    "c": "4/5",
+    "b": "1",
+    "d": "0",
+    "v_e": "1",
+    "g": "0",
+    "f": "0",
+    "h": "1",
+    "v_i": "1",
+    "k": "0",
+    "j": "3/5",
+    "l": "4/5",
+    "known": [
+     {
+      "a": "3/5"
+     }
+    ]
+   }
+  ]
  },
  "reference": {
   "kind": "derived",
-  "how": "Six equations between 12 quantities, and a is the only unknown: five of them have to hold between the others already. Mathematica and sympy-Bela say so too."
+  "how": "Six equations between 12 quantities, and a is the only unknown: five of them have to hold between the others already. So there is no solution in general, but there is one where those equations hold, and an answer has to say so."
  },
  "source": {
   "written_for": "Maxima",

@@ -185,6 +185,7 @@ function content(p) {
   const box = el('div'), facts = el('dl');
   const fact = (k, ...v) => facts.append(el('dt', {}, k), el('dd', {}, ...v));
   fact('Wanted', p.wanted); fact('Problem', el('code', {}, p.text));
+  if (p.symbols) fact('Symbols', p.symbols);
   if (p.approach) { fact("Author's way", p.approach.author); fact('Better way', p.approach.better); }
   fact('Topic', [D.sections.topics[p.topic].title, ...(p.secondary_topics || []).map(t => D.sections.topics[t].title)].join('; '));
   fact('Labels', [p.subtopic, ...p.difficulties].filter(Boolean).join('; '));

@@ -859,11 +859,37 @@
  "approach": null,
  "check": {
   "method": "solutions",
-  "none": "for general values of the parameters"
+  "none": "for general values of the parameters",
+  "special": [
+   {
+    "l": "1",
+    "m": "0",
+    "n": "0",
+    "known": [
+     {
+      "a": "0",
+      "b": "1",
+      "c": "-1",
+      "d": "0",
+      "x": "1",
+      "f": "1",
+      "g": "1",
+      "h": "0",
+      "k": "0",
+      "p": "-3/2",
+      "q": "1/2",
+      "r": "3/2",
+      "s": "-1/2",
+      "u": "1/2",
+      "v": "1/2"
+     }
+    ]
+   }
+  ]
  },
  "reference": {
   "kind": "derived",
-  "how": "With the nine unknowns of the first matrix, X, and the vectors of the second, Y, as rows and columns, X*Y is lower triangular with diagonal -1, 1, 1, and Y*X is M = [[1, -2, 1], [0, 1, 0], [0, 2, -1]]. So M*(l, m, n) = (l, m, n), which needs m = n = 0. Mathematica says so too."
+  "how": "With the nine unknowns of the first matrix, X, and the vectors of the second, Y, as rows and columns, X*Y is lower triangular with diagonal -1, 1, 1, and Y*X is M = [[1, -2, 1], [0, 1, 0], [0, 2, -1]]. So M*(l, m, n) = (l, m, n), which needs m = n = 0. l, m, and n are parameters, so there is no solution in general, but there are for m = n = 0 and any other l than 0. An answer that says only that there is no solution leaves that out."
  },
  "source": {
   "written_for": "Sage",

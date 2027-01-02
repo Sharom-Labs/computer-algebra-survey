@@ -333,11 +333,39 @@
  "approach": null,
  "check": {
   "method": "solutions",
-  "none": "for general values of the parameters"
+  "none": "for general values of the parameters",
+  "special": [
+   {
+    "R1": "1",
+    "R2": "1",
+    "T1": "5",
+    "Tc": "3",
+    "dT": "1",
+    "Th": "4",
+    "R3": "1",
+    "V1": "0",
+    "V2": "2",
+    "i1": "1",
+    "i2": "1",
+    "i3": "0",
+    "i4": "2",
+    "THE": "2",
+    "R4": "1",
+    "Tf": "1",
+    "R5": "1",
+    "Ta": "1",
+    "ia": "1",
+    "known": [
+     {
+      "ifluid": "1"
+     }
+    ]
+   }
+  ]
  },
  "reference": {
   "kind": "derived",
-  "how": "Eight equations and one unknown: seven of them have to hold between the other quantities already. Mathematica and sympy-Bela say so too."
+  "how": "Eight equations and one unknown: seven of them have to hold between the other quantities already. So there is no solution in general, but there is one where those equations hold, and an answer has to say so."
  },
  "source": {
   "written_for": "Mathematica",

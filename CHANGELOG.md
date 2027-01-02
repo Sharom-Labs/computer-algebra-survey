@@ -24,10 +24,14 @@ Not frozen; anything may still change.
 - Notes on results that are left out begin with "missing:", so that nobody takes them for the answer.
 - Two corrections to the checker, both in favor of a system: a case that a system leaves unsolved was read as "no solution", and a condition on very small numbers, such as a coefficient of 10^-14 that isn't 0, was taken for one on 0.
 - Both pages let a reader choose which systems their tables show. The choice is part of the address.
-- "No solution" counts as right where the problem has none for general values of its parameters (eight random problems say so now).
+- "No solution" has dropped a condition where there is a solution for special values of the parameters. Seven problems say so now (1.3.96, 1.3.103, 1.3.109, 1.3.196, 1.5.95, 1.5.102, and 1.5.296); before, this answer counted as right there.
 - The checker takes any right continued fraction, not only one form, takes terms smaller than every power in an expansion, and allows for the rounding of large numbers in solutions of records with a tolerance. A compiled function that stops with an error at some points, and is right at the others, is right in part; before, it was wrong.
 - SymPy 1.14.0, Maxima 5.50.0, and FriCAS 1.4.0 have now run every problem, and their wrong answers were repeated by hand.
 - A solution that is right only where an equation without any unknown holds, and doesn't say so, is a dropped condition. If that equation can never hold, the answer is wrong.
+- Mathematica's `Solve` is asked a second time with `MaxExtraConditions -> All`, the option for solutions that need a condition on the parameters.
+- The text of 2.2.2040 says 0 < x < 1. The record always had a positive x, and every system was told so, but the text only said x < 1.
+- The list of results shows what every system is told about the symbols of a problem.
+- A product that was to be expanded is checked for being expanded, also in the four problems that were converted by a program.
 - Mathematica has now run every problem, also those of calculus and probability, and those about several cores.
 - Mathematica has now run the 238 problems drawn at random.
 - The checker judges each part of a general solution alone as well, tests families at values that their own conditions allow, and measures rounding against the size of the terms.

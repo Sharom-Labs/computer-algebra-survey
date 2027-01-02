@@ -72,7 +72,8 @@ equations, but gives allowed values only for some of the parameters without sayi
 without parameters that isn't allowed is not correct.
 The same holds for equations that contain no unknown: a solution that is right only where they hold, and doesn't say so, has dropped a
 condition. If they can never hold, it is not correct.
-It is always shown. If a system says that there is no solution, and there is one for ordinary values, that is not correct.
+It is always shown. If a system says that there is no solution, and there is one for ordinary values, that is not correct. If there is one
+only for special values of the parameters, and the answer doesn't say so, that is a dropped condition.
 
 Size is the number of numbers, symbols, and functions in an expression.
 

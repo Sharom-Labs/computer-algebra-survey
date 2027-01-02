@@ -159,6 +159,18 @@ def repeated(confirmed, key):
     return {**confirmed[entry["like"]], "like": entry["like"].split()[0]} if entry and "like" in entry else entry
 
 
+def about_the_symbols(p):
+    """What every system is told about the symbols, for a reader: "n: positive, integer"."""
+    words = {}
+    for name, facts in p["symbols"].items():
+        domain = facts.get("domain", "complex")
+        said = [x for x in (facts.get("sign"), {"natural": "integer, at least 0", "complex": None}.get(domain, domain)) if x]
+        said = ["positive"] if said == ["positive", "real"] else ["negative"] if said == ["negative", "real"] else said
+        if said:
+            words.setdefault(", ".join(said), []).append(name)
+    return "; ".join(f"{', '.join(names)}: {said}" for said, names in words.items())
+
+
 def results(records, stored):
     answers, confirmed = {}, json.loads((RESULTS / "confirmed.json").read_text())
     for d in stored:
@@ -167,7 +179,7 @@ def results(records, stored):
     stands = {d["system"]: standing(records, d) for d in stored}
     each = {d["system"]: {(r["id"], r["way"]): r for r in d["results"]} for d in stored}
     kept = ("id", "name", "title", "topic", "secondary_topics", "subtopic", "difficulties", "origin", "origin_kind", "wanted", "text", "approach", "drawn")
-    return [{**{k: p[k] for k in kept if k in p}, "number": full_number(p), **({"notes": n} if (n := re.sub(r" *Level: \w+\.", "", p.get("notes", "")).strip()) else {}), "reference": p["reference"], "stands": {s: x[p["id"]][0] for s, x in stands.items()}, **({"languages": {s: language_notes(p, x) for s, x in each.items()}} if languages(p) else {}), "ways": [{"name": w["name"], "text": w["text"], "answers": answers.get(p["id"], {}).get(w["name"], {})} for w in p["ways"]],
+    return [{**{k: p[k] for k in kept if k in p}, "number": full_number(p), **({"symbols": about} if (about := about_the_symbols(p)) else {}), **({"notes": n} if (n := re.sub(r" *Level: \w+\.", "", p.get("notes", "")).strip()) else {}), "reference": p["reference"], "stands": {s: x[p["id"]][0] for s, x in stands.items()}, **({"languages": {s: language_notes(p, x) for s, x in each.items()}} if languages(p) else {}), "ways": [{"name": w["name"], "text": w["text"], "answers": answers.get(p["id"], {}).get(w["name"], {})} for w in p["ways"]],
              "for": p["source"]["written_for"], "site": p["source"]["site"], "url": p["source"]["url"], "license": p["source"]["license"]} for p in records]
 
 

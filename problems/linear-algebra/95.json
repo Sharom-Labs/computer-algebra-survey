@@ -1148,11 +1148,40 @@
  "approach": null,
  "check": {
   "method": "solutions",
-  "none": "for general values of the parameters"
+  "none": "for general values of the parameters",
+  "special": [
+   {
+    "x0": "0",
+    "x1": "1",
+    "x2": "3",
+    "x3": "6",
+    "y0": "0",
+    "y1": "1",
+    "y2": "2",
+    "y3": "3",
+    "c3": "0",
+    "known": [
+     {
+      "a0": "0",
+      "b0": "4/3",
+      "c0": "-1/3",
+      "d0": "0",
+      "a1": "3/5",
+      "b1": "5/12",
+      "c1": "-1/30",
+      "d1": "1/60",
+      "a2": "13/15",
+      "b2": "16/45",
+      "c2": "1/135",
+      "d2": "0"
+     }
+    ]
+   }
+  ]
  },
  "reference": {
   "kind": "derived",
-  "how": "The last two equations contain no unknown, and hold only for special points. Mathematica and sympy-Bela say so too."
+  "how": "The last two equations contain no unknown, and hold only for special points. So there is no solution in general, but there is one where those equations hold, and an answer has to say so."
  },
  "source": {
   "written_for": "Maple",
