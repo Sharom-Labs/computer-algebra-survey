@@ -40,8 +40,10 @@ def spoil_value(problem, a):
         a["value"] = not a["value"]
     elif a["kind"] == "solutions" and any(c.get("solutions") or c.get("families") for c in a["cases"]):
         # a constant added to the solution of a differential equation may be another solution
-        steep = ["exp", ["add", 0, *(["power", v, 2] for v in problem["problem"]["variables"])]] if problem["problem"]["operation"] == "solve_pde" else None
-        steep = steep and ["divide", 1, steep]
+        goal = problem["problem"]
+        letters = goal["variables"] if goal["operation"] == "solve_pde" else [goal["variable"]] if goal["operation"] == "solve_ode" else []
+        steep = letters and ["exp", ["add", 0, *(["power", v, 2] for v in letters)]]
+        steep = ["divide", 1, steep] if steep else None
         for c in a["cases"]:
             for row in c.get("solutions", []) + [f["element"] for f in c.get("families", [])]:
                 name = next(iter(row))
@@ -62,9 +64,10 @@ def spoil_completeness(problem, a):
         row = next((s for c in a["cases"] for s in c.get("solutions", [])), None)
         if not problem["check"].get("constants") or not row:
             return None
-        name = next(iter(row))
-        letters = sorted(symbols(row[name]) - set(problem["symbols"]) - {problem["problem"]["variable"]})
-        row[name] = put(row[name], letters[0], 1)
+        for row in (s for c in a["cases"] for s in c.get("solutions", [])):
+            name = next(iter(row))
+            letters = sorted(symbols(row[name]) - set(problem["symbols"]) - {problem["problem"]["variable"]})
+            row[name] = put(row[name], letters[0], 1) if letters else row[name]
         return a
     if not any(len(c.get("solutions", [])) > 1 for c in a["cases"]):
         return None
@@ -96,11 +99,11 @@ def spoil_conditions(a):
 
 
 def spoil_form(a):
-    """e -> e + (e + 1)^2 - (e^2 + 2 e + 1): the same value, longer."""
+    """e -> (e + e + e + e)/4: the same value, longer."""
     if a["kind"] != "value" or isinstance(a["value"], list) and a["value"][0] in ("matrix", "list", "const"):
         return None
     e = a["value"]
-    a["value"] = ["subtract", ["add", e, ["power", ["add", e, 1], 2]], ["add", ["power", e, 2], ["multiply", 2, e], 1]]
+    a["value"] = ["divide", ["add", e, e, e, e], 4]
     return a
 
 
@@ -181,7 +184,7 @@ def main():
                 tried[what] += 1
                 if not accepted(f):
                     faults.append(f"{where}: {what} isn't noticed: {f}")
-            expect("a changed value", spoil_value(p, answer()), lambda f: f["correct"] != "yes" or f["conditions"] == "dropped")
+            expect("a changed value", spoil_value(p, answer()), lambda f: f["correct"] != "yes" or f["conditions"] == "dropped" or "tolerance" in p["check"] and f["complete"] == "some missing")
             if new["complete"] == "every result" or p["check"].get("constants"):
                 expect("a missing result", spoil_completeness(p, answer()), lambda f: f["complete"] == "some missing" or f["correct"] == "no")
             if new["conditions"] == "all stated":

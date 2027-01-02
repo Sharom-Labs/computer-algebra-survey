@@ -181,6 +181,8 @@ def summary(problem, way, r):
         return "returned unchanged"
     if r["outcome"] == "partly answered":
         return "partly answered"
+    if r["notes"].get("correct_why", "").startswith("still contains"):  # a letter that was to be replaced
+        return "partly answered"
     if r["correct"] != "yes":
         return "not supported yet"  # by our checker
     if r["complete"] == "some missing":

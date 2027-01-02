@@ -326,7 +326,7 @@ def _findings(problem, way, answer):
         names |= {x for _, new in goal.get("replace", []) for x in symbols(new)} if known is None else set()
         left = symbols(v) & set(check.get("free_of", []))
         if left:
-            return found("yes", "some missing", complete_why=f"still contains {', '.join(left)}")
+            return found("undecided", correct_why=f"still contains {', '.join(left)}")
         seen, distinct = set(), []
         for p in points:
             key = tuple(str(p.get(n)) for n in sorted(names))
@@ -563,6 +563,16 @@ def region(goal, check, answer):
     x, claims = goal["unknowns"][1], goal["equations"][1:]
     grid = [mp.mpf(k) / 7 + mp.mpf("0.013") for k in range(-60, 61)] + [value(tree(p), {}) for p in check.get("points", [])]
     case, missing = answer["cases"][0], ""
+    # single points lie between the places of the grid: those that the answer names, and the roots of the equations
+    grid += [value(s[x], {}) for s in case["solutions"]] if "region" not in case else []
+    for c in claims:
+        if c[0] == "eq":
+            for start in range(-9, 10, 2):
+                try:
+                    root = mp.findroot(lambda t: value(c[1], {x: t}) - value(c[2], {x: t}), mp.mpf(start) + mp.mpf("0.013"))
+                except (ValueError, ZeroDivisionError, Undefined, TypeError):
+                    continue
+                grid += [root] if isinstance(root, mp.mpf) else []
 
     def inside(t):
         if "region" in case:
