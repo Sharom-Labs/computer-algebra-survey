@@ -9,10 +9,11 @@ Two further kinds of job: `before` holds jobs to run first in the same process (
 import json
 import os
 import resource
-import subprocess
 import sys
 import time
 import warnings
+
+from processes import megabytes
 
 
 def run(system, job, out, progress):
@@ -43,11 +44,6 @@ def run(system, job, out, progress):
         if answer["kind"] == "none":
             break
     del out["at_step"]
-
-
-def megabytes():
-    """Memory in use now, not the peak."""
-    return int(subprocess.run(["ps", "-o", "rss=", "-p", str(os.getpid())], capture_output=True, text=True).stdout or 0) // 1024
 
 
 def main(system):
