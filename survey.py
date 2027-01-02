@@ -118,6 +118,13 @@ def end_all(*_):
     sys.exit("stopped")
 
 
+NOT_STARTED = 75  # an adapter's exit code: the system never started, for example because every license was in use
+
+
+def not_started():
+    sys.exit("The system didn't start, so this problem has no result and stays \"not run yet\". Everything before it is stored; run the same command again later.")
+
+
 def run_job(system, python, args, home, job):
     path = [ROOT / "checker", ROOT / "systems/shared", *([Path(args.library).resolve()] if args.library else [])]
     env = {"PATH": "/usr/bin:/bin", "HOME": home, "RAYON_NUM_THREADS": "1", "PYTHONHASHSEED": "0", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONIOENCODING": "utf-8", "PYTHONPATH": ":".join(map(str, path)),
@@ -139,13 +146,16 @@ def run_job(system, python, args, home, job):
         time.sleep(0.1)
         _, memory, paused = group_usage(child.pid)
         peak = max(peak, memory)
-        if paused:  # paused from outside: that time doesn't count
+        waiting = os.pread(errors.fileno(), 20, max(0, os.fstat(errors.fileno()).st_size - 10)).endswith(b"@@waiting\n")
+        if paused or waiting:  # paused from outside, or without a license so far: that time doesn't count
             started += time.monotonic() - before
         if peak > MEMORY_KB or time.monotonic() - started > WALL_SECONDS:
             stopped = "too much memory" if peak > MEMORY_KB else "too slow (wall time)"
             os.killpg(child.pid, signal.SIGKILL)
             break
     code = child.wait()
+    if code == NOT_STARTED:
+        not_started()
     output.seek(0), errors.seek(0)
     out, err = output.read(), errors.read()
     output.close(), errors.close()
@@ -173,7 +183,8 @@ class Series:
         self.child = subprocess.Popen(["nice", "-n", "10", sys.executable, str(ROOT / "systems" / self.system / "adapter.py"), "series"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, env=env, start_new_session=True)
         STARTED[:] = [c for c in STARTED if c.poll() is None] + [self.child]
         self.left = self.size
-        self.read(1800, None)  # ready
+        if "stopped" in self.read(3600, None)[0]:  # not ready: the adapter gives up by itself before that
+            not_started()
 
     def end(self):
         if self.child and self.child.poll() is None:
