@@ -22,9 +22,14 @@
    "238 drawn at random from real programs, beside those chosen by hand"
   ],
   [
-   "now",
+   "done",
    "1,000 problems",
-   "all topics, as even as the material allows"
+   "every topic has at least a dozen"
+  ],
+  [
+   "now",
+   "Every system on every problem",
+   "and every difference settled"
   ],
   [
    "next",
@@ -32,12 +37,12 @@
    "each with its own rules"
   ],
   [
-   "next",
+   "now",
    "Practical abilities",
    "numerics, code generation, plotting, proofs, and stopping"
   ],
   [
-   "next",
+   "done",
    "Facts about each system",
    "license, price, source, and supported computers"
   ],
