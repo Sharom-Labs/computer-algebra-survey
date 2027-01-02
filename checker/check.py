@@ -218,7 +218,13 @@ def truth(goal, env):
             raise Undefined("empty or long sum")
         if mp.isinf(high):
             with mp.workdps(30):
-                total, error = mp.nsum(lambda k: f(mp.mpf(int(k))), [int(low), mp.inf], error=True)
+                settled = mp.nsum(lambda k: f(mp.mpf(int(k))), [int(low), mp.inf], error=True)
+            # with one of its methods, nsum returns the sum alone although the error was asked for
+            total, error = settled if isinstance(settled, tuple) else (settled, None)
+            if error is None:
+                with mp.workdps(45):
+                    again = mp.nsum(lambda k: f(mp.mpf(int(k))), [int(low), mp.inf])
+                error = abs(again - total)
             if error > 1e-12 * (1 + abs(total)):
                 raise Undefined("the sum doesn't settle")
             return total
