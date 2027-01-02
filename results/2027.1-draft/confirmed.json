@@ -202,5 +202,175 @@
    "call": "simplify(Add(*[cos(k*x)/sin((k + 1)*x)**2/(2 + cos(k*x)) for k in range(1, 13)])), and Ctrl-C after 7 s",
    "numbers": "Still running after 32 more seconds of processor time. Ctrl-C in the first 5 s stops it at once."
   }
+ },
+ "sympy": {
+  "230 direct": {
+   "call": "solve([x1*x3 - 1, x2*x3 + x1*x4 - 5, 2*x2*x4 - 12], [x1, x2, x3, x4], dict=True), with integer symbols",
+   "numbers": "The first solution has x3 = x4/2. With x4 = 1, x3 = 1/2 is not a integer, and nothing says that x4 is restricted."
+  },
+  "1118 direct": {
+   "call": "solve([4*u - 3*v + 4*w + 3*z - 1, -3*u - 4*v + 3*w - 4*z], [u, v, w, z], dict=True), with integer symbols",
+   "numbers": "With w = z = 0, the answer gives u = 4/25."
+  },
+  "2188 direct": {
+   "call": "residue(gamma(z), z, -n), with a nonnegative integer n",
+   "numbers": "Gives 0. With n = 0, the same function gives 1."
+  },
+  "2254 direct": {
+   "call": "P(Abs(X - Y) > Rational(1, 2)), with X and Y uniform from 0 to 1",
+   "numbers": "Gives 0. The two triangles where |X - Y| > 1/2 have the area 1/8 each, so it is 1/4."
+  },
+  "3128 direct": {
+   "call": "ImplicitRegion((x, y, z), x**2 + y**2 - x**2*z + y**2*z + z**2 - 1).rational_parametrization(('t', 's'))",
+   "numbers": "For t = s = 1 it gives (-1.0606602, 0.35355339, -2.0606602). There, the left side of the equation is 6.557, not 0."
+  },
+  "4018 direct": {
+   "call": "lambdify(t, Integer(1))(array([1., 2., 3.]))",
+   "numbers": "Gives one number, 1, for three."
+  },
+  "4019 direct": {
+   "call": "lambdify((a, x), diff(asin(a**x), x))(0.999999, 0.001)",
+   "numbers": "Gives -0.022360685043. With 60 digits the same formula gives -0.022360685354."
+  },
+  "4020 direct": {
+   "call": "lambdify(p, Piecewise((1, And(p > -Rational(1, 10**10), p < Rational(1, 10**10))), (1/p, True)))(0.0)",
+   "numbers": "ZeroDivisionError. 0 lies between the two bounds, so it is 1."
+  },
+  "4021 direct": {
+   "call": "lambdify((x, m, s), Rational(1, 2) + erf((log(x) - m)/sqrt(2*s**2))/2)(1e-4, 0, 1)",
+   "numbers": "Gives 0. erfc(-log(x)/sqrt(2))/2 is 1.6255e-20."
+  },
+  "4022 direct": {
+   "call": "lambdify((x, y), log(exp(x) + exp(y))), at (1000, 999) and (-1000, -1001)",
+   "numbers": "Gives inf and -inf. 1000 + log(1 + exp(-1)) is 1000.3133, and -1000 + log(1 + exp(-1)) is -999.6867."
+  },
+  "4023 direct": {
+   "call": "lambdify((w, k), log((k - w)*exp((k - w)**5)))(1.0, 5.5)",
+   "numbers": "Gives inf. log(4.5) + 4.5**5 is 1846.785."
+  },
+  "4024 direct": {
+   "call": "lambdify(x, 102/(2*x**3)*(sqrt(1 + Rational(408, 103)*x**3 + (2*x**3/103)**2) - 1)), at 1e-4 and 1e-6",
+   "numbers": "Gives 101.01253 and 0. With 60 digits it is 101.00971 at 1e-4."
+  },
+  "4026 direct": {
+   "call": "lambdify((t, p), Piecewise((t**(1 - p)/(1 - p), Ne(p, 1)), (log(t), True)))(10.0, 1.0)",
+   "numbers": "ZeroDivisionError. log(10) is 2.302585."
+  },
+  "4032 direct": {
+   "call": "lambdify((a, b, c), (-b + sqrt(b**2 - 4*a*c))/(2*a))(1.0, 1e8, 1.0)",
+   "numbers": "Gives -7.45e-9. With 60 digits it is -1.00e-8."
+  },
+  "4034 rust": {
+   "call": "rust_code(Piecewise((2*x, And(x > -10, x < 0)), (1, x > 0), (nan, True)))",
+   "numbers": "The cases are 2.0*x and the integer 1. rustc: if and else have incompatible types. The same with assign_to."
+  },
+  "4040 fortran": {
+   "call": "fcode(real_root(x, 3), standard=2008, source_format='free'), with a real x",
+   "numbers": "Gives merge(cmplx(0d0, 0d0), x/abs(x), ...). gfortran: the first two arguments of merge must have the same type. The same with assign_to."
+  },
+  "4042 c": {
+   "call": "ccode(51*(sqrt(1 + Rational(408, 103)*x**3 + 4*x**6/10609) - 1)/x**3)",
+   "numbers": "Compiled and run at x = 1e-4, the code gives 101.01253. With 60 digits it is 101.00971."
+  },
+  "4042 fortran": {
+   "call": "fcode(51*(sqrt(1 + Rational(408, 103)*x**3 + 4*x**6/10609) - 1)/x**3)",
+   "numbers": "Compiled and run at x = 1e-4, the code gives 101.01076. With 60 digits it is 101.00971."
+  },
+  "4042 javascript": {
+   "call": "jscode(51*(sqrt(1 + Rational(408, 103)*x**3 + 4*x**6/10609) - 1)/x**3)",
+   "numbers": "Run at x = 1e-4, the code gives 101.01076. With 60 digits it is 101.00971."
+  },
+  "4042 rust": {
+   "call": "rust_code(51*(sqrt(1 + Rational(408, 103)*x**3 + 4*x**6/10609) - 1)/x**3)",
+   "numbers": "Gives (...).sqrt() - 1. rustc: cannot subtract a integer from f64."
+  },
+  "4045 fortran": {
+   "call": "fcode(Piecewise(..., (1/(sign(y) - y), abs(y) < 1), ...), assign_to='result', standard=2008, source_format='free')",
+   "numbers": "Gives merge(cmplx(0d0, 0d0), y/abs(y), ...) for sign(y). gfortran: the first two arguments of merge must have the same type."
+  },
+  "4035 rust": {
+   "call": "rust_code(diff(1 + exp(-(sqrt(x*x + M*M) - mu)/T), M)), with real symbols",
+   "numbers": "Gives (mu - (...).sqrt()*T.recip()).exp(): the parentheses around the difference are lost, so only one of its terms is divided by T. At x = 1, M = 2, mu = 1/2, T = 3/2, the code gives -0.2214 instead of -0.1874."
+  },
+  "4037 rust": {
+   "call": "rust_code((x + 1)*exp(x)*3*(mu + 1)/(M + T)), as a small example of the same fault",
+   "numbers": "Gives 3.0*mu + 1.0*x + 1.0*x.exp()*(M + T).recip(): the parentheses around the sums are lost."
+  },
+  "2175 direct": {
+   "call": "integrate(1/(a + b*cos(t)), (t, 0, 2*pi)), with positive a and b",
+   "numbers": "Gives 0. For a = 2, b = 1 the same function gives 2*sqrt(3)*pi/3, that is 3.6276."
+  },
+  "2180 direct": {
+   "call": "residue(exp(z - 1/z), z, 0)",
+   "numbers": "Gives 0. The coefficient of 1/z in exp(z)*exp(-1/z) is -J_1(2), that is -0.5767."
+  },
+  "2244 direct": {
+   "call": "density(X**2)(y), with X = Normal(\"X\", 0, 1) and a real y",
+   "numbers": "Gives exp(-y/2)/(sqrt(2*pi)*Abs(sqrt(y))) for every real y. At y = -1 that is 0.6577, but X^2 is never negative, so it is 0."
+  },
+  "2252 direct": {
+   "call": "P(Max(X, Y) - Min(X, Y) < Rational(1, 3)), with X and Y uniform from 0 to 1",
+   "numbers": "Gives 0. The two triangles that are left out have the area 2/9 each, so it is 5/9."
+  },
+  "2255 direct": {
+   "call": "density(X*Y)(z), with X uniform from 0 to 1 and Y uniform from 1 to 2",
+   "numbers": "Gives 0 for every z, also at z = 3/2. There it is log(2/(3/2)), that is 0.2877."
+  },
+  "1020 direct": {
+   "call": "solve(sqrt(x + 3 - 4*sqrt(x - 1)) + sqrt(x + 8 - 6*sqrt(x - 1)) - 1, x)",
+   "numbers": "Gives [], with a real x and without assumptions. x = 5, 7, and 10 satisfy the equation exactly."
+  },
+  "302 direct": {
+   "call": "integrate(1/(x**2 + l**2)**Rational(3, 2), x)",
+   "numbers": "Gives x/(l**3*sqrt(1 + x**2/l**2)). At x = 1, l = -1, its derivative is -0.3536, and the integrand is 0.3536."
+  },
+  "2047 direct": {
+   "call": "integrate(I*cos(exp(I*x)), (x, 0, 2*pi))",
+   "numbers": "Gives 0. Numerically it is 6.2832 i."
+  },
+  "2028 direct": {
+   "call": "limit(Piecewise((x**3, x < 3), (2, Eq(x, 3)), (-x**2, x > 3)), x, 3, \"+-\")",
+   "numbers": "Gives 2, and 2 from each side too. From the left it is 27, from the right -9."
+  },
+  "2032 author": {
+   "call": "limit(15*integrate(cos(t**2) - 1, (t, 0, x**3))/x**15, x, 0, \"+\")",
+   "numbers": "Gives oo. At x = 1/2 the expression is -1.49998, and the limit is -3/2."
+  },
+  "95 direct": {
+   "call": "solve(...) for the 12 unknowns",
+   "numbers": "Gives one solution. The last two equations contain none of the unknowns, and it drops them without a word: with numbers for the parameters they leave -0.361 and 0.161, and the other ten leave 0. The same in small: solve([x - 2, y - 3, y - 1], [x])."
+  },
+  "296 direct": {
+   "call": "solve([A*W + B*Y - I, 2*a*x - y - 2*a**2, y - 2*z - 2], [x, y, z], dict=True)",
+   "numbers": "Gives a solution for all A, B, W, Y, and I. It drops the first equation, which contains no unknown, without a word."
+  },
+  "315 direct": {
+   "call": "solve([x - 2, y - 3, y - 1], [x], dict=True)",
+   "numbers": "Gives [{x: 2}], although y can't be 3 and 1. With y as an unknown too, it gives []."
+  },
+  "161 direct": {
+   "call": "dsolve(y(x).diff(x, 2)*x*Abs(log(x)) - 2*y(x).diff(x), y(x), ics={y(0): 0, y(x).diff(x).subs(x, Rational(1, 2)): 1})",
+   "numbers": "Worked out, it gives C1 + x**((Abs(log(x)) + 2)/Abs(log(x)))*exp(2). For 0 < x < 1 that is C1 + x, and it leaves -2 in the equation instead of 0."
+  },
+  "2071 direct": {
+   "call": "summation((-1)**k*(n - k)**2*binomial(2*n, k), (k, 0, n)), with a positive integer n",
+   "numbers": "Gives 0 at n = 1. The sum is 1 there. At n = 2 and 3, 0 is right."
+  },
+  "2097 direct": {
+   "call": "fourier_transform(1/sqrt(2*pi)*sqrt(2/pi)*c/(c**2 + x**2), x, K) at K = -p/(2*pi), with c > 0 and a real p",
+   "numbers": "Gives exp(c*p). At c = p = 1 that is 2.718, and exp(-c*Abs(p)) = 0.3679 is right."
+  },
+  "2099 direct": {
+   "call": "fourier_transform(sin(a*x)/x, x, K) at K = p/(2*pi), with a > 0 and a real p",
+   "numbers": "At a = 1, p = -1/2, it gives 0. It is pi there, the same as at p = 1/2."
+  },
+  "2205 direct": {
+   "call": "integrate(integrate(exp(-k*Abs(x - y)), (y, c, d)), (x, a, b)), with positive a, b, c, d, and k",
+   "numbers": "Right for a < b, but 0 for a > b. At a = 2, b = 1, c = 3, d = 4, k = 1 it is -0.1470."
+  },
+  "196 direct": {
+   "call": "solve([-N*sin(phi) + m*v**2/r, N*cos(phi) - m*g], [v], dict=True)",
+   "numbers": "Gives two values of v for all N, m, g, and phi. It drops the second equation, which doesn't contain v, without a word. With numbers that break it, such as N = m = g = 1, phi = 1, there is no solution."
+  }
  }
 }

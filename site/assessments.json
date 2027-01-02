@@ -497,6 +497,87 @@
      4171
     ]
    }
+  },
+  "sympy": {
+   "formal-proofs": {
+    "answer": "none",
+    "line": "It gives no proofs.",
+    "link": "https://docs.sympy.org/latest/index.html",
+    "problems": [
+     4063,
+     4074
+    ]
+   },
+   "cancelling": {
+    "answer": "at-once",
+    "line": "All 13 long calculations stop at once.",
+    "link": "https://docs.sympy.org/latest/index.html",
+    "problems": [
+     4079,
+     4084,
+     4088,
+     4091
+    ]
+   },
+   "parallelism": {
+    "answer": "one",
+    "line": "One thread; several Python processes side by side work.",
+    "link": "https://docs.sympy.org/latest/index.html",
+    "problems": [
+     4092,
+     4100
+    ],
+    "measured": "A large determinant stays on one core. Separate Python processes, each with its own SymPy, run on several cores at once."
+   },
+   "speed": {
+    "answer": null,
+    "line": "Not timed yet.",
+    "link": null,
+    "problems": []
+   },
+   "expression-size": {
+    "answer": "medium",
+    "line": "Sums of a million terms work; nesting 100 deep can already fail.",
+    "link": "https://docs.sympy.org/latest/modules/core.html",
+    "problems": [
+     4118,
+     4121,
+     4122,
+     4130
+    ]
+   },
+   "saving-and-loading": {
+    "answer": "trusted",
+    "line": "Python's pickle; opening a file runs what is in it.",
+    "link": "https://docs.python.org/3/library/pickle.html",
+    "problems": [
+     4131,
+     4134,
+     4140,
+     4141
+    ]
+   },
+   "showing-steps": {
+    "answer": "one",
+    "line": "Antiderivatives only, by integral_steps.",
+    "link": "https://docs.sympy.org/latest/modules/integrals/integrals.html",
+    "problems": [
+     4149,
+     4150,
+     4156
+    ]
+   },
+   "units": {
+    "answer": "convert",
+    "line": "Converts well, but lets meters plus seconds stand; no °C or °F.",
+    "link": "https://docs.sympy.org/latest/modules/physics/units/index.html",
+    "problems": [
+     4161,
+     4166,
+     4167,
+     4159
+    ]
+   }
   }
  }
 }

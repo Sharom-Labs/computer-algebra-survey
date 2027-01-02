@@ -1,0 +1,15 @@
+{
+ "survey": "Computer Algebra Survey",
+ "edition": "2027.1-draft",
+ "edition_hash": "327862b5e9b1835ed5aa2703508f2c146c0fedcb4af6a19d675ad69ff94d0ba0",
+ "trial": true,
+ "system": "sympy",
+ "name": "SymPy",
+ "version": "1.14.0",
+ "build": "release",
+ "machine": "Darwin arm64",
+ "limits": {
+  "processor_seconds": 60,
+  "megabytes": 3500
+ }
+}
