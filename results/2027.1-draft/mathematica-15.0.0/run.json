@@ -1,7 +1,7 @@
 {
  "survey": "Computer Algebra Survey",
  "edition": "2027.1-draft",
- "edition_hash": "3918ec76a6cf6c75b7428a461a206bdadd4126acc1a10c875cf01ebeb6e3c6c2",
+ "edition_hash": "b5a1d15b39327f914e50e72f3e0308ed302924eb992c3f78c22139e3dc5a4de0",
  "trial": true,
  "system": "mathematica",
  "name": "Mathematica",
