@@ -22,6 +22,8 @@ def formulas(step):
 
 
 def bump(e, x=None, parts=1000):
+    if isinstance(e, list) and e[0] == "eq":  # an equation as the answer: one side of it
+        return ["eq", bump(e[1], x, parts), e[2]]
     return ["add", e, ["divide", x or 1, parts]]
 
 

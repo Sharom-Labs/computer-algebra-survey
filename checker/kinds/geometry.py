@@ -214,7 +214,7 @@ def _locus(problem, check, goal, answer, points):
     extra = symbols(e) - set(problem["symbols"])
     if extra:
         raise Unknown(f"symbol {sorted(extra)[0]}")
-    near = lambda r, s: any(abs(r - z) < 1e-6 * (1 + abs(r)) for z in s)
+    near = lambda r, s: any(abs(r - z) < 1e-10 * (1 + abs(r)) for z in s)
     for p in points[:4]:
         start = {v: mp.mpf(rng.uniform(-1, 1)) for v in letters}
         way = {v: mp.mpf(rng.uniform(0.5, 1.5)) * rng.choice((1, -1)) for v in letters}
