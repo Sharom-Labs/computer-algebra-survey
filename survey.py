@@ -300,19 +300,20 @@ def run(args):
                 sys.exit(f"This is another version than system.json says ({info['version']}).")
             v = report(p, w, raw)
             if v["summary"] not in ("right", "as asked", "not offered", "not supported yet"):
-                raw, v = other_styles(args, home, python, info, p, w, job, raw, v, log)
+                raw, v = other_styles(args, home, python, info, p, w, job, raw, v, log, series)
             rows[key] = {"id": key[0], "number": number(p), "way": key[1], **v, "answer": shown(raw), "date": datetime.date.today().isoformat(), "job": job_hash(job), "adapter": adapter, "raw": raw}
             print(line(p, w, rows[key]), flush=True)
             write(folder_of_run, head, rows.values(), topics, p["topic"])
 
 
-def other_styles(args, home, python, info, p, w, job, raw, v, log):
+def other_styles(args, home, python, info, p, w, job, raw, v, log, series=None):
     """Before an answer counts as wrong or incomplete, the system is asked again in the other documented styles that its adapter knows.
     The first right answer stands, otherwise the one in the usual style; the rest are listed in raw["also_asked"]."""
     from report import report
     tried, best = [], (raw, v)
     for style in info.get("styles", []):
-        other, private = run_job(args.system, python, args, home, {**job, "style": style})
+        again = {**job, "style": style}  # in the same kernel: a second one would wait for a licence while ours holds one and does nothing
+        other, private = series.run(again) if series else run_job(args.system, python, args, home, again)
         log.write(json.dumps({"id": p["id"], "way": w["name"], "style": style, **private}) + "\n")
         other.pop("version", None)
         if not other["steps"] and "stopped" not in other:
