@@ -1,0 +1,114 @@
+{
+ "id": 4059,
+ "name": "plot-reciprocal",
+ "title": "A hyperbola without its asymptote",
+ "since": "2027.1",
+ "topic": "plotting",
+ "secondary_topics": [],
+ "subtopic": "one curve",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "1/(x - 2), and no line that joins the two branches.",
+ "text": "plot 1/(x - 2) for x from -1/2 to 11/2",
+ "problem": {
+  "operation": "plot",
+  "of": [
+   "divide",
+   1,
+   [
+    "subtract",
+    "x",
+    2
+   ]
+  ],
+  "variable": "x",
+  "from": [
+   "divide",
+   -1,
+   2
+  ],
+  "to": [
+   "divide",
+   11,
+   2
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "plot",
+     "of": [
+      "divide",
+      1,
+      [
+       "subtract",
+       "x",
+       2
+      ]
+     ],
+     "variable": "x",
+     "from": [
+      "divide",
+      -1,
+      2
+     ],
+     "to": [
+      "divide",
+      11,
+      2
+     ]
+    }
+   ],
+   "text": [
+    "s1: plot 1/(x - 2) for x from -1/2 to 11/2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "plot",
+  "window": [
+   -15,
+   15
+  ],
+  "poles": [
+   "2"
+  ]
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker compares the drawn data with the function itself; poles and jumps were found by hand."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/2540294",
+  "license": "CC BY-SA 4.0",
+  "sha256": "d99795b61bebb3ec5ec23a72150b433a91adb6fe3d824545261295f9020abbaa"
+ },
+ "converted": "by hand"
+}

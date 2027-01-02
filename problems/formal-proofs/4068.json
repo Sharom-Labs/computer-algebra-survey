@@ -1,0 +1,99 @@
+{
+ "id": 4068,
+ "name": "prove-limit-of-sine-over-x",
+ "title": "The limit of sin(x)/x",
+ "since": "2027.1",
+ "topic": "formal-proofs",
+ "secondary_topics": [],
+ "subtopic": "a statement",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "sin(x)/x tends to 1 for x to 0, from both sides.",
+ "text": "prove has_limit(sin(x)/x, x, 0, answer)",
+ "problem": {
+  "operation": "prove",
+  "statement": {
+   "says": [
+    "has_limit",
+    [
+     "divide",
+     [
+      "sin",
+      "x"
+     ],
+     "x"
+    ],
+    "x",
+    0,
+    "answer"
+   ],
+   "bound": "x"
+  }
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "prove",
+     "statement": {
+      "says": [
+       "has_limit",
+       [
+        "divide",
+        [
+         "sin",
+         "x"
+        ],
+        "x"
+       ],
+       "x",
+       0,
+       "answer"
+      ],
+      "bound": "x"
+     }
+    }
+   ],
+   "text": [
+    "s1: prove has_limit(sin(x)/x, x, 0, answer)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "proof",
+  "value": "1"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The derivative of sine at 0."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": null,
+  "site": "Standard limit",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

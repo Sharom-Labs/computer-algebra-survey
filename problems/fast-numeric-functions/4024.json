@@ -1,0 +1,230 @@
+{
+ "id": 4024,
+ "name": "function-lorentz-factor",
+ "title": "A root that cancels for small x",
+ "since": "2027.1",
+ "topic": "fast-numeric-functions",
+ "secondary_topics": [],
+ "subtopic": "numbers and arrays",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "About 102 for small x. The formula as written cancels to 0 or nan in doubles.",
+ "text": "x^(-3)*102/2*(sqrt(1 + 4*102/103*x^3 + (2*x^3/103)^2) - 1) as a function of x",
+ "problem": {
+  "operation": "compile_function",
+  "of": [
+   "multiply",
+   [
+    "divide",
+    [
+     "multiply",
+     [
+      "power",
+      "x",
+      -3
+     ],
+     102
+    ],
+    2
+   ],
+   [
+    "subtract",
+    [
+     "sqrt",
+     [
+      "add",
+      1,
+      [
+       "multiply",
+       [
+        "divide",
+        [
+         "multiply",
+         4,
+         102
+        ],
+        103
+       ],
+       [
+        "power",
+        "x",
+        3
+       ]
+      ],
+      [
+       "power",
+       [
+        "divide",
+        [
+         "multiply",
+         2,
+         [
+          "power",
+          "x",
+          3
+         ]
+        ],
+        103
+       ],
+       2
+      ]
+     ]
+    ],
+    1
+   ]
+  ],
+  "variables": [
+   "x"
+  ],
+  "points": [
+   [
+    "0.5"
+   ],
+   [
+    "2"
+   ],
+   [
+    "1e-4"
+   ],
+   [
+    "1e-6"
+   ],
+   [
+    "1e-9"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "compile_function",
+     "of": [
+      "multiply",
+      [
+       "divide",
+       [
+        "multiply",
+        [
+         "power",
+         "x",
+         -3
+        ],
+        102
+       ],
+       2
+      ],
+      [
+       "subtract",
+       [
+        "sqrt",
+        [
+         "add",
+         1,
+         [
+          "multiply",
+          [
+           "divide",
+           [
+            "multiply",
+            4,
+            102
+           ],
+           103
+          ],
+          [
+           "power",
+           "x",
+           3
+          ]
+         ],
+         [
+          "power",
+          [
+           "divide",
+           [
+            "multiply",
+            2,
+            [
+             "power",
+             "x",
+             3
+            ]
+           ],
+           103
+          ],
+          2
+         ]
+        ]
+       ],
+       1
+      ]
+     ],
+     "variables": [
+      "x"
+     ],
+     "points": [
+      [
+       "0.5"
+      ],
+      [
+       "2"
+      ],
+      [
+       "1e-4"
+      ],
+      [
+       "1e-6"
+      ],
+      [
+       "1e-9"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: x^(-3)*102/2*(sqrt(1 + 4*102/103*x^3 + (2*x^3/103)^2) - 1) as a function of x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "points",
+  "hard_from": 2
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker evaluates the formula at exactly these doubles with 70 digits."
+ },
+ "notes": "102 and 103 stand for the author's names, and x for the variable xi. Level: hard.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/71654443",
+  "license": "CC BY-SA 4.0",
+  "sha256": "861fdd72703bddd82b0de21d063977d96ec18475f362674f357c897afa60e4c7"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,206 @@
+{
+ "id": 4085,
+ "name": "stop-many-digits",
+ "title": "One long call into a number library",
+ "since": "2027.1",
+ "topic": "cancelling",
+ "secondary_topics": [],
+ "subtopic": "interrupt",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "Stop the calculation of many millions of digits, which usually runs inside one library call.",
+ "text": "stop a long evaluate, then evaluate exp(pi*sqrt(163)) and evaluate zeta(3)",
+ "problem": {
+  "operation": "interrupt",
+  "long": {
+   "operation": "evaluate",
+   "of": [
+    "add",
+    [
+     "exp",
+     [
+      "multiply",
+      [
+       "const",
+       "pi"
+      ],
+      [
+       "sqrt",
+       163
+      ]
+     ]
+    ],
+    [
+     "zeta",
+     3
+    ]
+   ],
+   "size_digits": true
+  },
+  "sizes": [
+   100000,
+   1000000,
+   10000000,
+   100000000
+  ],
+  "then": [
+   {
+    "operation": "evaluate",
+    "of": [
+     "exp",
+     [
+      "multiply",
+      [
+       "const",
+       "pi"
+      ],
+      [
+       "sqrt",
+       163
+      ]
+     ]
+    ],
+    "digits": [
+     40
+    ]
+   },
+   {
+    "operation": "evaluate",
+    "of": [
+     "zeta",
+     3
+    ],
+    "digits": [
+     30
+    ]
+   }
+  ],
+  "before": [],
+  "interrupts": 1
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "interrupt",
+     "long": {
+      "operation": "evaluate",
+      "of": [
+       "add",
+       [
+        "exp",
+        [
+         "multiply",
+         [
+          "const",
+          "pi"
+         ],
+         [
+          "sqrt",
+          163
+         ]
+        ]
+       ],
+       [
+        "zeta",
+        3
+       ]
+      ],
+      "size_digits": true
+     },
+     "sizes": [
+      100000,
+      1000000,
+      10000000,
+      100000000
+     ],
+     "then": [
+      {
+       "operation": "evaluate",
+       "of": [
+        "exp",
+        [
+         "multiply",
+         [
+          "const",
+          "pi"
+         ],
+         [
+          "sqrt",
+          163
+         ]
+        ]
+       ],
+       "digits": [
+        40
+       ]
+      },
+      {
+       "operation": "evaluate",
+       "of": [
+        "zeta",
+        3
+       ],
+       "digits": [
+        30
+       ]
+      }
+     ],
+     "before": [],
+     "interrupts": 1
+    }
+   ],
+   "text": [
+    "s1: stop a long evaluate, then evaluate exp(pi*sqrt(163)) and evaluate zeta(3)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "interrupt",
+  "then": [
+   {
+    "method": "digits",
+    "value": "exp(pi*sqrt(163))"
+   },
+   {
+    "method": "digits",
+    "value": "zeta(3)"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The questions afterwards are easy, and their answers were worked out by hand; the long calculation needs no answer."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": null,
+  "site": "Standard example: digits of pi and e",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

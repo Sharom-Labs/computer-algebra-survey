@@ -1,0 +1,88 @@
+{
+ "id": 4014,
+ "name": "sine-of-ten-to-22",
+ "title": "Sine of a large number",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "one number",
+ "difficulties": [
+  "trap",
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "sin(10^22); the argument has to be reduced with many digits of pi.",
+ "text": "sin(10^22) to 15, 40 digits",
+ "problem": {
+  "operation": "evaluate",
+  "of": [
+   "sin",
+   [
+    "power",
+    10,
+    22
+   ]
+  ],
+  "digits": [
+   15,
+   40
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "evaluate",
+     "of": [
+      "sin",
+      [
+       "power",
+       10,
+       22
+      ]
+     ],
+     "digits": [
+      15,
+      40
+     ]
+    }
+   ],
+   "text": [
+    "s1: sin(10^22) to 15, 40 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": "sin(10^22)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The argument reduced by hand with a multiple of 2 pi."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": null,
+  "site": "Jean-Michel Muller, Elementary Functions: the usual test of argument reduction",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

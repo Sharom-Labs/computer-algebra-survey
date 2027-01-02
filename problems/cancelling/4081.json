@@ -1,0 +1,170 @@
+{
+ "id": 4081,
+ "name": "stop-before-memory-is-full",
+ "title": "A sum that eats the memory",
+ "since": "2027.1",
+ "topic": "cancelling",
+ "secondary_topics": [],
+ "subtopic": "interrupt",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Stop a calculation that makes more and more data, and get the memory back.",
+ "text": "stop a long expand, then expand (x + y + 1)^2",
+ "problem": {
+  "operation": "interrupt",
+  "long": {
+   "operation": "expand",
+   "of": [
+    "power",
+    [
+     "add",
+     "x",
+     "y",
+     "z",
+     "u",
+     "v",
+     "w",
+     1
+    ],
+    "n"
+   ]
+  },
+  "sizes": [
+   12,
+   20,
+   30,
+   45,
+   70
+  ],
+  "then": [
+   {
+    "operation": "expand",
+    "of": [
+     "power",
+     [
+      "add",
+      "x",
+      "y",
+      1
+     ],
+     2
+    ]
+   }
+  ],
+  "before": [],
+  "interrupts": 1
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  },
+  "z": {
+   "domain": "complex"
+  },
+  "u": {
+   "domain": "complex"
+  },
+  "v": {
+   "domain": "complex"
+  },
+  "w": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "interrupt",
+     "long": {
+      "operation": "expand",
+      "of": [
+       "power",
+       [
+        "add",
+        "x",
+        "y",
+        "z",
+        "u",
+        "v",
+        "w",
+        1
+       ],
+       "n"
+      ]
+     },
+     "sizes": [
+      12,
+      20,
+      30,
+      45,
+      70
+     ],
+     "then": [
+      {
+       "operation": "expand",
+       "of": [
+        "power",
+        [
+         "add",
+         "x",
+         "y",
+         1
+        ],
+        2
+       ]
+      }
+     ],
+     "before": [],
+     "interrupts": 1
+    }
+   ],
+   "text": [
+    "s1: stop a long expand, then expand (x + y + 1)^2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "interrupt",
+  "then": [
+   {
+    "method": "equals",
+    "value": "x^2 + y^2 + 1 + 2*x*y + 2*x + 2*y"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The questions afterwards are easy, and their answers were worked out by hand; the long calculation needs no answer."
+ },
+ "notes": "The author names no calculation; this one is ours. Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/2789",
+  "license": "CC BY-SA 3.0",
+  "sha256": "e10fb6ab21c6e9f6cc1e72ae50178adf31ff5fba2931cdd99f36a566559ffab7"
+ },
+ "converted": "by hand"
+}

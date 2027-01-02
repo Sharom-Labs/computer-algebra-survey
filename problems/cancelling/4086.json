@@ -1,0 +1,119 @@
+{
+ "id": 4086,
+ "name": "stop-many-permutations",
+ "title": "A count over all permutations",
+ "since": "2027.1",
+ "topic": "cancelling",
+ "secondary_topics": [],
+ "subtopic": "interrupt",
+ "difficulties": [
+  "size",
+  "clumsy"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Stop a list of n! elements without restarting the computer.",
+ "text": "stop a long list permutations, then compute factorial(9)",
+ "problem": {
+  "operation": "interrupt",
+  "long": {
+   "operation": "list_permutations",
+   "size_n": true
+  },
+  "sizes": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "then": [
+   {
+    "operation": "compute",
+    "of": [
+     "factorial",
+     9
+    ]
+   }
+  ],
+  "before": [],
+  "interrupts": 1
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "interrupt",
+     "long": {
+      "operation": "list_permutations",
+      "size_n": true
+     },
+     "sizes": [
+      9,
+      10,
+      11,
+      12
+     ],
+     "then": [
+      {
+       "operation": "compute",
+       "of": [
+        "factorial",
+        9
+       ]
+      }
+     ],
+     "before": [],
+     "interrupts": 1
+    }
+   ],
+   "text": [
+    "s1: stop a long list permutations, then compute factorial(9)"
+   ]
+  }
+ ],
+ "approach": {
+  "author": "Lists all permutations of 1 to n and counts those that begin with 1.",
+  "better": "The count is (n - 1)!."
+ },
+ "check": {
+  "method": "interrupt",
+  "then": [
+   {
+    "method": "equals",
+    "value": "362880"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The questions afterwards are easy, and their answers were worked out by hand; the long calculation needs no answer."
+ },
+ "notes": "Memory matters most here: 12! lists of 12 numbers don't fit. Level: easy.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/50375",
+  "license": "CC BY-SA 3.0",
+  "sha256": "6fd24863ba28fcc8d069d96716971fc4097c29c7959bf2552a184769223f12f3"
+ },
+ "converted": "by hand"
+}

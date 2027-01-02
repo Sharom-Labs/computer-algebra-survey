@@ -1,0 +1,137 @@
+{
+ "id": 4062,
+ "name": "plot-two-jumps",
+ "title": "A function with two jumps",
+ "since": "2027.1",
+ "topic": "plotting",
+ "secondary_topics": [],
+ "subtopic": "one curve",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "x, but 0 for 2 < x < 3, without vertical segments.",
+ "text": "plot piecewise([0, x > 2 and x < 3], [x, true]) for x from 0 to 5",
+ "problem": {
+  "operation": "plot",
+  "of": [
+   "piecewise",
+   [
+    "list",
+    0,
+    [
+     "and",
+     [
+      "gt",
+      "x",
+      2
+     ],
+     [
+      "lt",
+      "x",
+      3
+     ]
+    ]
+   ],
+   [
+    "list",
+    "x",
+    [
+     "const",
+     "true"
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": 0,
+  "to": 5
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "plot",
+     "of": [
+      "piecewise",
+      [
+       "list",
+       0,
+       [
+        "and",
+        [
+         "gt",
+         "x",
+         2
+        ],
+        [
+         "lt",
+         "x",
+         3
+        ]
+       ]
+      ],
+      [
+       "list",
+       "x",
+       [
+        "const",
+        "true"
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": 5
+    }
+   ],
+   "text": [
+    "s1: plot piecewise([0, x > 2 and x < 3], [x, true]) for x from 0 to 5"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "plot",
+  "window": [
+   -0.5,
+   5.5
+  ],
+  "jumps": [
+   "2",
+   "3"
+  ]
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker compares the drawn data with the function itself; poles and jumps were found by hand."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/10501",
+  "license": "CC BY-SA 3.0",
+  "sha256": "5ef2a87ad94dbbc3c0a91779dfde094cdf0f9d3db107d1002282c470b8c51980"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,88 @@
+{
+ "id": 4006,
+ "name": "gamma-at-149-halves",
+ "title": "Gamma function at a half-integer",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "one number",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "The gamma function at half-integers to 16, 64, and 1,024 digits.",
+ "text": "gamma(149/2) to 16, 64, 1,024 digits",
+ "problem": {
+  "operation": "evaluate",
+  "of": [
+   "gamma",
+   [
+    "divide",
+    149,
+    2
+   ]
+  ],
+  "digits": [
+   16,
+   64,
+   1024
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "evaluate",
+     "of": [
+      "gamma",
+      [
+       "divide",
+       149,
+       2
+      ]
+     ],
+     "digits": [
+      16,
+      64,
+      1024
+     ]
+    }
+   ],
+   "text": [
+    "s1: gamma(149/2) to 16, 64, 1,024 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": "gamma(149/2)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "gamma(n + 1/2) = (2n)! sqrt(pi)/(4^n n!)."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://github.com/Observatorio-de-Matematica/Maxima-References/blob/37a92d63e621a4cd189b67ac1161030055d0a250/mailing_list_2000-2016/2008.txt",
+  "license": null,
+  "sha256": "085d4fe91cd74b15e4aad6684e63f5b46306b830415c7cb0271201c7f7854fb0"
+ },
+ "converted": "by hand"
+}

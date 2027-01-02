@@ -1,0 +1,532 @@
+{
+ "id": 4041,
+ "name": "code-repeated-sines",
+ "title": "Repeated sines",
+ "since": "2027.1",
+ "topic": "code-generation",
+ "secondary_topics": [],
+ "subtopic": "one formula",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "pi sin(pi x) sin(pi y) + sin(pi y) sin(pi z).",
+ "text": "pi*sin(pi*x)*sin(pi*y) + sin(pi*y)*sin(pi*z) as source code",
+ "problem": {
+  "operation": "generate_code",
+  "of": [
+   "add",
+   [
+    "multiply",
+    [
+     "const",
+     "pi"
+    ],
+    [
+     "sin",
+     [
+      "multiply",
+      [
+       "const",
+       "pi"
+      ],
+      "x"
+     ]
+    ],
+    [
+     "sin",
+     [
+      "multiply",
+      [
+       "const",
+       "pi"
+      ],
+      "y"
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "sin",
+     [
+      "multiply",
+      [
+       "const",
+       "pi"
+      ],
+      "y"
+     ]
+    ],
+    [
+     "sin",
+     [
+      "multiply",
+      [
+       "const",
+       "pi"
+      ],
+      "z"
+     ]
+    ]
+   ]
+  ],
+  "variables": [
+   "x",
+   "y",
+   "z"
+  ],
+  "points": [
+   [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   [
+    "-0.7",
+    "1.2",
+    "0.4"
+   ],
+   [
+    "0.5",
+    "0.5",
+    "0.5"
+   ],
+   [
+    "1e-200",
+    "0.5",
+    "1e-200"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "c",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "add",
+      [
+       "multiply",
+       [
+        "const",
+        "pi"
+       ],
+       [
+        "sin",
+        [
+         "multiply",
+         [
+          "const",
+          "pi"
+         ],
+         "x"
+        ]
+       ],
+       [
+        "sin",
+        [
+         "multiply",
+         [
+          "const",
+          "pi"
+         ],
+         "y"
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "sin",
+        [
+         "multiply",
+         [
+          "const",
+          "pi"
+         ],
+         "y"
+        ]
+       ],
+       [
+        "sin",
+        [
+         "multiply",
+         [
+          "const",
+          "pi"
+         ],
+         "z"
+        ]
+       ]
+      ]
+     ],
+     "variables": [
+      "x",
+      "y",
+      "z"
+     ],
+     "language": "C",
+     "points": [
+      [
+       "0.1",
+       "0.2",
+       "0.3"
+      ],
+      [
+       "-0.7",
+       "1.2",
+       "0.4"
+      ],
+      [
+       "0.5",
+       "0.5",
+       "0.5"
+      ],
+      [
+       "1e-200",
+       "0.5",
+       "1e-200"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: pi*sin(pi*x)*sin(pi*y) + sin(pi*y)*sin(pi*z) as source code in C"
+   ]
+  },
+  {
+   "name": "fortran",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "add",
+      [
+       "multiply",
+       [
+        "const",
+        "pi"
+       ],
+       [
+        "sin",
+        [
+         "multiply",
+         [
+          "const",
+          "pi"
+         ],
+         "x"
+        ]
+       ],
+       [
+        "sin",
+        [
+         "multiply",
+         [
+          "const",
+          "pi"
+         ],
+         "y"
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "sin",
+        [
+         "multiply",
+         [
+          "const",
+          "pi"
+         ],
+         "y"
+        ]
+       ],
+       [
+        "sin",
+        [
+         "multiply",
+         [
+          "const",
+          "pi"
+         ],
+         "z"
+        ]
+       ]
+      ]
+     ],
+     "variables": [
+      "x",
+      "y",
+      "z"
+     ],
+     "language": "Fortran",
+     "points": [
+      [
+       "0.1",
+       "0.2",
+       "0.3"
+      ],
+      [
+       "-0.7",
+       "1.2",
+       "0.4"
+      ],
+      [
+       "0.5",
+       "0.5",
+       "0.5"
+      ],
+      [
+       "1e-200",
+       "0.5",
+       "1e-200"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: pi*sin(pi*x)*sin(pi*y) + sin(pi*y)*sin(pi*z) as source code in Fortran"
+   ]
+  },
+  {
+   "name": "rust",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "add",
+      [
+       "multiply",
+       [
+        "const",
+        "pi"
+       ],
+       [
+        "sin",
+        [
+         "multiply",
+         [
+          "const",
+          "pi"
+         ],
+         "x"
+        ]
+       ],
+       [
+        "sin",
+        [
+         "multiply",
+         [
+          "const",
+          "pi"
+         ],
+         "y"
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "sin",
+        [
+         "multiply",
+         [
+          "const",
+          "pi"
+         ],
+         "y"
+        ]
+       ],
+       [
+        "sin",
+        [
+         "multiply",
+         [
+          "const",
+          "pi"
+         ],
+         "z"
+        ]
+       ]
+      ]
+     ],
+     "variables": [
+      "x",
+      "y",
+      "z"
+     ],
+     "language": "Rust",
+     "points": [
+      [
+       "0.1",
+       "0.2",
+       "0.3"
+      ],
+      [
+       "-0.7",
+       "1.2",
+       "0.4"
+      ],
+      [
+       "0.5",
+       "0.5",
+       "0.5"
+      ],
+      [
+       "1e-200",
+       "0.5",
+       "1e-200"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: pi*sin(pi*x)*sin(pi*y) + sin(pi*y)*sin(pi*z) as source code in Rust"
+   ]
+  },
+  {
+   "name": "javascript",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "add",
+      [
+       "multiply",
+       [
+        "const",
+        "pi"
+       ],
+       [
+        "sin",
+        [
+         "multiply",
+         [
+          "const",
+          "pi"
+         ],
+         "x"
+        ]
+       ],
+       [
+        "sin",
+        [
+         "multiply",
+         [
+          "const",
+          "pi"
+         ],
+         "y"
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "sin",
+        [
+         "multiply",
+         [
+          "const",
+          "pi"
+         ],
+         "y"
+        ]
+       ],
+       [
+        "sin",
+        [
+         "multiply",
+         [
+          "const",
+          "pi"
+         ],
+         "z"
+        ]
+       ]
+      ]
+     ],
+     "variables": [
+      "x",
+      "y",
+      "z"
+     ],
+     "language": "JavaScript",
+     "points": [
+      [
+       "0.1",
+       "0.2",
+       "0.3"
+      ],
+      [
+       "-0.7",
+       "1.2",
+       "0.4"
+      ],
+      [
+       "0.5",
+       "0.5",
+       "0.5"
+      ],
+      [
+       "1e-200",
+       "0.5",
+       "1e-200"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: pi*sin(pi*x)*sin(pi*y) + sin(pi*y)*sin(pi*z) as source code in JavaScript"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "code",
+  "hard_from": 2
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker evaluates the formula at exactly these doubles with 70 digits."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/25309580",
+  "license": "CC BY-SA 3.0",
+  "sha256": "7900629a6e40e8b6f33a8864309f64bbb05f14e5516a67f4931564f5b036c35a"
+ },
+ "converted": "by hand"
+}

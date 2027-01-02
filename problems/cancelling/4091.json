@@ -1,0 +1,186 @@
+{
+ "id": 4091,
+ "name": "stop-twice-in-a-row",
+ "title": "Two interrupts shortly after each other",
+ "since": "2027.1",
+ "topic": "cancelling",
+ "secondary_topics": [],
+ "subtopic": "interrupt",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Press the key again because nothing seemed to happen; the session survives that too.",
+ "text": "stop a long sum, then sum k",
+ "problem": {
+  "operation": "interrupt",
+  "long": {
+   "operation": "sum",
+   "of": [
+    "divide",
+    [
+     "multiply",
+     [
+      "sin",
+      "k"
+     ],
+     [
+      "exp",
+      [
+       "sqrt",
+       "k"
+      ]
+     ]
+    ],
+    [
+     "add",
+     [
+      "power",
+      "k",
+      3
+     ],
+     [
+      "multiply",
+      "n",
+      "x"
+     ]
+    ]
+   ],
+   "variable": "k",
+   "from": 1,
+   "to": [
+    "multiply",
+    10000,
+    "n"
+   ]
+  },
+  "sizes": [
+   1,
+   30,
+   1000
+  ],
+  "then": [
+   {
+    "operation": "sum",
+    "of": "k",
+    "variable": "k",
+    "from": 1,
+    "to": 100
+   }
+  ],
+  "before": [],
+  "interrupts": 2
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer"
+  },
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "interrupt",
+     "long": {
+      "operation": "sum",
+      "of": [
+       "divide",
+       [
+        "multiply",
+        [
+         "sin",
+         "k"
+        ],
+        [
+         "exp",
+         [
+          "sqrt",
+          "k"
+         ]
+        ]
+       ],
+       [
+        "add",
+        [
+         "power",
+         "k",
+         3
+        ],
+        [
+         "multiply",
+         "n",
+         "x"
+        ]
+       ]
+      ],
+      "variable": "k",
+      "from": 1,
+      "to": [
+       "multiply",
+       10000,
+       "n"
+      ]
+     },
+     "sizes": [
+      1,
+      30,
+      1000
+     ],
+     "then": [
+      {
+       "operation": "sum",
+       "of": "k",
+       "variable": "k",
+       "from": 1,
+       "to": 100
+      }
+     ],
+     "before": [],
+     "interrupts": 2
+    }
+   ],
+   "text": [
+    "s1: stop a long sum, then sum k"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "interrupt",
+  "then": [
+   {
+    "method": "equals",
+    "value": "5050"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The questions afterwards are easy, and their answers were worked out by hand; the long calculation needs no answer."
+ },
+ "notes": "The author names no calculation; this one is ours. Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/120720",
+  "license": "CC BY-SA 3.0",
+  "sha256": "a9ee934a8c47aee1f9fb749129ddfef8b2c6522617842d7ad979031dbf73e700"
+ },
+ "converted": "by hand"
+}

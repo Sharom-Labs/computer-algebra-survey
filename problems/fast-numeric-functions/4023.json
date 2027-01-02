@@ -1,0 +1,162 @@
+{
+ "id": 4023,
+ "name": "function-log-of-overflowing-exponential",
+ "title": "Logarithm of an exponential that is too large",
+ "since": "2027.1",
+ "topic": "fast-numeric-functions",
+ "secondary_topics": [],
+ "subtopic": "numbers and arrays",
+ "difficulties": [
+  "trap",
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "log((k - w) exp((k - w)^5)); the value is ordinary, but the exponential is too large for a double.",
+ "text": "log((k - w)*exp((k - w)^5)) as a function of w, k",
+ "problem": {
+  "operation": "compile_function",
+  "of": [
+   "log",
+   [
+    "multiply",
+    [
+     "subtract",
+     "k",
+     "w"
+    ],
+    [
+     "exp",
+     [
+      "power",
+      [
+       "subtract",
+       "k",
+       "w"
+      ],
+      5
+     ]
+    ]
+   ]
+  ],
+  "variables": [
+   "w",
+   "k"
+  ],
+  "points": [
+   [
+    "4",
+    "5.5"
+   ],
+   [
+    "3",
+    "4.25"
+   ],
+   [
+    "1",
+    "5.5"
+   ],
+   [
+    "0",
+    "6"
+   ]
+  ]
+ },
+ "symbols": {
+  "w": {
+   "domain": "real"
+  },
+  "k": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "compile_function",
+     "of": [
+      "log",
+      [
+       "multiply",
+       [
+        "subtract",
+        "k",
+        "w"
+       ],
+       [
+        "exp",
+        [
+         "power",
+         [
+          "subtract",
+          "k",
+          "w"
+         ],
+         5
+        ]
+       ]
+      ]
+     ],
+     "variables": [
+      "w",
+      "k"
+     ],
+     "points": [
+      [
+       "4",
+       "5.5"
+      ],
+      [
+       "3",
+       "4.25"
+      ],
+      [
+       "1",
+       "5.5"
+      ],
+      [
+       "0",
+       "6"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: log((k - w)*exp((k - w)^5)) as a function of w, k"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "points",
+  "hard_from": 2
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker evaluates the formula at exactly these doubles with 70 digits."
+ },
+ "notes": "One term of the author's sum. Level: hard.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/25779297",
+  "license": "CC BY-SA 3.0",
+  "sha256": "f5204a451e1485ff49aa80f3ae83afae33c0e93d62b1528830797fb151f3ed3e"
+ },
+ "converted": "by hand"
+}

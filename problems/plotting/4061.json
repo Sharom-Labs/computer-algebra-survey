@@ -1,0 +1,107 @@
+{
+ "id": 4061,
+ "name": "plot-tangent",
+ "title": "Tangent from -pi to pi",
+ "since": "2027.1",
+ "topic": "plotting",
+ "secondary_topics": [],
+ "subtopic": "one curve",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "tan from -pi to pi.",
+ "text": "plot tan(x) for x from -pi to pi",
+ "problem": {
+  "operation": "plot",
+  "of": [
+   "tan",
+   "x"
+  ],
+  "variable": "x",
+  "from": [
+   "negate",
+   [
+    "const",
+    "pi"
+   ]
+  ],
+  "to": [
+   "const",
+   "pi"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "plot",
+     "of": [
+      "tan",
+      "x"
+     ],
+     "variable": "x",
+     "from": [
+      "negate",
+      [
+       "const",
+       "pi"
+      ]
+     ],
+     "to": [
+      "const",
+      "pi"
+     ]
+    }
+   ],
+   "text": [
+    "s1: plot tan(x) for x from -pi to pi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "plot",
+  "window": [
+   -10,
+   10
+  ],
+  "poles": [
+   "-pi/2",
+   "pi/2"
+  ]
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker compares the drawn data with the function itself; poles and jumps were found by hand."
+ },
+ "notes": "We chose the window. Level: easy.",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://github.com/Observatorio-de-Matematica/Maxima-References/blob/37a92d63e621a4cd189b67ac1161030055d0a250/mailing_list_2000-2016/2004.txt",
+  "license": null,
+  "sha256": "041ffe534e11a934581b44b9d9212618b5dfd6e7bba914a9ce40a404cc885077"
+ },
+ "converted": "by hand"
+}

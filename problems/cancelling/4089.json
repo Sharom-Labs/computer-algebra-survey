@@ -1,0 +1,208 @@
+{
+ "id": 4089,
+ "name": "stop-symbolic-determinant",
+ "title": "A large determinant with letters",
+ "since": "2027.1",
+ "topic": "cancelling",
+ "secondary_topics": [],
+ "subtopic": "interrupt",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Stop a determinant with symbolic entries that grew beyond all bounds.",
+ "text": "stop a long determinant, then determinant matrix([x, 1], [y, x])",
+ "problem": {
+  "operation": "interrupt",
+  "long": {
+   "operation": "determinant",
+   "size_matrix": [
+    "add",
+    [
+     "power",
+     [
+      "add",
+      "x",
+      [
+       "multiply",
+       "p",
+       "y"
+      ]
+     ],
+     "q"
+    ],
+    [
+     "multiply",
+     "p",
+     "q",
+     "x"
+    ],
+    [
+     "multiply",
+     [
+      "power",
+      [
+       "subtract",
+       "p",
+       "q"
+      ],
+      2
+     ],
+     "y"
+    ]
+   ]
+  },
+  "sizes": [
+   6,
+   9,
+   12,
+   16,
+   24,
+   32
+  ],
+  "then": [
+   {
+    "operation": "determinant",
+    "of": [
+     "matrix",
+     [
+      "list",
+      "x",
+      1
+     ],
+     [
+      "list",
+      "y",
+      "x"
+     ]
+    ]
+   }
+  ],
+  "before": [],
+  "interrupts": 1
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "interrupt",
+     "long": {
+      "operation": "determinant",
+      "size_matrix": [
+       "add",
+       [
+        "power",
+        [
+         "add",
+         "x",
+         [
+          "multiply",
+          "p",
+          "y"
+         ]
+        ],
+        "q"
+       ],
+       [
+        "multiply",
+        "p",
+        "q",
+        "x"
+       ],
+       [
+        "multiply",
+        [
+         "power",
+         [
+          "subtract",
+          "p",
+          "q"
+         ],
+         2
+        ],
+        "y"
+       ]
+      ]
+     },
+     "sizes": [
+      6,
+      9,
+      12,
+      16,
+      24,
+      32
+     ],
+     "then": [
+      {
+       "operation": "determinant",
+       "of": [
+        "matrix",
+        [
+         "list",
+         "x",
+         1
+        ],
+        [
+         "list",
+         "y",
+         "x"
+        ]
+       ]
+      }
+     ],
+     "before": [],
+     "interrupts": 1
+    }
+   ],
+   "text": [
+    "s1: stop a long determinant, then determinant matrix([x, 1], [y, x])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "interrupt",
+  "then": [
+   {
+    "method": "equals",
+    "value": "x^2 - y"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The questions afterwards are easy, and their answers were worked out by hand; the long calculation needs no answer."
+ },
+ "notes": "The matrix is ours. Level: ordinary.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/38126043",
+  "license": "CC BY-SA 3.0",
+  "sha256": "b1d4e25a6362f36cd6fa09b7440879885678528cde535c6818cf555851d46a2d"
+ },
+ "converted": "by hand"
+}

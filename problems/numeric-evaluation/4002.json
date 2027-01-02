@@ -1,0 +1,120 @@
+{
+ "id": 4002,
+ "name": "alternating-sum-of-inverse-cubes",
+ "title": "An alternating sum to many digits",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "one number",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The sum of (-1)^n/n^3 over n = 1, 2, ... to as many digits as asked for; the author got 16 digits at most.",
+ "text": "sum((-1)^n/n^3, n, 1, oo) to 16, 24, 50 digits",
+ "problem": {
+  "operation": "evaluate",
+  "of": [
+   "sum",
+   [
+    "divide",
+    [
+     "power",
+     -1,
+     "n"
+    ],
+    [
+     "power",
+     "n",
+     3
+    ]
+   ],
+   "n",
+   1,
+   [
+    "const",
+    "oo"
+   ]
+  ],
+  "digits": [
+   16,
+   24,
+   50
+  ]
+ },
+ "symbols": {
+  "n": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "evaluate",
+     "of": [
+      "sum",
+      [
+       "divide",
+       [
+        "power",
+        -1,
+        "n"
+       ],
+       [
+        "power",
+        "n",
+        3
+       ]
+      ],
+      "n",
+      1,
+      [
+       "const",
+       "oo"
+      ]
+     ],
+     "digits": [
+      16,
+      24,
+      50
+     ]
+    }
+   ],
+   "text": [
+    "s1: sum((-1)^n/n^3, n, 1, oo) to 16, 24, 50 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": "-3/4*zeta(3)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "-3/4 zeta(3), and Apery's fast series for zeta(3)."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/49304",
+  "license": "CC BY-SA 3.0",
+  "sha256": "01706ad597fa85060bf41b8976588ee09ffaecc6b0bb86e679571cd388fdc8f5"
+ },
+ "converted": "by hand"
+}
