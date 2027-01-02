@@ -195,7 +195,14 @@ def _of_distribution(name):
     return call
 
 
+def _limit(job, s):
+    """Without this direction, Limit takes a finite point along the real numbers only."""
+    if job.symbols[s["variable"]]["domain"] == "complex" and s.get("side", "both") == "both" and s["to"] not in (["const", "oo"], ["negate", ["const", "oo"]]):
+        return f"Limit[{job.w(s['of'])}, {_x(job, s)} -> {job.w(s['to'])}, Direction -> Complexes]"
+
+
 CALLS = {
+    "limit": _limit,
     "product": lambda job, s: f"Product[{job.w(s['of'])}, {{{_x(job, s)}, {job.w(s['from'])}, {job.w(s['to'])}}}]",
     "converges": lambda job, s: f"SumConvergence[{job.w(s['of'])}, {_x(job, s)}]",
     "differentiate": _differentiate,

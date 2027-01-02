@@ -101,6 +101,13 @@ def _differentiate(system, step, results):
     return _asked(system, lambda: S.diff(g("of"), (g("variable"), g("order"))).doit())
 
 
+def _limit(system, step, results):
+    """A limit for a complex variable is one from all directions."""
+    if step.get("side", "both") == "both" and system.symbols[step["variable"]].is_extended_real is None and step["to"] not in (["const", "oo"], ["negate", ["const", "oo"]]):
+        raise NotOffered("a limit from all directions in the complex plane", "the docstring of limit: from the right, from the left, or both")
+    return _usual(system, step, results)
+
+
 def _series(system, step, results):
     if "side" not in step:
         return _usual(system, step, results)
@@ -185,8 +192,11 @@ def _expansion(system, step, results):
             kept = r.xreplace({o: S.S.Zero for o in r.atoms(S.Order)})  # removeO leaves those inside a product
             if kept == r or len(S.Add.make_args(S.expand(kept))) > step["terms"]:
                 break
-        return kept
-    return _asked(system, call)
+        return kept if kept != 0 else r
+    r, answer = _asked(system, call)
+    if isinstance(r, S.Order):  # true, but none of the terms that were asked for
+        answer = {"kind": "value", "value": ["add", 0, ["opaque", "Order", system.read(r.expr)]]}
+    return r, answer
 
 
 # ---------------------------------------------------------------- probability
@@ -241,7 +251,7 @@ def _lacks(what, where):
 OPERATIONS = {
     "limit_several": _lacks("a limit in several variables", "the docstring of limit: one variable"),
     **{op: _lacks(what, "no such name in the package") for op, what in {"contour_integral": "contour integrals", "z_transform": "Z-transforms", "inverse_z_transform": "Z-transforms"}.items()},
-    **{op: _usual for op in ("integrate", "limit", "sum", "compute", "simplify")}, "differentiate": _differentiate, "series": _series, "series_several": _series_several,
+    **{op: _usual for op in ("integrate", "sum", "compute", "simplify")}, "limit": _limit, "differentiate": _differentiate, "series": _series, "series_several": _series_several,
     "product": lambda system, step, results: _asked(system, lambda: S.product(system.build(step["of"], results), tuple(system.build(step[k], results) for k in ("variable", "from", "to")))),
     "converges": _converges, "laplace_transform": _transform, "inverse_laplace_transform": _transform, "mellin_transform": _transform, "fourier_transform": _fourier,
     "residue": _residue, "minimum": _extreme, "maximum": _extreme, "infimum": _extreme, "euler_lagrange": _euler_lagrange, "asymptotic_expansion": _expansion,
