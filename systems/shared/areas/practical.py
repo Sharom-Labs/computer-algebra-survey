@@ -91,14 +91,23 @@ def generate_code(system, step, results):
         code = S.jscode(e)
     else:
         raise NotImplementedError(language)
-    return code, {"kind": "code", "language": language, "code": code, "ran": run_code(language, code, step["variables"], step["points"], "expression", prelude)}
+    ran = run_code(language, code, step["variables"], step["points"], "expression", prelude)
+    if not ran["compiled"] and language in ("Fortran", "Rust"):  # the other form in the documentation: an assignment, with if instead of merge
+        name = "f" if language == "Fortran" else "result"
+        other = S.fcode(e, assign_to=name, standard=2008, source_format="free", human=False)[2] if language == "Fortran" else S.rust_code(e, assign_to=name)
+        again = run_code(language, other, step["variables"], step["points"], "statements", prelude)
+        if again["compiled"]:
+            code, ran = other, again
+    return code, {"kind": "code", "language": language, "code": code, "ran": ran}
 
 
 def plot(system, step, results):
     import matplotlib
     matplotlib.use("Agg")
     x, a, b = system.symbols[step["variable"]], system.build(step["from"], results), system.build(step["to"], results)
-    p = S.plot(system.build(step["of"], results), (x, a, b), show=False)
+    of, more = system.build(step["of"], results), {"detect_poles": True} if getattr(system, "style", None) == "poles" else {}
+    p = S.plot(of, (x, a, b), show=False, **more)
+    call = f"plot({of.subs(x, S.Symbol('x'))}, (x, {a}, {b}){', detect_poles=True' if more else ''})"
     lines, line = [], []
     for u, v in zip(*p[0].get_data()[:2]):
         u, v = complex(u), complex(v) if v is not None else complex(math.nan)
@@ -107,7 +116,7 @@ def plot(system, step, results):
         elif line:
             lines.append(line)
             line = []
-    return p, {"kind": "plot", "lines": [*lines, *([line] if line else [])], "points": []}
+    return p, {"kind": "plot", "lines": [*lines, *([line] if line else [])], "points": [], "call": call}
 
 
 def prove(system, step, results):

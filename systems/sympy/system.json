@@ -4,5 +4,6 @@
   "url": "https://www.sympy.org",
   "build": "release",
   "install": "requirements.txt",
-  "made_by_us": false
+  "made_by_us": false,
+  "styles": ["poles"]
 }
