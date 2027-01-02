@@ -17,6 +17,7 @@ Not frozen; anything may still change.
 - A refusal is never wrong: a system that declines a question which has an answer "says it can't".
 - Notes on results that are left out begin with "missing:", so that nobody takes them for the answer.
 - Two corrections to the checker, both in favor of a system: a case that a system leaves unsolved was read as "no solution", and a condition on very small numbers, such as a coefficient of 10^-14 that isn't 0, was taken for one on 0.
+- Mathematica has now run all problems of differential equations, mechanics, and geometry.
 - Verin has now run all 238 problems drawn at random.
 - A family of solutions with free parameters that is allowed only for some of their values, and doesn't say so, is a dropped condition, no longer wrong.
 - Problems go in before every system has run them. "Not run yet", "not supported by the survey yet", "not offered", and "no answer" are kept apart; only the last two count, and the progress page lists the gaps of the survey.
