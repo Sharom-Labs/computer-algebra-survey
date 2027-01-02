@@ -1,0 +1,126 @@
+{
+ "id": 280,
+ "name": "sage-series-8b91f5",
+ "title": "Series of -g/l*cos(phi)",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The terms of the series up to the given order.",
+ "text": "series of -g/l*cos(phi) in phi at -pi/2, below order 2",
+ "problem": {
+  "operation": "series",
+  "of": [
+   "multiply",
+   [
+    "divide",
+    [
+     "negate",
+     "g"
+    ],
+    "l"
+   ],
+   [
+    "cos",
+    "phi"
+   ]
+  ],
+  "variable": "phi",
+  "at": [
+   "divide",
+   [
+    "negate",
+    [
+     "const",
+     "pi"
+    ]
+   ],
+   2
+  ],
+  "order": 2
+ },
+ "symbols": {
+  "g": {
+   "domain": "complex"
+  },
+  "l": {
+   "domain": "complex"
+  },
+  "phi": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "series",
+     "of": [
+      "multiply",
+      [
+       "divide",
+       [
+        "negate",
+        "g"
+       ],
+       "l"
+      ],
+      [
+       "cos",
+       "phi"
+      ]
+     ],
+     "variable": "phi",
+     "at": [
+      "divide",
+      [
+       "negate",
+       [
+        "const",
+        "pi"
+       ]
+      ],
+      2
+     ],
+     "order": 2
+    }
+   ],
+   "text": [
+    "s1: series of -g/l*cos(phi) in phi at -pi/2, below order 2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "GitHub",
+  "url": "https://github.com/marcinofulus/Sage_demonstrators/blob/d4f61748107866edda0921ad115f8fae3bf7e1d6/dAlembert_with_CAS.ipynb",
+  "license": "MIT",
+  "sha256": "f79a1fbddfa6874e950182581cba3488c94deb4ac99aef211ee8c16eacf7aa53"
+ },
+ "converted": "by program"
+}

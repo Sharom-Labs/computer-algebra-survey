@@ -1,0 +1,175 @@
+{
+ "id": 255,
+ "name": "mathematica-expand-abf98a",
+ "title": "Expand an expression with cos and sin",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The expression multiplied out.",
+ "text": "expand (r*cos(theta) + i*r*sin(theta))^2/2 + r*cos(theta) + i*r*sin(theta)",
+ "problem": {
+  "operation": "expand",
+  "of": [
+   "add",
+   [
+    "divide",
+    [
+     "power",
+     [
+      "add",
+      [
+       "multiply",
+       "r",
+       [
+        "cos",
+        "theta"
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "const",
+        "i"
+       ],
+       "r",
+       [
+        "sin",
+        "theta"
+       ]
+      ]
+     ],
+     2
+    ],
+    2
+   ],
+   [
+    "multiply",
+    "r",
+    [
+     "cos",
+     "theta"
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "const",
+     "i"
+    ],
+    "r",
+    [
+     "sin",
+     "theta"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "r": {
+   "domain": "complex"
+  },
+  "theta": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "expand",
+     "of": [
+      "add",
+      [
+       "divide",
+       [
+        "power",
+        [
+         "add",
+         [
+          "multiply",
+          "r",
+          [
+           "cos",
+           "theta"
+          ]
+         ],
+         [
+          "multiply",
+          [
+           "const",
+           "i"
+          ],
+          "r",
+          [
+           "sin",
+           "theta"
+          ]
+         ]
+        ],
+        2
+       ],
+       2
+      ],
+      [
+       "multiply",
+       "r",
+       [
+        "cos",
+        "theta"
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "const",
+        "i"
+       ],
+       "r",
+       [
+        "sin",
+        "theta"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: expand (r*cos(theta) + i*r*sin(theta))^2/2 + r*cos(theta) + i*r*sin(theta)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/284691",
+  "license": "CC BY-SA 4.0",
+  "sha256": "fcad504af6a24672b34896da5032c733feaf8f4094a19b4d3ddf6ba04c304d78"
+ },
+ "converted": "by program"
+}

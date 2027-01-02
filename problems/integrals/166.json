@@ -1,0 +1,212 @@
+{
+ "id": 166,
+ "name": "maple-integrate-bd5765",
+ "title": "Integral of exp(-a*r^2)*exp(-b*r^2)*exp(-(r - R)^2*t^2)*r^2 from 0 to oo",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The value of the integral.",
+ "text": "integrate exp(-a*r^2)*exp(-b*r^2)*exp(-(r - R)^2*t^2)*r^2 over r from 0 to oo",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "multiply",
+   [
+    "exp",
+    [
+     "multiply",
+     [
+      "negate",
+      "a"
+     ],
+     [
+      "power",
+      "r",
+      2
+     ]
+    ]
+   ],
+   [
+    "exp",
+    [
+     "multiply",
+     [
+      "negate",
+      "b"
+     ],
+     [
+      "power",
+      "r",
+      2
+     ]
+    ]
+   ],
+   [
+    "exp",
+    [
+     "multiply",
+     [
+      "negate",
+      [
+       "power",
+       [
+        "subtract",
+        "r",
+        "R"
+       ],
+       2
+      ]
+     ],
+     [
+      "power",
+      "t",
+      2
+     ]
+    ]
+   ],
+   [
+    "power",
+    "r",
+    2
+   ]
+  ],
+  "variable": "r",
+  "from": 0,
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "R": {
+   "domain": "complex"
+  },
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "r": {
+   "domain": "real"
+  },
+  "t": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "multiply",
+      [
+       "exp",
+       [
+        "multiply",
+        [
+         "negate",
+         "a"
+        ],
+        [
+         "power",
+         "r",
+         2
+        ]
+       ]
+      ],
+      [
+       "exp",
+       [
+        "multiply",
+        [
+         "negate",
+         "b"
+        ],
+        [
+         "power",
+         "r",
+         2
+        ]
+       ]
+      ],
+      [
+       "exp",
+       [
+        "multiply",
+        [
+         "negate",
+         [
+          "power",
+          [
+           "subtract",
+           "r",
+           "R"
+          ],
+          2
+         ]
+        ],
+        [
+         "power",
+         "t",
+         2
+        ]
+       ]
+      ],
+      [
+       "power",
+       "r",
+       2
+      ]
+     ],
+     "variable": "r",
+     "from": 0,
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate exp(-a*r^2)*exp(-b*r^2)*exp(-(r - R)^2*t^2)*r^2 over r from 0 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/72622011",
+  "license": "CC BY-SA 4.0",
+  "sha256": "82acef0660cde704e31ba59f2e88e62c4b79b540367c5a625bf695b0cea7901f"
+ },
+ "converted": "by program"
+}

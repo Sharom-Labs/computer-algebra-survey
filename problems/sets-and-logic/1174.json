@@ -1,0 +1,115 @@
+{
+ "id": 1174,
+ "name": "consensus-term-is-not-needed",
+ "title": "A term that isn't needed",
+ "since": "2027.1",
+ "topic": "sets-and-logic",
+ "secondary_topics": [],
+ "subtopic": "simplifying formulas",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "x and y, or not x and z.",
+ "text": "simplify logic (x and y or not x and z or y and z)",
+ "problem": {
+  "operation": "simplify_logic",
+  "of": [
+   "or",
+   [
+    "and",
+    "x",
+    "y"
+   ],
+   [
+    "and",
+    [
+     "not",
+     "x"
+    ],
+    "z"
+   ],
+   [
+    "and",
+    "y",
+    "z"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "boolean"
+  },
+  "y": {
+   "domain": "boolean"
+  },
+  "z": {
+   "domain": "boolean"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify_logic",
+     "of": [
+      "or",
+      [
+       "and",
+       "x",
+       "y"
+      ],
+      [
+       "and",
+       [
+        "not",
+        "x"
+       ],
+       "z"
+      ],
+      [
+       "and",
+       "y",
+       "z"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify logic (x and y or not x and z or y and z)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "logic",
+  "letters": 4
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "Wikipedia: Consensus theorem",
+  "url": "https://en.wikipedia.org/wiki/Consensus_theorem",
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

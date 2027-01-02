@@ -1,0 +1,198 @@
+{
+ "id": 3058,
+ "name": "swinging-weight-on-a-pulley",
+ "title": "Two weights over a pulley, one of them swings",
+ "since": "2027.1",
+ "topic": "mechanics",
+ "secondary_topics": [],
+ "subtopic": "equations of motion",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "r'' and h'' for L = 2m v^2 + m r^2 w^2/2 - g m r (3 - cos h).",
+ "text": "accelerations of r, h (velocities v, w) for the Lagrangian 2*m*v^2 + m*r^2*w^2/2 - g*m*r*(3 - cos(h))",
+ "problem": {
+  "operation": "accelerations",
+  "of": [
+   "subtract",
+   [
+    "add",
+    [
+     "multiply",
+     2,
+     "m",
+     [
+      "power",
+      "v",
+      2
+     ]
+    ],
+    [
+     "divide",
+     [
+      "multiply",
+      "m",
+      [
+       "power",
+       "r",
+       2
+      ],
+      [
+       "power",
+       "w",
+       2
+      ]
+     ],
+     2
+    ]
+   ],
+   [
+    "multiply",
+    "g",
+    "m",
+    "r",
+    [
+     "subtract",
+     3,
+     [
+      "cos",
+      "h"
+     ]
+    ]
+   ]
+  ],
+  "positions": [
+   "list",
+   "r",
+   "h"
+  ],
+  "velocities": [
+   "list",
+   "v",
+   "w"
+  ]
+ },
+ "symbols": {
+  "r": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "h": {
+   "domain": "real"
+  },
+  "v": {
+   "domain": "real"
+  },
+  "w": {
+   "domain": "real"
+  },
+  "m": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "g": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "accelerations",
+     "of": [
+      "subtract",
+      [
+       "add",
+       [
+        "multiply",
+        2,
+        "m",
+        [
+         "power",
+         "v",
+         2
+        ]
+       ],
+       [
+        "divide",
+        [
+         "multiply",
+         "m",
+         [
+          "power",
+          "r",
+          2
+         ],
+         [
+          "power",
+          "w",
+          2
+         ]
+        ],
+        2
+       ]
+      ],
+      [
+       "multiply",
+       "g",
+       "m",
+       "r",
+       [
+        "subtract",
+        3,
+        [
+         "cos",
+         "h"
+        ]
+       ]
+      ]
+     ],
+     "positions": [
+      "list",
+      "r",
+      "h"
+     ],
+     "velocities": [
+      "list",
+      "v",
+      "w"
+     ]
+    }
+   ],
+   "text": [
+    "s1: accelerations of r, h (velocities v, w) for the Lagrangian 2*m*v^2 + m*r^2*w^2/2 - g*m*r*(3 - cos(h))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "accelerations"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1751560",
+  "license": "CC BY-SA 3.0",
+  "sha256": "4def010f48a601ec81aedf03ded35aee46832aad18f72c9477f8aa6691d635ec"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,107 @@
+{
+ "id": 1081,
+ "name": "one-plus-square-with-i",
+ "title": "x^2 + 1 with complex coefficients",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "factoring",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "(x + i)(x - i).",
+ "text": "factor x^2 + 1 with i",
+ "problem": {
+  "operation": "factor",
+  "of": [
+   "add",
+   [
+    "power",
+    "x",
+    2
+   ],
+   1
+  ],
+  "extension": [
+   "list",
+   [
+    "const",
+    "i"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "factor",
+     "of": [
+      "add",
+      [
+       "power",
+       "x",
+       2
+      ],
+      1
+     ],
+     "extension": [
+      "list",
+      [
+       "const",
+       "i"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: factor x^2 + 1 with i"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "factored",
+  "factors": [
+   [
+    "x + i",
+    1
+   ],
+   [
+    "x - i",
+    1
+   ]
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/8255",
+  "license": "CC BY-SA 3.0",
+  "sha256": "1a296eb97f4eeba8b4b3a5b2065c628b00d1f7a9bec241c0b3235c32bd8f022e"
+ },
+ "converted": "by hand"
+}

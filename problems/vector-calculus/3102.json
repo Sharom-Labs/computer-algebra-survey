@@ -1,0 +1,178 @@
+{
+ "id": 3102,
+ "name": "laplacian-of-a-galaxy-potential",
+ "title": "Laplacian of a potential of a flat galaxy",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "operators in curved coordinates",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "physicist",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The Laplacian of A/sqrt(rho^2 + (B + sqrt(z^2 + C^2))^2) in cylindrical coordinates.",
+ "text": "laplacian of A/sqrt(rho^2 + (B + sqrt(z^2 + C^2))^2) in cylindrical coordinates",
+ "problem": {
+  "operation": "laplacian",
+  "of": [
+   "divide",
+   "A",
+   [
+    "sqrt",
+    [
+     "add",
+     [
+      "power",
+      "rho",
+      2
+     ],
+     [
+      "power",
+      [
+       "add",
+       "B",
+       [
+        "sqrt",
+        [
+         "add",
+         [
+          "power",
+          "z",
+          2
+         ],
+         [
+          "power",
+          "C",
+          2
+         ]
+        ]
+       ]
+      ],
+      2
+     ]
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "rho",
+   "phi",
+   "z"
+  ],
+  "system": "cylindrical"
+ },
+ "symbols": {
+  "rho": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "phi": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  },
+  "A": {
+   "domain": "real"
+  },
+  "B": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "C": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1",
+  "components": "along the unit vectors of the coordinates"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "laplacian",
+     "of": [
+      "divide",
+      "A",
+      [
+       "sqrt",
+       [
+        "add",
+        [
+         "power",
+         "rho",
+         2
+        ],
+        [
+         "power",
+         [
+          "add",
+          "B",
+          [
+           "sqrt",
+           [
+            "add",
+            [
+             "power",
+             "z",
+             2
+            ],
+            [
+             "power",
+             "C",
+             2
+            ]
+           ]
+          ]
+         ],
+         2
+        ]
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "rho",
+      "phi",
+      "z"
+     ],
+     "system": "cylindrical"
+    }
+   ],
+   "text": [
+    "s1: laplacian of A/sqrt(rho^2 + (B + sqrt(z^2 + C^2))^2) in cylindrical coordinates"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "vector_operation"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "notes": "The author called a Laplace transform, which is something else, and the Laplacian that the question compares with has C in place of C^2.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/77780347",
+  "license": "CC BY-SA 4.0",
+  "sha256": "bcc791a3e421f4ae3f24fae8148eeed2a8e27af09de59322562ee838b6c7bbd2"
+ },
+ "converted": "by hand"
+}

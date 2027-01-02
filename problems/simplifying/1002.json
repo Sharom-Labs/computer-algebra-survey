@@ -1,0 +1,89 @@
+{
+ "id": 1002,
+ "name": "cos-of-twice-arccos",
+ "title": "cos(2 arccos(a))",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "inverse functions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "2 a^2 - 1.",
+ "text": "simplify cos(2*arccos(a))",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "cos",
+   [
+    "multiply",
+    2,
+    [
+     "arccos",
+     "a"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "cos",
+      [
+       "multiply",
+       2,
+       [
+        "arccos",
+        "a"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify cos(2*arccos(a))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "2*a^2 - 1",
+  "short_form": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/61551",
+  "license": "CC BY-SA 3.0",
+  "sha256": "71a8e1223b3406b24437044ebe43a98bb6597a588ac6d5afd2d67c2bc0b04eb3"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,97 @@
+{
+ "id": 1146,
+ "name": "necklaces-with-three-colors",
+ "title": "Necklaces with six beads in three colors",
+ "since": "2027.1",
+ "topic": "combinatorics",
+ "secondary_topics": [],
+ "subtopic": "symmetry",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "130, if turned necklaces count as the same.",
+ "text": "sum 3^gcd(k, 6)/6 for k from 1 to 6",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "divide",
+   [
+    "power",
+    3,
+    [
+     "gcd",
+     "k",
+     6
+    ]
+   ],
+   6
+  ],
+  "variable": "k",
+  "from": 1,
+  "to": 6
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "divide",
+      [
+       "power",
+       3,
+       [
+        "gcd",
+        "k",
+        6
+       ]
+      ],
+      6
+     ],
+     "variable": "k",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "text": [
+    "s1: sum 3^gcd(k, 6)/6 for k from 1 to 6"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "exact",
+  "value": "130"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "Wikipedia: Necklace (combinatorics)",
+  "url": "https://en.wikipedia.org/wiki/Necklace_(combinatorics)",
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

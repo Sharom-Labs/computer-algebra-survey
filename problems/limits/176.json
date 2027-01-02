@@ -1,0 +1,124 @@
+{
+ "id": 176,
+ "name": "reduce-limit-90aa23",
+ "title": "Limit of e^-e^-x - 1 as x goes to oo",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of e^-e^-x - 1 for x -> oo",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "subtract",
+   [
+    "power",
+    [
+     "const",
+     "e"
+    ],
+    [
+     "negate",
+     [
+      "power",
+      [
+       "const",
+       "e"
+      ],
+      [
+       "negate",
+       "x"
+      ]
+     ]
+    ]
+   ],
+   1
+  ],
+  "variable": "x",
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "subtract",
+      [
+       "power",
+       [
+        "const",
+        "e"
+       ],
+       [
+        "negate",
+        [
+         "power",
+         [
+          "const",
+          "e"
+         ],
+         [
+          "negate",
+          "x"
+         ]
+        ]
+       ]
+      ],
+      1
+     ],
+     "variable": "x",
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of e^-e^-x - 1 for x -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE test files",
+  "url": "https://github.com/reduce-algebra/reduce-algebra/blob/c15fb7cacb44248067de01d6239beac32b4a06ab/packages/regressions/2018-08-28-limits.tst",
+  "license": "BSD-2-Clause",
+  "sha256": "44741cff522fa76c3afd0d5c69dc4418434f5171082bd721a14d862aeef19839"
+ },
+ "converted": "by program"
+}

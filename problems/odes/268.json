@@ -1,0 +1,201 @@
+{
+ "id": 268,
+ "name": "mathematica-solve-ode-94c475",
+ "title": "derivative(x(t), t, 1) = 0.1*x(t)*(1 - x(t)) - 0.03*(1 + sin(2*pi*t))",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The functions x(t).",
+ "text": "solve derivative(x(t), t, 1) = 0.1*x(t)*(1 - x(t)) - 0.03*(1 + sin(2*pi*t)) for x",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "x",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "subtract",
+     [
+      "multiply",
+      [
+       "decimal",
+       "0.1"
+      ],
+      [
+       "call",
+       "x",
+       "t"
+      ],
+      [
+       "subtract",
+       1,
+       [
+        "call",
+        "x",
+        "t"
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "decimal",
+       "0.03"
+      ],
+      [
+       "add",
+       1,
+       [
+        "sin",
+        [
+         "multiply",
+         2,
+         [
+          "const",
+          "pi"
+         ],
+         "t"
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "x"
+  ],
+  "variable": "t"
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "x"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "x",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "subtract",
+        [
+         "multiply",
+         [
+          "decimal",
+          "0.1"
+         ],
+         [
+          "call",
+          "x",
+          "t"
+         ],
+         [
+          "subtract",
+          1,
+          [
+           "call",
+           "x",
+           "t"
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "decimal",
+          "0.03"
+         ],
+         [
+          "add",
+          1,
+          [
+           "sin",
+           [
+            "multiply",
+            2,
+            [
+             "const",
+             "pi"
+            ],
+            "t"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "x"
+     ],
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: solve derivative(x(t), t, 1) = 0.1*x(t)*(1 - x(t)) - 0.03*(1 + sin(2*pi*t)) for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "ode",
+  "constants": 1
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the function into the equation."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/188248",
+  "license": "CC BY-SA 4.0",
+  "sha256": "e7b4d3bc0544f04b3b4e948477a1e57e72a26b5347583a394f26136e5ca1c75e"
+ },
+ "converted": "by program"
+}

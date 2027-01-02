@@ -1,0 +1,200 @@
+{
+ "id": 1062,
+ "name": "vandermonde-determinant-of-four",
+ "title": "Vandermonde determinant with four letters",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "determinant",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The product of all differences.",
+ "text": "determinant matrix([1, a, a^2, a^3], [1, b, b^2, b^3], [1, c, c^2, c^3], [1, d, d^2, d^3])",
+ "problem": {
+  "operation": "determinant",
+  "of": [
+   "matrix",
+   [
+    "list",
+    1,
+    "a",
+    [
+     "power",
+     "a",
+     2
+    ],
+    [
+     "power",
+     "a",
+     3
+    ]
+   ],
+   [
+    "list",
+    1,
+    "b",
+    [
+     "power",
+     "b",
+     2
+    ],
+    [
+     "power",
+     "b",
+     3
+    ]
+   ],
+   [
+    "list",
+    1,
+    "c",
+    [
+     "power",
+     "c",
+     2
+    ],
+    [
+     "power",
+     "c",
+     3
+    ]
+   ],
+   [
+    "list",
+    1,
+    "d",
+    [
+     "power",
+     "d",
+     2
+    ],
+    [
+     "power",
+     "d",
+     3
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  },
+  "d": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "determinant",
+     "of": [
+      "matrix",
+      [
+       "list",
+       1,
+       "a",
+       [
+        "power",
+        "a",
+        2
+       ],
+       [
+        "power",
+        "a",
+        3
+       ]
+      ],
+      [
+       "list",
+       1,
+       "b",
+       [
+        "power",
+        "b",
+        2
+       ],
+       [
+        "power",
+        "b",
+        3
+       ]
+      ],
+      [
+       "list",
+       1,
+       "c",
+       [
+        "power",
+        "c",
+        2
+       ],
+       [
+        "power",
+        "c",
+        3
+       ]
+      ],
+      [
+       "list",
+       1,
+       "d",
+       [
+        "power",
+        "d",
+        2
+       ],
+       [
+        "power",
+        "d",
+        3
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: determinant matrix([1, a, a^2, a^3], [1, b, b^2, b^3], [1, c, c^2, c^3], [1, d, d^2, d^3])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "(b - a)*(c - a)*(d - a)*(c - b)*(d - b)*(d - c)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "Wikipedia: Vandermonde matrix",
+  "url": "https://en.wikipedia.org/wiki/Vandermonde_matrix",
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

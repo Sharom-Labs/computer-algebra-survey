@@ -1,0 +1,245 @@
+{
+ "id": 1108,
+ "name": "two-angles-minimum-nine",
+ "title": "Least value of a sum with two angles",
+ "since": "2027.1",
+ "topic": "optimization",
+ "secondary_topics": [],
+ "subtopic": "trigonometric",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "9, at tan(a) = sqrt(2) and b = pi/4.",
+ "text": "minimize 1/cos(a)^2 + 1/(sin(a)^2*sin(b)^2*cos(b)^2) over a, b with a > 0, a < pi/2, b > 0, b < pi/2",
+ "problem": {
+  "operation": "minimize",
+  "of": [
+   "add",
+   [
+    "divide",
+    1,
+    [
+     "power",
+     [
+      "cos",
+      "a"
+     ],
+     2
+    ]
+   ],
+   [
+    "divide",
+    1,
+    [
+     "multiply",
+     [
+      "power",
+      [
+       "sin",
+       "a"
+      ],
+      2
+     ],
+     [
+      "power",
+      [
+       "sin",
+       "b"
+      ],
+      2
+     ],
+     [
+      "power",
+      [
+       "cos",
+       "b"
+      ],
+      2
+     ]
+    ]
+   ]
+  ],
+  "constraints": [
+   "list",
+   [
+    "gt",
+    "a",
+    0
+   ],
+   [
+    "lt",
+    "a",
+    [
+     "divide",
+     [
+      "const",
+      "pi"
+     ],
+     2
+    ]
+   ],
+   [
+    "gt",
+    "b",
+    0
+   ],
+   [
+    "lt",
+    "b",
+    [
+     "divide",
+     [
+      "const",
+      "pi"
+     ],
+     2
+    ]
+   ]
+  ],
+  "variables": [
+   "list",
+   "a",
+   "b"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "real"
+  },
+  "b": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "minimize",
+     "of": [
+      "add",
+      [
+       "divide",
+       1,
+       [
+        "power",
+        [
+         "cos",
+         "a"
+        ],
+        2
+       ]
+      ],
+      [
+       "divide",
+       1,
+       [
+        "multiply",
+        [
+         "power",
+         [
+          "sin",
+          "a"
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "sin",
+          "b"
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "cos",
+          "b"
+         ],
+         2
+        ]
+       ]
+      ]
+     ],
+     "constraints": [
+      "list",
+      [
+       "gt",
+       "a",
+       0
+      ],
+      [
+       "lt",
+       "a",
+       [
+        "divide",
+        [
+         "const",
+         "pi"
+        ],
+        2
+       ]
+      ],
+      [
+       "gt",
+       "b",
+       0
+      ],
+      [
+       "lt",
+       "b",
+       [
+        "divide",
+        [
+         "const",
+         "pi"
+        ],
+        2
+       ]
+      ]
+     ],
+     "variables": [
+      "list",
+      "a",
+      "b"
+     ]
+    }
+   ],
+   "text": [
+    "s1: minimize 1/cos(a)^2 + 1/(sin(a)^2*sin(b)^2*cos(b)^2) over a, b with a > 0, a < pi/2, b > 0, b < pi/2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "optimum",
+  "value": "9"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "The product sin(b)^2 cos(b)^2 is at most 1/4, and 1/cos^2 + 4/sin^2 is at least (1 + 2)^2.",
+ "source": {
+  "written_for": "Sage",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/5051894",
+  "license": "CC BY-SA 4.0",
+  "sha256": "22d637cccad5f320b15b0f55b740b807345212cba4bde2e83789f8c3e662b4fd"
+ },
+ "converted": "by hand"
+}

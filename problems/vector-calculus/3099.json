@@ -1,0 +1,315 @@
+{
+ "id": 3099,
+ "name": "flux-out-of-five-sides-of-a-cube",
+ "title": "Flux through five sides of a cube",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "surface integrals",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The flux of (2xz, x + 2, y(z^2 - 3)) outward through all sides of the cube from 0 to 2 but the bottom.",
+ "text": "compute integral(integral(4*z, y, 0, 2), z, 0, 2) - integral(integral(0, y, 0, 2), z, 0, 2) + integral(integral(x + 2, x, 0, 2), z, 0, 2) - integral(integral(x + 2, x, 0, 2), z, 0, 2) + integral(integral(y, x, 0, 2), y, 0, 2)",
+ "problem": {
+  "operation": "compute",
+  "of": [
+   "add",
+   [
+    "subtract",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "integral",
+       [
+        "integral",
+        [
+         "multiply",
+         4,
+         "z"
+        ],
+        "y",
+        0,
+        2
+       ],
+       "z",
+       0,
+       2
+      ],
+      [
+       "integral",
+       [
+        "integral",
+        0,
+        "y",
+        0,
+        2
+       ],
+       "z",
+       0,
+       2
+      ]
+     ],
+     [
+      "integral",
+      [
+       "integral",
+       [
+        "add",
+        "x",
+        2
+       ],
+       "x",
+       0,
+       2
+      ],
+      "z",
+      0,
+      2
+     ]
+    ],
+    [
+     "integral",
+     [
+      "integral",
+      [
+       "add",
+       "x",
+       2
+      ],
+      "x",
+      0,
+      2
+     ],
+     "z",
+     0,
+     2
+    ]
+   ],
+   [
+    "integral",
+    [
+     "integral",
+     "y",
+     "x",
+     0,
+     2
+    ],
+    "y",
+    0,
+    2
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "compute",
+     "of": [
+      "add",
+      [
+       "subtract",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "integral",
+          [
+           "integral",
+           [
+            "multiply",
+            4,
+            "z"
+           ],
+           "y",
+           0,
+           2
+          ],
+          "z",
+          0,
+          2
+         ],
+         [
+          "integral",
+          [
+           "integral",
+           0,
+           "y",
+           0,
+           2
+          ],
+          "z",
+          0,
+          2
+         ]
+        ],
+        [
+         "integral",
+         [
+          "integral",
+          [
+           "add",
+           "x",
+           2
+          ],
+          "x",
+          0,
+          2
+         ],
+         "z",
+         0,
+         2
+        ]
+       ],
+       [
+        "integral",
+        [
+         "integral",
+         [
+          "add",
+          "x",
+          2
+         ],
+         "x",
+         0,
+         2
+        ],
+        "z",
+        0,
+        2
+       ]
+      ],
+      [
+       "integral",
+       [
+        "integral",
+        "y",
+        "x",
+        0,
+        2
+       ],
+       "y",
+       0,
+       2
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: compute integral(integral(4*z, y, 0, 2), z, 0, 2) - integral(integral(0, y, 0, 2), z, 0, 2) + integral(integral(x + 2, x, 0, 2), z, 0, 2) - integral(integral(x + 2, x, 0, 2), z, 0, 2) + integral(integral(y, x, 0, 2), y, 0, 2)"
+   ]
+  },
+  {
+   "name": "with the divergence",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "compute",
+     "of": [
+      "subtract",
+      [
+       "integral",
+       [
+        "integral",
+        [
+         "integral",
+         [
+          "add",
+          [
+           "multiply",
+           2,
+           "z"
+          ],
+          [
+           "multiply",
+           2,
+           "y",
+           "z"
+          ]
+         ],
+         "x",
+         0,
+         2
+        ],
+        "y",
+        0,
+        2
+       ],
+       "z",
+       0,
+       2
+      ],
+      [
+       "integral",
+       [
+        "integral",
+        [
+         "multiply",
+         3,
+         "y"
+        ],
+        "x",
+        0,
+        2
+       ],
+       "y",
+       0,
+       2
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: compute integral(integral(integral(2*z + 2*y*z, x, 0, 2), y, 0, 2), z, 0, 2) - integral(integral(3*y, x, 0, 2), y, 0, 2)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "20"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Integrated from the definition. Not compared with Mathematica yet."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/67952495",
+  "license": "CC BY-SA 4.0",
+  "sha256": "27b259febc5ab7d54aaf8ae22b260eea98246a653fa51edbf4acdeeaf802b3bd"
+ },
+ "converted": "by hand"
+}

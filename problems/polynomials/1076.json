@@ -1,0 +1,140 @@
+{
+ "id": 1076,
+ "name": "minimal-polynomial-with-fifth-root",
+ "title": "Minimal polynomial of 2^(1/5) (1 - exp(2 pi i/5))",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "minimal polynomial",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A polynomial in x^5, of degree 20.",
+ "text": "minimal polynomial 2^(1/5)*(1 - exp(2*pi*i/5)), letter x",
+ "problem": {
+  "operation": "minimal_polynomial",
+  "of": [
+   "multiply",
+   [
+    "power",
+    2,
+    [
+     "divide",
+     1,
+     5
+    ]
+   ],
+   [
+    "subtract",
+    1,
+    [
+     "exp",
+     [
+      "divide",
+      [
+       "multiply",
+       2,
+       [
+        "const",
+        "pi"
+       ],
+       [
+        "const",
+        "i"
+       ]
+      ],
+      5
+     ]
+    ]
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "minimal_polynomial",
+     "of": [
+      "multiply",
+      [
+       "power",
+       2,
+       [
+        "divide",
+        1,
+        5
+       ]
+      ],
+      [
+       "subtract",
+       1,
+       [
+        "exp",
+        [
+         "divide",
+         [
+          "multiply",
+          2,
+          [
+           "const",
+           "pi"
+          ],
+          [
+           "const",
+           "i"
+          ]
+         ],
+         5
+        ]
+       ]
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: minimal polynomial 2^(1/5)*(1 - exp(2*pi*i/5)), letter x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "proportional",
+  "value": "(1)*x^20 + (0)*x^15 + (2500)*x^10 + (0)*x^5 + (50000)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "x^5/2 is (1 - z)^5 for a fifth root of unity z; the product over the four values of z has whole coefficients.",
+ "source": {
+  "written_for": "Sage",
+  "site": "MathOverflow",
+  "url": "https://mathoverflow.net/q/280251",
+  "license": "CC BY-SA 3.0",
+  "sha256": "c10f466e35cd18377549642b2be75a2fd3eb35c6ac347f906504d13892676172"
+ },
+ "converted": "by hand"
+}

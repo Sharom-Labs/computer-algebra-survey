@@ -1,0 +1,676 @@
+{
+ "id": 3142,
+ "name": "volume-of-an-elliptic-torus",
+ "title": "Volume of an elliptic torus",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "area",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The volume inside ((R + a cos v) cos u, (R + a cos v) sin u, b sin v), as a third of the flux of (x, y, z).",
+ "text": "flux of [x/3, y/3, z/3] through [(R + a*cos(v))*cos(u), (R + a*cos(v))*sin(u), b*sin(v)], u from 0 to 2*pi and v from 0 to 2*pi",
+ "problem": {
+  "operation": "surface_integral",
+  "of": [
+   "list",
+   [
+    "divide",
+    "x",
+    3
+   ],
+   [
+    "divide",
+    "y",
+    3
+   ],
+   [
+    "divide",
+    "z",
+    3
+   ]
+  ],
+  "surface": [
+   "list",
+   [
+    "multiply",
+    [
+     "add",
+     "R",
+     [
+      "multiply",
+      "a",
+      [
+       "cos",
+       "v"
+      ]
+     ]
+    ],
+    [
+     "cos",
+     "u"
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "add",
+     "R",
+     [
+      "multiply",
+      "a",
+      [
+       "cos",
+       "v"
+      ]
+     ]
+    ],
+    [
+     "sin",
+     "u"
+    ]
+   ],
+   [
+    "multiply",
+    "b",
+    [
+     "sin",
+     "v"
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ],
+  "ranges": [
+   "list",
+   [
+    "list",
+    "u",
+    0,
+    [
+     "multiply",
+     2,
+     [
+      "const",
+      "pi"
+     ]
+    ]
+   ],
+   [
+    "list",
+    "v",
+    0,
+    [
+     "multiply",
+     2,
+     [
+      "const",
+      "pi"
+     ]
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  },
+  "R": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "b": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "u": {
+   "domain": "real"
+  },
+  "v": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "gt",
+   "R",
+   "a"
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1",
+  "normal": "the cross product of the derivatives by the first and the second parameter"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "surface_integral",
+     "of": [
+      "list",
+      [
+       "divide",
+       "x",
+       3
+      ],
+      [
+       "divide",
+       "y",
+       3
+      ],
+      [
+       "divide",
+       "z",
+       3
+      ]
+     ],
+     "surface": [
+      "list",
+      [
+       "multiply",
+       [
+        "add",
+        "R",
+        [
+         "multiply",
+         "a",
+         [
+          "cos",
+          "v"
+         ]
+        ]
+       ],
+       [
+        "cos",
+        "u"
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "add",
+        "R",
+        [
+         "multiply",
+         "a",
+         [
+          "cos",
+          "v"
+         ]
+        ]
+       ],
+       [
+        "sin",
+        "u"
+       ]
+      ],
+      [
+       "multiply",
+       "b",
+       [
+        "sin",
+        "v"
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ],
+     "ranges": [
+      "list",
+      [
+       "list",
+       "u",
+       0,
+       [
+        "multiply",
+        2,
+        [
+         "const",
+         "pi"
+        ]
+       ]
+      ],
+      [
+       "list",
+       "v",
+       0,
+       [
+        "multiply",
+        2,
+        [
+         "const",
+         "pi"
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: flux of [x/3, y/3, z/3] through [(R + a*cos(v))*cos(u), (R + a*cos(v))*sin(u), b*sin(v)], u from 0 to 2*pi and v from 0 to 2*pi"
+   ]
+  },
+  {
+   "name": "from the definition",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "integral",
+      [
+       "add",
+       [
+        "multiply",
+        [
+         "divide",
+         [
+          "multiply",
+          [
+           "add",
+           "R",
+           [
+            "multiply",
+            "a",
+            [
+             "cos",
+             "v"
+            ]
+           ]
+          ],
+          [
+           "cos",
+           "u"
+          ]
+         ],
+         3
+        ],
+        [
+         "subtract",
+         [
+          "multiply",
+          [
+           "derivative",
+           [
+            "multiply",
+            [
+             "add",
+             "R",
+             [
+              "multiply",
+              "a",
+              [
+               "cos",
+               "v"
+              ]
+             ]
+            ],
+            [
+             "sin",
+             "u"
+            ]
+           ],
+           "u",
+           1
+          ],
+          [
+           "derivative",
+           [
+            "multiply",
+            "b",
+            [
+             "sin",
+             "v"
+            ]
+           ],
+           "v",
+           1
+          ]
+         ],
+         [
+          "multiply",
+          [
+           "derivative",
+           [
+            "multiply",
+            "b",
+            [
+             "sin",
+             "v"
+            ]
+           ],
+           "u",
+           1
+          ],
+          [
+           "derivative",
+           [
+            "multiply",
+            [
+             "add",
+             "R",
+             [
+              "multiply",
+              "a",
+              [
+               "cos",
+               "v"
+              ]
+             ]
+            ],
+            [
+             "sin",
+             "u"
+            ]
+           ],
+           "v",
+           1
+          ]
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "divide",
+         [
+          "multiply",
+          [
+           "add",
+           "R",
+           [
+            "multiply",
+            "a",
+            [
+             "cos",
+             "v"
+            ]
+           ]
+          ],
+          [
+           "sin",
+           "u"
+          ]
+         ],
+         3
+        ],
+        [
+         "subtract",
+         [
+          "multiply",
+          [
+           "derivative",
+           [
+            "multiply",
+            "b",
+            [
+             "sin",
+             "v"
+            ]
+           ],
+           "u",
+           1
+          ],
+          [
+           "derivative",
+           [
+            "multiply",
+            [
+             "add",
+             "R",
+             [
+              "multiply",
+              "a",
+              [
+               "cos",
+               "v"
+              ]
+             ]
+            ],
+            [
+             "cos",
+             "u"
+            ]
+           ],
+           "v",
+           1
+          ]
+         ],
+         [
+          "multiply",
+          [
+           "derivative",
+           [
+            "multiply",
+            [
+             "add",
+             "R",
+             [
+              "multiply",
+              "a",
+              [
+               "cos",
+               "v"
+              ]
+             ]
+            ],
+            [
+             "cos",
+             "u"
+            ]
+           ],
+           "u",
+           1
+          ],
+          [
+           "derivative",
+           [
+            "multiply",
+            "b",
+            [
+             "sin",
+             "v"
+            ]
+           ],
+           "v",
+           1
+          ]
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "divide",
+         [
+          "multiply",
+          "b",
+          [
+           "sin",
+           "v"
+          ]
+         ],
+         3
+        ],
+        [
+         "subtract",
+         [
+          "multiply",
+          [
+           "derivative",
+           [
+            "multiply",
+            [
+             "add",
+             "R",
+             [
+              "multiply",
+              "a",
+              [
+               "cos",
+               "v"
+              ]
+             ]
+            ],
+            [
+             "cos",
+             "u"
+            ]
+           ],
+           "u",
+           1
+          ],
+          [
+           "derivative",
+           [
+            "multiply",
+            [
+             "add",
+             "R",
+             [
+              "multiply",
+              "a",
+              [
+               "cos",
+               "v"
+              ]
+             ]
+            ],
+            [
+             "sin",
+             "u"
+            ]
+           ],
+           "v",
+           1
+          ]
+         ],
+         [
+          "multiply",
+          [
+           "derivative",
+           [
+            "multiply",
+            [
+             "add",
+             "R",
+             [
+              "multiply",
+              "a",
+              [
+               "cos",
+               "v"
+              ]
+             ]
+            ],
+            [
+             "sin",
+             "u"
+            ]
+           ],
+           "u",
+           1
+          ],
+          [
+           "derivative",
+           [
+            "multiply",
+            [
+             "add",
+             "R",
+             [
+              "multiply",
+              "a",
+              [
+               "cos",
+               "v"
+              ]
+             ]
+            ],
+            [
+             "cos",
+             "u"
+            ]
+           ],
+           "v",
+           1
+          ]
+         ]
+        ]
+       ]
+      ],
+      "u",
+      0,
+      [
+       "multiply",
+       2,
+       [
+        "const",
+        "pi"
+       ]
+      ]
+     ],
+     "variable": "v",
+     "from": 0,
+     "to": [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate integral((R + a*cos(v))*cos(u)/3*(derivative((R + a*cos(v))*sin(u), u, 1)*derivative(b*sin(v), v, 1) - derivative(b*sin(v), u, 1)*derivative((R + a*cos(v))*sin(u), v, 1)) + (R + a*cos(v))*sin(u)/3*(derivative(b*sin(v), u, 1)*derivative((R + a*cos(v))*cos(u), v, 1) - derivative((R + a*cos(v))*cos(u), u, 1)*derivative(b*sin(v), v, 1)) + b*sin(v)/3*(derivative((R + a*cos(v))*cos(u), u, 1)*derivative((R + a*cos(v))*sin(u), v, 1) - derivative((R + a*cos(v))*sin(u), u, 1)*derivative((R + a*cos(v))*cos(u), v, 1)), u, 0, 2*pi) over v from 0 to 2*pi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "2*pi^2*R*a*b"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/905226",
+  "license": "CC BY-SA 4.0",
+  "sha256": "0f8763a6709e14f4fc619b5cbb219de13cf5e4976ccced82448cc5446de8167f"
+ },
+ "converted": "by hand"
+}

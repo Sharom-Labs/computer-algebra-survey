@@ -1,0 +1,103 @@
+{
+ "id": 1009,
+ "name": "logarithm-of-product-with-powers",
+ "title": "Split log(x^n exp(x))",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "logarithms",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "n log(x) + x.",
+ "text": "simplify log(x^n*exp(x))",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "log",
+   [
+    "multiply",
+    [
+     "power",
+     "x",
+     "n"
+    ],
+    [
+     "exp",
+     "x"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "n": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "log",
+      [
+       "multiply",
+       [
+        "power",
+        "x",
+        "n"
+       ],
+       [
+        "exp",
+        "x"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify log(x^n*exp(x))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "n*log(x) + x"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/20107",
+  "license": "CC BY-SA 3.0",
+  "sha256": "16edb5627b9671a56eae1d6c3a666f23a36f1fe93be81e7c7653781e59c68c9e"
+ },
+ "converted": "by hand"
+}

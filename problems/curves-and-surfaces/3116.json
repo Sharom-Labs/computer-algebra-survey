@@ -1,0 +1,212 @@
+{
+ "id": 3116,
+ "name": "curvature-of-the-enneper-surface",
+ "title": "Gaussian curvature of Enneper's surface",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "curvature of surfaces",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "wanted": "One short fraction out of large polynomials.",
+ "text": "Gaussian curvature of [u - u^3/3 + u*v^2, v - v^3/3 + v*u^2, u^2 - v^2]",
+ "problem": {
+  "operation": "gaussian_curvature",
+  "surface": [
+   "list",
+   [
+    "add",
+    [
+     "subtract",
+     "u",
+     [
+      "divide",
+      [
+       "power",
+       "u",
+       3
+      ],
+      3
+     ]
+    ],
+    [
+     "multiply",
+     "u",
+     [
+      "power",
+      "v",
+      2
+     ]
+    ]
+   ],
+   [
+    "add",
+    [
+     "subtract",
+     "v",
+     [
+      "divide",
+      [
+       "power",
+       "v",
+       3
+      ],
+      3
+     ]
+    ],
+    [
+     "multiply",
+     "v",
+     [
+      "power",
+      "u",
+      2
+     ]
+    ]
+   ],
+   [
+    "subtract",
+    [
+     "power",
+     "u",
+     2
+    ],
+    [
+     "power",
+     "v",
+     2
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "u",
+   "v"
+  ]
+ },
+ "symbols": {
+  "u": {
+   "domain": "real"
+  },
+  "v": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "gaussian_curvature",
+     "surface": [
+      "list",
+      [
+       "add",
+       [
+        "subtract",
+        "u",
+        [
+         "divide",
+         [
+          "power",
+          "u",
+          3
+         ],
+         3
+        ]
+       ],
+       [
+        "multiply",
+        "u",
+        [
+         "power",
+         "v",
+         2
+        ]
+       ]
+      ],
+      [
+       "add",
+       [
+        "subtract",
+        "v",
+        [
+         "divide",
+         [
+          "power",
+          "v",
+          3
+         ],
+         3
+        ]
+       ],
+       [
+        "multiply",
+        "v",
+        [
+         "power",
+         "u",
+         2
+        ]
+       ]
+      ],
+      [
+       "subtract",
+       [
+        "power",
+        "u",
+        2
+       ],
+       [
+        "power",
+        "v",
+        2
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "u",
+      "v"
+     ]
+    }
+   ],
+   "text": [
+    "s1: Gaussian curvature of [u - u^3/3 + u*v^2, v - v^3/3 + v*u^2, u^2 - v^2]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "-4/(1 + u^2 + v^2)^4"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "tests": "Cancellation of a large determinant against a high power.",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

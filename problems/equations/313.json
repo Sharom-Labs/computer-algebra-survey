@@ -1,0 +1,184 @@
+{
+ "id": 313,
+ "name": "sage-solve-37552e",
+ "title": "Solve 1 equation for 1 unknown, with roots",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for D.",
+ "text": "solve (5*sqrt(5))^2 + (2*sqrt(5))^2 + D^2 = 5*sqrt(5)*(2*sqrt(5))*D for D",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      [
+       "multiply",
+       5,
+       [
+        "sqrt",
+        5
+       ]
+      ],
+      2
+     ],
+     [
+      "power",
+      [
+       "multiply",
+       2,
+       [
+        "sqrt",
+        5
+       ]
+      ],
+      2
+     ],
+     [
+      "power",
+      "D",
+      2
+     ]
+    ],
+    [
+     "multiply",
+     5,
+     [
+      "sqrt",
+      5
+     ],
+     [
+      "multiply",
+      2,
+      [
+       "sqrt",
+       5
+      ]
+     ],
+     "D"
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "D"
+  ]
+ },
+ "symbols": {
+  "D": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         [
+          "multiply",
+          5,
+          [
+           "sqrt",
+           5
+          ]
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "multiply",
+          2,
+          [
+           "sqrt",
+           5
+          ]
+         ],
+         2
+        ],
+        [
+         "power",
+         "D",
+         2
+        ]
+       ],
+       [
+        "multiply",
+        5,
+        [
+         "sqrt",
+         5
+        ],
+        [
+         "multiply",
+         2,
+         [
+          "sqrt",
+          5
+         ]
+        ],
+        "D"
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "D"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve (5*sqrt(5))^2 + (2*sqrt(5))^2 + D^2 = 5*sqrt(5)*(2*sqrt(5))*D for D"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/63085875",
+  "license": "CC BY-SA 4.0",
+  "sha256": "2ecce09b0223d6ec94753ed663911f2851ae1423f27a13b66e7597d5cf273f8c"
+ },
+ "converted": "by program"
+}

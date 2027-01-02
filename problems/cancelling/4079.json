@@ -1,0 +1,211 @@
+{
+ "id": 4079,
+ "name": "stop-and-keep-the-session",
+ "title": "Definitions survive an interrupt",
+ "since": "2027.1",
+ "topic": "cancelling",
+ "secondary_topics": [],
+ "subtopic": "interrupt",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Interrupt a calculation, and find everything that was defined before it still there.",
+ "text": "stop a long expand, then factor @kept and differentiate @kept",
+ "problem": {
+  "operation": "interrupt",
+  "long": {
+   "operation": "expand",
+   "of": [
+    "power",
+    [
+     "add",
+     "x",
+     1,
+     [
+      "exp",
+      "x"
+     ],
+     [
+      "sin",
+      "x"
+     ],
+     [
+      "cos",
+      "x"
+     ],
+     [
+      "log",
+      "x"
+     ]
+    ],
+    "n"
+   ]
+  },
+  "sizes": [
+   12,
+   20,
+   35,
+   60,
+   100
+  ],
+  "then": [
+   {
+    "operation": "factor",
+    "of": [
+     "ref",
+     "kept"
+    ]
+   },
+   {
+    "operation": "differentiate",
+    "of": [
+     "ref",
+     "kept"
+    ],
+    "variable": "x"
+   }
+  ],
+  "before": [
+   {
+    "name": "kept",
+    "operation": "expand",
+    "of": [
+     "power",
+     [
+      "add",
+      "x",
+      1
+     ],
+     5
+    ]
+   }
+  ],
+  "interrupts": 1
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "interrupt",
+     "long": {
+      "operation": "expand",
+      "of": [
+       "power",
+       [
+        "add",
+        "x",
+        1,
+        [
+         "exp",
+         "x"
+        ],
+        [
+         "sin",
+         "x"
+        ],
+        [
+         "cos",
+         "x"
+        ],
+        [
+         "log",
+         "x"
+        ]
+       ],
+       "n"
+      ]
+     },
+     "sizes": [
+      12,
+      20,
+      35,
+      60,
+      100
+     ],
+     "then": [
+      {
+       "operation": "factor",
+       "of": [
+        "ref",
+        "kept"
+       ]
+      },
+      {
+       "operation": "differentiate",
+       "of": [
+        "ref",
+        "kept"
+       ],
+       "variable": "x"
+      }
+     ],
+     "before": [
+      {
+       "name": "kept",
+       "operation": "expand",
+       "of": [
+        "power",
+        [
+         "add",
+         "x",
+         1
+        ],
+        5
+       ]
+      }
+     ],
+     "interrupts": 1
+    }
+   ],
+   "text": [
+    "s1: stop a long expand, then factor @kept and differentiate @kept"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "interrupt",
+  "then": [
+   {
+    "method": "equals",
+    "value": "(x + 1)^5"
+   },
+   {
+    "method": "equals",
+    "value": "5*(x + 1)^4"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The questions afterwards are easy, and their answers were worked out by hand; the long calculation needs no answer."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "PARI/GP",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/26454413",
+  "license": "CC BY-SA 3.0",
+  "sha256": "d06d11b0461908a7f0e4bfe3bc478e210acb6d4b92f9fcd99b312938b4628dc6"
+ },
+ "converted": "by hand"
+}

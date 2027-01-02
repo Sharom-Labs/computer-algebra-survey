@@ -1,0 +1,157 @@
+{
+ "id": 309,
+ "name": "maxima-solve-bc3750",
+ "title": "Solve x1 + 3*x2 + s1 = 6; 3*x1 + 2*x2 + s2 = 6",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for s1, s2.",
+ "text": "solve x1 + 3*x2 + s1 = 6, 3*x1 + 2*x2 + s2 = 6 for s1, s2",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     "x1",
+     [
+      "multiply",
+      3,
+      "x2"
+     ],
+     "s1"
+    ],
+    6
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      3,
+      "x1"
+     ],
+     [
+      "multiply",
+      2,
+      "x2"
+     ],
+     "s2"
+    ],
+    6
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "s1",
+   "s2"
+  ]
+ },
+ "symbols": {
+  "s1": {
+   "domain": "complex"
+  },
+  "s2": {
+   "domain": "complex"
+  },
+  "x1": {
+   "domain": "complex"
+  },
+  "x2": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        "x1",
+        [
+         "multiply",
+         3,
+         "x2"
+        ],
+        "s1"
+       ],
+       6
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         3,
+         "x1"
+        ],
+        [
+         "multiply",
+         2,
+         "x2"
+        ],
+        "s2"
+       ],
+       6
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "s1",
+      "s2"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x1 + 3*x2 + s1 = 6, 3*x1 + 2*x2 + s2 = 6 for s1, s2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/51301955",
+  "license": "CC BY-SA 4.0",
+  "sha256": "470b9a33c49d3e049f358a7b5635379ef7ed60c37baf04a3d71b3c08fb4b87d8"
+ },
+ "converted": "by program"
+}

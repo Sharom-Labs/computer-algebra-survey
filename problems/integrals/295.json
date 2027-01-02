@@ -1,0 +1,133 @@
+{
+ "id": 295,
+ "name": "maple-integrate-a0374e",
+ "title": "Integral of c*x^(4/5)*exp((1 + x)^(1/7)) from 1 to 2",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The value of the integral.",
+ "text": "integrate c*x^(4/5)*exp((1 + x)^(1/7)) over x from 1 to 2",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "multiply",
+   "c",
+   [
+    "power",
+    "x",
+    [
+     "divide",
+     4,
+     5
+    ]
+   ],
+   [
+    "exp",
+    [
+     "power",
+     [
+      "add",
+      1,
+      "x"
+     ],
+     [
+      "divide",
+      1,
+      7
+     ]
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": 1,
+  "to": 2
+ },
+ "symbols": {
+  "c": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "multiply",
+      "c",
+      [
+       "power",
+       "x",
+       [
+        "divide",
+        4,
+        5
+       ]
+      ],
+      [
+       "exp",
+       [
+        "power",
+        [
+         "add",
+         1,
+         "x"
+        ],
+        [
+         "divide",
+         1,
+         7
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "text": [
+    "s1: integrate c*x^(4/5)*exp((1 + x)^(1/7)) over x from 1 to 2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1562919",
+  "license": "CC BY-SA 3.0",
+  "sha256": "23b9d6f4b7822351bf298fc9e0bdcd8a8eac98af417aa89a8c481b80fa98446b"
+ },
+ "converted": "by program"
+}

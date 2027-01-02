@@ -1,0 +1,158 @@
+{
+ "id": 305,
+ "name": "sympy-solve-ode-dba4d8",
+ "title": "derivative(v(t), t, 1) + g - D*v(t)^2 = 0",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The functions v(t).",
+ "text": "solve derivative(v(t), t, 1) + g - D*v(t)^2 = 0 for v",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "derivative",
+       [
+        "call",
+        "v",
+        "t"
+       ],
+       "t",
+       1
+      ],
+      "g"
+     ],
+     [
+      "multiply",
+      "D",
+      [
+       "power",
+       [
+        "call",
+        "v",
+        "t"
+       ],
+       2
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "functions": [
+   "v"
+  ],
+  "variable": "t"
+ },
+ "symbols": {
+  "D": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "g": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "t": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [
+  "v"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "derivative",
+          [
+           "call",
+           "v",
+           "t"
+          ],
+          "t",
+          1
+         ],
+         "g"
+        ],
+        [
+         "multiply",
+         "D",
+         [
+          "power",
+          [
+           "call",
+           "v",
+           "t"
+          ],
+          2
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "functions": [
+      "v"
+     ],
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: solve derivative(v(t), t, 1) + g - D*v(t)^2 = 0 for v"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "ode",
+  "constants": 1
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the function into the equation."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/72469085",
+  "license": "CC BY-SA 4.0",
+  "sha256": "b2259d654279332adea5e3cab053df74fe4f504ffb0ad12a342399e18b9a157b"
+ },
+ "converted": "by program"
+}

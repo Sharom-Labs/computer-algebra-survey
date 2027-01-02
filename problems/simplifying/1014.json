@@ -1,0 +1,169 @@
+{
+ "id": 1014,
+ "name": "high-power-cancels",
+ "title": "A difference of large powers over a factor",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "fractions",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "tests": "Tests whether a fraction with powers up to 24 cancels to a number.",
+ "wanted": "-1.",
+ "text": "simplify (x^24 - 1)/((x^12 + 1)*(x^6 + 1)*(x^3 + 1)) - x^3",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "subtract",
+   [
+    "divide",
+    [
+     "subtract",
+     [
+      "power",
+      "x",
+      24
+     ],
+     1
+    ],
+    [
+     "multiply",
+     [
+      "add",
+      [
+       "power",
+       "x",
+       12
+      ],
+      1
+     ],
+     [
+      "add",
+      [
+       "power",
+       "x",
+       6
+      ],
+      1
+     ],
+     [
+      "add",
+      [
+       "power",
+       "x",
+       3
+      ],
+      1
+     ]
+    ]
+   ],
+   [
+    "power",
+    "x",
+    3
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "subtract",
+      [
+       "divide",
+       [
+        "subtract",
+        [
+         "power",
+         "x",
+         24
+        ],
+        1
+       ],
+       [
+        "multiply",
+        [
+         "add",
+         [
+          "power",
+          "x",
+          12
+         ],
+         1
+        ],
+        [
+         "add",
+         [
+          "power",
+          "x",
+          6
+         ],
+         1
+        ],
+        [
+         "add",
+         [
+          "power",
+          "x",
+          3
+         ],
+         1
+        ]
+       ]
+      ],
+      [
+       "power",
+       "x",
+       3
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify (x^24 - 1)/((x^12 + 1)*(x^6 + 1)*(x^3 + 1)) - x^3"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "-1",
+  "short_form": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

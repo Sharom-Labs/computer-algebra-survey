@@ -1,0 +1,100 @@
+{
+ "id": 1040,
+ "name": "maximum-of-n-and-its-logarithm",
+ "title": "The larger of n and log2(n)",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "assumptions",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "n.",
+ "text": "simplify max(n, log(n)/log(2))",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "max",
+   "n",
+   [
+    "divide",
+    [
+     "log",
+     "n"
+    ],
+    [
+     "log",
+     2
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "n": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "max",
+      "n",
+      [
+       "divide",
+       [
+        "log",
+        "n"
+       ],
+       [
+        "log",
+        2
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify max(n, log(n)/log(2))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "n",
+  "short_form": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/56371146",
+  "license": "CC BY-SA 4.0",
+  "sha256": "33b7905f2c07d91fe5d6e46b318d2a2c7b6c3e0b447aa8b21a00e10583fce096"
+ },
+ "converted": "by hand"
+}

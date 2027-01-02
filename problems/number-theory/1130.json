@@ -1,0 +1,129 @@
+{
+ "id": 1130,
+ "name": "square-two-below-a-cube",
+ "title": "y^2 = x^3 - 2 in whole numbers",
+ "since": "2027.1",
+ "topic": "number-theory",
+ "secondary_topics": [],
+ "subtopic": "elliptic curve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "(3, 5) and (3, -5).",
+ "text": "solve y^2 = x^3 - 2 for x, y",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "power",
+     "y",
+     2
+    ],
+    [
+     "subtract",
+     [
+      "power",
+      "x",
+      3
+     ],
+     2
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "integer"
+  },
+  "y": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "power",
+        "y",
+        2
+       ],
+       [
+        "subtract",
+        [
+         "power",
+         "x",
+         3
+        ],
+        2
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve y^2 = x^3 - 2 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "integer_solutions",
+  "known": [
+   {
+    "x": "3",
+    "y": "5"
+   },
+   {
+    "x": "3",
+    "y": "-5"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "a theorem of Fermat; Wikipedia: Mordell curve",
+  "url": "https://en.wikipedia.org/wiki/Mordell_curve",
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,136 @@
+{
+ "id": 1080,
+ "name": "three-cubes-minus-triple-product",
+ "title": "a^3 + b^3 + c^3 - 3abc",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "factoring",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "(a + b + c)(a^2 + b^2 + c^2 - ab - bc - ca).",
+ "text": "factor a^3 + b^3 + c^3 - 3*a*b*c",
+ "problem": {
+  "operation": "factor",
+  "of": [
+   "subtract",
+   [
+    "add",
+    [
+     "power",
+     "a",
+     3
+    ],
+    [
+     "power",
+     "b",
+     3
+    ],
+    [
+     "power",
+     "c",
+     3
+    ]
+   ],
+   [
+    "multiply",
+    3,
+    "a",
+    "b",
+    "c"
+   ]
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "factor",
+     "of": [
+      "subtract",
+      [
+       "add",
+       [
+        "power",
+        "a",
+        3
+       ],
+       [
+        "power",
+        "b",
+        3
+       ],
+       [
+        "power",
+        "c",
+        3
+       ]
+      ],
+      [
+       "multiply",
+       3,
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: factor a^3 + b^3 + c^3 - 3*a*b*c"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "factored",
+  "factors": [
+   [
+    "a + b + c",
+    1
+   ],
+   [
+    "a^2 + b^2 + c^2 - a*b - b*c - c*a",
+    1
+   ]
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

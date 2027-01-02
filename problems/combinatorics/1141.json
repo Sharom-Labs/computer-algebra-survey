@@ -1,0 +1,216 @@
+{
+ "id": 1141,
+ "name": "sum-over-lattice-paths-is-one",
+ "title": "A sum with binomial coefficients that is always 1",
+ "since": "2027.1",
+ "topic": "combinatorics",
+ "secondary_topics": [
+  "sums-and-products"
+ ],
+ "subtopic": "binomial sums",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "1, for every positive n.",
+ "text": "sum (8*k + 1)/(8*k^2 + 2*k - 1)*binomial(2*n, 2*k)^2/binomial(4*n, 4*k) for k from 1 to n",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "divide",
+   [
+    "multiply",
+    [
+     "divide",
+     [
+      "add",
+      [
+       "multiply",
+       8,
+       "k"
+      ],
+      1
+     ],
+     [
+      "subtract",
+      [
+       "add",
+       [
+        "multiply",
+        8,
+        [
+         "power",
+         "k",
+         2
+        ]
+       ],
+       [
+        "multiply",
+        2,
+        "k"
+       ]
+      ],
+      1
+     ]
+    ],
+    [
+     "power",
+     [
+      "binomial",
+      [
+       "multiply",
+       2,
+       "n"
+      ],
+      [
+       "multiply",
+       2,
+       "k"
+      ]
+     ],
+     2
+    ]
+   ],
+   [
+    "binomial",
+    [
+     "multiply",
+     4,
+     "n"
+    ],
+    [
+     "multiply",
+     4,
+     "k"
+    ]
+   ]
+  ],
+  "variable": "k",
+  "from": 1,
+  "to": "n"
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer"
+  },
+  "n": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       [
+        "divide",
+        [
+         "add",
+         [
+          "multiply",
+          8,
+          "k"
+         ],
+         1
+        ],
+        [
+         "subtract",
+         [
+          "add",
+          [
+           "multiply",
+           8,
+           [
+            "power",
+            "k",
+            2
+           ]
+          ],
+          [
+           "multiply",
+           2,
+           "k"
+          ]
+         ],
+         1
+        ]
+       ],
+       [
+        "power",
+        [
+         "binomial",
+         [
+          "multiply",
+          2,
+          "n"
+         ],
+         [
+          "multiply",
+          2,
+          "k"
+         ]
+        ],
+        2
+       ]
+      ],
+      [
+       "binomial",
+       [
+        "multiply",
+        4,
+        "n"
+       ],
+       [
+        "multiply",
+        4,
+        "k"
+       ]
+      ]
+     ],
+     "variable": "k",
+     "from": 1,
+     "to": "n"
+    }
+   ],
+   "text": [
+    "s1: sum (8*k + 1)/(8*k^2 + 2*k - 1)*binomial(2*n, 2*k)^2/binomial(4*n, 4*k) for k from 1 to n"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Sage",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/5077347",
+  "license": "CC BY-SA 4.0",
+  "sha256": "0ebce98f0929f519c36da573e01e27ea5de708ad4d7636034bb50ae9aabc1af0"
+ },
+ "converted": "by hand"
+}

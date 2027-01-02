@@ -1,0 +1,125 @@
+{
+ "id": 3000,
+ "name": "airy-equation",
+ "title": "y'' = x y",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "linear, second order",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The general solution needs Airy functions, or Bessel functions of order 1/3.",
+ "text": "solve derivative(y(x), x, 2) = x*y(x) for y",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "y",
+      "x"
+     ],
+     "x",
+     2
+    ],
+    [
+     "multiply",
+     "x",
+     [
+      "call",
+      "y",
+      "x"
+     ]
+    ]
+   ]
+  ],
+  "variable": "x",
+  "functions": [
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "y",
+         "x"
+        ],
+        "x",
+        2
+       ],
+       [
+        "multiply",
+        "x",
+        [
+         "call",
+         "y",
+         "x"
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "functions": [
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(x), x, 2) = x*y(x) for y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 2
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

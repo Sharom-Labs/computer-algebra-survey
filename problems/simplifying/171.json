@@ -1,0 +1,158 @@
+{
+ "id": 171,
+ "name": "sympy-expand-9a124f",
+ "title": "Expand 4*pi*t*(t^2 + 1)^2 + 2*pi*t*(t^2 + 1)^2",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The expression multiplied out.",
+ "text": "expand 4*pi*t*(t^2 + 1)^2 + 2*pi*t*(t^2 + 1)^2",
+ "problem": {
+  "operation": "expand",
+  "of": [
+   "add",
+   [
+    "multiply",
+    4,
+    [
+     "const",
+     "pi"
+    ],
+    "t",
+    [
+     "power",
+     [
+      "add",
+      [
+       "power",
+       "t",
+       2
+      ],
+      1
+     ],
+     2
+    ]
+   ],
+   [
+    "multiply",
+    2,
+    [
+     "const",
+     "pi"
+    ],
+    "t",
+    [
+     "power",
+     [
+      "add",
+      [
+       "power",
+       "t",
+       2
+      ],
+      1
+     ],
+     2
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "expand",
+     "of": [
+      "add",
+      [
+       "multiply",
+       4,
+       [
+        "const",
+        "pi"
+       ],
+       "t",
+       [
+        "power",
+        [
+         "add",
+         [
+          "power",
+          "t",
+          2
+         ],
+         1
+        ],
+        2
+       ]
+      ],
+      [
+       "multiply",
+       2,
+       [
+        "const",
+        "pi"
+       ],
+       "t",
+       [
+        "power",
+        [
+         "add",
+         [
+          "power",
+          "t",
+          2
+         ],
+         1
+        ],
+        2
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: expand 4*pi*t*(t^2 + 1)^2 + 2*pi*t*(t^2 + 1)^2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "GitHub",
+  "url": "https://github.com/The-Brains/MathForMachineLearning/blob/5cbd9006f166059efaa2f312b741e64ce584aa1f/Certification%202/Week2.1%20-%20Differential%20with%20multiple%20variable.ipynb",
+  "license": "MIT",
+  "sha256": "f896aceb419b2e9bdbb21505144c92e75e47212d49f8b7b5fe89ffde4962f455"
+ },
+ "converted": "by program"
+}

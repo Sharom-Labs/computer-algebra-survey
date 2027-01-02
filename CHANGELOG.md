@@ -6,6 +6,9 @@ Not frozen; anything may still change.
 
 - 55 problems, 1 to 55, picked and converted by hand from programs written for SymPy, Maxima, REDUCE, FriCAS, Mathematica, Maple, and Sage.
 - 26 partial differential equations, 56 to 81, chosen for their topic.
+- 238 problems between 82 and 326, drawn at random from programs for eight systems.
+- 184 problems of algebra, whole numbers, counting, recurrences, logic, and optimization (1000 to 1183); 160 of differential equations, mechanics, and geometry (from 3000); 287 of calculus and probability (2000 to 2286); and 92 of practical features (4000 to 4091).
+- Problems go in before every system has run them. "Not run yet", "not supported by the survey yet", "not offered", and "no answer" are kept apart; only the last two count, and the progress page lists the gaps of the survey.
 - Further practical features: parallelism, speed (empty until a dedicated timing run), size of expressions, saving and loading, showing steps, and units. Further topics in the other areas.
 - Mathematica runs up to 25 problems in one kernel, which is cleared between them; whatever isn't right is repeated in a fresh kernel.
 - Adapters, kinds of checks, and operations can be added with one file per area, and results are stored with one file per topic.

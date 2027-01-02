@@ -1,0 +1,190 @@
+{
+ "id": 283,
+ "name": "mathematica-solve-ode-68fe92",
+ "title": "derivative(Q(t), t, 2) + sinh(Q(t)) = 0",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The function Q(t) with the given start values.",
+ "text": "solve derivative(Q(t), t, 2) + sinh(Q(t)) = 0 for Q, Q'(0) = 0, Q(0) = exp(K0*i*pi)",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "call",
+       "Q",
+       "t"
+      ],
+      "t",
+      2
+     ],
+     [
+      "sinh",
+      [
+       "call",
+       "Q",
+       "t"
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "functions": [
+   "Q"
+  ],
+  "variable": "t",
+  "initial": [
+   [
+    "Q",
+    1,
+    0,
+    0
+   ],
+   [
+    "Q",
+    0,
+    0,
+    [
+     "exp",
+     [
+      "multiply",
+      "K0",
+      [
+       "const",
+       "i"
+      ],
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "K0": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "Q"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "Q",
+          "t"
+         ],
+         "t",
+         2
+        ],
+        [
+         "sinh",
+         [
+          "call",
+          "Q",
+          "t"
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "functions": [
+      "Q"
+     ],
+     "variable": "t",
+     "initial": [
+      [
+       "Q",
+       1,
+       0,
+       0
+      ],
+      [
+       "Q",
+       0,
+       0,
+       [
+        "exp",
+        [
+         "multiply",
+         "K0",
+         [
+          "const",
+          "i"
+         ],
+         [
+          "const",
+          "pi"
+         ]
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(Q(t), t, 2) + sinh(Q(t)) = 0 for Q, Q'(0) = 0, Q(0) = exp(K0*i*pi)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "ode",
+  "constants": 0
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the function into the equation."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/155378",
+  "license": "CC BY-SA 3.0",
+  "sha256": "795a77531873aa62e5f5a2611b41097bb8d08f3b356eeed0a924a2c4c8cb0b29"
+ },
+ "converted": "by program"
+}

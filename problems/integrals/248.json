@@ -1,0 +1,272 @@
+{
+ "id": 248,
+ "name": "reduce-integrate-31ba25",
+ "title": "Integral of an expression with roots",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "An antiderivative.",
+ "text": "integrate 1/sqrt((a - x)*(b - x)*(x - 1)*x)/(x*(a*b*x - a*b - a*x^2 + a*x - b*x^2 + b*x + x^3 - x^2)) over x",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "divide",
+   [
+    "divide",
+    1,
+    [
+     "sqrt",
+     [
+      "multiply",
+      [
+       "subtract",
+       "a",
+       "x"
+      ],
+      [
+       "subtract",
+       "b",
+       "x"
+      ],
+      [
+       "subtract",
+       "x",
+       1
+      ],
+      "x"
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    "x",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "subtract",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "subtract",
+          [
+           "multiply",
+           "a",
+           "b",
+           "x"
+          ],
+          [
+           "multiply",
+           "a",
+           "b"
+          ]
+         ],
+         [
+          "multiply",
+          "a",
+          [
+           "power",
+           "x",
+           2
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         "a",
+         "x"
+        ]
+       ],
+       [
+        "multiply",
+        "b",
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       "b",
+       "x"
+      ],
+      [
+       "power",
+       "x",
+       3
+      ]
+     ],
+     [
+      "power",
+      "x",
+      2
+     ]
+    ]
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "divide",
+      [
+       "divide",
+       1,
+       [
+        "sqrt",
+        [
+         "multiply",
+         [
+          "subtract",
+          "a",
+          "x"
+         ],
+         [
+          "subtract",
+          "b",
+          "x"
+         ],
+         [
+          "subtract",
+          "x",
+          1
+         ],
+         "x"
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       "x",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "subtract",
+          [
+           "add",
+           [
+            "subtract",
+            [
+             "subtract",
+             [
+              "multiply",
+              "a",
+              "b",
+              "x"
+             ],
+             [
+              "multiply",
+              "a",
+              "b"
+             ]
+            ],
+            [
+             "multiply",
+             "a",
+             [
+              "power",
+              "x",
+              2
+             ]
+            ]
+           ],
+           [
+            "multiply",
+            "a",
+            "x"
+           ]
+          ],
+          [
+           "multiply",
+           "b",
+           [
+            "power",
+            "x",
+            2
+           ]
+          ]
+         ],
+         [
+          "multiply",
+          "b",
+          "x"
+         ],
+         [
+          "power",
+          "x",
+          3
+         ]
+        ],
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate 1/sqrt((a - x)*(b - x)*(x - 1)*x)/(x*(a*b*x - a*b - a*x^2 + a*x - b*x^2 + b*x + x^3 - x^2)) over x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "antiderivative"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker differentiates the answer."
+ },
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE developers' mailing list",
+  "url": "https://sourceforge.net/p/reduce-algebra/mailman/message/27834021/",
+  "license": null,
+  "sha256": "0d934f9453b77751ef91b8a19480950fa02f729cbe435f3e8b86a0508541d237"
+ },
+ "converted": "by program"
+}

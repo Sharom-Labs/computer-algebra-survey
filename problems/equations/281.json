@@ -1,0 +1,132 @@
+{
+ "id": 281,
+ "name": "maple-solve-426602",
+ "title": "Solve x^5 + 10/13*x + 3/13 = 0",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for x.",
+ "text": "solve x^5 + 10/13*x + 3/13 = 0 for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      "x",
+      5
+     ],
+     [
+      "multiply",
+      [
+       "divide",
+       10,
+       13
+      ],
+      "x"
+     ],
+     [
+      "divide",
+      3,
+      13
+     ]
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         "x",
+         5
+        ],
+        [
+         "multiply",
+         [
+          "divide",
+          10,
+          13
+         ],
+         "x"
+        ],
+        [
+         "divide",
+         3,
+         13
+        ]
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x^5 + 10/13*x + 3/13 = 0 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4770035",
+  "license": "CC BY-SA 4.0",
+  "sha256": "bec0096003889f27193d19f9f7fe1ed150332fe8c9754eeac116a50f5c260767"
+ },
+ "converted": "by program"
+}

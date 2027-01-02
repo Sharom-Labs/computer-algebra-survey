@@ -1,0 +1,156 @@
+{
+ "id": 223,
+ "name": "maple-simplify-caf869",
+ "title": "Simplify exp(--log(x)/(1/lambda))/(1/lambda)*derivative(log(x), x, 1)",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [
+  "derivatives-and-series"
+ ],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "An equal expression in a shorter form.",
+ "text": "simplify exp(--log(x)/(1/lambda))/(1/lambda)*derivative(log(x), x, 1)",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "multiply",
+   [
+    "divide",
+    [
+     "exp",
+     [
+      "divide",
+      [
+       "negate",
+       [
+        "negate",
+        [
+         "log",
+         "x"
+        ]
+       ]
+      ],
+      [
+       "divide",
+       1,
+       "lambda"
+      ]
+     ]
+    ],
+    [
+     "divide",
+     1,
+     "lambda"
+    ]
+   ],
+   [
+    "derivative",
+    [
+     "log",
+     "x"
+    ],
+    "x",
+    1
+   ]
+  ]
+ },
+ "symbols": {
+  "lambda": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "log",
+      "x"
+     ],
+     "variable": "x"
+    },
+    {
+     "name": "s2",
+     "operation": "simplify",
+     "of": [
+      "multiply",
+      [
+       "divide",
+       [
+        "exp",
+        [
+         "divide",
+         [
+          "negate",
+          [
+           "negate",
+           [
+            "log",
+            "x"
+           ]
+          ]
+         ],
+         [
+          "divide",
+          1,
+          "lambda"
+         ]
+        ]
+       ],
+       [
+        "divide",
+        1,
+        "lambda"
+       ]
+      ],
+      [
+       "ref",
+       "s1"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: differentiate log(x) by x",
+    "s2: simplify exp(--log(x)/(1/lambda))/(1/lambda)*@s1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "GitHub",
+  "url": "https://github.com/vmchale/hakaru/blob/78922e13876e449d6812a55a11bf84c8eb0af4d6/tests/RoundTrip/t_exponential_to_beta.proof.mpl",
+  "license": "BSD-3-Clause",
+  "sha256": "6c0f8662ad7389acaf6df97ad20573691d8a313bf6185e89a99714e9b8985154"
+ },
+ "converted": "by program"
+}

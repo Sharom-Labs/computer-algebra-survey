@@ -1,0 +1,154 @@
+{
+ "id": 3111,
+ "name": "catenoid-is-minimal",
+ "title": "Mean curvature of a catenoid",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "curvature of surfaces",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "0 everywhere.",
+ "text": "mean curvature of [c*cosh(v/c)*cos(u), c*cosh(v/c)*sin(u), v]",
+ "problem": {
+  "operation": "mean_curvature",
+  "surface": [
+   "list",
+   [
+    "multiply",
+    "c",
+    [
+     "cosh",
+     [
+      "divide",
+      "v",
+      "c"
+     ]
+    ],
+    [
+     "cos",
+     "u"
+    ]
+   ],
+   [
+    "multiply",
+    "c",
+    [
+     "cosh",
+     [
+      "divide",
+      "v",
+      "c"
+     ]
+    ],
+    [
+     "sin",
+     "u"
+    ]
+   ],
+   "v"
+  ],
+  "coordinates": [
+   "list",
+   "u",
+   "v"
+  ]
+ },
+ "symbols": {
+  "u": {
+   "domain": "real"
+  },
+  "v": {
+   "domain": "real"
+  },
+  "c": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1",
+  "mean curvature": "half the sum of the principal curvatures, for the normal of the given parameters"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "mean_curvature",
+     "surface": [
+      "list",
+      [
+       "multiply",
+       "c",
+       [
+        "cosh",
+        [
+         "divide",
+         "v",
+         "c"
+        ]
+       ],
+       [
+        "cos",
+        "u"
+       ]
+      ],
+      [
+       "multiply",
+       "c",
+       [
+        "cosh",
+        [
+         "divide",
+         "v",
+         "c"
+        ]
+       ],
+       [
+        "sin",
+        "u"
+       ]
+      ],
+      "v"
+     ],
+     "coordinates": [
+      "list",
+      "u",
+      "v"
+     ]
+    }
+   ],
+   "text": [
+    "s1: mean curvature of [c*cosh(v/c)*cos(u), c*cosh(v/c)*sin(u), v]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "0"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

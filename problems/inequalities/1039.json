@@ -1,0 +1,92 @@
+{
+ "id": 1039,
+ "name": "one-plus-sine-not-negative",
+ "title": "Is sin(x) + 1 never negative?",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "sign",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Yes, for real x.",
+ "text": "is it true: sin(x) + 1 >= 0",
+ "problem": {
+  "operation": "decide",
+  "claim": [
+   "ge",
+   [
+    "add",
+    [
+     "sin",
+     "x"
+    ],
+    1
+   ],
+   0
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "decide",
+     "claim": [
+      "ge",
+      [
+       "add",
+       [
+        "sin",
+        "x"
+       ],
+       1
+      ],
+      0
+     ]
+    }
+   ],
+   "text": [
+    "s1: is it true: sin(x) + 1 >= 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "truth",
+  "value": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/29105926",
+  "license": "CC BY-SA 3.0",
+  "sha256": "77f5900b1b9d3395fb44d445f8541cb9a7d12f0a14d0ab40433c8b6991f71cd8"
+ },
+ "converted": "by hand"
+}

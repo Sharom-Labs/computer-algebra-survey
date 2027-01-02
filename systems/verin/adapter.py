@@ -109,6 +109,8 @@ class Verin:
             return getattr(V, head)(*v)
         if head == "factorial":
             return special.gamma_function(v[0] + 1)
+        if head in ("max", "min"):
+            raise area_files.NotOffered(f"the function {head}", "no such name in the package at this commit")
         raise NotImplementedError(f"no function {head}")
 
     def read(self, text):

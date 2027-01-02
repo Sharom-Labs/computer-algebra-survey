@@ -1,0 +1,149 @@
+{
+ "id": 204,
+ "name": "sympy-solve-ode-42bdab",
+ "title": "derivative(v(t), t, 1) + v(t)^2 = 1",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The function v(t) with the given start values.",
+ "text": "solve derivative(v(t), t, 1) + v(t)^2 = 1 for v, v(0) = 0",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "call",
+       "v",
+       "t"
+      ],
+      "t",
+      1
+     ],
+     [
+      "power",
+      [
+       "call",
+       "v",
+       "t"
+      ],
+      2
+     ]
+    ],
+    1
+   ]
+  ],
+  "functions": [
+   "v"
+  ],
+  "variable": "t",
+  "initial": [
+   [
+    "v",
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "v"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "v",
+          "t"
+         ],
+         "t",
+         1
+        ],
+        [
+         "power",
+         [
+          "call",
+          "v",
+          "t"
+         ],
+         2
+        ]
+       ],
+       1
+      ]
+     ],
+     "functions": [
+      "v"
+     ],
+     "variable": "t",
+     "initial": [
+      [
+       "v",
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(v(t), t, 1) + v(t)^2 = 1 for v, v(0) = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "ode",
+  "constants": 0
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the function into the equation."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/71711708",
+  "license": "CC BY-SA 4.0",
+  "sha256": "4200f92115d99744d97075eba2abb70b860c73efb0bf44e62b96cbd6530a6688"
+ },
+ "converted": "by program"
+}

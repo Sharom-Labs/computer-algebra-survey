@@ -1,0 +1,114 @@
+{
+ "id": 1011,
+ "name": "cardano-sum-is-one",
+ "title": "Two real cube roots that add up to 1",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "nested roots",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "1.",
+ "text": "simplify real_cbrt(2 + sqrt(5)) + real_cbrt(2 - sqrt(5))",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "add",
+   [
+    "real_cbrt",
+    [
+     "add",
+     2,
+     [
+      "sqrt",
+      5
+     ]
+    ]
+   ],
+   [
+    "real_cbrt",
+    [
+     "subtract",
+     2,
+     [
+      "sqrt",
+      5
+     ]
+    ]
+   ]
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "add",
+      [
+       "real_cbrt",
+       [
+        "add",
+        2,
+        [
+         "sqrt",
+         5
+        ]
+       ]
+      ],
+      [
+       "real_cbrt",
+       [
+        "subtract",
+        2,
+        [
+         "sqrt",
+         5
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify real_cbrt(2 + sqrt(5)) + real_cbrt(2 - sqrt(5))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1",
+  "short_form": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "The sum s satisfies s^3 = 4 - 3 s, whose only real root is 1. With principal cube roots the value would be complex.",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

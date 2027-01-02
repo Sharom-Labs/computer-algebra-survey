@@ -1,0 +1,569 @@
+{
+ "id": 4045,
+ "name": "code-tangent-in-two-cases",
+ "title": "A formula with cases",
+ "since": "2027.1",
+ "topic": "code-generation",
+ "secondary_topics": [],
+ "subtopic": "one formula",
+ "difficulties": [
+  "conditions",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The two cases in the right order, without a value for |y| >= 1.",
+ "text": "piecewise([1.31446*tan(1.58986*y) + 0.91209*y, abs(y) < 0.84136], [1/(sign(y) - y), abs(y) < 1]) as source code",
+ "problem": {
+  "operation": "generate_code",
+  "of": [
+   "piecewise",
+   [
+    "list",
+    [
+     "add",
+     [
+      "multiply",
+      [
+       "decimal",
+       "1.31446"
+      ],
+      [
+       "tan",
+       [
+        "multiply",
+        [
+         "decimal",
+         "1.58986"
+        ],
+        "y"
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "decimal",
+       "0.91209"
+      ],
+      "y"
+     ]
+    ],
+    [
+     "lt",
+     [
+      "abs",
+      "y"
+     ],
+     [
+      "decimal",
+      "0.84136"
+     ]
+    ]
+   ],
+   [
+    "list",
+    [
+     "divide",
+     1,
+     [
+      "subtract",
+      [
+       "sign",
+       "y"
+      ],
+      "y"
+     ]
+    ],
+    [
+     "lt",
+     [
+      "abs",
+      "y"
+     ],
+     1
+    ]
+   ]
+  ],
+  "variables": [
+   "y"
+  ],
+  "points": [
+   [
+    "0.3"
+   ],
+   [
+    "-0.8"
+   ],
+   [
+    "0.9"
+   ],
+   [
+    "0.999999999"
+   ],
+   [
+    "-0.9999999999"
+   ],
+   [
+    "1.5"
+   ]
+  ]
+ },
+ "symbols": {
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "c",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "piecewise",
+      [
+       "list",
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "decimal",
+          "1.31446"
+         ],
+         [
+          "tan",
+          [
+           "multiply",
+           [
+            "decimal",
+            "1.58986"
+           ],
+           "y"
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "decimal",
+          "0.91209"
+         ],
+         "y"
+        ]
+       ],
+       [
+        "lt",
+        [
+         "abs",
+         "y"
+        ],
+        [
+         "decimal",
+         "0.84136"
+        ]
+       ]
+      ],
+      [
+       "list",
+       [
+        "divide",
+        1,
+        [
+         "subtract",
+         [
+          "sign",
+          "y"
+         ],
+         "y"
+        ]
+       ],
+       [
+        "lt",
+        [
+         "abs",
+         "y"
+        ],
+        1
+       ]
+      ]
+     ],
+     "variables": [
+      "y"
+     ],
+     "language": "C",
+     "points": [
+      [
+       "0.3"
+      ],
+      [
+       "-0.8"
+      ],
+      [
+       "0.9"
+      ],
+      [
+       "0.999999999"
+      ],
+      [
+       "-0.9999999999"
+      ],
+      [
+       "1.5"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: piecewise([1.31446*tan(1.58986*y) + 0.91209*y, abs(y) < 0.84136], [1/(sign(y) - y), abs(y) < 1]) as source code in C"
+   ]
+  },
+  {
+   "name": "fortran",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "piecewise",
+      [
+       "list",
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "decimal",
+          "1.31446"
+         ],
+         [
+          "tan",
+          [
+           "multiply",
+           [
+            "decimal",
+            "1.58986"
+           ],
+           "y"
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "decimal",
+          "0.91209"
+         ],
+         "y"
+        ]
+       ],
+       [
+        "lt",
+        [
+         "abs",
+         "y"
+        ],
+        [
+         "decimal",
+         "0.84136"
+        ]
+       ]
+      ],
+      [
+       "list",
+       [
+        "divide",
+        1,
+        [
+         "subtract",
+         [
+          "sign",
+          "y"
+         ],
+         "y"
+        ]
+       ],
+       [
+        "lt",
+        [
+         "abs",
+         "y"
+        ],
+        1
+       ]
+      ]
+     ],
+     "variables": [
+      "y"
+     ],
+     "language": "Fortran",
+     "points": [
+      [
+       "0.3"
+      ],
+      [
+       "-0.8"
+      ],
+      [
+       "0.9"
+      ],
+      [
+       "0.999999999"
+      ],
+      [
+       "-0.9999999999"
+      ],
+      [
+       "1.5"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: piecewise([1.31446*tan(1.58986*y) + 0.91209*y, abs(y) < 0.84136], [1/(sign(y) - y), abs(y) < 1]) as source code in Fortran"
+   ]
+  },
+  {
+   "name": "rust",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "piecewise",
+      [
+       "list",
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "decimal",
+          "1.31446"
+         ],
+         [
+          "tan",
+          [
+           "multiply",
+           [
+            "decimal",
+            "1.58986"
+           ],
+           "y"
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "decimal",
+          "0.91209"
+         ],
+         "y"
+        ]
+       ],
+       [
+        "lt",
+        [
+         "abs",
+         "y"
+        ],
+        [
+         "decimal",
+         "0.84136"
+        ]
+       ]
+      ],
+      [
+       "list",
+       [
+        "divide",
+        1,
+        [
+         "subtract",
+         [
+          "sign",
+          "y"
+         ],
+         "y"
+        ]
+       ],
+       [
+        "lt",
+        [
+         "abs",
+         "y"
+        ],
+        1
+       ]
+      ]
+     ],
+     "variables": [
+      "y"
+     ],
+     "language": "Rust",
+     "points": [
+      [
+       "0.3"
+      ],
+      [
+       "-0.8"
+      ],
+      [
+       "0.9"
+      ],
+      [
+       "0.999999999"
+      ],
+      [
+       "-0.9999999999"
+      ],
+      [
+       "1.5"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: piecewise([1.31446*tan(1.58986*y) + 0.91209*y, abs(y) < 0.84136], [1/(sign(y) - y), abs(y) < 1]) as source code in Rust"
+   ]
+  },
+  {
+   "name": "javascript",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "piecewise",
+      [
+       "list",
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "decimal",
+          "1.31446"
+         ],
+         [
+          "tan",
+          [
+           "multiply",
+           [
+            "decimal",
+            "1.58986"
+           ],
+           "y"
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "decimal",
+          "0.91209"
+         ],
+         "y"
+        ]
+       ],
+       [
+        "lt",
+        [
+         "abs",
+         "y"
+        ],
+        [
+         "decimal",
+         "0.84136"
+        ]
+       ]
+      ],
+      [
+       "list",
+       [
+        "divide",
+        1,
+        [
+         "subtract",
+         [
+          "sign",
+          "y"
+         ],
+         "y"
+        ]
+       ],
+       [
+        "lt",
+        [
+         "abs",
+         "y"
+        ],
+        1
+       ]
+      ]
+     ],
+     "variables": [
+      "y"
+     ],
+     "language": "JavaScript",
+     "points": [
+      [
+       "0.3"
+      ],
+      [
+       "-0.8"
+      ],
+      [
+       "0.9"
+      ],
+      [
+       "0.999999999"
+      ],
+      [
+       "-0.9999999999"
+      ],
+      [
+       "1.5"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: piecewise([1.31446*tan(1.58986*y) + 0.91209*y, abs(y) < 0.84136], [1/(sign(y) - y), abs(y) < 1]) as source code in JavaScript"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "code",
+  "hard_from": 3
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker evaluates the formula at exactly these doubles with 70 digits."
+ },
+ "notes": "The function itself, not its derivative. At y = 1.5 there is no value: nan is right. Level: hard.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/162717",
+  "license": "CC BY-SA 3.0",
+  "sha256": "3c22b93057ccc027aa33d0d77077056b8726dd78079d2e9f327e1629be0b0f68"
+ },
+ "converted": "by hand"
+}

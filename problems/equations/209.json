@@ -1,0 +1,130 @@
+{
+ "id": 209,
+ "name": "maxima-solve-d1ebd0",
+ "title": "Solve l + 2*w + 2*d - 72 = 0",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "All solutions for w.",
+ "text": "solve l + 2*w + 2*d - 72 = 0 for w",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      "l",
+      [
+       "multiply",
+       2,
+       "w"
+      ],
+      [
+       "multiply",
+       2,
+       "d"
+      ]
+     ],
+     72
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "w"
+  ]
+ },
+ "symbols": {
+  "d": {
+   "domain": "complex"
+  },
+  "l": {
+   "domain": "complex"
+  },
+  "w": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         "l",
+         [
+          "multiply",
+          2,
+          "w"
+         ],
+         [
+          "multiply",
+          2,
+          "d"
+         ]
+        ],
+        72
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "w"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve l + 2*w + 2*d - 72 = 0 for w"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima test files",
+  "url": "https://github.com/calyau/maxima/blob/a566abf70164db59a363b4d3c927a6bb2ad664e9/share/calculus/optmiz_2.dem",
+  "license": "GPL-2.0-or-later",
+  "sha256": "6773f992c5530dc6326702835a64c93a1dc93163cad2958697ca61a25f4f7a1b"
+ },
+ "converted": "by program"
+}

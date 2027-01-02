@@ -1,0 +1,110 @@
+{
+ "id": 1046,
+ "name": "root-above-line",
+ "title": "sqrt(x + 2) > x",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "roots",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "-2 <= x < 2.",
+ "text": "solve sqrt(x + 2) > x for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "gt",
+    [
+     "sqrt",
+     [
+      "add",
+      "x",
+      2
+     ]
+    ],
+    "x"
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "gt",
+       [
+        "sqrt",
+        [
+         "add",
+         "x",
+         2
+        ]
+       ],
+       "x"
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve sqrt(x + 2) > x for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "region",
+  "points": [
+   "-2",
+   "2",
+   "-1",
+   "-3"
+  ]
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tries the inequality on a grid and at the ends."
+ },
+ "notes": "Squaring alone gives -1 < x < 2, and loses the negative x, where the root is larger anyway.",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

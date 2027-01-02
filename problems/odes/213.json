@@ -1,0 +1,183 @@
+{
+ "id": 213,
+ "name": "maple-solve-ode-9ac86a",
+ "title": "Differential equation of order 1, without functions",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The function P(t) with the given start values.",
+ "text": "solve derivative(P(t), t, 1) = (0.0370152282598477 - 0.000272504103112702*P(t))*P(t) for P, P(0) = 3.929",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "P",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "multiply",
+     [
+      "subtract",
+      [
+       "decimal",
+       "0.0370152282598477"
+      ],
+      [
+       "multiply",
+       [
+        "decimal",
+        "0.000272504103112702"
+       ],
+       [
+        "call",
+        "P",
+        "t"
+       ]
+      ]
+     ],
+     [
+      "call",
+      "P",
+      "t"
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "P"
+  ],
+  "variable": "t",
+  "initial": [
+   [
+    "P",
+    0,
+    0,
+    [
+     "decimal",
+     "3.929"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "P"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "P",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "multiply",
+        [
+         "subtract",
+         [
+          "decimal",
+          "0.0370152282598477"
+         ],
+         [
+          "multiply",
+          [
+           "decimal",
+           "0.000272504103112702"
+          ],
+          [
+           "call",
+           "P",
+           "t"
+          ]
+         ]
+        ],
+        [
+         "call",
+         "P",
+         "t"
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "P"
+     ],
+     "variable": "t",
+     "initial": [
+      [
+       "P",
+       0,
+       0,
+       [
+        "decimal",
+        "3.929"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(P(t), t, 1) = (0.0370152282598477 - 0.000272504103112702*P(t))*P(t) for P, P(0) = 3.929"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "ode",
+  "constants": 0
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the function into the equation."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/53774099",
+  "license": "CC BY-SA 4.0",
+  "sha256": "a0dcb41ab84dd8b60d3c47af0eee62404a7e1344f63391963a3481f40f6cecba"
+ },
+ "converted": "by program"
+}

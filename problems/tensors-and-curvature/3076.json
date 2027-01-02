@@ -1,0 +1,164 @@
+{
+ "id": 3076,
+ "name": "hyperboloid-in-minkowski-space",
+ "title": "Curvature of a hyperboloid with the signature (+, -, -)",
+ "since": "2027.1",
+ "topic": "tensors-and-curvature",
+ "secondary_topics": [],
+ "subtopic": "invariants",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The Ricci scalar of the metric that the hyperboloid takes over; with this signature it is positive.",
+ "text": "ricci scalar of the metric [[-r^2, 0], [0, -r^2*sinh(th)^2]] in the coordinates th, ph",
+ "problem": {
+  "operation": "curvature",
+  "quantity": "ricci_scalar",
+  "metric": [
+   "list",
+   [
+    "list",
+    [
+     "negate",
+     [
+      "power",
+      "r",
+      2
+     ]
+    ],
+    0
+   ],
+   [
+    "list",
+    0,
+    [
+     "multiply",
+     [
+      "negate",
+      [
+       "power",
+       "r",
+       2
+      ]
+     ],
+     [
+      "power",
+      [
+       "sinh",
+       "th"
+      ],
+      2
+     ]
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "th",
+   "ph"
+  ]
+ },
+ "symbols": {
+  "th": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "ph": {
+   "domain": "real"
+  },
+  "r": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1",
+  "curvature": "Gamma^k_ij is element [k][i][j]; R^a_bcd = d_c Gamma^a_bd - d_d Gamma^a_bc + Gamma^a_ce Gamma^e_bd - Gamma^a_de Gamma^e_bc is element [a][b][c][d]; R_bd = R^a_bad, so that spheres have positive curvature"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "curvature",
+     "quantity": "ricci_scalar",
+     "metric": [
+      "list",
+      [
+       "list",
+       [
+        "negate",
+        [
+         "power",
+         "r",
+         2
+        ]
+       ],
+       0
+      ],
+      [
+       "list",
+       0,
+       [
+        "multiply",
+        [
+         "negate",
+         [
+          "power",
+          "r",
+          2
+         ]
+        ],
+        [
+         "power",
+         [
+          "sinh",
+          "th"
+         ],
+         2
+        ]
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "th",
+      "ph"
+     ]
+    }
+   ],
+   "text": [
+    "s1: ricci scalar of the metric [[-r^2, 0], [0, -r^2*sinh(th)^2]] in the coordinates th, ph"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "curvature"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "notes": "The induced metric is minus the hyperbolic one, and R changes its sign with the metric.",
+ "source": {
+  "written_for": "Sage",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/3412272",
+  "license": "CC BY-SA 4.0",
+  "sha256": "55e82883624ddf90bd64144d20bdf8bf146d70ab6ed9b66658036b155c4202ec"
+ },
+ "converted": "by hand"
+}

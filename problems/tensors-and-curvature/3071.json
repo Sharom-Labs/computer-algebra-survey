@@ -1,0 +1,248 @@
+{
+ "id": 3071,
+ "name": "einstein-tensor-of-radiation-universe",
+ "title": "Einstein tensor of an expanding universe",
+ "since": "2027.1",
+ "topic": "tensors-and-curvature",
+ "secondary_topics": [],
+ "subtopic": "curvature",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The Einstein tensor for the scale factor sqrt(t) and the curvature k.",
+ "text": "einstein of the metric [[-1, 0, 0, 0], [0, t/(1 - k*r^2), 0, 0], [0, 0, t*r^2, 0], [0, 0, 0, t*r^2*sin(theta)^2]] in the coordinates t, r, theta, phi",
+ "problem": {
+  "operation": "curvature",
+  "quantity": "einstein",
+  "metric": [
+   "list",
+   [
+    "list",
+    -1,
+    0,
+    0,
+    0
+   ],
+   [
+    "list",
+    0,
+    [
+     "divide",
+     "t",
+     [
+      "subtract",
+      1,
+      [
+       "multiply",
+       "k",
+       [
+        "power",
+        "r",
+        2
+       ]
+      ]
+     ]
+    ],
+    0,
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    [
+     "multiply",
+     "t",
+     [
+      "power",
+      "r",
+      2
+     ]
+    ],
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    0,
+    [
+     "multiply",
+     "t",
+     [
+      "power",
+      "r",
+      2
+     ],
+     [
+      "power",
+      [
+       "sin",
+       "theta"
+      ],
+      2
+     ]
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "t",
+   "r",
+   "theta",
+   "phi"
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "r": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "theta": {
+   "domain": "real"
+  },
+  "phi": {
+   "domain": "real"
+  },
+  "k": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1",
+  "curvature": "Gamma^k_ij is element [k][i][j]; R^a_bcd = d_c Gamma^a_bd - d_d Gamma^a_bc + Gamma^a_ce Gamma^e_bd - Gamma^a_de Gamma^e_bc is element [a][b][c][d]; R_bd = R^a_bad, so that spheres have positive curvature"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "curvature",
+     "quantity": "einstein",
+     "metric": [
+      "list",
+      [
+       "list",
+       -1,
+       0,
+       0,
+       0
+      ],
+      [
+       "list",
+       0,
+       [
+        "divide",
+        "t",
+        [
+         "subtract",
+         1,
+         [
+          "multiply",
+          "k",
+          [
+           "power",
+           "r",
+           2
+          ]
+         ]
+        ]
+       ],
+       0,
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       [
+        "multiply",
+        "t",
+        [
+         "power",
+         "r",
+         2
+        ]
+       ],
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       0,
+       [
+        "multiply",
+        "t",
+        [
+         "power",
+         "r",
+         2
+        ],
+        [
+         "power",
+         [
+          "sin",
+          "theta"
+         ],
+         2
+        ]
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "t",
+      "r",
+      "theta",
+      "phi"
+     ]
+    }
+   ],
+   "text": [
+    "s1: einstein of the metric [[-1, 0, 0, 0], [0, t/(1 - k*r^2), 0, 0], [0, 0, t*r^2, 0], [0, 0, 0, t*r^2*sin(theta)^2]] in the coordinates t, r, theta, phi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "curvature",
+  "range": {
+   "r": [
+    0.1,
+    0.5
+   ],
+   "k": [
+    -1,
+    1
+   ]
+  }
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "notes": "The question has this metric with an open a(t) and asks about its connection; a = sqrt(t) and the Einstein tensor are our choice.",
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/3502373",
+  "license": "CC BY-SA 4.0",
+  "sha256": "24bb4ba9bfd3714278188c08f4d40217b2d56a8e1c9c2cc95174c528e6af42a2"
+ },
+ "converted": "by hand"
+}

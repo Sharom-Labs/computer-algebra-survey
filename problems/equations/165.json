@@ -1,0 +1,132 @@
+{
+ "id": 165,
+ "name": "fricas-solve-a2120b",
+ "title": "Solve pi/2 - arcsin(n/2) = arcsin(n)",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "All solutions for n.",
+ "text": "solve pi/2 - arcsin(n/2) = arcsin(n) for n",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "divide",
+      [
+       "const",
+       "pi"
+      ],
+      2
+     ],
+     [
+      "arcsin",
+      [
+       "divide",
+       "n",
+       2
+      ]
+     ]
+    ],
+    [
+     "arcsin",
+     "n"
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "n"
+  ]
+ },
+ "symbols": {
+  "n": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "divide",
+         [
+          "const",
+          "pi"
+         ],
+         2
+        ],
+        [
+         "arcsin",
+         [
+          "divide",
+          "n",
+          2
+         ]
+        ]
+       ],
+       [
+        "arcsin",
+        "n"
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "n"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve pi/2 - arcsin(n/2) = arcsin(n) for n"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "FriCAS",
+  "site": "FriCAS test files",
+  "url": "https://github.com/fricas/fricas/blob/f6c146ab9517fd88a3ebe49c1e996616aee61c61/src/input/bugs2021.input",
+  "license": "BSD-3-Clause",
+  "sha256": "87b77c6ad9497b49ae0523a664311e4c4ad49dfe8e6b6d94355d1a5e3c3bd9b5"
+ },
+ "converted": "by program"
+}

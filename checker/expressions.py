@@ -147,7 +147,7 @@ class Reader:
         base = self.postfix()
         if self.peek()[0] == "super":
             exponent = int("".join(SUPER[c] for c in self.take()))
-            base = ["power", base, exponent]
+            base = self.guarded(["power", base, exponent])
         if self.peek()[1] in ("^", "**"):
             self.take()
             return ["power", base, self.unary()]
@@ -165,7 +165,9 @@ class Reader:
         return out
 
     def postfix(self):
-        value = self.atom()
+        return self.guarded(self.atom())
+
+    def guarded(self, value):
         while self.verin and self.peek()[1] == "(" and self.at and not self.tight():  # a guard: `value  (condition)`
             self.take()
             conditions = self.arguments()
@@ -335,5 +337,5 @@ if __name__ == "__main__":
         assert parse(show(t), ("y",)) == t, (s, t, show(t))
     for s in ("-3·x/(2·y)", "1  (x ≠ 0)", "√(-4·a·c)/2", "-√5/2 + 1/2", "FiniteSet(-√2, √2)", "Piecewise((0, n < 1), otherwise=n·(n + 1)/2)",
               "ImageSet(_0·π, _0)", "|a - b|", "x⁻²", "qz^(2/3)", "solve((q(t) + q″(t) = 0,), (q,))", "root((t ↦ -t + t⁵ - 1), 0)", "ImageSet((t ↦ _0·exp(t)), _0)",
-              "matrix((-2/(x - 4), 1), (1, 2))  (-x + 4 ≠ 0)", "integral(exp(-x²), x, (-∞, ∞))", "(FiniteSet(0)  (qa ≠ 0))"):
+              "matrix((-2/(x - 4), 1), (1, 2))  (-x + 4 ≠ 0)", "integral(exp(-x²), x, (-∞, ∞))", "(FiniteSet(0)  (qa ≠ 0))", "2·x²  (x ≠ 0)"):
         print(s, "=>", parse(s, ("q",), "verin"))

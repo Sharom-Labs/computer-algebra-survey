@@ -1,0 +1,120 @@
+{
+ "id": 3109,
+ "name": "yukawa-potential-screening",
+ "title": "Laplacian of a screened potential",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "operators in curved coordinates",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The Laplacian of exp(-m r)/r away from the origin.",
+ "text": "laplacian of exp(-m*r)/r in spherical coordinates",
+ "problem": {
+  "operation": "laplacian",
+  "of": [
+   "divide",
+   [
+    "exp",
+    [
+     "multiply",
+     [
+      "negate",
+      "m"
+     ],
+     "r"
+    ]
+   ],
+   "r"
+  ],
+  "coordinates": [
+   "list",
+   "r",
+   "theta",
+   "phi"
+  ],
+  "system": "spherical"
+ },
+ "symbols": {
+  "r": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "theta": {
+   "domain": "real"
+  },
+  "phi": {
+   "domain": "real"
+  },
+  "m": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1",
+  "components": "along the unit vectors of the coordinates",
+  "angles": "the second coordinate is measured from the z-axis"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "laplacian",
+     "of": [
+      "divide",
+      [
+       "exp",
+       [
+        "multiply",
+        [
+         "negate",
+         "m"
+        ],
+        "r"
+       ]
+      ],
+      "r"
+     ],
+     "coordinates": [
+      "list",
+      "r",
+      "theta",
+      "phi"
+     ],
+     "system": "spherical"
+    }
+   ],
+   "text": [
+    "s1: laplacian of exp(-m*r)/r in spherical coordinates"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "vector_operation"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

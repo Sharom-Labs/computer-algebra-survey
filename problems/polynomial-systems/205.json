@@ -1,0 +1,394 @@
+{
+ "id": 205,
+ "name": "mathematica-solve-af241a",
+ "title": "Solve 4 equations for 3 unknowns, without functions",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for x, y, z.",
+ "text": "solve (x - 3)^2 + (y - 1)^2 + (z - 0)^2 = 3^2, (x - 3)^2 + (y - 6)^2 + (z - 6)^2 = 6^2, (x - 4)^2 + (y - 6)^2 + (z - 2)^2 = 5^2, (x - 6)^2 + (y - 2)^2 + (z - 14)^2 = 13^2 for x, y, z",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      [
+       "subtract",
+       "x",
+       3
+      ],
+      2
+     ],
+     [
+      "power",
+      [
+       "subtract",
+       "y",
+       1
+      ],
+      2
+     ],
+     [
+      "power",
+      [
+       "subtract",
+       "z",
+       0
+      ],
+      2
+     ]
+    ],
+    [
+     "power",
+     3,
+     2
+    ]
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      [
+       "subtract",
+       "x",
+       3
+      ],
+      2
+     ],
+     [
+      "power",
+      [
+       "subtract",
+       "y",
+       6
+      ],
+      2
+     ],
+     [
+      "power",
+      [
+       "subtract",
+       "z",
+       6
+      ],
+      2
+     ]
+    ],
+    [
+     "power",
+     6,
+     2
+    ]
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      [
+       "subtract",
+       "x",
+       4
+      ],
+      2
+     ],
+     [
+      "power",
+      [
+       "subtract",
+       "y",
+       6
+      ],
+      2
+     ],
+     [
+      "power",
+      [
+       "subtract",
+       "z",
+       2
+      ],
+      2
+     ]
+    ],
+    [
+     "power",
+     5,
+     2
+    ]
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      [
+       "subtract",
+       "x",
+       6
+      ],
+      2
+     ],
+     [
+      "power",
+      [
+       "subtract",
+       "y",
+       2
+      ],
+      2
+     ],
+     [
+      "power",
+      [
+       "subtract",
+       "z",
+       14
+      ],
+      2
+     ]
+    ],
+    [
+     "power",
+     13,
+     2
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  },
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         [
+          "subtract",
+          "x",
+          3
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          "y",
+          1
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          "z",
+          0
+         ],
+         2
+        ]
+       ],
+       [
+        "power",
+        3,
+        2
+       ]
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         [
+          "subtract",
+          "x",
+          3
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          "y",
+          6
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          "z",
+          6
+         ],
+         2
+        ]
+       ],
+       [
+        "power",
+        6,
+        2
+       ]
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         [
+          "subtract",
+          "x",
+          4
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          "y",
+          6
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          "z",
+          2
+         ],
+         2
+        ]
+       ],
+       [
+        "power",
+        5,
+        2
+       ]
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         [
+          "subtract",
+          "x",
+          6
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          "y",
+          2
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          "z",
+          14
+         ],
+         2
+        ]
+       ],
+       [
+        "power",
+        13,
+        2
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve (x - 3)^2 + (y - 1)^2 + (z - 0)^2 = 3^2, (x - 3)^2 + (y - 6)^2 + (z - 6)^2 = 6^2, (x - 4)^2 + (y - 6)^2 + (z - 2)^2 = 5^2, (x - 6)^2 + (y - 2)^2 + (z - 14)^2 = 13^2 for x, y, z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/307937",
+  "license": "CC BY-SA 4.0",
+  "sha256": "4f2efed620b3880767ba81fbd7744aa41588b6f79aeb5d489cb5315a091e4062"
+ },
+ "converted": "by program"
+}

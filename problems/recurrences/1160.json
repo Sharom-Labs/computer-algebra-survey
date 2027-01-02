@@ -1,0 +1,157 @@
+{
+ "id": 1160,
+ "name": "half-plus-root-of-three",
+ "title": "a(n) = sqrt(3) + a(n-1)/2",
+ "since": "2027.1",
+ "topic": "recurrences",
+ "secondary_topics": [
+  "limits"
+ ],
+ "subtopic": "first order",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "2 sqrt(3) + (1 - 2 sqrt(3))/2^n, which tends to 2 sqrt(3).",
+ "text": "solve a(n) = sqrt(3) + a(n - 1)/2 for a, a(0) = 1",
+ "problem": {
+  "operation": "solve_recurrence",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "a",
+     "n"
+    ],
+    [
+     "add",
+     [
+      "sqrt",
+      3
+     ],
+     [
+      "divide",
+      [
+       "call",
+       "a",
+       [
+        "subtract",
+        "n",
+        1
+       ]
+      ],
+      2
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "a"
+  ],
+  "variable": "n",
+  "initial": [
+   [
+    "a",
+    0,
+    0,
+    1
+   ]
+  ]
+ },
+ "symbols": {
+  "n": {
+   "domain": "natural"
+  }
+ },
+ "functions": [
+  "a"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_recurrence",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "a",
+        "n"
+       ],
+       [
+        "add",
+        [
+         "sqrt",
+         3
+        ],
+        [
+         "divide",
+         [
+          "call",
+          "a",
+          [
+           "subtract",
+           "n",
+           1
+          ]
+         ],
+         2
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "a"
+     ],
+     "variable": "n",
+     "initial": [
+      [
+       "a",
+       0,
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve a(n) = sqrt(3) + a(n - 1)/2 for a, a(0) = 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "recurrence",
+  "constants": 0,
+  "from": 1
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the formula into the recurrence and the start values."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/103675",
+  "license": "CC BY-SA 3.0",
+  "sha256": "8f2ea415c8b6cbac55707709fe8b2a56b4c898d0b1782ad3adff20096871fc19"
+ },
+ "converted": "by hand"
+}

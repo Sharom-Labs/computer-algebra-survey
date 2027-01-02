@@ -1,0 +1,309 @@
+{
+ "id": 1055,
+ "name": "complex-symmetric-eigenvectors",
+ "title": "Eigenvectors of a complex symmetric matrix",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "eigenvectors",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Three independent eigenvectors, for 6, 3 + 3i, and 3 - 3i.",
+ "text": "eigenvectors matrix([7/2 - i/2, -1 + i, 1/2 + 5*i/2], [-1 + i, 5 + i, -1 + i], [1/2 + 5*i/2, -1 + i, 7/2 - i/2])",
+ "problem": {
+  "operation": "eigenvectors",
+  "of": [
+   "matrix",
+   [
+    "list",
+    [
+     "subtract",
+     [
+      "divide",
+      7,
+      2
+     ],
+     [
+      "divide",
+      [
+       "const",
+       "i"
+      ],
+      2
+     ]
+    ],
+    [
+     "add",
+     -1,
+     [
+      "const",
+      "i"
+     ]
+    ],
+    [
+     "add",
+     [
+      "divide",
+      1,
+      2
+     ],
+     [
+      "divide",
+      [
+       "multiply",
+       5,
+       [
+        "const",
+        "i"
+       ]
+      ],
+      2
+     ]
+    ]
+   ],
+   [
+    "list",
+    [
+     "add",
+     -1,
+     [
+      "const",
+      "i"
+     ]
+    ],
+    [
+     "add",
+     5,
+     [
+      "const",
+      "i"
+     ]
+    ],
+    [
+     "add",
+     -1,
+     [
+      "const",
+      "i"
+     ]
+    ]
+   ],
+   [
+    "list",
+    [
+     "add",
+     [
+      "divide",
+      1,
+      2
+     ],
+     [
+      "divide",
+      [
+       "multiply",
+       5,
+       [
+        "const",
+        "i"
+       ]
+      ],
+      2
+     ]
+    ],
+    [
+     "add",
+     -1,
+     [
+      "const",
+      "i"
+     ]
+    ],
+    [
+     "subtract",
+     [
+      "divide",
+      7,
+      2
+     ],
+     [
+      "divide",
+      [
+       "const",
+       "i"
+      ],
+      2
+     ]
+    ]
+   ]
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "eigenvectors",
+     "of": [
+      "matrix",
+      [
+       "list",
+       [
+        "subtract",
+        [
+         "divide",
+         7,
+         2
+        ],
+        [
+         "divide",
+         [
+          "const",
+          "i"
+         ],
+         2
+        ]
+       ],
+       [
+        "add",
+        -1,
+        [
+         "const",
+         "i"
+        ]
+       ],
+       [
+        "add",
+        [
+         "divide",
+         1,
+         2
+        ],
+        [
+         "divide",
+         [
+          "multiply",
+          5,
+          [
+           "const",
+           "i"
+          ]
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       "list",
+       [
+        "add",
+        -1,
+        [
+         "const",
+         "i"
+        ]
+       ],
+       [
+        "add",
+        5,
+        [
+         "const",
+         "i"
+        ]
+       ],
+       [
+        "add",
+        -1,
+        [
+         "const",
+         "i"
+        ]
+       ]
+      ],
+      [
+       "list",
+       [
+        "add",
+        [
+         "divide",
+         1,
+         2
+        ],
+        [
+         "divide",
+         [
+          "multiply",
+          5,
+          [
+           "const",
+           "i"
+          ]
+         ],
+         2
+        ]
+       ],
+       [
+        "add",
+        -1,
+        [
+         "const",
+         "i"
+        ]
+       ],
+       [
+        "subtract",
+        [
+         "divide",
+         7,
+         2
+        ],
+        [
+         "divide",
+         [
+          "const",
+          "i"
+         ],
+         2
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: eigenvectors matrix([7/2 - i/2, -1 + i, 1/2 + 5*i/2], [-1 + i, 5 + i, -1 + i], [1/2 + 5*i/2, -1 + i, 7/2 - i/2])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "eigenvectors"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker multiplies with the matrix and counts independent vectors."
+ },
+ "notes": "An earlier version of Mathematica gave a wrong eigenvector here; that was the question.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/30333",
+  "license": "CC BY-SA 3.0",
+  "sha256": "743212c58873c54ef7ce50e4c1a367745eb60de4448275ca2cdd4d366e0095b5"
+ },
+ "converted": "by hand"
+}

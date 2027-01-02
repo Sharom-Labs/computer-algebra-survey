@@ -1,0 +1,173 @@
+{
+ "id": 3004,
+ "name": "condition-stated-twice",
+ "title": "One condition given twice",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "linear, second order",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "All solutions of y'' + 10y' = 0 with y(0) = 0; the second y(0) = 0 adds nothing, so one constant stays free.",
+ "text": "solve derivative(y(x), x, 2) + 10*derivative(y(x), x, 1) = 0 for y, y(0) = 0, y(0) = 0",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "call",
+       "y",
+       "x"
+      ],
+      "x",
+      2
+     ],
+     [
+      "multiply",
+      10,
+      [
+       "derivative",
+       [
+        "call",
+        "y",
+        "x"
+       ],
+       "x",
+       1
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "variable": "x",
+  "initial": [
+   [
+    "y",
+    0,
+    0,
+    0
+   ],
+   [
+    "y",
+    0,
+    0,
+    0
+   ]
+  ],
+  "functions": [
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "y",
+          "x"
+         ],
+         "x",
+         2
+        ],
+        [
+         "multiply",
+         10,
+         [
+          "derivative",
+          [
+           "call",
+           "y",
+           "x"
+          ],
+          "x",
+          1
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "variable": "x",
+     "initial": [
+      [
+       "y",
+       0,
+       0,
+       0
+      ],
+      [
+       "y",
+       0,
+       0,
+       0
+      ]
+     ],
+     "functions": [
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(x), x, 2) + 10*derivative(y(x), x, 1) = 0 for y, y(0) = 0, y(0) = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 1
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/85755",
+  "license": "CC BY-SA 3.0",
+  "sha256": "ec77e06379d198d3cc575ae4b66fdc8e44c7faa11968e4c88aefd2350e8e6fca"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,170 @@
+{
+ "id": 1154,
+ "name": "fibonacci-formula",
+ "title": "Formula for the Fibonacci numbers",
+ "since": "2027.1",
+ "topic": "recurrences",
+ "secondary_topics": [],
+ "subtopic": "constant coefficients",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "(phi^n - (1 - phi)^n)/sqrt(5), with the golden ratio phi.",
+ "text": "solve a(n + 2) = a(n + 1) + a(n) for a, a(1) = 1, a(2) = 1",
+ "problem": {
+  "operation": "solve_recurrence",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "a",
+     [
+      "add",
+      "n",
+      2
+     ]
+    ],
+    [
+     "add",
+     [
+      "call",
+      "a",
+      [
+       "add",
+       "n",
+       1
+      ]
+     ],
+     [
+      "call",
+      "a",
+      "n"
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "a"
+  ],
+  "variable": "n",
+  "initial": [
+   [
+    "a",
+    0,
+    1,
+    1
+   ],
+   [
+    "a",
+    0,
+    2,
+    1
+   ]
+  ]
+ },
+ "symbols": {
+  "n": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [
+  "a"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_recurrence",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "a",
+        [
+         "add",
+         "n",
+         2
+        ]
+       ],
+       [
+        "add",
+        [
+         "call",
+         "a",
+         [
+          "add",
+          "n",
+          1
+         ]
+        ],
+        [
+         "call",
+         "a",
+         "n"
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "a"
+     ],
+     "variable": "n",
+     "initial": [
+      [
+       "a",
+       0,
+       1,
+       1
+      ],
+      [
+       "a",
+       0,
+       2,
+       1
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve a(n + 2) = a(n + 1) + a(n) for a, a(1) = 1, a(2) = 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "recurrence",
+  "constants": 0,
+  "from": 1
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the formula into the recurrence and the start values."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/61050",
+  "license": "CC BY-SA 3.0",
+  "sha256": "732a2af57a2275c2d419e328e329abe2e42d404fc5da117dbdb9c7586f04d375"
+ },
+ "converted": "by hand"
+}

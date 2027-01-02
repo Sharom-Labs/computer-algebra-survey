@@ -1,0 +1,84 @@
+{
+ "id": 4054,
+ "name": "plot-logarithm-from-negative-numbers",
+ "title": "A logarithm, with a range that starts below zero",
+ "since": "2027.1",
+ "topic": "plotting",
+ "secondary_topics": [],
+ "subtopic": "one curve",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "log(x) from -1 to 2: the graph starts at 0.",
+ "text": "plot log(x) for x from -1 to 2",
+ "problem": {
+  "operation": "plot",
+  "of": [
+   "log",
+   "x"
+  ],
+  "variable": "x",
+  "from": -1,
+  "to": 2
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "plot",
+     "of": [
+      "log",
+      "x"
+     ],
+     "variable": "x",
+     "from": -1,
+     "to": 2
+    }
+   ],
+   "text": [
+    "s1: plot log(x) for x from -1 to 2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "plot",
+  "window": [
+   -3,
+   1
+  ]
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker compares the drawn data with the function itself; poles and jumps were found by hand."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": null,
+  "site": "Standard example of a domain",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,96 @@
+{
+ "id": 1177,
+ "name": "affirming-the-consequent",
+ "title": "A conclusion that doesn't follow",
+ "since": "2027.1",
+ "topic": "sets-and-logic",
+ "secondary_topics": [],
+ "subtopic": "tautologies",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "Not always true: it fails if p is false and q is true.",
+ "text": "is it true: implies((implies(p, q) and q), p)",
+ "problem": {
+  "operation": "decide",
+  "claim": [
+   "implies",
+   [
+    "and",
+    [
+     "implies",
+     "p",
+     "q"
+    ],
+    "q"
+   ],
+   "p"
+  ]
+ },
+ "symbols": {
+  "p": {
+   "domain": "boolean"
+  },
+  "q": {
+   "domain": "boolean"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "decide",
+     "claim": [
+      "implies",
+      [
+       "and",
+       [
+        "implies",
+        "p",
+        "q"
+       ],
+       "q"
+      ],
+      "p"
+     ]
+    }
+   ],
+   "text": [
+    "s1: is it true: implies((implies(p, q) and q), p)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "truth",
+  "value": false
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "Wikipedia: Affirming the consequent",
+  "url": "https://en.wikipedia.org/wiki/Affirming_the_consequent",
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

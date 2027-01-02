@@ -1,0 +1,150 @@
+{
+ "id": 3094,
+ "name": "divergence-of-a-polynomial-field",
+ "title": "Divergence of (3x^2, 2y)",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "operators in Cartesian coordinates",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The divergence.",
+ "text": "divergence of [3*x^2, 2*y]",
+ "problem": {
+  "operation": "divergence",
+  "of": [
+   "list",
+   [
+    "multiply",
+    3,
+    [
+     "power",
+     "x",
+     2
+    ]
+   ],
+   [
+    "multiply",
+    2,
+    "y"
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "divergence",
+     "of": [
+      "list",
+      [
+       "multiply",
+       3,
+       [
+        "power",
+        "x",
+        2
+       ]
+      ],
+      [
+       "multiply",
+       2,
+       "y"
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: divergence of [3*x^2, 2*y]"
+   ]
+  },
+  {
+   "name": "from the definition",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "compute",
+     "of": [
+      "add",
+      [
+       "derivative",
+       [
+        "multiply",
+        3,
+        [
+         "power",
+         "x",
+         2
+        ]
+       ],
+       "x",
+       1
+      ],
+      [
+       "derivative",
+       [
+        "multiply",
+        2,
+        "y"
+       ],
+       "y",
+       1
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: compute derivative(3*x^2, x, 1) + derivative(2*y, y, 1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "vector_operation"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/45582947",
+  "license": "CC BY-SA 3.0",
+  "sha256": "41001bc56edcdee044ec41dc36ac1205147191dc1c9ffb6598491b4d49387a95"
+ },
+ "converted": "by hand"
+}

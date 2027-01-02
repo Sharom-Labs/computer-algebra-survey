@@ -1,0 +1,122 @@
+{
+ "id": 4048,
+ "name": "plot-alternating-sawtooth",
+ "title": "A sawtooth with changing sign",
+ "since": "2027.1",
+ "topic": "plotting",
+ "secondary_topics": [],
+ "subtopic": "one curve",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "(-1)^floor(x) times the fractional part of x, with its jumps.",
+ "text": "plot (-1)^floor(x)*(x - floor(x)) for x from -3 to 3",
+ "problem": {
+  "operation": "plot",
+  "of": [
+   "multiply",
+   [
+    "power",
+    -1,
+    [
+     "floor",
+     "x"
+    ]
+   ],
+   [
+    "subtract",
+    "x",
+    [
+     "floor",
+     "x"
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": -3,
+  "to": 3
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "plot",
+     "of": [
+      "multiply",
+      [
+       "power",
+       -1,
+       [
+        "floor",
+        "x"
+       ]
+      ],
+      [
+       "subtract",
+       "x",
+       [
+        "floor",
+        "x"
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": -3,
+     "to": 3
+    }
+   ],
+   "text": [
+    "s1: plot (-1)^floor(x)*(x - floor(x)) for x from -3 to 3"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "plot",
+  "window": [
+   -1,
+   1
+  ],
+  "jumps": [
+   "-2",
+   "-1",
+   "0",
+   "1",
+   "2"
+  ]
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker compares the drawn data with the function itself; poles and jumps were found by hand."
+ },
+ "notes": "We chose the range. Level: ordinary.",
+ "source": {
+  "written_for": "Sage",
+  "site": "sage-support mailing list",
+  "url": "https://www.mail-archive.com/sage-support%40googlegroups.com/msg45759.html",
+  "license": null,
+  "sha256": "dc5b665d1a4f235900b3c89c2cfc917af92cebaba6179ac428b5c65e7558aad7"
+ },
+ "converted": "by hand"
+}

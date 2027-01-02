@@ -1,0 +1,121 @@
+{
+ "id": 201,
+ "name": "fricas-integrate-1b9fc6",
+ "title": "Integral of y*bessel_j(y, x)/x - bessel_j(y + 1, x)",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [
+  "special-functions"
+ ],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "An antiderivative.",
+ "text": "integrate y*bessel_j(y, x)/x - bessel_j(y + 1, x) over x",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "subtract",
+   [
+    "divide",
+    [
+     "multiply",
+     "y",
+     [
+      "bessel_j",
+      "y",
+      "x"
+     ]
+    ],
+    "x"
+   ],
+   [
+    "bessel_j",
+    [
+     "add",
+     "y",
+     1
+    ],
+    "x"
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "subtract",
+      [
+       "divide",
+       [
+        "multiply",
+        "y",
+        [
+         "bessel_j",
+         "y",
+         "x"
+        ]
+       ],
+       "x"
+      ],
+      [
+       "bessel_j",
+       [
+        "add",
+        "y",
+        1
+       ],
+       "x"
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate y*bessel_j(y, x)/x - bessel_j(y + 1, x) over x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "antiderivative"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker differentiates the answer."
+ },
+ "source": {
+  "written_for": "FriCAS",
+  "site": "FriCAS test files",
+  "url": "https://github.com/fricas/fricas/blob/f6c146ab9517fd88a3ebe49c1e996616aee61c61/src/input/pmint.input",
+  "license": "BSD-3-Clause",
+  "sha256": "c7b7b5f11de52476e36e41431ca4da7dab04beeed0e15e76b448b3ff77c1b989"
+ },
+ "converted": "by program"
+}

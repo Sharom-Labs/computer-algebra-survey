@@ -1,0 +1,147 @@
+{
+ "id": 1035,
+ "name": "sum-and-sum-of-cubes",
+ "title": "Two numbers by their sum and the sum of their cubes",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "symmetric",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "1 and 2, in both orders.",
+ "text": "solve x + y = 3, x^3 + y^3 = 9 for x, y",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     "x",
+     "y"
+    ],
+    3
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      "x",
+      3
+     ],
+     [
+      "power",
+      "y",
+      3
+     ]
+    ],
+    9
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        "x",
+        "y"
+       ],
+       3
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         "x",
+         3
+        ],
+        [
+         "power",
+         "y",
+         3
+        ]
+       ],
+       9
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x + y = 3, x^3 + y^3 = 9 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "known": [
+   {
+    "x": "1",
+    "y": "2"
+   },
+   {
+    "x": "2",
+    "y": "1"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

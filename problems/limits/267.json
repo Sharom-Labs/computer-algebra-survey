@@ -1,0 +1,86 @@
+{
+ "id": 267,
+ "name": "sympy-limit-56c061",
+ "title": "Limit of sin(x)/x as x goes to 0",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of sin(x)/x for x -> 0 from the right",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "divide",
+   [
+    "sin",
+    "x"
+   ],
+   "x"
+  ],
+  "variable": "x",
+  "to": 0,
+  "side": "right"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "divide",
+      [
+       "sin",
+       "x"
+      ],
+      "x"
+     ],
+     "variable": "x",
+     "to": 0,
+     "side": "right"
+    }
+   ],
+   "text": [
+    "s1: limit of sin(x)/x for x -> 0 from the right"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/59977922",
+  "license": "CC BY-SA 4.0",
+  "sha256": "5762d66652db92d5f349411b9e3360fab7c048dda9c7c75817148f9991e6b83e"
+ },
+ "converted": "by program"
+}

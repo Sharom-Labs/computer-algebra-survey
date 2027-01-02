@@ -1,0 +1,171 @@
+{
+ "id": 4071,
+ "name": "prove-reciprocal-binomial-sum",
+ "title": "Two sums with reciprocal binomial coefficients",
+ "since": "2027.1",
+ "topic": "formal-proofs",
+ "secondary_topics": [],
+ "subtopic": "a statement",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The sum of 1/(k binomial(n, k)) equals the sum of 1/(k 2^(n - k)), k = 1 to n, for every n >= 1.",
+ "text": "prove sum(1/(k*binomial(n, k)), k, 1, n) = sum(1/(k*2^(n - k)), k, 1, n)",
+ "problem": {
+  "operation": "prove",
+  "statement": {
+   "says": [
+    "eq",
+    [
+     "sum",
+     [
+      "divide",
+      1,
+      [
+       "multiply",
+       "k",
+       [
+        "binomial",
+        "n",
+        "k"
+       ]
+      ]
+     ],
+     "k",
+     1,
+     "n"
+    ],
+    [
+     "sum",
+     [
+      "divide",
+      1,
+      [
+       "multiply",
+       "k",
+       [
+        "power",
+        2,
+        [
+         "subtract",
+         "n",
+         "k"
+        ]
+       ]
+      ]
+     ],
+     "k",
+     1,
+     "n"
+    ]
+   ]
+  }
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer"
+  },
+  "n": {
+   "domain": "natural",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "prove",
+     "statement": {
+      "says": [
+       "eq",
+       [
+        "sum",
+        [
+         "divide",
+         1,
+         [
+          "multiply",
+          "k",
+          [
+           "binomial",
+           "n",
+           "k"
+          ]
+         ]
+        ],
+        "k",
+        1,
+        "n"
+       ],
+       [
+        "sum",
+        [
+         "divide",
+         1,
+         [
+          "multiply",
+          "k",
+          [
+           "power",
+           2,
+           [
+            "subtract",
+            "n",
+            "k"
+           ]
+          ]
+         ]
+        ],
+        "k",
+        1,
+        "n"
+       ]
+      ]
+     }
+    }
+   ],
+   "text": [
+    "s1: prove sum(1/(k*binomial(n, k)), k, 1, n) = sum(1/(k*2^(n - k)), k, 1, n)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "proof",
+  "tests": [
+   {
+    "n": "1"
+   },
+   {
+    "n": "15"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Checked exactly for n up to 60; both sides satisfy 2 S(n) = S(n - 1) + 2/n."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4935556",
+  "license": "CC BY-SA 4.0",
+  "sha256": "465907b94c999fe3e05cde452c4e78bcb9b3ce90f94954f37bce16efcd0855bc"
+ },
+ "converted": "by hand"
+}

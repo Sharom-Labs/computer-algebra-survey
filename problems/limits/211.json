@@ -1,0 +1,120 @@
+{
+ "id": 211,
+ "name": "sage-limit-c27fa4",
+ "title": "Limit of x^2*e^(4*x) as x goes to -oo",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of x^2*e^(4*x) for x -> -oo",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "multiply",
+   [
+    "power",
+    "x",
+    2
+   ],
+   [
+    "power",
+    [
+     "const",
+     "e"
+    ],
+    [
+     "multiply",
+     4,
+     "x"
+    ]
+   ]
+  ],
+  "variable": "x",
+  "to": [
+   "negate",
+   [
+    "const",
+    "oo"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "multiply",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "power",
+       [
+        "const",
+        "e"
+       ],
+       [
+        "multiply",
+        4,
+        "x"
+       ]
+      ]
+     ],
+     "variable": "x",
+     "to": [
+      "negate",
+      [
+       "const",
+       "oo"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of x^2*e^(4*x) for x -> -oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "GitHub",
+  "url": "https://github.com/johnperry-math/cocalc-examples/blob/394479e972dc2b74211113bbb43bc1ec4ec9978c/tresham-calculus-worksheets/Calculus%201/10%20-%20Function%20Analysis%20Part%201%20Assignment/Function%20Analysis%20Part%201%20Notes.sagews",
+  "license": "Apache-2.0, CC-BY-4.0",
+  "sha256": "9d7679990d9db9ff1c3a71fc33a791519f4ed5ce4ba9b658496770681384a9a3"
+ },
+ "converted": "by program"
+}

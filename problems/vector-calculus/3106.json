@@ -1,0 +1,102 @@
+{
+ "id": 3106,
+ "name": "vector-potential-of-a-field",
+ "title": "A vector potential",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "potentials",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "A field whose curl is (x, y, -2z); there are many.",
+ "text": "a vector potential of [x, y, -2*z]",
+ "problem": {
+  "operation": "vector_potential",
+  "of": [
+   "list",
+   "x",
+   "y",
+   [
+    "multiply",
+    -2,
+    "z"
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "vector_potential",
+     "of": [
+      "list",
+      "x",
+      "y",
+      [
+       "multiply",
+       -2,
+       "z"
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: a vector potential of [x, y, -2*z]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "potential",
+  "operator": "curl"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

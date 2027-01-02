@@ -1,0 +1,165 @@
+{
+ "id": 1144,
+ "name": "change-for-a-dollar",
+ "title": "Ways to change 100 cents",
+ "since": "2027.1",
+ "topic": "combinatorics",
+ "secondary_topics": [],
+ "subtopic": "generating functions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "292, with coins of 1, 5, 10, 25, and 50 cents.",
+ "text": "coefficient of x^100 in 1/((1 - x)*(1 - x^5)*(1 - x^10)*(1 - x^25)*(1 - x^50))",
+ "problem": {
+  "operation": "coefficient",
+  "of": [
+   "divide",
+   1,
+   [
+    "multiply",
+    [
+     "subtract",
+     1,
+     "x"
+    ],
+    [
+     "subtract",
+     1,
+     [
+      "power",
+      "x",
+      5
+     ]
+    ],
+    [
+     "subtract",
+     1,
+     [
+      "power",
+      "x",
+      10
+     ]
+    ],
+    [
+     "subtract",
+     1,
+     [
+      "power",
+      "x",
+      25
+     ]
+    ],
+    [
+     "subtract",
+     1,
+     [
+      "power",
+      "x",
+      50
+     ]
+    ]
+   ]
+  ],
+  "variable": "x",
+  "power": 100
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "coefficient",
+     "of": [
+      "divide",
+      1,
+      [
+       "multiply",
+       [
+        "subtract",
+        1,
+        "x"
+       ],
+       [
+        "subtract",
+        1,
+        [
+         "power",
+         "x",
+         5
+        ]
+       ],
+       [
+        "subtract",
+        1,
+        [
+         "power",
+         "x",
+         10
+        ]
+       ],
+       [
+        "subtract",
+        1,
+        [
+         "power",
+         "x",
+         25
+        ]
+       ],
+       [
+        "subtract",
+        1,
+        [
+         "power",
+         "x",
+         50
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "power": 100
+    }
+   ],
+   "text": [
+    "s1: coefficient of x^100 in 1/((1 - x)*(1 - x^5)*(1 - x^10)*(1 - x^25)*(1 - x^50))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "exact",
+  "value": "292"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

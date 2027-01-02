@@ -1,0 +1,283 @@
+{
+ "id": 4038,
+ "name": "code-partial-sum",
+ "title": "A finite sum",
+ "since": "2027.1",
+ "topic": "code-generation",
+ "secondary_topics": [],
+ "subtopic": "one formula",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The sum of x^k/k for k = 1 to 10, written out or as a loop.",
+ "text": "sum(x^k/k, k, 1, 10) as source code",
+ "problem": {
+  "operation": "generate_code",
+  "of": [
+   "sum",
+   [
+    "divide",
+    [
+     "power",
+     "x",
+     "k"
+    ],
+    "k"
+   ],
+   "k",
+   1,
+   10
+  ],
+  "variables": [
+   "x"
+  ],
+  "points": [
+   [
+    "0.5"
+   ],
+   [
+    "-1.5"
+   ],
+   [
+    "0"
+   ],
+   [
+    "1e-320"
+   ],
+   [
+    "1e30"
+   ]
+  ]
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer"
+  },
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "c",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "sum",
+      [
+       "divide",
+       [
+        "power",
+        "x",
+        "k"
+       ],
+       "k"
+      ],
+      "k",
+      1,
+      10
+     ],
+     "variables": [
+      "x"
+     ],
+     "language": "C",
+     "points": [
+      [
+       "0.5"
+      ],
+      [
+       "-1.5"
+      ],
+      [
+       "0"
+      ],
+      [
+       "1e-320"
+      ],
+      [
+       "1e30"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: sum(x^k/k, k, 1, 10) as source code in C"
+   ]
+  },
+  {
+   "name": "fortran",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "sum",
+      [
+       "divide",
+       [
+        "power",
+        "x",
+        "k"
+       ],
+       "k"
+      ],
+      "k",
+      1,
+      10
+     ],
+     "variables": [
+      "x"
+     ],
+     "language": "Fortran",
+     "points": [
+      [
+       "0.5"
+      ],
+      [
+       "-1.5"
+      ],
+      [
+       "0"
+      ],
+      [
+       "1e-320"
+      ],
+      [
+       "1e30"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: sum(x^k/k, k, 1, 10) as source code in Fortran"
+   ]
+  },
+  {
+   "name": "rust",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "sum",
+      [
+       "divide",
+       [
+        "power",
+        "x",
+        "k"
+       ],
+       "k"
+      ],
+      "k",
+      1,
+      10
+     ],
+     "variables": [
+      "x"
+     ],
+     "language": "Rust",
+     "points": [
+      [
+       "0.5"
+      ],
+      [
+       "-1.5"
+      ],
+      [
+       "0"
+      ],
+      [
+       "1e-320"
+      ],
+      [
+       "1e30"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: sum(x^k/k, k, 1, 10) as source code in Rust"
+   ]
+  },
+  {
+   "name": "javascript",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "sum",
+      [
+       "divide",
+       [
+        "power",
+        "x",
+        "k"
+       ],
+       "k"
+      ],
+      "k",
+      1,
+      10
+     ],
+     "variables": [
+      "x"
+     ],
+     "language": "JavaScript",
+     "points": [
+      [
+       "0.5"
+      ],
+      [
+       "-1.5"
+      ],
+      [
+       "0"
+      ],
+      [
+       "1e-320"
+      ],
+      [
+       "1e30"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: sum(x^k/k, k, 1, 10) as source code in JavaScript"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "code",
+  "hard_from": 2
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker evaluates the formula at exactly these doubles with 70 digits."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": null,
+  "site": "Partial sums of -log(1 - x)",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

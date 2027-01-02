@@ -1,0 +1,157 @@
+{
+ "id": 168,
+ "name": "maxima-solve-9cf5d8",
+ "title": "Solve 1^2 + a*1 + b = 10; 2^2 + a*2 + b = 5",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "All solutions for a, b.",
+ "text": "solve 1^2 + a*1 + b = 10, 2^2 + a*2 + b = 5 for a, b",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      1,
+      2
+     ],
+     [
+      "multiply",
+      "a",
+      1
+     ],
+     "b"
+    ],
+    10
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      2,
+      2
+     ],
+     [
+      "multiply",
+      "a",
+      2
+     ],
+     "b"
+    ],
+    5
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "a",
+   "b"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         1,
+         2
+        ],
+        [
+         "multiply",
+         "a",
+         1
+        ],
+        "b"
+       ],
+       10
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         2,
+         2
+        ],
+        [
+         "multiply",
+         "a",
+         2
+        ],
+        "b"
+       ],
+       5
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "a",
+      "b"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 1^2 + a*1 + b = 10, 2^2 + a*2 + b = 5 for a, b"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://github.com/Observatorio-de-Matematica/Maxima-References/blob/37a92d63e621a4cd189b67ac1161030055d0a250/mailing_list_2000-2016/2009.txt",
+  "license": null,
+  "sha256": "bad1a6f1e10ebb36431667f51c85eed132dc2852dfeeff079c3da1769dfb3791"
+ },
+ "converted": "by program"
+}

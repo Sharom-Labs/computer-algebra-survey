@@ -1,0 +1,78 @@
+{
+ "id": 131,
+ "name": "sage-limit-541b51",
+ "title": "Limit of erf(x) as x goes to 0",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [
+  "special-functions"
+ ],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of erf(x) for x -> 0",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "erf",
+   "x"
+  ],
+  "variable": "x",
+  "to": 0
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "erf",
+      "x"
+     ],
+     "variable": "x",
+     "to": 0
+    }
+   ],
+   "text": [
+    "s1: limit of erf(x) for x -> 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "GitHub",
+  "url": "https://github.com/bopopescu/classic_diff_geom/blob/2b1d88becbc8cb30962e0995cc78e429e0f5589f/src/sage/functions/other.py",
+  "license": "BSL-1.0",
+  "sha256": "3cb9e318bd0372702494fabf9c01303812ddc8a60fa10562b069d0154014933f"
+ },
+ "converted": "by program"
+}

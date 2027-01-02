@@ -1,0 +1,270 @@
+{
+ "id": 115,
+ "name": "mathematica-inverse-9fc186",
+ "title": "Inverse of a 6 by 6 matrix",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The inverse matrix.",
+ "text": "inverse matrix([165.7, 63.9, 63.9, 0, 0, 0], [63.9, 165.7, 63.9, 0, 0, 0], [63.9, 63.9, 165.7, 0, 0, 0], [0, 0, 0, 2*79.6, 0, 0], [0, 0, 0, 0, 2*79.6, 0], [0, 0, 0, 0, 0, 2*79.6])",
+ "problem": {
+  "operation": "inverse",
+  "of": [
+   "matrix",
+   [
+    "list",
+    [
+     "decimal",
+     "165.7"
+    ],
+    [
+     "decimal",
+     "63.9"
+    ],
+    [
+     "decimal",
+     "63.9"
+    ],
+    0,
+    0,
+    0
+   ],
+   [
+    "list",
+    [
+     "decimal",
+     "63.9"
+    ],
+    [
+     "decimal",
+     "165.7"
+    ],
+    [
+     "decimal",
+     "63.9"
+    ],
+    0,
+    0,
+    0
+   ],
+   [
+    "list",
+    [
+     "decimal",
+     "63.9"
+    ],
+    [
+     "decimal",
+     "63.9"
+    ],
+    [
+     "decimal",
+     "165.7"
+    ],
+    0,
+    0,
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    0,
+    [
+     "multiply",
+     2,
+     [
+      "decimal",
+      "79.6"
+     ]
+    ],
+    0,
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    0,
+    0,
+    [
+     "multiply",
+     2,
+     [
+      "decimal",
+      "79.6"
+     ]
+    ],
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    0,
+    0,
+    0,
+    [
+     "multiply",
+     2,
+     [
+      "decimal",
+      "79.6"
+     ]
+    ]
+   ]
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "inverse",
+     "of": [
+      "matrix",
+      [
+       "list",
+       [
+        "decimal",
+        "165.7"
+       ],
+       [
+        "decimal",
+        "63.9"
+       ],
+       [
+        "decimal",
+        "63.9"
+       ],
+       0,
+       0,
+       0
+      ],
+      [
+       "list",
+       [
+        "decimal",
+        "63.9"
+       ],
+       [
+        "decimal",
+        "165.7"
+       ],
+       [
+        "decimal",
+        "63.9"
+       ],
+       0,
+       0,
+       0
+      ],
+      [
+       "list",
+       [
+        "decimal",
+        "63.9"
+       ],
+       [
+        "decimal",
+        "63.9"
+       ],
+       [
+        "decimal",
+        "165.7"
+       ],
+       0,
+       0,
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       0,
+       [
+        "multiply",
+        2,
+        [
+         "decimal",
+         "79.6"
+        ]
+       ],
+       0,
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       0,
+       0,
+       [
+        "multiply",
+        2,
+        [
+         "decimal",
+         "79.6"
+        ]
+       ],
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       0,
+       0,
+       0,
+       [
+        "multiply",
+        2,
+        [
+         "decimal",
+         "79.6"
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: inverse matrix([165.7, 63.9, 63.9, 0, 0, 0], [63.9, 165.7, 63.9, 0, 0, 0], [63.9, 63.9, 165.7, 0, 0, 0], [0, 0, 0, 2*79.6, 0, 0], [0, 0, 0, 0, 2*79.6, 0], [0, 0, 0, 0, 0, 2*79.6])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "inverse"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker multiplies the matrix with the answer."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/176915",
+  "license": "CC BY-SA 4.0",
+  "sha256": "3525b7426a9f107233ebe190d095745300f4e2a61ff4f85dcfd7352c0d0690f5"
+ },
+ "converted": "by program"
+}

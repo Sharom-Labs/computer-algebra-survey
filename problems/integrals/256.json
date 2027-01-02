@@ -1,0 +1,78 @@
+{
+ "id": 256,
+ "name": "reduce-integrate-04947a",
+ "title": "Integral of log(x) from 1 to 5",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "The value of the integral.",
+ "text": "integrate log(x) over x from 1 to 5",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "log",
+   "x"
+  ],
+  "variable": "x",
+  "from": 1,
+  "to": 5
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "log",
+      "x"
+     ],
+     "variable": "x",
+     "from": 1,
+     "to": 5
+    }
+   ],
+   "text": [
+    "s1: integrate log(x) over x from 1 to 5"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE developers' mailing list",
+  "url": "https://sourceforge.net/p/reduce-algebra/mailman/message/36883534/",
+  "license": null,
+  "sha256": "fd376c0605b4cd93290c570317948702d22d3f543218103414f1326cc48a1d09"
+ },
+ "converted": "by program"
+}

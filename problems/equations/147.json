@@ -1,0 +1,641 @@
+{
+ "id": 147,
+ "name": "mathematica-solve-68e9a0",
+ "title": "Solve 9 equations for 10 unknowns, without functions",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "completeness",
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for C1, C2, GC1, GC2, GL1, GL2, fd, a1, a2, t.",
+ "text": "solve C1 - 10 + 100/2 + GC1 + GL1 = 0, C2 - 15 + 100/2 + GC2 + GL2 = 0, GL1 - fd*a1*t*10 = 0, GL2 - fd*a2*t*15 = 0, GC1 - (t*(1 - fd)*25 - 100)*(0.8/(0.8 + 0.2)) = 0, GC2 - (t*(1 - fd)*25 - 100)*(0.2/(0.8 + 0.2)) = 0, 0.3/GL1 - 0.5/C1 - 0.3/GC1 - 0.4/100 = 0, 0.3/GL2 - 0.5/C2 - 0.3/GC2 - 0.4/100 = 0, GC1 - 4*GC2 = 0 for C1, C2, GC1, GC2, GL1, GL2, fd, a1, a2, t",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "subtract",
+      "C1",
+      10
+     ],
+     [
+      "divide",
+      100,
+      2
+     ],
+     "GC1",
+     "GL1"
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "subtract",
+      "C2",
+      15
+     ],
+     [
+      "divide",
+      100,
+      2
+     ],
+     "GC2",
+     "GL2"
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     "GL1",
+     [
+      "multiply",
+      "fd",
+      "a1",
+      "t",
+      10
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     "GL2",
+     [
+      "multiply",
+      "fd",
+      "a2",
+      "t",
+      15
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     "GC1",
+     [
+      "multiply",
+      [
+       "subtract",
+       [
+        "multiply",
+        "t",
+        [
+         "subtract",
+         1,
+         "fd"
+        ],
+        25
+       ],
+       100
+      ],
+      [
+       "divide",
+       [
+        "decimal",
+        "0.8"
+       ],
+       [
+        "add",
+        [
+         "decimal",
+         "0.8"
+        ],
+        [
+         "decimal",
+         "0.2"
+        ]
+       ]
+      ]
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     "GC2",
+     [
+      "multiply",
+      [
+       "subtract",
+       [
+        "multiply",
+        "t",
+        [
+         "subtract",
+         1,
+         "fd"
+        ],
+        25
+       ],
+       100
+      ],
+      [
+       "divide",
+       [
+        "decimal",
+        "0.2"
+       ],
+       [
+        "add",
+        [
+         "decimal",
+         "0.8"
+        ],
+        [
+         "decimal",
+         "0.2"
+        ]
+       ]
+      ]
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "subtract",
+      [
+       "subtract",
+       [
+        "divide",
+        [
+         "decimal",
+         "0.3"
+        ],
+        "GL1"
+       ],
+       [
+        "divide",
+        [
+         "decimal",
+         "0.5"
+        ],
+        "C1"
+       ]
+      ],
+      [
+       "divide",
+       [
+        "decimal",
+        "0.3"
+       ],
+       "GC1"
+      ]
+     ],
+     [
+      "divide",
+      [
+       "decimal",
+       "0.4"
+      ],
+      100
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "subtract",
+      [
+       "subtract",
+       [
+        "divide",
+        [
+         "decimal",
+         "0.3"
+        ],
+        "GL2"
+       ],
+       [
+        "divide",
+        [
+         "decimal",
+         "0.5"
+        ],
+        "C2"
+       ]
+      ],
+      [
+       "divide",
+       [
+        "decimal",
+        "0.3"
+       ],
+       "GC2"
+      ]
+     ],
+     [
+      "divide",
+      [
+       "decimal",
+       "0.4"
+      ],
+      100
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     "GC1",
+     [
+      "multiply",
+      4,
+      "GC2"
+     ]
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "C1",
+   "C2",
+   "GC1",
+   "GC2",
+   "GL1",
+   "GL2",
+   "fd",
+   "a1",
+   "a2",
+   "t"
+  ]
+ },
+ "symbols": {
+  "C1": {
+   "domain": "complex"
+  },
+  "C2": {
+   "domain": "complex"
+  },
+  "GC1": {
+   "domain": "complex"
+  },
+  "GC2": {
+   "domain": "complex"
+  },
+  "GL1": {
+   "domain": "complex"
+  },
+  "GL2": {
+   "domain": "complex"
+  },
+  "a1": {
+   "domain": "complex"
+  },
+  "a2": {
+   "domain": "complex"
+  },
+  "fd": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "subtract",
+         "C1",
+         10
+        ],
+        [
+         "divide",
+         100,
+         2
+        ],
+        "GC1",
+        "GL1"
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "subtract",
+         "C2",
+         15
+        ],
+        [
+         "divide",
+         100,
+         2
+        ],
+        "GC2",
+        "GL2"
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        "GL1",
+        [
+         "multiply",
+         "fd",
+         "a1",
+         "t",
+         10
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        "GL2",
+        [
+         "multiply",
+         "fd",
+         "a2",
+         "t",
+         15
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        "GC1",
+        [
+         "multiply",
+         [
+          "subtract",
+          [
+           "multiply",
+           "t",
+           [
+            "subtract",
+            1,
+            "fd"
+           ],
+           25
+          ],
+          100
+         ],
+         [
+          "divide",
+          [
+           "decimal",
+           "0.8"
+          ],
+          [
+           "add",
+           [
+            "decimal",
+            "0.8"
+           ],
+           [
+            "decimal",
+            "0.2"
+           ]
+          ]
+         ]
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        "GC2",
+        [
+         "multiply",
+         [
+          "subtract",
+          [
+           "multiply",
+           "t",
+           [
+            "subtract",
+            1,
+            "fd"
+           ],
+           25
+          ],
+          100
+         ],
+         [
+          "divide",
+          [
+           "decimal",
+           "0.2"
+          ],
+          [
+           "add",
+           [
+            "decimal",
+            "0.8"
+           ],
+           [
+            "decimal",
+            "0.2"
+           ]
+          ]
+         ]
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "subtract",
+          [
+           "divide",
+           [
+            "decimal",
+            "0.3"
+           ],
+           "GL1"
+          ],
+          [
+           "divide",
+           [
+            "decimal",
+            "0.5"
+           ],
+           "C1"
+          ]
+         ],
+         [
+          "divide",
+          [
+           "decimal",
+           "0.3"
+          ],
+          "GC1"
+         ]
+        ],
+        [
+         "divide",
+         [
+          "decimal",
+          "0.4"
+         ],
+         100
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "subtract",
+          [
+           "divide",
+           [
+            "decimal",
+            "0.3"
+           ],
+           "GL2"
+          ],
+          [
+           "divide",
+           [
+            "decimal",
+            "0.5"
+           ],
+           "C2"
+          ]
+         ],
+         [
+          "divide",
+          [
+           "decimal",
+           "0.3"
+          ],
+          "GC2"
+         ]
+        ],
+        [
+         "divide",
+         [
+          "decimal",
+          "0.4"
+         ],
+         100
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        "GC1",
+        [
+         "multiply",
+         4,
+         "GC2"
+        ]
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "C1",
+      "C2",
+      "GC1",
+      "GC2",
+      "GL1",
+      "GL2",
+      "fd",
+      "a1",
+      "a2",
+      "t"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve C1 - 10 + 100/2 + GC1 + GL1 = 0, C2 - 15 + 100/2 + GC2 + GL2 = 0, GL1 - fd*a1*t*10 = 0, GL2 - fd*a2*t*15 = 0, GC1 - (t*(1 - fd)*25 - 100)*(0.8/(0.8 + 0.2)) = 0, GC2 - (t*(1 - fd)*25 - 100)*(0.2/(0.8 + 0.2)) = 0, 0.3/GL1 - 0.5/C1 - 0.3/GC1 - 0.4/100 = 0, 0.3/GL2 - 0.5/C2 - 0.3/GC2 - 0.4/100 = 0, GC1 - 4*GC2 = 0 for C1, C2, GC1, GC2, GL1, GL2, fd, a1, a2, t"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/24387",
+  "license": "CC BY-SA 3.0",
+  "sha256": "6c03493bf66b0bba5a90e4e24f683195495a2e1047fad73d63874c0ebf9799d9"
+ },
+ "converted": "by program"
+}

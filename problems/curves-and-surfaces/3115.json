@@ -1,0 +1,97 @@
+{
+ "id": 3115,
+ "name": "curvature-of-a-saddle",
+ "title": "Gaussian curvature of a saddle",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "curvature of surfaces",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The Gaussian curvature of z = x y.",
+ "text": "Gaussian curvature of [x, y, x*y]",
+ "problem": {
+  "operation": "gaussian_curvature",
+  "surface": [
+   "list",
+   "x",
+   "y",
+   [
+    "multiply",
+    "x",
+    "y"
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "gaussian_curvature",
+     "surface": [
+      "list",
+      "x",
+      "y",
+      [
+       "multiply",
+       "x",
+       "y"
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: Gaussian curvature of [x, y, x*y]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "-1/(1 + x^2 + y^2)^2"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,124 @@
+{
+ "id": 4049,
+ "name": "plot-astroid",
+ "title": "The upper half of an astroid",
+ "since": "2027.1",
+ "topic": "plotting",
+ "secondary_topics": [],
+ "subtopic": "one curve",
+ "difficulties": [
+  "trap",
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "(5^(2/3) - x^(2/3))^(3/2) with real roots, over the whole interval from -5 to 5, also left of 0.",
+ "text": "plot (real_cbrt(25) - real_cbrt(x^2))^(3/2) for x from -5 to 5",
+ "problem": {
+  "operation": "plot",
+  "of": [
+   "power",
+   [
+    "subtract",
+    [
+     "real_cbrt",
+     25
+    ],
+    [
+     "real_cbrt",
+     [
+      "power",
+      "x",
+      2
+     ]
+    ]
+   ],
+   [
+    "divide",
+    3,
+    2
+   ]
+  ],
+  "variable": "x",
+  "from": -5,
+  "to": 5
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "plot",
+     "of": [
+      "power",
+      [
+       "subtract",
+       [
+        "real_cbrt",
+        25
+       ],
+       [
+        "real_cbrt",
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ],
+      [
+       "divide",
+       3,
+       2
+      ]
+     ],
+     "variable": "x",
+     "from": -5,
+     "to": 5
+    }
+   ],
+   "text": [
+    "s1: plot (real_cbrt(25) - real_cbrt(x^2))^(3/2) for x from -5 to 5"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "plot",
+  "window": [
+   -0.2,
+   5.2
+  ]
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker compares the drawn data with the function itself; poles and jumps were found by hand."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4157138",
+  "license": "CC BY-SA 4.0",
+  "sha256": "bd80daaf8bd151d8b729cb9ba7579d5a5910283db8a024dbe54f2097f7949fba"
+ },
+ "converted": "by hand"
+}

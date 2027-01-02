@@ -1,0 +1,160 @@
+{
+ "id": 4078,
+ "name": "prove-x-sine-of-pi-over-x",
+ "title": "An inequality with sine and cosine",
+ "since": "2027.1",
+ "topic": "formal-proofs",
+ "secondary_topics": [],
+ "subtopic": "a statement",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "x sin(pi/x) >= pi cos(pi/x) for all x >= 1.",
+ "text": "prove x*sin(pi/x) >= pi*cos(pi/x) if x >= 1",
+ "problem": {
+  "operation": "prove",
+  "statement": {
+   "says": [
+    "ge",
+    [
+     "multiply",
+     "x",
+     [
+      "sin",
+      [
+       "divide",
+       [
+        "const",
+        "pi"
+       ],
+       "x"
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     [
+      "const",
+      "pi"
+     ],
+     [
+      "cos",
+      [
+       "divide",
+       [
+        "const",
+        "pi"
+       ],
+       "x"
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "ge",
+   "x",
+   1
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "prove",
+     "statement": {
+      "says": [
+       "ge",
+       [
+        "multiply",
+        "x",
+        [
+         "sin",
+         [
+          "divide",
+          [
+           "const",
+           "pi"
+          ],
+          "x"
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "const",
+         "pi"
+        ],
+        [
+         "cos",
+         [
+          "divide",
+          [
+           "const",
+           "pi"
+          ],
+          "x"
+         ]
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "text": [
+    "s1: prove x*sin(pi/x) >= pi*cos(pi/x) if x >= 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "proof",
+  "tests": [
+   {
+    "x": "1"
+   },
+   {
+    "x": "2"
+   },
+   {
+    "x": "1000"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "With u = pi/x in (0, pi]: sin u - u cos u is 0 at 0 and has the derivative u sin u >= 0."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/3583",
+  "license": "CC BY-SA 4.0",
+  "sha256": "232fff015f594c11df2c3f83b6f64e15e801595792c1949664d60d11feac8e99"
+ },
+ "converted": "by hand"
+}

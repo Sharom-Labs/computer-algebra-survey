@@ -1,0 +1,185 @@
+{
+ "id": 297,
+ "name": "mathematica-solve-ode-d60e0b",
+ "title": "a*derivative(L(t), t, 1) = b*L(t)^(-3/2) - c",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The function L(t) with the given start values.",
+ "text": "solve a*derivative(L(t), t, 1) = b*L(t)^(-3/2) - c for L, L(0) = L0",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "multiply",
+     "a",
+     [
+      "derivative",
+      [
+       "call",
+       "L",
+       "t"
+      ],
+      "t",
+      1
+     ]
+    ],
+    [
+     "subtract",
+     [
+      "multiply",
+      "b",
+      [
+       "power",
+       [
+        "call",
+        "L",
+        "t"
+       ],
+       [
+        "divide",
+        -3,
+        2
+       ]
+      ]
+     ],
+     "c"
+    ]
+   ]
+  ],
+  "functions": [
+   "L"
+  ],
+  "variable": "t",
+  "initial": [
+   [
+    "L",
+    0,
+    0,
+    "L0"
+   ]
+  ]
+ },
+ "symbols": {
+  "L0": {
+   "domain": "complex"
+  },
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "L"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "multiply",
+        "a",
+        [
+         "derivative",
+         [
+          "call",
+          "L",
+          "t"
+         ],
+         "t",
+         1
+        ]
+       ],
+       [
+        "subtract",
+        [
+         "multiply",
+         "b",
+         [
+          "power",
+          [
+           "call",
+           "L",
+           "t"
+          ],
+          [
+           "divide",
+           -3,
+           2
+          ]
+         ]
+        ],
+        "c"
+       ]
+      ]
+     ],
+     "functions": [
+      "L"
+     ],
+     "variable": "t",
+     "initial": [
+      [
+       "L",
+       0,
+       0,
+       "L0"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve a*derivative(L(t), t, 1) = b*L(t)^(-3/2) - c for L, L(0) = L0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "ode",
+  "constants": 0
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the function into the equation."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/64777",
+  "license": "CC BY-SA 3.0",
+  "sha256": "28ede0b03fcd7285df29dbcea23c5fe942ff0fb2a183c0c3476fd8e488ad6997"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,102 @@
+{
+ "id": 120,
+ "name": "fricas-sum-53933c",
+ "title": "Sum of 1/factorial(k) from 1 to n + m",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The value of the sum, without a sum sign.",
+ "text": "sum 1/factorial(k) for k from 1 to n + m",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "divide",
+   1,
+   [
+    "factorial",
+    "k"
+   ]
+  ],
+  "variable": "k",
+  "from": 1,
+  "to": [
+   "add",
+   "n",
+   "m"
+  ]
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer"
+  },
+  "m": {
+   "domain": "integer"
+  },
+  "n": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "divide",
+      1,
+      [
+       "factorial",
+       "k"
+      ]
+     ],
+     "variable": "k",
+     "from": 1,
+     "to": [
+      "add",
+      "n",
+      "m"
+     ]
+    }
+   ],
+   "text": [
+    "s1: sum 1/factorial(k) for k from 1 to n + m"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "FriCAS",
+  "site": "FriCAS test files",
+  "url": "https://github.com/fricas/fricas/blob/f6c146ab9517fd88a3ebe49c1e996616aee61c61/src/input/bugs2018.input",
+  "license": "BSD-3-Clause",
+  "sha256": "c78ebc3df35976bc9c9cf61bb0443ad9b50aa9dc0386372c233425f8983c9a87"
+ },
+ "converted": "by program"
+}

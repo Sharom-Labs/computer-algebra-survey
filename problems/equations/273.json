@@ -1,0 +1,104 @@
+{
+ "id": 273,
+ "name": "sage-solve-395373",
+ "title": "Solve 2*sin(t) = 0",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "All solutions for t.",
+ "text": "solve 2*sin(t) = 0 for t",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "multiply",
+     2,
+     [
+      "sin",
+      "t"
+     ]
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "t"
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "multiply",
+        2,
+        [
+         "sin",
+         "t"
+        ]
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "t"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 2*sin(t) = 0 for t"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "GitHub",
+  "url": "https://github.com/johnperry-math/cocalc-examples/blob/394479e972dc2b74211113bbb43bc1ec4ec9978c/tresham-calculus-worksheets/Calculus%202/16%20-%20Parametric%20Equations%20Assignment/Parametric%20Equations%20Notes.sagews",
+  "license": "Apache-2.0, CC-BY-4.0",
+  "sha256": "a4317de7bd566adc3173b3a39b86440cb0abdc693f941eaac78c2f030c6916d9"
+ },
+ "converted": "by program"
+}

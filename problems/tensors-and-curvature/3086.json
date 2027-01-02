@@ -1,0 +1,420 @@
+{
+ "id": 3086,
+ "name": "warp-drive-scalar-curvature",
+ "title": "Scalar curvature of a warp-drive metric",
+ "since": "2027.1",
+ "topic": "tensors-and-curvature",
+ "secondary_topics": [],
+ "subtopic": "invariants",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "physicist",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "wanted": "The Ricci scalar of -dt^2 + (dx - f dt)^2 + dy^2 + dz^2 with f = v exp(-(x - vt)^2 - y^2 - z^2).",
+ "text": "ricci scalar of the metric [[v^2*exp(-2*((x - v*t)^2 + y^2 + z^2)) - 1, -v*exp(-(x - v*t)^2 - y^2 - z^2), 0, 0], [-v*exp(-(x - v*t)^2 - y^2 - z^2), 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]] in the coordinates t, x, y, z",
+ "problem": {
+  "operation": "curvature",
+  "quantity": "ricci_scalar",
+  "metric": [
+   "list",
+   [
+    "list",
+    [
+     "subtract",
+     [
+      "multiply",
+      [
+       "power",
+       "v",
+       2
+      ],
+      [
+       "exp",
+       [
+        "multiply",
+        -2,
+        [
+         "add",
+         [
+          "power",
+          [
+           "subtract",
+           "x",
+           [
+            "multiply",
+            "v",
+            "t"
+           ]
+          ],
+          2
+         ],
+         [
+          "power",
+          "y",
+          2
+         ],
+         [
+          "power",
+          "z",
+          2
+         ]
+        ]
+       ]
+      ]
+     ],
+     1
+    ],
+    [
+     "multiply",
+     [
+      "negate",
+      "v"
+     ],
+     [
+      "exp",
+      [
+       "subtract",
+       [
+        "subtract",
+        [
+         "negate",
+         [
+          "power",
+          [
+           "subtract",
+           "x",
+           [
+            "multiply",
+            "v",
+            "t"
+           ]
+          ],
+          2
+         ]
+        ],
+        [
+         "power",
+         "y",
+         2
+        ]
+       ],
+       [
+        "power",
+        "z",
+        2
+       ]
+      ]
+     ]
+    ],
+    0,
+    0
+   ],
+   [
+    "list",
+    [
+     "multiply",
+     [
+      "negate",
+      "v"
+     ],
+     [
+      "exp",
+      [
+       "subtract",
+       [
+        "subtract",
+        [
+         "negate",
+         [
+          "power",
+          [
+           "subtract",
+           "x",
+           [
+            "multiply",
+            "v",
+            "t"
+           ]
+          ],
+          2
+         ]
+        ],
+        [
+         "power",
+         "y",
+         2
+        ]
+       ],
+       [
+        "power",
+        "z",
+        2
+       ]
+      ]
+     ]
+    ],
+    1,
+    0,
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    0,
+    1
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "t",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  },
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  },
+  "v": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1",
+  "curvature": "Gamma^k_ij is element [k][i][j]; R^a_bcd = d_c Gamma^a_bd - d_d Gamma^a_bc + Gamma^a_ce Gamma^e_bd - Gamma^a_de Gamma^e_bc is element [a][b][c][d]; R_bd = R^a_bad, so that spheres have positive curvature"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "curvature",
+     "quantity": "ricci_scalar",
+     "metric": [
+      "list",
+      [
+       "list",
+       [
+        "subtract",
+        [
+         "multiply",
+         [
+          "power",
+          "v",
+          2
+         ],
+         [
+          "exp",
+          [
+           "multiply",
+           -2,
+           [
+            "add",
+            [
+             "power",
+             [
+              "subtract",
+              "x",
+              [
+               "multiply",
+               "v",
+               "t"
+              ]
+             ],
+             2
+            ],
+            [
+             "power",
+             "y",
+             2
+            ],
+            [
+             "power",
+             "z",
+             2
+            ]
+           ]
+          ]
+         ]
+        ],
+        1
+       ],
+       [
+        "multiply",
+        [
+         "negate",
+         "v"
+        ],
+        [
+         "exp",
+         [
+          "subtract",
+          [
+           "subtract",
+           [
+            "negate",
+            [
+             "power",
+             [
+              "subtract",
+              "x",
+              [
+               "multiply",
+               "v",
+               "t"
+              ]
+             ],
+             2
+            ]
+           ],
+           [
+            "power",
+            "y",
+            2
+           ]
+          ],
+          [
+           "power",
+           "z",
+           2
+          ]
+         ]
+        ]
+       ],
+       0,
+       0
+      ],
+      [
+       "list",
+       [
+        "multiply",
+        [
+         "negate",
+         "v"
+        ],
+        [
+         "exp",
+         [
+          "subtract",
+          [
+           "subtract",
+           [
+            "negate",
+            [
+             "power",
+             [
+              "subtract",
+              "x",
+              [
+               "multiply",
+               "v",
+               "t"
+              ]
+             ],
+             2
+            ]
+           ],
+           [
+            "power",
+            "y",
+            2
+           ]
+          ],
+          [
+           "power",
+           "z",
+           2
+          ]
+         ]
+        ]
+       ],
+       1,
+       0,
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "t",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: ricci scalar of the metric [[v^2*exp(-2*((x - v*t)^2 + y^2 + z^2)) - 1, -v*exp(-(x - v*t)^2 - y^2 - z^2), 0, 0], [-v*exp(-(x - v*t)^2 - y^2 - z^2), 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]] in the coordinates t, x, y, z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "curvature",
+  "range": {
+   "v": [
+    0.5,
+    1.5
+   ],
+   "t": [
+    -0.5,
+    0.5
+   ]
+  }
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "tests": "A metric that isn't diagonal and depends on all four coordinates through an exponential.",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

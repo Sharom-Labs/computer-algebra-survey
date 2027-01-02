@@ -1,0 +1,147 @@
+{
+ "id": 1182,
+ "name": "exactly-one-of-two-intervals",
+ "title": "Numbers in exactly one of two intervals",
+ "since": "2027.1",
+ "topic": "sets-and-logic",
+ "secondary_topics": [
+  "inequalities"
+ ],
+ "subtopic": "intervals",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "0 < x < 2, or 3 < x < 5.",
+ "text": "solve xor((x > 0 and x <= 3), (x >= 2 and x < 5)) for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "xor",
+    [
+     "and",
+     [
+      "gt",
+      "x",
+      0
+     ],
+     [
+      "le",
+      "x",
+      3
+     ]
+    ],
+    [
+     "and",
+     [
+      "ge",
+      "x",
+      2
+     ],
+     [
+      "lt",
+      "x",
+      5
+     ]
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "xor",
+       [
+        "and",
+        [
+         "gt",
+         "x",
+         0
+        ],
+        [
+         "le",
+         "x",
+         3
+        ]
+       ],
+       [
+        "and",
+        [
+         "ge",
+         "x",
+         2
+        ],
+        [
+         "lt",
+         "x",
+         5
+        ]
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve xor((x > 0 and x <= 3), (x >= 2 and x < 5)) for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "region",
+  "points": [
+   "0",
+   "2",
+   "3",
+   "5",
+   "5/2"
+  ]
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tries the inequality on a grid and at the ends."
+ },
+ "notes": "The ends 2 and 3 belong to both intervals, so they are left out.",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

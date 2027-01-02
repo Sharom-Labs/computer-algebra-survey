@@ -1,0 +1,143 @@
+{
+ "id": 1152,
+ "name": "differences-that-fall-by-one",
+ "title": "y(n) = y(n-1) - (n - 2)",
+ "since": "2027.1",
+ "topic": "recurrences",
+ "secondary_topics": [],
+ "subtopic": "first order",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "C - (n - 1)(n - 2)/2. The author meant Fibonacci numbers, but wrote n - 2 as a number.",
+ "text": "solve y(n) - y(n - 1) + n - 2 = 0 for y",
+ "problem": {
+  "operation": "solve_recurrence",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "subtract",
+       [
+        "call",
+        "y",
+        "n"
+       ],
+       [
+        "call",
+        "y",
+        [
+         "subtract",
+         "n",
+         1
+        ]
+       ]
+      ],
+      "n"
+     ],
+     2
+    ],
+    0
+   ]
+  ],
+  "functions": [
+   "y"
+  ],
+  "variable": "n",
+  "initial": []
+ },
+ "symbols": {
+  "n": {
+   "domain": "natural"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_recurrence",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "subtract",
+          [
+           "call",
+           "y",
+           "n"
+          ],
+          [
+           "call",
+           "y",
+           [
+            "subtract",
+            "n",
+            1
+           ]
+          ]
+         ],
+         "n"
+        ],
+        2
+       ],
+       0
+      ]
+     ],
+     "functions": [
+      "y"
+     ],
+     "variable": "n",
+     "initial": []
+    }
+   ],
+   "text": [
+    "s1: solve y(n) - y(n - 1) + n - 2 = 0 for y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "recurrence",
+  "constants": 1,
+  "from": 1
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the formula into the recurrence and the start values."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/39297658",
+  "license": "CC BY-SA 3.0",
+  "sha256": "b32b5e260db67af4c4080c616838eaeee894065b5aa80aa3efaed3ac33171324"
+ },
+ "converted": "by hand"
+}

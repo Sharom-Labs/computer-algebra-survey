@@ -1,0 +1,120 @@
+{
+ "id": 3084,
+ "name": "riemann-tensor-of-the-unit-sphere",
+ "title": "Riemann tensor of the unit sphere",
+ "since": "2027.1",
+ "topic": "tensors-and-curvature",
+ "secondary_topics": [],
+ "subtopic": "curvature",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "All 16 components from ds^2 = d theta^2 + sin(theta)^2 d phi^2.",
+ "text": "riemann of the metric [[1, 0], [0, sin(theta)^2]] in the coordinates theta, phi",
+ "problem": {
+  "operation": "curvature",
+  "quantity": "riemann",
+  "metric": [
+   "list",
+   [
+    "list",
+    1,
+    0
+   ],
+   [
+    "list",
+    0,
+    [
+     "power",
+     [
+      "sin",
+      "theta"
+     ],
+     2
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "theta",
+   "phi"
+  ]
+ },
+ "symbols": {
+  "theta": {
+   "domain": "real"
+  },
+  "phi": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1",
+  "curvature": "Gamma^k_ij is element [k][i][j]; R^a_bcd = d_c Gamma^a_bd - d_d Gamma^a_bc + Gamma^a_ce Gamma^e_bd - Gamma^a_de Gamma^e_bc is element [a][b][c][d]; R_bd = R^a_bad, so that spheres have positive curvature"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "curvature",
+     "quantity": "riemann",
+     "metric": [
+      "list",
+      [
+       "list",
+       1,
+       0
+      ],
+      [
+       "list",
+       0,
+       [
+        "power",
+        [
+         "sin",
+         "theta"
+        ],
+        2
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "theta",
+      "phi"
+     ]
+    }
+   ],
+   "text": [
+    "s1: riemann of the metric [[1, 0], [0, sin(theta)^2]] in the coordinates theta, phi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "curvature"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/290996",
+  "license": "CC BY-SA 4.0",
+  "sha256": "0d4aaf1ef79e611b2cf1d0da344e114e2420a3fa8e37fba90d30260897a0b0c2"
+ },
+ "converted": "by hand"
+}

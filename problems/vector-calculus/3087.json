@@ -1,0 +1,215 @@
+{
+ "id": 3087,
+ "name": "circulation-around-a-shifted-circle",
+ "title": "Line integral around a shifted circle",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "line integrals",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The integral of -y dx + x dy over the unit circle around (2, 0).",
+ "text": "integral of the field [-y, x] along [cos(t) + 2, sin(t)], t from 0 to 2*pi",
+ "problem": {
+  "operation": "line_integral",
+  "of": [
+   "list",
+   [
+    "negate",
+    "y"
+   ],
+   "x"
+  ],
+  "curve": [
+   "list",
+   [
+    "add",
+    [
+     "cos",
+     "t"
+    ],
+    2
+   ],
+   [
+    "sin",
+    "t"
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "x",
+   "y"
+  ],
+  "variable": "t",
+  "from": 0,
+  "to": [
+   "multiply",
+   2,
+   [
+    "const",
+    "pi"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "line_integral",
+     "of": [
+      "list",
+      [
+       "negate",
+       "y"
+      ],
+      "x"
+     ],
+     "curve": [
+      "list",
+      [
+       "add",
+       [
+        "cos",
+        "t"
+       ],
+       2
+      ],
+      [
+       "sin",
+       "t"
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "x",
+      "y"
+     ],
+     "variable": "t",
+     "from": 0,
+     "to": [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: integral of the field [-y, x] along [cos(t) + 2, sin(t)], t from 0 to 2*pi"
+   ]
+  },
+  {
+   "name": "from the definition",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "add",
+      [
+       "multiply",
+       [
+        "negate",
+        [
+         "sin",
+         "t"
+        ]
+       ],
+       [
+        "derivative",
+        [
+         "add",
+         [
+          "cos",
+          "t"
+         ],
+         2
+        ],
+        "t",
+        1
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "add",
+        [
+         "cos",
+         "t"
+        ],
+        2
+       ],
+       [
+        "derivative",
+        [
+         "sin",
+         "t"
+        ],
+        "t",
+        1
+       ]
+      ]
+     ],
+     "variable": "t",
+     "from": 0,
+     "to": [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate -sin(t)*derivative(cos(t) + 2, t, 1) + (cos(t) + 2)*derivative(sin(t), t, 1) over t from 0 to 2*pi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "2*pi"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Integrated from the definition. Not compared with Mathematica yet."
+ },
+ "source": {
+  "written_for": null,
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4845213",
+  "license": "CC BY-SA 4.0",
+  "sha256": "f658ad1e1d34d5722a72e88e9200efd0b5bcc13281702718aa6d54fff979604b"
+ },
+ "converted": "by hand"
+}

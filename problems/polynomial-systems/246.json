@@ -1,0 +1,207 @@
+{
+ "id": 246,
+ "name": "sage-solve-cf8a00",
+ "title": "Solve p + q = 9; q*y + p*x = -6; q*y^2 + p*x^2 = 24; p = 1",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for p, q, x, y.",
+ "text": "solve p + q = 9, q*y + p*x = -6, q*y^2 + p*x^2 = 24, p = 1 for p, q, x, y",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     "p",
+     "q"
+    ],
+    9
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      "q",
+      "y"
+     ],
+     [
+      "multiply",
+      "p",
+      "x"
+     ]
+    ],
+    -6
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      "q",
+      [
+       "power",
+       "y",
+       2
+      ]
+     ],
+     [
+      "multiply",
+      "p",
+      [
+       "power",
+       "x",
+       2
+      ]
+     ]
+    ],
+    24
+   ],
+   [
+    "eq",
+    "p",
+    1
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "p",
+   "q",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "p": {
+   "domain": "complex"
+  },
+  "q": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        "p",
+        "q"
+       ],
+       9
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         "q",
+         "y"
+        ],
+        [
+         "multiply",
+         "p",
+         "x"
+        ]
+       ],
+       -6
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         "q",
+         [
+          "power",
+          "y",
+          2
+         ]
+        ],
+        [
+         "multiply",
+         "p",
+         [
+          "power",
+          "x",
+          2
+         ]
+        ]
+       ],
+       24
+      ],
+      [
+       "eq",
+       "p",
+       1
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "p",
+      "q",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve p + q = 9, q*y + p*x = -6, q*y^2 + p*x^2 = 24, p = 1 for p, q, x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/47492565",
+  "license": "CC BY-SA 3.0",
+  "sha256": "3722c209feb1b375d37dc44719d71e95309481a1aef0048bfd83243e892760b5"
+ },
+ "converted": "by program"
+}

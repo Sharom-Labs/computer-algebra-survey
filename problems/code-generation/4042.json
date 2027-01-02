@@ -1,0 +1,513 @@
+{
+ "id": 4042,
+ "name": "code-root-that-cancels",
+ "title": "Code for a root that cancels",
+ "since": "2027.1",
+ "topic": "code-generation",
+ "secondary_topics": [],
+ "subtopic": "one formula",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "About 102 for small x, also in the generated code.",
+ "text": "x^(-3)*102/2*(sqrt(1 + 4*102/103*x^3 + (2*x^3/103)^2) - 1) as source code",
+ "problem": {
+  "operation": "generate_code",
+  "of": [
+   "multiply",
+   [
+    "divide",
+    [
+     "multiply",
+     [
+      "power",
+      "x",
+      -3
+     ],
+     102
+    ],
+    2
+   ],
+   [
+    "subtract",
+    [
+     "sqrt",
+     [
+      "add",
+      1,
+      [
+       "multiply",
+       [
+        "divide",
+        [
+         "multiply",
+         4,
+         102
+        ],
+        103
+       ],
+       [
+        "power",
+        "x",
+        3
+       ]
+      ],
+      [
+       "power",
+       [
+        "divide",
+        [
+         "multiply",
+         2,
+         [
+          "power",
+          "x",
+          3
+         ]
+        ],
+        103
+       ],
+       2
+      ]
+     ]
+    ],
+    1
+   ]
+  ],
+  "variables": [
+   "x"
+  ],
+  "points": [
+   [
+    "0.5"
+   ],
+   [
+    "2"
+   ],
+   [
+    "1e-4"
+   ],
+   [
+    "1e-6"
+   ],
+   [
+    "1e-9"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "c",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "multiply",
+      [
+       "divide",
+       [
+        "multiply",
+        [
+         "power",
+         "x",
+         -3
+        ],
+        102
+       ],
+       2
+      ],
+      [
+       "subtract",
+       [
+        "sqrt",
+        [
+         "add",
+         1,
+         [
+          "multiply",
+          [
+           "divide",
+           [
+            "multiply",
+            4,
+            102
+           ],
+           103
+          ],
+          [
+           "power",
+           "x",
+           3
+          ]
+         ],
+         [
+          "power",
+          [
+           "divide",
+           [
+            "multiply",
+            2,
+            [
+             "power",
+             "x",
+             3
+            ]
+           ],
+           103
+          ],
+          2
+         ]
+        ]
+       ],
+       1
+      ]
+     ],
+     "variables": [
+      "x"
+     ],
+     "language": "C",
+     "points": [
+      [
+       "0.5"
+      ],
+      [
+       "2"
+      ],
+      [
+       "1e-4"
+      ],
+      [
+       "1e-6"
+      ],
+      [
+       "1e-9"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: x^(-3)*102/2*(sqrt(1 + 4*102/103*x^3 + (2*x^3/103)^2) - 1) as source code in C"
+   ]
+  },
+  {
+   "name": "fortran",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "multiply",
+      [
+       "divide",
+       [
+        "multiply",
+        [
+         "power",
+         "x",
+         -3
+        ],
+        102
+       ],
+       2
+      ],
+      [
+       "subtract",
+       [
+        "sqrt",
+        [
+         "add",
+         1,
+         [
+          "multiply",
+          [
+           "divide",
+           [
+            "multiply",
+            4,
+            102
+           ],
+           103
+          ],
+          [
+           "power",
+           "x",
+           3
+          ]
+         ],
+         [
+          "power",
+          [
+           "divide",
+           [
+            "multiply",
+            2,
+            [
+             "power",
+             "x",
+             3
+            ]
+           ],
+           103
+          ],
+          2
+         ]
+        ]
+       ],
+       1
+      ]
+     ],
+     "variables": [
+      "x"
+     ],
+     "language": "Fortran",
+     "points": [
+      [
+       "0.5"
+      ],
+      [
+       "2"
+      ],
+      [
+       "1e-4"
+      ],
+      [
+       "1e-6"
+      ],
+      [
+       "1e-9"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: x^(-3)*102/2*(sqrt(1 + 4*102/103*x^3 + (2*x^3/103)^2) - 1) as source code in Fortran"
+   ]
+  },
+  {
+   "name": "rust",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "multiply",
+      [
+       "divide",
+       [
+        "multiply",
+        [
+         "power",
+         "x",
+         -3
+        ],
+        102
+       ],
+       2
+      ],
+      [
+       "subtract",
+       [
+        "sqrt",
+        [
+         "add",
+         1,
+         [
+          "multiply",
+          [
+           "divide",
+           [
+            "multiply",
+            4,
+            102
+           ],
+           103
+          ],
+          [
+           "power",
+           "x",
+           3
+          ]
+         ],
+         [
+          "power",
+          [
+           "divide",
+           [
+            "multiply",
+            2,
+            [
+             "power",
+             "x",
+             3
+            ]
+           ],
+           103
+          ],
+          2
+         ]
+        ]
+       ],
+       1
+      ]
+     ],
+     "variables": [
+      "x"
+     ],
+     "language": "Rust",
+     "points": [
+      [
+       "0.5"
+      ],
+      [
+       "2"
+      ],
+      [
+       "1e-4"
+      ],
+      [
+       "1e-6"
+      ],
+      [
+       "1e-9"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: x^(-3)*102/2*(sqrt(1 + 4*102/103*x^3 + (2*x^3/103)^2) - 1) as source code in Rust"
+   ]
+  },
+  {
+   "name": "javascript",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "generate_code",
+     "of": [
+      "multiply",
+      [
+       "divide",
+       [
+        "multiply",
+        [
+         "power",
+         "x",
+         -3
+        ],
+        102
+       ],
+       2
+      ],
+      [
+       "subtract",
+       [
+        "sqrt",
+        [
+         "add",
+         1,
+         [
+          "multiply",
+          [
+           "divide",
+           [
+            "multiply",
+            4,
+            102
+           ],
+           103
+          ],
+          [
+           "power",
+           "x",
+           3
+          ]
+         ],
+         [
+          "power",
+          [
+           "divide",
+           [
+            "multiply",
+            2,
+            [
+             "power",
+             "x",
+             3
+            ]
+           ],
+           103
+          ],
+          2
+         ]
+        ]
+       ],
+       1
+      ]
+     ],
+     "variables": [
+      "x"
+     ],
+     "language": "JavaScript",
+     "points": [
+      [
+       "0.5"
+      ],
+      [
+       "2"
+      ],
+      [
+       "1e-4"
+      ],
+      [
+       "1e-6"
+      ],
+      [
+       "1e-9"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: x^(-3)*102/2*(sqrt(1 + 4*102/103*x^3 + (2*x^3/103)^2) - 1) as source code in JavaScript"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "code",
+  "hard_from": 2
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker evaluates the formula at exactly these doubles with 70 digits."
+ },
+ "notes": "The same formula as in the topic of fast functions. Level: hard.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/71654443",
+  "license": "CC BY-SA 4.0",
+  "sha256": "861fdd72703bddd82b0de21d063977d96ec18475f362674f357c897afa60e4c7"
+ },
+ "converted": "by hand"
+}

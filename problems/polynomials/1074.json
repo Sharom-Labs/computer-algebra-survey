@@ -1,0 +1,144 @@
+{
+ "id": 1074,
+ "name": "continued-fraction-of-impedance",
+ "title": "Continued fraction of a rational function",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "continued fractions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The parts 1, 2s, 3, 4s.",
+ "text": "continued fraction (1 + 18*s + 24*s^2)/(6*s + 24*s^2), letter s",
+ "problem": {
+  "operation": "continued_fraction",
+  "of": [
+   "divide",
+   [
+    "add",
+    1,
+    [
+     "multiply",
+     18,
+     "s"
+    ],
+    [
+     "multiply",
+     24,
+     [
+      "power",
+      "s",
+      2
+     ]
+    ]
+   ],
+   [
+    "add",
+    [
+     "multiply",
+     6,
+     "s"
+    ],
+    [
+     "multiply",
+     24,
+     [
+      "power",
+      "s",
+      2
+     ]
+    ]
+   ]
+  ],
+  "variable": "s"
+ },
+ "symbols": {
+  "s": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "continued_fraction",
+     "of": [
+      "divide",
+      [
+       "add",
+       1,
+       [
+        "multiply",
+        18,
+        "s"
+       ],
+       [
+        "multiply",
+        24,
+        [
+         "power",
+         "s",
+         2
+        ]
+       ]
+      ],
+      [
+       "add",
+       [
+        "multiply",
+        6,
+        "s"
+       ],
+       [
+        "multiply",
+        24,
+        [
+         "power",
+         "s",
+         2
+        ]
+       ]
+      ]
+     ],
+     "variable": "s"
+    }
+   ],
+   "text": [
+    "s1: continued fraction (1 + 18*s + 24*s^2)/(6*s + 24*s^2), letter s"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "matrix",
+  "value": "[1, 2*s, 3, 4*s]"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/170931",
+  "license": "CC BY-SA 4.0",
+  "sha256": "b04073148756091fbb606959dc39657ee41d5481821ec2f1c3e2ed96c1cd565e"
+ },
+ "converted": "by hand"
+}

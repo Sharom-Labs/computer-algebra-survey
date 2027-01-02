@@ -1,0 +1,209 @@
+{
+ "id": 1162,
+ "name": "one-condition-at-each-end",
+ "title": "Two sequences with conditions at opposite ends",
+ "since": "2027.1",
+ "topic": "recurrences",
+ "secondary_topics": [],
+ "subtopic": "systems",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "y(n) = 2^(m - n) and x(n) = 1 + 2^(m + 1) - 2^(m + 1 - n), where m is the last index.",
+ "text": "solve x(n + 1) = x(n) + y(n), y(n) = 2*y(n + 1) for x, y, x(0) = 1, y(m) = 1",
+ "problem": {
+  "operation": "solve_recurrence",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "x",
+     [
+      "add",
+      "n",
+      1
+     ]
+    ],
+    [
+     "add",
+     [
+      "call",
+      "x",
+      "n"
+     ],
+     [
+      "call",
+      "y",
+      "n"
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "call",
+     "y",
+     "n"
+    ],
+    [
+     "multiply",
+     2,
+     [
+      "call",
+      "y",
+      [
+       "add",
+       "n",
+       1
+      ]
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "x",
+   "y"
+  ],
+  "variable": "n",
+  "initial": [
+   [
+    "x",
+    0,
+    0,
+    1
+   ],
+   [
+    "y",
+    0,
+    "m",
+    1
+   ]
+  ]
+ },
+ "symbols": {
+  "n": {
+   "domain": "natural"
+  },
+  "m": {
+   "domain": "natural"
+  }
+ },
+ "functions": [
+  "x",
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_recurrence",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "x",
+        [
+         "add",
+         "n",
+         1
+        ]
+       ],
+       [
+        "add",
+        [
+         "call",
+         "x",
+         "n"
+        ],
+        [
+         "call",
+         "y",
+         "n"
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "call",
+        "y",
+        "n"
+       ],
+       [
+        "multiply",
+        2,
+        [
+         "call",
+         "y",
+         [
+          "add",
+          "n",
+          1
+         ]
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "x",
+      "y"
+     ],
+     "variable": "n",
+     "initial": [
+      [
+       "x",
+       0,
+       0,
+       1
+      ],
+      [
+       "y",
+       0,
+       "m",
+       1
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x(n + 1) = x(n) + y(n), y(n) = 2*y(n + 1) for x, y, x(0) = 1, y(m) = 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "recurrence",
+  "constants": 0,
+  "from": 0
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the formula into the recurrence and the start values."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/30960",
+  "license": "CC BY-SA 3.0",
+  "sha256": "0439b2df519328728edcf0d27650cdb52ae4efe3ce318d0ca31e3db327858bdc"
+ },
+ "converted": "by hand"
+}

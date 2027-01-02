@@ -1,0 +1,133 @@
+{
+ "id": 1018,
+ "name": "sine-of-twice-the-angle",
+ "title": "sin(2x) = sin(x)",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "trigonometric",
+ "difficulties": [
+  "completeness",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "All real solutions: multiples of pi, and pi/3 and -pi/3 plus multiples of 2 pi.",
+ "text": "solve sin(2*x) = sin(x) for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "sin",
+     [
+      "multiply",
+      2,
+      "x"
+     ]
+    ],
+    [
+     "sin",
+     "x"
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {
+  "all_solutions": true
+ },
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "sin",
+        [
+         "multiply",
+         2,
+         "x"
+        ]
+       ],
+       [
+        "sin",
+        "x"
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve sin(2*x) = sin(x) for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "known": [
+   {
+    "x": "0"
+   },
+   {
+    "x": "pi"
+   },
+   {
+    "x": "pi/3"
+   },
+   {
+    "x": "-pi/3"
+   },
+   {
+    "x": "5*pi/3"
+   },
+   {
+    "x": "3*pi"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "Dividing by sin(x) loses the multiples of pi.",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

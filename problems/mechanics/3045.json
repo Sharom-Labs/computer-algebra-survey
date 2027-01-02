@@ -1,0 +1,161 @@
+{
+ "id": 3045,
+ "name": "brackets-of-angular-momentum",
+ "title": "Poisson bracket of two angular momenta",
+ "since": "2027.1",
+ "topic": "mechanics",
+ "secondary_topics": [],
+ "subtopic": "Poisson brackets",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "{L_x, L_y} = L_z.",
+ "text": "Poisson bracket of y*r - z*q and z*p - x*r (positions x, y, z, momenta p, q, r)",
+ "problem": {
+  "operation": "poisson_bracket",
+  "of": [
+   "list",
+   [
+    "subtract",
+    [
+     "multiply",
+     "y",
+     "r"
+    ],
+    [
+     "multiply",
+     "z",
+     "q"
+    ]
+   ],
+   [
+    "subtract",
+    [
+     "multiply",
+     "z",
+     "p"
+    ],
+    [
+     "multiply",
+     "x",
+     "r"
+    ]
+   ]
+  ],
+  "positions": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ],
+  "momenta": [
+   "list",
+   "p",
+   "q",
+   "r"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  },
+  "p": {
+   "domain": "real"
+  },
+  "q": {
+   "domain": "real"
+  },
+  "r": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "poisson_bracket",
+     "of": [
+      "list",
+      [
+       "subtract",
+       [
+        "multiply",
+        "y",
+        "r"
+       ],
+       [
+        "multiply",
+        "z",
+        "q"
+       ]
+      ],
+      [
+       "subtract",
+       [
+        "multiply",
+        "z",
+        "p"
+       ],
+       [
+        "multiply",
+        "x",
+        "r"
+       ]
+      ]
+     ],
+     "positions": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ],
+     "momenta": [
+      "list",
+      "p",
+      "q",
+      "r"
+     ]
+    }
+   ],
+   "text": [
+    "s1: Poisson bracket of y*r - z*q and z*p - x*r (positions x, y, z, momenta p, q, r)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "x*q - y*p"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

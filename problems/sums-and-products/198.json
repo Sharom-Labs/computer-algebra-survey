@@ -1,0 +1,100 @@
+{
+ "id": 198,
+ "name": "mathematica-sum-a369be",
+ "title": "Sum of r^j from 0 to floor(log(n))",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The value of the sum, without a sum sign.",
+ "text": "sum r^j for j from 0 to floor(log(n))",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "power",
+   "r",
+   "j"
+  ],
+  "variable": "j",
+  "from": 0,
+  "to": [
+   "floor",
+   [
+    "log",
+    "n"
+   ]
+  ]
+ },
+ "symbols": {
+  "j": {
+   "domain": "integer"
+  },
+  "n": {
+   "domain": "integer"
+  },
+  "r": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "power",
+      "r",
+      "j"
+     ],
+     "variable": "j",
+     "from": 0,
+     "to": [
+      "floor",
+      [
+       "log",
+       "n"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: sum r^j for j from 0 to floor(log(n))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/234194",
+  "license": "CC BY-SA 4.0",
+  "sha256": "a92aac20d6fad7bd19b856e73af3dc669d3717580f0916a681a667b8060b35ae"
+ },
+ "converted": "by program"
+}

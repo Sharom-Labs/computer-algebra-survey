@@ -1,0 +1,116 @@
+{
+ "id": 206,
+ "name": "maple-simplify-21e3a3",
+ "title": "Simplify exp(-x/(k*alpha))/(k*alpha)",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "An equal expression in a shorter form.",
+ "text": "simplify exp(-x/(k*alpha))/(k*alpha)",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "divide",
+   [
+    "exp",
+    [
+     "divide",
+     [
+      "negate",
+      "x"
+     ],
+     [
+      "multiply",
+      "k",
+      "alpha"
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    "k",
+    "alpha"
+   ]
+  ]
+ },
+ "symbols": {
+  "alpha": {
+   "domain": "complex"
+  },
+  "k": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "divide",
+      [
+       "exp",
+       [
+        "divide",
+        [
+         "negate",
+         "x"
+        ],
+        [
+         "multiply",
+         "k",
+         "alpha"
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       "k",
+       "alpha"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify exp(-x/(k*alpha))/(k*alpha)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "GitHub",
+  "url": "https://github.com/vmchale/hakaru/blob/78922e13876e449d6812a55a11bf84c8eb0af4d6/tests/RoundTrip/t_exponential_scale_closure.proof.mpl",
+  "license": "BSD-3-Clause",
+  "sha256": "fab60de5706f08e016974653b9353762cbcb9d354015777168f3d35648eda49e"
+ },
+ "converted": "by program"
+}

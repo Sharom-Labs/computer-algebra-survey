@@ -1,0 +1,168 @@
+{
+ "id": 1166,
+ "name": "period-six-from-complex-roots",
+ "title": "a(n+2) = a(n+1) - a(n)",
+ "since": "2027.1",
+ "topic": "recurrences",
+ "secondary_topics": [],
+ "subtopic": "constant coefficients",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "2 sin(pi n/3)/sqrt(3), with period 6.",
+ "text": "solve a(n + 2) = a(n + 1) - a(n) for a, a(0) = 0, a(1) = 1",
+ "problem": {
+  "operation": "solve_recurrence",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "a",
+     [
+      "add",
+      "n",
+      2
+     ]
+    ],
+    [
+     "subtract",
+     [
+      "call",
+      "a",
+      [
+       "add",
+       "n",
+       1
+      ]
+     ],
+     [
+      "call",
+      "a",
+      "n"
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "a"
+  ],
+  "variable": "n",
+  "initial": [
+   [
+    "a",
+    0,
+    0,
+    0
+   ],
+   [
+    "a",
+    0,
+    1,
+    1
+   ]
+  ]
+ },
+ "symbols": {
+  "n": {
+   "domain": "natural"
+  }
+ },
+ "functions": [
+  "a"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_recurrence",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "a",
+        [
+         "add",
+         "n",
+         2
+        ]
+       ],
+       [
+        "subtract",
+        [
+         "call",
+         "a",
+         [
+          "add",
+          "n",
+          1
+         ]
+        ],
+        [
+         "call",
+         "a",
+         "n"
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "a"
+     ],
+     "variable": "n",
+     "initial": [
+      [
+       "a",
+       0,
+       0,
+       0
+      ],
+      [
+       "a",
+       0,
+       1,
+       1
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve a(n + 2) = a(n + 1) - a(n) for a, a(0) = 0, a(1) = 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "recurrence",
+  "constants": 0,
+  "from": 0
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the formula into the recurrence and the start values."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

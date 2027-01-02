@@ -1,0 +1,212 @@
+{
+ "id": 3039,
+ "name": "system-in-matrix-form",
+ "title": "X' = A X with a 2 x 2 matrix",
+ "since": "2027.1",
+ "topic": "systems-of-odes",
+ "secondary_topics": [],
+ "subtopic": "linear, constant coefficients",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The general solution for the rows (6, -4) and (1, -2).",
+ "text": "solve derivative(x(t), t, 1) = 6*x(t) - 4*y(t), derivative(y(t), t, 1) = x(t) - 2*y(t) for x, y",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "x",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "subtract",
+     [
+      "multiply",
+      6,
+      [
+       "call",
+       "x",
+       "t"
+      ]
+     ],
+     [
+      "multiply",
+      4,
+      [
+       "call",
+       "y",
+       "t"
+      ]
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "y",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "subtract",
+     [
+      "call",
+      "x",
+      "t"
+     ],
+     [
+      "multiply",
+      2,
+      [
+       "call",
+       "y",
+       "t"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "variable": "t",
+  "functions": [
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "x",
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "x",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "subtract",
+        [
+         "multiply",
+         6,
+         [
+          "call",
+          "x",
+          "t"
+         ]
+        ],
+        [
+         "multiply",
+         4,
+         [
+          "call",
+          "y",
+          "t"
+         ]
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "y",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "subtract",
+        [
+         "call",
+         "x",
+         "t"
+        ],
+        [
+         "multiply",
+         2,
+         [
+          "call",
+          "y",
+          "t"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "variable": "t",
+     "functions": [
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(x(t), t, 1) = 6*x(t) - 4*y(t), derivative(y(t), t, 1) = x(t) - 2*y(t) for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 2
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/118005",
+  "license": "CC BY-SA 3.0",
+  "sha256": "85bb4b4cdd3f56e1a269194fea7bf08017b68c4888a4a4144a8f792378b034f4"
+ },
+ "converted": "by hand"
+}

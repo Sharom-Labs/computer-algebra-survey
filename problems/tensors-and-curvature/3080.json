@@ -1,0 +1,180 @@
+{
+ "id": 3080,
+ "name": "lie-bracket-of-two-fields",
+ "title": "Lie bracket of two vector fields",
+ "since": "2027.1",
+ "topic": "tensors-and-curvature",
+ "secondary_topics": [],
+ "subtopic": "vector fields",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "[f, g] = (Dg) f - (Df) g.",
+ "text": "Lie bracket of the fields [x^2, sin(x) + z^2, cos(z) + x^2] and [cos(x), x^2, 0] in the coordinates x, y, z",
+ "problem": {
+  "operation": "lie_bracket",
+  "of": [
+   "list",
+   [
+    "list",
+    [
+     "power",
+     "x",
+     2
+    ],
+    [
+     "add",
+     [
+      "sin",
+      "x"
+     ],
+     [
+      "power",
+      "z",
+      2
+     ]
+    ],
+    [
+     "add",
+     [
+      "cos",
+      "z"
+     ],
+     [
+      "power",
+      "x",
+      2
+     ]
+    ]
+   ],
+   [
+    "list",
+    [
+     "cos",
+     "x"
+    ],
+    [
+     "power",
+     "x",
+     2
+    ],
+    0
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1",
+  "Lie bracket": "[f, g]^i = f^j d_j g^i - g^j d_j f^i"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "lie_bracket",
+     "of": [
+      "list",
+      [
+       "list",
+       [
+        "power",
+        "x",
+        2
+       ],
+       [
+        "add",
+        [
+         "sin",
+         "x"
+        ],
+        [
+         "power",
+         "z",
+         2
+        ]
+       ],
+       [
+        "add",
+        [
+         "cos",
+         "z"
+        ],
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ],
+      [
+       "list",
+       [
+        "cos",
+        "x"
+       ],
+       [
+        "power",
+        "x",
+        2
+       ],
+       0
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: Lie bracket of the fields [x^2, sin(x) + z^2, cos(z) + x^2] and [cos(x), x^2, 0] in the coordinates x, y, z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "array",
+  "value": "[-x^2*sin(x) - 2*x*cos(x), 2*x^3 - cos(x)^2, -2*x*cos(x)]"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/45255442",
+  "license": "CC BY-SA 3.0",
+  "sha256": "ca505709804568c90880e36766b6de43d97a05cb24c0eb324fcf38a5e90d4abb"
+ },
+ "converted": "by hand"
+}

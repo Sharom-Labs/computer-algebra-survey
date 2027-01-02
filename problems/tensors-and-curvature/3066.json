@@ -1,0 +1,431 @@
+{
+ "id": 3066,
+ "name": "christoffel-symbols-of-the-first-kind",
+ "title": "Christoffel symbols of the first kind for an expanding universe",
+ "since": "2027.1",
+ "topic": "tensors-and-curvature",
+ "secondary_topics": [],
+ "subtopic": "connection",
+ "difficulties": [],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Gamma_kij with a(t) = exp(H t); element [k][i][j].",
+ "text": "christoffel first of the metric [[-1, 0, 0, 0], [0, exp(2*H*t)/(1 + k/4*(x^2 + y^2 + z^2))^2, 0, 0], [0, 0, exp(2*H*t)/(1 + k/4*(x^2 + y^2 + z^2))^2, 0], [0, 0, 0, exp(2*H*t)/(1 + k/4*(x^2 + y^2 + z^2))^2]] in the coordinates t, x, y, z",
+ "problem": {
+  "operation": "curvature",
+  "quantity": "christoffel_first",
+  "metric": [
+   "list",
+   [
+    "list",
+    -1,
+    0,
+    0,
+    0
+   ],
+   [
+    "list",
+    0,
+    [
+     "divide",
+     [
+      "exp",
+      [
+       "multiply",
+       2,
+       "H",
+       "t"
+      ]
+     ],
+     [
+      "power",
+      [
+       "add",
+       1,
+       [
+        "multiply",
+        [
+         "divide",
+         "k",
+         4
+        ],
+        [
+         "add",
+         [
+          "power",
+          "x",
+          2
+         ],
+         [
+          "power",
+          "y",
+          2
+         ],
+         [
+          "power",
+          "z",
+          2
+         ]
+        ]
+       ]
+      ],
+      2
+     ]
+    ],
+    0,
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    [
+     "divide",
+     [
+      "exp",
+      [
+       "multiply",
+       2,
+       "H",
+       "t"
+      ]
+     ],
+     [
+      "power",
+      [
+       "add",
+       1,
+       [
+        "multiply",
+        [
+         "divide",
+         "k",
+         4
+        ],
+        [
+         "add",
+         [
+          "power",
+          "x",
+          2
+         ],
+         [
+          "power",
+          "y",
+          2
+         ],
+         [
+          "power",
+          "z",
+          2
+         ]
+        ]
+       ]
+      ],
+      2
+     ]
+    ],
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    0,
+    [
+     "divide",
+     [
+      "exp",
+      [
+       "multiply",
+       2,
+       "H",
+       "t"
+      ]
+     ],
+     [
+      "power",
+      [
+       "add",
+       1,
+       [
+        "multiply",
+        [
+         "divide",
+         "k",
+         4
+        ],
+        [
+         "add",
+         [
+          "power",
+          "x",
+          2
+         ],
+         [
+          "power",
+          "y",
+          2
+         ],
+         [
+          "power",
+          "z",
+          2
+         ]
+        ]
+       ]
+      ],
+      2
+     ]
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "t",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  },
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  },
+  "H": {
+   "domain": "real"
+  },
+  "k": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1",
+  "first kind": "Gamma_kij = (d_i g_kj + d_j g_ki - d_k g_ij)/2",
+  "curvature": "Gamma^k_ij is element [k][i][j]; R^a_bcd = d_c Gamma^a_bd - d_d Gamma^a_bc + Gamma^a_ce Gamma^e_bd - Gamma^a_de Gamma^e_bc is element [a][b][c][d]; R_bd = R^a_bad, so that spheres have positive curvature"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "curvature",
+     "quantity": "christoffel_first",
+     "metric": [
+      "list",
+      [
+       "list",
+       -1,
+       0,
+       0,
+       0
+      ],
+      [
+       "list",
+       0,
+       [
+        "divide",
+        [
+         "exp",
+         [
+          "multiply",
+          2,
+          "H",
+          "t"
+         ]
+        ],
+        [
+         "power",
+         [
+          "add",
+          1,
+          [
+           "multiply",
+           [
+            "divide",
+            "k",
+            4
+           ],
+           [
+            "add",
+            [
+             "power",
+             "x",
+             2
+            ],
+            [
+             "power",
+             "y",
+             2
+            ],
+            [
+             "power",
+             "z",
+             2
+            ]
+           ]
+          ]
+         ],
+         2
+        ]
+       ],
+       0,
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       [
+        "divide",
+        [
+         "exp",
+         [
+          "multiply",
+          2,
+          "H",
+          "t"
+         ]
+        ],
+        [
+         "power",
+         [
+          "add",
+          1,
+          [
+           "multiply",
+           [
+            "divide",
+            "k",
+            4
+           ],
+           [
+            "add",
+            [
+             "power",
+             "x",
+             2
+            ],
+            [
+             "power",
+             "y",
+             2
+            ],
+            [
+             "power",
+             "z",
+             2
+            ]
+           ]
+          ]
+         ],
+         2
+        ]
+       ],
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       0,
+       [
+        "divide",
+        [
+         "exp",
+         [
+          "multiply",
+          2,
+          "H",
+          "t"
+         ]
+        ],
+        [
+         "power",
+         [
+          "add",
+          1,
+          [
+           "multiply",
+           [
+            "divide",
+            "k",
+            4
+           ],
+           [
+            "add",
+            [
+             "power",
+             "x",
+             2
+            ],
+            [
+             "power",
+             "y",
+             2
+            ],
+            [
+             "power",
+             "z",
+             2
+            ]
+           ]
+          ]
+         ],
+         2
+        ]
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "t",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: christoffel first of the metric [[-1, 0, 0, 0], [0, exp(2*H*t)/(1 + k/4*(x^2 + y^2 + z^2))^2, 0, 0], [0, 0, exp(2*H*t)/(1 + k/4*(x^2 + y^2 + z^2))^2, 0], [0, 0, 0, exp(2*H*t)/(1 + k/4*(x^2 + y^2 + z^2))^2]] in the coordinates t, x, y, z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "curvature"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "notes": "The question leaves the scale factor a(t) open; exp(H t) is our choice, so that the answer has no derivatives of unknown functions.",
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/2612696",
+  "license": "CC BY-SA 3.0",
+  "sha256": "652597f9fe42e20929dfad3cee759ede952444f0a0569cab13dc272f9e5852fd"
+ },
+ "converted": "by hand"
+}

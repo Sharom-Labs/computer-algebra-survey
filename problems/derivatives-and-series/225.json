@@ -1,0 +1,222 @@
+{
+ "id": 225,
+ "name": "maxima-differentiate-323eee",
+ "title": "Derivative of an expression with cos",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate Xo*e^(-cita*omega_n*t)*cos(omega_n*(1 - cita^2)^0.5*t - fio) + X*cos(omega_f*t - fi) by t",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "add",
+   [
+    "multiply",
+    "Xo",
+    [
+     "power",
+     [
+      "const",
+      "e"
+     ],
+     [
+      "multiply",
+      [
+       "negate",
+       "cita"
+      ],
+      "omega_n",
+      "t"
+     ]
+    ],
+    [
+     "cos",
+     [
+      "subtract",
+      [
+       "multiply",
+       "omega_n",
+       [
+        "power",
+        [
+         "subtract",
+         1,
+         [
+          "power",
+          "cita",
+          2
+         ]
+        ],
+        [
+         "decimal",
+         "0.5"
+        ]
+       ],
+       "t"
+      ],
+      "fio"
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    "X",
+    [
+     "cos",
+     [
+      "subtract",
+      [
+       "multiply",
+       "omega_f",
+       "t"
+      ],
+      "fi"
+     ]
+    ]
+   ]
+  ],
+  "variable": "t"
+ },
+ "symbols": {
+  "X": {
+   "domain": "complex"
+  },
+  "Xo": {
+   "domain": "complex"
+  },
+  "cita": {
+   "domain": "complex"
+  },
+  "fi": {
+   "domain": "complex"
+  },
+  "fio": {
+   "domain": "complex"
+  },
+  "omega_f": {
+   "domain": "complex"
+  },
+  "omega_n": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "add",
+      [
+       "multiply",
+       "Xo",
+       [
+        "power",
+        [
+         "const",
+         "e"
+        ],
+        [
+         "multiply",
+         [
+          "negate",
+          "cita"
+         ],
+         "omega_n",
+         "t"
+        ]
+       ],
+       [
+        "cos",
+        [
+         "subtract",
+         [
+          "multiply",
+          "omega_n",
+          [
+           "power",
+           [
+            "subtract",
+            1,
+            [
+             "power",
+             "cita",
+             2
+            ]
+           ],
+           [
+            "decimal",
+            "0.5"
+           ]
+          ],
+          "t"
+         ],
+         "fio"
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       "X",
+       [
+        "cos",
+        [
+         "subtract",
+         [
+          "multiply",
+          "omega_f",
+          "t"
+         ],
+         "fi"
+        ]
+       ]
+      ]
+     ],
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: differentiate Xo*e^(-cita*omega_n*t)*cos(omega_n*(1 - cita^2)^0.5*t - fio) + X*cos(omega_f*t - fi) by t"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://github.com/Observatorio-de-Matematica/Maxima-References/blob/37a92d63e621a4cd189b67ac1161030055d0a250/mailing_list_2000-2016/2010.txt",
+  "license": null,
+  "sha256": "c3695b3da8cc2f9a7b7db48c4d0f2e9def33e8abcb3c46bdff104d05ec56cce0"
+ },
+ "converted": "by program"
+}

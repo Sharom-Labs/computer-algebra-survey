@@ -1,0 +1,151 @@
+{
+ "id": 1078,
+ "name": "division-with-remainder",
+ "title": "Quotient and remainder",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "division",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "x^3/2 - 7x/4, and the remainder 15x/4 - 7.",
+ "text": "divide x^5 - 3*x^3 + 2*x - 7 by 2*x^2 + 1 with remainder",
+ "problem": {
+  "operation": "polynomial_division",
+  "of": [
+   "subtract",
+   [
+    "add",
+    [
+     "subtract",
+     [
+      "power",
+      "x",
+      5
+     ],
+     [
+      "multiply",
+      3,
+      [
+       "power",
+       "x",
+       3
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     2,
+     "x"
+    ]
+   ],
+   7
+  ],
+  "by": [
+   "add",
+   [
+    "multiply",
+    2,
+    [
+     "power",
+     "x",
+     2
+    ]
+   ],
+   1
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "polynomial_division",
+     "of": [
+      "subtract",
+      [
+       "add",
+       [
+        "subtract",
+        [
+         "power",
+         "x",
+         5
+        ],
+        [
+         "multiply",
+         3,
+         [
+          "power",
+          "x",
+          3
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        2,
+        "x"
+       ]
+      ],
+      7
+     ],
+     "by": [
+      "add",
+      [
+       "multiply",
+       2,
+       [
+        "power",
+        "x",
+        2
+       ]
+      ],
+      1
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: divide x^5 - 3*x^3 + 2*x - 7 by 2*x^2 + 1 with remainder"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "matrix",
+  "value": "[x^3/2 - 7*x/4, 15*x/4 - 7]"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,143 @@
+{
+ "id": 207,
+ "name": "mathematica-sum-d60152",
+ "title": "Sum of e^-(pi^2*(v_i + 1)^2/T) from 0 to 10",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The value of the sum, without a sum sign.",
+ "text": "sum e^-(pi^2*(v_i + 1)^2/T) for v_i from 0 to 10",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "power",
+   [
+    "const",
+    "e"
+   ],
+   [
+    "negate",
+    [
+     "divide",
+     [
+      "multiply",
+      [
+       "power",
+       [
+        "const",
+        "pi"
+       ],
+       2
+      ],
+      [
+       "power",
+       [
+        "add",
+        "v_i",
+        1
+       ],
+       2
+      ]
+     ],
+     "T"
+    ]
+   ]
+  ],
+  "variable": "v_i",
+  "from": 0,
+  "to": 10
+ },
+ "symbols": {
+  "T": {
+   "domain": "complex"
+  },
+  "v_i": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "power",
+      [
+       "const",
+       "e"
+      ],
+      [
+       "negate",
+       [
+        "divide",
+        [
+         "multiply",
+         [
+          "power",
+          [
+           "const",
+           "pi"
+          ],
+          2
+         ],
+         [
+          "power",
+          [
+           "add",
+           "v_i",
+           1
+          ],
+          2
+         ]
+        ],
+        "T"
+       ]
+      ]
+     ],
+     "variable": "v_i",
+     "from": 0,
+     "to": 10
+    }
+   ],
+   "text": [
+    "s1: sum e^-(pi^2*(v_i + 1)^2/T) for v_i from 0 to 10"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/224580",
+  "license": "CC BY-SA 4.0",
+  "sha256": "d6f6025129e212f14f1efeda58a86a3302c85bbb5d7adf570756d91b06de876f"
+ },
+ "converted": "by program"
+}

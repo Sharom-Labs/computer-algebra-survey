@@ -1,0 +1,100 @@
+{
+ "id": 4053,
+ "name": "plot-half-circle",
+ "title": "A half circle",
+ "since": "2027.1",
+ "topic": "plotting",
+ "secondary_topics": [],
+ "subtopic": "one curve",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "sqrt(1 - x^2) from -2 to 2: the curve reaches the axis at -1 and 1.",
+ "text": "plot sqrt(1 - x^2) for x from -2 to 2",
+ "problem": {
+  "operation": "plot",
+  "of": [
+   "sqrt",
+   [
+    "subtract",
+    1,
+    [
+     "power",
+     "x",
+     2
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": -2,
+  "to": 2
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "plot",
+     "of": [
+      "sqrt",
+      [
+       "subtract",
+       1,
+       [
+        "power",
+        "x",
+        2
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": -2,
+     "to": 2
+    }
+   ],
+   "text": [
+    "s1: plot sqrt(1 - x^2) for x from -2 to 2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "plot",
+  "window": [
+   -0.1,
+   1.1
+  ]
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker compares the drawn data with the function itself; poles and jumps were found by hand."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": null,
+  "site": "Standard example: the graph of sqrt(1 - x^2)",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

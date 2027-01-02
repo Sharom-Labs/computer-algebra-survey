@@ -1,0 +1,158 @@
+{
+ "id": 1004,
+ "name": "two-arctangents-equal",
+ "title": "Are two multiples of arctangents equal?",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "inverse functions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Yes.",
+ "text": "is it true: 2*arctan((5 - sqrt(2))/(5 + sqrt(2))) = 3*arctan(1/(2*sqrt(2)))",
+ "problem": {
+  "operation": "decide",
+  "claim": [
+   "eq",
+   [
+    "multiply",
+    2,
+    [
+     "arctan",
+     [
+      "divide",
+      [
+       "subtract",
+       5,
+       [
+        "sqrt",
+        2
+       ]
+      ],
+      [
+       "add",
+       5,
+       [
+        "sqrt",
+        2
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    3,
+    [
+     "arctan",
+     [
+      "divide",
+      1,
+      [
+       "multiply",
+       2,
+       [
+        "sqrt",
+        2
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "decide",
+     "claim": [
+      "eq",
+      [
+       "multiply",
+       2,
+       [
+        "arctan",
+        [
+         "divide",
+         [
+          "subtract",
+          5,
+          [
+           "sqrt",
+           2
+          ]
+         ],
+         [
+          "add",
+          5,
+          [
+           "sqrt",
+           2
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       3,
+       [
+        "arctan",
+        [
+         "divide",
+         1,
+         [
+          "multiply",
+          2,
+          [
+           "sqrt",
+           2
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: is it true: 2*arctan((5 - sqrt(2))/(5 + sqrt(2))) = 3*arctan(1/(2*sqrt(2)))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "truth",
+  "value": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "Both tangents are 23/(10 sqrt(2)), and both angles are between pi/4 and pi/2.",
+ "source": {
+  "written_for": "Sage",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/3902045",
+  "license": "CC BY-SA 4.0",
+  "sha256": "b420a6468906a1b6d38a3ad74becb9d60bfef4b85328cf383117d4fa0b14557b"
+ },
+ "converted": "by hand"
+}

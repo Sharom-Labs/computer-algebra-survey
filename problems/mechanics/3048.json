@@ -1,0 +1,310 @@
+{
+ "id": 3048,
+ "name": "energy-of-the-toda-chain",
+ "title": "A cubic invariant of three particles",
+ "since": "2027.1",
+ "topic": "mechanics",
+ "secondary_topics": [],
+ "subtopic": "conserved quantities",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "wanted": "The bracket of the energy of three particles with exponential forces on a ring and a cubic quantity; it is zero.",
+ "text": "Poisson bracket of (p^2 + q^2 + r^2)/2 + exp(x - y) + exp(y - z) + exp(z - x) and p*q*r - p*exp(y - z) - q*exp(z - x) - r*exp(x - y) (positions x, y, z, momenta p, q, r)",
+ "problem": {
+  "operation": "poisson_bracket",
+  "of": [
+   "list",
+   [
+    "add",
+    [
+     "divide",
+     [
+      "add",
+      [
+       "power",
+       "p",
+       2
+      ],
+      [
+       "power",
+       "q",
+       2
+      ],
+      [
+       "power",
+       "r",
+       2
+      ]
+     ],
+     2
+    ],
+    [
+     "exp",
+     [
+      "subtract",
+      "x",
+      "y"
+     ]
+    ],
+    [
+     "exp",
+     [
+      "subtract",
+      "y",
+      "z"
+     ]
+    ],
+    [
+     "exp",
+     [
+      "subtract",
+      "z",
+      "x"
+     ]
+    ]
+   ],
+   [
+    "subtract",
+    [
+     "subtract",
+     [
+      "subtract",
+      [
+       "multiply",
+       "p",
+       "q",
+       "r"
+      ],
+      [
+       "multiply",
+       "p",
+       [
+        "exp",
+        [
+         "subtract",
+         "y",
+         "z"
+        ]
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      "q",
+      [
+       "exp",
+       [
+        "subtract",
+        "z",
+        "x"
+       ]
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     "r",
+     [
+      "exp",
+      [
+       "subtract",
+       "x",
+       "y"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "positions": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ],
+  "momenta": [
+   "list",
+   "p",
+   "q",
+   "r"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  },
+  "p": {
+   "domain": "real"
+  },
+  "q": {
+   "domain": "real"
+  },
+  "r": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "poisson_bracket",
+     "of": [
+      "list",
+      [
+       "add",
+       [
+        "divide",
+        [
+         "add",
+         [
+          "power",
+          "p",
+          2
+         ],
+         [
+          "power",
+          "q",
+          2
+         ],
+         [
+          "power",
+          "r",
+          2
+         ]
+        ],
+        2
+       ],
+       [
+        "exp",
+        [
+         "subtract",
+         "x",
+         "y"
+        ]
+       ],
+       [
+        "exp",
+        [
+         "subtract",
+         "y",
+         "z"
+        ]
+       ],
+       [
+        "exp",
+        [
+         "subtract",
+         "z",
+         "x"
+        ]
+       ]
+      ],
+      [
+       "subtract",
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "multiply",
+          "p",
+          "q",
+          "r"
+         ],
+         [
+          "multiply",
+          "p",
+          [
+           "exp",
+           [
+            "subtract",
+            "y",
+            "z"
+           ]
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         "q",
+         [
+          "exp",
+          [
+           "subtract",
+           "z",
+           "x"
+          ]
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        "r",
+        [
+         "exp",
+         [
+          "subtract",
+          "x",
+          "y"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "positions": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ],
+     "momenta": [
+      "list",
+      "p",
+      "q",
+      "r"
+     ]
+    }
+   ],
+   "text": [
+    "s1: Poisson bracket of (p^2 + q^2 + r^2)/2 + exp(x - y) + exp(y - z) + exp(z - x) and p*q*r - p*exp(y - z) - q*exp(z - x) - r*exp(x - y) (positions x, y, z, momenta p, q, r)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "0"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "tests": "Whether exponentials of differences are recognized as cancelling.",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

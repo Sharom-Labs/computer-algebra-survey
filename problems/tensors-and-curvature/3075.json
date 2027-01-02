@@ -1,0 +1,181 @@
+{
+ "id": 3075,
+ "name": "geodesics-on-a-saddle",
+ "title": "Geodesics on a saddle",
+ "since": "2027.1",
+ "topic": "tensors-and-curvature",
+ "secondary_topics": [],
+ "subtopic": "geodesics",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "x'' and y'' of a geodesic on z = (x^2 - y^2)/r.",
+ "text": "accelerations of x, y (velocities vx, vy) for the Lagrangian (vx^2 + vy^2 + (2*(x*vx - y*vy)/r)^2)/2",
+ "problem": {
+  "operation": "accelerations",
+  "of": [
+   "divide",
+   [
+    "add",
+    [
+     "power",
+     "vx",
+     2
+    ],
+    [
+     "power",
+     "vy",
+     2
+    ],
+    [
+     "power",
+     [
+      "divide",
+      [
+       "multiply",
+       2,
+       [
+        "subtract",
+        [
+         "multiply",
+         "x",
+         "vx"
+        ],
+        [
+         "multiply",
+         "y",
+         "vy"
+        ]
+       ]
+      ],
+      "r"
+     ],
+     2
+    ]
+   ],
+   2
+  ],
+  "positions": [
+   "list",
+   "x",
+   "y"
+  ],
+  "velocities": [
+   "list",
+   "vx",
+   "vy"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "vx": {
+   "domain": "real"
+  },
+  "vy": {
+   "domain": "real"
+  },
+  "r": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "accelerations",
+     "of": [
+      "divide",
+      [
+       "add",
+       [
+        "power",
+        "vx",
+        2
+       ],
+       [
+        "power",
+        "vy",
+        2
+       ],
+       [
+        "power",
+        [
+         "divide",
+         [
+          "multiply",
+          2,
+          [
+           "subtract",
+           [
+            "multiply",
+            "x",
+            "vx"
+           ],
+           [
+            "multiply",
+            "y",
+            "vy"
+           ]
+          ]
+         ],
+         "r"
+        ],
+        2
+       ]
+      ],
+      2
+     ],
+     "positions": [
+      "list",
+      "x",
+      "y"
+     ],
+     "velocities": [
+      "list",
+      "vx",
+      "vy"
+     ]
+    }
+   ],
+   "text": [
+    "s1: accelerations of x, y (velocities vx, vy) for the Lagrangian (vx^2 + vy^2 + (2*(x*vx - y*vy)/r)^2)/2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "accelerations"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/2089784",
+  "license": "CC BY-SA 3.0",
+  "sha256": "d3f3c804a68929c221fe606361a865bce56ec744e924cbcdd45493013d53c570"
+ },
+ "converted": "by hand"
+}

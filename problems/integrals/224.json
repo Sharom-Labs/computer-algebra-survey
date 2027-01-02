@@ -1,0 +1,138 @@
+{
+ "id": 224,
+ "name": "reduce-integrate-ea8069",
+ "title": "Integral of x^3/(sqrt(2*x^8 + 1)*(x^4 - 1))",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "An antiderivative.",
+ "text": "integrate x^3/(sqrt(2*x^8 + 1)*(x^4 - 1)) over x",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "divide",
+   [
+    "power",
+    "x",
+    3
+   ],
+   [
+    "multiply",
+    [
+     "sqrt",
+     [
+      "add",
+      [
+       "multiply",
+       2,
+       [
+        "power",
+        "x",
+        8
+       ]
+      ],
+      1
+     ]
+    ],
+    [
+     "subtract",
+     [
+      "power",
+      "x",
+      4
+     ],
+     1
+    ]
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "divide",
+      [
+       "power",
+       "x",
+       3
+      ],
+      [
+       "multiply",
+       [
+        "sqrt",
+        [
+         "add",
+         [
+          "multiply",
+          2,
+          [
+           "power",
+           "x",
+           8
+          ]
+         ],
+         1
+        ]
+       ],
+       [
+        "subtract",
+        [
+         "power",
+         "x",
+         4
+        ],
+        1
+       ]
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate x^3/(sqrt(2*x^8 + 1)*(x^4 - 1)) over x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "antiderivative"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker differentiates the answer."
+ },
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE developers' mailing list",
+  "url": "https://sourceforge.net/p/reduce-algebra/mailman/message/58721704/",
+  "license": null,
+  "sha256": "55f9a8e12e73962031d744e8d5798385182272612fb548dbe9372bd7d757e54f"
+ },
+ "converted": "by program"
+}

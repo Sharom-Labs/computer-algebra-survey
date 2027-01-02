@@ -1,0 +1,152 @@
+{
+ "id": 1052,
+ "name": "cauchy-like-fraction-bound",
+ "title": "Sum of three fractions",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "polynomial",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "True.",
+ "text": "is it true: a/(b + c) + b/(c + a) + c/(a + b) >= 3/2",
+ "problem": {
+  "operation": "decide",
+  "claim": [
+   "ge",
+   [
+    "add",
+    [
+     "divide",
+     "a",
+     [
+      "add",
+      "b",
+      "c"
+     ]
+    ],
+    [
+     "divide",
+     "b",
+     [
+      "add",
+      "c",
+      "a"
+     ]
+    ],
+    [
+     "divide",
+     "c",
+     [
+      "add",
+      "a",
+      "b"
+     ]
+    ]
+   ],
+   [
+    "divide",
+    3,
+    2
+   ]
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "b": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "c": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "decide",
+     "claim": [
+      "ge",
+      [
+       "add",
+       [
+        "divide",
+        "a",
+        [
+         "add",
+         "b",
+         "c"
+        ]
+       ],
+       [
+        "divide",
+        "b",
+        [
+         "add",
+         "c",
+         "a"
+        ]
+       ],
+       [
+        "divide",
+        "c",
+        [
+         "add",
+         "a",
+         "b"
+        ]
+       ]
+      ],
+      [
+       "divide",
+       3,
+       2
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: is it true: a/(b + c) + b/(c + a) + c/(a + b) >= 3/2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "truth",
+  "value": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "Nesbitt's inequality",
+  "url": "https://en.wikipedia.org/wiki/Nesbitt%27s_inequality",
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

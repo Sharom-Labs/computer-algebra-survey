@@ -1,0 +1,189 @@
+{
+ "id": 3100,
+ "name": "flux-through-a-circle",
+ "title": "Flux through a circle in the plane",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "line integrals",
+ "difficulties": [],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The flux of (x^2, y) outward through the circle with radius 3.",
+ "text": "integrate (3*cos(t))^2*derivative(3*sin(t), t, 1) - 3*sin(t)*derivative(3*cos(t), t, 1) over t from 0 to 2*pi",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "subtract",
+   [
+    "multiply",
+    [
+     "power",
+     [
+      "multiply",
+      3,
+      [
+       "cos",
+       "t"
+      ]
+     ],
+     2
+    ],
+    [
+     "derivative",
+     [
+      "multiply",
+      3,
+      [
+       "sin",
+       "t"
+      ]
+     ],
+     "t",
+     1
+    ]
+   ],
+   [
+    "multiply",
+    3,
+    [
+     "sin",
+     "t"
+    ],
+    [
+     "derivative",
+     [
+      "multiply",
+      3,
+      [
+       "cos",
+       "t"
+      ]
+     ],
+     "t",
+     1
+    ]
+   ]
+  ],
+  "variable": "t",
+  "from": 0,
+  "to": [
+   "multiply",
+   2,
+   [
+    "const",
+    "pi"
+   ]
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "subtract",
+      [
+       "multiply",
+       [
+        "power",
+        [
+         "multiply",
+         3,
+         [
+          "cos",
+          "t"
+         ]
+        ],
+        2
+       ],
+       [
+        "derivative",
+        [
+         "multiply",
+         3,
+         [
+          "sin",
+          "t"
+         ]
+        ],
+        "t",
+        1
+       ]
+      ],
+      [
+       "multiply",
+       3,
+       [
+        "sin",
+        "t"
+       ],
+       [
+        "derivative",
+        [
+         "multiply",
+         3,
+         [
+          "cos",
+          "t"
+         ]
+        ],
+        "t",
+        1
+       ]
+      ]
+     ],
+     "variable": "t",
+     "from": 0,
+     "to": [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate (3*cos(t))^2*derivative(3*sin(t), t, 1) - 3*sin(t)*derivative(3*cos(t), t, 1) over t from 0 to 2*pi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "9*pi"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Integrated from the definition. Not compared with Mathematica yet."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/73997770",
+  "license": "CC BY-SA 4.0",
+  "sha256": "adc9db91e595fd481ebe0f5c73b5a45ee99dfda9cd241abddc748f54f68efcc4"
+ },
+ "converted": "by hand"
+}

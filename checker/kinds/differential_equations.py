@@ -5,7 +5,7 @@ differential: fields of the check
     general     for a partial equation: one right general solution, {"u": "F(x - t)"}; only its generality is used
     none        true if there is no solution
     also        single solutions that have to be in the answer, [{"y": "0"}]
-    special     values of parameters where the answer also has to hold, [{"a": "w"}]
+    special     values of parameters where the answer also has to hold, and to stay general, [{"a": "w"}]
 The problem gives its conditions as `initial` (see solve_ode), or as relations in `conditions`:
     u(x, 0) = sin(x),  at(derivative(u(x, t), t, 1), t, 0) = 0
 
@@ -22,9 +22,11 @@ import re
 import mpmath as mp
 from check import conditional, found, same, special_points, tree
 from evaluate import Undefined, Unknown, symbols, value
+from expressions import HEADS as KNOWN
 from expressions import show, walk
 
 NEAR = mp.mpf(10) ** -25
+HEADS = {name: entry for name, entry in {"airy_ai": (1, 1, mp.airyai), "airy_bi": (1, 1, mp.airybi)}.items() if name not in KNOWN}  # another file may have them
 
 
 def _calls(e):
@@ -101,7 +103,7 @@ class _Member:
                     rows.append([c / size for c in row])
             while rows:  # elimination with the largest pivot
                 i, j = max(((i, j) for i in range(len(rows)) for j in range(len(rows[0]))), key=lambda ij: abs(rows[ij[0]][ij[1]]))
-                if abs(rows[i][j]) < 1e-9:
+                if abs(rows[i][j]) < 1e-15:
                     break
                 pivot, rank = rows[i], rank + 1
                 rows = [[x - r[j] / pivot[j] * y for x, y in zip(r, pivot)] for k, r in enumerate(rows) if k != i]
@@ -109,7 +111,16 @@ class _Member:
 
 
 def _fails(goal, member, env):
-    """The first equation or condition that a member doesn't fulfil at a point, as text, or ''."""
+    """The first equation or condition that a member doesn't fulfil at a point, as text, or ''. With exp(120 pi) in the answer, 40 digits
+    can cancel completely, so a fault has to show up with 300 digits too."""
+    wrong = _differs(goal, member, env)
+    if wrong:
+        with mp.workdps(300):
+            wrong = _differs(goal, member, env)
+    return wrong
+
+
+def _differs(goal, member, env):
     fs = member.functions(env)
     full = {**env, **member.numbers, **fs}
     where = ", ".join(f"{v} = {mp.nstr(env[v], 5)}" for v in member.variables)
@@ -136,6 +147,15 @@ def _covered(wanted, members, names, variables, points):
         return all(same(f[n](*(p[v] for v in variables)), value(wanted[n], p), 1e-9) for n in names)
     for m in members:
         starts = [None] if not m.constants else [mp.mpf(s) for s in ("0.1", -1, 1, 3, -4)] if len(m.constants) == 1 and not m.arbitrary else []
+        if m.constants and len(m.constants) <= 2 and not m.arbitrary:
+            kept = dict(m.numbers)
+            m.numbers.update({c: mp.mpf(0) for c in m.constants})
+            try:
+                if all(close(m, q) for q in points[:4]):
+                    return True
+            except (Undefined, ZeroDivisionError, OverflowError):
+                pass
+            m.numbers.update(kept)
         for start in starts:
             try:
                 if start is not None:
@@ -202,7 +222,8 @@ def _differential(problem, check, goal, answer, points):
             for p in points[:4]:
                 try:
                     most = max(most, m.rank(p, order))
-                    break
+                    if most >= want:
+                        break
                 except Undefined:
                     continue
         if most < want:
@@ -212,14 +233,18 @@ def _differential(problem, check, goal, answer, points):
             missing = ", ".join(f"{f} = {v}" for f, v in x.items())
     states, dropped = any(conditional(row[f]) for row in rows for f in names) or any(c.get("condition") for c in answer["cases"]), ""
     for p, _ in special_points(check, points):
-        text = ", ".join(f"{k} = {mp.nstr(p[k], 5)}" for s in check["special"] for k in s)
+        text, here = ", ".join(f"{k} = {mp.nstr(p[k], 5)}" for s in check["special"] for k in s), 0
         for row in _rows(answer, p):
             try:
-                wrong = _fails(goal, _Member(row, names, variables, declared, rng), p)
+                m = _Member(row, names, variables, declared, rng)
+                wrong = _fails(goal, m, p)
+                here = max(here, m.rank(p, order)) if want and not wrong else here
             except Undefined as error:
                 wrong = "" if any(t in str(error) for t in ("condition", "branch")) else "has no value"
             if wrong:
                 dropped = dropped or f"for {text}, {names[0]} {wrong}"
+        if want and here < want and not missing:
+            dropped = dropped or f"for {text}, only {here} of {want} independent constants are left"
     parameters = set(problem["symbols"]) - set(variables)
     return found("yes", "some missing" if missing else "every result", "dropped" if dropped else "all stated" if states else "none needed" if not parameters or check.get("special") else "not known",
                  complete_why=missing, conditions_why=dropped)

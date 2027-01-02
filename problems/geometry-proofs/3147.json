@@ -1,0 +1,172 @@
+{
+ "id": 3147,
+ "name": "focal-property-of-a-parabola",
+ "title": "Distances in a parabola",
+ "since": "2027.1",
+ "topic": "geometry-proofs",
+ "secondary_topics": [],
+ "subtopic": "conics",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "Whether each point of y = x^2/(4f) is as far from the focus (0, f) as from the line y = -f. It is.",
+ "text": "is it true: sqrt(x^2 + (x^2/(4*f) - f)^2) = x^2/(4*f) + f",
+ "problem": {
+  "operation": "decide",
+  "claim": [
+   "eq",
+   [
+    "sqrt",
+    [
+     "add",
+     [
+      "power",
+      "x",
+      2
+     ],
+     [
+      "power",
+      [
+       "subtract",
+       [
+        "divide",
+        [
+         "power",
+         "x",
+         2
+        ],
+        [
+         "multiply",
+         4,
+         "f"
+        ]
+       ],
+       "f"
+      ],
+      2
+     ]
+    ]
+   ],
+   [
+    "add",
+    [
+     "divide",
+     [
+      "power",
+      "x",
+      2
+     ],
+     [
+      "multiply",
+      4,
+      "f"
+     ]
+    ],
+    "f"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "f": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "decide",
+     "claim": [
+      "eq",
+      [
+       "sqrt",
+       [
+        "add",
+        [
+         "power",
+         "x",
+         2
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          [
+           "divide",
+           [
+            "power",
+            "x",
+            2
+           ],
+           [
+            "multiply",
+            4,
+            "f"
+           ]
+          ],
+          "f"
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       "add",
+       [
+        "divide",
+        [
+         "power",
+         "x",
+         2
+        ],
+        [
+         "multiply",
+         4,
+         "f"
+        ]
+       ],
+       "f"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: is it true: sqrt(x^2 + (x^2/(4*f) - f)^2) = x^2/(4*f) + f"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "truth",
+  "value": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "x^2 + (y - f)^2 = (y + f)^2 on the curve."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

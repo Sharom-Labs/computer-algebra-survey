@@ -1,0 +1,229 @@
+{
+ "id": 4088,
+ "name": "stop-simplification",
+ "title": "Simplifying a large trigonometric sum",
+ "since": "2027.1",
+ "topic": "cancelling",
+ "secondary_topics": [],
+ "subtopic": "interrupt",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "Stop a simplification.",
+ "text": "stop a long simplify, then simplify sin(x)^2 + cos(x)^2",
+ "problem": {
+  "operation": "interrupt",
+  "long": {
+   "operation": "simplify",
+   "size_sum": [
+    "divide",
+    [
+     "multiply",
+     [
+      "cos",
+      [
+       "multiply",
+       "k",
+       "x"
+      ]
+     ],
+     [
+      "power",
+      [
+       "sin",
+       [
+        "multiply",
+        [
+         "add",
+         "k",
+         1
+        ],
+        "x"
+       ]
+      ],
+      2
+     ]
+    ],
+    [
+     "add",
+     2,
+     [
+      "cos",
+      [
+       "multiply",
+       "k",
+       "x"
+      ]
+     ]
+    ]
+   ]
+  },
+  "sizes": [
+   6,
+   12,
+   25,
+   50,
+   100
+  ],
+  "then": [
+   {
+    "operation": "simplify",
+    "of": [
+     "add",
+     [
+      "power",
+      [
+       "sin",
+       "x"
+      ],
+      2
+     ],
+     [
+      "power",
+      [
+       "cos",
+       "x"
+      ],
+      2
+     ]
+    ]
+   }
+  ],
+  "before": [],
+  "interrupts": 1
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "interrupt",
+     "long": {
+      "operation": "simplify",
+      "size_sum": [
+       "divide",
+       [
+        "multiply",
+        [
+         "cos",
+         [
+          "multiply",
+          "k",
+          "x"
+         ]
+        ],
+        [
+         "power",
+         [
+          "sin",
+          [
+           "multiply",
+           [
+            "add",
+            "k",
+            1
+           ],
+           "x"
+          ]
+         ],
+         2
+        ]
+       ],
+       [
+        "add",
+        2,
+        [
+         "cos",
+         [
+          "multiply",
+          "k",
+          "x"
+         ]
+        ]
+       ]
+      ]
+     },
+     "sizes": [
+      6,
+      12,
+      25,
+      50,
+      100
+     ],
+     "then": [
+      {
+       "operation": "simplify",
+       "of": [
+        "add",
+        [
+         "power",
+         [
+          "sin",
+          "x"
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "cos",
+          "x"
+         ],
+         2
+        ]
+       ]
+      }
+     ],
+     "before": [],
+     "interrupts": 1
+    }
+   ],
+   "text": [
+    "s1: stop a long simplify, then simplify sin(x)^2 + cos(x)^2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "interrupt",
+  "then": [
+   {
+    "method": "equals",
+    "value": "1",
+    "short_form": true
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The questions afterwards are easy, and their answers were worked out by hand; the long calculation needs no answer."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": null,
+  "site": "Standard identity: the sum of cos(k x)",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

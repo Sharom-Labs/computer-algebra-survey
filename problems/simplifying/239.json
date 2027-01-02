@@ -1,0 +1,199 @@
+{
+ "id": 239,
+ "name": "maple-simplify-9a10d9",
+ "title": "Simplify an expression without functions",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "An equal expression in a shorter form.",
+ "text": "simplify (Q + P)*a_1 + P*a_2 - ((Q + P)*b_1 + P*b_2)*(d_2*Q/d_1 + P)/d_2",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "subtract",
+   [
+    "add",
+    [
+     "multiply",
+     [
+      "add",
+      "Q",
+      "P"
+     ],
+     "a_1"
+    ],
+    [
+     "multiply",
+     "P",
+     "a_2"
+    ]
+   ],
+   [
+    "divide",
+    [
+     "multiply",
+     [
+      "add",
+      [
+       "multiply",
+       [
+        "add",
+        "Q",
+        "P"
+       ],
+       "b_1"
+      ],
+      [
+       "multiply",
+       "P",
+       "b_2"
+      ]
+     ],
+     [
+      "add",
+      [
+       "divide",
+       [
+        "multiply",
+        "d_2",
+        "Q"
+       ],
+       "d_1"
+      ],
+      "P"
+     ]
+    ],
+    "d_2"
+   ]
+  ]
+ },
+ "symbols": {
+  "P": {
+   "domain": "complex"
+  },
+  "Q": {
+   "domain": "complex"
+  },
+  "a_1": {
+   "domain": "complex"
+  },
+  "a_2": {
+   "domain": "complex"
+  },
+  "b_1": {
+   "domain": "complex"
+  },
+  "b_2": {
+   "domain": "complex"
+  },
+  "d_1": {
+   "domain": "complex"
+  },
+  "d_2": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "subtract",
+      [
+       "add",
+       [
+        "multiply",
+        [
+         "add",
+         "Q",
+         "P"
+        ],
+        "a_1"
+       ],
+       [
+        "multiply",
+        "P",
+        "a_2"
+       ]
+      ],
+      [
+       "divide",
+       [
+        "multiply",
+        [
+         "add",
+         [
+          "multiply",
+          [
+           "add",
+           "Q",
+           "P"
+          ],
+          "b_1"
+         ],
+         [
+          "multiply",
+          "P",
+          "b_2"
+         ]
+        ],
+        [
+         "add",
+         [
+          "divide",
+          [
+           "multiply",
+           "d_2",
+           "Q"
+          ],
+          "d_1"
+         ],
+         "P"
+        ]
+       ],
+       "d_2"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify (Q + P)*a_1 + P*a_2 - ((Q + P)*b_1 + P*b_2)*(d_2*Q/d_1 + P)/d_2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/21323371",
+  "license": "CC BY-SA 3.0",
+  "sha256": "34866a13e3a24dddbc4695e325e4489d691cd5edb7c2ed8c7dde4fbc3fa2c064"
+ },
+ "converted": "by program"
+}

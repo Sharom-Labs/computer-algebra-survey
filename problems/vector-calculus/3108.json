@@ -1,0 +1,387 @@
+{
+ "id": 3108,
+ "name": "work-on-sphere-and-cylinder",
+ "title": "Work along the cut of a sphere and a cylinder",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "line integrals",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The work of (y^2, z^2, x^2) along x^2 + y^2 + z^2 = a^2, x^2 + y^2 = a x, z >= 0, clockwise when seen from above.",
+ "text": "integral of the field [y^2, z^2, x^2] along [a/2*(1 + cos(t)), -a/2*sin(t), a*sin(t/2)], t from 0 to 2*pi",
+ "problem": {
+  "operation": "line_integral",
+  "of": [
+   "list",
+   [
+    "power",
+    "y",
+    2
+   ],
+   [
+    "power",
+    "z",
+    2
+   ],
+   [
+    "power",
+    "x",
+    2
+   ]
+  ],
+  "curve": [
+   "list",
+   [
+    "multiply",
+    [
+     "divide",
+     "a",
+     2
+    ],
+    [
+     "add",
+     1,
+     [
+      "cos",
+      "t"
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "divide",
+     [
+      "negate",
+      "a"
+     ],
+     2
+    ],
+    [
+     "sin",
+     "t"
+    ]
+   ],
+   [
+    "multiply",
+    "a",
+    [
+     "sin",
+     [
+      "divide",
+      "t",
+      2
+     ]
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ],
+  "variable": "t",
+  "from": 0,
+  "to": [
+   "multiply",
+   2,
+   [
+    "const",
+    "pi"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "line_integral",
+     "of": [
+      "list",
+      [
+       "power",
+       "y",
+       2
+      ],
+      [
+       "power",
+       "z",
+       2
+      ],
+      [
+       "power",
+       "x",
+       2
+      ]
+     ],
+     "curve": [
+      "list",
+      [
+       "multiply",
+       [
+        "divide",
+        "a",
+        2
+       ],
+       [
+        "add",
+        1,
+        [
+         "cos",
+         "t"
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "divide",
+        [
+         "negate",
+         "a"
+        ],
+        2
+       ],
+       [
+        "sin",
+        "t"
+       ]
+      ],
+      [
+       "multiply",
+       "a",
+       [
+        "sin",
+        [
+         "divide",
+         "t",
+         2
+        ]
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ],
+     "variable": "t",
+     "from": 0,
+     "to": [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: integral of the field [y^2, z^2, x^2] along [a/2*(1 + cos(t)), -a/2*sin(t), a*sin(t/2)], t from 0 to 2*pi"
+   ]
+  },
+  {
+   "name": "from the definition",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "add",
+      [
+       "multiply",
+       [
+        "power",
+        [
+         "multiply",
+         [
+          "divide",
+          [
+           "negate",
+           "a"
+          ],
+          2
+         ],
+         [
+          "sin",
+          "t"
+         ]
+        ],
+        2
+       ],
+       [
+        "derivative",
+        [
+         "multiply",
+         [
+          "divide",
+          "a",
+          2
+         ],
+         [
+          "add",
+          1,
+          [
+           "cos",
+           "t"
+          ]
+         ]
+        ],
+        "t",
+        1
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "power",
+        [
+         "multiply",
+         "a",
+         [
+          "sin",
+          [
+           "divide",
+           "t",
+           2
+          ]
+         ]
+        ],
+        2
+       ],
+       [
+        "derivative",
+        [
+         "multiply",
+         [
+          "divide",
+          [
+           "negate",
+           "a"
+          ],
+          2
+         ],
+         [
+          "sin",
+          "t"
+         ]
+        ],
+        "t",
+        1
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "power",
+        [
+         "multiply",
+         [
+          "divide",
+          "a",
+          2
+         ],
+         [
+          "add",
+          1,
+          [
+           "cos",
+           "t"
+          ]
+         ]
+        ],
+        2
+       ],
+       [
+        "derivative",
+        [
+         "multiply",
+         "a",
+         [
+          "sin",
+          [
+           "divide",
+           "t",
+           2
+          ]
+         ]
+        ],
+        "t",
+        1
+       ]
+      ]
+     ],
+     "variable": "t",
+     "from": 0,
+     "to": [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate (-a/2*sin(t))^2*derivative(a/2*(1 + cos(t)), t, 1) + (a*sin(t/2))^2*derivative(-a/2*sin(t), t, 1) + (a/2*(1 + cos(t)))^2*derivative(a*sin(t/2), t, 1) over t from 0 to 2*pi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "pi*a^3/4"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Integrated from the definition. Not compared with Mathematica yet."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4665321",
+  "license": "CC BY-SA 4.0",
+  "sha256": "69c492efc0f84f10e785789539593196807127e547f4f36941c4f9e522357884"
+ },
+ "converted": "by hand"
+}

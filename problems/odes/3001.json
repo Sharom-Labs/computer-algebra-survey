@@ -1,0 +1,162 @@
+{
+ "id": 3001,
+ "name": "bernoulli-equation-of-degree-three",
+ "title": "y' + y = y^3 sin(x)",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "nonlinear, first order",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "The general solution, with both signs and y = 0.",
+ "text": "solve derivative(y(x), x, 1) + y(x) = y(x)^3*sin(x) for y",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "call",
+       "y",
+       "x"
+      ],
+      "x",
+      1
+     ],
+     [
+      "call",
+      "y",
+      "x"
+     ]
+    ],
+    [
+     "multiply",
+     [
+      "power",
+      [
+       "call",
+       "y",
+       "x"
+      ],
+      3
+     ],
+     [
+      "sin",
+      "x"
+     ]
+    ]
+   ]
+  ],
+  "variable": "x",
+  "functions": [
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "y",
+          "x"
+         ],
+         "x",
+         1
+        ],
+        [
+         "call",
+         "y",
+         "x"
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "power",
+         [
+          "call",
+          "y",
+          "x"
+         ],
+         3
+        ],
+        [
+         "sin",
+         "x"
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "functions": [
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(x), x, 1) + y(x) = y(x)^3*sin(x) for y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 1,
+  "also": [
+   {
+    "y": "0"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE mailing list",
+  "url": "https://sourceforge.net/p/reduce-algebra/mailman/message/59191643/",
+  "license": null,
+  "sha256": "993cf5e312ae32c3afb6ee53536c6e54b74a35e841034a5b4d9ef10057f7d908"
+ },
+ "converted": "by hand"
+}

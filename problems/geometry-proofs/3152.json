@@ -1,0 +1,461 @@
+{
+ "id": 3152,
+ "name": "means-with-one-mirrored-triangle",
+ "title": "Centers between equilateral triangles, one mirrored",
+ "since": "2027.1",
+ "topic": "geometry-proofs",
+ "secondary_topics": [],
+ "subtopic": "equilateral triangles",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The same question when one triangle runs the other way around. Then it is false.",
+ "text": "is it true: (a1 + a2 + a3)/3 + (-1/2 + i*sqrt(3)/2)*(a1 + b1 + (a2 + b2) + (a3 + b3))/3 + (-1/2 + i*sqrt(3)/2)^2*(a1 + b1*(1/2 + i*sqrt(3)/2) + (a2 + b2*(1/2 + i*sqrt(3)/2)) + (a3 + b3*(1/2 - i*sqrt(3)/2)))/3 = 0",
+ "problem": {
+  "operation": "decide",
+  "claim": [
+   "eq",
+   [
+    "add",
+    [
+     "divide",
+     [
+      "add",
+      "a1",
+      "a2",
+      "a3"
+     ],
+     3
+    ],
+    [
+     "divide",
+     [
+      "multiply",
+      [
+       "add",
+       [
+        "divide",
+        -1,
+        2
+       ],
+       [
+        "divide",
+        [
+         "multiply",
+         [
+          "const",
+          "i"
+         ],
+         [
+          "sqrt",
+          3
+         ]
+        ],
+        2
+       ]
+      ],
+      [
+       "add",
+       "a1",
+       "b1",
+       [
+        "add",
+        "a2",
+        "b2"
+       ],
+       [
+        "add",
+        "a3",
+        "b3"
+       ]
+      ]
+     ],
+     3
+    ],
+    [
+     "divide",
+     [
+      "multiply",
+      [
+       "power",
+       [
+        "add",
+        [
+         "divide",
+         -1,
+         2
+        ],
+        [
+         "divide",
+         [
+          "multiply",
+          [
+           "const",
+           "i"
+          ],
+          [
+           "sqrt",
+           3
+          ]
+         ],
+         2
+        ]
+       ],
+       2
+      ],
+      [
+       "add",
+       "a1",
+       [
+        "multiply",
+        "b1",
+        [
+         "add",
+         [
+          "divide",
+          1,
+          2
+         ],
+         [
+          "divide",
+          [
+           "multiply",
+           [
+            "const",
+            "i"
+           ],
+           [
+            "sqrt",
+            3
+           ]
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        "add",
+        "a2",
+        [
+         "multiply",
+         "b2",
+         [
+          "add",
+          [
+           "divide",
+           1,
+           2
+          ],
+          [
+           "divide",
+           [
+            "multiply",
+            [
+             "const",
+             "i"
+            ],
+            [
+             "sqrt",
+             3
+            ]
+           ],
+           2
+          ]
+         ]
+        ]
+       ],
+       [
+        "add",
+        "a3",
+        [
+         "multiply",
+         "b3",
+         [
+          "subtract",
+          [
+           "divide",
+           1,
+           2
+          ],
+          [
+           "divide",
+           [
+            "multiply",
+            [
+             "const",
+             "i"
+            ],
+            [
+             "sqrt",
+             3
+            ]
+           ],
+           2
+          ]
+         ]
+        ]
+       ]
+      ]
+     ],
+     3
+    ]
+   ],
+   0
+  ]
+ },
+ "symbols": {
+  "a1": {
+   "domain": "complex"
+  },
+  "b1": {
+   "domain": "complex"
+  },
+  "a2": {
+   "domain": "complex"
+  },
+  "b2": {
+   "domain": "complex"
+  },
+  "a3": {
+   "domain": "complex"
+  },
+  "b3": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "decide",
+     "claim": [
+      "eq",
+      [
+       "add",
+       [
+        "divide",
+        [
+         "add",
+         "a1",
+         "a2",
+         "a3"
+        ],
+        3
+       ],
+       [
+        "divide",
+        [
+         "multiply",
+         [
+          "add",
+          [
+           "divide",
+           -1,
+           2
+          ],
+          [
+           "divide",
+           [
+            "multiply",
+            [
+             "const",
+             "i"
+            ],
+            [
+             "sqrt",
+             3
+            ]
+           ],
+           2
+          ]
+         ],
+         [
+          "add",
+          "a1",
+          "b1",
+          [
+           "add",
+           "a2",
+           "b2"
+          ],
+          [
+           "add",
+           "a3",
+           "b3"
+          ]
+         ]
+        ],
+        3
+       ],
+       [
+        "divide",
+        [
+         "multiply",
+         [
+          "power",
+          [
+           "add",
+           [
+            "divide",
+            -1,
+            2
+           ],
+           [
+            "divide",
+            [
+             "multiply",
+             [
+              "const",
+              "i"
+             ],
+             [
+              "sqrt",
+              3
+             ]
+            ],
+            2
+           ]
+          ],
+          2
+         ],
+         [
+          "add",
+          "a1",
+          [
+           "multiply",
+           "b1",
+           [
+            "add",
+            [
+             "divide",
+             1,
+             2
+            ],
+            [
+             "divide",
+             [
+              "multiply",
+              [
+               "const",
+               "i"
+              ],
+              [
+               "sqrt",
+               3
+              ]
+             ],
+             2
+            ]
+           ]
+          ],
+          [
+           "add",
+           "a2",
+           [
+            "multiply",
+            "b2",
+            [
+             "add",
+             [
+              "divide",
+              1,
+              2
+             ],
+             [
+              "divide",
+              [
+               "multiply",
+               [
+                "const",
+                "i"
+               ],
+               [
+                "sqrt",
+                3
+               ]
+              ],
+              2
+             ]
+            ]
+           ]
+          ],
+          [
+           "add",
+           "a3",
+           [
+            "multiply",
+            "b3",
+            [
+             "subtract",
+             [
+              "divide",
+              1,
+              2
+             ],
+             [
+              "divide",
+              [
+               "multiply",
+               [
+                "const",
+                "i"
+               ],
+               [
+                "sqrt",
+                3
+               ]
+              ],
+              2
+             ]
+            ]
+           ]
+          ]
+         ]
+        ],
+        3
+       ]
+      ],
+      0
+     ]
+    }
+   ],
+   "text": [
+    "s1: is it true: (a1 + a2 + a3)/3 + (-1/2 + i*sqrt(3)/2)*(a1 + b1 + (a2 + b2) + (a3 + b3))/3 + (-1/2 + i*sqrt(3)/2)^2*(a1 + b1*(1/2 + i*sqrt(3)/2) + (a2 + b2*(1/2 + i*sqrt(3)/2)) + (a3 + b3*(1/2 - i*sqrt(3)/2)))/3 = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "truth",
+  "value": false
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "It fails for random triangles."
+ },
+ "notes": "The question allows any orientation in space.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/3451146",
+  "license": "CC BY-SA 4.0",
+  "sha256": "50533d4b872640006e9653340a7ae66da51b0c836744c8eebde6ebd7291f3faa"
+ },
+ "converted": "by hand"
+}

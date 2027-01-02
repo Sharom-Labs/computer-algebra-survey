@@ -1,0 +1,139 @@
+{
+ "id": 4019,
+ "name": "function-derivative-of-arcsine",
+ "title": "A derivative as a function",
+ "since": "2027.1",
+ "topic": "fast-numeric-functions",
+ "secondary_topics": [],
+ "subtopic": "numbers and arrays",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The derivative of arcsin(a^x) by x, as a function of a and x.",
+ "text": "derivative(arcsin(a^x), x, 1) as a function of a, x",
+ "problem": {
+  "operation": "compile_function",
+  "of": [
+   "derivative",
+   [
+    "arcsin",
+    [
+     "power",
+     "a",
+     "x"
+    ]
+   ],
+   "x",
+   1
+  ],
+  "variables": [
+   "a",
+   "x"
+  ],
+  "points": [
+   [
+    "0.5",
+    "2"
+   ],
+   [
+    "0.3",
+    "1"
+   ],
+   [
+    "0.999999",
+    "0.001"
+   ],
+   [
+    "0.5",
+    "1000"
+   ]
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "real"
+  },
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "compile_function",
+     "of": [
+      "derivative",
+      [
+       "arcsin",
+       [
+        "power",
+        "a",
+        "x"
+       ]
+      ],
+      "x",
+      1
+     ],
+     "variables": [
+      "a",
+      "x"
+     ],
+     "points": [
+      [
+       "0.5",
+       "2"
+      ],
+      [
+       "0.3",
+       "1"
+      ],
+      [
+       "0.999999",
+       "0.001"
+      ],
+      [
+       "0.5",
+       "1000"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: derivative(arcsin(a^x), x, 1) as a function of a, x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "points",
+  "hard_from": 2
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker evaluates the formula at exactly these doubles with 70 digits."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/79511550",
+  "license": "CC BY-SA 4.0",
+  "sha256": "8f583829dbba9a1646cd0e49ec1318dab80e5b32244633ba6a046ec43c204e20"
+ },
+ "converted": "by hand"
+}

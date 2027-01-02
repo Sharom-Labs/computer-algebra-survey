@@ -1,0 +1,206 @@
+{
+ "id": 3051,
+ "name": "hamiltonian-in-a-magnetic-field",
+ "title": "Hamiltonian of a charge in a magnetic field",
+ "since": "2027.1",
+ "topic": "mechanics",
+ "secondary_topics": [],
+ "subtopic": "Hamiltonians",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "H for L = m(u^2 + v^2)/2 + b(x v - y u)/2.",
+ "text": "Hamiltonian in x, y, p, q for the Lagrangian m/2*(u^2 + v^2) + b/2*(x*v - y*u) (velocities u, v)",
+ "problem": {
+  "operation": "hamiltonian",
+  "of": [
+   "add",
+   [
+    "multiply",
+    [
+     "divide",
+     "m",
+     2
+    ],
+    [
+     "add",
+     [
+      "power",
+      "u",
+      2
+     ],
+     [
+      "power",
+      "v",
+      2
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "divide",
+     "b",
+     2
+    ],
+    [
+     "subtract",
+     [
+      "multiply",
+      "x",
+      "v"
+     ],
+     [
+      "multiply",
+      "y",
+      "u"
+     ]
+    ]
+   ]
+  ],
+  "positions": [
+   "list",
+   "x",
+   "y"
+  ],
+  "velocities": [
+   "list",
+   "u",
+   "v"
+  ],
+  "momenta": [
+   "list",
+   "p",
+   "q"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "u": {
+   "domain": "real"
+  },
+  "v": {
+   "domain": "real"
+  },
+  "p": {
+   "domain": "real"
+  },
+  "q": {
+   "domain": "real"
+  },
+  "m": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "b": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "hamiltonian",
+     "of": [
+      "add",
+      [
+       "multiply",
+       [
+        "divide",
+        "m",
+        2
+       ],
+       [
+        "add",
+        [
+         "power",
+         "u",
+         2
+        ],
+        [
+         "power",
+         "v",
+         2
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "divide",
+        "b",
+        2
+       ],
+       [
+        "subtract",
+        [
+         "multiply",
+         "x",
+         "v"
+        ],
+        [
+         "multiply",
+         "y",
+         "u"
+        ]
+       ]
+      ]
+     ],
+     "positions": [
+      "list",
+      "x",
+      "y"
+     ],
+     "velocities": [
+      "list",
+      "u",
+      "v"
+     ],
+     "momenta": [
+      "list",
+      "p",
+      "q"
+     ]
+    }
+   ],
+   "text": [
+    "s1: Hamiltonian in x, y, p, q for the Lagrangian m/2*(u^2 + v^2) + b/2*(x*v - y*u) (velocities u, v)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "((p + b*y/2)^2 + (q - b*x/2)^2)/(2*m)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

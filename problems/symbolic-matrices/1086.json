@@ -1,0 +1,132 @@
+{
+ "id": 1086,
+ "name": "exponential-with-equal-or-different-rates",
+ "title": "Exponential of a triangular matrix with letters",
+ "since": "2027.1",
+ "topic": "symbolic-matrices",
+ "secondary_topics": [],
+ "subtopic": "exponential",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "With b (e^(at) - e^(dt))/(a - d) in the corner, or b t e^(at) if a = d.",
+ "text": "matrix exponential matrix([a*t, b*t], [0, d*t])",
+ "problem": {
+  "operation": "matrix_exponential",
+  "of": [
+   "matrix",
+   [
+    "list",
+    [
+     "multiply",
+     "a",
+     "t"
+    ],
+    [
+     "multiply",
+     "b",
+     "t"
+    ]
+   ],
+   [
+    "list",
+    0,
+    [
+     "multiply",
+     "d",
+     "t"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "real"
+  },
+  "b": {
+   "domain": "real"
+  },
+  "d": {
+   "domain": "real"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "matrix_exponential",
+     "of": [
+      "matrix",
+      [
+       "list",
+       [
+        "multiply",
+        "a",
+        "t"
+       ],
+       [
+        "multiply",
+        "b",
+        "t"
+       ]
+      ],
+      [
+       "list",
+       0,
+       [
+        "multiply",
+        "d",
+        "t"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: matrix exponential matrix([a*t, b*t], [0, d*t])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "matrix",
+  "value": "matrix([exp(a*t), piecewise([b*(exp(a*t) - exp(d*t))/(a - d), a != d], [b*t*exp(a*t), true])], [0, exp(d*t)])",
+  "special": [
+   {
+    "a": "1",
+    "d": "1"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

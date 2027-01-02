@@ -1,0 +1,124 @@
+{
+ "id": 189,
+ "name": "maple-sum-9fe960",
+ "title": "Sum of 4/(1 + ((k - 0.5)/num_steps)^2) from 1 to num_steps",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "The value of the sum, without a sum sign.",
+ "text": "sum 4/(1 + ((k - 0.5)/num_steps)^2) for k from 1 to num_steps",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "divide",
+   4,
+   [
+    "add",
+    1,
+    [
+     "power",
+     [
+      "divide",
+      [
+       "subtract",
+       "k",
+       [
+        "decimal",
+        "0.5"
+       ]
+      ],
+      "num_steps"
+     ],
+     2
+    ]
+   ]
+  ],
+  "variable": "k",
+  "from": 1,
+  "to": "num_steps"
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer"
+  },
+  "num_steps": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "divide",
+      4,
+      [
+       "add",
+       1,
+       [
+        "power",
+        [
+         "divide",
+         [
+          "subtract",
+          "k",
+          [
+           "decimal",
+           "0.5"
+          ]
+         ],
+         "num_steps"
+        ],
+        2
+       ]
+      ]
+     ],
+     "variable": "k",
+     "from": 1,
+     "to": "num_steps"
+    }
+   ],
+   "text": [
+    "s1: sum 4/(1 + ((k - 0.5)/num_steps)^2) for k from 1 to num_steps"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "GitHub",
+  "url": "https://github.com/adrianjhpc/pi_examples/blob/ba624038a865e194b361d783a0e8647f2a9bb376/maple_pi_dir/est_pi.mpl",
+  "license": "CC0-1.0",
+  "sha256": "f23c379b7fc9cb13c57a6eaa65477a2d5072fe66b30f322100794eff4eeb342d"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,131 @@
+{
+ "id": 4055,
+ "name": "plot-narrow-spike",
+ "title": "A spike a thousandth wide",
+ "since": "2027.1",
+ "topic": "plotting",
+ "secondary_topics": [],
+ "subtopic": "one curve",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "tests": "Whether a narrow feature is found, or silently left out.",
+ "wanted": "x + exp(-((x - 0.3)/0.001)^2) from 0 to 1, with its spike at 0.3.",
+ "text": "plot x + exp(-(1000*(x - 3/10))^2) for x from 0 to 1",
+ "problem": {
+  "operation": "plot",
+  "of": [
+   "add",
+   "x",
+   [
+    "exp",
+    [
+     "negate",
+     [
+      "power",
+      [
+       "multiply",
+       1000,
+       [
+        "subtract",
+        "x",
+        [
+         "divide",
+         3,
+         10
+        ]
+       ]
+      ],
+      2
+     ]
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": 0,
+  "to": 1
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "plot",
+     "of": [
+      "add",
+      "x",
+      [
+       "exp",
+       [
+        "negate",
+        [
+         "power",
+         [
+          "multiply",
+          1000,
+          [
+           "subtract",
+           "x",
+           [
+            "divide",
+            3,
+            10
+           ]
+          ]
+         ],
+         2
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": 1
+    }
+   ],
+   "text": [
+    "s1: plot x + exp(-(1000*(x - 3/10))^2) for x from 0 to 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "plot",
+  "window": [
+   -0.1,
+   1.5
+  ]
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker compares the drawn data with the function itself; poles and jumps were found by hand."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

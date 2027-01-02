@@ -1,0 +1,279 @@
+{
+ "id": 1077,
+ "name": "knuth-polynomials-coprime",
+ "title": "Greatest common divisor of two polynomials that have none",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "division",
+ "difficulties": [
+  "no answer exists"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "1, or another constant.",
+ "text": "greatest common divisor of x^8 + x^6 - 3*x^4 - 3*x^3 + 8*x^2 + 2*x - 5, 3*x^6 + 5*x^4 - 4*x^2 - 9*x + 21",
+ "problem": {
+  "operation": "polynomial_gcd",
+  "of": [
+   "list",
+   [
+    "subtract",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "subtract",
+       [
+        "add",
+        [
+         "power",
+         "x",
+         8
+        ],
+        [
+         "power",
+         "x",
+         6
+        ]
+       ],
+       [
+        "multiply",
+        3,
+        [
+         "power",
+         "x",
+         4
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       3,
+       [
+        "power",
+        "x",
+        3
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      8,
+      [
+       "power",
+       "x",
+       2
+      ]
+     ],
+     [
+      "multiply",
+      2,
+      "x"
+     ]
+    ],
+    5
+   ],
+   [
+    "add",
+    [
+     "subtract",
+     [
+      "subtract",
+      [
+       "add",
+       [
+        "multiply",
+        3,
+        [
+         "power",
+         "x",
+         6
+        ]
+       ],
+       [
+        "multiply",
+        5,
+        [
+         "power",
+         "x",
+         4
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       4,
+       [
+        "power",
+        "x",
+        2
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      9,
+      "x"
+     ]
+    ],
+    21
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "polynomial_gcd",
+     "of": [
+      "list",
+      [
+       "subtract",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "subtract",
+          [
+           "add",
+           [
+            "power",
+            "x",
+            8
+           ],
+           [
+            "power",
+            "x",
+            6
+           ]
+          ],
+          [
+           "multiply",
+           3,
+           [
+            "power",
+            "x",
+            4
+           ]
+          ]
+         ],
+         [
+          "multiply",
+          3,
+          [
+           "power",
+           "x",
+           3
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         8,
+         [
+          "power",
+          "x",
+          2
+         ]
+        ],
+        [
+         "multiply",
+         2,
+         "x"
+        ]
+       ],
+       5
+      ],
+      [
+       "add",
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "add",
+          [
+           "multiply",
+           3,
+           [
+            "power",
+            "x",
+            6
+           ]
+          ],
+          [
+           "multiply",
+           5,
+           [
+            "power",
+            "x",
+            4
+           ]
+          ]
+         ],
+         [
+          "multiply",
+          4,
+          [
+           "power",
+           "x",
+           2
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         9,
+         "x"
+        ]
+       ],
+       21
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: greatest common divisor of x^8 + x^6 - 3*x^4 - 3*x^3 + 8*x^2 + 2*x - 5, 3*x^6 + 5*x^4 - 4*x^2 - 9*x + 21"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "proportional",
+  "value": "1"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

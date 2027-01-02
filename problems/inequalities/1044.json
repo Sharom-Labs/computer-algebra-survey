@@ -1,0 +1,122 @@
+{
+ "id": 1044,
+ "name": "parabola-always-positive",
+ "title": "When is x^2 + a x + 1 always positive?",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "for all",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "-2 < a < 2.",
+ "text": "when is this true for all real x: x^2 + a*x + 1 > 0",
+ "problem": {
+  "operation": "for_all",
+  "claim": [
+   "gt",
+   [
+    "add",
+    [
+     "power",
+     "x",
+     2
+    ],
+    [
+     "multiply",
+     "a",
+     "x"
+    ],
+    1
+   ],
+   0
+  ],
+  "variables": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "a": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "for_all",
+     "claim": [
+      "gt",
+      [
+       "add",
+       [
+        "power",
+        "x",
+        2
+       ],
+       [
+        "multiply",
+        "a",
+        "x"
+       ],
+       1
+      ],
+      0
+     ],
+     "variables": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: when is this true for all real x: x^2 + a*x + 1 > 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "condition",
+  "value": "a^2 < 4",
+  "points": [
+   {
+    "a": "2"
+   },
+   {
+    "a": "-2"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

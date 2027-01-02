@@ -1,0 +1,289 @@
+{
+ "id": 3030,
+ "name": "messenger-and-protein",
+ "title": "Amounts of messenger and protein",
+ "since": "2027.1",
+ "topic": "systems-of-odes",
+ "secondary_topics": [],
+ "subtopic": "linear, constant coefficients",
+ "difficulties": [],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "r(t) and p(t) for a constant input, with the given start values.",
+ "text": "solve derivative(r(t), t, 1) = -k*r(t) + a*b*u, derivative(p(t), t, 1) = -q*p(t) + k*r(t) for r, p, r(0) = r0, p(0) = p0",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "r",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "add",
+     [
+      "multiply",
+      [
+       "negate",
+       "k"
+      ],
+      [
+       "call",
+       "r",
+       "t"
+      ]
+     ],
+     [
+      "multiply",
+      "a",
+      "b",
+      "u"
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "p",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "add",
+     [
+      "multiply",
+      [
+       "negate",
+       "q"
+      ],
+      [
+       "call",
+       "p",
+       "t"
+      ]
+     ],
+     [
+      "multiply",
+      "k",
+      [
+       "call",
+       "r",
+       "t"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "variable": "t",
+  "initial": [
+   [
+    "r",
+    0,
+    0,
+    "r0"
+   ],
+   [
+    "p",
+    0,
+    0,
+    "p0"
+   ]
+  ],
+  "functions": [
+   "r",
+   "p"
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  },
+  "k": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "q": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "b": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "u": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "r0": {
+   "domain": "real",
+   "sign": "nonnegative"
+  },
+  "p0": {
+   "domain": "real",
+   "sign": "nonnegative"
+  }
+ },
+ "functions": [
+  "r",
+  "p"
+ ],
+ "assume": [
+  [
+   "ne",
+   "k",
+   "q"
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "r",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "negate",
+          "k"
+         ],
+         [
+          "call",
+          "r",
+          "t"
+         ]
+        ],
+        [
+         "multiply",
+         "a",
+         "b",
+         "u"
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "p",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "negate",
+          "q"
+         ],
+         [
+          "call",
+          "p",
+          "t"
+         ]
+        ],
+        [
+         "multiply",
+         "k",
+         [
+          "call",
+          "r",
+          "t"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "variable": "t",
+     "initial": [
+      [
+       "r",
+       0,
+       0,
+       "r0"
+      ],
+      [
+       "p",
+       0,
+       0,
+       "p0"
+      ]
+     ],
+     "functions": [
+      "r",
+      "p"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(r(t), t, 1) = -k*r(t) + a*b*u, derivative(p(t), t, 1) = -q*p(t) + k*r(t) for r, p, r(0) = r0, p(0) = p0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 0
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "notes": "k, q, b stand for the rates lambda_r, lambda_p, lambda_u. For k = q there is a term t exp(-kt) instead.",
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/311685",
+  "license": "CC BY-SA 3.0",
+  "sha256": "49d10f6888e84f7445d868078a8a70964a12a6cc6834754e3823e2a689c0e411"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,139 @@
+{
+ "id": 1019,
+ "name": "two-distances-add-up-to-one",
+ "title": "|x - 1| + |x - 2| = 1",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "absolute values",
+ "difficulties": [
+  "completeness",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "Every x from 1 to 2, not only the ends.",
+ "text": "solve abs(x - 1) + abs(x - 2) = 1 for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "abs",
+      [
+       "subtract",
+       "x",
+       1
+      ]
+     ],
+     [
+      "abs",
+      [
+       "subtract",
+       "x",
+       2
+      ]
+     ]
+    ],
+    1
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "abs",
+         [
+          "subtract",
+          "x",
+          1
+         ]
+        ],
+        [
+         "abs",
+         [
+          "subtract",
+          "x",
+          2
+         ]
+        ]
+       ],
+       1
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve abs(x - 1) + abs(x - 2) = 1 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "condition",
+  "value": "x >= 1 and x <= 2",
+  "points": [
+   {
+    "x": "1"
+   },
+   {
+    "x": "2"
+   },
+   {
+    "x": "3/2"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

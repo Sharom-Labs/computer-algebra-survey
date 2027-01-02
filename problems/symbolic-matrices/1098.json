@@ -1,0 +1,247 @@
+{
+ "id": 1098,
+ "name": "ones-plus-diagonal-of-letters",
+ "title": "Determinant of all ones plus a diagonal of letters",
+ "since": "2027.1",
+ "topic": "symbolic-matrices",
+ "secondary_topics": [
+  "linear-algebra"
+ ],
+ "subtopic": "determinant",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "tests": "Tests the growth of the steps between: the result has 7 terms, a careless elimination far more.",
+ "wanted": "The product of all letters, plus the six products of five of them.",
+ "text": "determinant matrix([1 + x1, 1, 1, 1, 1, 1], [1, 1 + x2, 1, 1, 1, 1], [1, 1, 1 + x3, 1, 1, 1], [1, 1, 1, 1 + x4, 1, 1], [1, 1, 1, 1, 1 + x5, 1], [1, 1, 1, 1, 1, 1 + x6])",
+ "problem": {
+  "operation": "determinant",
+  "of": [
+   "matrix",
+   [
+    "list",
+    [
+     "add",
+     1,
+     "x1"
+    ],
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    "list",
+    1,
+    [
+     "add",
+     1,
+     "x2"
+    ],
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    "list",
+    1,
+    1,
+    [
+     "add",
+     1,
+     "x3"
+    ],
+    1,
+    1,
+    1
+   ],
+   [
+    "list",
+    1,
+    1,
+    1,
+    [
+     "add",
+     1,
+     "x4"
+    ],
+    1,
+    1
+   ],
+   [
+    "list",
+    1,
+    1,
+    1,
+    1,
+    [
+     "add",
+     1,
+     "x5"
+    ],
+    1
+   ],
+   [
+    "list",
+    1,
+    1,
+    1,
+    1,
+    1,
+    [
+     "add",
+     1,
+     "x6"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "x1": {
+   "domain": "complex"
+  },
+  "x2": {
+   "domain": "complex"
+  },
+  "x3": {
+   "domain": "complex"
+  },
+  "x4": {
+   "domain": "complex"
+  },
+  "x5": {
+   "domain": "complex"
+  },
+  "x6": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "determinant",
+     "of": [
+      "matrix",
+      [
+       "list",
+       [
+        "add",
+        1,
+        "x1"
+       ],
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       "list",
+       1,
+       [
+        "add",
+        1,
+        "x2"
+       ],
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       "list",
+       1,
+       1,
+       [
+        "add",
+        1,
+        "x3"
+       ],
+       1,
+       1,
+       1
+      ],
+      [
+       "list",
+       1,
+       1,
+       1,
+       [
+        "add",
+        1,
+        "x4"
+       ],
+       1,
+       1
+      ],
+      [
+       "list",
+       1,
+       1,
+       1,
+       1,
+       [
+        "add",
+        1,
+        "x5"
+       ],
+       1
+      ],
+      [
+       "list",
+       1,
+       1,
+       1,
+       1,
+       1,
+       [
+        "add",
+        1,
+        "x6"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: determinant matrix([1 + x1, 1, 1, 1, 1, 1], [1, 1 + x2, 1, 1, 1, 1], [1, 1, 1 + x3, 1, 1, 1], [1, 1, 1, 1 + x4, 1, 1], [1, 1, 1, 1, 1 + x5, 1], [1, 1, 1, 1, 1, 1 + x6])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "x1*x2*x3*x4*x5*x6*(1 + 1/x1 + 1/x2 + 1/x3 + 1/x4 + 1/x5 + 1/x6)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

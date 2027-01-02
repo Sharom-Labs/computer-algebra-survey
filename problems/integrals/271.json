@@ -1,0 +1,130 @@
+{
+ "id": 271,
+ "name": "reduce-integrate-cbc9b8",
+ "title": "Integral of x^4*exp(1/x)/(x^3 + 2*x)",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "An antiderivative.",
+ "text": "integrate x^4*exp(1/x)/(x^3 + 2*x) over x",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "divide",
+   [
+    "multiply",
+    [
+     "power",
+     "x",
+     4
+    ],
+    [
+     "exp",
+     [
+      "divide",
+      1,
+      "x"
+     ]
+    ]
+   ],
+   [
+    "add",
+    [
+     "power",
+     "x",
+     3
+    ],
+    [
+     "multiply",
+     2,
+     "x"
+    ]
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       [
+        "power",
+        "x",
+        4
+       ],
+       [
+        "exp",
+        [
+         "divide",
+         1,
+         "x"
+        ]
+       ]
+      ],
+      [
+       "add",
+       [
+        "power",
+        "x",
+        3
+       ],
+       [
+        "multiply",
+        2,
+        "x"
+       ]
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate x^4*exp(1/x)/(x^3 + 2*x) over x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "antiderivative"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker differentiates the answer."
+ },
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE developers' mailing list",
+  "url": "https://sourceforge.net/p/reduce-algebra/mailman/message/58718360/",
+  "license": null,
+  "sha256": "c3e2cf24b22c7270ef1d284dc1d80131d8f0bd8c6f07e5a73d5c75e06a195a60"
+ },
+ "converted": "by program"
+}

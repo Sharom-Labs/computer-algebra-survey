@@ -1,0 +1,190 @@
+{
+ "id": 300,
+ "name": "maple-differentiate-722ac9",
+ "title": "Derivative of integral((1/2*q*x*(l - x) + (-T + T*x/l))^2/(2*EI), x, 0, l)",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [
+  "integrals"
+ ],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate integral((1/2*q*x*(l - x) + (-T + T*x/l))^2/(2*EI), x, 0, l) by T",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "integral",
+   [
+    "divide",
+    [
+     "power",
+     [
+      "add",
+      [
+       "multiply",
+       [
+        "divide",
+        1,
+        2
+       ],
+       "q",
+       "x",
+       [
+        "subtract",
+        "l",
+        "x"
+       ]
+      ],
+      [
+       "add",
+       [
+        "negate",
+        "T"
+       ],
+       [
+        "divide",
+        [
+         "multiply",
+         "T",
+         "x"
+        ],
+        "l"
+       ]
+      ]
+     ],
+     2
+    ],
+    [
+     "multiply",
+     2,
+     "EI"
+    ]
+   ],
+   "x",
+   0,
+   "l"
+  ],
+  "variable": "T"
+ },
+ "symbols": {
+  "EI": {
+   "domain": "complex"
+  },
+  "T": {
+   "domain": "complex"
+  },
+  "l": {
+   "domain": "complex"
+  },
+  "q": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "divide",
+      [
+       "power",
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "divide",
+          1,
+          2
+         ],
+         "q",
+         "x",
+         [
+          "subtract",
+          "l",
+          "x"
+         ]
+        ],
+        [
+         "add",
+         [
+          "negate",
+          "T"
+         ],
+         [
+          "divide",
+          [
+           "multiply",
+           "T",
+           "x"
+          ],
+          "l"
+         ]
+        ]
+       ],
+       2
+      ],
+      [
+       "multiply",
+       2,
+       "EI"
+      ]
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": "l"
+    },
+    {
+     "name": "s2",
+     "operation": "differentiate",
+     "of": [
+      "ref",
+      "s1"
+     ],
+     "variable": "T"
+    }
+   ],
+   "text": [
+    "s1: integrate (1/2*q*x*(l - x) + (-T + T*x/l))^2/(2*EI) over x from 0 to l",
+    "s2: differentiate @s1 by T"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4048414",
+  "license": "CC BY-SA 4.0",
+  "sha256": "a75f14b59e7f95c6e7dd9aa2eabd8c4e2b0989d41883d25ce802c0cd000e27db"
+ },
+ "converted": "by program"
+}

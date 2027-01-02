@@ -1,0 +1,96 @@
+{
+ "id": 190,
+ "name": "reduce-series-8cdd8c",
+ "title": "Series of ws - sin(sqrt(x))",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The terms of the series up to the given order.",
+ "text": "series of ws - sin(sqrt(x)) in x at 0, below order 11",
+ "problem": {
+  "operation": "series",
+  "of": [
+   "subtract",
+   "ws",
+   [
+    "sin",
+    [
+     "sqrt",
+     "x"
+    ]
+   ]
+  ],
+  "variable": "x",
+  "at": 0,
+  "order": 11
+ },
+ "symbols": {
+  "ws": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "series",
+     "of": [
+      "subtract",
+      "ws",
+      [
+       "sin",
+       [
+        "sqrt",
+        "x"
+       ]
+      ]
+     ],
+     "variable": "x",
+     "at": 0,
+     "order": 11
+    }
+   ],
+   "text": [
+    "s1: series of ws - sin(sqrt(x)) in x at 0, below order 11"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "ws - sum((-1)^k*x^(k + 1/2)/factorial(2*k + 1), k, 0, 10)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The series of the sine, with sqrt(x) put in."
+ },
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE test files",
+  "url": "https://github.com/reduce-algebra/reduce-algebra/blob/c15fb7cacb44248067de01d6239beac32b4a06ab/packages/rataprx/rataprx.tst",
+  "license": "BSD-2-Clause",
+  "sha256": "e0da18036b21ec312e853e8da5dff36fce96314121b8e6937ee98a1bcb36d2c2"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,92 @@
+{
+ "id": 1049,
+ "name": "logarithm-below-tangent",
+ "title": "log(x) is never above x - 1",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "sign",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "True.",
+ "text": "is it true: log(x) <= x - 1",
+ "problem": {
+  "operation": "decide",
+  "claim": [
+   "le",
+   [
+    "log",
+    "x"
+   ],
+   [
+    "subtract",
+    "x",
+    1
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "decide",
+     "claim": [
+      "le",
+      [
+       "log",
+       "x"
+      ],
+      [
+       "subtract",
+       "x",
+       1
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: is it true: log(x) <= x - 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "truth",
+  "value": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

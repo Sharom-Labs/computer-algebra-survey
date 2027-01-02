@@ -1,0 +1,253 @@
+{
+ "id": 1028,
+ "name": "two-unknowns-to-eliminate",
+ "title": "Four equations, two of whose unknowns are only in the way",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "elimination",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "c3 and c4 by c1 and c2. There is no solution if c1 = c2.",
+ "text": "solve c1*a1 + c2*a2 = 5, c1*a1 + c3*a2 = 2, c1*a1 + c4*a2 = -4, c2*a1 + c3*a2 = -3 for c3, c4, a1, a2",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      "c1",
+      "a1"
+     ],
+     [
+      "multiply",
+      "c2",
+      "a2"
+     ]
+    ],
+    5
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      "c1",
+      "a1"
+     ],
+     [
+      "multiply",
+      "c3",
+      "a2"
+     ]
+    ],
+    2
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      "c1",
+      "a1"
+     ],
+     [
+      "multiply",
+      "c4",
+      "a2"
+     ]
+    ],
+    -4
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      "c2",
+      "a1"
+     ],
+     [
+      "multiply",
+      "c3",
+      "a2"
+     ]
+    ],
+    -3
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "c3",
+   "c4",
+   "a1",
+   "a2"
+  ]
+ },
+ "symbols": {
+  "c1": {
+   "domain": "real"
+  },
+  "c2": {
+   "domain": "real"
+  },
+  "c3": {
+   "domain": "real"
+  },
+  "c4": {
+   "domain": "real"
+  },
+  "a1": {
+   "domain": "real"
+  },
+  "a2": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         "c1",
+         "a1"
+        ],
+        [
+         "multiply",
+         "c2",
+         "a2"
+        ]
+       ],
+       5
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         "c1",
+         "a1"
+        ],
+        [
+         "multiply",
+         "c3",
+         "a2"
+        ]
+       ],
+       2
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         "c1",
+         "a1"
+        ],
+        [
+         "multiply",
+         "c4",
+         "a2"
+        ]
+       ],
+       -4
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         "c2",
+         "a1"
+        ],
+        [
+         "multiply",
+         "c3",
+         "a2"
+        ]
+       ],
+       -3
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "c3",
+      "c4",
+      "a1",
+      "a2"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve c1*a1 + c2*a2 = 5, c1*a1 + c3*a2 = 2, c1*a1 + c4*a2 = -4, c2*a1 + c3*a2 = -3 for c3, c4, a1, a2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "known": [
+   {
+    "a1": "5/(c1 - c2)",
+    "a2": "-5/(c1 - c2)",
+    "c3": "(3*c1 + 2*c2)/5",
+    "c4": "(9*c1 - 4*c2)/5"
+   }
+  ],
+  "special": [
+   {
+    "c1": "1",
+    "c2": "1",
+    "known": []
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/83902",
+  "license": "CC BY-SA 3.0",
+  "sha256": "9a53c9e12a0270f5b5c122dc3dc9d02eed30ff1623c2f0672bbad8e74295946e"
+ },
+ "converted": "by hand"
+}

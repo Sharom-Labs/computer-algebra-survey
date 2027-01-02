@@ -1,0 +1,115 @@
+{
+ "id": 4075,
+ "name": "prove-square-roots-of-two",
+ "title": "The two square roots of 2",
+ "since": "2027.1",
+ "topic": "formal-proofs",
+ "secondary_topics": [],
+ "subtopic": "solutions",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "x^2 - 2 = 0 exactly for x = sqrt(2) and x = -sqrt(2).",
+ "text": "solve x^2 - 2 = 0 for x, with a proof",
+ "problem": {
+  "operation": "prove",
+  "statement": {
+   "equations": [
+    [
+     "eq",
+     [
+      "subtract",
+      [
+       "power",
+       "x",
+       2
+      ],
+      2
+     ],
+     0
+    ]
+   ],
+   "unknowns": [
+    "x"
+   ]
+  }
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "prove",
+     "statement": {
+      "equations": [
+       [
+        "eq",
+        [
+         "subtract",
+         [
+          "power",
+          "x",
+          2
+         ],
+         2
+        ],
+        0
+       ]
+      ],
+      "unknowns": [
+       "x"
+      ]
+     }
+    }
+   ],
+   "text": [
+    "s1: solve x^2 - 2 = 0 for x, with a proof"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "proof",
+  "tests": [
+   {
+    "x": "sqrt(2)"
+   },
+   {
+    "x": "-sqrt(2)"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Both values squared give 2, and a quadratic has at most two roots."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": "Sage",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/5003972",
+  "license": "CC BY-SA 4.0",
+  "sha256": "bf75aa435187cdb77723547155f74458340992ee195b6954361630679e08d798"
+ },
+ "converted": "by hand"
+}

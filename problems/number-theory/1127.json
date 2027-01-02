@@ -1,0 +1,85 @@
+{
+ "id": 1127,
+ "name": "mersenne-prime-127",
+ "title": "Is 2^127 - 1 a prime?",
+ "since": "2027.1",
+ "topic": "number-theory",
+ "secondary_topics": [],
+ "subtopic": "primes",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "Yes.",
+ "text": "is it true: is_prime(2^127 - 1)",
+ "problem": {
+  "operation": "decide",
+  "claim": [
+   "is_prime",
+   [
+    "subtract",
+    [
+     "power",
+     2,
+     127
+    ],
+    1
+   ]
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "decide",
+     "claim": [
+      "is_prime",
+      [
+       "subtract",
+       [
+        "power",
+        2,
+        127
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: is it true: is_prime(2^127 - 1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "truth",
+  "value": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "Wikipedia: Mersenne prime",
+  "url": "https://en.wikipedia.org/wiki/Mersenne_prime",
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

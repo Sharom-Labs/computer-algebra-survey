@@ -1,0 +1,471 @@
+{
+ "id": 306,
+ "name": "sympy-solve-5a3d5b",
+ "title": "Solve 5 equations for 5 unknowns, without functions",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for Ta2, Tb2, pk, Va2, Vb2.",
+ "text": "solve (3.0*8.314*200.0/30.0)^5*30.0^7 - pk^5*Va2^7 = 0, (5.0*8.314*300.0/40.0)^5*40.0^7 - pk^5*Vb2^7 = 0, pk*Va2 - 3.0*8.314*Ta2 = 0, pk*Vb2 - 5.0*8.314*Tb2 = 0, Va2 + Vb2 - (30.0 + 40.0) = 0 for Ta2, Tb2, pk, Va2, Vb2",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      [
+       "power",
+       [
+        "divide",
+        [
+         "multiply",
+         [
+          "decimal",
+          "3.0"
+         ],
+         [
+          "decimal",
+          "8.314"
+         ],
+         [
+          "decimal",
+          "200.0"
+         ]
+        ],
+        [
+         "decimal",
+         "30.0"
+        ]
+       ],
+       5
+      ],
+      [
+       "power",
+       [
+        "decimal",
+        "30.0"
+       ],
+       7
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "power",
+       "pk",
+       5
+      ],
+      [
+       "power",
+       "Va2",
+       7
+      ]
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      [
+       "power",
+       [
+        "divide",
+        [
+         "multiply",
+         [
+          "decimal",
+          "5.0"
+         ],
+         [
+          "decimal",
+          "8.314"
+         ],
+         [
+          "decimal",
+          "300.0"
+         ]
+        ],
+        [
+         "decimal",
+         "40.0"
+        ]
+       ],
+       5
+      ],
+      [
+       "power",
+       [
+        "decimal",
+        "40.0"
+       ],
+       7
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "power",
+       "pk",
+       5
+      ],
+      [
+       "power",
+       "Vb2",
+       7
+      ]
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      "pk",
+      "Va2"
+     ],
+     [
+      "multiply",
+      [
+       "decimal",
+       "3.0"
+      ],
+      [
+       "decimal",
+       "8.314"
+      ],
+      "Ta2"
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      "pk",
+      "Vb2"
+     ],
+     [
+      "multiply",
+      [
+       "decimal",
+       "5.0"
+      ],
+      [
+       "decimal",
+       "8.314"
+      ],
+      "Tb2"
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      "Va2",
+      "Vb2"
+     ],
+     [
+      "add",
+      [
+       "decimal",
+       "30.0"
+      ],
+      [
+       "decimal",
+       "40.0"
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "Ta2",
+   "Tb2",
+   "pk",
+   "Va2",
+   "Vb2"
+  ]
+ },
+ "symbols": {
+  "Ta2": {
+   "domain": "complex"
+  },
+  "Tb2": {
+   "domain": "complex"
+  },
+  "Va2": {
+   "domain": "complex"
+  },
+  "Vb2": {
+   "domain": "complex"
+  },
+  "pk": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         [
+          "power",
+          [
+           "divide",
+           [
+            "multiply",
+            [
+             "decimal",
+             "3.0"
+            ],
+            [
+             "decimal",
+             "8.314"
+            ],
+            [
+             "decimal",
+             "200.0"
+            ]
+           ],
+           [
+            "decimal",
+            "30.0"
+           ]
+          ],
+          5
+         ],
+         [
+          "power",
+          [
+           "decimal",
+           "30.0"
+          ],
+          7
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "power",
+          "pk",
+          5
+         ],
+         [
+          "power",
+          "Va2",
+          7
+         ]
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         [
+          "power",
+          [
+           "divide",
+           [
+            "multiply",
+            [
+             "decimal",
+             "5.0"
+            ],
+            [
+             "decimal",
+             "8.314"
+            ],
+            [
+             "decimal",
+             "300.0"
+            ]
+           ],
+           [
+            "decimal",
+            "40.0"
+           ]
+          ],
+          5
+         ],
+         [
+          "power",
+          [
+           "decimal",
+           "40.0"
+          ],
+          7
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "power",
+          "pk",
+          5
+         ],
+         [
+          "power",
+          "Vb2",
+          7
+         ]
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         "pk",
+         "Va2"
+        ],
+        [
+         "multiply",
+         [
+          "decimal",
+          "3.0"
+         ],
+         [
+          "decimal",
+          "8.314"
+         ],
+         "Ta2"
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         "pk",
+         "Vb2"
+        ],
+        [
+         "multiply",
+         [
+          "decimal",
+          "5.0"
+         ],
+         [
+          "decimal",
+          "8.314"
+         ],
+         "Tb2"
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         "Va2",
+         "Vb2"
+        ],
+        [
+         "add",
+         [
+          "decimal",
+          "30.0"
+         ],
+         [
+          "decimal",
+          "40.0"
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "Ta2",
+      "Tb2",
+      "pk",
+      "Va2",
+      "Vb2"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve (3.0*8.314*200.0/30.0)^5*30.0^7 - pk^5*Va2^7 = 0, (5.0*8.314*300.0/40.0)^5*40.0^7 - pk^5*Vb2^7 = 0, pk*Va2 - 3.0*8.314*Ta2 = 0, pk*Vb2 - 5.0*8.314*Tb2 = 0, Va2 + Vb2 - (30.0 + 40.0) = 0 for Ta2, Tb2, pk, Va2, Vb2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/55353812",
+  "license": "CC BY-SA 4.0",
+  "sha256": "5067b7c6eb0c100ca11148e5e86de945683c27c7a7577457239550a884f74336"
+ },
+ "converted": "by program"
+}

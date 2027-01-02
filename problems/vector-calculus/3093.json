@@ -1,0 +1,360 @@
+{
+ "id": 3093,
+ "name": "dipole-field-has-no-divergence",
+ "title": "Divergence of the field of a short antenna",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "operators in curved coordinates",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The divergence, which is zero.",
+ "text": "divergence of [2*q*n*(1/r - i/(B*r^2))*exp(-i*B*r)/r*cos(theta), i*q*B*n*(1 + 1/(i*B*r) - 1/(B*r)^2)*exp(-i*B*r)/r*sin(theta), 0] in spherical coordinates",
+ "problem": {
+  "operation": "divergence",
+  "of": [
+   "list",
+   [
+    "multiply",
+    [
+     "divide",
+     [
+      "multiply",
+      2,
+      "q",
+      "n",
+      [
+       "subtract",
+       [
+        "divide",
+        1,
+        "r"
+       ],
+       [
+        "divide",
+        [
+         "const",
+         "i"
+        ],
+        [
+         "multiply",
+         "B",
+         [
+          "power",
+          "r",
+          2
+         ]
+        ]
+       ]
+      ],
+      [
+       "exp",
+       [
+        "multiply",
+        [
+         "negate",
+         [
+          "const",
+          "i"
+         ]
+        ],
+        "B",
+        "r"
+       ]
+      ]
+     ],
+     "r"
+    ],
+    [
+     "cos",
+     "theta"
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "divide",
+     [
+      "multiply",
+      [
+       "const",
+       "i"
+      ],
+      "q",
+      "B",
+      "n",
+      [
+       "subtract",
+       [
+        "add",
+        1,
+        [
+         "divide",
+         1,
+         [
+          "multiply",
+          [
+           "const",
+           "i"
+          ],
+          "B",
+          "r"
+         ]
+        ]
+       ],
+       [
+        "divide",
+        1,
+        [
+         "power",
+         [
+          "multiply",
+          "B",
+          "r"
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       "exp",
+       [
+        "multiply",
+        [
+         "negate",
+         [
+          "const",
+          "i"
+         ]
+        ],
+        "B",
+        "r"
+       ]
+      ]
+     ],
+     "r"
+    ],
+    [
+     "sin",
+     "theta"
+    ]
+   ],
+   0
+  ],
+  "coordinates": [
+   "list",
+   "r",
+   "theta",
+   "phi"
+  ],
+  "system": "spherical"
+ },
+ "symbols": {
+  "r": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "theta": {
+   "domain": "real"
+  },
+  "phi": {
+   "domain": "real"
+  },
+  "B": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "n": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "q": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1",
+  "components": "along the unit vectors of the coordinates",
+  "angles": "the second coordinate is measured from the z-axis"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "divergence",
+     "of": [
+      "list",
+      [
+       "multiply",
+       [
+        "divide",
+        [
+         "multiply",
+         2,
+         "q",
+         "n",
+         [
+          "subtract",
+          [
+           "divide",
+           1,
+           "r"
+          ],
+          [
+           "divide",
+           [
+            "const",
+            "i"
+           ],
+           [
+            "multiply",
+            "B",
+            [
+             "power",
+             "r",
+             2
+            ]
+           ]
+          ]
+         ],
+         [
+          "exp",
+          [
+           "multiply",
+           [
+            "negate",
+            [
+             "const",
+             "i"
+            ]
+           ],
+           "B",
+           "r"
+          ]
+         ]
+        ],
+        "r"
+       ],
+       [
+        "cos",
+        "theta"
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "divide",
+        [
+         "multiply",
+         [
+          "const",
+          "i"
+         ],
+         "q",
+         "B",
+         "n",
+         [
+          "subtract",
+          [
+           "add",
+           1,
+           [
+            "divide",
+            1,
+            [
+             "multiply",
+             [
+              "const",
+              "i"
+             ],
+             "B",
+             "r"
+            ]
+           ]
+          ],
+          [
+           "divide",
+           1,
+           [
+            "power",
+            [
+             "multiply",
+             "B",
+             "r"
+            ],
+            2
+           ]
+          ]
+         ],
+         [
+          "exp",
+          [
+           "multiply",
+           [
+            "negate",
+            [
+             "const",
+             "i"
+            ]
+           ],
+           "B",
+           "r"
+          ]
+         ]
+        ],
+        "r"
+       ],
+       [
+        "sin",
+        "theta"
+       ]
+      ],
+      0
+     ],
+     "coordinates": [
+      "list",
+      "r",
+      "theta",
+      "phi"
+     ],
+     "system": "spherical"
+    }
+   ],
+   "text": [
+    "s1: divergence of [2*q*n*(1/r - i/(B*r^2))*exp(-i*B*r)/r*cos(theta), i*q*B*n*(1 + 1/(i*B*r) - 1/(B*r)^2)*exp(-i*B*r)/r*sin(theta), 0] in spherical coordinates"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "vector_operation"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "notes": "q stands for I dz/(4 pi) and n for the wave impedance. The question has the letters omega mu in the second component; the divergence is zero because omega mu = B n.",
+ "source": {
+  "written_for": null,
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1134860",
+  "license": "CC BY-SA 3.0",
+  "sha256": "fe8d5971e769b4453dd3f339d1985f5a2f81b0373d4bedacd822f66761644754"
+ },
+ "converted": "by hand"
+}

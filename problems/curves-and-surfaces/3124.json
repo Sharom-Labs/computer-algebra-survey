@@ -1,0 +1,233 @@
+{
+ "id": 3124,
+ "name": "length-where-the-root-loses-a-sign",
+ "title": "Length of a curve over four turns",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "length",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The length of (t - sin t, 1 - cos t, 4 cos(t/2)) for 0 <= t <= 8 pi.",
+ "text": "length of [t - sin(t), 1 - cos(t), 4*cos(t/2)], t from 0 to 8*pi",
+ "problem": {
+  "operation": "arc_length",
+  "curve": [
+   "list",
+   [
+    "subtract",
+    "t",
+    [
+     "sin",
+     "t"
+    ]
+   ],
+   [
+    "subtract",
+    1,
+    [
+     "cos",
+     "t"
+    ]
+   ],
+   [
+    "multiply",
+    4,
+    [
+     "cos",
+     [
+      "divide",
+      "t",
+      2
+     ]
+    ]
+   ]
+  ],
+  "variable": "t",
+  "from": 0,
+  "to": [
+   "multiply",
+   8,
+   [
+    "const",
+    "pi"
+   ]
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "arc_length",
+     "curve": [
+      "list",
+      [
+       "subtract",
+       "t",
+       [
+        "sin",
+        "t"
+       ]
+      ],
+      [
+       "subtract",
+       1,
+       [
+        "cos",
+        "t"
+       ]
+      ],
+      [
+       "multiply",
+       4,
+       [
+        "cos",
+        [
+         "divide",
+         "t",
+         2
+        ]
+       ]
+      ]
+     ],
+     "variable": "t",
+     "from": 0,
+     "to": [
+      "multiply",
+      8,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: length of [t - sin(t), 1 - cos(t), 4*cos(t/2)], t from 0 to 8*pi"
+   ]
+  },
+  {
+   "name": "from the definition",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "sqrt",
+      [
+       "add",
+       [
+        "power",
+        [
+         "derivative",
+         [
+          "subtract",
+          "t",
+          [
+           "sin",
+           "t"
+          ]
+         ],
+         "t",
+         1
+        ],
+        2
+       ],
+       [
+        "power",
+        [
+         "derivative",
+         [
+          "subtract",
+          1,
+          [
+           "cos",
+           "t"
+          ]
+         ],
+         "t",
+         1
+        ],
+        2
+       ],
+       [
+        "power",
+        [
+         "derivative",
+         [
+          "multiply",
+          4,
+          [
+           "cos",
+           [
+            "divide",
+            "t",
+            2
+           ]
+          ]
+         ],
+         "t",
+         1
+        ],
+        2
+       ]
+      ]
+     ],
+     "variable": "t",
+     "from": 0,
+     "to": [
+      "multiply",
+      8,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate sqrt(derivative(t - sin(t), t, 1)^2 + derivative(1 - cos(t), t, 1)^2 + derivative(4*cos(t/2), t, 1)^2) over t from 0 to 8*pi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "32*sqrt(2)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "notes": "The speed is 2 sqrt(2) |sin(t/2)|; without the absolute value the integral is 0.",
+ "source": {
+  "written_for": "Sage",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/147525",
+  "license": "CC BY-SA 3.0",
+  "sha256": "c4cc7dddd6acf595ae9f413206defcb92f2d1aab2f68915536996c0902a11a95"
+ },
+ "converted": "by hand"
+}
