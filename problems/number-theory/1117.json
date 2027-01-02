@@ -1,7 +1,7 @@
 {
  "id": 1117,
  "name": "riddle-with-three-prices",
- "title": "411 x + 295 y + 161 z = 3200 in positive whole numbers",
+ "title": "411 x + 295 y + 161 z = 3200 in positive integers",
  "since": "2027.1",
  "topic": "number-theory",
  "secondary_topics": [],

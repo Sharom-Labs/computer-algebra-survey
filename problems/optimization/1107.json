@@ -1,7 +1,7 @@
 {
  "id": 1107,
  "name": "largest-y-that-is-not-reached",
- "title": "Largest y on a line, with strict bounds",
+ "title": "Supremum of y on a line with strict bounds",
  "since": "2027.1",
  "topic": "optimization",
  "secondary_topics": [],

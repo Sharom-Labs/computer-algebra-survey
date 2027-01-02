@@ -1,7 +1,7 @@
 {
  "id": 1066,
  "name": "least-squares-line",
- "title": "Line through three points by least squares",
+ "title": "Least-squares line through three points",
  "since": "2027.1",
  "topic": "linear-algebra",
  "secondary_topics": [],

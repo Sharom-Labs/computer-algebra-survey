@@ -1,7 +1,7 @@
 {
  "id": 3093,
  "name": "dipole-field-has-no-divergence",
- "title": "Divergence of the field of a short antenna",
+ "title": "Divergence of the field of a Hertzian dipole",
  "since": "2027.1",
  "topic": "vector-calculus",
  "secondary_topics": [],
@@ -348,7 +348,7 @@
   "kind": "direct",
   "how": "The checker tests an answer with the problem itself."
  },
- "notes": "q stands for I dz/(4 pi) and n for the wave impedance. The question has the letters omega mu in the second component; the divergence is zero because omega mu = B n.",
+ "notes": "q stands for I dz/(4 pi) and n for the wave impedance. The question has omega mu in the second component; the divergence is zero because omega mu = B n.",
  "source": {
   "written_for": null,
   "site": "Mathematics Stack Exchange",

@@ -1,7 +1,7 @@
 {
  "id": 3012,
  "name": "beam-with-shear-as-a-system",
- "title": "Beam under a uniform load as four equations",
+ "title": "Beam under a uniform load as a first-order system",
  "since": "2027.1",
  "topic": "boundary-and-eigenvalue-problems",
  "secondary_topics": [],

@@ -1,7 +1,7 @@
 {
  "id": 3127,
  "name": "one-ellipse-of-two-cylinders",
- "title": "Parametric form of the cut of two cylinders",
+ "title": "Parametrization of the intersection of two cylinders",
  "since": "2027.1",
  "topic": "curves-and-surfaces",
  "secondary_topics": [],

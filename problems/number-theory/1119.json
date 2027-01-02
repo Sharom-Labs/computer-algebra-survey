@@ -1,7 +1,7 @@
 {
  "id": 1119,
  "name": "totient-is-24",
- "title": "All n whose totient is 24",
+ "title": "All n with totient 24",
  "since": "2027.1",
  "topic": "number-theory",
  "secondary_topics": [],
@@ -116,7 +116,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "Found by trying all whole numbers up to 1152, which is enough because totient(n)^2 is at least n/2. Mathematica 15.0.0 gives the same, but adds ten negative numbers if n > 0 is also given as an assumption for the whole session."
+  "how": "Found by trying all integers up to 1152, which is enough because totient(n)^2 is at least n/2. Mathematica 15.0.0 gives the same, but adds ten negative numbers if n > 0 is also given as an assumption for the whole session."
  },
  "notes": "",
  "source": {

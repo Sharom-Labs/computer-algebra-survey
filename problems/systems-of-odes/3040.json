@@ -1,7 +1,7 @@
 {
  "id": 3040,
  "name": "triangular-system-with-powers-of-t",
- "title": "Triangular system with coefficients that depend on t",
+ "title": "Triangular system with time-dependent coefficients",
  "since": "2027.1",
  "topic": "systems-of-odes",
  "secondary_topics": [],

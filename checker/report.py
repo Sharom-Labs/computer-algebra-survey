@@ -2,7 +2,7 @@
 import mpmath as mp
 
 import extend  # noqa: F401  (loads checker/kinds)
-from check import conditional, findings, found, reached, samples, same, tree, unevaluated
+from check import conditional, findings, found, reached, samples, same, tree, unevaluated, unsolved
 from evaluate import Undefined, Unknown, symbols, value
 from expressions import walk
 
@@ -132,6 +132,8 @@ def outcome(raw, problem):
         return "returned unchanged", ""
     if any(c.get("implicit") for c in a.get("cases", [])) and not any(c.get("solutions") for c in a["cases"]):
         return "partly answered", "a relation, not solved for the function"
+    if a["kind"] == "solutions" and any(map(unsolved, a["cases"])) and not any(c.get(k) for c in a["cases"] for k in ("solutions", "families", "region")):
+        return "partly answered", "only special cases are solved"
     return "answered", ""
 
 
@@ -172,11 +174,15 @@ def report(problem, way, raw):
         f = found("yes")
     elif problem["problem"]["operation"] == "series" and state == "answered" and raw["steps"][-1]["kind"] == "value" and not_expanded(problem, raw["steps"][-1]["value"]) and findings(problem, way, raw["steps"][-1])["correct"] != "yes":
         out["outcome"], f = "returned unchanged", found("undecided", correct_why="the function itself, not expanded")
+    elif state == "answered" and raw["steps"][-1]["kind"] == "refused" and findings(problem, way, raw["steps"][-1])["correct"] == "no":
+        out["outcome"], why = "says it can't", f"refuses: {raw['steps'][-1]['why']}"  # no answer, so it can't be a wrong one
     elif state == "answered" and raw["steps"][-1]["kind"] == "none":
         f = found("undecided" if check["method"] == "computed" else "no", correct_why=f"says: {why}")
     elif state in ("answered", "partly answered") or state == "returned unchanged" and raw["steps"][-1]["kind"] == "value" and not any(unevaluated(reached(x, samples(problem, problem["symbols"]))) for x in trees(raw["steps"][-1])):
         answer = raw["steps"][-1]
         f = findings(problem, way, answer)
+        if name := f["notes"].get("left_standing"):  # the function is left as it is, and nothing can run it
+            out["outcome"], why, f = "says it can't", f"leaves the function {name}, which doesn't exist there", found()
         shape = form(problem, way, answer, samples(problem, {**problem["symbols"], **way.get("symbols", {})}))
         if "asked" in way and (f["correct"] != "yes" or f["conditions"] == "dropped") and findings(problem, {**way, "check": way["asked"]}, answer)["correct"] == "yes":
             f = {**f, "as_asked": "yes"}
@@ -203,6 +209,8 @@ def summary(problem, way, r):
         return "partly answered"
     if r["correct"] != "yes":
         return "not supported yet"  # by our checker
+    if r["notes"].get("accuracy_why"):
+        return "loses accuracy"
     if r["complete"] == "some missing":
         return "results missing"
     if r["conditions"] == "dropped":

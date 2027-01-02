@@ -1,7 +1,7 @@
 {
  "id": 1036,
  "name": "line-meets-circle",
- "title": "For which lines is there a common point with a circle?",
+ "title": "Lines that meet a circle",
  "since": "2027.1",
  "topic": "polynomial-systems",
  "secondary_topics": [

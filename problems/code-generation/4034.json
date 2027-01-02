@@ -1,7 +1,7 @@
 {
  "id": 4034,
  "name": "code-derivative-in-cases",
- "title": "The derivative of a function in cases",
+ "title": "Derivative of a piecewise function",
  "since": "2027.1",
  "topic": "code-generation",
  "secondary_topics": [],

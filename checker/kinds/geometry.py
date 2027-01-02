@@ -226,7 +226,7 @@ def _locus(problem, check, goal, answer, points):
                 return found("no", correct_why=f"holds at {where(r)}, which is not on it")
         for r in want:
             if not near(r, got):
-                lacks = lacks or f"a part with {where(r)}"
+                lacks = lacks or f"missing: a part with {where(r)}"
     return found("yes", "some missing" if lacks else "every result", "none needed", complete_why=lacks)
 
 

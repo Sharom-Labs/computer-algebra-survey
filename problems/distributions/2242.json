@@ -1,7 +1,7 @@
 {
  "id": 2242,
  "name": "density-of-the-absolute-value-of-a-normal-variable",
- "title": "Density of |X| for X normal with mean m and deviation s",
+ "title": "Density of |X| for X normal with mean m and standard deviation s",
  "since": "2027.1",
  "topic": "distributions",
  "secondary_topics": [],

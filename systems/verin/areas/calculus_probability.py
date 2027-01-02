@@ -106,7 +106,7 @@ def _product(system, step, results):
 
 def _differentiate(system, step, results):
     if isinstance(step.get("order"), (str, list)):
-        raise NotOffered("a derivative whose order is a letter", "the docstring of derivative: how many times, at least 0; a letter is refused")
+        raise NotOffered("a derivative of symbolic order", "the docstring of derivative: how many times, at least 0; a symbol is refused")
     return _usual(system, step, results)
 
 

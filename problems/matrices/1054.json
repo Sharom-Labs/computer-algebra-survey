@@ -1,9 +1,9 @@
 {
  "id": 1054,
  "name": "ones-minus-identity-of-size-eight",
- "title": "Determinant of all ones with zeros on the diagonal",
+ "title": "Determinant of the all-ones matrix with zero diagonal",
  "since": "2027.1",
- "topic": "linear-algebra",
+ "topic": "matrices",
  "secondary_topics": [],
  "subtopic": "determinant",
  "difficulties": [],

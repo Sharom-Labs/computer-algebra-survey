@@ -1,9 +1,9 @@
 {
  "id": 220,
  "name": "sage-determinant-13be27",
- "title": "Determinant of a 7 by 7 matrix with letters",
+ "title": "Determinant of a 7 by 7 matrix",
  "since": "2027.1",
- "topic": "linear-algebra",
+ "topic": "matrices",
  "secondary_topics": [],
  "subtopic": "",
  "difficulties": [],

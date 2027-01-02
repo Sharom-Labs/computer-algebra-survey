@@ -356,7 +356,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "Multiplied out with every power above b^12, c^8, or d^6 thrown away, with whole numbers."
+  "how": "Multiplied out with every power above b^12, c^8, or d^6 thrown away, with integers."
  },
  "notes": "Level: hard.",
  "source": {

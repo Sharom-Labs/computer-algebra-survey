@@ -1,7 +1,7 @@
 {
  "id": 4107,
  "name": "speed-determinant-with-letters",
- "title": "Medium: a determinant with letters",
+ "title": "Medium: a 7 by 7 determinant",
  "since": "2027.1",
  "topic": "speed",
  "secondary_topics": [],
@@ -11,8 +11,8 @@
  "origin": "real-world",
  "origin_kind": "question",
  "drawn": "chosen",
- "wanted": "The determinant of a matrix with letters: 7 by 7, with the entries x^min(p, q) + y.",
- "text": "A determinant with letters",
+ "wanted": "The determinant of a matrix: 7 by 7, with the entries x^min(p, q) + y.",
+ "text": "A 7 by 7 determinant",
  "problem": {
   "operation": "grow",
   "build": {
@@ -102,7 +102,7 @@
     }
    ],
    "text": [
-    "s1: A determinant with letters"
+    "s1: A 7 by 7 determinant"
    ]
   }
  ],

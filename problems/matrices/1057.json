@@ -3,7 +3,7 @@
  "name": "pseudoinverse-of-rank-one",
  "title": "Pseudoinverse of a matrix of rank 1",
  "since": "2027.1",
- "topic": "linear-algebra",
+ "topic": "matrices",
  "secondary_topics": [],
  "subtopic": "pseudoinverse",
  "difficulties": [

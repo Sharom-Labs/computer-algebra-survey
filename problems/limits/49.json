@@ -1,7 +1,7 @@
 {
  "id": 49,
  "name": "fricas-limit-e",
- "title": "A limit of self-powers",
+ "title": "A limit of x^x type",
  "since": "2027.1",
  "topic": "limits",
  "secondary_topics": [],

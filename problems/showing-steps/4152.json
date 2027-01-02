@@ -1,7 +1,7 @@
 {
  "id": 4152,
  "name": "steps-limit-of-infinity-minus-infinity",
- "title": "x^2 + 3x for x to minus infinity",
+ "title": "Limit of x^2 + 3x at minus infinity",
  "since": "2027.1",
  "topic": "showing-steps",
  "secondary_topics": [],

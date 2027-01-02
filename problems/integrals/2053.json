@@ -1,7 +1,7 @@
 {
  "id": 2053,
  "name": "sine-times-polar-angle",
- "title": "Integral of sin(x) times the angle of (cos(x), sin(x))",
+ "title": "Integral of sin(x) times the argument of (cos(x), sin(x))",
  "since": "2027.1",
  "topic": "integrals",
  "secondary_topics": [],

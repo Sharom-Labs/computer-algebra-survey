@@ -1,7 +1,7 @@
 {
  "id": 3024,
  "name": "third-order-with-a-mean-value",
- "title": "f''' = 1 with a condition on the integral",
+ "title": "f''' = 1 with an integral condition",
  "since": "2027.1",
  "topic": "boundary-and-eigenvalue-problems",
  "secondary_topics": [],

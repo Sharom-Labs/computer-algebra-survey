@@ -1,7 +1,7 @@
 {
  "id": 4047,
  "name": "code-whole-numbers-beyond-64-bits",
- "title": "Whole numbers that don't fit into 64 bits",
+ "title": "Integers that don't fit into 64 bits",
  "since": "2027.1",
  "topic": "code-generation",
  "secondary_topics": [],
@@ -261,7 +261,8 @@
  "approach": null,
  "check": {
   "method": "code",
-  "hard_from": 2
+  "hard_from": 2,
+  "extreme": true
  },
  "reference": {
   "kind": "direct",

@@ -179,7 +179,7 @@
  ],
  "approach": {
   "author": "Puts a number with many digits into the exponent, where it can become a fraction with a huge denominator.",
-  "better": "Solve once with letters for the constants."
+  "better": "Solve once with symbols for the constants."
  },
  "check": {
   "method": "solutions",

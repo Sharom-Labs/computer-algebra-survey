@@ -1,36 +1,43 @@
 {
- "id": 1095,
- "name": "principal-square-root",
- "title": "Square root of a matrix",
+ "id": 1085,
+ "name": "exponential-gives-rotation",
+ "title": "Exponential of a skew-symmetric matrix",
  "since": "2027.1",
- "topic": "symbolic-matrices",
+ "topic": "matrices",
  "secondary_topics": [],
- "subtopic": "functions of matrices",
+ "subtopic": "exponential",
  "difficulties": [
   "trap"
  ],
  "asked_by": "unknown",
  "origin": "textbook",
  "drawn": "chosen",
- "wanted": "The principal root, with rows (5, 2) and (4, 7).",
- "text": "matrix square root matrix([33, 24], [48, 57])",
+ "wanted": "The rotation by t.",
+ "text": "matrix exponential matrix([0, -t], [t, 0])",
  "problem": {
-  "operation": "matrix_square_root",
+  "operation": "matrix_exponential",
   "of": [
    "matrix",
    [
     "list",
-    33,
-    24
+    0,
+    [
+     "negate",
+     "t"
+    ]
    ],
    [
     "list",
-    48,
-    57
+    "t",
+    0
    ]
   ]
  },
- "symbols": {},
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
  "functions": [],
  "assume": [],
  "options": {},
@@ -47,41 +54,44 @@
    "steps": [
     {
      "name": "s1",
-     "operation": "matrix_square_root",
+     "operation": "matrix_exponential",
      "of": [
       "matrix",
       [
        "list",
-       33,
-       24
+       0,
+       [
+        "negate",
+        "t"
+       ]
       ],
       [
        "list",
-       48,
-       57
+       "t",
+       0
       ]
      ]
     }
    ],
    "text": [
-    "s1: matrix square root matrix([33, 24], [48, 57])"
+    "s1: matrix exponential matrix([0, -t], [t, 0])"
    ]
   }
  ],
  "approach": null,
  "check": {
   "method": "matrix",
-  "value": "matrix([5, 2], [4, 7])"
+  "value": "matrix([cos(t), -sin(t)], [sin(t), cos(t)])"
  },
  "reference": {
   "kind": "Mathematica",
   "how": "Worked out by hand; Mathematica 15.0.0 gives the same."
  },
- "notes": "The eigenvalues are 81 and 9; the three other roots have negative eigenvalues.",
+ "notes": "",
  "source": {
   "written_for": null,
-  "site": "Wikipedia: Square root of a matrix",
-  "url": "https://en.wikipedia.org/wiki/Square_root_of_a_matrix",
+  "site": "standard exercise",
+  "url": null,
   "license": null,
   "sha256": null
  },

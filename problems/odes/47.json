@@ -1,7 +1,7 @@
 {
  "id": 47,
  "name": "reduce-linear-ode",
- "title": "First-order linear equation with a starting value",
+ "title": "First-order linear equation with an initial value",
  "since": "2027.1",
  "topic": "odes",
  "secondary_topics": [],

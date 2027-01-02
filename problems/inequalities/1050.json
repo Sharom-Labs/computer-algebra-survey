@@ -1,7 +1,7 @@
 {
  "id": 1050,
  "name": "motzkin-polynomial",
- "title": "Motzkin's polynomial isn't negative",
+ "title": "Motzkin's polynomial is nonnegative",
  "since": "2027.1",
  "topic": "inequalities",
  "secondary_topics": [],

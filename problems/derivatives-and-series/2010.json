@@ -1,7 +1,7 @@
 {
  "id": 2010,
  "name": "derivative-of-absolute-value-of-root",
- "title": "Slope of |1/2 - sqrt(1 - 4x)/2| at 0.1",
+ "title": "Derivative of |1/2 - sqrt(1 - 4x)/2| at 0.1",
  "since": "2027.1",
  "topic": "derivatives-and-series",
  "secondary_topics": [],

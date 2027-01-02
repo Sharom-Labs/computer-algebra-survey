@@ -1,7 +1,7 @@
 {
  "id": 2240,
  "name": "probability-from-a-table",
- "title": "P(X <= 2.1) for a table of three values",
+ "title": "P(X <= 2.1) for a discrete distribution with three values",
  "since": "2027.1",
  "topic": "distributions",
  "secondary_topics": [],

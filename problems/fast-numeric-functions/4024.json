@@ -1,7 +1,7 @@
 {
  "id": 4024,
  "name": "function-lorentz-factor",
- "title": "A root that cancels for small x",
+ "title": "Cancellation in a square root for small x",
  "since": "2027.1",
  "topic": "fast-numeric-functions",
  "secondary_topics": [],
@@ -212,7 +212,8 @@
  "approach": null,
  "check": {
   "method": "points",
-  "hard_from": 2
+  "hard_from": 2,
+  "extreme": true
  },
  "reference": {
   "kind": "direct",

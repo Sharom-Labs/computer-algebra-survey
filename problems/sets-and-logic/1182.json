@@ -1,7 +1,7 @@
 {
  "id": 1182,
  "name": "exactly-one-of-two-intervals",
- "title": "Numbers in exactly one of two intervals",
+ "title": "Symmetric difference of two intervals",
  "since": "2027.1",
  "topic": "sets-and-logic",
  "secondary_topics": [

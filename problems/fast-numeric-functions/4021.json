@@ -13,7 +13,7 @@
  "origin": "real-world",
  "origin_kind": "question",
  "drawn": "chosen",
- "wanted": "1/2 + erf((log x - mu)/sqrt(2 sigma^2))/2, also far out on the left, where it is tiny.",
+ "wanted": "1/2 + erf((log x - mu)/sqrt(2 sigma^2))/2, also far in the left tail, where it is tiny.",
  "text": "1/2 + 1/2*erf((log(x) - m)/sqrt(2*s^2)) as a function of x, m, s",
  "problem": {
   "operation": "compile_function",
@@ -204,7 +204,8 @@
  "approach": null,
  "check": {
   "method": "points",
-  "hard_from": 2
+  "hard_from": 2,
+  "extreme": true
  },
  "reference": {
   "kind": "direct",

@@ -1,7 +1,7 @@
 {
  "id": 1113,
  "name": "parabola-on-a-half-line",
- "title": "Least value of x^2 - 2ax for x >= 0",
+ "title": "Minimum of x^2 - 2ax for x >= 0",
  "since": "2027.1",
  "topic": "optimization",
  "secondary_topics": [],

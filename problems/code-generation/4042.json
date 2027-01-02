@@ -1,7 +1,7 @@
 {
  "id": 4042,
  "name": "code-root-that-cancels",
- "title": "Code for a root that cancels",
+ "title": "Code for a square root with cancellation",
  "since": "2027.1",
  "topic": "code-generation",
  "secondary_topics": [],
@@ -495,7 +495,8 @@
  "approach": null,
  "check": {
   "method": "code",
-  "hard_from": 2
+  "hard_from": 2,
+  "extreme": true
  },
  "reference": {
   "kind": "direct",

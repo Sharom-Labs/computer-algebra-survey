@@ -75,7 +75,7 @@ def _digits(problem, check, goal, answer, points):
                 continue
             error = abs(got - want)
             if error and want == int(want) and re.fullmatch(r"-?\d+", r["text"].strip()) and len(r["text"].strip("- ")) <= n:
-                return found("no", correct_why=f"{n} digits asked: the whole number {r['text'][:40]} is wrong")
+                return found("no", correct_why=f"{n} digits asked: the integer {r['text'][:40]} is wrong")
             claimed = given_digits(r["text"])
             if got == 0 or error > unit(want, min(claimed, n)) * mp.mpf("1.0000001"):
                 right = 0 if got == 0 or error >= abs(want) else max(0, min(claimed, int(mp.floor(-mp.log10(error / unit(want, 1)))) + 1))
@@ -155,8 +155,29 @@ def judge_value(got, want, grown):
     return ("inaccurate" if kept >= 3 else "wrong"), f"gives {x:.17g}, {short(want)} is right ({kept} digits)"
 
 
-def judge_values(tree, names, points, groups, strict=False):
-    worst, notes = "right", []
+NO_SUCH_FUNCTION = re.compile(r"Function '(\w+)' at \(1\) has no IMPLICIT type|undeclared function '(\w+)'|implicit declaration of function '(\w+)'|cannot find function `(\w+)`|name '(\w+)' is not defined|(\w+) is not defined")
+
+
+def not_there(message):
+    """The function that the system left standing although the target language has none of that name, or None."""
+    hit = NO_SUCH_FUNCTION.search(message)
+    return next(filter(None, hit.groups()), None) if hit else None
+
+
+def rounding(verdict, why, got, check, p_index):
+    """Is this only lost accuracy? The formula is right, but the numbers of a processor lose digits on the way: at ordinary points
+    no more than single precision does (6 digits are left), and at the hard ones of a record with `extreme` anything, also 0, nan, and inf."""
+    digits = re.search(r"\((\d+) digits\)$", why)
+    if p_index < check.get("hard_from", 0):
+        return bool(digits) and int(digits[1]) >= 6
+    if verdict == "inaccurate":
+        return True
+    return bool(check.get("extreme")) and "no real value" not in why and "complex number" not in why and (not got.startswith("error") or "overflow" in got.lower())
+
+
+def judge_values(tree, names, points, groups, check):
+    """right, rounded, or wrong, and the notes."""
+    worst, notes, strict = "right", [], check.get("strict", False)
     for p_index, p in enumerate(points):
         try:
             want, grown = truth(tree, names, p)
@@ -166,7 +187,7 @@ def judge_values(tree, names, points, groups, strict=False):
             verdict, why = judge_value(str(values[p_index]), want, 0 if strict else grown)
             if verdict != "right":
                 notes.append(f"{verdict} {name}at {', '.join(f'{n} = {c}' for n, c in zip(names, p)) or 'the only point'}: {why}")
-                worst = "wrong" if "wrong" in (verdict, worst) else "inaccurate"
+                worst = "rounded" if worst != "wrong" and rounding(verdict, why, str(values[p_index]), check, p_index) else "wrong"
     return worst, notes
 
 
@@ -182,8 +203,16 @@ def _points(problem, check, goal, answer, points):
         return found("no", correct_why=f"for an array of {n} numbers the result has the shape {answer.get('shape')}")
     else:
         groups.append(("in an array ", answer["array"]))
-    worst, notes = judge_values(goal["of"], goal["variables"], goal["points"], groups, check.get("strict", False))
-    return found("yes" if worst == "right" else "no", "some missing" if missing else "every result", correct_why="; ".join(notes), complete_why=missing)
+    if all(str(v).startswith("error") for v in answer["scalar"]) and (name := not_there(str(answer["scalar"][0]))):
+        return found("no", left_standing=name)
+    worst, notes = judge_values(goal["of"], goal["variables"], goal["points"], groups, check)
+    return _verdict(worst, notes, "some missing" if missing else "every result", complete_why=missing)
+
+
+def _verdict(worst, notes, complete, **more):
+    if worst == "rounded":
+        return found("yes", complete, accuracy_why="; ".join(n.removeprefix("wrong ").removeprefix("inaccurate ") for n in notes), **more)
+    return found("yes" if worst == "right" else "no", complete, correct_why="; ".join(notes), **more)
 
 
 def _code(problem, check, goal, answer, points):
@@ -192,11 +221,13 @@ def _code(problem, check, goal, answer, points):
     if ran is None:
         raise Unknown("the code has not been run")
     if not ran["compiled"]:
+        if name := not_there(ran["message"]):
+            return found("no", left_standing=name)
         return found("no", correct_why=f"doesn't compile: {ran['message'][:200]}")
     if len(ran["values"]) != len(goal["points"]):
         return found("no", correct_why=f"the program stopped: {ran['message'][:200]}")
-    worst, notes = judge_values(goal["of"], goal["variables"], goal["points"], [("", ran["values"])], check.get("strict", False))
-    return found("yes" if worst == "right" else "no", "every result", correct_why="; ".join(notes))
+    worst, notes = judge_values(goal["of"], goal["variables"], goal["points"], [("", ran["values"])], check)
+    return _verdict(worst, notes, "every result")
 
 
 # ---------------------------------------------------------------- the data behind a plot
@@ -254,7 +285,7 @@ def _plot(problem, check, goal, answer, points):
                         if min(a, c) <= p <= max(a, c) and a != c and (kind == "pole" or abs(d - b) > height / 2):
                             return found("no", correct_why=f"a line crosses the {kind} at x = {p:.6g}")
         # 3. what is not drawn, and where the line leaves the curve
-        missing = [f"the point at x = {p:.6g}" for p in single if not any(abs(a - p) < 1e-9 * width and abs(b - f(p)) < 1e-6 for a, b in everything)]
+        missing = [f"missing: the point at x = {p:.6g}" for p in single if not any(abs(a - p) < 1e-9 * width and abs(b - f(p)) < 1e-6 for a, b in everything)]
         grid = [low + width * (k + 0.5) / GRID for k in range(GRID)]
         true = [f(t) for t in grid]
         drawn = [None] * GRID

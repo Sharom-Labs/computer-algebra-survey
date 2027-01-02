@@ -123,7 +123,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "The n-th power of a sum of six letters has C(n + 5, 5) terms."
+  "how": "The n-th power of a sum of six symbols has C(n + 5, 5) terms."
  },
  "notes": "Level: hard.",
  "source": {

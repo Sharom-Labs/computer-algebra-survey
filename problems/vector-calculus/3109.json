@@ -1,7 +1,7 @@
 {
  "id": 3109,
  "name": "yukawa-potential-screening",
- "title": "Laplacian of a screened potential",
+ "title": "Laplacian of a Yukawa potential",
  "since": "2027.1",
  "topic": "vector-calculus",
  "secondary_topics": [],

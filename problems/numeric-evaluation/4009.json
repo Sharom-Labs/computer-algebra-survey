@@ -1,7 +1,7 @@
 {
  "id": 4009,
  "name": "log-of-one-plus-tiny",
- "title": "Logarithm of a number next to 1",
+ "title": "Logarithm of a number close to 1",
  "since": "2027.1",
  "topic": "numeric-evaluation",
  "secondary_topics": [],

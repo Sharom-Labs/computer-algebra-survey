@@ -3,7 +3,7 @@
  "name": "hankel-determinant-of-central-binomials",
  "title": "Hankel determinant of central binomial coefficients",
  "since": "2027.1",
- "topic": "linear-algebra",
+ "topic": "matrices",
  "secondary_topics": [],
  "subtopic": "determinant",
  "difficulties": [],

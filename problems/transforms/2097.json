@@ -1,7 +1,7 @@
 {
  "id": 2097,
  "name": "fourier-transform-of-a-lorentz-curve",
- "title": "Fourier transform of a Lorentz curve of width c",
+ "title": "Fourier transform of a Lorentzian of width c",
  "since": "2027.1",
  "topic": "transforms",
  "secondary_topics": [],

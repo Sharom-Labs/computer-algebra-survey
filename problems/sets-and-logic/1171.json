@@ -1,7 +1,7 @@
 {
  "id": 1171,
  "name": "absorption-is-not-a-disjunction",
- "title": "Are x or (x and y) and x or y the same?",
+ "title": "Equivalence of x or (x and y) and x or y",
  "since": "2027.1",
  "topic": "sets-and-logic",
  "secondary_topics": [],

@@ -1,7 +1,7 @@
 {
  "id": 1105,
  "name": "largest-value-of-a-fraction",
- "title": "Largest value of 3x/(x^2 - 2x + 4)",
+ "title": "Maximum of 3x/(x^2 - 2x + 4)",
  "since": "2027.1",
  "topic": "optimization",
  "secondary_topics": [],

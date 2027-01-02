@@ -1,7 +1,7 @@
 {
  "id": 1103,
  "name": "power-of-a-logarithm",
- "title": "Largest value of log(n)^(1/log(n))",
+ "title": "Maximum of log(n)^(1/log(n))",
  "since": "2027.1",
  "topic": "optimization",
  "secondary_topics": [],

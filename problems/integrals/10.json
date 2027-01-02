@@ -306,7 +306,7 @@
  ],
  "approach": {
   "author": "Puts floats into the exponents and integrates again for every parameter set.",
-  "better": "Expand, integrate once with letters, then put the numbers in."
+  "better": "Expand, integrate once with symbols, then put the numbers in."
  },
  "check": {
   "method": "equals",

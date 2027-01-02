@@ -1,7 +1,7 @@
 {
  "id": 3005,
  "name": "damped-oscillator-with-periodic-force",
- "title": "Steady motion of a driven, damped oscillator",
+ "title": "Steady state of a driven, damped oscillator",
  "since": "2027.1",
  "topic": "odes",
  "secondary_topics": [],

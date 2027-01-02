@@ -12,7 +12,7 @@
  "origin_kind": "question",
  "drawn": "chosen",
  "wanted": "16 x^4 + 8 x^3 - 16 x^2 - 8 x + 1, or a multiple. The question is for every n; 15 is ours.",
- "text": "minimal polynomial cos(pi/15), letter x",
+ "text": "minimal polynomial cos(pi/15), variable x",
  "problem": {
   "operation": "minimal_polynomial",
   "of": [
@@ -65,7 +65,7 @@
     }
    ],
    "text": [
-    "s1: minimal polynomial cos(pi/15), letter x"
+    "s1: minimal polynomial cos(pi/15), variable x"
    ]
   }
  ],

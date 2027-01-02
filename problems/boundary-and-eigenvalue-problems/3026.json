@@ -1,7 +1,7 @@
 {
  "id": 3026,
  "name": "vibrating-beam-on-two-supports",
- "title": "Vibrations of a beam on two supports",
+ "title": "Vibrations of a simply supported beam",
  "since": "2027.1",
  "topic": "boundary-and-eigenvalue-problems",
  "secondary_topics": [],

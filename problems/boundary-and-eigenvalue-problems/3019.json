@@ -1,7 +1,7 @@
 {
  "id": 3019,
  "name": "particle-in-a-centered-box",
- "title": "Particle in a box around the origin",
+ "title": "Particle in a box centered at the origin",
  "since": "2027.1",
  "topic": "boundary-and-eigenvalue-problems",
  "secondary_topics": [],

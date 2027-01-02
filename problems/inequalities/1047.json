@@ -1,7 +1,7 @@
 {
  "id": 1047,
  "name": "isolated-point-of-solution",
- "title": "A double root gives a single point",
+ "title": "Quadratic inequality with a double root",
  "since": "2027.1",
  "topic": "inequalities",
  "secondary_topics": [],

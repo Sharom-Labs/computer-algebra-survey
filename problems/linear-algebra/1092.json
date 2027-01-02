@@ -1,9 +1,9 @@
 {
  "id": 1092,
  "name": "chessboard-determinant",
- "title": "Characteristic determinant of a chessboard of ones",
+ "title": "Characteristic polynomial of a checkerboard matrix",
  "since": "2027.1",
- "topic": "symbolic-matrices",
+ "topic": "linear-algebra",
  "secondary_topics": [],
  "subtopic": "determinant",
  "difficulties": [],

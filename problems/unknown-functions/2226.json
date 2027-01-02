@@ -13,7 +13,7 @@
  "origin": "real-world",
  "origin_kind": "question",
  "drawn": "chosen",
- "wanted": "The pair of equations that the author solves numerically, with letters.",
+ "wanted": "The pair of equations that the author solves numerically, in symbols.",
  "text": "Euler-Lagrange equations of the integral of (M + m)*derivative(x(t), t, 1)^2/2 + m*l*derivative(x(t), t, 1)*derivative(q(t), t, 1)*cos(q(t)) + m*l^2*derivative(q(t), t, 1)^2/2 + m*g*l*cos(q(t)) by t",
  "problem": {
   "operation": "euler_lagrange",

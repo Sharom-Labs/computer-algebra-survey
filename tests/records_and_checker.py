@@ -2,13 +2,14 @@
 import copy
 import importlib.util
 import json
+import re
 from collections import Counter
 
 import jsonschema
 
 import extend  # noqa: F401  (more kinds of checks)
 from check import BASIC, METHODS, findings, put, tree
-from evaluate import symbols
+from evaluate import symbols, value
 from expressions import HEADS, heads, parse, show
 from mathematica_conversion import offline
 from report import report, size
@@ -145,6 +146,29 @@ ONCE_MISSED = [
 ]
 
 
+def uneven_rows(everything):
+    """In the written pages, the states of each system have to add up to the number of problems of the row, and each number is out of it."""
+    page, faults, seen = (ROOT / "site/index.html").read_text(), [], 0
+    systems = len(list(stored_runs()))
+    for name, total, cells in re.findall(r'<tr class="(?:sub|topic|total)"><th scope="row"[^>]*>(.*?)</th><td>([\d,]+)</td>(.*?)</tr>', page):
+        name, total, cells, seen = re.sub("<[^>]*>", "", name), int(total.replace(",", "")), cells.split("</td>")[:-1], seen + 1
+        if len(cells) != systems:
+            faults.append(f"{name}: {len(cells)} cells for {systems} systems")
+        for cell in cells:
+            states = {k: int(n) for k, n in re.findall(r"([a-z ]+): (\d+)", re.search(r'title="([^"]*)"', cell)[1])}
+            shown = re.search(r'class="n">([\d,]+) of ([\d,]+) right', cell)
+            widths = sum(int(n) for n in re.findall(r"flex:(\d+)", cell))
+            if {sum(states.values()), widths, int(shown[2].replace(",", ""))} != {total} or int(shown[1].replace(",", "")) != states.get("right", 0):
+                faults.append(f"{name}: {states} and a bar of {widths} for {total} problems")
+    if seen < len({p["topic"] for p in everything}):
+        faults.append(f"only {seen} rows found on the page")
+    data = json.loads(re.search(r'id="data">(.*?)</script>', (ROOT / "site/results.html").read_text(), re.S)[1])
+    known = {"right", "partly", "wrong", "none", "wait", "gap", "check"}
+    if len(data["problems"]) != len(everything) or any(len(p["stands"]) != systems or not set(p["stands"].values()) <= known for p in data["problems"]):
+        faults.append("the results page doesn't have one state for each problem and system")
+    return faults
+
+
 def main():
     schema = jsonschema.Draft202012Validator(json.loads((ROOT / "schema/problem.schema.json").read_text()))
     sections = json.loads((ROOT / "schema/sections.json").read_text())
@@ -213,6 +237,19 @@ def main():
         f = findings(p, {}, a)
         if f[field] != wanted:
             faults.append(f"{what}: {field} is {f[field]}, not {wanted}")
+    refused = {"steps": [{"name": "s1", "kind": "refused", "why": "these units are of different kinds"}]}
+    for id, wanted in ((4173, "says it can't"), (4166, "right")):  # the units fit together there, and don't here
+        p = next(p for p in everything if p["id"] == id)
+        if (got := report(p, p["ways"][0], refused)["summary"]) != wanted:
+            faults.append(f"a refusal of {id} is judged: {got}, not {wanted}")
+    for text, x, wanted in (("x = 0", "10^-14", False), ("x - 1 = 0", "1 + 10^-14", True), ("x^2 - 2 = 0", "sqrt(2)", True)):  # small, and rounded to 0
+        if value(parse(text), {"x": value(parse(x), {})}) != wanted:
+            faults.append(f"{text} at x = {x} isn't {wanted}")
+    one = question("solve", {"method": "solutions"}, {"x": {"domain": "complex"}, "a": {"domain": "complex"}}, equations="[a*x = 1]", unknowns="[x]")
+    cases = [{"condition": parse("a != 0"), "solutions": [], "complete": False}, {"condition": parse("a = 0"), "solutions": [], "complete": True}]
+    if (got := report(one, {"name": "direct"}, {"steps": [{"name": "s1", "kind": "solutions", "cases": cases}]})["summary"]) != "partly answered":
+        faults.append(f"a case left unsolved is judged: {got}")
+    faults += uneven_rows(everything)
     known = {"x + 1": 2, "-x": 1, "1/2": 1, "sqrt(x)": 2, "exp(-x^2)": 3, "2*sin(x)/3": 4, "1/x": 2}
     faults += [f"size of {k} is {size(tree(k))}, not {n}" for k, n in known.items() if size(tree(k)) != n]
     print(f"{len(everything)} problems, {sum(len(p['ways']) for p in everything)} ways, hash {edition_hash()}")

@@ -1,7 +1,7 @@
 {
  "id": 4076,
  "name": "prove-sum-of-roots-is-never-zero",
- "title": "A sum of square roots that is never zero",
+ "title": "A sum of square roots that is nonzero",
  "since": "2027.1",
  "topic": "formal-proofs",
  "secondary_topics": [],

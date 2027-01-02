@@ -1,0 +1,89 @@
+{
+ "id": 1095,
+ "name": "principal-square-root",
+ "title": "Square root of a matrix",
+ "since": "2027.1",
+ "topic": "matrices",
+ "secondary_topics": [],
+ "subtopic": "functions of matrices",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The principal root, with rows (5, 2) and (4, 7).",
+ "text": "matrix square root matrix([33, 24], [48, 57])",
+ "problem": {
+  "operation": "matrix_square_root",
+  "of": [
+   "matrix",
+   [
+    "list",
+    33,
+    24
+   ],
+   [
+    "list",
+    48,
+    57
+   ]
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "matrix_square_root",
+     "of": [
+      "matrix",
+      [
+       "list",
+       33,
+       24
+      ],
+      [
+       "list",
+       48,
+       57
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: matrix square root matrix([33, 24], [48, 57])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "matrix",
+  "value": "matrix([5, 2], [4, 7])"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Worked out by hand; Mathematica 15.0.0 gives the same."
+ },
+ "notes": "The eigenvalues are 81 and 9; the three other roots have negative eigenvalues.",
+ "source": {
+  "written_for": null,
+  "site": "Wikipedia: Square root of a matrix",
+  "url": "https://en.wikipedia.org/wiki/Square_root_of_a_matrix",
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

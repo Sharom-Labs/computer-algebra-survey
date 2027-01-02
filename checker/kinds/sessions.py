@@ -116,7 +116,7 @@ def _saved(problem, check, goal, answer, points):
             return found("yes", "every result")  # what was damaged didn't matter
         if check["damaged"] == "cut":
             return found("no", correct_why=f"half of the file is missing, and no error: {show(answer['after'])[:80] if answer.get('after') is not None else 'nothing is said'}")
-        return found("yes", "some missing", complete_why="a changed letter in the file isn't noticed, and the value is another one")
+        return found("yes", "some missing", complete_why="a changed symbol in the file isn't noticed, and the value is another one")
     if error:
         return found("no", correct_why=f"can't be opened again: {error[:150]}")
     wrong, missing = judge(problem, goal["then"], check["then"], answer["then"], "after opening, ")
@@ -135,7 +135,7 @@ def _exactly(problem, check, goal, answer, points):
     if got == want:
         return found("yes", "every result")
     if all(same(value(got, p), value(want, p)) for p in points[:6]):
-        return found("yes", "some missing", complete_why=f"{show(got)[:80]} instead of {check['value']}: what was known about the letter isn't in the file")
+        return found("yes", "some missing", complete_why=f"{show(got)[:80]} instead of {check['value']}: what was known about the symbol isn't in the file")
     return found("no", correct_why=f"{show(got)[:80]} instead of {check['value']}")
 
 

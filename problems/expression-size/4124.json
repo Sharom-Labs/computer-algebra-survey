@@ -1,7 +1,7 @@
 {
  "id": 4124,
  "name": "size-function-applied-many-times",
- "title": "A function applied again and again",
+ "title": "A function iterated many times",
  "since": "2027.1",
  "topic": "expression-size",
  "secondary_topics": [],
@@ -105,7 +105,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "Worked out from the inside with whole numbers modulo a prime."
+  "how": "Worked out from the inside with integers modulo a prime."
  },
  "notes": "Level: hard.",
  "source": {

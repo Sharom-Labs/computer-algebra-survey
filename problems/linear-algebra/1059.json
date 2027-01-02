@@ -1,7 +1,7 @@
 {
  "id": 1059,
  "name": "cholesky-with-whole-numbers",
- "title": "Cholesky factor with whole numbers",
+ "title": "Cholesky factor with integer entries",
  "since": "2027.1",
  "topic": "linear-algebra",
  "secondary_topics": [],

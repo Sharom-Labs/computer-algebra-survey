@@ -1,7 +1,7 @@
 {
  "id": 61,
  "name": "heat-constant-flux-half-line",
- "title": "Heating a half-space with a constant flow",
+ "title": "Heating a half-space with a constant flux",
  "since": "2027.1",
  "topic": "pdes",
  "secondary_topics": [],

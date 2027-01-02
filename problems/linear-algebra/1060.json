@@ -1,7 +1,7 @@
 {
  "id": 1060,
  "name": "qr-with-whole-numbers",
- "title": "QR decomposition of a matrix with three rows",
+ "title": "QR decomposition of a 3 by 3 matrix",
  "since": "2027.1",
  "topic": "linear-algebra",
  "secondary_topics": [],

@@ -1,7 +1,7 @@
 {
  "id": 1045,
  "name": "quadratic-never-negative",
- "title": "When is a quadratic with letters never negative?",
+ "title": "When is a x^2 + b x + c nonnegative for all x?",
  "since": "2027.1",
  "topic": "inequalities",
  "secondary_topics": [],

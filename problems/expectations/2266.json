@@ -1,7 +1,7 @@
 {
  "id": 2266,
  "name": "covariance-of-a-normal-variable-and-its-cube",
- "title": "cov(X, X^3) for X normal with mean 1 and deviation 1",
+ "title": "cov(X, X^3) for X normal with mean 1 and standard deviation 1",
  "since": "2027.1",
  "topic": "expectations",
  "secondary_topics": [],

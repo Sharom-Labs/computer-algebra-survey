@@ -1,7 +1,7 @@
 {
  "id": 1033,
  "name": "circle-and-hyperbola-apart",
- "title": "A circle and a hyperbola that don't meet",
+ "title": "A circle and a hyperbola without common points",
  "since": "2027.1",
  "topic": "polynomial-systems",
  "secondary_topics": [],

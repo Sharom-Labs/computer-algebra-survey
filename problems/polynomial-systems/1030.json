@@ -1,7 +1,7 @@
 {
  "id": 1030,
  "name": "equation-of-nodal-cubic",
- "title": "Equation of a curve that is given by a parameter",
+ "title": "Implicit equation of a parametric curve",
  "since": "2027.1",
  "topic": "polynomial-systems",
  "secondary_topics": [

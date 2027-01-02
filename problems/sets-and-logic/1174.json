@@ -1,7 +1,7 @@
 {
  "id": 1174,
  "name": "consensus-term-is-not-needed",
- "title": "A term that isn't needed",
+ "title": "A redundant term in a disjunction",
  "since": "2027.1",
  "topic": "sets-and-logic",
  "secondary_topics": [],

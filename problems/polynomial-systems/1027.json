@@ -1,7 +1,7 @@
 {
  "id": 1027,
  "name": "sphere-and-plane-over-two-elements",
- "title": "A sphere and a plane over the field with two elements",
+ "title": "A sphere and a plane over F_2",
  "since": "2027.1",
  "topic": "polynomial-systems",
  "secondary_topics": [

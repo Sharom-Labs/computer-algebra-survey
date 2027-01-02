@@ -1,7 +1,7 @@
 {
  "id": 2259,
  "name": "density-of-the-mean-of-two-uniform-numbers",
- "title": "Density of (A + B)/2 for two uniform numbers on (L, H)",
+ "title": "Density of (A + B)/2 for two uniform variables on (L, H)",
  "since": "2027.1",
  "topic": "distributions",
  "secondary_topics": [],

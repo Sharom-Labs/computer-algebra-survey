@@ -1,7 +1,7 @@
 {
  "id": 2247,
  "name": "maximum-of-n-uniform-numbers",
- "title": "Distribution of the maximum of three uniform numbers",
+ "title": "Distribution of the maximum of three uniform variables",
  "since": "2027.1",
  "topic": "distributions",
  "secondary_topics": [],

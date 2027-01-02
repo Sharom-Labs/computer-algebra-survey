@@ -1,7 +1,7 @@
 {
  "id": 3039,
  "name": "system-in-matrix-form",
- "title": "X' = A X with a 2 x 2 matrix",
+ "title": "X' = A X with a 2 by 2 matrix",
  "since": "2027.1",
  "topic": "systems-of-odes",
  "secondary_topics": [],

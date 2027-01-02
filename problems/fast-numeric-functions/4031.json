@@ -1,7 +1,7 @@
 {
  "id": 4031,
  "name": "function-sine-plus-maximum",
- "title": "The larger of a number and zero, element by element",
+ "title": "max(x, 0), element by element",
  "since": "2027.1",
  "topic": "fast-numeric-functions",
  "secondary_topics": [],

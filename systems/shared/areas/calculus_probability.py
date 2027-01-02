@@ -203,7 +203,7 @@ def _expansion(system, step, results):
 
 def _whole_numbers(name, a, b):
     if not (a.is_Integer and b.is_Integer):
-        raise NotImplementedError("a uniform distribution on whole numbers up to a letter")
+        raise NotImplementedError("a uniform distribution on integers up to a symbol")
     return P.DiscreteUniform(name, list(range(int(a), int(b) + 1)))
 
 

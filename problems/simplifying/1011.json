@@ -1,7 +1,7 @@
 {
  "id": 1011,
  "name": "cardano-sum-is-one",
- "title": "Two real cube roots that add up to 1",
+ "title": "Two real cube roots whose sum is 1",
  "since": "2027.1",
  "topic": "simplifying",
  "secondary_topics": [],

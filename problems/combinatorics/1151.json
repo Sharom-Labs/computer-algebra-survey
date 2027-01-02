@@ -1,7 +1,7 @@
 {
  "id": 1151,
  "name": "rook-like-sum-with-large-parts",
- "title": "Ordered ways to write 60 with parts from 3 to 9",
+ "title": "Compositions of 60 with parts from 3 to 9",
  "since": "2027.1",
  "topic": "combinatorics",
  "secondary_topics": [],

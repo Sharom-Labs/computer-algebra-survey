@@ -1,7 +1,7 @@
 {
  "id": 2120,
  "name": "airy-function-at-0",
- "title": "Ai(0) with the gamma function",
+ "title": "Ai(0) in terms of the gamma function",
  "since": "2027.1",
  "topic": "special-functions",
  "secondary_topics": [],

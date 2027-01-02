@@ -1,7 +1,7 @@
 {
  "id": 1120,
  "name": "sunzi-remainders",
- "title": "Remainders modulo 3, 5, and 7",
+ "title": "Chinese remainder theorem modulo 3, 5, and 7",
  "since": "2027.1",
  "topic": "number-theory",
  "secondary_topics": [],

@@ -1,7 +1,7 @@
 {
  "id": 2134,
  "name": "gamma-at-half-integers",
- "title": "gamma(n + 1/2)/gamma(1/2) with factorials",
+ "title": "gamma(n + 1/2)/gamma(1/2) in factorials",
  "since": "2027.1",
  "topic": "special-functions",
  "secondary_topics": [],

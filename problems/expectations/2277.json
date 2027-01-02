@@ -1,7 +1,7 @@
 {
  "id": 2277,
  "name": "share-of-one-of-two-uniform-numbers",
- "title": "E(sqrt(X)/(sqrt(X) + sqrt(Y))) for two uniform numbers",
+ "title": "E(sqrt(X)/(sqrt(X) + sqrt(Y))) for two uniform variables",
  "since": "2027.1",
  "topic": "expectations",
  "secondary_topics": [],

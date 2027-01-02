@@ -1,9 +1,9 @@
 {
  "id": 1087,
  "name": "exponential-of-nilpotent",
- "title": "Exponential of a strictly triangular matrix",
+ "title": "Exponential of a nilpotent triangular matrix",
  "since": "2027.1",
- "topic": "symbolic-matrices",
+ "topic": "matrices",
  "secondary_topics": [],
  "subtopic": "exponential",
  "difficulties": [],

@@ -12,7 +12,7 @@
  "origin_kind": "question",
  "drawn": "chosen",
  "wanted": "Three parts, with the denominators x^2 + 1 and x^2 +- sqrt(3) x + 1.",
- "text": "partial fractions 1/(x^6 + 1) with sqrt(3), letter x",
+ "text": "partial fractions 1/(x^6 + 1) with sqrt(3), variable x",
  "problem": {
   "operation": "partial_fractions",
   "of": [
@@ -83,7 +83,7 @@
     }
    ],
    "text": [
-    "s1: partial fractions 1/(x^6 + 1) with sqrt(3), letter x"
+    "s1: partial fractions 1/(x^6 + 1) with sqrt(3), variable x"
    ]
   }
  ],

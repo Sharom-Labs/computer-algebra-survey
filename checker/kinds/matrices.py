@@ -87,7 +87,7 @@ def _kernel(problem, check, goal, answer, points):
         if have < len(vectors):
             return found("no", "not known", correct_why="the vectors depend on each other")
         if have < want:
-            return found("yes" if have else "no", "some missing", correct_why="" if have else f"the kernel has dimension {want}", complete_why=f"{have} of {want}")
+            return found("yes" if have else "no", "some missing", correct_why="" if have else f"the kernel has dimension {want}", complete_why=f"only {have} of {want}")
     return found("yes", "every result", "none needed")
 
 
@@ -115,7 +115,7 @@ def _eigenvectors(problem, check, goal, answer, points):
         for l in todo:
             want += m.rows - rank(m - l * mp.eye(m.rows), mp.mpf(10) ** -8)
         if total < want:
-            return found("yes", "some missing", complete_why=f"{total} of {want} independent eigenvectors")
+            return found("yes", "some missing", complete_why=f"only {total} of {want} independent eigenvectors")
     return found("yes", "every result", "none needed")
 
 

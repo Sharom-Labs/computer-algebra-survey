@@ -1,7 +1,7 @@
 {
  "id": 3010,
  "name": "switched-load-at-time-three",
- "title": "Second-order equation with a load that starts at t = 3",
+ "title": "Second-order equation with a step load at t = 3",
  "since": "2027.1",
  "topic": "odes",
  "secondary_topics": [],

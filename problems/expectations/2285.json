@@ -11,7 +11,7 @@
  "origin": "real-world",
  "origin_kind": "question",
  "drawn": "chosen",
- "wanted": "Calculate with random variables by letters.",
+ "wanted": "Calculate with random variables symbolically.",
  "text": "variance of a*X + b*Y for X ~ normal(m, s), Y ~ normal(m, s)",
  "problem": {
   "operation": "variance",

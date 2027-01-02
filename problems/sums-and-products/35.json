@@ -1,7 +1,7 @@
 {
  "id": 35,
  "name": "sage-fourier-partial-sum",
- "title": "Partial sum with the number of terms put in later",
+ "title": "Partial sum, evaluated for a given number of terms",
  "since": "2027.1",
  "topic": "sums-and-products",
  "secondary_topics": [],

@@ -53,7 +53,7 @@ def _recurrence(problem, check, goal, answer, points):
                 most = max(most, rank(slopes))
         if not good:
             raise Undefined("no point to compare")
-    missing = f"{most} of {wanted} free constants" if most < wanted else f"{len(rows)} of {check['count']} solutions" if len(rows) < check.get("count", 1) else ""
+    missing = f"only {most} of {wanted} free constants" if most < wanted else f"only {len(rows)} of {check['count']} solutions" if len(rows) < check.get("count", 1) else ""
     return found("yes", "some missing" if missing else "every result", "all stated" if states else "none needed", complete_why=missing)
 
 

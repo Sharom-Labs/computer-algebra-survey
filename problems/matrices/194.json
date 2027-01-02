@@ -1,9 +1,9 @@
 {
  "id": 194,
  "name": "sage-inverse-7fa919",
- "title": "Inverse of a 4 by 4 matrix with letters",
+ "title": "Inverse of a 4 by 4 matrix",
  "since": "2027.1",
- "topic": "linear-algebra",
+ "topic": "matrices",
  "secondary_topics": [],
  "subtopic": "",
  "difficulties": [],

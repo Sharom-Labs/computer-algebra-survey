@@ -1,7 +1,7 @@
 {
  "id": 1077,
  "name": "knuth-polynomials-coprime",
- "title": "Greatest common divisor of two polynomials that have none",
+ "title": "Greatest common divisor of two coprime polynomials",
  "since": "2027.1",
  "topic": "polynomials",
  "secondary_topics": [],

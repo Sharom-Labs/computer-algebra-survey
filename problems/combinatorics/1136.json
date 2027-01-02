@@ -1,7 +1,7 @@
 {
  "id": 1136,
  "name": "words-with-even-and-odd-runs",
- "title": "Words of 55 letters with runs of a given parity",
+ "title": "Words of length 55 with parity conditions on runs",
  "since": "2027.1",
  "topic": "combinatorics",
  "secondary_topics": [],

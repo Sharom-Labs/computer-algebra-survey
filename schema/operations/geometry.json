@@ -22,9 +22,9 @@
  "plane_of_curve": "The plane that holds all points that satisfy the `equations`",
  "tangent": "Equation of the tangent line or plane to `of` at the point `at`",
  "tangent_from": "Equation of the tangent to `of` that goes through the point `through`",
- "parametrize": "The `coordinates` of the points that satisfy the `equations`, as functions of new letters",
+ "parametrize": "The `coordinates` of the points that satisfy the `equations`, as functions of new parameters",
  "argmax": "The value of `variable` where `of` is largest under the `conditions`",
- "accelerations": "The accelerations of `positions` that follow from the Lagrangian `of`; `velocities` are letters of their own, `variable` is the time if it occurs",
+ "accelerations": "The accelerations of `positions` that follow from the Lagrangian `of`; `velocities` are symbols of their own, `variable` is the time if it occurs",
  "hamiltonian": "The Hamiltonian in `positions` and `momenta` that belongs to the Lagrangian `of`",
  "poisson_bracket": "The Poisson bracket of the two functions in `of`"
 }

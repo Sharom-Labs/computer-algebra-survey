@@ -1,7 +1,7 @@
 {
  "id": 3006,
  "name": "filter-with-a-sine-input",
- "title": "Voltage behind a low-pass filter",
+ "title": "Response of a low-pass filter",
  "since": "2027.1",
  "topic": "odes",
  "secondary_topics": [],

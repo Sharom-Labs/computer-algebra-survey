@@ -1,7 +1,7 @@
 {
  "id": 2219,
  "name": "minimal-surface-of-revolution-with-fixed-volume",
- "title": "Euler-Lagrange equation for area with a fixed volume",
+ "title": "Euler-Lagrange equation for minimal area with a fixed volume",
  "since": "2027.1",
  "topic": "unknown-functions",
  "secondary_topics": [],

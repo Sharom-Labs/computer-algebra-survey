@@ -253,7 +253,7 @@ def shown(raw):
         body = [", ".join(f"{k} = {show(v)}" for k, v in s.items()) for s in c.get("solutions", [])]
         body += [", ".join(f"{k} = {show(v)}" for k, v in f["element"].items()) + f" for {', '.join(f['parameters'])} in {', '.join(show(v) if isinstance(v, list) else str(v) for v in f['parameters'].values())}" for f in c.get("families", [])]
         body += [show(r) for r in c.get("implicit", [])] + ([show(c["region"])] if "region" in c else [])
-        text = "; ".join(body) or "no solution"
+        text = "; ".join(body) or ("no solution" if c.get("complete", True) else "not solved")
         parts.append(text if c.get("condition") in (None, ["const", "true"]) else f"[if {show(c['condition'])}] {text}")
     return " | ".join(parts)
 

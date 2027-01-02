@@ -1,7 +1,7 @@
 {
  "id": 4023,
  "name": "function-log-of-overflowing-exponential",
- "title": "Logarithm of an exponential that is too large",
+ "title": "Logarithm of an exponential that overflows",
  "since": "2027.1",
  "topic": "fast-numeric-functions",
  "secondary_topics": [],
@@ -144,7 +144,8 @@
  "approach": null,
  "check": {
   "method": "points",
-  "hard_from": 2
+  "hard_from": 2,
+  "extreme": true
  },
  "reference": {
   "kind": "direct",

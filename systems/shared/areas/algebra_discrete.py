@@ -13,7 +13,7 @@ def numbers_only(name, f):
     """For functions that take whole numbers, but no letters."""
     def g(*a):
         if not all(S.sympify(x).is_Integer for x in a):
-            raise NotOffered(f"{name} of letters", "https://docs.sympy.org/latest/modules/ntheory.html and https://docs.sympy.org/latest/modules/functions/combinatorial.html: it takes whole numbers")
+            raise NotOffered(f"{name} of symbols", "https://docs.sympy.org/latest/modules/ntheory.html and https://docs.sympy.org/latest/modules/functions/combinatorial.html: it takes integers")
         return S.sympify(f(*map(int, a)))
     return g
 
@@ -168,7 +168,7 @@ def optimum(one, linear):
             raise NotOffered("optimization with several unknowns, unless it is linear", "https://docs.sympy.org/latest/modules/calculus/index.html: maximum takes one symbol")
         x = names[0]
         if x.is_integer:
-            raise NotOffered("optimization over whole numbers", "https://docs.sympy.org/latest/modules/calculus/index.html: the domain is a part of the real numbers")
+            raise NotOffered("optimization over integers", "https://docs.sympy.org/latest/modules/calculus/index.html: the domain is a part of the real numbers")
         region = S.Reals
         for c in conditions:
             region = region.intersect(S.solveset(c, x, S.Reals))

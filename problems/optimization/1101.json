@@ -1,11 +1,11 @@
 {
  "id": 1101,
  "name": "whole-number-of-units",
- "title": "Best whole number for x (1 - x/100)",
+ "title": "Maximum of x (1 - x/100) over the integers",
  "since": "2027.1",
  "topic": "optimization",
  "secondary_topics": [],
- "subtopic": "whole numbers",
+ "subtopic": "integers",
  "difficulties": [
   "trap"
  ],

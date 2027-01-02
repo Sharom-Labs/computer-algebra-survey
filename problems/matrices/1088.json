@@ -1,41 +1,39 @@
 {
- "id": 1085,
- "name": "exponential-gives-rotation",
- "title": "Exponential of a skew matrix",
+ "id": 1088,
+ "name": "powers-of-the-fibonacci-matrix",
+ "title": "nth power of the Fibonacci matrix",
  "since": "2027.1",
- "topic": "symbolic-matrices",
- "secondary_topics": [],
- "subtopic": "exponential",
- "difficulties": [
-  "trap"
+ "topic": "matrices",
+ "secondary_topics": [
+  "recurrences"
  ],
+ "subtopic": "powers",
+ "difficulties": [],
  "asked_by": "unknown",
  "origin": "textbook",
  "drawn": "chosen",
- "wanted": "The rotation by t.",
- "text": "matrix exponential matrix([0, -t], [t, 0])",
+ "wanted": "Fibonacci numbers.",
+ "text": "power n of matrix([1, 1], [1, 0])",
  "problem": {
-  "operation": "matrix_exponential",
+  "operation": "matrix_power",
   "of": [
    "matrix",
    [
     "list",
-    0,
-    [
-     "negate",
-     "t"
-    ]
+    1,
+    1
    ],
    [
     "list",
-    "t",
+    1,
     0
    ]
-  ]
+  ],
+  "exponent": "n"
  },
  "symbols": {
-  "t": {
-   "domain": "real"
+  "n": {
+   "domain": "natural"
   }
  },
  "functions": [],
@@ -54,34 +52,32 @@
    "steps": [
     {
      "name": "s1",
-     "operation": "matrix_exponential",
+     "operation": "matrix_power",
      "of": [
       "matrix",
       [
        "list",
-       0,
-       [
-        "negate",
-        "t"
-       ]
+       1,
+       1
       ],
       [
        "list",
-       "t",
+       1,
        0
       ]
-     ]
+     ],
+     "exponent": "n"
     }
    ],
    "text": [
-    "s1: matrix exponential matrix([0, -t], [t, 0])"
+    "s1: power n of matrix([1, 1], [1, 0])"
    ]
   }
  ],
  "approach": null,
  "check": {
   "method": "matrix",
-  "value": "matrix([cos(t), -sin(t)], [sin(t), cos(t)])"
+  "value": "matrix([fibonacci(n + 1), fibonacci(n)], [fibonacci(n), fibonacci(n - 1)])"
  },
  "reference": {
   "kind": "Mathematica",

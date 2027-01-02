@@ -1,7 +1,7 @@
 {
  "id": 1039,
  "name": "one-plus-sine-not-negative",
- "title": "Is sin(x) + 1 never negative?",
+ "title": "Is sin(x) + 1 nonnegative?",
  "since": "2027.1",
  "topic": "inequalities",
  "secondary_topics": [],

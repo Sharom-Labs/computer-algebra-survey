@@ -1,7 +1,7 @@
 {
  "id": 4055,
  "name": "plot-narrow-spike",
- "title": "A spike a thousandth wide",
+ "title": "A spike of width 1/1000",
  "since": "2027.1",
  "topic": "plotting",
  "secondary_topics": [],

@@ -1,7 +1,7 @@
 {
  "id": 3020,
  "name": "rod-on-a-spring",
- "title": "Rod that ends in a spring",
+ "title": "Rod with an elastic support",
  "since": "2027.1",
  "topic": "boundary-and-eigenvalue-problems",
  "secondary_topics": [],

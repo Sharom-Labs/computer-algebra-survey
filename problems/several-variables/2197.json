@@ -13,7 +13,7 @@
  "origin": "real-world",
  "origin_kind": "question",
  "drawn": "chosen",
- "wanted": "The least value, which depends on l.",
+ "wanted": "The minimum, which depends on l.",
  "text": "minimum of sqrt((l^4 + x^4)^2/(l^4*x^2))/2 over x with x > 0",
  "problem": {
   "operation": "minimum",

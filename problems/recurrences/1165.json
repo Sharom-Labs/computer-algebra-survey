@@ -1,7 +1,7 @@
 {
  "id": 1165,
  "name": "double-root-with-resonance",
- "title": "A double root that is also in the right side",
+ "title": "Linear recurrence with resonance at a double root",
  "since": "2027.1",
  "topic": "recurrences",
  "secondary_topics": [],

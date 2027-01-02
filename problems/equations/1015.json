@@ -1,7 +1,7 @@
 {
  "id": 1015,
  "name": "cosh-half-over-x",
- "title": "Where cosh(x/2)/x is sqrt(2)",
+ "title": "cosh(x/2)/x = sqrt(2)",
  "since": "2027.1",
  "topic": "equations",
  "secondary_topics": [],

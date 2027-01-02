@@ -1,7 +1,7 @@
 {
  "id": 3159,
  "name": "three-points-in-a-heptagon",
- "title": "Three points on a line in a heptagon",
+ "title": "Three collinear points in a heptagon",
  "since": "2027.1",
  "topic": "geometry-proofs",
  "secondary_topics": [],

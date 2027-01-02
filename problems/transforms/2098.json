@@ -11,7 +11,7 @@
  "origin": "real-world",
  "origin_kind": "question",
  "drawn": "chosen",
- "wanted": "The transform as a function of two letters.",
+ "wanted": "The transform as a function of two parameters.",
  "text": "Fourier transform: integral of 1*(exp(-a*abs(t)))*exp(-2*pi*i*w*t) by t from -oo to oo",
  "problem": {
   "operation": "fourier_transform",

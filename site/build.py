@@ -10,11 +10,13 @@ from html import escape
 from survey import EDITION, RESULTS, ROOT, SURVEY, edition_hash, load, number as full_number, problems, stored_runs
 
 LABELS = [("right", "Right"), ("partly", "Right in part"), ("wrong", "Wrong"), ("none", "No answer")]
-GROUPS = {"right": "right", "wrong": "wrong", **dict.fromkeys(("as asked", "results missing", "condition dropped", "not simplified", "partly answered"), "partly")}
-GAP, UNCONFIRMED = "not supported yet", "not confirmed yet"  # by the survey: neither right nor wrong, and not in any total
+GROUPS = {"right": "right", "wrong": "wrong", **dict.fromkeys(("as asked", "loses accuracy", "results missing", "condition dropped", "not simplified", "partly answered"), "partly")}
+GAP, UNCONFIRMED = "not supported yet", "not confirmed yet"  # by the survey: neither right nor wrong
+OPEN = [("wait", "not run yet"), ("gap", GAP), ("check", "perhaps wrong")]  # ours, not the system's: the part of the bar for what is unknown
+SHORT = {"wait": "not run", "gap": "unsupported", "check": "perhaps wrong"}
 STATES = {"done": "Done", "now": "In work", "next": "Later"}
 FIELDS = [("are correct", lambda r: r["correct"] == "yes"), ("are not correct", lambda r: r["correct"] == "no"), ("are not correct, and come without any warning or condition", lambda r: r["correct"] == "no" and not r["claims"]),
-          ("leave out results", lambda r: r["complete"] == "some missing"), ("drop a condition", lambda r: r["conditions"] == "dropped"), ("state conditions that are too narrow", lambda r: r["conditions"] == "needlessly narrow"),
+          ("lose accuracy by rounding", lambda r: bool(r["notes"].get("accuracy_why"))), ("leave out results", lambda r: r["complete"] == "some missing"), ("drop a condition", lambda r: r["conditions"] == "dropped"), ("state conditions that are too narrow", lambda r: r["conditions"] == "needlessly narrow"),
           ("say that the system can't do it, or return the question", lambda r: r["outcome"] in ("says it can't", "returned unchanged") and r["correct"] != "yes"), ("stop with an error, a crash, or at a limit", lambda r: r["outcome"] in ("error raised", "crashed", "time limit", "memory limit")),
           ("are about something the system doesn't offer", lambda r: r["outcome"] == "not offered")]
 
@@ -39,6 +41,22 @@ def build():
     print(f"2 pages: {len(records)} problems, {len(stored)} systems")
 
 
+def state(r):
+    """Where a stored answer belongs: one of LABELS or OPEN."""
+    return {GAP: "gap", UNCONFIRMED: "check"}.get(r["summary"]) or GROUPS.get(r["summary"], "none")
+
+
+def standing(records, d):
+    """Each problem once for a system: {id: (state, row)}. The plain question counts, not the author's clumsy way; a second way
+    from the documentation counts if it is right."""
+    rows, out = {(r["id"], r["way"]): r for r in d["results"]}, {}
+    for p in records:
+        r, other = rows.get((p["id"], "better" if p["approach"] else p["ways"][0]["name"])), rows.get((p["id"], "documented"))
+        r = other if other and state(other) == "right" else r
+        out[p["id"]] = (state(r) if r else "wait", r)
+    return out
+
+
 def asked(raw):
     """The exact call, so that a reader can repeat it, and what else was asked."""
     call = "; ".join(s["call"] for s in raw["steps"] if "call" in s)
@@ -49,10 +67,11 @@ def results_page(sections, records, stored):
     answers, confirmed = {}, json.loads((RESULTS / "confirmed.json").read_text())
     for d in stored:
         for r in d["results"]:
-            answers.setdefault(r["id"], {}).setdefault(r["way"], {})[d["system"]] = {**{k: r[k] for k in ("summary", "outcome", "correct", "complete", "conditions", "form", "claims", "notes") if r[k] not in (None, [], {}, "not applicable")}, "group": {GAP: "gap", UNCONFIRMED: "check"}.get(r["summary"]) or GROUPS.get(r["summary"], "none"), "answer": r["answer"][:600], **asked(r["raw"]), **({"confirmed": c} if r["summary"] == "wrong" and (c := confirmed.get(d["system"], {}).get(f"{r['id']} {r['way']}")) else {})}
+            answers.setdefault(r["id"], {}).setdefault(r["way"], {})[d["system"]] = {**{k: r[k] for k in ("summary", "outcome", "correct", "complete", "conditions", "form", "claims", "notes") if r[k] not in (None, [], {}, "not applicable")}, "group": state(r), "answer": r["answer"][:600], **asked(r["raw"]), **({"confirmed": c} if r["summary"] in ("wrong", "loses accuracy") and (c := confirmed.get(d["system"], {}).get(f"{r['id']} {r['way']}")) else {})}
     systems = [{**{k: d[k] for k in ("system", "name", "version", "build", "machine")}, "dates": sorted({r["date"] for r in d["results"]})} for d in stored]
+    stands = {d["system"]: standing(records, d) for d in stored}
     kept = ("id", "name", "title", "topic", "secondary_topics", "subtopic", "difficulties", "origin", "origin_kind", "wanted", "text", "approach")
-    rows = [{**{k: p[k] for k in kept if k in p}, "number": full_number(p), **({"notes": n} if (n := re.sub(r" *Level: \w+\.", "", p.get("notes", "")).strip()) else {}), "reference": p["reference"], "ways": [{"name": w["name"], "text": w["text"], "answers": answers.get(p["id"], {}).get(w["name"], {})} for w in p["ways"]],
+    rows = [{**{k: p[k] for k in kept if k in p}, "number": full_number(p), **({"notes": n} if (n := re.sub(r" *Level: \w+\.", "", p.get("notes", "")).strip()) else {}), "reference": p["reference"], "stands": {s: x[p["id"]][0] for s, x in stands.items()}, "ways": [{"name": w["name"], "text": w["text"], "answers": answers.get(p["id"], {}).get(w["name"], {})} for w in p["ways"]],
              "for": p["source"]["written_for"], "site": p["source"]["site"], "url": p["source"]["url"], "license": p["source"]["license"]} for p in records]
     data = {"edition": EDITION, "trial": SURVEY["trial"], "hash": edition_hash(), "systems": systems, "problems": rows, "sections": sections}
     fill("results.template.html", "results.html", name=SURVEY["name"], data=json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"))
@@ -72,29 +91,21 @@ def gap_of(r):
 
 def progress_page(sections, records, stored):
     plan = json.loads((ROOT / "site/plan.json").read_text())
-    counted = {p["id"]: "better" if p["approach"] else p["ways"][0]["name"] for p in records}
-    groups = [{r["id"]: GROUPS.get(r["summary"], "none") for r in d["results"] if r["way"] == counted[r["id"]] and r["summary"] not in (GAP, UNCONFIRMED)} for d in stored]
-    for group, d in zip(groups, stored):  # a second way from the documentation of a system counts if it is right
-        group.update({r["id"]: "right" for r in d["results"] if r["way"] == "documented" and GROUPS.get(r["summary"]) == "right"})
-    gaps = [{r["id"]: r["summary"] for r in d["results"] if r["way"] == counted[r["id"]] and r["summary"] in (GAP, UNCONFIRMED) and g.get(r["id"]) != "right"} for d, g in zip(stored, groups)]
+    stands = [standing(records, d) for d in stored]
     numbers = {p["id"]: full_number(p) for p in records}
-    total, titles, names = len(records), {p["id"]: p["title"] for p in records}, dict(LABELS)
+    total, titles, names = len(records), {p["id"]: p["title"] for p in records}, dict(LABELS + OPEN)
 
-    def cell(group, gap, ids):
-        """Only what ran and can be judged counts. What the survey can't test yet, and what hasn't run, is said beside it."""
-        unable, unsure = (sum(gap.get(i) == k for i in ids) for k in (GAP, UNCONFIRMED))
-        judged = [i for i in ids if i in group]
-        waiting = len(ids) - unable - unsure - len(judged)
-        rest = " · ".join(f"{n:,} {text}" for n, text in ((waiting, "not run yet"), (unable, GAP), (unsure, "perhaps wrong, " + UNCONFIRMED)) if n)
+    def cell(stand, ids):
+        """Every system's number is out of all problems of the row, so that the numbers of a row can be compared."""
         if not ids:
             return '<td class="empty">–</td>'
-        if not judged:
-            return f'<td class="empty"><small>{rest}</small></td>'
-        rest, ids = f'<small class="dim">{rest}</small>' if rest else "", judged
-        c = Counter(group[i] for i in ids)
+        c = Counter(stand[i][0] for i in ids)
+        title = ", ".join(f"{label.lower()}: {c[k]}" for k, label in LABELS + OPEN if c[k])
         bar = "".join(f'<i class="{k}" style="flex:{c[k]}"></i>' for k, _ in LABELS if c[k])
-        title = ", ".join(f"{label}: {c[k]}" for k, label in LABELS if c[k])
-        return f'<td><span class="n">{c["right"]:,} of {len(ids):,} right</span><span class="bar" title="{title}">{bar}</span>{rest}</td>'
+        unknown = sum(c[k] for k, _ in OPEN)
+        bar += f'<i class="unknown" style="flex:{unknown}"></i>' if unknown else ""
+        rest = ", ".join(f"{c[k]:,} {SHORT[k]}" for k, _ in OPEN if c[k])
+        return f'<td><span class="n">{c["right"]:,} of {len(ids):,} right</span><span class="bar" title="{title}">{bar}</span>{f'<small class="dim">({rest})</small>' if rest else ""}</td>'
 
     topics, area = "", None
     for key, t in sections["topics"].items():
@@ -103,7 +114,7 @@ def progress_page(sections, records, stored):
             inside = [p["id"] for p in records if sections["topics"][p["topic"]]["group"] == area]
             number = f"<td>{len(inside):,}</td>" if inside else '<td class="empty">none yet</td>'
             topics += ("</tbody>" if topics else "") + f'<tbody class="sec"><tr class="area"><th scope="rowgroup"><button aria-expanded="true">{t["number"].split(".")[0]} {area}</button></th><td></td>' + "".join(f'<th>{escape(d["name"])}</th>' for d in stored) + "</tr>"
-            topics += f'<tr class="sub"><th scope="row">Subtotal</th>{number}' + "".join(cell(g, x, inside) for g, x in zip(groups, gaps)) + "</tr>"
+            topics += f'<tr class="sub"><th scope="row">Subtotal</th>{number}' + "".join(cell(s, inside) for s in stands) + "</tr>"
             if t["number"].startswith("0."):
                 topics += "".join(f'<tr class="topic"><th scope="row"><a href="#{k}">{text}</a></th><td class="empty">table</td>' + '<td></td>' * len(stored) + "</tr>" for k, text in (("facts", "Facts about each system"), ("functions", "How many functions there are to choose from")))
         ids = [p["id"] for p in records if p["topic"] == key]
@@ -112,24 +123,25 @@ def progress_page(sections, records, stored):
             topics += f'<tr class="topic"><th scope="row" title="{escape(t["meaning"])}">{t["number"]} {t["title"]}</th><td colspan="{1 + len(stored)}" class="empty">empty until every system is timed on a machine that does nothing else</td></tr>'
             continue
         name = f'<button aria-expanded="false" aria-controls="t-{key}">{t["number"]} {t["title"]}</button>' if ids else f'{t["number"]} {t["title"]}'
-        topics += f'<tr class="topic"><th scope="row" title="{escape(t["meaning"])}">{name}</th>{number}' + "".join(cell(g, x, ids) for g, x in zip(groups, gaps)) + "</tr>"
+        topics += f'<tr class="topic"><th scope="row" title="{escape(t["meaning"])}">{name}</th>{number}' + "".join(cell(s, ids) for s in stands) + "</tr>"
         if ids:
-            rows = "".join(f'<li><span class="what"><span class="dim">{numbers[i]}</span> <a href="results.html#{numbers[i]}">{escape(titles[i])}</a></span><span>' + "".join(f'<span class="v"><i class="{g.get(i, "")}"></i>{escape(d["name"])}: {names[g[i]].lower() if i in g else x.get(i, "not run yet")}</span>' for d, g, x in zip(stored, groups, gaps)) + "</span></li>" for i in ids)
+            rows = "".join(f'<li><span class="what"><span class="dim">{numbers[i]}</span> <a href="results.html#{numbers[i]}">{escape(titles[i])}</a></span><span>' + "".join(f'<span class="v"><i class="{s[i][0]}"></i>{escape(d["name"])}: {names[s[i][0]].lower()}</span>' for d, s in zip(stored, stands)) + "</span></li>" for i in ids)
             topics += f'<tr id="t-{key}" class="open" hidden><td colspan="{2 + len(stored)}"><ul>{rows}</ul></td></tr>'
-    topics += f'</tbody><tbody><tr class="total"><th scope="row">All</th><td>{total:,}</td>' + "".join(cell(g, x, list(counted)) for g, x in zip(groups, gaps)) + "</tr></tbody>"
-    tested = [[r for r in d["results"] if r["summary"] not in (GAP, UNCONFIRMED)] for d in stored]
-    fields = "".join(f'<tr><th scope="row">{text}</th>' + "".join(f"<td>{sum(map(test, rows)):,} of {len(rows):,}</td>" for rows in tested) + "</tr>" for text, test in FIELDS)
+    topics += f'</tbody><tbody><tr class="total"><th scope="row">All</th><td>{total:,}</td>' + "".join(cell(s, list(numbers)) for s in stands) + "</tr></tbody>"
+    judged = [[r for k, r in s.values() if k in dict(LABELS)] for s in stands]
+    fields = "".join(f'<tr><th scope="row">{text}</th>' + "".join(f"<td>{sum(map(test, rows)):,} of {total:,}</td>" for rows in judged) + "</tr>" for text, test in FIELDS)
+    fields += '<tr><th scope="row" class="dim">(unknown: not run yet, or the survey can\'t test them yet)</th>' + "".join(f'<td class="dim">({total - len(rows):,} of {total:,})</td>' for rows in judged) + "</tr>"
     origins = ""
     for key, o in sections["origins"].items():
         here = Counter(p.get("origin_kind") for p in records if p["origin"] == key)
         kinds = ", ".join(f"{k}: {here[k]:,}" for k in o["kinds"] if here[k])
         origins += f'<tr><th scope="row">{o["title"]} <span class="dim">{kinds}</span></th><td>{f"{sum(here.values()):,}" if here else "none yet"}</td></tr>'
-    compared = next((g for d, g in zip(stored, groups) if d["system"] == "mathematica"), {})
+    compared = next(({i for i, (k, _) in s.items() if k in dict(LABELS)} for d, s in zip(stored, stands) if d["system"] == "mathematica"), set())
     kinds = Counter("to be run" if p["reference"]["kind"] == "Mathematica" and p["id"] not in compared else p["reference"]["kind"] for p in records)
     references = "".join(f'<tr><th scope="row">{text}</th><td>{kinds[k]:,}</td></tr>' for k, text in (("direct", "Checked with the problem itself"), ("derived", "Worked out, or found out where systems differed"), ("Mathematica", "Mathematica\'s answer, and no other system differs"), ("to be run", "To be compared with Mathematica, which has not run yet; until then, our own expectation")))
     doubtful = {d["name"]: sum(r["summary"] == UNCONFIRMED for r in d["results"]) for d in stored}
     n_doubtful = sum(doubtful.values())
-    unconfirmed = f'<p><strong>{n_doubtful:,} more {'answer' if n_doubtful == 1 else 'answers'} may be wrong</strong> ({", ".join(f"{escape(k)}: {n:,}" for k, n in doubtful.items() if n)}). Our checker says so, but nobody has repeated {'it' if n_doubtful == 1 else 'them'} by hand yet, so this isn\'t counted. In the table it says "perhaps wrong, not confirmed yet".</p>' if any(doubtful.values()) else ""
+    unconfirmed = f'<p><strong>{n_doubtful:,} more {'answer' if n_doubtful == 1 else 'answers'} may be wrong</strong> ({", ".join(f"{escape(k)}: {n:,}" for k, n in doubtful.items() if n)}). Our checker says so, but nobody has repeated {'it' if n_doubtful == 1 else 'them'} by hand yet. In the table it says "perhaps wrong", in the purple part.</p>' if any(doubtful.values()) else ""
     reasons = {}
     for d in stored:
         for r in d["results"]:
@@ -153,6 +165,6 @@ def progress_page(sections, records, stored):
     figures = [(f"{total:,}", "problems so far"), (f"{dozen} of {topics_all}", f"topics with at least a dozen problems; {len(filled)} have one or more"), (f"{real:,}", "from questions, messages, notebooks, and scripts"), (f"{total - real:,}", "from tests and textbooks")]
     fill("index.template.html", "index.html", chosen=f"{by_hand:,} problems were picked by hand to try out the method" + (f", and {total - by_hand:,} were drawn at random from collected programs" if total > by_hand else ""),
          figures="".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in figures), goal_text=f"{dozen} of {topics_all} topics have at least a dozen problems", goal_width=f"{100 * dozen / topics_all:.1f}",
-         legend="".join(f'<span><i class="{k}"></i>{label}</span>' for k, label in LABELS), systems="".join(f'<th scope="col">{escape(d["name"])} <span class="dim">{escape(d["version"])}</span></th>' for d in stored),
+         legend="".join(f'<span><i class="{k}"></i>{label}</span>' for k, label in [*LABELS, ("unknown", "Unknown: not run yet, or the survey can't test it yet")]), systems="".join(f'<th scope="col">{escape(d["name"])} <span class="dim">{escape(d["version"])}</span></th>' for d in stored),
          topics=topics, unconfirmed=unconfirmed, fields=fields, gaps=gap_rows or '<tr><td colspan="4">none</td></tr>', facts=table, facts_read=facts["read"], api=api, api_note=facts["api"]["note"], references=references, origins=origins, milestones="".join(f'<li><span class="s-{s}">{STATES[s]}</span><span>{escape(a)}<small>{escape(b)}</small></span></li>' for s, a, b in plan["milestones"]),
          collections="".join(f'<li style="grid-template-columns:1fr"><span>{escape(a)}<small>{escape(b)}</small></span></li>' for a, b in plan["collections"]), updated=plan["updated"])

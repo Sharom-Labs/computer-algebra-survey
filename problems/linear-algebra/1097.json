@@ -1,9 +1,9 @@
 {
  "id": 1097,
  "name": "hidden-singular-matrix",
- "title": "Kernel of a singular matrix with letters",
+ "title": "Null space of a singular 4 by 4 matrix",
  "since": "2027.1",
- "topic": "symbolic-matrices",
+ "topic": "linear-algebra",
  "secondary_topics": [],
  "subtopic": "kernel",
  "difficulties": [

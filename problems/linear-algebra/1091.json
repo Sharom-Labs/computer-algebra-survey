@@ -1,12 +1,10 @@
 {
  "id": 1091,
  "name": "symmetric-system-with-a-letter",
- "title": "Three equations that lose their solution for one value",
+ "title": "Three linear equations with parameter a",
  "since": "2027.1",
- "topic": "symbolic-matrices",
- "secondary_topics": [
-  "linear-algebra"
- ],
+ "topic": "linear-algebra",
+ "secondary_topics": [],
  "subtopic": "linear systems",
  "difficulties": [
   "conditions"

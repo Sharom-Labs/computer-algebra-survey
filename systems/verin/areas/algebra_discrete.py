@@ -24,14 +24,14 @@ def whole(name, f):
     """For functions that take whole numbers, but no letters."""
     def g(*a):
         if not all(isinstance(x, V.Integer) for x in a):
-            raise NotOffered(f"{name} of letters", "its help: the argument is a whole number")
+            raise NotOffered(f"{name} of symbols", "its help: the argument is an integer")
         r = f(*map(number, a))
         return r if isinstance(r, bool) else V.Integer(r) if isinstance(r, int) else r
     return g
 
 
 HEADS = {"totient": whole("euler_totient", number_theory.euler_totient), "is_prime": whole("is_prime", number_theory.is_prime), "next_prime": whole("next_prime", number_theory.next_prime),
-         "gcd": lacks("the greatest common divisor of whole numbers", "the help of gcd: it is for polynomials"),
+         "gcd": lacks("the greatest common divisor of integers", "the help of gcd: it is for polynomials"),
          **{f: lacks(f"the function {f}") for f in ("stirling1", "stirling2", "partition_count", "bell_number", "catalan_number", "fibonacci", "mod", "power_mod", "inverse_mod", "lcm", "multiplicative_order",
                                                     "jacobi_symbol", "prime_count", "xor", "implies", "iff", "real_cbrt")}}
 
@@ -113,7 +113,7 @@ def names(e):
 
 def coefficient(system, step, results):
     if not isinstance(step["power"], int):
-        raise NotOffered("a coefficient with a letter for the power", "the help of Expression.series_expansion")
+        raise NotOffered("a coefficient with a symbolic power", "the help of Expression.series_expansion")
     f, x = built(system, step, results, "of", "variable")
     return give(system, f.series_expansion(x, at=0, up_to=step["power"]).coefficient_of(x ** step["power"]))
 
@@ -141,7 +141,7 @@ def decomposition(kind, *parts):
 
 def power(system, step, results):
     if not isinstance(step["exponent"], int):
-        raise NotOffered("a power of a matrix with a letter for the exponent", "the help of Expression.matrix_power: the exponent is a whole number")
+        raise NotOffered("a power of a matrix with a symbolic exponent", "the help of Expression.matrix_power: the exponent is an integer")
     return give(system, system.build(step["of"], results).matrix_power(step["exponent"]))
 
 
@@ -180,7 +180,7 @@ def for_all(system, step, results):
     """`solve` has an option for an identity in one symbol; it takes inequalities too, but leaves them unsolved."""
     variables, letters = step["variables"][1:], [x for x in system.symbols if x in set(names(step["claim"])) - set(step["variables"][1:])]
     if len(variables) > 1:
-        raise NotOffered("for all values of several letters", "the help of Expression.solve: for_all is one symbol")
+        raise NotOffered("for all values of several symbols", "the help of Expression.solve: for_all is one symbol")
     return system.solutions(system.build(step["claim"], results).solve(*(system.symbols[x] for x in letters), for_all=system.symbols[variables[0]]), letters)
 
 
@@ -190,7 +190,7 @@ def heads(e):
 
 OPERATIONS = {
     "solve_mod": solve_mod, "solve": solve, "for_all": for_all, "exists": lacks("there is a value"), "solve_recurrence": lacks("recurrences"), "minimize": lacks("optimization"), "maximize": lacks("optimization"),
-    "simplify_logic": lacks("letters for true or false"), "conjunctive_form": lacks("letters for true or false"), "pseudoinverse": lacks("the pseudoinverse"), "least_squares": lacks("least squares"),
+    "simplify_logic": lacks("symbols for true or false"), "conjunctive_form": lacks("symbols for true or false"), "pseudoinverse": lacks("the pseudoinverse"), "least_squares": lacks("least squares"),
     "matrix_square_root": lacks("the square root of a matrix"), "group_order": lacks("groups of permutations"), "count_solutions": lacks("counting solutions"), "continued_fraction": lacks("continued fractions"),
     "decide": decide, "factor": factor, "factor_integer": factor_integer, "groebner_basis": groebner, "eliminate": eliminate, "coefficient": coefficient, "eigenvectors": eigenvectors, "nullspace": nullspace,
     "rank": lambda system, step, results: give(system, system.build(step["of"], results).rank()),

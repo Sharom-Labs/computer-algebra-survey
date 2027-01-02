@@ -1,9 +1,9 @@
 {
  "id": 1065,
  "name": "hilbert-determinant-of-size-ten",
- "title": "Determinant of the Hilbert matrix with ten rows",
+ "title": "Determinant of the 10 by 10 Hilbert matrix",
  "since": "2027.1",
- "topic": "linear-algebra",
+ "topic": "matrices",
  "secondary_topics": [],
  "subtopic": "determinant",
  "difficulties": [

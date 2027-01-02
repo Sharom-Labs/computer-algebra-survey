@@ -1,7 +1,7 @@
 {
  "id": 4045,
  "name": "code-tangent-in-two-cases",
- "title": "A formula with cases",
+ "title": "A piecewise formula",
  "since": "2027.1",
  "topic": "code-generation",
  "secondary_topics": [],

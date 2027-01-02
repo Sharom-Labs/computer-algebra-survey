@@ -1,7 +1,7 @@
 {
  "id": 1037,
  "name": "double-point-counted-once",
- "title": "Three quadrics with a common double point",
+ "title": "Three quadrics with a double intersection point",
  "since": "2027.1",
  "topic": "polynomial-systems",
  "secondary_topics": [],

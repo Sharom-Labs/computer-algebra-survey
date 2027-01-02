@@ -1,7 +1,7 @@
 {
  "id": 2254,
  "name": "two-uniform-numbers-far-apart",
- "title": "P(|X - Y| > 1/2) for two uniform numbers",
+ "title": "P(|X - Y| > 1/2) for two uniform variables",
  "since": "2027.1",
  "topic": "distributions",
  "secondary_topics": [],

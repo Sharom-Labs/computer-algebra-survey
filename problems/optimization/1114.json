@@ -1,11 +1,11 @@
 {
  "id": 1114,
  "name": "knapsack-of-eight",
- "title": "Best choice of eight things with a weight limit",
+ "title": "Knapsack problem with eight items",
  "since": "2027.1",
  "topic": "optimization",
  "secondary_topics": [],
- "subtopic": "whole numbers",
+ "subtopic": "integers",
  "difficulties": [
   "trap"
  ],

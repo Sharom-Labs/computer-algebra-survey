@@ -1,7 +1,7 @@
 {
  "id": 1145,
  "name": "count-solutions-with-sum-100",
- "title": "How many solutions has 2 x + 3 y + z = 100?",
+ "title": "Number of solutions of 2 x + 3 y + z = 100",
  "since": "2027.1",
  "topic": "combinatorics",
  "secondary_topics": [
@@ -13,7 +13,7 @@
  "origin": "real-world",
  "origin_kind": "question",
  "drawn": "chosen",
- "wanted": "784 solutions in positive whole numbers.",
+ "wanted": "784 solutions in positive integers.",
  "text": "count the solutions of 2*x + 3*y + z = 100 for x, y, z",
  "problem": {
   "operation": "count_solutions",

@@ -1,7 +1,7 @@
 {
  "id": 3004,
  "name": "condition-stated-twice",
- "title": "One condition given twice",
+ "title": "An initial condition given twice",
  "since": "2027.1",
  "topic": "odes",
  "secondary_topics": [],

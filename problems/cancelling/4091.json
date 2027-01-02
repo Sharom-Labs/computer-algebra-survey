@@ -1,7 +1,7 @@
 {
  "id": 4091,
  "name": "stop-twice-in-a-row",
- "title": "Two interrupts shortly after each other",
+ "title": "Two interrupts in quick succession",
  "since": "2027.1",
  "topic": "cancelling",
  "secondary_topics": [],

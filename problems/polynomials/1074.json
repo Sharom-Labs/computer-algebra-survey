@@ -12,7 +12,7 @@
  "origin_kind": "question",
  "drawn": "chosen",
  "wanted": "The parts 1, 2s, 3, 4s.",
- "text": "continued fraction (1 + 18*s + 24*s^2)/(6*s + 24*s^2), letter s",
+ "text": "continued fraction (1 + 18*s + 24*s^2)/(6*s + 24*s^2), variable s",
  "problem": {
   "operation": "continued_fraction",
   "of": [
@@ -119,7 +119,7 @@
     }
    ],
    "text": [
-    "s1: continued fraction (1 + 18*s + 24*s^2)/(6*s + 24*s^2), letter s"
+    "s1: continued fraction (1 + 18*s + 24*s^2)/(6*s + 24*s^2), variable s"
    ]
   }
  ],

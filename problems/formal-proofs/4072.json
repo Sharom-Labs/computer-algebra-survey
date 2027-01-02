@@ -1,7 +1,7 @@
 {
  "id": 4072,
  "name": "prove-reciprocal-is-never-zero",
- "title": "1/x is never zero",
+ "title": "1/x is nonzero",
  "since": "2027.1",
  "topic": "formal-proofs",
  "secondary_topics": [],

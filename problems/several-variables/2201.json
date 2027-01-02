@@ -1,11 +1,11 @@
 {
  "id": 2201,
  "name": "smallest-square-in-a-linear-equation",
- "title": "Least t^2 with 3t + 16u = 1 for whole numbers",
+ "title": "Minimum of t^2 with 3t + 16u = 1 over the integers",
  "since": "2027.1",
  "topic": "several-variables",
  "secondary_topics": [],
- "subtopic": "extreme values over whole numbers",
+ "subtopic": "extrema over the integers",
  "difficulties": [
   "trap"
  ],
@@ -13,7 +13,7 @@
  "origin": "real-world",
  "origin_kind": "question",
  "drawn": "chosen",
- "wanted": "The least value over whole numbers.",
+ "wanted": "The minimum over integers.",
  "text": "minimum of t^2 over t, u with 3*t + 16*u = 1",
  "problem": {
   "operation": "minimum",

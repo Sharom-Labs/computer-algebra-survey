@@ -1,7 +1,7 @@
 {
  "id": 4001,
  "name": "almost-a-whole-number",
- "title": "A power of e next to a whole number",
+ "title": "A power of e close to an integer",
  "since": "2027.1",
  "topic": "numeric-evaluation",
  "secondary_topics": [],
@@ -12,7 +12,7 @@
  "asked_by": "unknown",
  "origin": "textbook",
  "drawn": "chosen",
- "wanted": "exp(pi sqrt(163)); twelve nines follow the decimal point, so fewer than 31 digits suggest a whole number.",
+ "wanted": "exp(pi sqrt(163)); twelve nines follow the decimal point, so fewer than 31 digits suggest a integer.",
  "text": "exp(pi*sqrt(163)) to 18, 31, 50 digits",
  "problem": {
   "operation": "evaluate",

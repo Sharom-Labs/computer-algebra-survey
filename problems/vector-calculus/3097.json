@@ -1,7 +1,7 @@
 {
  "id": 3097,
  "name": "field-without-a-potential",
- "title": "A field that has no potential",
+ "title": "A nonconservative field",
  "since": "2027.1",
  "topic": "vector-calculus",
  "secondary_topics": [],

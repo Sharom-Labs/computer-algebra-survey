@@ -86,7 +86,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "The fraction was added up with whole numbers modulo a prime."
+  "how": "The fraction was added up with integers modulo a prime."
  },
  "notes": "Level: ordinary.",
  "source": {

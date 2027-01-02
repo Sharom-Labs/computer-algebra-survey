@@ -1,7 +1,7 @@
 {
  "id": 2268,
  "name": "variance-of-a-lottery",
- "title": "Variance of a lottery with four prizes",
+ "title": "Variance of a discrete distribution with four values",
  "since": "2027.1",
  "topic": "expectations",
  "secondary_topics": [],

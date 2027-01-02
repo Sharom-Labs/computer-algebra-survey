@@ -1,7 +1,7 @@
 {
  "id": 1104,
  "name": "farthest-corner-of-a-square",
- "title": "Farthest point of a square",
+ "title": "Point of a square farthest from a given point",
  "since": "2027.1",
  "topic": "optimization",
  "secondary_topics": [],

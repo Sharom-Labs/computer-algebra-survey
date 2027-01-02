@@ -1,7 +1,7 @@
 {
  "id": 4030,
  "name": "function-sine-plus-cosine",
- "title": "A function of two numbers",
+ "title": "A function of two variables",
  "since": "2027.1",
  "topic": "fast-numeric-functions",
  "secondary_topics": [],
@@ -118,7 +118,8 @@
  "check": {
   "method": "points",
   "hard_from": 2,
-  "strict": true
+  "strict": true,
+  "extreme": true
  },
  "reference": {
   "kind": "direct",

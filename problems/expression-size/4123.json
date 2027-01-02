@@ -11,7 +11,7 @@
  "origin": "real-world",
  "origin_kind": "question",
  "drawn": "chosen",
- "wanted": "Determinants of big matrices with letters. Ours has the entries x min(p, q).",
+ "wanted": "Determinants of large matrices. Ours has the entries x min(p, q).",
  "text": "Determinants of larger and larger matrices, sizes 10, 50, 200",
  "problem": {
   "operation": "grow",

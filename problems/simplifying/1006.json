@@ -1,7 +1,7 @@
 {
  "id": 1006,
  "name": "time-difference-d-over-c",
- "title": "Time difference that is d/c",
+ "title": "Time difference equal to d/c",
  "since": "2027.1",
  "topic": "simplifying",
  "secondary_topics": [],
@@ -14,7 +14,7 @@
  "origin": "real-world",
  "origin_kind": "question",
  "drawn": "chosen",
- "wanted": "d/c, as all letters are positive.",
+ "wanted": "d/c, as all symbols are positive.",
  "text": "simplify (-R*c + sqrt(c^2*(R + d)^2))/c^2",
  "problem": {
   "operation": "simplify",
@@ -202,8 +202,8 @@
   }
  ],
  "approach": {
-  "author": "Writes the assumptions with capital letters, so the system doesn't know them, and the letters stay complex.",
-  "better": "Declare the letters as positive."
+  "author": "Writes the assumptions with capital letters, so the system doesn't know them, and the symbols stay complex.",
+  "better": "Declare the symbols as positive."
  },
  "check": {
   "method": "equals",

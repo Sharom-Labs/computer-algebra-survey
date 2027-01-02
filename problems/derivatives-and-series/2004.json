@@ -1,7 +1,7 @@
 {
  "id": 2004,
  "name": "series-of-a-nested-square-root-with-letters",
- "title": "Expansion of a nested square root with five letters",
+ "title": "Expansion of a nested square root with five parameters",
  "since": "2027.1",
  "topic": "derivatives-and-series",
  "secondary_topics": [],
@@ -13,7 +13,7 @@
  "origin": "real-world",
  "origin_kind": "discussion",
  "drawn": "chosen",
- "wanted": "The first terms of the expansion with all letters kept.",
+ "wanted": "The first terms of the expansion with all symbols kept.",
  "text": "series of sqrt((a + b*x^2 + sqrt(c + d*x^2 + g*x^4))/2) in x at 0, terms below order 5",
  "problem": {
   "operation": "series",

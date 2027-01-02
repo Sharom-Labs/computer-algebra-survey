@@ -1,39 +1,39 @@
 {
- "id": 1088,
- "name": "powers-of-the-fibonacci-matrix",
- "title": "nth power of the Fibonacci matrix",
+ "id": 1093,
+ "name": "two-letters-eigenvalues",
+ "title": "Eigenvalues of [[a, b], [b, a]]",
  "since": "2027.1",
- "topic": "symbolic-matrices",
- "secondary_topics": [
-  "recurrences"
- ],
- "subtopic": "powers",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "eigenvalues",
  "difficulties": [],
  "asked_by": "unknown",
  "origin": "textbook",
  "drawn": "chosen",
- "wanted": "Fibonacci numbers.",
- "text": "power n of matrix([1, 1], [1, 0])",
+ "wanted": "a + b and a - b.",
+ "text": "eigenvalues matrix([a, b], [b, a])",
  "problem": {
-  "operation": "matrix_power",
+  "operation": "eigenvalues",
   "of": [
    "matrix",
    [
     "list",
-    1,
-    1
+    "a",
+    "b"
    ],
    [
     "list",
-    1,
-    0
+    "b",
+    "a"
    ]
-  ],
-  "exponent": "n"
+  ]
  },
  "symbols": {
-  "n": {
-   "domain": "natural"
+  "a": {
+   "domain": "real"
+  },
+  "b": {
+   "domain": "real"
   }
  },
  "functions": [],
@@ -52,36 +52,34 @@
    "steps": [
     {
      "name": "s1",
-     "operation": "matrix_power",
+     "operation": "eigenvalues",
      "of": [
       "matrix",
       [
        "list",
-       1,
-       1
+       "a",
+       "b"
       ],
       [
        "list",
-       1,
-       0
+       "b",
+       "a"
       ]
-     ],
-     "exponent": "n"
+     ]
     }
    ],
    "text": [
-    "s1: power n of matrix([1, 1], [1, 0])"
+    "s1: eigenvalues matrix([a, b], [b, a])"
    ]
   }
  ],
  "approach": null,
  "check": {
-  "method": "matrix",
-  "value": "matrix([fibonacci(n + 1), fibonacci(n)], [fibonacci(n), fibonacci(n - 1)])"
+  "method": "eigenvalues"
  },
  "reference": {
-  "kind": "Mathematica",
-  "how": "Worked out by hand; Mathematica 15.0.0 gives the same."
+  "kind": "direct",
+  "how": "The checker compares with numeric eigenvalues."
  },
  "notes": "",
  "source": {

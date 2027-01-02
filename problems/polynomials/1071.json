@@ -1,7 +1,7 @@
 {
  "id": 1071,
  "name": "irreducible-of-degree-nine",
- "title": "A polynomial of degree 9 that can't be factored",
+ "title": "An irreducible polynomial of degree 9",
  "since": "2027.1",
  "topic": "polynomials",
  "secondary_topics": [],

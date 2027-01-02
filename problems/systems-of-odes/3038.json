@@ -1,7 +1,7 @@
 {
  "id": 3038,
  "name": "start-values-against-an-algebraic-equation",
- "title": "Circuit with impossible start values",
+ "title": "Circuit with inconsistent initial values",
  "since": "2027.1",
  "topic": "systems-of-odes",
  "secondary_topics": [],

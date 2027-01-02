@@ -1,7 +1,7 @@
 {
  "id": 4172,
  "name": "units-time-of-one-cycle",
- "title": "One over two gigahertz",
+ "title": "Reciprocal of two gigahertz",
  "since": "2027.1",
  "topic": "units",
  "secondary_topics": [],

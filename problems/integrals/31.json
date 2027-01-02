@@ -1,7 +1,7 @@
 {
  "id": 31,
  "name": "maxima-power-rule",
- "title": "Power rule with a letter as exponent",
+ "title": "Power rule for x^n",
  "since": "2027.1",
  "topic": "integrals",
  "secondary_topics": [],

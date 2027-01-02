@@ -1,7 +1,7 @@
 {
  "id": 1168,
  "name": "three-people-truth-or-lie",
- "title": "Who of three people tells the truth?",
+ "title": "Knights and knaves with three people",
  "since": "2027.1",
  "topic": "sets-and-logic",
  "secondary_topics": [],

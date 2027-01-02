@@ -1,7 +1,7 @@
 {
  "id": 2204,
  "name": "ball-cut-by-a-cylinder",
- "title": "Volume cut from a ball by a cylinder through its center",
+ "title": "Volume of the intersection of a ball and a cylinder through its center",
  "since": "2027.1",
  "topic": "several-variables",
  "secondary_topics": [],

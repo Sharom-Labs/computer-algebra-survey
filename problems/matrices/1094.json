@@ -1,38 +1,43 @@
 {
- "id": 1093,
- "name": "two-letters-eigenvalues",
- "title": "Eigenvalues of a symmetric matrix with letters",
+ "id": 1094,
+ "name": "inverse-with-a-letter",
+ "title": "Inverse of a tridiagonal matrix with parameter t",
  "since": "2027.1",
- "topic": "symbolic-matrices",
+ "topic": "matrices",
  "secondary_topics": [],
- "subtopic": "eigenvalues",
+ "subtopic": "inverse",
  "difficulties": [],
  "asked_by": "unknown",
  "origin": "textbook",
  "drawn": "chosen",
- "wanted": "a + b and a - b.",
- "text": "eigenvalues matrix([a, b], [b, a])",
+ "wanted": "With the denominator 1 - 2t^2.",
+ "text": "inverse matrix([1, t, 0], [t, 1, t], [0, t, 1])",
  "problem": {
-  "operation": "eigenvalues",
+  "operation": "inverse",
   "of": [
    "matrix",
    [
     "list",
-    "a",
-    "b"
+    1,
+    "t",
+    0
    ],
    [
     "list",
-    "b",
-    "a"
+    "t",
+    1,
+    "t"
+   ],
+   [
+    "list",
+    0,
+    "t",
+    1
    ]
   ]
  },
  "symbols": {
-  "a": {
-   "domain": "real"
-  },
-  "b": {
+  "t": {
    "domain": "real"
   }
  },
@@ -52,34 +57,42 @@
    "steps": [
     {
      "name": "s1",
-     "operation": "eigenvalues",
+     "operation": "inverse",
      "of": [
       "matrix",
       [
        "list",
-       "a",
-       "b"
+       1,
+       "t",
+       0
       ],
       [
        "list",
-       "b",
-       "a"
+       "t",
+       1,
+       "t"
+      ],
+      [
+       "list",
+       0,
+       "t",
+       1
       ]
      ]
     }
    ],
    "text": [
-    "s1: eigenvalues matrix([a, b], [b, a])"
+    "s1: inverse matrix([1, t, 0], [t, 1, t], [0, t, 1])"
    ]
   }
  ],
  "approach": null,
  "check": {
-  "method": "eigenvalues"
+  "method": "inverse"
  },
  "reference": {
   "kind": "direct",
-  "how": "The checker compares with numeric eigenvalues."
+  "how": "The checker multiplies back."
  },
  "notes": "",
  "source": {

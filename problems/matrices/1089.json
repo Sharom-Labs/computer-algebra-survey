@@ -1,49 +1,39 @@
 {
- "id": 1096,
- "name": "characteristic-polynomial-with-letters",
- "title": "Characteristic polynomial of a general matrix with two rows",
+ "id": 1089,
+ "name": "powers-of-a-jordan-block",
+ "title": "nth power of a non-diagonalizable matrix",
  "since": "2027.1",
- "topic": "symbolic-matrices",
+ "topic": "matrices",
  "secondary_topics": [],
- "subtopic": "characteristic polynomial",
- "difficulties": [],
+ "subtopic": "powers",
+ "difficulties": [
+  "trap"
+ ],
  "asked_by": "unknown",
  "origin": "textbook",
  "drawn": "chosen",
- "wanted": "x^2 - (a + d) x + ad - bc.",
- "text": "characteristic polynomial matrix([a, b], [c, d]), letter x",
+ "wanted": "2^n on the diagonal, and n 2^(n - 1) in the corner.",
+ "text": "power n of matrix([2, 1], [0, 2])",
  "problem": {
-  "operation": "characteristic_polynomial",
+  "operation": "matrix_power",
   "of": [
    "matrix",
    [
     "list",
-    "a",
-    "b"
+    2,
+    1
    ],
    [
     "list",
-    "c",
-    "d"
+    0,
+    2
    ]
   ],
-  "variable": "x"
+  "exponent": "n"
  },
  "symbols": {
-  "a": {
-   "domain": "complex"
-  },
-  "b": {
-   "domain": "complex"
-  },
-  "c": {
-   "domain": "complex"
-  },
-  "d": {
-   "domain": "complex"
-  },
-  "x": {
-   "domain": "complex"
+  "n": {
+   "domain": "natural"
   }
  },
  "functions": [],
@@ -62,32 +52,32 @@
    "steps": [
     {
      "name": "s1",
-     "operation": "characteristic_polynomial",
+     "operation": "matrix_power",
      "of": [
       "matrix",
       [
        "list",
-       "a",
-       "b"
+       2,
+       1
       ],
       [
        "list",
-       "c",
-       "d"
+       0,
+       2
       ]
      ],
-     "variable": "x"
+     "exponent": "n"
     }
    ],
    "text": [
-    "s1: characteristic polynomial matrix([a, b], [c, d]), letter x"
+    "s1: power n of matrix([2, 1], [0, 2])"
    ]
   }
  ],
  "approach": null,
  "check": {
-  "method": "proportional",
-  "value": "x^2 - (a + d)*x + a*d - b*c"
+  "method": "matrix",
+  "value": "matrix([2^n, n*2^(n - 1)], [0, 2^n])"
  },
  "reference": {
   "kind": "Mathematica",

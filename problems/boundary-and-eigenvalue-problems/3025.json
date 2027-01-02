@@ -1,7 +1,7 @@
 {
  "id": 3025,
  "name": "value-at-one-end-slope-at-the-other",
- "title": "u'' + u + 1 = 0 with a value and a slope",
+ "title": "u'' + u + 1 = 0 with mixed boundary conditions",
  "since": "2027.1",
  "topic": "boundary-and-eigenvalue-problems",
  "secondary_topics": [],

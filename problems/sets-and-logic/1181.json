@@ -1,7 +1,7 @@
 {
  "id": 1181,
  "name": "square-at-most-one-as-set",
- "title": "The numbers whose square is at most 1",
+ "title": "The set of x with x^2 <= 1",
  "since": "2027.1",
  "topic": "sets-and-logic",
  "secondary_topics": [

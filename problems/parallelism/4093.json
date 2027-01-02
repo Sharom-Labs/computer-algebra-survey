@@ -1,7 +1,7 @@
 {
  "id": 4093,
  "name": "parallel-different-assumptions",
- "title": "The same letter with different assumptions",
+ "title": "Same symbol with different assumptions",
  "since": "2027.1",
  "topic": "parallelism",
  "secondary_topics": [],
@@ -14,8 +14,8 @@
  "origin": "contrived",
  "drawn": "chosen",
  "tests": "Whether assumptions of one worker leak into another: one letter is positive, the other negative.",
- "wanted": "sqrt(x^2) for a positive and sqrt(y^2) for a negative letter, at the same time.",
- "text": "The same letter with different assumptions: 6 questions, 3 times over",
+ "wanted": "sqrt(x^2) for a positive and sqrt(y^2) for a negative symbol, at the same time.",
+ "text": "The same symbol with different assumptions: 6 questions, 3 times over",
  "problem": {
   "operation": "parallel",
   "jobs": [
@@ -139,7 +139,7 @@
     }
    ],
    "text": [
-    "s1: The same letter with different assumptions: 6 questions, 3 times over, by threads"
+    "s1: The same symbol with different assumptions: 6 questions, 3 times over, by threads"
    ]
   },
   {
@@ -196,7 +196,7 @@
     }
    ],
    "text": [
-    "s1: The same letter with different assumptions: 6 questions, 3 times over, by processes"
+    "s1: The same symbol with different assumptions: 6 questions, 3 times over, by processes"
    ]
   }
  ],

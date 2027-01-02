@@ -374,6 +374,11 @@ def _findings(problem, way, answer):
     raise Unknown(method)
 
 
+def unsolved(case):
+    """Is this case left open? That is no statement that there is no solution."""
+    return not case.get("complete", True) and not any(case.get(k) for k in ("solutions", "families", "implicit", "region"))
+
+
 def chosen(cases, env):
     """The case that holds at a parameter point."""
     for c in cases:
@@ -388,7 +393,7 @@ def outside(x, d):
     if d.get("domain", "complex") != "complex" and isinstance(x, mp.mpc):
         return "not real"
     if whole and abs(x - mp.nint(x)) > near:
-        return "not a whole number"
+        return "not an integer"
     if sign == "nonzero":
         return "0, which the problem excludes" if abs(x) <= near else ""
     if d.get("domain") == "natural" and not sign:
@@ -477,6 +482,8 @@ def solutions(problem, check, goal, answer, points, tolerance):
         case, got = chosen(answer["cases"], env), []
         if case is None:
             raise Excluded("outside the conditions")
+        if unsolved(case):
+            raise Undefined("the system left this case unsolved")
 
         def add(row, env, text, free=()):
             # a solution with its own condition is none where the condition doesn't hold
@@ -514,7 +521,7 @@ def solutions(problem, check, goal, answer, points, tolerance):
                     continue
                 if isinstance(x, (mp.mpf, mp.mpc)) and outside(x, d):
                     if free:  # right wherever the values are allowed, and the answer doesn't say where that is
-                        unstated.append(f"{u} = {mp.nstr(x, 6)} is {outside(x, d)}{where}, and the answer doesn't say for which letters it is allowed")
+                        unstated.append(f"{u} = {mp.nstr(x, 6)} is {outside(x, d)}{where}, and the answer doesn't say for which parameter values it is allowed")
                         allowed.append(has_member(row, free, env))
                         break
                     return f"{u} = {mp.nstr(x, 6)} is {outside(x, d)}{where}", "", False
@@ -539,7 +546,7 @@ def solutions(problem, check, goal, answer, points, tolerance):
             if not any(all(same(s[u], d[u], 1e-10) for u in unknowns) for d in distinct):
                 distinct.append(s)
         if "count" in check and len(distinct) < check["count"]:
-            return "", f"{len(distinct)} of {check['count']}{where}", True
+            return "", f"only {len(distinct)} of {check['count']} solutions{where}", True
         if not got and not whole:
             raise Undefined("says that there is no solution, which we can't confirm")
         return "", "", whole or "count" in check
@@ -570,10 +577,15 @@ def solutions(problem, check, goal, answer, points, tolerance):
             wrong, lacks, _ = at(p, known, listed=bool(known))
         except Undefined:
             continue
-        dropped = dropped or wrong or (lacks and f"missing {lacks}")
+        dropped = dropped or wrong or lost(lacks)
     complete = "some missing" if missing else "every result" if whole else "not known"
     conditions = "dropped" if dropped else "needlessly narrow" if left_out and check.get("known") else "all stated" if states else "none needed" if not params or check.get("special") else "not known"
-    return found("yes", complete, conditions, complete_why=missing or ("" if whole else "a search found no others" if says_all else "the system gives one solution of possibly several"), conditions_why=dropped or left_out)
+    return found("yes", complete, conditions, complete_why=lost(missing) or ("" if whole else "a search found no others" if says_all else "the system gives one solution of possibly several"), conditions_why=dropped or left_out)
+
+
+def lost(text):
+    """Names what an answer leaves out, so that nobody takes it for the answer."""
+    return text if not text or text.startswith("only ") else f"missing: {text}"
 
 
 def text_of(solution, unknowns):
@@ -616,7 +628,7 @@ def region(goal, check, answer):
         if inside(t) and not want:
             return found("no", "not known", correct_why=f"{x} = {mp.nstr(t, 6)} does not belong to the solutions")
         if want and not inside(t):
-            missing = missing or f"{x} = {mp.nstr(t, 6)}"
+            missing = missing or f"missing: {x} = {mp.nstr(t, 6)}"
     return found("yes", "some missing" if missing else "every result", "not applicable", complete_why=missing)
 
 
@@ -690,7 +702,7 @@ def ode(problem, check, goal, answer, points):
                 return found("no", "not known", correct_why=f"{f} has the value {mp.nstr(got, 6) if got is not None else 'undefined'} at the start")
     if not good:
         return found("undecided", "not known", correct_why="undefined at every point")
-    missing = f"{most} of {check['constants']} independent constants" if most < check["constants"] else ""
+    missing = f"only {most} of {check['constants']} independent constants" if most < check["constants"] else ""
     # all constants are there; a nonlinear equation may still have singular solutions
     return found("yes", "some missing" if missing else "every result" if check.get("linear") or goal.get("initial") else "not known", "all stated" if states else "not known" if set(problem["symbols"]) - {t} else "none needed",
                  complete_why=missing or ("" if check.get("linear") or goal.get("initial") else "has all constants; further single solutions weren't looked for"))

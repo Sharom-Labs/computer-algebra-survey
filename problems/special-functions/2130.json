@@ -1,7 +1,7 @@
 {
  "id": 2130,
  "name": "digamma-at-one-quarter",
- "title": "digamma(1/4) with elementary constants",
+ "title": "digamma(1/4) in elementary constants",
  "since": "2027.1",
  "topic": "special-functions",
  "secondary_topics": [],

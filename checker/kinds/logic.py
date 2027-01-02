@@ -35,7 +35,7 @@ def _logic(problem, check, goal, answer, points):
             return found("yes", "some missing", complete_why="not a conjunction of clauses")
     most = check.get("letters")
     if most is not None and letters(got) > most:
-        return found("yes", "some missing", complete_why=f"{letters(got)} letters, where {most} are enough")
+        return found("yes", "some missing", complete_why=f"{letters(got)} literals, where {most} are enough")
     return found("yes", "every result", "none needed")
 
 
@@ -58,7 +58,7 @@ def _assignments(problem, check, goal, answer, points):
         return found("yes" if got or want is None else "no", "every result", "none needed", correct_why="" if got or want is None else "it can be satisfied")
     missing = next((p for p in itertools.product((False, True), repeat=len(names)) if claim(p) and p not in got), None)
     if missing:
-        return found("yes" if got else "no", "some missing", correct_why="" if got else "it can be satisfied", complete_why=", ".join(f"{u} = {str(x).lower()}" for u, x in zip(names, missing)))
+        return found("yes" if got else "no", "some missing", correct_why="" if got else "it can be satisfied", complete_why="missing: " + ", ".join(f"{u} = {str(x).lower()}" for u, x in zip(names, missing)))
     return found("yes", "every result", "none needed")
 
 

@@ -173,7 +173,8 @@
  "approach": null,
  "check": {
   "method": "points",
-  "hard_from": 2
+  "hard_from": 2,
+  "extreme": true
  },
  "reference": {
   "kind": "direct",

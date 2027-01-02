@@ -1,7 +1,7 @@
 {
  "id": 3152,
  "name": "means-with-one-mirrored-triangle",
- "title": "Centers between equilateral triangles, one mirrored",
+ "title": "Centers of equilateral triangles, one reflected",
  "since": "2027.1",
  "topic": "geometry-proofs",
  "secondary_topics": [],

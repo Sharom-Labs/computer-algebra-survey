@@ -1,7 +1,7 @@
 {
  "id": 3041,
  "name": "two-populations-with-an-open-rate",
- "title": "Two coupled densities with an open rate",
+ "title": "Two coupled densities with an arbitrary rate",
  "since": "2027.1",
  "topic": "systems-of-odes",
  "secondary_topics": [],

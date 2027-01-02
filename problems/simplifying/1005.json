@@ -1,7 +1,7 @@
 {
  "id": 1005,
  "name": "root-of-square-of-sum-with-root",
- "title": "Root of the square of y + sqrt(x^2 + y^2)",
+ "title": "Square root of (y + sqrt(x^2 + y^2))^2",
  "since": "2027.1",
  "topic": "simplifying",
  "secondary_topics": [],

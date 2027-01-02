@@ -1,7 +1,7 @@
 {
  "id": 1179,
  "name": "common-part-of-two-intervals",
- "title": "Common part of two intervals",
+ "title": "Intersection of two intervals",
  "since": "2027.1",
  "topic": "sets-and-logic",
  "secondary_topics": [

@@ -1,7 +1,7 @@
 {
  "id": 4044,
  "name": "code-small-powers",
- "title": "Small powers",
+ "title": "Small integer powers",
  "since": "2027.1",
  "topic": "code-generation",
  "secondary_topics": [],
@@ -253,7 +253,8 @@
  "approach": null,
  "check": {
   "method": "code",
-  "hard_from": 3
+  "hard_from": 3,
+  "extreme": true
  },
  "reference": {
   "kind": "direct",

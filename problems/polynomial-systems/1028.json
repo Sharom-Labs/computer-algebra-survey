@@ -1,7 +1,7 @@
 {
  "id": 1028,
  "name": "two-unknowns-to-eliminate",
- "title": "Four equations, two of whose unknowns are only in the way",
+ "title": "Eliminating two unknowns from four equations",
  "since": "2027.1",
  "topic": "polynomial-systems",
  "secondary_topics": [],

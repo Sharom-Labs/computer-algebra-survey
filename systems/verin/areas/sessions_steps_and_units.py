@@ -79,7 +79,7 @@ def grown(system, step, n):
     if then:
         op = then["operation"]
         if op == "coefficient":
-            raise NotImplementedError("the coefficient of a product of several letters")
+            raise NotImplementedError("the coefficient of a product of several symbols")
         e = e.matrix_power(then["power"]) if op == "matrix_power" else system.run({**then, "of": ["ref", "grown"]}, {"grown": e})[0]
     if probe["kind"] == "terms":
         return str(len(str(e).replace(" - ", " + ").split(" + ")))

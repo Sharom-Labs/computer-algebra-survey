@@ -1,7 +1,7 @@
 {
  "id": 4090,
  "name": "stop-symbolic-inverse",
- "title": "The inverse of a large matrix with letters",
+ "title": "Inverse of a large matrix",
  "since": "2027.1",
  "topic": "cancelling",
  "secondary_topics": [],
@@ -13,7 +13,7 @@
  "origin": "real-world",
  "origin_kind": "question",
  "drawn": "chosen",
- "wanted": "Stop the inversion of a matrix with letters.",
+ "wanted": "Stop the inversion of a matrix.",
  "text": "stop a long inverse, then inverse matrix([x, 1], [1, 2]) and determinant matrix([x, 1], [1, 2])",
  "problem": {
   "operation": "interrupt",

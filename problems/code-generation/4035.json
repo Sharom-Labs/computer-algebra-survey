@@ -452,7 +452,8 @@
  "approach": null,
  "check": {
   "method": "code",
-  "hard_from": 2
+  "hard_from": 2,
+  "extreme": true
  },
  "reference": {
   "kind": "direct",

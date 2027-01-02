@@ -1,7 +1,7 @@
 {
  "id": 2017,
  "name": "inverse-of-x-plus-sine-as-a-series",
- "title": "Solve x + sin(x) = y for x as a series",
+ "title": "Series solution of x + sin(x) = y for x",
  "since": "2027.1",
  "topic": "derivatives-and-series",
  "secondary_topics": [],

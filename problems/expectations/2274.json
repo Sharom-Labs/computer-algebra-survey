@@ -1,7 +1,7 @@
 {
  "id": 2274,
  "name": "expected-distance-of-two-uniform-numbers",
- "title": "E|X - Y| for two uniform numbers",
+ "title": "E|X - Y| for two uniform variables",
  "since": "2027.1",
  "topic": "expectations",
  "secondary_topics": [],

@@ -1,7 +1,7 @@
 {
  "id": 3148,
  "name": "harmonic-quadrilateral",
- "title": "Three points on a line for a harmonic quadrilateral",
+ "title": "Three collinear points for a harmonic quadrilateral",
  "since": "2027.1",
  "topic": "geometry-proofs",
  "secondary_topics": [],

@@ -1,7 +1,7 @@
 {
  "id": 1116,
  "name": "power-of-two-minus-power-of-five",
- "title": "2^x = 5^y + 3",
+ "title": "2^x = 5^y + 3 in integers",
  "since": "2027.1",
  "topic": "number-theory",
  "secondary_topics": [],

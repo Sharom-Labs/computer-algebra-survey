@@ -1,7 +1,7 @@
 {
  "id": 1175,
  "name": "exclusive-or-in-conjunctive-form",
- "title": "Exclusive or of three letters as a conjunction",
+ "title": "Conjunctive normal form of x xor y xor z",
  "since": "2027.1",
  "topic": "sets-and-logic",
  "secondary_topics": [],
@@ -10,7 +10,7 @@
  "asked_by": "unknown",
  "origin": "textbook",
  "drawn": "chosen",
- "wanted": "Four clauses with three letters each.",
+ "wanted": "Four clauses with three literals each.",
  "text": "conjunctive form xor(x, y, z)",
  "problem": {
   "operation": "conjunctive_form",

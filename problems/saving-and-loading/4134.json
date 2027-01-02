@@ -1,7 +1,7 @@
 {
  "id": 4134,
  "name": "save-a-letter-that-is-positive",
- "title": "Is the letter still positive?",
+ "title": "Does the symbol keep its sign?",
  "since": "2027.1",
  "topic": "saving-and-loading",
  "secondary_topics": [],
@@ -14,7 +14,7 @@
  "origin": "real-world",
  "origin_kind": "question",
  "drawn": "chosen",
- "wanted": "Everything that an expression depends on is in the file. Our letter is positive, which sqrt(x^2) = x needs.",
+ "wanted": "Everything that an expression depends on is in the file. Our symbol is positive, which sqrt(x^2) = x needs.",
  "text": "save x, and open it in a new session",
  "problem": {
   "operation": "save",

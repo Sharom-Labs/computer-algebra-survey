@@ -1,7 +1,7 @@
 {
  "id": 1067,
  "name": "rows-with-common-relation",
- "title": "Kernel of a matrix with two free columns",
+ "title": "Null space of dimension 2",
  "since": "2027.1",
  "topic": "linear-algebra",
  "secondary_topics": [],

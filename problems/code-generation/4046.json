@@ -1,7 +1,7 @@
 {
  "id": 4046,
  "name": "code-thirds",
- "title": "Fractions in code",
+ "title": "Rational numbers in code",
  "since": "2027.1",
  "topic": "code-generation",
  "secondary_topics": [],
@@ -321,7 +321,8 @@
  "approach": null,
  "check": {
   "method": "code",
-  "hard_from": 2
+  "hard_from": 2,
+  "extreme": true
  },
  "reference": {
   "kind": "direct",

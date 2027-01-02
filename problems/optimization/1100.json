@@ -1,7 +1,7 @@
 {
  "id": 1100,
  "name": "farthest-point-of-a-quartic",
- "title": "Farthest point of a curve of degree 4 from the origin",
+ "title": "Point of a quartic curve farthest from the origin",
  "since": "2027.1",
  "topic": "optimization",
  "secondary_topics": [],

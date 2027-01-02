@@ -1,7 +1,7 @@
 {
  "id": 1068,
  "name": "quartic-over-the-reals",
- "title": "Factors of x^4 + 17 x^2 + 12 with real coefficients",
+ "title": "Factorization of x^4 + 17 x^2 + 12 over the reals",
  "since": "2027.1",
  "topic": "polynomials",
  "secondary_topics": [],

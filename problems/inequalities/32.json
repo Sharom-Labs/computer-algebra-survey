@@ -1,7 +1,7 @@
 {
  "id": 32,
  "name": "maxima-arctan-tan",
- "title": "arctan(tan(x + y)) in the main strip",
+ "title": "arctan(tan(x + y)) on the principal branch",
  "since": "2027.1",
  "topic": "inequalities",
  "secondary_topics": [

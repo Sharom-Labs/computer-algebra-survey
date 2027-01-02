@@ -43,7 +43,7 @@ python3 survey.py check                  # checks the records, the checker, and 
 
 ## A record
 
-`wanted` says in words what the author was after. `problem` holds the question, `symbols` the domain and sign of each letter,
+`wanted` says in words what the author was after. `problem` holds the question, `symbols` the domain and sign of each symbol,
 `ways` the steps to run, `check` how an answer is checked, and `source` the link. Expressions are trees: an integer, a symbol, or
 `[head, argument, ...]`. Nothing in them is evaluated or reordered, because `1/0` or `sqrt(x^2)` is often the point of the question.
 

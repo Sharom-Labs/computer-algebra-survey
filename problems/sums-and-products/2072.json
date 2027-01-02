@@ -1,7 +1,7 @@
 {
  "id": 2072,
  "name": "alternating-sum-of-two-binomials",
- "title": "Alternating sum of C(c, j) C(j m, k) without its ends",
+ "title": "Alternating sum of C(c, j) C(j m, k) without its first and last terms",
  "since": "2027.1",
  "topic": "sums-and-products",
  "secondary_topics": [],

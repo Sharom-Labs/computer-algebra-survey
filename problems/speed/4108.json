@@ -13,7 +13,7 @@
  "origin": "real-world",
  "origin_kind": "question",
  "drawn": "chosen",
- "wanted": "The 24th power of a sum of six letters, multiplied out.",
+ "wanted": "The 24th power of a sum of six symbols, multiplied out.",
  "text": "(x + y + z + a + b + c)^24",
  "problem": {
   "operation": "grow",
@@ -126,7 +126,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "A power n of a sum of six letters has C(n + 5, 5) terms."
+  "how": "A power n of a sum of six symbols has C(n + 5, 5) terms."
  },
  "notes": "Level: hard.",
  "source": {

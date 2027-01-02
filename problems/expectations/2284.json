@@ -1,7 +1,7 @@
 {
  "id": 2284,
  "name": "covariance-of-a-count-and-its-thinned-count",
- "title": "Covariance of a Poisson count and a binomial share of it",
+ "title": "Covariance of a Poisson variable and its binomial thinning",
  "since": "2027.1",
  "topic": "expectations",
  "secondary_topics": [],

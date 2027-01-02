@@ -1,7 +1,7 @@
 {
  "id": 4043,
  "name": "code-small-fraction",
- "title": "Fractions with a large denominator",
+ "title": "Rational coefficients with a large denominator",
  "since": "2027.1",
  "topic": "code-generation",
  "secondary_topics": [],
@@ -275,7 +275,8 @@
  "approach": null,
  "check": {
   "method": "code",
-  "hard_from": 2
+  "hard_from": 2,
+  "extreme": true
  },
  "reference": {
   "kind": "direct",

@@ -1,11 +1,11 @@
 {
  "id": 2200,
  "name": "largest-sum-of-unit-fractions-below-1",
- "title": "Largest 1/a + 1/b + 2/c below 1 for whole numbers",
+ "title": "Maximum of 1/a + 1/b + 2/c below 1 over the integers",
  "since": "2027.1",
  "topic": "several-variables",
  "secondary_topics": [],
- "subtopic": "extreme values over whole numbers",
+ "subtopic": "extrema over the integers",
  "difficulties": [
   "trap"
  ],
@@ -13,7 +13,7 @@
  "origin": "real-world",
  "origin_kind": "question",
  "drawn": "chosen",
- "wanted": "A maximum over whole numbers.",
+ "wanted": "A maximum over integers.",
  "text": "maximum of 1/a + 1/b + 2/c over a, b, c with 1/a + 1/b + 2/c < 1",
  "problem": {
   "operation": "maximum",

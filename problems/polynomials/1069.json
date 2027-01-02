@@ -1,7 +1,7 @@
 {
  "id": 1069,
  "name": "quadratic-modulo-five",
- "title": "Factors of x^2 + 4 modulo 5",
+ "title": "Factorization of x^2 + 4 modulo 5",
  "since": "2027.1",
  "topic": "polynomials",
  "secondary_topics": [

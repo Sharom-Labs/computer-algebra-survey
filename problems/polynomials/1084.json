@@ -1,7 +1,7 @@
 {
  "id": 1084,
  "name": "splits-modulo-every-prime",
- "title": "A polynomial that splits modulo every prime but not over the rationals",
+ "title": "A polynomial that is reducible modulo every prime but irreducible over the rationals",
  "since": "2027.1",
  "topic": "polynomials",
  "secondary_topics": [],

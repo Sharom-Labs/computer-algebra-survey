@@ -1,7 +1,7 @@
 {
  "id": 1040,
  "name": "maximum-of-n-and-its-logarithm",
- "title": "The larger of n and log2(n)",
+ "title": "Maximum of n and log2(n)",
  "since": "2027.1",
  "topic": "inequalities",
  "secondary_topics": [],

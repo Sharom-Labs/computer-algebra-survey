@@ -1,7 +1,7 @@
 {
  "id": 3021,
  "name": "shifted-neumann-eigenvalues",
- "title": "y'' + 3y + k y = 0 with zero slope at both ends",
+ "title": "y'' + 3y + k y = 0 with Neumann conditions",
  "since": "2027.1",
  "topic": "boundary-and-eigenvalue-problems",
  "secondary_topics": [],

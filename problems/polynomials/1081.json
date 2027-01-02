@@ -1,7 +1,7 @@
 {
  "id": 1081,
  "name": "one-plus-square-with-i",
- "title": "x^2 + 1 with complex coefficients",
+ "title": "Factorization of x^2 + 1 over the complex numbers",
  "since": "2027.1",
  "topic": "polynomials",
  "secondary_topics": [],

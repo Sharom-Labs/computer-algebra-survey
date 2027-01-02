@@ -1,7 +1,7 @@
 {
  "id": 1180,
  "name": "intervals-with-a-gap",
- "title": "Two intervals without a third one",
+ "title": "Difference of a union of intervals and an interval",
  "since": "2027.1",
  "topic": "sets-and-logic",
  "secondary_topics": [

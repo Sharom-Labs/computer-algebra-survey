@@ -33,8 +33,8 @@
   "cancelling": {
    "number": "0.6",
    "group": "Practical features",
-   "title": "Stopping a calculation",
-   "meaning": "Stop a long computation, and keep the session usable."
+   "title": "Interrupting a calculation",
+   "meaning": "Interrupt a long computation, and keep the session usable."
   },
   "parallelism": {
    "number": "0.7",
@@ -51,7 +51,7 @@
   "expression-size": {
    "number": "0.9",
    "group": "Practical features",
-   "title": "Size of expressions",
+   "title": "Expression size",
    "meaning": "Work with very large expressions: in memory only, or of any size, through the disk or piece by piece."
   },
   "saving-and-loading": {
@@ -75,14 +75,14 @@
   "simplifying": {
    "number": "1.1",
    "group": "Algebra",
-   "title": "Simplifying",
+   "title": "Simplification",
    "meaning": "Give an equal expression in another form, or say whether two expressions are equal."
   },
   "equations": {
    "number": "1.2",
    "group": "Algebra",
    "title": "Equations",
-   "meaning": "Find the unknowns of equations that are not a system of polynomials."
+   "meaning": "Solve equations that are not polynomial systems."
   },
   "polynomial-systems": {
    "number": "1.3",
@@ -94,25 +94,25 @@
    "number": "1.4",
    "group": "Algebra",
    "title": "Inequalities and assumptions",
-   "meaning": "The answer is a region, or a sign or range that is given decides it."
+   "meaning": "Solve or decide inequalities, and use assumptions about signs and ranges."
   },
   "linear-algebra": {
    "number": "1.5",
    "group": "Algebra",
    "title": "Linear algebra",
-   "meaning": "Compute with matrices: inverses, determinants, eigenvalues, and linear systems."
+   "meaning": "Linear systems, eigenvalues and eigenvectors, decompositions, null spaces, and vector spaces."
   },
   "polynomials": {
    "number": "1.6",
    "group": "Algebra",
    "title": "Polynomials",
-   "meaning": "Factor and divide polynomials, and take fractions apart."
+   "meaning": "Factorization, division, greatest common divisors, and partial fractions."
   },
-  "symbolic-matrices": {
+  "matrices": {
    "number": "1.7",
    "group": "Algebra",
-   "title": "Matrices with letters",
-   "meaning": "Functions of matrices, and matrices whose entries or exponents are letters."
+   "title": "Matrices",
+   "meaning": "Products, powers, inverses, determinants, ranks, and functions of matrices."
   },
   "derivatives-and-series": {
    "number": "2.1",
@@ -130,7 +130,7 @@
    "number": "2.3",
    "group": "Calculus",
    "title": "Integrals",
-   "meaning": "Find an antiderivative, or the value of a definite or repeated integral."
+   "meaning": "Find an antiderivative, or the value of a definite or multiple integral."
   },
   "sums-and-products": {
    "number": "2.4",
@@ -154,31 +154,31 @@
    "number": "2.7",
    "group": "Calculus",
    "title": "Optimization",
-   "meaning": "Find the smallest or largest value, also under conditions, and where it is reached."
+   "meaning": "Find a minimum or maximum, also under constraints, and where it is attained."
   },
   "asymptotics": {
    "number": "2.8",
    "group": "Calculus",
    "title": "Asymptotics",
-   "meaning": "How an expression behaves near a point or far out."
+   "meaning": "How an expression behaves near a point or at infinity."
   },
   "complex-analysis": {
    "number": "2.9",
    "group": "Calculus",
    "title": "Complex analysis",
-   "meaning": "Residues, poles, branches, and integrals along paths in the complex plane."
+   "meaning": "Residues, poles, branches, and contour integrals."
   },
   "several-variables": {
    "number": "2.10",
    "group": "Calculus",
-   "title": "Several variables",
-   "meaning": "Partial derivatives, repeated integrals, and critical points."
+   "title": "Multivariable calculus",
+   "meaning": "Partial derivatives, multiple integrals, and critical points."
   },
   "unknown-functions": {
    "number": "2.11",
    "group": "Calculus",
-   "title": "Unknown functions",
-   "meaning": "Calculate with functions of which only the name is known."
+   "title": "Undefined functions",
+   "meaning": "Calculate with functions f(x) that have no definition."
   },
   "odes": {
    "number": "3.1",
@@ -196,7 +196,7 @@
    "number": "3.3",
    "group": "Differential equations",
    "title": "Boundary and eigenvalue problems",
-   "meaning": "The solution is fixed at two places, or exists only for certain values of a letter."
+   "meaning": "Boundary conditions at two points, and equations with nonzero solutions only for certain values of a parameter."
   },
   "systems-of-odes": {
    "number": "3.4",
@@ -238,7 +238,7 @@
    "number": "5.1",
    "group": "Discrete mathematics",
    "title": "Number theory",
-   "meaning": "Primes, divisibility, congruences, and equations in whole numbers."
+   "meaning": "Primes, divisibility, congruences, and Diophantine equations."
   },
   "combinatorics": {
    "number": "5.2",
@@ -250,13 +250,13 @@
    "number": "5.3",
    "group": "Discrete mathematics",
    "title": "Recurrences",
-   "meaning": "Find a formula for a sequence that is given by earlier terms."
+   "meaning": "Find a closed form for a sequence defined by a recurrence."
   },
   "sets-and-logic": {
    "number": "5.4",
    "group": "Discrete mathematics",
    "title": "Sets and logic",
-   "meaning": "Simplify and decide statements made with and, or, and not."
+   "meaning": "Simplify and decide logical formulas, and operate on sets."
   },
   "distributions": {
    "number": "6.1",
@@ -302,9 +302,9 @@
  },
  "difficulties": {
   "clumsy": "The author's way makes the problem harder than it is; the record has a better way too.",
-  "conditions": "The right answer depends on the values, signs, or domains of letters, and has to say so or use what is given.",
+  "conditions": "The right answer depends on the values, signs, or domains of symbols, and has to say so or use what is given.",
   "completeness": "There are several solutions or branches, and leaving one out is a mistake.",
-  "trap": "A plausible method gives a wrong answer: a wrong branch, an integral across a jump, a false solution, or a limit from one side.",
+  "trap": "A plausible method gives a wrong answer: a wrong branch, an integral across a jump, an extraneous solution, or a limit from one side.",
   "size": "The input, the steps between, or the answer are large enough to matter for time or memory.",
   "no answer exists": "The honest answer is that there is no solution, no limit, or no formula."
  },

@@ -1,7 +1,7 @@
 {
  "id": 42,
  "name": "reduce-two-sided-infinite",
- "title": "A limit with different sides",
+ "title": "Limit with different one-sided values",
  "since": "2027.1",
  "topic": "limits",
  "secondary_topics": [],

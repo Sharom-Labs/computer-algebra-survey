@@ -1,7 +1,7 @@
 {
  "id": 2122,
  "name": "bessel-function-of-order-one-half",
- "title": "J_(1/2)(x) with elementary functions",
+ "title": "J_(1/2)(x) in elementary functions",
  "since": "2027.1",
  "topic": "special-functions",
  "secondary_topics": [],

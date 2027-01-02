@@ -117,7 +117,7 @@ def _factored(problem, check, goal, answer, points):
         if hit is None:
             return found("yes", "some missing", complete_why=f"{show(e)[:100]} isn't one of the irreducible factors")
         left[hit] -= k
-    return found("yes", "every result" if not any(left.values()) else "some missing", "none needed", complete_why=str([t for t, k in left.items() if k]) if any(left.values()) else "")
+    return found("yes", "every result" if not any(left.values()) else "some missing", "none needed", complete_why=f"missing: {[t for t, k in left.items() if k]}" if any(left.values()) else "")
 
 
 def _proportional(problem, check, goal, answer, points):

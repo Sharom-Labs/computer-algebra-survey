@@ -1,43 +1,45 @@
 {
- "id": 1094,
- "name": "inverse-with-a-letter",
- "title": "Inverse of a matrix with a letter",
+ "id": 1090,
+ "name": "rank-that-depends-on-a",
+ "title": "Rank of a 3 by 3 matrix with parameter a",
  "since": "2027.1",
- "topic": "symbolic-matrices",
+ "topic": "matrices",
  "secondary_topics": [],
- "subtopic": "inverse",
- "difficulties": [],
+ "subtopic": "rank",
+ "difficulties": [
+  "conditions"
+ ],
  "asked_by": "unknown",
  "origin": "textbook",
  "drawn": "chosen",
- "wanted": "With the denominator 1 - 2t^2.",
- "text": "inverse matrix([1, t, 0], [t, 1, t], [0, t, 1])",
+ "wanted": "3, but 1 for a = 1 and 2 for a = -2.",
+ "text": "rank matrix([1, 1, a], [1, a, 1], [a, 1, 1])",
  "problem": {
-  "operation": "inverse",
+  "operation": "rank",
   "of": [
    "matrix",
    [
     "list",
     1,
-    "t",
-    0
-   ],
-   [
-    "list",
-    "t",
     1,
-    "t"
+    "a"
    ],
    [
     "list",
-    0,
-    "t",
+    1,
+    "a",
+    1
+   ],
+   [
+    "list",
+    "a",
+    1,
     1
    ]
   ]
  },
  "symbols": {
-  "t": {
+  "a": {
    "domain": "real"
   }
  },
@@ -57,44 +59,53 @@
    "steps": [
     {
      "name": "s1",
-     "operation": "inverse",
+     "operation": "rank",
      "of": [
       "matrix",
       [
        "list",
        1,
-       "t",
-       0
-      ],
-      [
-       "list",
-       "t",
        1,
-       "t"
+       "a"
       ],
       [
        "list",
-       0,
-       "t",
+       1,
+       "a",
+       1
+      ],
+      [
+       "list",
+       "a",
+       1,
        1
       ]
      ]
     }
    ],
    "text": [
-    "s1: inverse matrix([1, t, 0], [t, 1, t], [0, t, 1])"
+    "s1: rank matrix([1, 1, a], [1, a, 1], [a, 1, 1])"
    ]
   }
  ],
  "approach": null,
  "check": {
-  "method": "inverse"
+  "method": "equals",
+  "value": "piecewise([1, a = 1], [2, a = -2], [3, true])",
+  "special": [
+   {
+    "a": "1"
+   },
+   {
+    "a": "-2"
+   }
+  ]
  },
  "reference": {
-  "kind": "direct",
-  "how": "The checker multiplies back."
+  "kind": "derived",
+  "how": "Worked out by hand: the determinant is -(a - 1)^2 (a + 2). Mathematica 15.0.0 and sympy-Bela say 3, which is wrong for a = 1 and a = -2. Verin distinguishes the cases."
  },
- "notes": "",
+ "notes": "The determinant is -(a - 1)^2 (a + 2).",
  "source": {
   "written_for": null,
   "site": "standard exercise",

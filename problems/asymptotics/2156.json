@@ -1,7 +1,7 @@
 {
  "id": 2156,
  "name": "inverse-function-with-a-logarithm",
- "title": "Inverse of x + x^2 (1 + log(x)) for small values",
+ "title": "Inverse of x + x^2 (1 + log(x)) near 0",
  "since": "2027.1",
  "topic": "asymptotics",
  "secondary_topics": [],

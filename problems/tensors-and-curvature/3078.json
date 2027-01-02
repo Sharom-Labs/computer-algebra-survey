@@ -1,7 +1,7 @@
 {
  "id": 3078,
  "name": "kretschmann-scalar-of-kerr",
- "title": "Kretschmann scalar of a rotating black hole",
+ "title": "Kretschmann scalar of the Kerr metric",
  "since": "2027.1",
  "topic": "tensors-and-curvature",
  "secondary_topics": [],

@@ -1,7 +1,7 @@
 {
  "id": 3013,
  "name": "condition-on-the-integral",
- "title": "y'' - y = x^2 with a given integral",
+ "title": "y'' - y = x^2 with an integral condition",
  "since": "2027.1",
  "topic": "boundary-and-eigenvalue-problems",
  "secondary_topics": [],

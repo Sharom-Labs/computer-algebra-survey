@@ -1,7 +1,7 @@
 {
  "id": 3061,
  "name": "charged-black-hole-ricci-tensor",
- "title": "Ricci tensor of a charged black hole",
+ "title": "Ricci tensor of the Reissner-Nordstrom metric",
  "since": "2027.1",
  "topic": "tensors-and-curvature",
  "secondary_topics": [],

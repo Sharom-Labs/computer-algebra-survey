@@ -1,7 +1,7 @@
 {
  "id": 1141,
  "name": "sum-over-lattice-paths-is-one",
- "title": "A sum with binomial coefficients that is always 1",
+ "title": "A sum of binomial coefficients equal to 1",
  "since": "2027.1",
  "topic": "combinatorics",
  "secondary_topics": [

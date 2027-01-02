@@ -1,9 +1,9 @@
 {
  "id": 1086,
  "name": "exponential-with-equal-or-different-rates",
- "title": "Exponential of a triangular matrix with letters",
+ "title": "Exponential of a 2 by 2 triangular matrix",
  "since": "2027.1",
- "topic": "symbolic-matrices",
+ "topic": "matrices",
  "secondary_topics": [],
  "subtopic": "exponential",
  "difficulties": [

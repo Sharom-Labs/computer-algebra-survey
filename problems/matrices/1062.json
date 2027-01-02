@@ -1,9 +1,9 @@
 {
  "id": 1062,
  "name": "vandermonde-determinant-of-four",
- "title": "Vandermonde determinant with four letters",
+ "title": "Vandermonde determinant of a, b, c, d",
  "since": "2027.1",
- "topic": "linear-algebra",
+ "topic": "matrices",
  "secondary_topics": [],
  "subtopic": "determinant",
  "difficulties": [],

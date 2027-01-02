@@ -161,7 +161,7 @@ INT = {
 def whole(x):
     x = real(x)
     if isinstance(x, mp.mpc) or x != mp.floor(x):
-        raise Undefined("not a whole number")
+        raise Undefined("not an integer")
     return int(x)
 
 
@@ -181,7 +181,7 @@ def _exact(problem, check, goal, answer, points):
     if check.get("any_order") and isinstance(got, list) and isinstance(want, list):
         got, want = sorted(got, key=str), sorted(want, key=str)
         if got != want and all(x in want for x in got) and len(got) < len(want):
-            return found("yes", "some missing", complete_why=f"{next(x for x in want if x not in got)}")
+            return found("yes", "some missing", complete_why=f"missing: {next(x for x in want if x not in got)}")
     if type(got) is bool and type(want) is not bool or got != want:
         return found("no", correct_why=f"{str(got)[:120]}, but {str(want)[:120]} is right")
     return found("yes", "every result", "none needed")
@@ -214,12 +214,12 @@ def _integer(e, env):
     try:
         r = exact(e, env)
         if isinstance(r, Fraction):
-            raise ValueError(f"{r} isn't a whole number")
+            raise ValueError(f"{r} isn't an integer")
         return r
     except Unknown:
         x = real(answered(lambda: value(e, {k: mp.mpf(v) for k, v in env.items()})))
         if isinstance(x, mp.mpc) or abs(x - mp.nint(x)) > mp.mpf(10) ** -15 * (1 + abs(x)):
-            raise ValueError(f"{mp.nstr(x, 8)} isn't a whole number") from None
+            raise ValueError(f"{mp.nstr(x, 8)} isn't an integer") from None
         return int(mp.nint(x))
 
 
@@ -251,7 +251,7 @@ def _integer_solutions(problem, check, goal, answer, points):
                 continue
             except (ValueError, OverflowError) as error:
                 if free and not names and _solves_as_fractions(row, unknowns, env, goal["equations"][1:]):
-                    unstated = unstated or f"{error}, and the answer doesn't say for which letters it is allowed"
+                    unstated = unstated or f"{error}, and the answer doesn't say for which parameter values it is allowed"
                     continue
                 return found("no", "not known", correct_why=str(error))
             text = ", ".join(f"{u} = {x}" for u, x in s.items())
@@ -260,7 +260,7 @@ def _integer_solutions(problem, check, goal, answer, points):
                 d = problem["symbols"][u]
                 if "sign" in d and not signs[d["sign"]](x) or d["domain"] == "natural" and x < 0:
                     if free and all(exact(c, s) for c in goal["equations"][1:]):  # also in a family over the whole numbers: its sign isn't stated
-                        unstated = unstated or f"{text[:200]} is outside the allowed numbers, and the answer doesn't say for which letters it is allowed"
+                        unstated = unstated or f"{text[:200]} is outside the allowed numbers, and the answer doesn't say for which parameter values it is allowed"
                         allowed = False
                         break
                     return found("no", "not known", correct_why=f"{text[:200]} is outside the allowed numbers")
@@ -268,7 +268,7 @@ def _integer_solutions(problem, check, goal, answer, points):
                 continue
             if not all(exact(c, s) for c in claims):
                 if free and all(exact(c, s) for c in goal["equations"][1:]):  # only an assumption fails
-                    unstated = unstated or f"{text[:200]} breaks an assumption, and the answer doesn't say for which letters it holds"
+                    unstated = unstated or f"{text[:200]} breaks an assumption, and the answer doesn't say for which parameter values it holds"
                     continue
                 return found("no", "not known", correct_why=f"{text[:200]} is not a solution")
             got.add(tuple(s.values()))
@@ -279,7 +279,7 @@ def _integer_solutions(problem, check, goal, answer, points):
         text = ", ".join(f"{u} = {x}" for u, x in zip(unknowns, missing))
         if not got:
             return found("no", "not known", correct_why=f"says that there is no solution, but {text} is one")
-        return found("yes", "some missing", "dropped" if unstated else "not applicable", complete_why=text, conditions_why=unstated)
+        return found("yes", "some missing", "dropped" if unstated else "not applicable", complete_why=f"missing: {text}", conditions_why=unstated)
     if not check.get("infinite") and got - set(known):
         raise Unknown("more solutions than we know")
     return found("yes", "every result", "dropped" if unstated else "none needed", conditions_why=unstated)
@@ -300,7 +300,7 @@ def _residues(problem, check, goal, answer, points):
         if not solves(r):
             return found("no", "not known", correct_why=f"{list(r)} doesn't solve it modulo {m}")
     if want - got:
-        return found("yes" if got else "no", "some missing", correct_why="" if got else f"{list(min(want))} is a solution", complete_why=str(list(min(want - got))))
+        return found("yes" if got else "no", "some missing", correct_why="" if got else f"{list(min(want))} is a solution", complete_why=f"missing: {list(min(want - got))}")
     return found("yes", "every result", "none needed")
 
 

@@ -1,9 +1,9 @@
 {
  "id": 212,
  "name": "sympy-determinant-8376b1",
- "title": "Determinant of a 2 by 2 matrix with letters",
+ "title": "Determinant of a 2 by 2 matrix",
  "since": "2027.1",
- "topic": "linear-algebra",
+ "topic": "matrices",
  "secondary_topics": [],
  "subtopic": "",
  "difficulties": [],

@@ -1,7 +1,7 @@
 {
  "id": 4050,
  "name": "plot-continuous-in-pieces",
- "title": "A continuous function in pieces",
+ "title": "A continuous piecewise function",
  "since": "2027.1",
  "topic": "plotting",
  "secondary_topics": [],

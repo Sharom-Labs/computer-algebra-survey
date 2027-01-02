@@ -1,7 +1,7 @@
 {
  "id": 1020,
  "name": "nested-roots-solution-interval",
- "title": "Two nested roots that add up to 1",
+ "title": "Two nested roots whose sum is 1",
  "since": "2027.1",
  "topic": "equations",
  "secondary_topics": [],

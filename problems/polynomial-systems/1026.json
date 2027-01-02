@@ -1,7 +1,7 @@
 {
  "id": 1026,
  "name": "optimality-conditions-with-multipliers",
- "title": "Optimality conditions with multipliers that aren't negative",
+ "title": "Optimality conditions with nonnegative multipliers",
  "since": "2027.1",
  "topic": "polynomial-systems",
  "secondary_topics": [],

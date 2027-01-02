@@ -1,7 +1,7 @@
 {
  "id": 4085,
  "name": "stop-many-digits",
- "title": "One long call into a number library",
+ "title": "One long call into a number theory library",
  "since": "2027.1",
  "topic": "cancelling",
  "secondary_topics": [],

@@ -1,7 +1,7 @@
 {
  "id": 3014,
  "name": "decay-far-below",
- "title": "Current that dies out with depth",
+ "title": "Skin effect in a conductor",
  "since": "2027.1",
  "topic": "boundary-and-eigenvalue-problems",
  "secondary_topics": [],

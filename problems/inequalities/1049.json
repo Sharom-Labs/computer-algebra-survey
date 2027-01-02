@@ -1,7 +1,7 @@
 {
  "id": 1049,
  "name": "logarithm-below-tangent",
- "title": "log(x) is never above x - 1",
+ "title": "log(x) <= x - 1",
  "since": "2027.1",
  "topic": "inequalities",
  "secondary_topics": [],

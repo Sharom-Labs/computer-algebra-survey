@@ -1,7 +1,7 @@
 {
  "id": 4104,
  "name": "parallel-primes-of-whole-numbers",
- "title": "Factor several whole numbers at once",
+ "title": "Factor several integers at once",
  "since": "2027.1",
  "topic": "parallelism",
  "secondary_topics": [],
@@ -10,8 +10,8 @@
  "asked_by": "unknown",
  "origin": "textbook",
  "drawn": "chosen",
- "wanted": "The prime factors of several whole numbers, with several workers.",
- "text": "Factor several whole numbers at once: 4 questions",
+ "wanted": "The prime factors of several integers, with several workers.",
+ "text": "Factor several integers at once: 4 questions",
  "problem": {
   "operation": "parallel",
   "jobs": [
@@ -78,7 +78,7 @@
     }
    ],
    "text": [
-    "s1: Factor several whole numbers at once: 4 questions, by threads"
+    "s1: Factor several integers at once: 4 questions, by threads"
    ]
   },
   {
@@ -111,7 +111,7 @@
     }
    ],
    "text": [
-    "s1: Factor several whole numbers at once: 4 questions, by processes"
+    "s1: Factor several integers at once: 4 questions, by processes"
    ]
   }
  ],

@@ -7,11 +7,18 @@ Not frozen; anything may still change.
 - 55 problems, 1 to 55, picked and converted by hand from programs written for SymPy, Maxima, REDUCE, FriCAS, Mathematica, Maple, and Sage.
 - 26 partial differential equations, 56 to 81, chosen for their topic.
 - 238 problems between 82 and 326, drawn at random from programs for eight systems.
-- 184 problems of algebra, whole numbers, counting, recurrences, logic, and optimization (1000 to 1183); 160 of differential equations, mechanics, and geometry (from 3000); 287 of calculus and probability (2000 to 2286); and 92 of practical features (4000 to 4091).
+- 184 problems of algebra, number theory, counting, recurrences, logic, and optimization (1000 to 1183); 160 of differential equations, mechanics, and geometry (from 3000); 287 of calculus and probability (2000 to 2286); and 92 of practical features (4000 to 4091).
 - Correction: Mathematica's answer to 3.2.61 was listed as wrong for a short time. The mistake was ours: our adapter set assumptions about the variables for the whole session. Asked as its documentation says, Mathematica is right.
 - An answer that isn't right is asked for again in other documented ways, and the results show each call to Mathematica.
 - "Wrong" stands only after someone has repeated the call by hand, for every system; until then the result says "not confirmed yet" and isn't counted. The progress page says how many there are.
-- A family of solutions with free letters that is allowed only for some of the letters, and doesn't say so, is a dropped condition, no longer wrong.
+- Every number in the tables is out of all problems of its row, for every system, and each problem counts once. What the survey hasn't run or can't judge yet stands in parentheses, and is the purple part of the bar, for "unknown".
+- Topics, titles, and texts use the usual words of mathematics, such as symbol, parameter, and integer. 1.7 is now "Matrices" and has products, powers, inverses, determinants, ranks, and functions of matrices; 1.5 has linear systems, eigenvalues, decompositions, and null spaces.
+- "Loses accuracy" is a label of its own, right in part, for numeric functions and generated code that compute the right formula and lose digits by rounding.
+- A refusal is never wrong: a system that declines a question which has an answer "says it can't".
+- Notes on results that are left out begin with "missing:", so that nobody takes them for the answer.
+- Two corrections to the checker, both in favor of a system: a case that a system leaves unsolved was read as "no solution", and a condition on very small numbers, such as a coefficient of 10^-14 that isn't 0, was taken for one on 0.
+- Verin has now run all 238 problems drawn at random.
+- A family of solutions with free parameters that is allowed only for some of their values, and doesn't say so, is a dropped condition, no longer wrong.
 - Problems go in before every system has run them. "Not run yet", "not supported by the survey yet", "not offered", and "no answer" are kept apart; only the last two count, and the progress page lists the gaps of the survey.
 - Further practical features: parallelism, speed (empty until a dedicated timing run), size of expressions, saving and loading, showing steps, and units. Further topics in the other areas.
 - Mathematica runs up to 25 problems in one kernel, which is cleared between them; whatever isn't right is repeated in a fresh kernel.

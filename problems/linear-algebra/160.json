@@ -1,7 +1,7 @@
 {
  "id": 160,
  "name": "mathematica-eigenvalues-e60c2e",
- "title": "Eigenvalues of a 4 by 4 matrix with letters",
+ "title": "Eigenvalues of a 4 by 4 matrix",
  "since": "2027.1",
  "topic": "linear-algebra",
  "secondary_topics": [],

@@ -1,7 +1,7 @@
 {
  "id": 4026,
  "name": "function-power-law-integral",
- "title": "A formula with an exception at one parameter value",
+ "title": "A formula with an exceptional parameter value",
  "since": "2027.1",
  "topic": "fast-numeric-functions",
  "secondary_topics": [],

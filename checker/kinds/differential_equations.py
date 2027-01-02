@@ -255,10 +255,10 @@ def _differential(problem, check, goal, answer, points):
                 except Undefined:
                     continue
         if most < want:
-            missing = f"not the general solution: {most} of {want} independent directions" if "general" in check else f"{most} of {want} independent constants"
+            missing = f"not the general solution: only {most} of {want} independent directions" if "general" in check else f"only {most} of {want} independent constants"
     for x in check.get("also", []):
         if not missing and not _covered({f: tree(v) for f, v in x.items()}, members, names, variables, points):
-            missing = ", ".join(f"{f} = {v}" for f, v in x.items())
+            missing = "missing: " + ", ".join(f"{f} = {v}" for f, v in x.items())
     states, dropped = any(conditional(row[f]) for row in rows for f in names) or any(c.get("condition") for c in answer["cases"]), ""
     for p, _ in special_points(check, points):
         text, here = ", ".join(f"{k} = {mp.nstr(p[k], 5)}" for s in check["special"] for k in s), 0

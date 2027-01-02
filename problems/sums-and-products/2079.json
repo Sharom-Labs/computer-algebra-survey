@@ -1,7 +1,7 @@
 {
  "id": 2079,
  "name": "difference-of-two-sums",
- "title": "Two sums whose difference is one term",
+ "title": "Two sums that differ by one term",
  "since": "2027.1",
  "topic": "sums-and-products",
  "secondary_topics": [],

@@ -1,7 +1,7 @@
 {
  "id": 4154,
  "name": "steps-matrix-times-itself",
- "title": "A matrix times itself",
+ "title": "Square of a matrix",
  "since": "2027.1",
  "topic": "showing-steps",
  "secondary_topics": [],

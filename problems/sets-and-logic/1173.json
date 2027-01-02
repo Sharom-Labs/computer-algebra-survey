@@ -1,7 +1,7 @@
 {
  "id": 1173,
  "name": "three-terms-to-one-disjunction",
- "title": "Simplify three terms with two letters",
+ "title": "Simplify a disjunction of three terms in x and y",
  "since": "2027.1",
  "topic": "sets-and-logic",
  "secondary_topics": [],

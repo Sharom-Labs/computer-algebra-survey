@@ -1,7 +1,7 @@
 {
  "id": 1110,
  "name": "least-value-only-approached",
- "title": "A polynomial that comes near 0 but never reaches it",
+ "title": "A polynomial whose infimum 0 is not attained",
  "since": "2027.1",
  "topic": "optimization",
  "secondary_topics": [],

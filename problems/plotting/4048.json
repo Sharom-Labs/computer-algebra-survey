@@ -1,7 +1,7 @@
 {
  "id": 4048,
  "name": "plot-alternating-sawtooth",
- "title": "A sawtooth with changing sign",
+ "title": "A sawtooth with alternating sign",
  "since": "2027.1",
  "topic": "plotting",
  "secondary_topics": [],

@@ -162,11 +162,5 @@
    "call": "ImplicitRegion((x, y, z), x**2 + y**2 - x**2*z + y**2*z + z**2 - 1).rational_parametrization(('t', 's'))",
    "numbers": "For t = s = 1 it gives (-1.0606602, 0.35355339, -2.0606602). There, the left side of the equation is 6.557, not 0."
   }
- },
- "verin": {
-  "4173 direct": {
-   "call": "(100*si.W/(5*si.rad/si.s)).evaluate().convert_units(si.N*si.m)",
-   "numbers": "Refused; without the conversion it gives 20 m N/rad. In the SI the radian is 1, so it is 20 N m."
-  }
  }
 }

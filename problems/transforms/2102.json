@@ -13,7 +13,7 @@
  "origin": "real-world",
  "origin_kind": "question",
  "drawn": "chosen",
- "wanted": "With the number 4 it worked, with a letter it did not.",
+ "wanted": "With the number 4 it worked, with a symbol it did not.",
  "text": "Laplace transform of heaviside(t) - heaviside(t - d) from t to s",
  "problem": {
   "operation": "laplace_transform",

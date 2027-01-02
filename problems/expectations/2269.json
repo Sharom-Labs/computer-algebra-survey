@@ -1,7 +1,7 @@
 {
  "id": 2269,
  "name": "variance-of-a-uniform-whole-number",
- "title": "Variance of a uniform whole number from 0 to n",
+ "title": "Variance of a uniform integer from 0 to n",
  "since": "2027.1",
  "topic": "expectations",
  "secondary_topics": [],
@@ -11,7 +11,7 @@
  "origin": "real-world",
  "origin_kind": "question",
  "drawn": "chosen",
- "wanted": "A distribution with a letter for its length.",
+ "wanted": "A distribution with a parameter for its length.",
  "text": "variance of X for X ~ discrete_uniform(0, n)",
  "problem": {
   "operation": "variance",

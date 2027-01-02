@@ -1,7 +1,7 @@
 {
  "id": 1108,
  "name": "two-angles-minimum-nine",
- "title": "Least value of a sum with two angles",
+ "title": "Minimum of a sum with two angles",
  "since": "2027.1",
  "topic": "optimization",
  "secondary_topics": [],

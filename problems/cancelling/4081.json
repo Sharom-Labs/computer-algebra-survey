@@ -1,7 +1,7 @@
 {
  "id": 4081,
  "name": "stop-before-memory-is-full",
- "title": "A sum that eats the memory",
+ "title": "A sum that fills the memory",
  "since": "2027.1",
  "topic": "cancelling",
  "secondary_topics": [],

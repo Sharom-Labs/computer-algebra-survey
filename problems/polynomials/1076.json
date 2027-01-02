@@ -14,7 +14,7 @@
  "origin_kind": "question",
  "drawn": "chosen",
  "wanted": "A polynomial in x^5, of degree 20.",
- "text": "minimal polynomial 2^(1/5)*(1 - exp(2*pi*i/5)), letter x",
+ "text": "minimal polynomial 2^(1/5)*(1 - exp(2*pi*i/5)), variable x",
  "problem": {
   "operation": "minimal_polynomial",
   "of": [
@@ -115,7 +115,7 @@
     }
    ],
    "text": [
-    "s1: minimal polynomial 2^(1/5)*(1 - exp(2*pi*i/5)), letter x"
+    "s1: minimal polynomial 2^(1/5)*(1 - exp(2*pi*i/5)), variable x"
    ]
   }
  ],
@@ -128,7 +128,7 @@
   "kind": "Mathematica",
   "how": "Worked out by hand; Mathematica 15.0.0 gives the same."
  },
- "notes": "x^5/2 is (1 - z)^5 for a fifth root of unity z; the product over the four values of z has whole coefficients.",
+ "notes": "x^5/2 is (1 - z)^5 for a fifth root of unity z; the product over the four values of z has integer coefficients.",
  "source": {
   "written_for": "Sage",
   "site": "MathOverflow",

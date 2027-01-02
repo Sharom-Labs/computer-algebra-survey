@@ -11,7 +11,7 @@
  "origin": "real-world",
  "origin_kind": "question",
  "drawn": "chosen",
- "wanted": "The least value, exactly.",
+ "wanted": "The exact minimum.",
  "text": "minimum of 2*exp(x - 2) - 6*x + x*exp(x - 2) over x",
  "problem": {
   "operation": "minimum",

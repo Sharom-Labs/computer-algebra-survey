@@ -1,7 +1,7 @@
 {
  "id": 1133,
  "name": "two-squares-three-times-a-square",
- "title": "x^2 + y^2 = 3 z^2 in positive whole numbers",
+ "title": "x^2 + y^2 = 3 z^2 in positive integers",
  "since": "2027.1",
  "topic": "number-theory",
  "secondary_topics": [],

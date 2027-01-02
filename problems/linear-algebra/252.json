@@ -1,7 +1,7 @@
 {
  "id": 252,
  "name": "maxima-eigenvalues-f380e4",
- "title": "Eigenvalues of a 2 by 2 matrix with letters",
+ "title": "Eigenvalues of a 2 by 2 matrix",
  "since": "2027.1",
  "topic": "linear-algebra",
  "secondary_topics": [],

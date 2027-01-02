@@ -1,7 +1,7 @@
 {
  "id": 4080,
  "name": "stop-antiderivative",
- "title": "An antiderivative that takes long",
+ "title": "A long antiderivative",
  "since": "2027.1",
  "topic": "cancelling",
  "secondary_topics": [],

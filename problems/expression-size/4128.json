@@ -1,7 +1,7 @@
 {
  "id": 4128,
  "name": "size-power-of-one-plus-x",
- "title": "The row of Pascal's triangle with 30,001 numbers",
+ "title": "Row 30,000 of Pascal's triangle",
  "since": "2027.1",
  "topic": "expression-size",
  "secondary_topics": [],

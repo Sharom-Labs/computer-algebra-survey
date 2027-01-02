@@ -1,7 +1,7 @@
 {
  "id": 4169,
  "name": "units-pressure-and-half-powers",
- "title": "Half powers of liters and picometers",
+ "title": "Half-integer powers of liters and picometers",
  "since": "2027.1",
  "topic": "units",
  "secondary_topics": [],

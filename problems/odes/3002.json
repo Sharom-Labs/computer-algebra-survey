@@ -1,7 +1,7 @@
 {
  "id": 3002,
  "name": "circuit-at-resonance",
- "title": "Charge in a circuit driven at its own frequency",
+ "title": "Charge in an RLC circuit at resonance",
  "since": "2027.1",
  "topic": "odes",
  "secondary_topics": [],

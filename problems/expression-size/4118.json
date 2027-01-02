@@ -1,7 +1,7 @@
 {
  "id": 4118,
  "name": "size-add-numbers-one-by-one",
- "title": "Add up a list, one after the other",
+ "title": "Add up a list, term by term",
  "since": "2027.1",
  "topic": "expression-size",
  "secondary_topics": [],

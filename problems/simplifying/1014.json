@@ -1,7 +1,7 @@
 {
  "id": 1014,
  "name": "high-power-cancels",
- "title": "A difference of large powers over a factor",
+ "title": "Difference of large powers, divided by a factor",
  "since": "2027.1",
  "topic": "simplifying",
  "secondary_topics": [],

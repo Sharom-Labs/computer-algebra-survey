@@ -3,7 +3,7 @@
  "name": "fricas-hilbert-inverse",
  "title": "Inverse of a Hilbert matrix",
  "since": "2027.1",
- "topic": "linear-algebra",
+ "topic": "matrices",
  "secondary_topics": [],
  "subtopic": "inverse",
  "difficulties": [],

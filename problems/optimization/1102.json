@@ -1,7 +1,7 @@
 {
  "id": 1102,
  "name": "largest-cosine",
- "title": "Largest value of cos(x - 1)",
+ "title": "Maximum of cos(x - 1)",
  "since": "2027.1",
  "topic": "optimization",
  "secondary_topics": [],

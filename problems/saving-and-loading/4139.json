@@ -11,7 +11,7 @@
  "origin": "real-world",
  "origin_kind": "question",
  "drawn": "chosen",
- "wanted": "Save an expression with several letters and sines, and use it in another program.",
+ "wanted": "Save an expression with several symbols and sines, and use it in another program.",
  "text": "save h*sin(3*t)/24 - h*sin(3*t)*k/24 + h*sin(t)/24 - h*k*sin(t)/24, and open it in a new session",
  "problem": {
   "operation": "save",

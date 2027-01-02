@@ -1,7 +1,7 @@
 {
  "id": 3129,
  "name": "parametrize-a-nodal-cubic",
- "title": "Parametric form of a cubic with a double point",
+ "title": "Parametrization of a cubic with a double point",
  "since": "2027.1",
  "topic": "curves-and-surfaces",
  "secondary_topics": [],

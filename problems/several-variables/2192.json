@@ -1,7 +1,7 @@
 {
  "id": 2192,
  "name": "largest-tangent-in-a-triangle",
- "title": "Largest tan(a) in a triangle with sin(a) + 3 sin(b) cos(c) = 0",
+ "title": "Maximum of tan(a) in a triangle with sin(a) + 3 sin(b) cos(c) = 0",
  "since": "2027.1",
  "topic": "several-variables",
  "secondary_topics": [],

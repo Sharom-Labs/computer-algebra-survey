@@ -1,7 +1,7 @@
 {
  "id": 4089,
  "name": "stop-symbolic-determinant",
- "title": "A large determinant with letters",
+ "title": "A large determinant",
  "since": "2027.1",
  "topic": "cancelling",
  "secondary_topics": [],

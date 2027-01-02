@@ -1,7 +1,7 @@
 {
  "id": 1162,
  "name": "one-condition-at-each-end",
- "title": "Two sequences with conditions at opposite ends",
+ "title": "Two coupled sequences with conditions at opposite ends",
  "since": "2027.1",
  "topic": "recurrences",
  "secondary_topics": [],

@@ -72,6 +72,20 @@ def same(x, y, tolerance=mp.mpf(10) ** -12):
     return abs(x - y) <= tolerance * (1 + abs(x) + abs(y))
 
 
+def terms(e, env):
+    """The size of the largest term of a sum: what is left after its terms cancel is small beside it."""
+    if isinstance(e, list) and e[0] in ("add", "subtract", "negate"):
+        return max(terms(x, env) for x in e[1:])
+    return abs(value(e, env))
+
+
+def equal(x, y, sizes):
+    """Like `same`, but a number that is small by itself, such as a coefficient of 10^-14, isn't 0."""
+    if mp.isinf(x) or mp.isinf(y):
+        return x == y
+    return abs(x - y) <= mp.mpf(10) ** -12 * min(1 + abs(x) + abs(y), max(sizes)) + mp.mpf(10) ** -30
+
+
 def value(e, env):
     """The number (or truth value, or list) of `e`; env maps symbols to numbers and functions to callables."""
     if isinstance(e, int):
@@ -134,7 +148,7 @@ def value(e, env):
                 raise Undefined("0 to a negative power")
             r = mp.power(v[0], v[1])
         elif head in ("eq", "ne"):
-            return same(v[0], v[1]) == (head == "eq")
+            return equal(v[0], v[1], [terms(x, env) for x in a]) == (head == "eq")
         elif head in ("lt", "le", "gt", "ge"):
             x, y = real(v[0]), real(v[1])
             if isinstance(x, mp.mpc) or isinstance(y, mp.mpc):

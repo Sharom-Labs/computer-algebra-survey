@@ -1,7 +1,7 @@
 {
  "id": 3131,
  "name": "place-of-largest-curvature",
- "title": "Place of the largest curvature",
+ "title": "Point of maximum curvature",
  "since": "2027.1",
  "topic": "curves-and-surfaces",
  "secondary_topics": [],

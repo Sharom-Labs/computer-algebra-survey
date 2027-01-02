@@ -13,7 +13,7 @@
  "origin": "real-world",
  "origin_kind": "question",
  "drawn": "chosen",
- "wanted": "The limit of a whole part, which is not the whole part of the limit.",
+ "wanted": "The limit of an integer part, which is not the integer part of the limit.",
  "text": "limit of floor(sin(x)/x) as x -> 0",
  "problem": {
   "operation": "limit",

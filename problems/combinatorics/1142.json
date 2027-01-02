@@ -1,7 +1,7 @@
 {
  "id": 1142,
  "name": "involutions-of-twenty",
- "title": "Permutations of twenty that are their own inverse",
+ "title": "Involutions of twenty elements",
  "since": "2027.1",
  "topic": "combinatorics",
  "secondary_topics": [],

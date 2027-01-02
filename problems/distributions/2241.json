@@ -13,7 +13,7 @@
  "origin": "real-world",
  "origin_kind": "question",
  "drawn": "chosen",
- "wanted": "The density with a letter; with a number it worked.",
+ "wanted": "The density with a parameter; with a number it worked.",
  "text": "density at y of a*X^2 for X ~ uniform(0, 1)",
  "problem": {
   "operation": "density",

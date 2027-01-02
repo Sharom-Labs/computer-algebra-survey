@@ -1,9 +1,9 @@
 {
  "id": 1098,
  "name": "ones-plus-diagonal-of-letters",
- "title": "Determinant of all ones plus a diagonal of letters",
+ "title": "Determinant of the all-ones matrix plus a diagonal matrix",
  "since": "2027.1",
- "topic": "symbolic-matrices",
+ "topic": "matrices",
  "secondary_topics": [
   "linear-algebra"
  ],
@@ -15,7 +15,7 @@
  "origin": "contrived",
  "drawn": "chosen",
  "tests": "Tests the growth of the steps between: the result has 7 terms, a careless elimination far more.",
- "wanted": "The product of all letters, plus the six products of five of them.",
+ "wanted": "The product of all symbols, plus the six products of five of them.",
  "text": "determinant matrix([1 + x1, 1, 1, 1, 1, 1], [1, 1 + x2, 1, 1, 1, 1], [1, 1, 1 + x3, 1, 1, 1], [1, 1, 1, 1 + x4, 1, 1], [1, 1, 1, 1, 1 + x5, 1], [1, 1, 1, 1, 1, 1 + x6])",
  "problem": {
   "operation": "determinant",

@@ -1,7 +1,7 @@
 {
  "id": 2261,
  "name": "sum-of-two-equal-binomial-variables",
- "title": "Probabilities of the sum of two binomial variables",
+ "title": "Distribution of the sum of two binomial variables",
  "since": "2027.1",
  "topic": "distributions",
  "secondary_topics": [],

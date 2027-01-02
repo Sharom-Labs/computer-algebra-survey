@@ -1,7 +1,7 @@
 {
  "id": 3070,
  "name": "curvature-of-a-spatial-slice",
- "title": "Ricci tensor of a closed universe's space",
+ "title": "Ricci tensor of the spatial part of a closed universe",
  "since": "2027.1",
  "topic": "tensors-and-curvature",
  "secondary_topics": [],

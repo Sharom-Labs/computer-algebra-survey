@@ -12,7 +12,7 @@
  "origin_kind": "question",
  "drawn": "chosen",
  "wanted": "3/(1 - x) - 2/(1 - x)^3 + 2/(1 - x)^4; there is no part with (1 - x)^2.",
- "text": "partial fractions (3 - 7*x + 9*x^2 - 3*x^3)/(1 - x)^4, letter x",
+ "text": "partial fractions (3 - 7*x + 9*x^2 - 3*x^3)/(1 - x)^4, variable x",
  "problem": {
   "operation": "partial_fractions",
   "of": [
@@ -133,7 +133,7 @@
     }
    ],
    "text": [
-    "s1: partial fractions (3 - 7*x + 9*x^2 - 3*x^3)/(1 - x)^4, letter x"
+    "s1: partial fractions (3 - 7*x + 9*x^2 - 3*x^3)/(1 - x)^4, variable x"
    ]
   }
  ],

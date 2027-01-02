@@ -1,7 +1,7 @@
 {
  "id": 4067,
  "name": "prove-cyclic-inequality",
- "title": "A cyclic inequality with six letters",
+ "title": "A cyclic inequality in six variables",
  "since": "2027.1",
  "topic": "formal-proofs",
  "secondary_topics": [],

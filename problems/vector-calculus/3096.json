@@ -1,7 +1,7 @@
 {
  "id": 3096,
  "name": "field-with-sources-has-no-vector-potential",
- "title": "A field that has no vector potential",
+ "title": "A field without a vector potential",
  "since": "2027.1",
  "topic": "vector-calculus",
  "secondary_topics": [],

@@ -1,7 +1,7 @@
 {
  "id": 1159,
  "name": "negative-convolution-with-itself",
- "title": "Each term is minus the convolution of all earlier ones",
+ "title": "A recurrence with a convolution",
  "since": "2027.1",
  "topic": "recurrences",
  "secondary_topics": [],

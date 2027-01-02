@@ -1,7 +1,7 @@
 {
  "id": 3132,
  "name": "plane-through-the-cut-of-two-quadrics",
- "title": "Plane that contains the cut of two surfaces",
+ "title": "Plane that contains the intersection of two surfaces",
  "since": "2027.1",
  "topic": "curves-and-surfaces",
  "secondary_topics": [],

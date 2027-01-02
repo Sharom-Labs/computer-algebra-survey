@@ -1,7 +1,7 @@
 {
  "id": 1115,
  "name": "mersenne-67",
- "title": "Prime factors of 2^67 - 1",
+ "title": "Prime factorization of 2^67 - 1",
  "since": "2027.1",
  "topic": "number-theory",
  "secondary_topics": [],

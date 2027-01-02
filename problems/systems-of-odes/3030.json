@@ -1,7 +1,7 @@
 {
  "id": 3030,
  "name": "messenger-and-protein",
- "title": "Amounts of messenger and protein",
+ "title": "Concentrations of mRNA and protein",
  "since": "2027.1",
  "topic": "systems-of-odes",
  "secondary_topics": [],

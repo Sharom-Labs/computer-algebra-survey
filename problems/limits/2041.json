@@ -1,11 +1,11 @@
 {
  "id": 2041,
  "name": "quotient-of-even-powers-at-minus-one",
- "title": "(z^(2n) - 1)/(z^2 - 1) at z = -1 for a whole number n",
+ "title": "(z^(2n) - 1)/(z^2 - 1) at z = -1 for integer n",
  "since": "2027.1",
  "topic": "limits",
  "secondary_topics": [],
- "subtopic": "limits with letters",
+ "subtopic": "limits with parameters",
  "difficulties": [
   "trap",
   "conditions"

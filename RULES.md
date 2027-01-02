@@ -65,13 +65,21 @@ An answer can be right in one respect and not in another, so each question about
 | notes | The reason for each of the above. |
 
 "Dropped" isn't the same as "not correct": the answer holds in general, but not at a special value that it doesn't mention; or
-a solution of an equation solves it only for a part of the values of the letters, and the answer doesn't say for which. What
-solves it nowhere is not correct. If the unknowns are whole numbers (or have a sign), and a formula with free letters solves the
-equations, but gives allowed values only for some of the letters without saying so, that is a dropped condition too; a value
-without letters that isn't allowed is not correct.
+a solution of an equation solves it only for a part of the values of the symbols, and the answer doesn't say for which. What
+solves it nowhere is not correct. If the unknowns are integers (or have a sign), and a formula with free parameters solves the
+equations, but gives allowed values only for some of the parameters without saying so, that is a dropped condition too; a value
+without parameters that isn't allowed is not correct.
 It is always shown. If a system says that there is no solution, and there is one for ordinary values, that is not correct.
 
-Size is the number of numbers, letters, and functions in an expression.
+Size is the number of numbers, symbols, and functions in an expression.
+
+A refusal is never wrong, for any system: a system that declines a question which has an answer "says it can't". Where the question
+has no answer, such as a length plus a time, the refusal is right. Code or a numeric function that still contains a function which the
+target language doesn't have "says it can't" too.
+
+A numeric function or generated code that computes the right formula, but loses digits by rounding in double or single precision, or gives
+0, nan, or inf at extreme inputs, "loses accuracy": that is right in part. At ordinary inputs at least 6 digits have to be right. Wrong are
+wrong values at ordinary inputs, wrong formulas, and code that doesn't compile for another reason.
 
 The summary on the pages is the first line that fits:
 
@@ -84,21 +92,28 @@ The summary on the pages is the first line that fits:
 | returned unchanged | nothing was done, and the question isn't its own right answer |
 | partly answered | a part was left undone |
 | not supported yet | the checker can't decide |
+| loses accuracy | the formula is right, but rounding costs digits |
 | results missing | some results are missing |
 | condition dropped | a condition was dropped |
 | not simplified | a short form was asked for, and the size is more than 1.5 times the smallest known plus 1 |
 | right | none of the above |
 
-The pages show "right" as right; "as asked", "partly answered", "results missing", "condition dropped", and "not simplified" as
+The pages show "right" as right; "as asked", "partly answered", "loses accuracy", "results missing", "condition dropped", and "not simplified" as
 right in part; "wrong" as wrong; and the rest as no answer, except these. We keep these five states apart:
 
-| State | Whose it is | Counted |
+| State | Whose it is | In the bar |
 |---|---|---|
-| not run yet | ours: the problem is in the survey, and the system comes later | no |
-| not supported by the survey yet | ours: no call in our adapter, an answer that we can't read, or a check that doesn't exist or can't decide; the page lists them with the reason | no |
-| perhaps wrong, not confirmed yet | ours: our checker calls the answer wrong, and nobody has repeated it by hand yet; the page says how many there are | no |
-| not offered | the system's: it has no such ability, and the result says where we read that | yes |
-| no answer | the system's: it has the ability, and gave none | yes |
+| not run yet | ours: the problem is in the survey, and the system comes later | purple |
+| not supported by the survey yet | ours: no call in our adapter, an answer that we can't read, or a check that doesn't exist or can't decide; the page lists them with the reason | purple |
+| perhaps wrong, not confirmed yet | ours: our checker calls the answer wrong, and nobody has repeated it by hand yet; the page says how many there are | purple |
+| not offered | the system's: it has no such ability, and the result says where we read that | gray |
+| no answer | the system's: it has the ability, and gave none | gray |
+
+Every number on the pages is out of all problems of its row, for every system, so that the numbers of one row can be compared. What is ours
+stands in parentheses beside it, and is the purple part of the bar, for "unknown". So each problem counts once for each system: the plain question
+counts. Where the author asked in a clumsy way, that way is shown with the problem and isn't counted. If a second way from the
+documentation is right, the problem is right. Right, in part, wrong, no answer, and the three states of ours always add up to the number
+of problems.
 
 The checker is tested with spoiled answers: a changed value, a missing result, a dropped condition, and a longer form of the
 same value. It has to notice each of them.

@@ -1,7 +1,7 @@
 {
  "id": 4073,
  "name": "prove-root-equation-with-a-false-solution",
- "title": "An equation where squaring adds a false solution",
+ "title": "An equation where squaring adds an extraneous solution",
  "since": "2027.1",
  "topic": "formal-proofs",
  "secondary_topics": [],

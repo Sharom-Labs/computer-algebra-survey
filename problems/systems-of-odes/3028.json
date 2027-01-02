@@ -1,7 +1,7 @@
 {
  "id": 3028,
  "name": "conditions-at-two-times",
- "title": "Conditions at two different times",
+ "title": "System with conditions at two different times",
  "since": "2027.1",
  "topic": "systems-of-odes",
  "secondary_topics": [],

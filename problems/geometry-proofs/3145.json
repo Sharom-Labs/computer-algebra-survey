@@ -1,7 +1,7 @@
 {
  "id": 3145,
  "name": "distances-of-five-points",
- "title": "Determinant of the distances of five points",
+ "title": "Cayley-Menger determinant of five points",
  "since": "2027.1",
  "topic": "geometry-proofs",
  "secondary_topics": [],

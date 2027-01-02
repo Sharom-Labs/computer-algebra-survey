@@ -1,7 +1,7 @@
 {
  "id": 2191,
  "name": "largest-box-in-an-ellipsoid",
- "title": "Largest x y z on the ellipsoid x^2/a^2 + y^2/b^2 + z^2/c^2 = 1",
+ "title": "Maximum of x y z on the ellipsoid x^2/a^2 + y^2/b^2 + z^2/c^2 = 1",
  "since": "2027.1",
  "topic": "several-variables",
  "secondary_topics": [],

@@ -1,7 +1,7 @@
 {
  "id": 3081,
  "name": "metric-of-a-torus",
- "title": "Metric of a torus in space",
+ "title": "Induced metric of a torus",
  "since": "2027.1",
  "topic": "tensors-and-curvature",
  "secondary_topics": [],

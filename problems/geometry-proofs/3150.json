@@ -1,7 +1,7 @@
 {
  "id": 3150,
  "name": "line-through-the-centroid",
- "title": "The centroid is on the medians",
+ "title": "The medians meet in the centroid",
  "since": "2027.1",
  "topic": "geometry-proofs",
  "secondary_topics": [],

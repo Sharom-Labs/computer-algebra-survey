@@ -1,7 +1,7 @@
 {
  "id": 1031,
  "name": "sum-pairs-product-of-three",
- "title": "Three numbers with given symmetric sums",
+ "title": "Three numbers with given elementary symmetric polynomials",
  "since": "2027.1",
  "topic": "polynomial-systems",
  "secondary_topics": [],

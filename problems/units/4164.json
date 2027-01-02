@@ -1,7 +1,7 @@
 {
  "id": 4164,
  "name": "units-flow-per-bar",
- "title": "From bar to pascal below the line",
+ "title": "From bar to pascal in a denominator",
  "since": "2027.1",
  "topic": "units",
  "secondary_topics": [],

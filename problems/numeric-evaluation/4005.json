@@ -1,7 +1,7 @@
 {
  "id": 4005,
  "name": "floor-of-log2-of-one-half",
- "title": "Floor of a logarithm that is a whole number",
+ "title": "Floor of a logarithm that is an integer",
  "since": "2027.1",
  "topic": "numeric-evaluation",
  "secondary_topics": [],

@@ -14,12 +14,13 @@ a { color: var(--link); } .soft { color: var(--soft); } .small { font-size: 14px
 .notice { border: 1px solid var(--partly); border-radius: 8px; padding: 10px 14px; margin: 16px 0; }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.systems { table-layout: fixed; min-width: 760px; } .systems thead th:first-child { width: 27%; } .systems thead th:nth-child(2) { width: 90px; }
 th, td { border-bottom: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
 thead th { color: var(--soft); font-weight: 600; font-size: 14px; } tbody th { font-weight: 500; }
 button { font: inherit; color: inherit; background: none; border: 1px solid transparent; border-radius: 6px; padding: 1px 7px; cursor: pointer; text-align: left; }
 button:hover { border-color: var(--line); background: var(--panel); } button[aria-pressed=true] { border-color: var(--link); background: var(--panel); }
 button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
-.right { color: var(--right); } .partly { color: var(--partly); } .wrong { color: var(--wrong); } .none { color: var(--none); } .check { color: var(--wrong); font-style: italic; }
+.right { color: var(--right); } .partly { color: var(--partly); } .wrong { color: var(--wrong); } .none { color: var(--none); } .wait, .gap, .check { color: #a99de0; }
 .filters { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 10px 0 14px; }
 .filters button { border-color: var(--line); }
 select { font: inherit; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
@@ -28,7 +29,9 @@ summary { cursor: pointer; padding: 9px 14px; } details > div { padding: 0 14px 
 code { font: 14px/1.5 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
 dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 8px 0; } dt { color: var(--soft); } dd { margin: 0; }
 .area { background: #1d2b3d; border-left: 4px solid var(--link); font-size: 18px; }
-@media (max-width: 600px) { dl { grid-template-columns: 1fr; } dd { margin-bottom: 6px; } }
+#topics td .open button, #clumsy td .open button { padding: 0 1px; }
+.open { font-size: 12.5px; color: var(--soft); padding-left: 7px; }
+@media (max-width: 600px) { .systems { min-width: 640px; } .systems tr > :first-child { position: sticky; left: 0; z-index: 1; } .systems th[scope=row], .systems thead th:first-child { background: var(--page); } dl { grid-template-columns: 1fr; } dd { margin-bottom: 6px; } }
 </style>
 </head>
 <body>
@@ -36,16 +39,16 @@ dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margi
 <h1>{{name}}</h1>
 <p class="soft" id="edition"></p>
 <p><a href="index.html">Progress of the survey</a></p>
-<div class="notice" id="trial" hidden>This is a hand-picked trial of the form and the checker. The counts are <strong>not success rates</strong>: hand-picked problems can't show which system is better.</div>
-<p>Two of the systems, sympy-Bela and Verin, are written by the authors of this survey, who repair what it finds in them.</p>
+<div class="notice" id="trial" hidden>This is a draft, and the counts are <strong>not success rates</strong>: most problems were picked by hand, and those can't show which system is better.</div>
+<p>We make sympy-Bela and Verin, and use this survey to improve them.</p>
 <h2>Topics</h2>
 <div class="filters"><label>Origin <select id="from"></select></label></div>
-<p>Each problem counts once. If the author's way was clumsy, the better way counts here. Choose a number to see the problems.</p>
-<div class="scroll"><table id="topics"></table></div>
-<p class="small soft"><span class="right">Right</span> is strong numeric evidence, not a proof. <span class="partly">In part</span> has a dropped condition, missing results, a part left undone, a form that is much longer than asked for, or is right only for the question as the author put it. <span class="none">No answer</span> includes questions returned unchanged, not offered, errors, and limits. "Not run yet" and "not supported yet" (our gap: a missing call, an answer we can't read, or a check that can't decide) aren't counted at all. Each answer below opens to all fields.</p>
+<p>Each problem counts once for each system, and every number is out of all problems of its row. If the author's way was clumsy, the better way counts here. Choose a number to see the problems.</p>
+<div class="scroll"><table id="topics" class="systems"></table></div>
+<p class="small soft"><span class="right">Right</span> is strong numeric evidence, not a proof. <span class="partly">In part</span> has a dropped condition, missing results, digits lost by rounding, a part left undone, a form that is much longer than asked for, or is right only for the question as the author put it. <span class="none">No answer</span> includes questions returned unchanged, not offered, errors, and limits. "Not run yet" and "not supported yet" (our gap: a missing call, an answer we can't read, or a check that can't decide) are ours, not the system's, and stand in parentheses; so does "perhaps wrong", where nobody has repeated the call by hand yet. Each answer below opens to all fields.</p>
 <h2>Clumsy questions</h2>
 <p>The same problems asked the author's way and a better way.</p>
-<div class="scroll"><table id="clumsy"></table></div>
+<div class="scroll"><table id="clumsy" class="systems"></table></div>
 <h2 id="list">Problems</h2>
 <div class="filters"><label>Topic <select id="topic"></select></label><label>Difficulty <select id="difficulty"></select></label><label>Origin <select id="origin"></select></label><button id="reset">Show all</button><span class="soft" id="shown" aria-live="polite"></span></div>
 <div id="problems"></div>
@@ -57,10 +60,12 @@ dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margi
 <script>
 const D = JSON.parse(document.getElementById('data').textContent), $ = id => document.getElementById(id);
 const number = n => n.toLocaleString('en-US');
-const GROUPS = [['right', 'right'], ['partly', 'in part'], ['wrong', 'wrong'], ['none', 'no answer'], ['check', 'perhaps wrong, not confirmed yet'], ['gap', 'not supported yet']];
-const group = a => a ? a.group : null;
+const GROUPS = [['right', 'right'], ['partly', 'in part'], ['wrong', 'wrong'], ['none', 'no answer'], ['wait', 'not run'], ['gap', 'unsupported'], ['check', 'perhaps wrong']];
+const OPEN = ['wait', 'gap', 'check'];  // ours, not the system's
+const group = a => a ? a.group : 'wait';
 const wayOf = (p, name) => p.ways.find(w => w.name === name) || {answers: {}};
-const plain = (p, s) => { const other = wayOf(p, 'documented'); return s && group(other.answers[s]) === 'right' ? other : p.approach ? wayOf(p, 'better') : p.ways[0]; };  // a second way from the documentation counts if it is right
+const stands = (p, s) => p.stands[s];  // counted by build.py, as on the progress page
+const byWay = name => (p, s) => group(wayOf(p, name).answers[s]);
 const FILTERS = ['topic', 'difficulty', 'origin'];
 const MARK = {size: 'size', smallest_known: 'smallest known', unevaluated: 'parts left undone', functions_not_needed: 'functions that aren\'t needed', special_functions: 'special functions', root_objects: 'root objects', complex_numbers_in_a_real_answer: 'complex numbers in a real answer', digits_kept_of_16: 'digits kept of 16'};
 function el(tag, attributes = {}, ...children) {
@@ -71,23 +76,24 @@ function el(tag, attributes = {}, ...children) {
 }
 let picked = null;
 function unpick() { if (picked) picked.button.setAttribute('aria-pressed', 'false'); picked = null; }
-function cell(rows, system, way, label) {
-  const counts = {}, td = el('td');
-  for (const p of rows) { const g = group(way(p, system.system).answers[system.system]); if (g) counts[g] = (counts[g] || 0) + 1; }
-  for (const [g, name] of GROUPS) if (counts[g]) {
+function cell(rows, system, stateOf, label) {
+  const counts = {right: 0}, td = el('td'), open = [];
+  for (const p of rows) { const g = stateOf(p, system.system); counts[g] = (counts[g] || 0) + 1; }
+  for (const [g, name] of GROUPS) if (counts[g] !== undefined) {
     const b = el('button', {class: g, 'aria-pressed': 'false', click: () => {
       const again = picked && picked.button === b;
       unpick();
       for (const k of FILTERS) $(k).value = '';
       if (!again) {
-        picked = {button: b, rows: new Set(rows.filter(p => group(way(p, system.system).answers[system.system]) === g)), text: `${system.name}, ${name}, ${label}`};
+        picked = {button: b, rows: new Set(rows.filter(p => stateOf(p, system.system) === g)), text: `${system.name}, ${name}, ${label}`};
         b.setAttribute('aria-pressed', 'true');
       }
       list();
       if (!again) $('list').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-    }}, `${number(counts[g])} ${name}`);
-    td.append(b, ' ');
+    }}, g === 'right' ? `${number(counts[g])} of ${number(rows.length)} right` : `${number(counts[g])} ${name}`);
+    if (OPEN.includes(g)) open.push(open.length ? ', ' : '(', b); else td.append(b, ' ');
   }
+  if (open.length) td.append(el('div', {class: 'open'}, ...open, ')'));
   return td;
 }
 const head = first => el('thead', {}, el('tr', {}, ...first.map(t => el('th', {scope: 'col'}, t)), ...D.systems.map(s => el('th', {scope: 'col'}, `${s.name} ${s.version}`))));
@@ -98,14 +104,14 @@ function grids() {
     const rows = D.problems.filter(p => p.topic === key && (!from || p.origin === from));
     if (topic.group !== area) body.append(el('tr', {}, el('th', {scope: 'colgroup', colspan: 2 + D.systems.length, class: 'area'}, `${topic.number.split('.')[0]} ${area = topic.group}`)));
     body.append(el('tr', {}, el('th', {scope: 'row', title: topic.meaning}, `${topic.number} ${topic.title}`), el('td', {class: 'soft'}, number(rows.length)),
-      ...D.systems.map(s => rows.length ? cell(rows, s, plain, topic.title) : el('td', {class: 'soft'}, 'none yet'))));
+      ...D.systems.map(s => rows.length ? cell(rows, s, stands, topic.title) : el('td', {class: 'soft'}, 'none yet'))));
   }
   $('topics').replaceChildren(head(['Topic', 'Problems']), body);
 }
 function tables() {
   const rows = D.problems.filter(p => p.approach), two = el('tbody');
   for (const [name, label] of [['author', "The author's way"], ['better', 'A better way']])
-    two.append(el('tr', {}, el('th', {scope: 'row'}, label), el('td', {class: 'soft'}, number(rows.length)), ...D.systems.map(s => cell(rows, s, p => wayOf(p, name), label.toLowerCase()))));
+    two.append(el('tr', {}, el('th', {scope: 'row'}, label), el('td', {class: 'soft'}, number(rows.length)), ...D.systems.map(s => cell(rows, s, byWay(name), label.toLowerCase()))));
   $('clumsy').append(head(['Asked', 'Problems']), two);
   const facts = el('tbody');
   for (const s of D.systems) facts.append(el('tr', {}, el('th', {scope: 'row'}, s.name), ...[s.version, s.build === 'release' ? 'release' : 'debug', s.machine, s.dates.join(', ')].map(t => el('td', {}, t))));
@@ -114,7 +120,7 @@ function tables() {
 function all(a) {
   const facts = el('dl'), n = a.notes || {};
   const fact = (k, v, why) => { if (v) facts.append(el('dt', {}, k), el('dd', {}, v, why && why !== a.answer ? el('div', {class: 'soft'}, why) : null)); };
-  fact('Outcome', a.outcome, n.outcome_why); fact('Correct', a.correct, n.correct_why); fact('Complete', a.complete, n.complete_why); fact('Conditions', a.conditions, n.conditions_why);
+  fact('Outcome', a.outcome, n.outcome_why); fact('Correct', a.correct, n.correct_why); fact('Accuracy', n.accuracy_why && 'lost by rounding', n.accuracy_why); fact('Complete', a.complete, n.complete_why); fact('Conditions', a.conditions, n.conditions_why);
   if (a.form) fact('Form', Object.entries(a.form).map(([k, v]) => v === true ? MARK[k] : `${MARK[k]}: ${Array.isArray(v) ? v.join(', ') : v}`).join('; '));
   fact('The system says', (a.claims || []).join('; '));
   return el('details', {class: 'small'}, el('summary', {}, 'All fields'), facts);
@@ -126,7 +132,7 @@ function problem(p) {
   if (p.approach) { fact("Author's way", p.approach.author); fact('Better way', p.approach.better); }
   fact('Topic', [D.sections.topics[p.topic].title, ...(p.secondary_topics || []).map(t => D.sections.topics[t].title)].join('; '));
   fact('Labels', [p.subtopic, ...p.difficulties].filter(Boolean).join('; '));
-  fact('Right answer', {direct: 'Checked with the problem itself. ', Mathematica: plain(p).answers.mathematica ? 'Mathematica\'s answer; no other system differs. ' : 'To be compared with Mathematica. ', 'to be run': 'To be compared with Mathematica. ', derived: ''}[p.reference.kind] + p.reference.how);
+  fact('Right answer', {direct: 'Checked with the problem itself. ', Mathematica: !OPEN.includes(p.stands.mathematica) ? 'Mathematica\'s answer; no other system differs. ' : 'To be compared with Mathematica. ', 'to be run': 'To be compared with Mathematica. ', derived: ''}[p.reference.kind] + p.reference.how);
   if (p.notes) fact('Notes', p.notes);
   fact('Origin', D.sections.origins[p.origin].title + (p.origin_kind ? ', ' + p.origin_kind : ''));
   fact('Source', p.url ? el('a', {href: p.url, rel: 'noopener'}, p.site) : p.site, (p.for ? `, written for ${p.for}` : '') + (!p.url ? '' : p.license ? `; license of the original: ${p.license}` : '; the original states no license'));

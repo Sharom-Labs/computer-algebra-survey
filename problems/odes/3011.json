@@ -1,7 +1,7 @@
 {
  "id": 3011,
  "name": "vibration-with-open-damping",
- "title": "Damped vibration with an open damping ratio",
+ "title": "Damped vibration with an arbitrary damping ratio",
  "since": "2027.1",
  "topic": "odes",
  "secondary_topics": [],

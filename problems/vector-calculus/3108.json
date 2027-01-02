@@ -1,7 +1,7 @@
 {
  "id": 3108,
  "name": "work-on-sphere-and-cylinder",
- "title": "Work along the cut of a sphere and a cylinder",
+ "title": "Work along the intersection of a sphere and a cylinder",
  "since": "2027.1",
  "topic": "vector-calculus",
  "secondary_topics": [],

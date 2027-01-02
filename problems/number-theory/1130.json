@@ -1,7 +1,7 @@
 {
  "id": 1130,
  "name": "square-two-below-a-cube",
- "title": "y^2 = x^3 - 2 in whole numbers",
+ "title": "y^2 = x^3 - 2 in integers",
  "since": "2027.1",
  "topic": "number-theory",
  "secondary_topics": [],
