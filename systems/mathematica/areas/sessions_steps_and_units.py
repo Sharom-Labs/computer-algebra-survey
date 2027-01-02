@@ -171,7 +171,7 @@ def opened(job, step, out):
     error = f"no answer, exit {code}" if not first else first["messages"] if "::" in first["messages"] or first["tree"] == "$Failed" else None
     answers = []
     for s, d in zip(then, [d["then"] for d in lines if "then" in d]):
-        a = job.answer(s, {"text": d[0], "tree": d[1]})
+        a = job.answer(s, {"text": d[0], "tree": d[1], "messages": []})
         a.pop("shown", None)
         answers.append(a)
     return described({"kind": "saved", "format": "Put", "error": error, "before": job.reader.read(got[0]), "after": None if error or step.get("runs_code") else job.reader.read(first["tree"]),
@@ -208,7 +208,7 @@ def paralleled(job, step, out):
     for given in got["answers"]:
         rounds.append([])
         for s, (text, tree) in zip(jobs(step), given):
-            a = job.answer(s, {"text": text, "tree": tree})
+            a = job.answer(s, {"text": text, "tree": tree, "messages": []})
             a.pop("shown", None)
             rounds[-1].append(a)
     return described({"kind": "parallel", "how": step["how"], "workers": step["workers"], "ended": False, "answers": rounds if len(rounds) > 1 else rounds[0], "several_cores": got["cores"]})

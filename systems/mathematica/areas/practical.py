@@ -44,9 +44,14 @@ def plain(out):
     """The JSON inside the string that is the result."""
     try:
         text = re.sub(r"\\:([0-9a-f]{4})", r"\\u\1", out["text"])
-        return json.loads(json.loads(re.sub(r"\\(?=\[)", "", text), strict=False), strict=False)
+        text = json.loads(re.sub(r"\\(?=\[)", "", text), strict=False)
     except ValueError:
         return None
+    for read in (text, re.sub(r"(?<=\d)\.(?=[,\]}eE])", ".0", text)):  # a number like 1. is written without the 0 that JSON wants
+        try:
+            return json.loads(read, strict=False)
+        except ValueError:
+            pass
 
 
 def nothing(out):
@@ -153,7 +158,7 @@ def interrupted(job, step, out):
     late = max(got["runs"]) / 100 - AFTER
     then = []
     for s, (text, tree) in zip(step["then"], got["then"]):
-        a = job.answer(s, {"text": text, "tree": tree})
+        a = job.answer(s, {"text": text, "tree": tree, "messages": []})
         a.pop("shown", None)
         then.append(a)
     return described({"kind": "interrupt", "how": "TimeConstrained", "reaction": "at once" if late < AT_ONCE else "seconds", "session": "alive", "then": then, "memory": level(got["memory"]), "size": got["size"]})

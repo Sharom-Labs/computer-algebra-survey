@@ -256,6 +256,10 @@ def _plot(problem, check, goal, answer, points):
         everything = [p for line in lines for p in line] + dots
         if not everything:
             return found("yes", "some missing", complete_why="nothing is drawn")
+        # near a pole the picture has to end somewhere: what lies above or below everything drawn is outside the picture, if that is not a mere strip
+        floor, ceiling = min(b for _, b in everything), max(b for _, b in everything)
+        outside = lambda t, v: any(abs(t - p) < 0.1 * width for p in poles) and ceiling - floor > 0.2 * (top - bottom) and not floor <= v <= ceiling
+        cut = {p for line in lines for p in (line[0], line[-1]) if poles and p[1] in (floor, ceiling)}
         # 1. every point that is drawn lies on the graph
         for a, b in everything[:: max(1, len(everything) // 1500)]:
             if a < low - 1e-6 * width or a > high + 1e-6 * width:
@@ -271,7 +275,8 @@ def _plot(problem, check, goal, answer, points):
             slack = max((abs(v - want) for v in near if v is not None), default=0)
             if abs(b - want) > 1e-9 * (1 + abs(want)) + 100 * slack and not any(abs(a - p) < 2e-4 * width for p in special):
                 # a line that is cut off at the edge of the picture ends between two points: right to a fifty-thousandth of the width is enough
-                beside = [v for v in (f(a - 2e-5 * width), want, f(a + 2e-5 * width)) if v is not None]
+                reach = (2e-4 if (a, b) in cut else 2e-5) * width
+                beside = [v for v in (f(a - reach), want, f(a + reach)) if v is not None]
                 if len(beside) > 1 and min(beside) <= b <= max(beside):
                     continue
                 return found("no", correct_why=f"draws y = {b:.8g} at x = {a:.8g}, {short(want, 8)} is right")
@@ -297,7 +302,7 @@ def _plot(problem, check, goal, answer, points):
                     drawn[k] = b + (d - b) * (grid[k] - a) / ((c - a) or 1)
         run, gap, off, count = 0, None, None, 0
         for k, t in enumerate(grid):
-            inside = true[k] is not None and bottom < true[k] < top
+            inside = true[k] is not None and bottom < true[k] < top and not outside(t, true[k])
             if drawn[k] is None:
                 run = run + 1 if inside else 0
                 if run > GRID // 100 and gap is None:
