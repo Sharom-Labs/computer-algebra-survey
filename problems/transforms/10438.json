@@ -1,0 +1,116 @@
+{
+ "id": 10438,
+ "name": "mathematica-fourier-transform-4701e1eb0d69",
+ "title": "Fourier transform of 1/(1 + x^2)^log(2)",
+ "since": "2027.1",
+ "topic": "transforms",
+ "secondary_topics": [],
+ "subtopic": "fourier transform",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The Fourier transform.",
+ "text": "Fourier transform: integral of 1/sqrt(2*pi)*(1/(1 + x^2)^log(2))*exp(i*x*k) by x from -oo to oo",
+ "problem": {
+  "factor": "1/sqrt(2*pi)",
+  "kernel": "i*x*k",
+  "of": [
+   "divide",
+   1,
+   [
+    "power",
+    [
+     "add",
+     1,
+     [
+      "power",
+      "x",
+      2
+     ]
+    ],
+    [
+     "log",
+     2
+    ]
+   ]
+  ],
+  "operation": "fourier_transform",
+  "result": "k",
+  "variable": "x"
+ },
+ "symbols": {
+  "k": {
+   "domain": "real"
+  },
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "factor": "1/sqrt(2*pi)",
+     "kernel": "i*x*k",
+     "name": "s1",
+     "of": [
+      "divide",
+      1,
+      [
+       "power",
+       [
+        "add",
+        1,
+        [
+         "power",
+         "x",
+         2
+        ]
+       ],
+       [
+        "log",
+        2
+       ]
+      ]
+     ],
+     "operation": "fourier_transform",
+     "result": "k",
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: Fourier transform: integral of 1/sqrt(2*pi)*(1/(1 + x^2)^log(2))*exp(i*x*k) by x from -oo to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "piecewise([1/1^log(2)*gamma(log(2) - 1/2)*sqrt(1)^(1 - 2*log(2))/(sqrt(2)*gamma(log(2))), k = 0], [1/1^log(2)*sqrt(2)*(abs(k)/(2*sqrt(1)))^(log(2) - 1/2)*bessel_k(log(2) - 1/2, sqrt(1)*abs(k))/gamma(log(2)), true])"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "0711edff9062c1695e01c826373916ec763b9dcb45fdfd84c38bb2f1bc3a180c",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/16455050",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

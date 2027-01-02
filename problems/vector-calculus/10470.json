@@ -1,0 +1,159 @@
+{
+ "id": 10470,
+ "name": "mathematica-gradient-ab443788319d",
+ "title": "Gradient of E0*z*(1 - a^3/(z^2 + x^2)^(3/2))",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "gradient",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The gradient.",
+ "text": "gradient of E0*z*(1 - a^3/(z^2 + x^2)^(3/2))",
+ "problem": {
+  "coordinates": [
+   "list",
+   "x",
+   "z"
+  ],
+  "of": [
+   "multiply",
+   "E0",
+   "z",
+   [
+    "subtract",
+    1,
+    [
+     "divide",
+     [
+      "power",
+      "a",
+      3
+     ],
+     [
+      "power",
+      [
+       "add",
+       [
+        "power",
+        "z",
+        2
+       ],
+       [
+        "power",
+        "x",
+        2
+       ]
+      ],
+      [
+       "divide",
+       3,
+       2
+      ]
+     ]
+    ]
+   ]
+  ],
+  "operation": "gradient"
+ },
+ "symbols": {
+  "E0": {
+   "domain": "real"
+  },
+  "a": {
+   "domain": "real"
+  },
+  "x": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "coordinates": [
+      "list",
+      "x",
+      "z"
+     ],
+     "name": "s1",
+     "of": [
+      "multiply",
+      "E0",
+      "z",
+      [
+       "subtract",
+       1,
+       [
+        "divide",
+        [
+         "power",
+         "a",
+         3
+        ],
+        [
+         "power",
+         [
+          "add",
+          [
+           "power",
+           "z",
+           2
+          ],
+          [
+           "power",
+           "x",
+           2
+          ]
+         ],
+         [
+          "divide",
+          3,
+          2
+         ]
+        ]
+       ]
+      ]
+     ],
+     "operation": "gradient"
+    }
+   ],
+   "text": [
+    "s1: gradient of E0*z*(1 - a^3/(z^2 + x^2)^(3/2))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "vector_operation"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "2c1c0a9439778a22cddeda9b41baf606f2c0670efb9c65a246c94d3a522d34a9",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/273808",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

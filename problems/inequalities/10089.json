@@ -1,0 +1,178 @@
+{
+ "id": 10089,
+ "name": "mathematica-solve-79d937d7fe02",
+ "title": "3 equations and inequalities",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve 0.762*x^2 - (1 + 0.127*x)^5 = 0, x > 0, x < 10 for x",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      [
+       "decimal",
+       "0.762"
+      ],
+      [
+       "power",
+       "x",
+       2
+      ]
+     ],
+     [
+      "power",
+      [
+       "add",
+       1,
+       [
+        "multiply",
+        [
+         "decimal",
+         "0.127"
+        ],
+        "x"
+       ]
+      ],
+      5
+     ]
+    ],
+    0
+   ],
+   [
+    "gt",
+    "x",
+    0
+   ],
+   [
+    "lt",
+    "x",
+    10
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         [
+          "decimal",
+          "0.762"
+         ],
+         [
+          "power",
+          "x",
+          2
+         ]
+        ],
+        [
+         "power",
+         [
+          "add",
+          1,
+          [
+           "multiply",
+           [
+            "decimal",
+            "0.127"
+           ],
+           "x"
+          ]
+         ],
+         5
+        ]
+       ],
+       0
+      ],
+      [
+       "gt",
+       "x",
+       0
+      ],
+      [
+       "lt",
+       "x",
+       10
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 0.762*x^2 - (1 + 0.127*x)^5 = 0, x > 0, x < 10 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "region",
+  "points": [
+   "-1.85840997965490155686",
+   "-0.429204989827450778432",
+   "1.01771045446326396095",
+   "6.01771045446326396095",
+   "11.4031215253332211625",
+   "13.8062430506664423251"
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "34f3a610d445efa6fbc1ab80cbb7294348b1bb93edb1079ae1d780c6611029f5",
+  "site": "Published program or test",
+  "url": "https://github.com/jgoodknight/dissertation/blob/012ad400e1246d2a7e63cc640be4f7b4bf56db00/DetectingNonCondonPaper/Notes/PeterLove_GriffithsProblemsChapter08.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

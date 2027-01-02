@@ -1,0 +1,131 @@
+{
+ "id": 10075,
+ "name": "reduce-solve-7d4b58621810",
+ "title": "Equation x^5 - x - 1 = 0",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve x^5 - x - 1 = 0 for x",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "subtract",
+      [
+       "power",
+       "x",
+       5
+      ],
+      "x"
+     ],
+     1
+    ],
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "power",
+          "x",
+          5
+         ],
+         "x"
+        ],
+        1
+       ],
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x^5 - x - 1 = 0 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "1.16730397826141868426"
+   },
+   {
+    "x": "-0.76488443360058472603 + i*0.352471546031726249318"
+   },
+   {
+    "x": "-0.76488443360058472603 + i*-0.352471546031726249318"
+   },
+   {
+    "x": "0.181232444469875383902 + i*1.08395410131771066843"
+   },
+   {
+    "x": "0.181232444469875383902 + i*-1.08395410131771066843"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "BSD-2-Clause",
+  "sha256": "0ebdb64ad242eb0d4bef23037b4aa467daf08f591b446d488fd90e39e565a289",
+  "site": "Published program or test",
+  "url": "https://github.com/reduce-algebra/reduce-algebra/blob/c15fb7cacb44248067de01d6239beac32b4a06ab/packages/solve/solve.tst",
+  "written_for": "REDUCE"
+ },
+ "converted": "by program"
+}

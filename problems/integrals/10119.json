@@ -1,0 +1,133 @@
+{
+ "id": 10119,
+ "name": "reduce-integrate-442436e5ec35",
+ "title": "Integral of exp(-a*t) - exp(-a*(r + y))",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "The integral, without an integral sign.",
+ "text": "integrate exp(-a*t) - exp(-a*(r + y)) by y",
+ "problem": {
+  "of": [
+   "subtract",
+   [
+    "exp",
+    [
+     "multiply",
+     [
+      "negate",
+      "a"
+     ],
+     "t"
+    ]
+   ],
+   [
+    "exp",
+    [
+     "multiply",
+     [
+      "negate",
+      "a"
+     ],
+     [
+      "add",
+      "r",
+      "y"
+     ]
+    ]
+   ]
+  ],
+  "operation": "integrate",
+  "variable": "y"
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "r": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "subtract",
+      [
+       "exp",
+       [
+        "multiply",
+        [
+         "negate",
+         "a"
+        ],
+        "t"
+       ]
+      ],
+      [
+       "exp",
+       [
+        "multiply",
+        [
+         "negate",
+         "a"
+        ],
+        [
+         "add",
+         "r",
+         "y"
+        ]
+       ]
+      ]
+     ],
+     "operation": "integrate",
+     "variable": "y"
+    }
+   ],
+   "text": [
+    "s1: integrate exp(-a*t) - exp(-a*(r + y)) by y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "antiderivative"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": null,
+  "sha256": "3b23040f81586cc5bc171970fafd364375f27524221aa7d2beca28bc29ff7532",
+  "site": "Published program or test",
+  "url": "https://sourceforge.net/p/reduce-algebra/mailman/message/35596068/",
+  "written_for": "REDUCE"
+ },
+ "converted": "by program"
+}

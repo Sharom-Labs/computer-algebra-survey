@@ -14,7 +14,7 @@
  "origin_kind": "question",
  "drawn": "chosen",
  "wanted": "5/(x + 4) = 4 + 3/(x - 2), solved in steps that a student can compare.",
- "text": "the steps of: solve [5/(x + 4) = 4 + 3/(x - 2)]",
+ "text": "the steps of: solve 5/(x + 4) = 4 + 3/(x - 2) for x",
  "problem": {
   "operation": "show_steps",
   "task": {

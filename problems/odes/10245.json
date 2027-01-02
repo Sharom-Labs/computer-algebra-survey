@@ -1,0 +1,139 @@
+{
+ "id": 10245,
+ "name": "mathematica-solve-ode-28aa6f556dbc",
+ "title": "Differential equation derivative(y(x), x, 1) = exp(Ix) + exp(-Ix)",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "solve ode",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The solution.",
+ "text": "solve derivative(y(x), x, 1) = exp(Ix) + exp(-Ix) for y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "y",
+      "x"
+     ],
+     "x",
+     1
+    ],
+    [
+     "add",
+     [
+      "exp",
+      "Ix"
+     ],
+     [
+      "exp",
+      [
+       "negate",
+       "Ix"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "y"
+  ],
+  "operation": "solve_ode",
+  "variable": "x"
+ },
+ "symbols": {
+  "Ix": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "y",
+         "x"
+        ],
+        "x",
+        1
+       ],
+       [
+        "add",
+        [
+         "exp",
+         "Ix"
+        ],
+        [
+         "exp",
+         [
+          "negate",
+          "Ix"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "y"
+     ],
+     "name": "s1",
+     "operation": "solve_ode",
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(x), x, 1) = exp(Ix) + exp(-Ix) for y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "constants": 1,
+  "linear": true,
+  "method": "ode"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "447ae3f8b2bf46f14386972ff4daefd0dbfb75317c33f993bb102c79b2d8cf78",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/290922",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

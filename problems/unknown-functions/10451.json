@@ -1,0 +1,112 @@
+{
+ "id": 10451,
+ "name": "mathematica-differentiate-bae91e6e2adf",
+ "title": "Derivative of g(x)^(-1/2)*u(x)",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate g(x)^(-1/2)*u(x) by x",
+ "problem": {
+  "of": [
+   "multiply",
+   [
+    "power",
+    [
+     "call",
+     "g",
+     "x"
+    ],
+    [
+     "divide",
+     -1,
+     2
+    ]
+   ],
+   [
+    "call",
+    "u",
+    "x"
+   ]
+  ],
+  "operation": "differentiate",
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "g",
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "power",
+       [
+        "call",
+        "g",
+        "x"
+       ],
+       [
+        "divide",
+        -1,
+        2
+       ]
+      ],
+      [
+       "call",
+       "u",
+       "x"
+      ]
+     ],
+     "operation": "differentiate",
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: differentiate g(x)^(-1/2)*u(x) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals_functions",
+  "value": "(-1/2*g(x)^(-1/2 - 1)*partial(g, [1], x))*u(x) + g(x)^(-1/2)*partial(u, [1], x)"
+ },
+ "reference": {
+  "how": "Product and chain rules with unknown functions.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "12aed28385bb0a429973efd5c1e34d7b7309dd959ce3356e2d1d1479960b31fe",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/160130",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

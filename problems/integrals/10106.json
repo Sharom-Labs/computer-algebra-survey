@@ -1,0 +1,122 @@
+{
+ "id": 10106,
+ "name": "maple-integrate-b3ed53b265b2",
+ "title": "Integral of cos(3*x)*cos(-3*x) from 0 to 2*pi",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The integral, without an integral sign.",
+ "text": "integrate cos(3*x)*cos(-3*x) by x from 0 to 2*pi",
+ "problem": {
+  "from": 0,
+  "of": [
+   "multiply",
+   [
+    "cos",
+    [
+     "multiply",
+     3,
+     "x"
+    ]
+   ],
+   [
+    "cos",
+    [
+     "multiply",
+     -3,
+     "x"
+    ]
+   ]
+  ],
+  "operation": "integrate",
+  "to": [
+   "multiply",
+   2,
+   [
+    "const",
+    "pi"
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 0,
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "cos",
+       [
+        "multiply",
+        3,
+        "x"
+       ]
+      ],
+      [
+       "cos",
+       [
+        "multiply",
+        -3,
+        "x"
+       ]
+      ]
+     ],
+     "operation": "integrate",
+     "to": [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate cos(3*x)*cos(-3*x) by x from 0 to 2*pi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "e2c4fc6f19fd7411088db53e201ad147f0b421817cb5e26f7ef5c8b806ae3dad",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/15314611",
+  "written_for": "Maple"
+ },
+ "converted": "by program"
+}

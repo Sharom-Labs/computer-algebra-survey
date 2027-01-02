@@ -1,0 +1,150 @@
+{
+ "id": 10434,
+ "name": "mathematica-sum-fd503dfc34ce",
+ "title": "Sum of (-1)^n*(n^(1/n) - (n + 2)^(1/(n + 2))) from 1 to oo",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "sum",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The sum, without a sum sign.",
+ "text": "sum (-1)^n*(n^(1/n) - (n + 2)^(1/(n + 2))) for n from 1 to oo",
+ "problem": {
+  "from": 1,
+  "of": [
+   "multiply",
+   [
+    "power",
+    -1,
+    "n"
+   ],
+   [
+    "subtract",
+    [
+     "power",
+     "n",
+     [
+      "divide",
+      1,
+      "n"
+     ]
+    ],
+    [
+     "power",
+     [
+      "add",
+      "n",
+      2
+     ],
+     [
+      "divide",
+      1,
+      [
+       "add",
+       "n",
+       2
+      ]
+     ]
+    ]
+   ]
+  ],
+  "operation": "sum",
+  "to": [
+   "const",
+   "oo"
+  ],
+  "variable": "n"
+ },
+ "symbols": {
+  "n": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 1,
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "power",
+       -1,
+       "n"
+      ],
+      [
+       "subtract",
+       [
+        "power",
+        "n",
+        [
+         "divide",
+         1,
+         "n"
+        ]
+       ],
+       [
+        "power",
+        [
+         "add",
+         "n",
+         2
+        ],
+        [
+         "divide",
+         1,
+         [
+          "add",
+          "n",
+          2
+         ]
+        ]
+       ]
+      ]
+     ],
+     "operation": "sum",
+     "to": [
+      "const",
+      "oo"
+     ],
+     "variable": "n"
+    }
+   ],
+   "text": [
+    "s1: sum (-1)^n*(n^(1/n) - (n + 2)^(1/(n + 2))) for n from 1 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "bb62b9d41eed0320b0a4682de40a9d48d03835506a14bc519c43a1bf0d5e6303",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4566312",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

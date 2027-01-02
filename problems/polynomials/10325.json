@@ -1,0 +1,118 @@
+{
+ "id": 10325,
+ "name": "maple-factor-15d1d82d92cb",
+ "title": "Factors of 2*x^3 + x^2 + 2*x",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "factor",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The factors.",
+ "text": "factor 2*x^3 + x^2 + 2*x",
+ "problem": {
+  "of": [
+   "add",
+   [
+    "multiply",
+    2,
+    [
+     "power",
+     "x",
+     3
+    ]
+   ],
+   [
+    "power",
+    "x",
+    2
+   ],
+   [
+    "multiply",
+    2,
+    "x"
+   ]
+  ],
+  "operation": "factor"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "add",
+      [
+       "multiply",
+       2,
+       [
+        "power",
+        "x",
+        3
+       ]
+      ],
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "multiply",
+       2,
+       "x"
+      ]
+     ],
+     "operation": "factor"
+    }
+   ],
+   "text": [
+    "s1: factor 2*x^3 + x^2 + 2*x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "factored",
+  "factors": [
+   [
+    "x",
+    1
+   ],
+   [
+    "2*x^2 + x + 2",
+    1
+   ]
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "6852fcaf093cb38bc6afc3f47e1a69efadb78622f438410644b979c1d9b7607d",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/a/934448",
+  "written_for": "Maple"
+ },
+ "converted": "by program"
+}

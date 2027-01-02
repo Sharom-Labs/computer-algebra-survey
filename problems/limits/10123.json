@@ -1,0 +1,119 @@
+{
+ "id": 10123,
+ "name": "maple-limit-22147160d073",
+ "title": "Limit of (pi - x)/sin(x) as x goes to pi*1.0",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limit",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of (pi - x)/sin(x) as x -> pi*1.0",
+ "problem": {
+  "of": [
+   "divide",
+   [
+    "subtract",
+    [
+     "const",
+     "pi"
+    ],
+    "x"
+   ],
+   [
+    "sin",
+    "x"
+   ]
+  ],
+  "operation": "limit",
+  "to": [
+   "multiply",
+   [
+    "const",
+    "pi"
+   ],
+   [
+    "decimal",
+    "1.0"
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "subtract",
+       [
+        "const",
+        "pi"
+       ],
+       "x"
+      ],
+      [
+       "sin",
+       "x"
+      ]
+     ],
+     "operation": "limit",
+     "to": [
+      "multiply",
+      [
+       "const",
+       "pi"
+      ],
+      [
+       "decimal",
+       "1.0"
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: limit of (pi - x)/sin(x) as x -> pi*1.0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "2cfe2798c1b99a59b93a88b367c9c61d3c91794e40f38e1195778fc1680599be",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/37720364",
+  "written_for": "Maple"
+ },
+ "converted": "by program"
+}

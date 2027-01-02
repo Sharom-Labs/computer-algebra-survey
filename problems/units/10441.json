@@ -1,0 +1,72 @@
+{
+ "id": 10441,
+ "name": "mathematica-calculate-units-49a61192ebfe",
+ "title": "Units: quantity(1, kilometer)",
+ "since": "2027.1",
+ "topic": "units",
+ "secondary_topics": [],
+ "subtopic": "calculate units",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The units.",
+ "text": "quantity(1, kilometer) in meter",
+ "problem": {
+  "in": "meter",
+  "of": [
+   "quantity",
+   1,
+   "kilometer"
+  ],
+  "operation": "calculate_units"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "in": "meter",
+     "name": "s1",
+     "of": [
+      "quantity",
+      1,
+      "kilometer"
+     ],
+     "operation": "calculate_units"
+    }
+   ],
+   "text": [
+    "s1: quantity(1, kilometer) in meter"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "quantity"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "265615082f5c677761b87ded7c1799e2dda774e496ba51edf8e6e76aa350f2d8",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/235632",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

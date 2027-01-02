@@ -1,0 +1,113 @@
+{
+ "id": 10439,
+ "name": "mathematica-laplace-transform-492a1aad161b",
+ "title": "Laplace transform of 230*sqrt(2)*sin(100*pi*t)",
+ "since": "2027.1",
+ "topic": "transforms",
+ "secondary_topics": [],
+ "subtopic": "laplace transform",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The Laplace transform.",
+ "text": "Laplace transform of 230*sqrt(2)*sin(100*pi*t) from t to s",
+ "problem": {
+  "of": [
+   "multiply",
+   230,
+   [
+    "sqrt",
+    2
+   ],
+   [
+    "sin",
+    [
+     "multiply",
+     100,
+     [
+      "const",
+      "pi"
+     ],
+     "t"
+    ]
+   ]
+  ],
+  "operation": "laplace_transform",
+  "result": "s",
+  "variable": "t"
+ },
+ "symbols": {
+  "s": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "multiply",
+      230,
+      [
+       "sqrt",
+       2
+      ],
+      [
+       "sin",
+       [
+        "multiply",
+        100,
+        [
+         "const",
+         "pi"
+        ],
+        "t"
+       ]
+      ]
+     ],
+     "operation": "laplace_transform",
+     "result": "s",
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: Laplace transform of 230*sqrt(2)*sin(100*pi*t) from t to s"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "230*sqrt(2)*(100*pi/(s^2 + (100*pi)^2))"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "d202aec688389fd1d82fde5313b27593fc2f9d672bdaf656c4d06d15cc9a3f50",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/231636",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

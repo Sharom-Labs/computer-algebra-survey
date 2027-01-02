@@ -1,0 +1,135 @@
+{
+ "id": 10059,
+ "name": "mathematica-solve-2b3acfa557ac",
+ "title": "Equation z = az^3 + bz^2 + a + b",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve z = az^3 + bz^2 + a + b for z",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    "z",
+    [
+     "add",
+     [
+      "power",
+      "az",
+      3
+     ],
+     [
+      "power",
+      "bz",
+      2
+     ],
+     "a",
+     "b"
+    ]
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "z"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "az": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "bz": {
+   "domain": "complex"
+  },
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       "z",
+       [
+        "add",
+        [
+         "power",
+         "az",
+         3
+        ],
+        [
+         "power",
+         "bz",
+         2
+        ],
+        "a",
+        "b"
+       ]
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve z = az^3 + bz^2 + a + b for z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "z": "-(-1*(az^3 + bz^2 + a + b))/1"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "42012f7a0d9a679459b6243927846e70d9275dab57bae13c66a7f9bc87e094fc",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/q/16090118",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

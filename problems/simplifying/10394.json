@@ -1,0 +1,139 @@
+{
+ "id": 10394,
+ "name": "symbolics-simplify-93aaf711f75c",
+ "title": "Shorter form of sin((a + b)^2)^2 + cos((a + b)^2)^2",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "simplify",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "The shorter form.",
+ "text": "simplify sin((a + b)^2)^2 + cos((a + b)^2)^2",
+ "problem": {
+  "of": [
+   "add",
+   [
+    "power",
+    [
+     "sin",
+     [
+      "power",
+      [
+       "add",
+       "a",
+       "b"
+      ],
+      2
+     ]
+    ],
+    2
+   ],
+   [
+    "power",
+    [
+     "cos",
+     [
+      "power",
+      [
+       "add",
+       "a",
+       "b"
+      ],
+      2
+     ]
+    ],
+    2
+   ]
+  ],
+  "operation": "simplify"
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "add",
+      [
+       "power",
+       [
+        "sin",
+        [
+         "power",
+         [
+          "add",
+          "a",
+          "b"
+         ],
+         2
+        ]
+       ],
+       2
+      ],
+      [
+       "power",
+       [
+        "cos",
+        [
+         "power",
+         [
+          "add",
+          "a",
+          "b"
+         ],
+         2
+        ]
+       ],
+       2
+      ]
+     ],
+     "operation": "simplify"
+    }
+   ],
+   "text": [
+    "s1: simplify sin((a + b)^2)^2 + cos((a + b)^2)^2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "short_form": true,
+  "value": "1"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "9ef33417f45289fb6beaf89cb7b17fa3465f7886a28dbda00c9725b4f740b3fa",
+  "site": "Published program or test",
+  "url": "https://github.com/garrekds/SymbolicUtils.jl/blob/dcd3b3a5d1769257e7722b2325c3f9065a525e92/test/nf.jl",
+  "written_for": "Symbolics.jl"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,124 @@
+{
+ "id": 10150,
+ "name": "reduce-limit-d9eeeeeea1ce",
+ "title": "Limit of (e^(5*x) - 2*x)^(1/x) as x goes to 0",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limit",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of (e^(5*x) - 2*x)^(1/x) as x -> 0",
+ "problem": {
+  "of": [
+   "power",
+   [
+    "subtract",
+    [
+     "power",
+     [
+      "const",
+      "e"
+     ],
+     [
+      "multiply",
+      5,
+      "x"
+     ]
+    ],
+    [
+     "multiply",
+     2,
+     "x"
+    ]
+   ],
+   [
+    "divide",
+    1,
+    "x"
+   ]
+  ],
+  "operation": "limit",
+  "to": 0,
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "power",
+      [
+       "subtract",
+       [
+        "power",
+        [
+         "const",
+         "e"
+        ],
+        [
+         "multiply",
+         5,
+         "x"
+        ]
+       ],
+       [
+        "multiply",
+        2,
+        "x"
+       ]
+      ],
+      [
+       "divide",
+       1,
+       "x"
+      ]
+     ],
+     "operation": "limit",
+     "to": 0,
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: limit of (e^(5*x) - 2*x)^(1/x) as x -> 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "BSD-2-Clause",
+  "sha256": "13a8ce187255eb251399c46796b4e9651326e291535ab8ce5bf551d209dac004",
+  "site": "Published program or test",
+  "url": "https://reduce-algebra.sourceforge.io/",
+  "written_for": "REDUCE"
+ },
+ "converted": "by program"
+}

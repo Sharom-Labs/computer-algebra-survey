@@ -1,0 +1,128 @@
+{
+ "id": 10096,
+ "name": "mathematica-solve-c3557b239ae1",
+ "title": "Inequality (x^2 - 5)/(x - 1) <= -1",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve (x^2 - 5)/(x - 1) <= -1 for x",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "le",
+    [
+     "divide",
+     [
+      "subtract",
+      [
+       "power",
+       "x",
+       2
+      ],
+      5
+     ],
+     [
+      "subtract",
+      "x",
+      1
+     ]
+    ],
+    -1
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "le",
+       [
+        "divide",
+        [
+         "subtract",
+         [
+          "power",
+          "x",
+          2
+         ],
+         5
+        ],
+        [
+         "subtract",
+         "x",
+         1
+        ]
+       ],
+       -1
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve (x^2 - 5)/(x - 1) <= -1 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "region",
+  "points": [
+   "-4",
+   "-1",
+   "1.5",
+   "3"
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "f49b52fd743499e55f986d93f648e3dd6f150b307dd378063350073733bbc4cb",
+  "site": "Published program or test",
+  "url": "https://github.com/lucas-larsson/IX1307/blob/ad57f0e87939e6687a4a32a1a7ff3899054b9086/Dennis_Hadzialic_inlamningsuppgift_1.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

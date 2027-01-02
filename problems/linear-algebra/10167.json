@@ -1,0 +1,143 @@
+{
+ "id": 10167,
+ "name": "mathematica-solve-8b05c2e292df",
+ "title": "System A + B = 1, 2*A + 3*B = 5",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "solve",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve A + B = 1, 2*A + 3*B = 5 for A, B",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     "A",
+     "B"
+    ],
+    1
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      2,
+      "A"
+     ],
+     [
+      "multiply",
+      3,
+      "B"
+     ]
+    ],
+    5
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "A",
+   "B"
+  ]
+ },
+ "symbols": {
+  "A": {
+   "domain": "complex"
+  },
+  "B": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        "A",
+        "B"
+       ],
+       1
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         2,
+         "A"
+        ],
+        [
+         "multiply",
+         3,
+         "B"
+        ]
+       ],
+       5
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "A",
+      "B"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve A + B = 1, 2*A + 3*B = 5 for A, B"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "A": "-3*(0 + 0 - 1) + 1*(2*0 + 3*0 - 5)",
+    "B": "2*(0 + 0 - 1) + -1*(2*0 + 3*0 - 5)"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "Apache-2.0",
+  "sha256": "fdf24d548c82acb4c6ffabf404c5aa9b805998d74c1649e650b710cf0f8bbe34",
+  "site": "Published program or test",
+  "url": "https://github.com/AndrewZurn/sju-compsci-archive/blob/3ea0e4f0db8453a011fc7511140df788dde5aae2/CS200s/CS239/MathmaticaExample.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

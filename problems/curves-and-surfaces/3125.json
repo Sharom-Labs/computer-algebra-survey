@@ -14,7 +14,7 @@
  "origin_kind": "question",
  "drawn": "chosen",
  "wanted": "-1/r for the outward normal.",
- "text": "mean curvature of [r*sin(theta)*cos(phi), r*sin(theta)*sin(phi), r*cos(theta)]",
+ "text": "mean curvature of [r*sin(theta)*cos(phi), r*sin(theta)*sin(phi), r*cos(theta)], for 0 < theta < pi",
  "problem": {
   "operation": "mean_curvature",
   "surface": [

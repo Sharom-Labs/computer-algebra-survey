@@ -1,0 +1,100 @@
+{
+ "id": 10133,
+ "name": "mathematica-limit-8aeef32d286b",
+ "title": "Limit of (x - sin(x))/x^3 as x goes to 0",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limit",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of (x - sin(x))/x^3 as x -> 0",
+ "problem": {
+  "of": [
+   "divide",
+   [
+    "subtract",
+    "x",
+    [
+     "sin",
+     "x"
+    ]
+   ],
+   [
+    "power",
+    "x",
+    3
+   ]
+  ],
+  "operation": "limit",
+  "to": 0,
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "subtract",
+       "x",
+       [
+        "sin",
+        "x"
+       ]
+      ],
+      [
+       "power",
+       "x",
+       3
+      ]
+     ],
+     "operation": "limit",
+     "to": 0,
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: limit of (x - sin(x))/x^3 as x -> 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "a77a67fc4129dcf162f534e44d1704e1fd3c3177efd957b37e1695b666d7e03b",
+  "site": "Published program or test",
+  "url": "https://github.com/Amirrezahmi/Mathematica-Wolfram-notebooks/blob/d3d5e0ea18c6df292a3f93ce2cdbad28ca96ed78/notebook%20samples/sample4.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,87 @@
+{
+ "id": 10076,
+ "name": "mathematica-expectation-5611ad6e17cd",
+ "title": "Expected value of x",
+ "since": "2027.1",
+ "topic": "expectations",
+ "secondary_topics": [],
+ "subtopic": "expectation",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The expected value.",
+ "text": "expected value of x for x ~ normal(1, 1)",
+ "problem": {
+  "of": "x",
+  "operation": "expectation",
+  "random": [
+   [
+    "x",
+    [
+     "normal",
+     1,
+     1
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": "x",
+     "operation": "expectation",
+     "random": [
+      [
+       "x",
+       [
+        "normal",
+        1,
+        1
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: expected value of x for x ~ normal(1, 1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1"
+ },
+ "reference": {
+  "how": "Literal distribution moments.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "0c506bd9e69b5f264015c70ebb720b68289ddf9f7bb0a2401887e1dd5f82a327",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/a/26457",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,178 @@
+{
+ "id": 10402,
+ "name": "mathematica-differentiate-59824a4725dd",
+ "title": "Derivative of e^-(x^2/2)*erf(a*x)*erf(b*x)/sqrt(2*pi)",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [
+  "derivatives-and-series"
+ ],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate e^-(x^2/2)*erf(a*x)*erf(b*x)/sqrt(2*pi) by a",
+ "problem": {
+  "of": [
+   "divide",
+   [
+    "multiply",
+    [
+     "power",
+     [
+      "const",
+      "e"
+     ],
+     [
+      "negate",
+      [
+       "divide",
+       [
+        "power",
+        "x",
+        2
+       ],
+       2
+      ]
+     ]
+    ],
+    [
+     "erf",
+     [
+      "multiply",
+      "a",
+      "x"
+     ]
+    ],
+    [
+     "erf",
+     [
+      "multiply",
+      "b",
+      "x"
+     ]
+    ]
+   ],
+   [
+    "sqrt",
+    [
+     "multiply",
+     2,
+     [
+      "const",
+      "pi"
+     ]
+    ]
+   ]
+  ],
+  "operation": "differentiate",
+  "variable": "a"
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       [
+        "power",
+        [
+         "const",
+         "e"
+        ],
+        [
+         "negate",
+         [
+          "divide",
+          [
+           "power",
+           "x",
+           2
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        "erf",
+        [
+         "multiply",
+         "a",
+         "x"
+        ]
+       ],
+       [
+        "erf",
+        [
+         "multiply",
+         "b",
+         "x"
+        ]
+       ]
+      ],
+      [
+       "sqrt",
+       [
+        "multiply",
+        2,
+        [
+         "const",
+         "pi"
+        ]
+       ]
+      ]
+     ],
+     "operation": "differentiate",
+     "variable": "a"
+    }
+   ],
+   "text": [
+    "s1: differentiate e^-(x^2/2)*erf(a*x)*erf(b*x)/sqrt(2*pi) by a"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "9b31f410a1afd8b80dd9355cd42d5b79819998cfbb9af2f306526d33b4e663fe",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/a/2972179",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,144 @@
+{
+ "id": 10055,
+ "name": "mathematica-solve-0ea81dfc3a1c",
+ "title": "Equation x^4 - 10*x^2 + 1 = 0",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve x^4 - 10*x^2 + 1 = 0 for x",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "power",
+       "x",
+       4
+      ],
+      [
+       "multiply",
+       10,
+       [
+        "power",
+        "x",
+        2
+       ]
+      ]
+     ],
+     1
+    ],
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "power",
+          "x",
+          4
+         ],
+         [
+          "multiply",
+          10,
+          [
+           "power",
+           "x",
+           2
+          ]
+         ]
+        ],
+        1
+       ],
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x^4 - 10*x^2 + 1 = 0 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "-3.14626436994197234233"
+   },
+   {
+    "x": "-0.317837245195782244726"
+   },
+   {
+    "x": "0.317837245195782244726"
+   },
+   {
+    "x": "3.14626436994197234233"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "9634dab7b31a80fb462473a503a735432e883fbb0bfd7a8297db473a31715b11",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/q/8567617",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

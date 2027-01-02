@@ -1,0 +1,118 @@
+{
+ "id": 10278,
+ "name": "mathematica-minimize-4cc8e002295d",
+ "title": "Smallest value of (c - 3)^2 + l^2",
+ "since": "2027.1",
+ "topic": "optimization",
+ "secondary_topics": [],
+ "subtopic": "minimize",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The smallest value, and where it is.",
+ "text": "minimize (c - 3)^2 + l^2 over c, l",
+ "problem": {
+  "of": [
+   "add",
+   [
+    "power",
+    [
+     "subtract",
+     "c",
+     3
+    ],
+    2
+   ],
+   [
+    "power",
+    "l",
+    2
+   ]
+  ],
+  "operation": "minimize",
+  "variables": [
+   "list",
+   "c",
+   "l"
+  ],
+  "constraints": [
+   "list"
+  ]
+ },
+ "symbols": {
+  "c": {
+   "domain": "real"
+  },
+  "l": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "add",
+      [
+       "power",
+       [
+        "subtract",
+        "c",
+        3
+       ],
+       2
+      ],
+      [
+       "power",
+       "l",
+       2
+      ]
+     ],
+     "operation": "minimize",
+     "variables": [
+      "list",
+      "c",
+      "l"
+     ],
+     "constraints": [
+      "list"
+     ]
+    }
+   ],
+   "text": [
+    "s1: minimize (c - 3)^2 + l^2 over c, l"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "optimum",
+  "value": "0"
+ },
+ "reference": {
+  "how": "Quadratic optimality with linear constraints.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "09c7e52fe7d87a969327555d96d2672236fd1095ee0ecea970f4356d552b775f",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/a/113575",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

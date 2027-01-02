@@ -1,0 +1,164 @@
+{
+ "id": 10263,
+ "name": "mathematica-solve-ode-a5824e7d4217",
+ "title": "Differential equation derivative(b(t), t, 1) = (2500 - 17.5*b(t))/3500",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "solve ode",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The solution.",
+ "text": "solve derivative(b(t), t, 1) = (2500 - 17.5*b(t))/3500 for b, b(0) = 180",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "b",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "divide",
+     [
+      "subtract",
+      2500,
+      [
+       "multiply",
+       [
+        "decimal",
+        "17.5"
+       ],
+       [
+        "call",
+        "b",
+        "t"
+       ]
+      ]
+     ],
+     3500
+    ]
+   ]
+  ],
+  "functions": [
+   "b"
+  ],
+  "initial": [
+   [
+    "b",
+    0,
+    0,
+    180
+   ]
+  ],
+  "operation": "solve_ode",
+  "variable": "t"
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "b"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "b",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "divide",
+        [
+         "subtract",
+         2500,
+         [
+          "multiply",
+          [
+           "decimal",
+           "17.5"
+          ],
+          [
+           "call",
+           "b",
+           "t"
+          ]
+         ]
+        ],
+        3500
+       ]
+      ]
+     ],
+     "functions": [
+      "b"
+     ],
+     "initial": [
+      [
+       "b",
+       0,
+       0,
+       180
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve_ode",
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: solve derivative(b(t), t, 1) = (2500 - 17.5*b(t))/3500 for b, b(0) = 180"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "constants": 0,
+  "linear": true,
+  "method": "ode"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "a5ae23cafc9bb08c9c6133e90ca644e08111920ff5d152c1c1b679693f3e4e27",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/43046944",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

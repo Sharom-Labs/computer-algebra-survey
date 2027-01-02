@@ -1,0 +1,162 @@
+{
+ "id": 10252,
+ "name": "mathematica-solve-ode-699ccb706ae4",
+ "title": "Differential equation derivative(y(x), x, 2) + 4*derivative(y(x), x, 1) + 5*y(x) = 0",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "solve ode",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The solution.",
+ "text": "solve derivative(y(x), x, 2) + 4*derivative(y(x), x, 1) + 5*y(x) = 0 for y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "call",
+       "y",
+       "x"
+      ],
+      "x",
+      2
+     ],
+     [
+      "multiply",
+      4,
+      [
+       "derivative",
+       [
+        "call",
+        "y",
+        "x"
+       ],
+       "x",
+       1
+      ]
+     ],
+     [
+      "multiply",
+      5,
+      [
+       "call",
+       "y",
+       "x"
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "functions": [
+   "y"
+  ],
+  "operation": "solve_ode",
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "y",
+          "x"
+         ],
+         "x",
+         2
+        ],
+        [
+         "multiply",
+         4,
+         [
+          "derivative",
+          [
+           "call",
+           "y",
+           "x"
+          ],
+          "x",
+          1
+         ]
+        ],
+        [
+         "multiply",
+         5,
+         [
+          "call",
+          "y",
+          "x"
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "functions": [
+      "y"
+     ],
+     "name": "s1",
+     "operation": "solve_ode",
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(x), x, 2) + 4*derivative(y(x), x, 1) + 5*y(x) = 0 for y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "constants": 2,
+  "linear": true,
+  "method": "ode"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "ac786c3b5b92ae99027a5f449d719ce40a99a6c7ec0af6e6352627a317a1be50",
+  "site": "Published program or test",
+  "url": "https://github.com/erikpsw/mathematica/blob/6384d7695d513d86fa3c7b9358346a18e9225dbd/Solve.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

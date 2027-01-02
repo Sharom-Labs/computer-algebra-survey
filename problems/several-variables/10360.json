@@ -1,0 +1,123 @@
+{
+ "id": 10360,
+ "name": "mathematica-integrate-2e2ee37a73b7",
+ "title": "Triple integral of 2*x*y*z",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The integral, without an integral sign.",
+ "text": "integrate integral(integral(2*x*y*z, z, 0, y), y, x, 2*x) by x from 0 to 1",
+ "problem": {
+  "from": 0,
+  "of": [
+   "integral",
+   [
+    "integral",
+    [
+     "multiply",
+     2,
+     "x",
+     "y",
+     "z"
+    ],
+    "z",
+    0,
+    "y"
+   ],
+   "y",
+   "x",
+   [
+    "multiply",
+    2,
+    "x"
+   ]
+  ],
+  "operation": "integrate",
+  "to": 1,
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "complex"
+  },
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 0,
+     "name": "s1",
+     "of": [
+      "integral",
+      [
+       "integral",
+       [
+        "multiply",
+        2,
+        "x",
+        "y",
+        "z"
+       ],
+       "z",
+       0,
+       "y"
+      ],
+      "y",
+      "x",
+      [
+       "multiply",
+       2,
+       "x"
+      ]
+     ],
+     "operation": "integrate",
+     "to": 1,
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate integral(integral(2*x*y*z, z, 0, y), y, x, 2*x) by x from 0 to 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "5/8"
+ },
+ "reference": {
+  "how": "Exact integration of an iterated polynomial.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "e03fe326e2f0344924749b59805acf8fb5571b671886c2c47b39b848294812a6",
+  "site": "Published program or test",
+  "url": "https://github.com/NathanYee/QEA-Homework/blob/535346962150cec6e3bbbe935d0bd54e812b83b7/module1/homework/hw2/Untitled-1.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

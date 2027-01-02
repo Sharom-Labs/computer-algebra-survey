@@ -1,0 +1,155 @@
+{
+ "id": 10296,
+ "name": "mathematica-solve-0ec7c04c6217",
+ "title": "System x^2 + y^2 = 2, x - 3*y = 4",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve x^2 + y^2 = 2, x - 3*y = 4 for x, y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      "x",
+      2
+     ],
+     [
+      "power",
+      "y",
+      2
+     ]
+    ],
+    2
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     "x",
+     [
+      "multiply",
+      3,
+      "y"
+     ]
+    ],
+    4
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         "x",
+         2
+        ],
+        [
+         "power",
+         "y",
+         2
+        ]
+       ],
+       2
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        "x",
+        [
+         "multiply",
+         3,
+         "y"
+        ]
+       ],
+       4
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x^2 + y^2 = 2, x - 3*y = 4 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "1",
+    "y": "-1"
+   },
+   {
+    "x": "-0.2",
+    "y": "-1.4"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "475c714cee64f9244bbbb126524a72de3cd64848a37889fc6e80011b32d6c31e",
+  "site": "Published program or test",
+  "url": "https://github.com/IzaqueSena/Apostila_Wolfram/blob/3c9c69d23c37bd30cd5d821f9fa47752d49cefd2/Aulas/Aula1_6_SolucaoEquacoes.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

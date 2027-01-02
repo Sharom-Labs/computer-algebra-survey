@@ -1,0 +1,148 @@
+{
+ "id": 10359,
+ "name": "mathematica-integrate-1f5ef44cf14b",
+ "title": "Double integral of x^3*sin(y) + y^2*cos(x^2)",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The integral, without an integral sign.",
+ "text": "integrate integral(x^3*sin(y) + y^2*cos(x^2), y, -2, x) by x from -1 to 1",
+ "problem": {
+  "from": -1,
+  "of": [
+   "integral",
+   [
+    "add",
+    [
+     "multiply",
+     [
+      "power",
+      "x",
+      3
+     ],
+     [
+      "sin",
+      "y"
+     ]
+    ],
+    [
+     "multiply",
+     [
+      "power",
+      "y",
+      2
+     ],
+     [
+      "cos",
+      [
+       "power",
+       "x",
+       2
+      ]
+     ]
+    ]
+   ],
+   "y",
+   -2,
+   "x"
+  ],
+  "operation": "integrate",
+  "to": 1,
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": -1,
+     "name": "s1",
+     "of": [
+      "integral",
+      [
+       "add",
+       [
+        "multiply",
+        [
+         "power",
+         "x",
+         3
+        ],
+        [
+         "sin",
+         "y"
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "power",
+         "y",
+         2
+        ],
+        [
+         "cos",
+         [
+          "power",
+          "x",
+          2
+         ]
+        ]
+       ]
+      ],
+      "y",
+      -2,
+      "x"
+     ],
+     "operation": "integrate",
+     "to": 1,
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate integral(x^3*sin(y) + y^2*cos(x^2), y, -2, x) by x from -1 to 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "4.8241292688014511012"
+ },
+ "reference": {
+  "how": "Two convergent gaussian quadratures.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC0-1.0",
+  "sha256": "f8da5f2642e15deb9739f48a0bcb16b5c04d98cd603f724e34d325c7f8f38c7f",
+  "site": "Published program or test",
+  "url": "https://github.com/ruddyscent/mathematica-bootcamp-2021/blob/85d5abd76bc51a1ede3ec6e9fe6f2e017079897b/mathematica_bootcamp_4.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

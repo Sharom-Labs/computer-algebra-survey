@@ -1,0 +1,123 @@
+{
+ "id": 10277,
+ "name": "mathematica-minimize-41a1e9c82113",
+ "title": "Smallest value of ((x - 2)*(x + 2))^2",
+ "since": "2027.1",
+ "topic": "optimization",
+ "secondary_topics": [],
+ "subtopic": "minimize",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The smallest value, and where it is.",
+ "text": "minimize ((x - 2)*(x + 2))^2 over x with x >= 0",
+ "problem": {
+  "constraints": [
+   "list",
+   [
+    "ge",
+    "x",
+    0
+   ]
+  ],
+  "of": [
+   "power",
+   [
+    "multiply",
+    [
+     "subtract",
+     "x",
+     2
+    ],
+    [
+     "add",
+     "x",
+     2
+    ]
+   ],
+   2
+  ],
+  "operation": "minimize",
+  "variables": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "constraints": [
+      "list",
+      [
+       "ge",
+       "x",
+       0
+      ]
+     ],
+     "name": "s1",
+     "of": [
+      "power",
+      [
+       "multiply",
+       [
+        "subtract",
+        "x",
+        2
+       ],
+       [
+        "add",
+        "x",
+        2
+       ]
+      ],
+      2
+     ],
+     "operation": "minimize",
+     "variables": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: minimize ((x - 2)*(x + 2))^2 over x with x >= 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "optimum",
+  "value": "0"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "4174f6cd1d9a371b09f3807784a7c7bf9bfb387f2ecef86202cf74035b01998b",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/44689",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

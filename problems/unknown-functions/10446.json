@@ -1,0 +1,95 @@
+{
+ "id": 10446,
+ "name": "mathematica-differentiate-1f886f03fc2f",
+ "title": "Derivative of x^2*f(x)",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate x^2*f(x) by x",
+ "problem": {
+  "of": [
+   "multiply",
+   [
+    "power",
+    "x",
+    2
+   ],
+   [
+    "call",
+    "f",
+    "x"
+   ]
+  ],
+  "operation": "differentiate",
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "f"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "call",
+       "f",
+       "x"
+      ]
+     ],
+     "operation": "differentiate",
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: differentiate x^2*f(x) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals_functions",
+  "value": "(2*x^(2 - 1)*1)*f(x) + x^2*partial(f, [1], x)"
+ },
+ "reference": {
+  "how": "Product and chain rules with unknown functions.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "bb9f291dcac2c9cb6f162272c6944330b1223a4ef1d449734a45405cafc13dc9",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/172875",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

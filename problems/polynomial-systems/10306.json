@@ -1,0 +1,600 @@
+{
+ "id": 10306,
+ "name": "mathematica-solve-54155fd36c76",
+ "title": "System of 2 equations for c, m",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness",
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve 2*(2^2*(1/2)^2*m^2 + 1^2*((1/2)^2 - (c + m*0 - 1)^2)) = 1/2*(2^2*(1^2*m^2 + (1/2)^2) - 1^2*(c + m*0 - 4)^2), (2^2*m*(c - 1) - 1^2*0)^2 = (2^2*m^2 + 1^2)*(1^2*0^2 + 2^2*(c - 1)^2 - 2^2*(1/2)^2) for c, m",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "multiply",
+     2,
+     [
+      "add",
+      [
+       "multiply",
+       [
+        "power",
+        2,
+        2
+       ],
+       [
+        "power",
+        [
+         "divide",
+         1,
+         2
+        ],
+        2
+       ],
+       [
+        "power",
+        "m",
+        2
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "power",
+        1,
+        2
+       ],
+       [
+        "subtract",
+        [
+         "power",
+         [
+          "divide",
+          1,
+          2
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          [
+           "add",
+           "c",
+           [
+            "multiply",
+            "m",
+            0
+           ]
+          ],
+          1
+         ],
+         2
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     [
+      "divide",
+      1,
+      2
+     ],
+     [
+      "subtract",
+      [
+       "multiply",
+       [
+        "power",
+        2,
+        2
+       ],
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "power",
+          1,
+          2
+         ],
+         [
+          "power",
+          "m",
+          2
+         ]
+        ],
+        [
+         "power",
+         [
+          "divide",
+          1,
+          2
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "power",
+        1,
+        2
+       ],
+       [
+        "power",
+        [
+         "subtract",
+         [
+          "add",
+          "c",
+          [
+           "multiply",
+           "m",
+           0
+          ]
+         ],
+         4
+        ],
+        2
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "power",
+     [
+      "subtract",
+      [
+       "multiply",
+       [
+        "power",
+        2,
+        2
+       ],
+       "m",
+       [
+        "subtract",
+        "c",
+        1
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "power",
+        1,
+        2
+       ],
+       0
+      ]
+     ],
+     2
+    ],
+    [
+     "multiply",
+     [
+      "add",
+      [
+       "multiply",
+       [
+        "power",
+        2,
+        2
+       ],
+       [
+        "power",
+        "m",
+        2
+       ]
+      ],
+      [
+       "power",
+       1,
+       2
+      ]
+     ],
+     [
+      "subtract",
+      [
+       "add",
+       [
+        "multiply",
+        [
+         "power",
+         1,
+         2
+        ],
+        [
+         "power",
+         0,
+         2
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "power",
+         2,
+         2
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          "c",
+          1
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "power",
+        2,
+        2
+       ],
+       [
+        "power",
+        [
+         "divide",
+         1,
+         2
+        ],
+        2
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "c",
+   "m"
+  ]
+ },
+ "symbols": {
+  "c": {
+   "domain": "complex"
+  },
+  "m": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "multiply",
+        2,
+        [
+         "add",
+         [
+          "multiply",
+          [
+           "power",
+           2,
+           2
+          ],
+          [
+           "power",
+           [
+            "divide",
+            1,
+            2
+           ],
+           2
+          ],
+          [
+           "power",
+           "m",
+           2
+          ]
+         ],
+         [
+          "multiply",
+          [
+           "power",
+           1,
+           2
+          ],
+          [
+           "subtract",
+           [
+            "power",
+            [
+             "divide",
+             1,
+             2
+            ],
+            2
+           ],
+           [
+            "power",
+            [
+             "subtract",
+             [
+              "add",
+              "c",
+              [
+               "multiply",
+               "m",
+               0
+              ]
+             ],
+             1
+            ],
+            2
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "divide",
+         1,
+         2
+        ],
+        [
+         "subtract",
+         [
+          "multiply",
+          [
+           "power",
+           2,
+           2
+          ],
+          [
+           "add",
+           [
+            "multiply",
+            [
+             "power",
+             1,
+             2
+            ],
+            [
+             "power",
+             "m",
+             2
+            ]
+           ],
+           [
+            "power",
+            [
+             "divide",
+             1,
+             2
+            ],
+            2
+           ]
+          ]
+         ],
+         [
+          "multiply",
+          [
+           "power",
+           1,
+           2
+          ],
+          [
+           "power",
+           [
+            "subtract",
+            [
+             "add",
+             "c",
+             [
+              "multiply",
+              "m",
+              0
+             ]
+            ],
+            4
+           ],
+           2
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "power",
+        [
+         "subtract",
+         [
+          "multiply",
+          [
+           "power",
+           2,
+           2
+          ],
+          "m",
+          [
+           "subtract",
+           "c",
+           1
+          ]
+         ],
+         [
+          "multiply",
+          [
+           "power",
+           1,
+           2
+          ],
+          0
+         ]
+        ],
+        2
+       ],
+       [
+        "multiply",
+        [
+         "add",
+         [
+          "multiply",
+          [
+           "power",
+           2,
+           2
+          ],
+          [
+           "power",
+           "m",
+           2
+          ]
+         ],
+         [
+          "power",
+          1,
+          2
+         ]
+        ],
+        [
+         "subtract",
+         [
+          "add",
+          [
+           "multiply",
+           [
+            "power",
+            1,
+            2
+           ],
+           [
+            "power",
+            0,
+            2
+           ]
+          ],
+          [
+           "multiply",
+           [
+            "power",
+            2,
+            2
+           ],
+           [
+            "power",
+            [
+             "subtract",
+             "c",
+             1
+            ],
+            2
+           ]
+          ]
+         ],
+         [
+          "multiply",
+          [
+           "power",
+           2,
+           2
+          ],
+          [
+           "power",
+           [
+            "divide",
+            1,
+            2
+           ],
+           2
+          ]
+         ]
+        ]
+       ]
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "c",
+      "m"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 2*(2^2*(1/2)^2*m^2 + 1^2*((1/2)^2 - (c + m*0 - 1)^2)) = 1/2*(2^2*(1^2*m^2 + (1/2)^2) - 1^2*(c + m*0 - 4)^2), (2^2*m*(c - 1) - 1^2*0)^2 = (2^2*m^2 + 1^2)*(1^2*0^2 + 2^2*(c - 1)^2 - 2^2*(1/2)^2) for c, m"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "c": "2",
+    "m": "-0.866025403784438646764"
+   },
+   {
+    "c": "2",
+    "m": "0.866025403784438646764"
+   },
+   {
+    "c": "-2",
+    "m": "-2.95803989154980802128"
+   },
+   {
+    "c": "-2",
+    "m": "2.95803989154980802128"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "a11aaf99cf7fd6da5bb7eda7bbfe8cfa0d096d5bfa602b4e289bc9bd1a7a3203",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/143765",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

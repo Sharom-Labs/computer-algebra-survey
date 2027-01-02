@@ -32,6 +32,9 @@ Not frozen; anything may still change.
 - The text of 2.2.2040 says 0 < x < 1. The record always had a positive x, and every system was told so, but the text only said x < 1.
 - The list of results shows what every system is told about the symbols of a problem.
 - A product that was to be expanded is checked for being expanded, also in the four problems that were converted by a program.
+- 480 more problems (10000 to 10480), converted by program from questions and published programs, and drawn at random. Mathematica, sympy-Bela, and Verin have run them.
+- Mathematica's expansions at a number ask for more terms, because powers with the coefficient 0 count as terms there. An imaginary part that is 0 to all its digits no longer spoils a decimal answer. SymPy's `exp_polar` is read after `unpolarify`.
+- Every name in a question has to be among its symbols or functions, and `check` says so if it isn't.
 - Mathematica has now run every problem, also those of calculus and probability, and those about several cores.
 - Mathematica has now run the 238 problems drawn at random.
 - The checker judges each part of a general solution alone as well, tests families at values that their own conditions allow, and measures rounding against the size of the terms.

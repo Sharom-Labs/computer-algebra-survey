@@ -1,0 +1,120 @@
+{
+ "id": 10365,
+ "name": "mathematica-integrate-4c498a567cd4",
+ "title": "Double integral of 2 - x^2 - y^2",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The integral, without an integral sign.",
+ "text": "integrate integral(2 - x^2 - y^2, x, -1, 1) by y from -1 to 1",
+ "problem": {
+  "from": -1,
+  "of": [
+   "integral",
+   [
+    "subtract",
+    [
+     "subtract",
+     2,
+     [
+      "power",
+      "x",
+      2
+     ]
+    ],
+    [
+     "power",
+     "y",
+     2
+    ]
+   ],
+   "x",
+   -1,
+   1
+  ],
+  "operation": "integrate",
+  "to": 1,
+  "variable": "y"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": -1,
+     "name": "s1",
+     "of": [
+      "integral",
+      [
+       "subtract",
+       [
+        "subtract",
+        2,
+        [
+         "power",
+         "x",
+         2
+        ]
+       ],
+       [
+        "power",
+        "y",
+        2
+       ]
+      ],
+      "x",
+      -1,
+      1
+     ],
+     "operation": "integrate",
+     "to": 1,
+     "variable": "y"
+    }
+   ],
+   "text": [
+    "s1: integrate integral(2 - x^2 - y^2, x, -1, 1) by y from -1 to 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "16/3"
+ },
+ "reference": {
+  "how": "Exact integration of an iterated polynomial.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "9f242b0a5dffc9301fcc0e0ccc57c67f6f4b76be22719d5038910624f3b67a48",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/15010",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

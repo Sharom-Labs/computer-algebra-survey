@@ -1,0 +1,189 @@
+{
+ "id": 10457,
+ "name": "mathematica-curl-68a488569909",
+ "title": "Curl of [-y/(5*x^2 + 2*y^2), x/(5*x^2 + 2*y^2)]",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "curl",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The curl.",
+ "text": "curl of [-y/(5*x^2 + 2*y^2), x/(5*x^2 + 2*y^2)]",
+ "problem": {
+  "coordinates": [
+   "list",
+   "x",
+   "y"
+  ],
+  "of": [
+   "list",
+   [
+    "divide",
+    [
+     "negate",
+     "y"
+    ],
+    [
+     "add",
+     [
+      "multiply",
+      5,
+      [
+       "power",
+       "x",
+       2
+      ]
+     ],
+     [
+      "multiply",
+      2,
+      [
+       "power",
+       "y",
+       2
+      ]
+     ]
+    ]
+   ],
+   [
+    "divide",
+    "x",
+    [
+     "add",
+     [
+      "multiply",
+      5,
+      [
+       "power",
+       "x",
+       2
+      ]
+     ],
+     [
+      "multiply",
+      2,
+      [
+       "power",
+       "y",
+       2
+      ]
+     ]
+    ]
+   ]
+  ],
+  "operation": "curl"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "coordinates": [
+      "list",
+      "x",
+      "y"
+     ],
+     "name": "s1",
+     "of": [
+      "list",
+      [
+       "divide",
+       [
+        "negate",
+        "y"
+       ],
+       [
+        "add",
+        [
+         "multiply",
+         5,
+         [
+          "power",
+          "x",
+          2
+         ]
+        ],
+        [
+         "multiply",
+         2,
+         [
+          "power",
+          "y",
+          2
+         ]
+        ]
+       ]
+      ],
+      [
+       "divide",
+       "x",
+       [
+        "add",
+        [
+         "multiply",
+         5,
+         [
+          "power",
+          "x",
+          2
+         ]
+        ],
+        [
+         "multiply",
+         2,
+         [
+          "power",
+          "y",
+          2
+         ]
+        ]
+       ]
+      ]
+     ],
+     "operation": "curl"
+    }
+   ],
+   "text": [
+    "s1: curl of [-y/(5*x^2 + 2*y^2), x/(5*x^2 + 2*y^2)]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "vector_operation"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "25dd59d57bb179384983827f7f3e9e18e38313881a256ee591234cc464a43a3e",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/a/236588",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

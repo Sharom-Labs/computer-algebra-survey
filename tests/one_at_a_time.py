@@ -19,6 +19,17 @@ def formulas(step):
     return {k: v for k, v in step.items() if isinstance(v, list) and v and isinstance(v[0], str) and v[0] in HEADS}
 
 
+def undeclared(p):
+    """Names in the question that are neither among its symbols nor among its functions. Units are words of the survey."""
+    def names(e):
+        if isinstance(e, list):
+            return set() if e and e[0] in ("const", "quantity", "decimal") else set().union(*map(names, e[1:]))
+        return {e} if isinstance(e, str) else set()
+    step = p["problem"]
+    found = set().union(*(names(step[k]) for k in ("of", "equations", "claim", "constraints", "unknowns") if k in step), {r[0] for r in step.get("random", [])})
+    return set() if step["operation"] == "calculate_units" else found - set(p["symbols"]) - set(p["functions"])
+
+
 def faults_of_record(schema, sections, known_operations, p):
     faults = [f"{p['id']}: {e.message[:200]}" for e in schema.iter_errors(p)]
     kinds = sections["origins"][p["origin"]]["kinds"]
@@ -30,6 +41,8 @@ def faults_of_record(schema, sections, known_operations, p):
         faults.append(f"{p['id']}: clumsy without a better way, or the reverse")
     if p["check"]["method"] not in (*BASIC, *METHODS):
         faults.append(f"{p['id']}: no check {p['check']['method']}")
+    if unknown := undeclared(p):
+        faults.append(f"{p['id']}: nothing is said about {', '.join(sorted(unknown))}")
     for step in [p["problem"], *(s for w in p["ways"] for s in w["steps"])]:
         if step["operation"] not in known_operations:
             faults.append(f"{p['id']}: no operation {step['operation']}")
@@ -105,6 +118,9 @@ def spoil_completeness(problem, a):
             letters = sorted(symbols(row[name]) - set(problem["symbols"]) - {problem["problem"]["variable"]})
             row[name] = put(row[name], letters[0], 1) if letters else row[name]
         return a
+    for c in a["cases"]:  # a double root that is listed twice counts once
+        if "solutions" in c:
+            c["solutions"] = [s for k, s in enumerate(c["solutions"]) if s not in c["solutions"][:k]]
     if not any(len(c.get("solutions", [])) > 1 for c in a["cases"]):
         return None
     # some solutions are redundant or beyond what was asked; taking away one of the others has to be noticed

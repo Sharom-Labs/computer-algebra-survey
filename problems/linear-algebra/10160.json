@@ -1,0 +1,119 @@
+{
+ "id": 10160,
+ "name": "mathematica-solve-26415c241915",
+ "title": "System x + 1 = 0, y = 0",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "solve",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve x + 1 = 0, y = 0 for x, y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     "x",
+     1
+    ],
+    0
+   ],
+   [
+    "eq",
+    "y",
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        "x",
+        1
+       ],
+       0
+      ],
+      [
+       "eq",
+       "y",
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x + 1 = 0, y = 0 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "-1*(0 + 1 - 0)",
+    "y": "-1*(0 - 0)"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 2.5",
+  "sha256": "cb2426c43e5276d2af94f8a6a4ab9413b845b705937e69df163cdd924db4798c",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/a/30562",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,150 @@
+{
+ "id": 10255,
+ "name": "mathematica-solve-ode-77a0593ae70b",
+ "title": "Differential equation derivative(x(t), t, 1) = 4*x(t) + 3",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "solve ode",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The solution.",
+ "text": "solve derivative(x(t), t, 1) = 4*x(t) + 3 for x, x(0) = 0",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "x",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "add",
+     [
+      "multiply",
+      4,
+      [
+       "call",
+       "x",
+       "t"
+      ]
+     ],
+     3
+    ]
+   ]
+  ],
+  "functions": [
+   "x"
+  ],
+  "initial": [
+   [
+    "x",
+    0,
+    0,
+    0
+   ]
+  ],
+  "operation": "solve_ode",
+  "variable": "t"
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "x"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "x",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "add",
+        [
+         "multiply",
+         4,
+         [
+          "call",
+          "x",
+          "t"
+         ]
+        ],
+        3
+       ]
+      ]
+     ],
+     "functions": [
+      "x"
+     ],
+     "initial": [
+      [
+       "x",
+       0,
+       0,
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve_ode",
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: solve derivative(x(t), t, 1) = 4*x(t) + 3 for x, x(0) = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "constants": 0,
+  "linear": true,
+  "method": "ode"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "d159c5f2369086d02e248d520493392f49c03b3fee7c9eff8605a176976b74fa",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/q/518349",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

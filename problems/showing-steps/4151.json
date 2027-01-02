@@ -12,7 +12,7 @@
  "origin_kind": "question",
  "drawn": "chosen",
  "wanted": "How n^log2(n)/1.001^n goes to 0.",
- "text": "the steps of: limit n^(log(n)/log(2))/(1001/1000)^n",
+ "text": "the steps of: limit of n^(log(n)/log(2))/(1001/1000)^n as n -> oo",
  "problem": {
   "operation": "show_steps",
   "task": {

@@ -1,0 +1,106 @@
+{
+ "id": 10107,
+ "name": "mathematica-integrate-0215efd7e4ec",
+ "title": "Integral of sin(x)*sin(1*x) from 0 to pi",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The integral, without an integral sign.",
+ "text": "integrate sin(x)*sin(1*x) by x from 0 to pi",
+ "problem": {
+  "from": 0,
+  "of": [
+   "multiply",
+   [
+    "sin",
+    "x"
+   ],
+   [
+    "sin",
+    [
+     "multiply",
+     1,
+     "x"
+    ]
+   ]
+  ],
+  "operation": "integrate",
+  "to": [
+   "const",
+   "pi"
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 0,
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "sin",
+       "x"
+      ],
+      [
+       "sin",
+       [
+        "multiply",
+        1,
+        "x"
+       ]
+      ]
+     ],
+     "operation": "integrate",
+     "to": [
+      "const",
+      "pi"
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate sin(x)*sin(1*x) by x from 0 to pi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "77f9d1414389dd67a12fa717544164204921b8792f955c5e856d2b941c7cf318",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/q/40771281",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

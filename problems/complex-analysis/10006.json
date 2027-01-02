@@ -1,0 +1,115 @@
+{
+ "id": 10006,
+ "name": "mathematica-residue-2ecdb9ca5eb3",
+ "title": "Residue of 1/2*sin(z)/(cosh(z) - 1) at 0",
+ "since": "2027.1",
+ "topic": "complex-analysis",
+ "secondary_topics": [],
+ "subtopic": "residue",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The residue.",
+ "text": "residue of 1/2*sin(z)/(cosh(z) - 1) at z = 0",
+ "problem": {
+  "at": 0,
+  "of": [
+   "divide",
+   [
+    "multiply",
+    [
+     "divide",
+     1,
+     2
+    ],
+    [
+     "sin",
+     "z"
+    ]
+   ],
+   [
+    "subtract",
+    [
+     "cosh",
+     "z"
+    ],
+    1
+   ]
+  ],
+  "operation": "residue",
+  "variable": "z"
+ },
+ "symbols": {
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "at": 0,
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       [
+        "divide",
+        1,
+        2
+       ],
+       [
+        "sin",
+        "z"
+       ]
+      ],
+      [
+       "subtract",
+       [
+        "cosh",
+        "z"
+       ],
+       1
+      ]
+     ],
+     "operation": "residue",
+     "variable": "z"
+    }
+   ],
+   "text": [
+    "s1: residue of 1/2*sin(z)/(cosh(z) - 1) at z = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1"
+ },
+ "reference": {
+  "how": "Local quotient series division.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "098b2e8e8437f273b4d0717f0386ef7a944ad6d41f8e91a6ed2692659491dae1",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/a/170311",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,183 @@
+{
+ "id": 10309,
+ "name": "mathematica-solve-7136f22b39e8",
+ "title": "System x^2 - 3*y^2 = 0, y^3 + 2*x^2 = 0",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve x^2 - 3*y^2 = 0, y^3 + 2*x^2 = 0 for x, y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "power",
+      "x",
+      2
+     ],
+     [
+      "multiply",
+      3,
+      [
+       "power",
+       "y",
+       2
+      ]
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      "y",
+      3
+     ],
+     [
+      "multiply",
+      2,
+      [
+       "power",
+       "x",
+       2
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "power",
+         "x",
+         2
+        ],
+        [
+         "multiply",
+         3,
+         [
+          "power",
+          "y",
+          2
+         ]
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         "y",
+         3
+        ],
+        [
+         "multiply",
+         2,
+         [
+          "power",
+          "x",
+          2
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x^2 - 3*y^2 = 0, y^3 + 2*x^2 = 0 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "-10.3923048454132637612",
+    "y": "-6"
+   },
+   {
+    "x": "0",
+    "y": "0"
+   },
+   {
+    "x": "10.3923048454132637612",
+    "y": "-6"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "079f355a1de975e9983074e386590c0fa24760be1affe45752fb69b3d24afe7f",
+  "site": "Published program or test",
+  "url": "https://github.com/PeterJamesNee/Examples/blob/b390de887d238508d7e7ee7245404a85bd2eab6d/Introduction%20to%20Mathematica%20and%20Python/GettingStartedWithMathematica.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

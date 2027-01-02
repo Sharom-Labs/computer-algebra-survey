@@ -1,0 +1,122 @@
+{
+ "id": 10114,
+ "name": "mathematica-integrate-a8290025cd2e",
+ "title": "Integral of 1/sqrt(1 - 2*sin(phi)) from 0 to pi/6",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The integral, without an integral sign.",
+ "text": "integrate 1/sqrt(1 - 2*sin(phi)) by phi from 0 to pi/6",
+ "problem": {
+  "from": 0,
+  "of": [
+   "divide",
+   1,
+   [
+    "sqrt",
+    [
+     "subtract",
+     1,
+     [
+      "multiply",
+      2,
+      [
+       "sin",
+       "phi"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "operation": "integrate",
+  "to": [
+   "divide",
+   [
+    "const",
+    "pi"
+   ],
+   6
+  ],
+  "variable": "phi"
+ },
+ "symbols": {
+  "phi": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 0,
+     "name": "s1",
+     "of": [
+      "divide",
+      1,
+      [
+       "sqrt",
+       [
+        "subtract",
+        1,
+        [
+         "multiply",
+         2,
+         [
+          "sin",
+          "phi"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "operation": "integrate",
+     "to": [
+      "divide",
+      [
+       "const",
+       "pi"
+      ],
+      6
+     ],
+     "variable": "phi"
+    }
+   ],
+   "text": [
+    "s1: integrate 1/sqrt(1 - 2*sin(phi)) by phi from 0 to pi/6"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "94719b9705a9e82e4549aea04557a66e06b564305d727c469fdae173799ead02",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/a/5018442",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

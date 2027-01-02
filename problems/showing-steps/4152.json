@@ -12,7 +12,7 @@
  "origin_kind": "question",
  "drawn": "chosen",
  "wanted": "The limit of x^2 + 3x at minus infinity with its steps; x^2 + x worked, this one didn't.",
- "text": "the steps of: limit x^2 + 3*x",
+ "text": "the steps of: limit of x^2 + 3*x as x -> -oo",
  "problem": {
   "operation": "show_steps",
   "task": {

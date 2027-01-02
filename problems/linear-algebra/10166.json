@@ -1,0 +1,227 @@
+{
+ "id": 10166,
+ "name": "mathematica-solve-85085b6db739",
+ "title": "System of 3 equations for Unknown1, Unknown2, Unknown3",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve 1*Unknown1 + 1*Unknown2 + 1*Unknown3 = 2, 3*Unknown1 + -2*Unknown2 + 1*Unknown3 = 4, 1*Unknown1 + -1*Unknown2 + 5*Unknown3 = 6 for Unknown1, Unknown2, Unknown3",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      1,
+      "Unknown1"
+     ],
+     [
+      "multiply",
+      1,
+      "Unknown2"
+     ],
+     [
+      "multiply",
+      1,
+      "Unknown3"
+     ]
+    ],
+    2
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      3,
+      "Unknown1"
+     ],
+     [
+      "multiply",
+      -2,
+      "Unknown2"
+     ],
+     [
+      "multiply",
+      1,
+      "Unknown3"
+     ]
+    ],
+    4
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      1,
+      "Unknown1"
+     ],
+     [
+      "multiply",
+      -1,
+      "Unknown2"
+     ],
+     [
+      "multiply",
+      5,
+      "Unknown3"
+     ]
+    ],
+    6
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "Unknown1",
+   "Unknown2",
+   "Unknown3"
+  ]
+ },
+ "symbols": {
+  "Unknown1": {
+   "domain": "complex"
+  },
+  "Unknown2": {
+   "domain": "complex"
+  },
+  "Unknown3": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         1,
+         "Unknown1"
+        ],
+        [
+         "multiply",
+         1,
+         "Unknown2"
+        ],
+        [
+         "multiply",
+         1,
+         "Unknown3"
+        ]
+       ],
+       2
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         3,
+         "Unknown1"
+        ],
+        [
+         "multiply",
+         -2,
+         "Unknown2"
+        ],
+        [
+         "multiply",
+         1,
+         "Unknown3"
+        ]
+       ],
+       4
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         1,
+         "Unknown1"
+        ],
+        [
+         "multiply",
+         -1,
+         "Unknown2"
+        ],
+        [
+         "multiply",
+         5,
+         "Unknown3"
+        ]
+       ],
+       6
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "Unknown1",
+      "Unknown2",
+      "Unknown3"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 1*Unknown1 + 1*Unknown2 + 1*Unknown3 = 2, 3*Unknown1 + -2*Unknown2 + 1*Unknown3 = 4, 1*Unknown1 + -1*Unknown2 + 5*Unknown3 = 6 for Unknown1, Unknown2, Unknown3"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "Unknown1": "-3/8*(1*0 + 1*0 + 1*0 - 2) + -1/4*(3*0 + -2*0 + 1*0 - 4) + 1/8*(1*0 + -1*0 + 5*0 - 6)",
+    "Unknown2": "-7/12*(1*0 + 1*0 + 1*0 - 2) + 1/6*(3*0 + -2*0 + 1*0 - 4) + 1/12*(1*0 + -1*0 + 5*0 - 6)",
+    "Unknown3": "-1/24*(1*0 + 1*0 + 1*0 - 2) + 1/12*(3*0 + -2*0 + 1*0 - 4) + -5/24*(1*0 + -1*0 + 5*0 - 6)"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "f074dc1b80fa254bab1a9b863177101f4ccdbea918537ad136a8b19b984b82b3",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/42733860",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

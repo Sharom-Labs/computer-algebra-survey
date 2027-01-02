@@ -1,0 +1,106 @@
+{
+ "id": 10337,
+ "name": "mathematica-expand-cde5da464950",
+ "title": "Expanded form of (a + b)*(b + c)*(c + a)",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "expand",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The expanded form.",
+ "text": "expand (a + b)*(b + c)*(c + a)",
+ "problem": {
+  "of": [
+   "multiply",
+   [
+    "add",
+    "a",
+    "b"
+   ],
+   [
+    "add",
+    "b",
+    "c"
+   ],
+   [
+    "add",
+    "c",
+    "a"
+   ]
+  ],
+  "operation": "expand"
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "add",
+       "a",
+       "b"
+      ],
+      [
+       "add",
+       "b",
+       "c"
+      ],
+      [
+       "add",
+       "c",
+       "a"
+      ]
+     ],
+     "operation": "expand"
+    }
+   ],
+   "text": [
+    "s1: expand (a + b)*(b + c)*(c + a)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expanded"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "2e5f105eb1d623d296dfd8679847bd59e181fb8e437ecc7e3432f30c2158cabf",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/14631",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

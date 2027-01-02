@@ -1,0 +1,127 @@
+{
+ "id": 10272,
+ "name": "mathematica-maximize-60692bd019e3",
+ "title": "Largest value of -x^4 - 3*x^2 + x",
+ "since": "2027.1",
+ "topic": "optimization",
+ "secondary_topics": [],
+ "subtopic": "maximize",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The largest value, and where it is.",
+ "text": "maximize -x^4 - 3*x^2 + x over x",
+ "problem": {
+  "of": [
+   "add",
+   [
+    "subtract",
+    [
+     "negate",
+     [
+      "power",
+      "x",
+      4
+     ]
+    ],
+    [
+     "multiply",
+     3,
+     [
+      "power",
+      "x",
+      2
+     ]
+    ]
+   ],
+   "x"
+  ],
+  "operation": "maximize",
+  "variables": [
+   "list",
+   "x"
+  ],
+  "constraints": [
+   "list"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "add",
+      [
+       "subtract",
+       [
+        "negate",
+        [
+         "power",
+         "x",
+         4
+        ]
+       ],
+       [
+        "multiply",
+        3,
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ],
+      "x"
+     ],
+     "operation": "maximize",
+     "variables": [
+      "list",
+      "x"
+     ],
+     "constraints": [
+      "list"
+     ]
+    }
+   ],
+   "text": [
+    "s1: maximize -x^4 - 3*x^2 + x over x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "optimum",
+  "value": "0.0825888188682676896369"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "71801b353db0785337969232a3c59f583ff4b9c0dd51decc4531851939f0b908",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/a/173880",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

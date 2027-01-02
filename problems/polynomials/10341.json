@@ -1,0 +1,194 @@
+{
+ "id": 10341,
+ "name": "mathematica-expand-ee1fb2465bdd",
+ "title": "Expanded form of 9*T^2 + 5*T^3 - 4*T^4 - 4*T^5 - 5*T^2 - T^3",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "expand",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The expanded form.",
+ "text": "expand 9*T^2 + 5*T^3 - 4*T^4 - 4*T^5 - 5*T^2 - T^3",
+ "problem": {
+  "of": [
+   "subtract",
+   [
+    "subtract",
+    [
+     "subtract",
+     [
+      "subtract",
+      [
+       "add",
+       [
+        "multiply",
+        9,
+        [
+         "power",
+         "T",
+         2
+        ]
+       ],
+       [
+        "multiply",
+        5,
+        [
+         "power",
+         "T",
+         3
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       4,
+       [
+        "power",
+        "T",
+        4
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      4,
+      [
+       "power",
+       "T",
+       5
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     5,
+     [
+      "power",
+      "T",
+      2
+     ]
+    ]
+   ],
+   [
+    "power",
+    "T",
+    3
+   ]
+  ],
+  "operation": "expand"
+ },
+ "symbols": {
+  "T": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "subtract",
+      [
+       "subtract",
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "add",
+          [
+           "multiply",
+           9,
+           [
+            "power",
+            "T",
+            2
+           ]
+          ],
+          [
+           "multiply",
+           5,
+           [
+            "power",
+            "T",
+            3
+           ]
+          ]
+         ],
+         [
+          "multiply",
+          4,
+          [
+           "power",
+           "T",
+           4
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         4,
+         [
+          "power",
+          "T",
+          5
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        5,
+        [
+         "power",
+         "T",
+         2
+        ]
+       ]
+      ],
+      [
+       "power",
+       "T",
+       3
+      ]
+     ],
+     "operation": "expand"
+    }
+   ],
+   "text": [
+    "s1: expand 9*T^2 + 5*T^3 - 4*T^4 - 4*T^5 - 5*T^2 - T^3"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expanded"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "7da82a1269088950af72f571b41810d708f84d64c9cbfd733fc75165b0069cd4",
+  "site": "Published program or test",
+  "url": "https://github.com/TopologyApplied/ComputationalTopology/blob/1bf610aaad8dba24c39b0b5cefa91c3d3fcd35a1/Mathematica/dimredux10dH0.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

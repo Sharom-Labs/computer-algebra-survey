@@ -1,0 +1,174 @@
+{
+ "id": 10406,
+ "name": "mathematica-differentiate-b192c3ecdc53",
+ "title": "Derivative of -e^(-y/2)*sqrt(2/pi)*sqrt(y) + erf(sqrt(y)/sqrt(2))",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [
+  "derivatives-and-series"
+ ],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate -e^(-y/2)*sqrt(2/pi)*sqrt(y) + erf(sqrt(y)/sqrt(2)) by y",
+ "problem": {
+  "of": [
+   "add",
+   [
+    "multiply",
+    [
+     "negate",
+     [
+      "power",
+      [
+       "const",
+       "e"
+      ],
+      [
+       "divide",
+       [
+        "negate",
+        "y"
+       ],
+       2
+      ]
+     ]
+    ],
+    [
+     "sqrt",
+     [
+      "divide",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    ],
+    [
+     "sqrt",
+     "y"
+    ]
+   ],
+   [
+    "erf",
+    [
+     "divide",
+     [
+      "sqrt",
+      "y"
+     ],
+     [
+      "sqrt",
+      2
+     ]
+    ]
+   ]
+  ],
+  "operation": "differentiate",
+  "variable": "y"
+ },
+ "symbols": {
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "add",
+      [
+       "multiply",
+       [
+        "negate",
+        [
+         "power",
+         [
+          "const",
+          "e"
+         ],
+         [
+          "divide",
+          [
+           "negate",
+           "y"
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        "sqrt",
+        [
+         "divide",
+         2,
+         [
+          "const",
+          "pi"
+         ]
+        ]
+       ],
+       [
+        "sqrt",
+        "y"
+       ]
+      ],
+      [
+       "erf",
+       [
+        "divide",
+        [
+         "sqrt",
+         "y"
+        ],
+        [
+         "sqrt",
+         2
+        ]
+       ]
+      ]
+     ],
+     "operation": "differentiate",
+     "variable": "y"
+    }
+   ],
+   "text": [
+    "s1: differentiate -e^(-y/2)*sqrt(2/pi)*sqrt(y) + erf(sqrt(y)/sqrt(2)) by y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "1c35c3bdd767745ee04c735684d5cdec2bc9ef4f3dfa4ee49dd7a3f647d574cd",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/243593",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

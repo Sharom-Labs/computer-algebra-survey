@@ -1,0 +1,124 @@
+{
+ "id": 10401,
+ "name": "mathematica-differentiate-3ba0ee431d82",
+ "title": "Derivative of exp(-1/l^2)*bessel_i(0, 1/l^2)",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [
+  "derivatives-and-series"
+ ],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate exp(-1/l^2)*bessel_i(0, 1/l^2) by l",
+ "problem": {
+  "of": [
+   "multiply",
+   [
+    "exp",
+    [
+     "divide",
+     -1,
+     [
+      "power",
+      "l",
+      2
+     ]
+    ]
+   ],
+   [
+    "bessel_i",
+    0,
+    [
+     "divide",
+     1,
+     [
+      "power",
+      "l",
+      2
+     ]
+    ]
+   ]
+  ],
+  "operation": "differentiate",
+  "variable": "l"
+ },
+ "symbols": {
+  "l": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "exp",
+       [
+        "divide",
+        -1,
+        [
+         "power",
+         "l",
+         2
+        ]
+       ]
+      ],
+      [
+       "bessel_i",
+       0,
+       [
+        "divide",
+        1,
+        [
+         "power",
+         "l",
+         2
+        ]
+       ]
+      ]
+     ],
+     "operation": "differentiate",
+     "variable": "l"
+    }
+   ],
+   "text": [
+    "s1: differentiate exp(-1/l^2)*bessel_i(0, 1/l^2) by l"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "c1a5dd76e22432572ff483e89527bd761e9e449529d8999f68f9d342da17deea",
+  "site": "Published program or test",
+  "url": "https://github.com/sutoiku/autostat/blob/b0e6588e587450c4cbdb19a021d847f7571ba466/notes/custom_torch_i0e_numerics.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

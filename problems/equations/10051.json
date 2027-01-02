@@ -1,0 +1,151 @@
+{
+ "id": 10051,
+ "name": "maple-solve-169a786410cd",
+ "title": "Equation 12*x + -6*(y - 6) + 6*(z - 6) = 0",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve 12*x + -6*(y - 6) + 6*(z - 6) = 0 for z",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      12,
+      "x"
+     ],
+     [
+      "multiply",
+      -6,
+      [
+       "subtract",
+       "y",
+       6
+      ]
+     ],
+     [
+      "multiply",
+      6,
+      [
+       "subtract",
+       "z",
+       6
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  },
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         12,
+         "x"
+        ],
+        [
+         "multiply",
+         -6,
+         [
+          "subtract",
+          "y",
+          6
+         ]
+        ],
+        [
+         "multiply",
+         6,
+         [
+          "subtract",
+          "z",
+          6
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 12*x + -6*(y - 6) + 6*(z - 6) = 0 for z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "z": "-((12*x + -6*(y - 6)) + 6*(-1*6))/6"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "cda46d6cd193e2b6a26ee36c1389b89f78d92cb5f16cb730c1669194a9e20603",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/a/667575",
+  "written_for": "Maple"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,116 @@
+{
+ "id": 10179,
+ "name": "reduce-solve-56def50d78ed",
+ "title": "System x = y, y = z",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "solve",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve x = y, y = z for x, y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    "x",
+    "y"
+   ],
+   [
+    "eq",
+    "y",
+    "z"
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  },
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       "x",
+       "y"
+      ],
+      [
+       "eq",
+       "y",
+       "z"
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x = y, y = z for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "-1*(0 - 0) + -1*(0 - z)",
+    "y": "-1*(0 - z)"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "cff07b6a5ee99bc7f89d3530e5e36527b98b9e65d0ea96232d10425005124b33",
+  "site": "Published program or test",
+  "url": "https://github.com/digitalsatori/sketch-n-sketch/blob/d69577e27049059fb6b701d4f71548bc25adb07b/solver_server/examples.txt",
+  "written_for": "REDUCE"
+ },
+ "converted": "by program"
+}

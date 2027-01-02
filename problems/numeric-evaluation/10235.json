@@ -1,0 +1,189 @@
+{
+ "id": 10235,
+ "name": "mathematica-evaluate-7e99381e2188",
+ "title": "Decimal digits of sqrt(pi)*gamma(4/3)/(2^(2/3)*gamma(5/6))",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "evaluate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The digits.",
+ "text": "sqrt(pi)*gamma(4/3)/(2^(2/3)*gamma(5/6)) to 15 digits",
+ "problem": {
+  "digits": [
+   15
+  ],
+  "of": [
+   "divide",
+   [
+    "multiply",
+    [
+     "sqrt",
+     [
+      "const",
+      "pi"
+     ]
+    ],
+    [
+     "gamma",
+     [
+      "divide",
+      4,
+      3
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "power",
+     2,
+     [
+      "divide",
+      2,
+      3
+     ]
+    ],
+    [
+     "gamma",
+     [
+      "divide",
+      5,
+      6
+     ]
+    ]
+   ]
+  ],
+  "operation": "evaluate"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "digits": [
+      15
+     ],
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       [
+        "sqrt",
+        [
+         "const",
+         "pi"
+        ]
+       ],
+       [
+        "gamma",
+        [
+         "divide",
+         4,
+         3
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "power",
+        2,
+        [
+         "divide",
+         2,
+         3
+        ]
+       ],
+       [
+        "gamma",
+        [
+         "divide",
+         5,
+         6
+        ]
+       ]
+      ]
+     ],
+     "operation": "evaluate"
+    }
+   ],
+   "text": [
+    "s1: sqrt(pi)*gamma(4/3)/(2^(2/3)*gamma(5/6)) to 15 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": [
+   "divide",
+   [
+    "multiply",
+    [
+     "sqrt",
+     [
+      "const",
+      "pi"
+     ]
+    ],
+    [
+     "gamma",
+     [
+      "divide",
+      4,
+      3
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "power",
+     2,
+     [
+      "divide",
+      2,
+      3
+     ]
+    ],
+    [
+     "gamma",
+     [
+      "divide",
+      5,
+      6
+     ]
+    ]
+   ]
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "87bbd7e0b5ef9ccc35318a5fb828251ac7a0dc894f41a51185d5550bfa39d5a4",
+  "site": "Published program or test",
+  "url": "https://github.com/mwcotton/DAGmetrics/blob/974a1d6781e041e59edb081659184dc34153f3d8/Minkowski_Ranges.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,162 @@
+{
+ "id": 10226,
+ "name": "mathematica-evaluate-3dca0939c1a5",
+ "title": "Decimal digits of (7^2 + 23^2)^(1/2)/(2*pi)",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "evaluate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The digits.",
+ "text": "(7^2 + 23^2)^(1/2)/(2*pi) to 15 digits",
+ "problem": {
+  "digits": [
+   15
+  ],
+  "of": [
+   "divide",
+   [
+    "power",
+    [
+     "add",
+     [
+      "power",
+      7,
+      2
+     ],
+     [
+      "power",
+      23,
+      2
+     ]
+    ],
+    [
+     "divide",
+     1,
+     2
+    ]
+   ],
+   [
+    "multiply",
+    2,
+    [
+     "const",
+     "pi"
+    ]
+   ]
+  ],
+  "operation": "evaluate"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "digits": [
+      15
+     ],
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "power",
+       [
+        "add",
+        [
+         "power",
+         7,
+         2
+        ],
+        [
+         "power",
+         23,
+         2
+        ]
+       ],
+       [
+        "divide",
+        1,
+        2
+       ]
+      ],
+      [
+       "multiply",
+       2,
+       [
+        "const",
+        "pi"
+       ]
+      ]
+     ],
+     "operation": "evaluate"
+    }
+   ],
+   "text": [
+    "s1: (7^2 + 23^2)^(1/2)/(2*pi) to 15 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": [
+   "divide",
+   [
+    "power",
+    [
+     "add",
+     [
+      "power",
+      7,
+      2
+     ],
+     [
+      "power",
+      23,
+      2
+     ]
+    ],
+    [
+     "divide",
+     1,
+     2
+    ]
+   ],
+   [
+    "multiply",
+    2,
+    [
+     "const",
+     "pi"
+    ]
+   ]
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "318a7e7a03daaf7716c9ec5ee10f977cbbd6fdcb68c772bc9aba12c722eaee5a",
+  "site": "Published program or test",
+  "url": "https://github.com/sbalula/CEE/blob/35452b169a5a0171b9fd72e2c4f6f0cd7ae5064a/polos.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

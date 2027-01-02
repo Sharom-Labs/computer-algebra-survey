@@ -1,0 +1,129 @@
+{
+ "id": 10237,
+ "name": "mathematica-evaluate-905933b36140",
+ "title": "Decimal digits of 10^6*20/200/10^15",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "evaluate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The digits.",
+ "text": "10^6*20/200/10^15 to 15 digits",
+ "problem": {
+  "digits": [
+   15
+  ],
+  "of": [
+   "divide",
+   [
+    "divide",
+    [
+     "multiply",
+     [
+      "power",
+      10,
+      6
+     ],
+     20
+    ],
+    200
+   ],
+   [
+    "power",
+    10,
+    15
+   ]
+  ],
+  "operation": "evaluate"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "digits": [
+      15
+     ],
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "divide",
+       [
+        "multiply",
+        [
+         "power",
+         10,
+         6
+        ],
+        20
+       ],
+       200
+      ],
+      [
+       "power",
+       10,
+       15
+      ]
+     ],
+     "operation": "evaluate"
+    }
+   ],
+   "text": [
+    "s1: 10^6*20/200/10^15 to 15 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": [
+   "divide",
+   [
+    "divide",
+    [
+     "multiply",
+     [
+      "power",
+      10,
+      6
+     ],
+     20
+    ],
+    200
+   ],
+   [
+    "power",
+    10,
+    15
+   ]
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "3221a1cdc4f9b624328f0ea42c4c6ade34f18d60726b0953ec4b0c67fb33c90a",
+  "site": "Published program or test",
+  "url": "https://github.com/quantummind/quantum-rcs-boundaries/blob/5c1da3378b72db061960f113dfed77b506f9acae/main.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,156 @@
+{
+ "id": 10254,
+ "name": "mathematica-solve-ode-701db9ca7102",
+ "title": "Differential equation derivative(p(t), t, 1) = 0.7*p(t) - 20",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "solve ode",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The solution.",
+ "text": "solve derivative(p(t), t, 1) = 0.7*p(t) - 20 for p, p(0) = 30",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "p",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "subtract",
+     [
+      "multiply",
+      [
+       "decimal",
+       "0.7"
+      ],
+      [
+       "call",
+       "p",
+       "t"
+      ]
+     ],
+     20
+    ]
+   ]
+  ],
+  "functions": [
+   "p"
+  ],
+  "initial": [
+   [
+    "p",
+    0,
+    0,
+    30
+   ]
+  ],
+  "operation": "solve_ode",
+  "variable": "t"
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "p"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "p",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "subtract",
+        [
+         "multiply",
+         [
+          "decimal",
+          "0.7"
+         ],
+         [
+          "call",
+          "p",
+          "t"
+         ]
+        ],
+        20
+       ]
+      ]
+     ],
+     "functions": [
+      "p"
+     ],
+     "initial": [
+      [
+       "p",
+       0,
+       0,
+       30
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve_ode",
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: solve derivative(p(t), t, 1) = 0.7*p(t) - 20 for p, p(0) = 30"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "constants": 0,
+  "linear": true,
+  "method": "ode"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "c2fbbfbed2d2b015c3063e66709c8f65dc2ca1e27fead88bc8b851e5c0fe3858",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/277760",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

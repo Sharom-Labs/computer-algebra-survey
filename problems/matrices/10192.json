@@ -1,0 +1,121 @@
+{
+ "id": 10192,
+ "name": "mathematica-determinant-5892f4fc1943",
+ "title": "Determinant of matrix([1, x, y], [1, a, b], [1, c, d])",
+ "since": "2027.1",
+ "topic": "matrices",
+ "secondary_topics": [],
+ "subtopic": "determinant",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The determinant.",
+ "text": "determinant matrix([1, x, y], [1, a, b], [1, c, d])",
+ "problem": {
+  "of": [
+   "matrix",
+   [
+    "list",
+    1,
+    "x",
+    "y"
+   ],
+   [
+    "list",
+    1,
+    "a",
+    "b"
+   ],
+   [
+    "list",
+    1,
+    "c",
+    "d"
+   ]
+  ],
+  "operation": "determinant"
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  },
+  "d": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "matrix",
+      [
+       "list",
+       1,
+       "x",
+       "y"
+      ],
+      [
+       "list",
+       1,
+       "a",
+       "b"
+      ],
+      [
+       "list",
+       1,
+       "c",
+       "d"
+      ]
+     ],
+     "operation": "determinant"
+    }
+   ],
+   "text": [
+    "s1: determinant matrix([1, x, y], [1, a, b], [1, c, d])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "e537c56a8b1e22342949e9904b58570f02439861ed00c58c194840c9f93c60ab",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/a/212965",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

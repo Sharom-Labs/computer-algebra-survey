@@ -1,0 +1,171 @@
+{
+ "id": 10308,
+ "name": "mathematica-solve-6ffc0bdd14a2",
+ "title": "System (x - 8)^2 + y^2 = 36, x^2 + y^2 = 100",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve (x - 8)^2 + y^2 = 36, x^2 + y^2 = 100 for x, y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      [
+       "subtract",
+       "x",
+       8
+      ],
+      2
+     ],
+     [
+      "power",
+      "y",
+      2
+     ]
+    ],
+    36
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      "x",
+      2
+     ],
+     [
+      "power",
+      "y",
+      2
+     ]
+    ],
+    100
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         [
+          "subtract",
+          "x",
+          8
+         ],
+         2
+        ],
+        [
+         "power",
+         "y",
+         2
+        ]
+       ],
+       36
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         "x",
+         2
+        ],
+        [
+         "power",
+         "y",
+         2
+        ]
+       ],
+       100
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve (x - 8)^2 + y^2 = 36, x^2 + y^2 = 100 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "8",
+    "y": "-6"
+   },
+   {
+    "x": "8",
+    "y": "6"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "cb980c7f648c3dea2f6b028b84320af37587df0d2350c61c558069c26d2f252c",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/301997",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

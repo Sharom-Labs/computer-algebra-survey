@@ -1,0 +1,373 @@
+{
+ "id": 10021,
+ "name": "mathematica-differentiate-01d5479f018e",
+ "title": "Derivative of an expression with log",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate -3*(1 + b + c)^2*(b*log(b) + c*log(c)) + 27*(b^3*log(b) + c^3*log(c)) - (-(1 + b + c)^3 + 9*(1 + b^3 + c^3))*log(1/10*(-(1 + b + c)^3 + 9*(1 + b^3 + c^3))) by c",
+ "problem": {
+  "of": [
+   "subtract",
+   [
+    "add",
+    [
+     "multiply",
+     -3,
+     [
+      "power",
+      [
+       "add",
+       1,
+       "b",
+       "c"
+      ],
+      2
+     ],
+     [
+      "add",
+      [
+       "multiply",
+       "b",
+       [
+        "log",
+        "b"
+       ]
+      ],
+      [
+       "multiply",
+       "c",
+       [
+        "log",
+        "c"
+       ]
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     27,
+     [
+      "add",
+      [
+       "multiply",
+       [
+        "power",
+        "b",
+        3
+       ],
+       [
+        "log",
+        "b"
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "power",
+        "c",
+        3
+       ],
+       [
+        "log",
+        "c"
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "add",
+     [
+      "negate",
+      [
+       "power",
+       [
+        "add",
+        1,
+        "b",
+        "c"
+       ],
+       3
+      ]
+     ],
+     [
+      "multiply",
+      9,
+      [
+       "add",
+       1,
+       [
+        "power",
+        "b",
+        3
+       ],
+       [
+        "power",
+        "c",
+        3
+       ]
+      ]
+     ]
+    ],
+    [
+     "log",
+     [
+      "multiply",
+      [
+       "divide",
+       1,
+       10
+      ],
+      [
+       "add",
+       [
+        "negate",
+        [
+         "power",
+         [
+          "add",
+          1,
+          "b",
+          "c"
+         ],
+         3
+        ]
+       ],
+       [
+        "multiply",
+        9,
+        [
+         "add",
+         1,
+         [
+          "power",
+          "b",
+          3
+         ],
+         [
+          "power",
+          "c",
+          3
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "operation": "differentiate",
+  "variable": "c"
+ },
+ "symbols": {
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "subtract",
+      [
+       "add",
+       [
+        "multiply",
+        -3,
+        [
+         "power",
+         [
+          "add",
+          1,
+          "b",
+          "c"
+         ],
+         2
+        ],
+        [
+         "add",
+         [
+          "multiply",
+          "b",
+          [
+           "log",
+           "b"
+          ]
+         ],
+         [
+          "multiply",
+          "c",
+          [
+           "log",
+           "c"
+          ]
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        27,
+        [
+         "add",
+         [
+          "multiply",
+          [
+           "power",
+           "b",
+           3
+          ],
+          [
+           "log",
+           "b"
+          ]
+         ],
+         [
+          "multiply",
+          [
+           "power",
+           "c",
+           3
+          ],
+          [
+           "log",
+           "c"
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "add",
+        [
+         "negate",
+         [
+          "power",
+          [
+           "add",
+           1,
+           "b",
+           "c"
+          ],
+          3
+         ]
+        ],
+        [
+         "multiply",
+         9,
+         [
+          "add",
+          1,
+          [
+           "power",
+           "b",
+           3
+          ],
+          [
+           "power",
+           "c",
+           3
+          ]
+         ]
+        ]
+       ],
+       [
+        "log",
+        [
+         "multiply",
+         [
+          "divide",
+          1,
+          10
+         ],
+         [
+          "add",
+          [
+           "negate",
+           [
+            "power",
+            [
+             "add",
+             1,
+             "b",
+             "c"
+            ],
+            3
+           ]
+          ],
+          [
+           "multiply",
+           9,
+           [
+            "add",
+            1,
+            [
+             "power",
+             "b",
+             3
+            ],
+            [
+             "power",
+             "c",
+             3
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ],
+     "operation": "differentiate",
+     "variable": "c"
+    }
+   ],
+   "text": [
+    "s1: differentiate -3*(1 + b + c)^2*(b*log(b) + c*log(c)) + 27*(b^3*log(b) + c^3*log(c)) - (-(1 + b + c)^3 + 9*(1 + b^3 + c^3))*log(1/10*(-(1 + b + c)^3 + 9*(1 + b^3 + c^3))) by c"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "7faf6c968a3b6ad5388dd1dd0fa23edd4a209e48688b0627ea7cdeb333756cd4",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/q/5123226",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

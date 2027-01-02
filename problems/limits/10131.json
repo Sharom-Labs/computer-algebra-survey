@@ -1,0 +1,122 @@
+{
+ "id": 10131,
+ "name": "mathematica-limit-77f5eae2d0e9",
+ "title": "Limit of cos(2*x)^2/(2*x - 3) as x goes to oo",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limit",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of cos(2*x)^2/(2*x - 3) as x -> oo",
+ "problem": {
+  "of": [
+   "divide",
+   [
+    "power",
+    [
+     "cos",
+     [
+      "multiply",
+      2,
+      "x"
+     ]
+    ],
+    2
+   ],
+   [
+    "subtract",
+    [
+     "multiply",
+     2,
+     "x"
+    ],
+    3
+   ]
+  ],
+  "operation": "limit",
+  "to": [
+   "const",
+   "oo"
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "power",
+       [
+        "cos",
+        [
+         "multiply",
+         2,
+         "x"
+        ]
+       ],
+       2
+      ],
+      [
+       "subtract",
+       [
+        "multiply",
+        2,
+        "x"
+       ],
+       3
+      ]
+     ],
+     "operation": "limit",
+     "to": [
+      "const",
+      "oo"
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: limit of cos(2*x)^2/(2*x - 3) as x -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "38ee7ccaa1e60f483cc4eba6093945d07ab5ad662ae4b0d4d75b2739625870da",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/a/3267901",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,111 @@
+{
+ "id": 10377,
+ "name": "mathematica-integrate-b29aeed4f00b",
+ "title": "Triple integral of 1",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The integral, without an integral sign.",
+ "text": "integrate integral(integral(1, y, 0, x + z), x, 0, z) by z from 0 to 1",
+ "problem": {
+  "from": 0,
+  "of": [
+   "integral",
+   [
+    "integral",
+    1,
+    "y",
+    0,
+    [
+     "add",
+     "x",
+     "z"
+    ]
+   ],
+   "x",
+   0,
+   "z"
+  ],
+  "operation": "integrate",
+  "to": 1,
+  "variable": "z"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 0,
+     "name": "s1",
+     "of": [
+      "integral",
+      [
+       "integral",
+       1,
+       "y",
+       0,
+       [
+        "add",
+        "x",
+        "z"
+       ]
+      ],
+      "x",
+      0,
+      "z"
+     ],
+     "operation": "integrate",
+     "to": 1,
+     "variable": "z"
+    }
+   ],
+   "text": [
+    "s1: integrate integral(integral(1, y, 0, x + z), x, 0, z) by z from 0 to 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1/2"
+ },
+ "reference": {
+  "how": "Iterated elementary antiderivatives.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "ae9319290792f4acbe778460a450802f1fbe4fe4bf0afdb5444ac10faeaaa4fe",
+  "site": "Published program or test",
+  "url": "https://github.com/NathanYee/QEA-Homework/blob/535346962150cec6e3bbbe935d0bd54e812b83b7/module1/homework/hw2/hw2.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

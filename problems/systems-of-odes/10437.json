@@ -1,0 +1,252 @@
+{
+ "id": 10437,
+ "name": "mathematica-solve-ode-f963491b7c27",
+ "title": "System of 2 differential equations for x, y",
+ "since": "2027.1",
+ "topic": "systems-of-odes",
+ "secondary_topics": [],
+ "subtopic": "solve ode",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The solution.",
+ "text": "solve derivative(x(t), t, 1) = -1/10*x(t) + 3/40*y(t), derivative(y(t), t, 1) = 1/10*x(t) - 1/5*y(t) for x, y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "x",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "add",
+     [
+      "multiply",
+      [
+       "divide",
+       -1,
+       10
+      ],
+      [
+       "call",
+       "x",
+       "t"
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "divide",
+       3,
+       40
+      ],
+      [
+       "call",
+       "y",
+       "t"
+      ]
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "y",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "subtract",
+     [
+      "multiply",
+      [
+       "divide",
+       1,
+       10
+      ],
+      [
+       "call",
+       "x",
+       "t"
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "divide",
+       1,
+       5
+      ],
+      [
+       "call",
+       "y",
+       "t"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "x",
+   "y"
+  ],
+  "operation": "solve_ode",
+  "variable": "t"
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "x",
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "x",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "divide",
+          -1,
+          10
+         ],
+         [
+          "call",
+          "x",
+          "t"
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "divide",
+          3,
+          40
+         ],
+         [
+          "call",
+          "y",
+          "t"
+         ]
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "y",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "subtract",
+        [
+         "multiply",
+         [
+          "divide",
+          1,
+          10
+         ],
+         [
+          "call",
+          "x",
+          "t"
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "divide",
+          1,
+          5
+         ],
+         [
+          "call",
+          "y",
+          "t"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "x",
+      "y"
+     ],
+     "name": "s1",
+     "operation": "solve_ode",
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: solve derivative(x(t), t, 1) = -1/10*x(t) + 3/40*y(t), derivative(y(t), t, 1) = 1/10*x(t) - 1/5*y(t) for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "constants": 2,
+  "method": "differential"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "b99ecc5f14daf7d7856ed50c8026e595acc76f8af3c2c4fdcc5ea9505f020a4a",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/220756",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

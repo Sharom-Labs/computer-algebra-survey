@@ -1,0 +1,114 @@
+{
+ "id": 10122,
+ "name": "maple-limit-01b1ab35d43b",
+ "title": "Limit of sin(sin(2*x))^2/x^2 as x goes to 0",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limit",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of sin(sin(2*x))^2/x^2 as x -> 0",
+ "problem": {
+  "of": [
+   "divide",
+   [
+    "power",
+    [
+     "sin",
+     [
+      "sin",
+      [
+       "multiply",
+       2,
+       "x"
+      ]
+     ]
+    ],
+    2
+   ],
+   [
+    "power",
+    "x",
+    2
+   ]
+  ],
+  "operation": "limit",
+  "to": 0,
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "power",
+       [
+        "sin",
+        [
+         "sin",
+         [
+          "multiply",
+          2,
+          "x"
+         ]
+        ]
+       ],
+       2
+      ],
+      [
+       "power",
+       "x",
+       2
+      ]
+     ],
+     "operation": "limit",
+     "to": 0,
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: limit of sin(sin(2*x))^2/x^2 as x -> 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "d0cdc82e45fec627f9e2857c7aaeb93957482c261af97820dd50b5b1743e7d14",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/a/523050",
+  "written_for": "Maple"
+ },
+ "converted": "by program"
+}

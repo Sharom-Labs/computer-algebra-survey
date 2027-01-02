@@ -1,0 +1,225 @@
+{
+ "id": 10003,
+ "name": "mathematica-asymptotic-expansion-fbca733e229b",
+ "title": "Asymptotic expansion of gp0 + 1/L^2*gf0 + δ*(gp1 + 1/L^2*gf1) + δ^2*(gp2 + 1/L^2*gf2)",
+ "since": "2027.1",
+ "topic": "asymptotics",
+ "secondary_topics": [],
+ "subtopic": "asymptotic expansion",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The asymptotic expansion.",
+ "text": "asymptotic expansion of gp0 + 1/L^2*gf0 + δ*(gp1 + 1/L^2*gf1) + δ^2*(gp2 + 1/L^2*gf2) as L -> oo, first 2 terms",
+ "problem": {
+  "at": [
+   "const",
+   "oo"
+  ],
+  "of": [
+   "add",
+   "gp0",
+   [
+    "multiply",
+    [
+     "divide",
+     1,
+     [
+      "power",
+      "L",
+      2
+     ]
+    ],
+    "gf0"
+   ],
+   [
+    "multiply",
+    "δ",
+    [
+     "add",
+     "gp1",
+     [
+      "multiply",
+      [
+       "divide",
+       1,
+       [
+        "power",
+        "L",
+        2
+       ]
+      ],
+      "gf1"
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "power",
+     "δ",
+     2
+    ],
+    [
+     "add",
+     "gp2",
+     [
+      "multiply",
+      [
+       "divide",
+       1,
+       [
+        "power",
+        "L",
+        2
+       ]
+      ],
+      "gf2"
+     ]
+    ]
+   ]
+  ],
+  "operation": "asymptotic_expansion",
+  "terms": 2,
+  "variable": "L"
+ },
+ "symbols": {
+  "L": {
+   "domain": "real"
+  },
+  "gf0": {
+   "domain": "real"
+  },
+  "gf1": {
+   "domain": "real"
+  },
+  "gf2": {
+   "domain": "real"
+  },
+  "gp0": {
+   "domain": "real"
+  },
+  "gp1": {
+   "domain": "real"
+  },
+  "gp2": {
+   "domain": "real"
+  },
+  "δ": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "at": [
+      "const",
+      "oo"
+     ],
+     "name": "s1",
+     "of": [
+      "add",
+      "gp0",
+      [
+       "multiply",
+       [
+        "divide",
+        1,
+        [
+         "power",
+         "L",
+         2
+        ]
+       ],
+       "gf0"
+      ],
+      [
+       "multiply",
+       "δ",
+       [
+        "add",
+        "gp1",
+        [
+         "multiply",
+         [
+          "divide",
+          1,
+          [
+           "power",
+           "L",
+           2
+          ]
+         ],
+         "gf1"
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "power",
+        "δ",
+        2
+       ],
+       [
+        "add",
+        "gp2",
+        [
+         "multiply",
+         [
+          "divide",
+          1,
+          [
+           "power",
+           "L",
+           2
+          ]
+         ],
+         "gf2"
+        ]
+       ]
+      ]
+     ],
+     "operation": "asymptotic_expansion",
+     "terms": 2,
+     "variable": "L"
+    }
+   ],
+   "text": [
+    "s1: asymptotic expansion of gp0 + 1/L^2*gf0 + δ*(gp1 + 1/L^2*gf1) + δ^2*(gp2 + 1/L^2*gf2) as L -> oo, first 2 terms"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "last": "((gf0 + δ*gf1) + δ^2*gf2)*L^-2",
+  "method": "expansion",
+  "value": "((gp0 + δ*gp1) + δ^2*gp2) + ((gf0 + δ*gf1) + δ^2*gf2)*L^-2"
+ },
+ "reference": {
+  "how": "Quotient series in a local coordinate.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "a2b5638522168cc83e910587d05b666183df99a74304f0d2fe942e81f04b13b4",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/167615",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

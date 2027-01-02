@@ -1,0 +1,198 @@
+{
+ "id": 10223,
+ "name": "mathematica-evaluate-25edc1ba7a74",
+ "title": "Decimal digits of sqrt(0.65292^2 + e^(-2*0.65292^2))/(1 + sqrt(2))",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "evaluate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The digits.",
+ "text": "sqrt(0.65292^2 + e^(-2*0.65292^2))/(1 + sqrt(2)) to 15 digits",
+ "problem": {
+  "digits": [
+   15
+  ],
+  "of": [
+   "divide",
+   [
+    "sqrt",
+    [
+     "add",
+     [
+      "power",
+      [
+       "decimal",
+       "0.65292"
+      ],
+      2
+     ],
+     [
+      "power",
+      [
+       "const",
+       "e"
+      ],
+      [
+       "multiply",
+       -2,
+       [
+        "power",
+        [
+         "decimal",
+         "0.65292"
+        ],
+        2
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "add",
+    1,
+    [
+     "sqrt",
+     2
+    ]
+   ]
+  ],
+  "operation": "evaluate"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "digits": [
+      15
+     ],
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "sqrt",
+       [
+        "add",
+        [
+         "power",
+         [
+          "decimal",
+          "0.65292"
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "const",
+          "e"
+         ],
+         [
+          "multiply",
+          -2,
+          [
+           "power",
+           [
+            "decimal",
+            "0.65292"
+           ],
+           2
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "add",
+       1,
+       [
+        "sqrt",
+        2
+       ]
+      ]
+     ],
+     "operation": "evaluate"
+    }
+   ],
+   "text": [
+    "s1: sqrt(0.65292^2 + e^(-2*0.65292^2))/(1 + sqrt(2)) to 15 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": [
+   "divide",
+   [
+    "sqrt",
+    [
+     "add",
+     [
+      "power",
+      [
+       "decimal",
+       "0.65292"
+      ],
+      2
+     ],
+     [
+      "power",
+      [
+       "const",
+       "e"
+      ],
+      [
+       "multiply",
+       -2,
+       [
+        "power",
+        [
+         "decimal",
+         "0.65292"
+        ],
+        2
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "add",
+    1,
+    [
+     "sqrt",
+     2
+    ]
+   ]
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "37326472de77004cee8537a3c71f77711c58424f8663eb7c59c5134dcd9924b9",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/a/4543763",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

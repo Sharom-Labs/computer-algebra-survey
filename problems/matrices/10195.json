@@ -1,0 +1,137 @@
+{
+ "id": 10195,
+ "name": "mathematica-determinant-71207c1f7975",
+ "title": "Determinant of matrix([x6 - x1, y6 - y1], [x5 - x6, y5 - y6])",
+ "since": "2027.1",
+ "topic": "matrices",
+ "secondary_topics": [],
+ "subtopic": "determinant",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The determinant.",
+ "text": "determinant matrix([x6 - x1, y6 - y1], [x5 - x6, y5 - y6])",
+ "problem": {
+  "of": [
+   "matrix",
+   [
+    "list",
+    [
+     "subtract",
+     "x6",
+     "x1"
+    ],
+    [
+     "subtract",
+     "y6",
+     "y1"
+    ]
+   ],
+   [
+    "list",
+    [
+     "subtract",
+     "x5",
+     "x6"
+    ],
+    [
+     "subtract",
+     "y5",
+     "y6"
+    ]
+   ]
+  ],
+  "operation": "determinant"
+ },
+ "symbols": {
+  "x1": {
+   "domain": "complex"
+  },
+  "x5": {
+   "domain": "complex"
+  },
+  "x6": {
+   "domain": "complex"
+  },
+  "y1": {
+   "domain": "complex"
+  },
+  "y5": {
+   "domain": "complex"
+  },
+  "y6": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "matrix",
+      [
+       "list",
+       [
+        "subtract",
+        "x6",
+        "x1"
+       ],
+       [
+        "subtract",
+        "y6",
+        "y1"
+       ]
+      ],
+      [
+       "list",
+       [
+        "subtract",
+        "x5",
+        "x6"
+       ],
+       [
+        "subtract",
+        "y5",
+        "y6"
+       ]
+      ]
+     ],
+     "operation": "determinant"
+    }
+   ],
+   "text": [
+    "s1: determinant matrix([x6 - x1, y6 - y1], [x5 - x6, y5 - y6])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "faebc4c2c5a8e02f6742051aad299199215673f3ddf2ecb4f2dab904d42e3afc",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4826810",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

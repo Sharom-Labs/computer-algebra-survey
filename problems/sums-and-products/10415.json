@@ -1,0 +1,118 @@
+{
+ "id": 10415,
+ "name": "mathematica-sum-2dfcf1d3a61b",
+ "title": "Sum of (7/8)^(4*v_i)*(1/8) from 0 to oo",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "sum",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The sum, without a sum sign.",
+ "text": "sum (7/8)^(4*v_i)*(1/8) for v_i from 0 to oo",
+ "problem": {
+  "from": 0,
+  "of": [
+   "multiply",
+   [
+    "power",
+    [
+     "divide",
+     7,
+     8
+    ],
+    [
+     "multiply",
+     4,
+     "v_i"
+    ]
+   ],
+   [
+    "divide",
+    1,
+    8
+   ]
+  ],
+  "operation": "sum",
+  "to": [
+   "const",
+   "oo"
+  ],
+  "variable": "v_i"
+ },
+ "symbols": {
+  "v_i": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 0,
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "power",
+       [
+        "divide",
+        7,
+        8
+       ],
+       [
+        "multiply",
+        4,
+        "v_i"
+       ]
+      ],
+      [
+       "divide",
+       1,
+       8
+      ]
+     ],
+     "operation": "sum",
+     "to": [
+      "const",
+      "oo"
+     ],
+     "variable": "v_i"
+    }
+   ],
+   "text": [
+    "s1: sum (7/8)^(4*v_i)*(1/8) for v_i from 0 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "cd6a145da7d7dd36bc5094ecb9b9b705d91ad1abaf6c37fb634d332011a49903",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/55370674",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

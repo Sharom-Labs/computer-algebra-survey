@@ -1,0 +1,159 @@
+{
+ "id": 10186,
+ "name": "mathematica-determinant-1df519c70687",
+ "title": "Determinant of a 4 by 4 matrix",
+ "since": "2027.1",
+ "topic": "matrices",
+ "secondary_topics": [],
+ "subtopic": "determinant",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The determinant.",
+ "text": "determinant matrix([1, 1, 1, 1], [x1, x2, x3, x4], [y1, y2, y3, y4], [z1, z2, z3, z4])",
+ "problem": {
+  "of": [
+   "matrix",
+   [
+    "list",
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    "list",
+    "x1",
+    "x2",
+    "x3",
+    "x4"
+   ],
+   [
+    "list",
+    "y1",
+    "y2",
+    "y3",
+    "y4"
+   ],
+   [
+    "list",
+    "z1",
+    "z2",
+    "z3",
+    "z4"
+   ]
+  ],
+  "operation": "determinant"
+ },
+ "symbols": {
+  "x1": {
+   "domain": "complex"
+  },
+  "x2": {
+   "domain": "complex"
+  },
+  "x3": {
+   "domain": "complex"
+  },
+  "x4": {
+   "domain": "complex"
+  },
+  "y1": {
+   "domain": "complex"
+  },
+  "y2": {
+   "domain": "complex"
+  },
+  "y3": {
+   "domain": "complex"
+  },
+  "y4": {
+   "domain": "complex"
+  },
+  "z1": {
+   "domain": "complex"
+  },
+  "z2": {
+   "domain": "complex"
+  },
+  "z3": {
+   "domain": "complex"
+  },
+  "z4": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "matrix",
+      [
+       "list",
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       "list",
+       "x1",
+       "x2",
+       "x3",
+       "x4"
+      ],
+      [
+       "list",
+       "y1",
+       "y2",
+       "y3",
+       "y4"
+      ],
+      [
+       "list",
+       "z1",
+       "z2",
+       "z3",
+       "z4"
+      ]
+     ],
+     "operation": "determinant"
+    }
+   ],
+   "text": [
+    "s1: determinant matrix([1, 1, 1, 1], [x1, x2, x3, x4], [y1, y2, y3, y4], [z1, z2, z3, z4])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 2.5",
+  "sha256": "17ea7860d0938957025536920694fe2972f0a9626bfd726f3c31fb87ac12730b",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/q/3519260",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,166 @@
+{
+ "id": 10029,
+ "name": "mathematica-differentiate-3eb13721a105",
+ "title": "Derivative of x1^α*x2^(1 - α) - λ*(p1*x1 + p2*x2 - r)",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate x1^α*x2^(1 - α) - λ*(p1*x1 + p2*x2 - r) by x1",
+ "problem": {
+  "of": [
+   "subtract",
+   [
+    "multiply",
+    [
+     "power",
+     "x1",
+     "α"
+    ],
+    [
+     "power",
+     "x2",
+     [
+      "subtract",
+      1,
+      "α"
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    "λ",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "multiply",
+       "p1",
+       "x1"
+      ],
+      [
+       "multiply",
+       "p2",
+       "x2"
+      ]
+     ],
+     "r"
+    ]
+   ]
+  ],
+  "operation": "differentiate",
+  "variable": "x1"
+ },
+ "symbols": {
+  "p1": {
+   "domain": "complex"
+  },
+  "p2": {
+   "domain": "complex"
+  },
+  "r": {
+   "domain": "complex"
+  },
+  "x1": {
+   "domain": "complex"
+  },
+  "x2": {
+   "domain": "complex"
+  },
+  "α": {
+   "domain": "complex"
+  },
+  "λ": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "subtract",
+      [
+       "multiply",
+       [
+        "power",
+        "x1",
+        "α"
+       ],
+       [
+        "power",
+        "x2",
+        [
+         "subtract",
+         1,
+         "α"
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       "λ",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "multiply",
+          "p1",
+          "x1"
+         ],
+         [
+          "multiply",
+          "p2",
+          "x2"
+         ]
+        ],
+        "r"
+       ]
+      ]
+     ],
+     "operation": "differentiate",
+     "variable": "x1"
+    }
+   ],
+   "text": [
+    "s1: differentiate x1^α*x2^(1 - α) - λ*(p1*x1 + p2*x2 - r) by x1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "e70960047054b07aceaa632cd5fcab38d7de7e7928b3b41fd283305c79a32ccb",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/77949615",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

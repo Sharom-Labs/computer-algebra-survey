@@ -1,0 +1,144 @@
+{
+ "id": 10366,
+ "name": "mathematica-integrate-51adb06fbe4a",
+ "title": "Double integral of cos(x) + cos(y)",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The integral, without an integral sign.",
+ "text": "integrate integral(cos(x) + cos(y), y, -pi, pi) by x from -pi to pi",
+ "problem": {
+  "from": [
+   "negate",
+   [
+    "const",
+    "pi"
+   ]
+  ],
+  "of": [
+   "integral",
+   [
+    "add",
+    [
+     "cos",
+     "x"
+    ],
+    [
+     "cos",
+     "y"
+    ]
+   ],
+   "y",
+   [
+    "negate",
+    [
+     "const",
+     "pi"
+    ]
+   ],
+   [
+    "const",
+    "pi"
+   ]
+  ],
+  "operation": "integrate",
+  "to": [
+   "const",
+   "pi"
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": [
+      "negate",
+      [
+       "const",
+       "pi"
+      ]
+     ],
+     "name": "s1",
+     "of": [
+      "integral",
+      [
+       "add",
+       [
+        "cos",
+        "x"
+       ],
+       [
+        "cos",
+        "y"
+       ]
+      ],
+      "y",
+      [
+       "negate",
+       [
+        "const",
+        "pi"
+       ]
+      ],
+      [
+       "const",
+       "pi"
+      ]
+     ],
+     "operation": "integrate",
+     "to": [
+      "const",
+      "pi"
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate integral(cos(x) + cos(y), y, -pi, pi) by x from -pi to pi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "0"
+ },
+ "reference": {
+  "how": "Two convergent gaussian quadratures.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 2.5",
+  "sha256": "a11bbb36060477a7db31515c53ba8781c3b78d5b4c74649151f9a8966d3a7e63",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/q/2368337",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

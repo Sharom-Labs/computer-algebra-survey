@@ -1,0 +1,79 @@
+{
+ "id": 10448,
+ "name": "mathematica-differentiate-646990667c5f",
+ "title": "Derivative of u(x)",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate u(x) by x",
+ "problem": {
+  "of": [
+   "call",
+   "u",
+   "x"
+  ],
+  "operation": "differentiate",
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "call",
+      "u",
+      "x"
+     ],
+     "operation": "differentiate",
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: differentiate u(x) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals_functions",
+  "value": "partial(u, [1], x)"
+ },
+ "reference": {
+  "how": "Definition of the derivative.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "2e2769535caed06e54e0ebcfafae20f30525e6b2cac4f430c7fdafa830123569",
+  "site": "Stack Exchange",
+  "url": "https://scicomp.stackexchange.com/q/32496",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

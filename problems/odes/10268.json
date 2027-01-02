@@ -1,0 +1,140 @@
+{
+ "id": 10268,
+ "name": "mathematica-solve-ode-dcf04392f9e8",
+ "title": "Differential equation derivative(x(t), t, 1) = r1 - g1*x(t)",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "solve ode",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The solution.",
+ "text": "solve derivative(x(t), t, 1) = r1 - g1*x(t) for x",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "x",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "subtract",
+     "r1",
+     [
+      "multiply",
+      "g1",
+      [
+       "call",
+       "x",
+       "t"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "x"
+  ],
+  "operation": "solve_ode",
+  "variable": "t"
+ },
+ "symbols": {
+  "g1": {
+   "domain": "complex"
+  },
+  "r1": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "x"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "x",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "subtract",
+        "r1",
+        [
+         "multiply",
+         "g1",
+         [
+          "call",
+          "x",
+          "t"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "x"
+     ],
+     "name": "s1",
+     "operation": "solve_ode",
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: solve derivative(x(t), t, 1) = r1 - g1*x(t) for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "constants": 1,
+  "linear": true,
+  "method": "ode"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "bb5b2b592617174a8cc01c7855ad0025237d5515e0bcf082dc56d2f07e0a626a",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/8453040",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

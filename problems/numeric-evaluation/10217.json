@@ -1,0 +1,187 @@
+{
+ "id": 10217,
+ "name": "mathematica-evaluate-06cb32c60fbd",
+ "title": "Decimal digits of integral(0.095*exp(-x^2/35.28)*cos(2*x), x, 0, 50)",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "evaluate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The digits.",
+ "text": "integral(0.095*exp(-x^2/35.28)*cos(2*x), x, 0, 50) to 20 digits",
+ "problem": {
+  "digits": [
+   20
+  ],
+  "of": [
+   "integral",
+   [
+    "multiply",
+    [
+     "decimal",
+     "0.095"
+    ],
+    [
+     "exp",
+     [
+      "divide",
+      [
+       "negate",
+       [
+        "power",
+        "x",
+        2
+       ]
+      ],
+      [
+       "decimal",
+       "35.28"
+      ]
+     ]
+    ],
+    [
+     "cos",
+     [
+      "multiply",
+      2,
+      "x"
+     ]
+    ]
+   ],
+   "x",
+   0,
+   50
+  ],
+  "operation": "evaluate"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "digits": [
+      20
+     ],
+     "name": "s1",
+     "of": [
+      "integral",
+      [
+       "multiply",
+       [
+        "decimal",
+        "0.095"
+       ],
+       [
+        "exp",
+        [
+         "divide",
+         [
+          "negate",
+          [
+           "power",
+           "x",
+           2
+          ]
+         ],
+         [
+          "decimal",
+          "35.28"
+         ]
+        ]
+       ],
+       [
+        "cos",
+        [
+         "multiply",
+         2,
+         "x"
+        ]
+       ]
+      ],
+      "x",
+      0,
+      50
+     ],
+     "operation": "evaluate"
+    }
+   ],
+   "text": [
+    "s1: integral(0.095*exp(-x^2/35.28)*cos(2*x), x, 0, 50) to 20 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": [
+   "integral",
+   [
+    "multiply",
+    [
+     "decimal",
+     "0.095"
+    ],
+    [
+     "exp",
+     [
+      "divide",
+      [
+       "negate",
+       [
+        "power",
+        "x",
+        2
+       ]
+      ],
+      [
+       "decimal",
+       "35.28"
+      ]
+     ]
+    ],
+    [
+     "cos",
+     [
+      "multiply",
+      2,
+      "x"
+     ]
+    ]
+   ],
+   "x",
+   0,
+   50
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "d01225fd4e27a536f505d691ae19619ae49fa82283892ed14ed680dcb3988ff2",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/116076",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

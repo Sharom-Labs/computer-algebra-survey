@@ -1,0 +1,128 @@
+{
+ "id": 10469,
+ "name": "mathematica-gradient-a7a2b6a14adf",
+ "title": "Gradient of z*exp(-x^2 - y^2)",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "gradient",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The gradient.",
+ "text": "gradient of z*exp(-x^2 - y^2)",
+ "problem": {
+  "coordinates": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ],
+  "of": [
+   "multiply",
+   "z",
+   [
+    "exp",
+    [
+     "subtract",
+     [
+      "negate",
+      [
+       "power",
+       "x",
+       2
+      ]
+     ],
+     [
+      "power",
+      "y",
+      2
+     ]
+    ]
+   ]
+  ],
+  "operation": "gradient"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "coordinates": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ],
+     "name": "s1",
+     "of": [
+      "multiply",
+      "z",
+      [
+       "exp",
+       [
+        "subtract",
+        [
+         "negate",
+         [
+          "power",
+          "x",
+          2
+         ]
+        ],
+        [
+         "power",
+         "y",
+         2
+        ]
+       ]
+      ]
+     ],
+     "operation": "gradient"
+    }
+   ],
+   "text": [
+    "s1: gradient of z*exp(-x^2 - y^2)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "vector_operation"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "bb82296e496918405aa9c9af963b846d51608a3527e7e5ba25b99edf4616c01f",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/a/178392",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

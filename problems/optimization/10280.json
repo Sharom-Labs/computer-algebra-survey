@@ -1,0 +1,121 @@
+{
+ "id": 10280,
+ "name": "mathematica-minimize-766504a147cd",
+ "title": "Smallest value of (x - 1)^2*(x - 2)^2",
+ "since": "2027.1",
+ "topic": "optimization",
+ "secondary_topics": [],
+ "subtopic": "minimize",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The smallest value, and where it is.",
+ "text": "minimize (x - 1)^2*(x - 2)^2 over x",
+ "problem": {
+  "of": [
+   "multiply",
+   [
+    "power",
+    [
+     "subtract",
+     "x",
+     1
+    ],
+    2
+   ],
+   [
+    "power",
+    [
+     "subtract",
+     "x",
+     2
+    ],
+    2
+   ]
+  ],
+  "operation": "minimize",
+  "variables": [
+   "list",
+   "x"
+  ],
+  "constraints": [
+   "list"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "power",
+       [
+        "subtract",
+        "x",
+        1
+       ],
+       2
+      ],
+      [
+       "power",
+       [
+        "subtract",
+        "x",
+        2
+       ],
+       2
+      ]
+     ],
+     "operation": "minimize",
+     "variables": [
+      "list",
+      "x"
+     ],
+     "constraints": [
+      "list"
+     ]
+    }
+   ],
+   "text": [
+    "s1: minimize (x - 1)^2*(x - 2)^2 over x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "optimum",
+  "value": "0"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "66a0a9c5ed60211c82b60db8989a717ffc94c00251008781a899e7f95e09b6bf",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/275619",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

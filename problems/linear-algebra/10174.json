@@ -1,0 +1,111 @@
+{
+ "id": 10174,
+ "name": "mathematica-solve-c9ac7ba5dc6e",
+ "title": "System x = 1, y = 2",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "solve",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve x = 1, y = 2 for x, y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    "x",
+    1
+   ],
+   [
+    "eq",
+    "y",
+    2
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       "x",
+       1
+      ],
+      [
+       "eq",
+       "y",
+       2
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x = 1, y = 2 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "-1*(0 - 1)",
+    "y": "-1*(0 - 2)"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "2e88ce188e3d2d7fb361727f877d12143fd054b4f05c237bc57ea42af4fa67c2",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/5565900",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

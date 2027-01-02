@@ -1,0 +1,101 @@
+{
+ "id": 10374,
+ "name": "mathematica-integrate-9310f23a98f9",
+ "title": "Double integral of 8 - xy",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The integral, without an integral sign.",
+ "text": "integrate integral(8 - xy, y, -3, 3) by x from -2 to 2",
+ "problem": {
+  "from": -2,
+  "of": [
+   "integral",
+   [
+    "subtract",
+    8,
+    "xy"
+   ],
+   "y",
+   -3,
+   3
+  ],
+  "operation": "integrate",
+  "to": 2,
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "xy": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": -2,
+     "name": "s1",
+     "of": [
+      "integral",
+      [
+       "subtract",
+       8,
+       "xy"
+      ],
+      "y",
+      -3,
+      3
+     ],
+     "operation": "integrate",
+     "to": 2,
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate integral(8 - xy, y, -3, 3) by x from -2 to 2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "192 + -24*xy"
+ },
+ "reference": {
+  "how": "Exact integration of an iterated polynomial.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "535aea8a81b793af7f2558da311afa167cc84db61c0bdb25b960f6115ba100e9",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/109703",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

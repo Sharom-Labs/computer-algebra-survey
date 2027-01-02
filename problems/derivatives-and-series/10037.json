@@ -1,0 +1,217 @@
+{
+ "id": 10037,
+ "name": "mathematica-differentiate-c9404187fa1e",
+ "title": "Derivative of a long expression",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate 1/4*(-4*v_e*((1 + θ)/2)*ψ + v_e*N*((1 + θ)/2)*ψ + v_e*N*((1 + θ)/2 - θ*d)*ψ) - s by θ",
+ "problem": {
+  "of": [
+   "subtract",
+   [
+    "multiply",
+    [
+     "divide",
+     1,
+     4
+    ],
+    [
+     "add",
+     [
+      "multiply",
+      -4,
+      "v_e",
+      [
+       "divide",
+       [
+        "add",
+        1,
+        "θ"
+       ],
+       2
+      ],
+      "ψ"
+     ],
+     [
+      "multiply",
+      "v_e",
+      "N",
+      [
+       "divide",
+       [
+        "add",
+        1,
+        "θ"
+       ],
+       2
+      ],
+      "ψ"
+     ],
+     [
+      "multiply",
+      "v_e",
+      "N",
+      [
+       "subtract",
+       [
+        "divide",
+        [
+         "add",
+         1,
+         "θ"
+        ],
+        2
+       ],
+       [
+        "multiply",
+        "θ",
+        "d"
+       ]
+      ],
+      "ψ"
+     ]
+    ]
+   ],
+   "s"
+  ],
+  "operation": "differentiate",
+  "variable": "θ"
+ },
+ "symbols": {
+  "N": {
+   "domain": "complex"
+  },
+  "d": {
+   "domain": "complex"
+  },
+  "s": {
+   "domain": "complex"
+  },
+  "v_e": {
+   "domain": "complex"
+  },
+  "θ": {
+   "domain": "complex"
+  },
+  "ψ": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "subtract",
+      [
+       "multiply",
+       [
+        "divide",
+        1,
+        4
+       ],
+       [
+        "add",
+        [
+         "multiply",
+         -4,
+         "v_e",
+         [
+          "divide",
+          [
+           "add",
+           1,
+           "θ"
+          ],
+          2
+         ],
+         "ψ"
+        ],
+        [
+         "multiply",
+         "v_e",
+         "N",
+         [
+          "divide",
+          [
+           "add",
+           1,
+           "θ"
+          ],
+          2
+         ],
+         "ψ"
+        ],
+        [
+         "multiply",
+         "v_e",
+         "N",
+         [
+          "subtract",
+          [
+           "divide",
+           [
+            "add",
+            1,
+            "θ"
+           ],
+           2
+          ],
+          [
+           "multiply",
+           "θ",
+           "d"
+          ]
+         ],
+         "ψ"
+        ]
+       ]
+      ],
+      "s"
+     ],
+     "operation": "differentiate",
+     "variable": "θ"
+    }
+   ],
+   "text": [
+    "s1: differentiate 1/4*(-4*v_e*((1 + θ)/2)*ψ + v_e*N*((1 + θ)/2)*ψ + v_e*N*((1 + θ)/2 - θ*d)*ψ) - s by θ"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "0cded0ca5ce44274382151ed321c260edee1310a121334152358efd65d99ba5e",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/60080491",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

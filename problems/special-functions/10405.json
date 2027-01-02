@@ -1,0 +1,218 @@
+{
+ "id": 10405,
+ "name": "mathematica-differentiate-9e60819ffc7c",
+ "title": "Third derivative of an expression with bessel j, cosh, and cos",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [
+  "derivatives-and-series"
+ ],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate bessel_j(0, 3.83171*R/1)*(cosh(4.8*z)/cosh(4.8/2) - cos(4.8*z)/cos(4.8/2)) by R, three times",
+ "problem": {
+  "of": [
+   "multiply",
+   [
+    "bessel_j",
+    0,
+    [
+     "divide",
+     [
+      "multiply",
+      [
+       "decimal",
+       "3.83171"
+      ],
+      "R"
+     ],
+     1
+    ]
+   ],
+   [
+    "subtract",
+    [
+     "divide",
+     [
+      "cosh",
+      [
+       "multiply",
+       [
+        "decimal",
+        "4.8"
+       ],
+       "z"
+      ]
+     ],
+     [
+      "cosh",
+      [
+       "divide",
+       [
+        "decimal",
+        "4.8"
+       ],
+       2
+      ]
+     ]
+    ],
+    [
+     "divide",
+     [
+      "cos",
+      [
+       "multiply",
+       [
+        "decimal",
+        "4.8"
+       ],
+       "z"
+      ]
+     ],
+     [
+      "cos",
+      [
+       "divide",
+       [
+        "decimal",
+        "4.8"
+       ],
+       2
+      ]
+     ]
+    ]
+   ]
+  ],
+  "operation": "differentiate",
+  "order": 3,
+  "variable": "R"
+ },
+ "symbols": {
+  "R": {
+   "domain": "complex"
+  },
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "bessel_j",
+       0,
+       [
+        "divide",
+        [
+         "multiply",
+         [
+          "decimal",
+          "3.83171"
+         ],
+         "R"
+        ],
+        1
+       ]
+      ],
+      [
+       "subtract",
+       [
+        "divide",
+        [
+         "cosh",
+         [
+          "multiply",
+          [
+           "decimal",
+           "4.8"
+          ],
+          "z"
+         ]
+        ],
+        [
+         "cosh",
+         [
+          "divide",
+          [
+           "decimal",
+           "4.8"
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        "divide",
+        [
+         "cos",
+         [
+          "multiply",
+          [
+           "decimal",
+           "4.8"
+          ],
+          "z"
+         ]
+        ],
+        [
+         "cos",
+         [
+          "divide",
+          [
+           "decimal",
+           "4.8"
+          ],
+          2
+         ]
+        ]
+       ]
+      ]
+     ],
+     "operation": "differentiate",
+     "order": 3,
+     "variable": "R"
+    }
+   ],
+   "text": [
+    "s1: differentiate bessel_j(0, 3.83171*R/1)*(cosh(4.8*z)/cosh(4.8/2) - cos(4.8*z)/cos(4.8/2)) by R, three times"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "560649e7bde3010a8231b577c178630e2ed6a7a1fc65e889cdde81e7f41a0056",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/288527",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

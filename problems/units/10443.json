@@ -1,0 +1,72 @@
+{
+ "id": 10443,
+ "name": "mathematica-calculate-units-769b0e7f0181",
+ "title": "Units: quantity(25, degree_celsius)",
+ "since": "2027.1",
+ "topic": "units",
+ "secondary_topics": [],
+ "subtopic": "calculate units",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The units.",
+ "text": "quantity(25, degree_celsius) in kelvin",
+ "problem": {
+  "in": "kelvin",
+  "of": [
+   "quantity",
+   25,
+   "degree_celsius"
+  ],
+  "operation": "calculate_units"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "in": "kelvin",
+     "name": "s1",
+     "of": [
+      "quantity",
+      25,
+      "degree_celsius"
+     ],
+     "operation": "calculate_units"
+    }
+   ],
+   "text": [
+    "s1: quantity(25, degree_celsius) in kelvin"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "quantity"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "c1c00270c3cd1730dc71d7c09ac9622c2a466d56f2d3fd815b533d372564ce7e",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/a/190416",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

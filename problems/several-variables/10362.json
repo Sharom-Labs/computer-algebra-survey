@@ -1,0 +1,96 @@
+{
+ "id": 10362,
+ "name": "mathematica-integrate-2f2aecf57591",
+ "title": "Double integral of -1 + z",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The integral, without an integral sign.",
+ "text": "integrate integral(-1 + z, y, 0, 1) by z from 0 to 2",
+ "problem": {
+  "from": 0,
+  "of": [
+   "integral",
+   [
+    "add",
+    -1,
+    "z"
+   ],
+   "y",
+   0,
+   1
+  ],
+  "operation": "integrate",
+  "to": 2,
+  "variable": "z"
+ },
+ "symbols": {
+  "y": {
+   "domain": "complex"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 0,
+     "name": "s1",
+     "of": [
+      "integral",
+      [
+       "add",
+       -1,
+       "z"
+      ],
+      "y",
+      0,
+      1
+     ],
+     "operation": "integrate",
+     "to": 2,
+     "variable": "z"
+    }
+   ],
+   "text": [
+    "s1: integrate integral(-1 + z, y, 0, 1) by z from 0 to 2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "0"
+ },
+ "reference": {
+  "how": "Exact integration of an iterated polynomial.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "7bf63ee0cf7b0b708d2cc49c40904a0826f66405dc99b7edbfd12d4cbeb89293",
+  "site": "Published program or test",
+  "url": "https://github.com/leakec/tfc/blob/f814be4643270498a68bb0859720191ff7216012/examples/TfcBook/Chapter_2/Problem_3.cdf",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

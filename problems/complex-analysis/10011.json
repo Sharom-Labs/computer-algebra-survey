@@ -1,0 +1,107 @@
+{
+ "id": 10011,
+ "name": "mathematica-residue-e7a7621789cb",
+ "title": "Residue of exp(i*z)*1/z at 0",
+ "since": "2027.1",
+ "topic": "complex-analysis",
+ "secondary_topics": [],
+ "subtopic": "residue",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The residue.",
+ "text": "residue of exp(i*z)*1/z at z = 0",
+ "problem": {
+  "at": 0,
+  "of": [
+   "divide",
+   [
+    "multiply",
+    [
+     "exp",
+     [
+      "multiply",
+      [
+       "const",
+       "i"
+      ],
+      "z"
+     ]
+    ],
+    1
+   ],
+   "z"
+  ],
+  "operation": "residue",
+  "variable": "z"
+ },
+ "symbols": {
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "at": 0,
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       [
+        "exp",
+        [
+         "multiply",
+         [
+          "const",
+          "i"
+         ],
+         "z"
+        ]
+       ],
+       1
+      ],
+      "z"
+     ],
+     "operation": "residue",
+     "variable": "z"
+    }
+   ],
+   "text": [
+    "s1: residue of exp(i*z)*1/z at z = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1"
+ },
+ "reference": {
+  "how": "Local quotient series division.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "562073b6a7131e3db04dc3fb0988c233057ac942fe3adc7acb6cbaceb3935513",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/a/192293",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,392 @@
+{
+ "id": 10199,
+ "name": "mathematica-determinant-d092ee8cab6c",
+ "title": "Determinant of a 3 by 3 matrix",
+ "since": "2027.1",
+ "topic": "matrices",
+ "secondary_topics": [],
+ "subtopic": "determinant",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The determinant.",
+ "text": "determinant matrix([2/pi^2 - x, -1/(2*pi^2), 1/(3*pi^2)], [-1/(2*pi^2), 1/(2*pi^2) - x, -1/(6*pi^2)], [1/(3*pi^2), -1/(6*pi^2), 2/(9*pi^2) - x])",
+ "problem": {
+  "of": [
+   "matrix",
+   [
+    "list",
+    [
+     "subtract",
+     [
+      "divide",
+      2,
+      [
+       "power",
+       [
+        "const",
+        "pi"
+       ],
+       2
+      ]
+     ],
+     "x"
+    ],
+    [
+     "divide",
+     -1,
+     [
+      "multiply",
+      2,
+      [
+       "power",
+       [
+        "const",
+        "pi"
+       ],
+       2
+      ]
+     ]
+    ],
+    [
+     "divide",
+     1,
+     [
+      "multiply",
+      3,
+      [
+       "power",
+       [
+        "const",
+        "pi"
+       ],
+       2
+      ]
+     ]
+    ]
+   ],
+   [
+    "list",
+    [
+     "divide",
+     -1,
+     [
+      "multiply",
+      2,
+      [
+       "power",
+       [
+        "const",
+        "pi"
+       ],
+       2
+      ]
+     ]
+    ],
+    [
+     "subtract",
+     [
+      "divide",
+      1,
+      [
+       "multiply",
+       2,
+       [
+        "power",
+        [
+         "const",
+         "pi"
+        ],
+        2
+       ]
+      ]
+     ],
+     "x"
+    ],
+    [
+     "divide",
+     -1,
+     [
+      "multiply",
+      6,
+      [
+       "power",
+       [
+        "const",
+        "pi"
+       ],
+       2
+      ]
+     ]
+    ]
+   ],
+   [
+    "list",
+    [
+     "divide",
+     1,
+     [
+      "multiply",
+      3,
+      [
+       "power",
+       [
+        "const",
+        "pi"
+       ],
+       2
+      ]
+     ]
+    ],
+    [
+     "divide",
+     -1,
+     [
+      "multiply",
+      6,
+      [
+       "power",
+       [
+        "const",
+        "pi"
+       ],
+       2
+      ]
+     ]
+    ],
+    [
+     "subtract",
+     [
+      "divide",
+      2,
+      [
+       "multiply",
+       9,
+       [
+        "power",
+        [
+         "const",
+         "pi"
+        ],
+        2
+       ]
+      ]
+     ],
+     "x"
+    ]
+   ]
+  ],
+  "operation": "determinant"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "matrix",
+      [
+       "list",
+       [
+        "subtract",
+        [
+         "divide",
+         2,
+         [
+          "power",
+          [
+           "const",
+           "pi"
+          ],
+          2
+         ]
+        ],
+        "x"
+       ],
+       [
+        "divide",
+        -1,
+        [
+         "multiply",
+         2,
+         [
+          "power",
+          [
+           "const",
+           "pi"
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        "divide",
+        1,
+        [
+         "multiply",
+         3,
+         [
+          "power",
+          [
+           "const",
+           "pi"
+          ],
+          2
+         ]
+        ]
+       ]
+      ],
+      [
+       "list",
+       [
+        "divide",
+        -1,
+        [
+         "multiply",
+         2,
+         [
+          "power",
+          [
+           "const",
+           "pi"
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        "subtract",
+        [
+         "divide",
+         1,
+         [
+          "multiply",
+          2,
+          [
+           "power",
+           [
+            "const",
+            "pi"
+           ],
+           2
+          ]
+         ]
+        ],
+        "x"
+       ],
+       [
+        "divide",
+        -1,
+        [
+         "multiply",
+         6,
+         [
+          "power",
+          [
+           "const",
+           "pi"
+          ],
+          2
+         ]
+        ]
+       ]
+      ],
+      [
+       "list",
+       [
+        "divide",
+        1,
+        [
+         "multiply",
+         3,
+         [
+          "power",
+          [
+           "const",
+           "pi"
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        "divide",
+        -1,
+        [
+         "multiply",
+         6,
+         [
+          "power",
+          [
+           "const",
+           "pi"
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        "subtract",
+        [
+         "divide",
+         2,
+         [
+          "multiply",
+          9,
+          [
+           "power",
+           [
+            "const",
+            "pi"
+           ],
+           2
+          ]
+         ]
+        ],
+        "x"
+       ]
+      ]
+     ],
+     "operation": "determinant"
+    }
+   ],
+   "text": [
+    "s1: determinant matrix([2/pi^2 - x, -1/(2*pi^2), 1/(3*pi^2)], [-1/(2*pi^2), 1/(2*pi^2) - x, -1/(6*pi^2)], [1/(3*pi^2), -1/(6*pi^2), 2/(9*pi^2) - x])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "691e074817d0c7b332bd13ad301b5b09d19adb032bea7b1f899a6a967867e0f0",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/133944",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

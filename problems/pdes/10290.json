@@ -1,0 +1,143 @@
+{
+ "id": 10290,
+ "name": "mathematica-solve-pde-0a2e02255a17",
+ "title": "Partial differential equation derivative(u(x, t), x, 2) = derivative(u(x, t), t, 2)",
+ "since": "2027.1",
+ "topic": "pdes",
+ "secondary_topics": [],
+ "subtopic": "solve pde",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The solution.",
+ "text": "solve derivative(u(x, t), x, 2) = derivative(u(x, t), t, 2) for u",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "u",
+      "x",
+      "t"
+     ],
+     "x",
+     2
+    ],
+    [
+     "derivative",
+     [
+      "call",
+      "u",
+      "x",
+      "t"
+     ],
+     "t",
+     2
+    ]
+   ]
+  ],
+  "functions": [
+   "u"
+  ],
+  "operation": "solve_pde",
+  "variables": [
+   "x",
+   "t"
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  },
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "u",
+         "x",
+         "t"
+        ],
+        "x",
+        2
+       ],
+       [
+        "derivative",
+        [
+         "call",
+         "u",
+         "x",
+         "t"
+        ],
+        "t",
+        2
+       ]
+      ]
+     ],
+     "functions": [
+      "u"
+     ],
+     "name": "s1",
+     "operation": "solve_pde",
+     "variables": [
+      "x",
+      "t"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(u(x, t), x, 2) = derivative(u(x, t), t, 2) for u"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "general": {
+   "u": "F(x - 1*t) + G(x + 1*t)"
+  },
+  "method": "differential",
+  "order": 2
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "fcd6c8884299f93d30bc5a2462ac747dbe0fd645e6bb247e0e9050fb002d2acd",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/7507893",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

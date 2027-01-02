@@ -1,0 +1,124 @@
+{
+ "id": 10108,
+ "name": "mathematica-integrate-1bfb37de3ccc",
+ "title": "Integral of x^4*exp(x)/(exp(x) - 1)^2 from 0 to 44",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The integral, without an integral sign.",
+ "text": "integrate x^4*exp(x)/(exp(x) - 1)^2 by x from 0 to 44",
+ "problem": {
+  "from": 0,
+  "of": [
+   "divide",
+   [
+    "multiply",
+    [
+     "power",
+     "x",
+     4
+    ],
+    [
+     "exp",
+     "x"
+    ]
+   ],
+   [
+    "power",
+    [
+     "subtract",
+     [
+      "exp",
+      "x"
+     ],
+     1
+    ],
+    2
+   ]
+  ],
+  "operation": "integrate",
+  "to": 44,
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 0,
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       [
+        "power",
+        "x",
+        4
+       ],
+       [
+        "exp",
+        "x"
+       ]
+      ],
+      [
+       "power",
+       [
+        "subtract",
+        [
+         "exp",
+         "x"
+        ],
+        1
+       ],
+       2
+      ]
+     ],
+     "operation": "integrate",
+     "to": 44,
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate x^4*exp(x)/(exp(x) - 1)^2 by x from 0 to 44"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "a779f4ad056d4bcf7785251c462f7d5974e076c6949394fd4aef2a9974027963",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/42888979",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

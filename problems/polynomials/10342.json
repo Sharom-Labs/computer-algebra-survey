@@ -1,0 +1,125 @@
+{
+ "id": 10342,
+ "name": "mathematica-expand-fc908163eddb",
+ "title": "Expanded form of aa^2 + aa*bb*h - bb^2*f",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "expand",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The expanded form.",
+ "text": "expand aa^2 + aa*bb*h - bb^2*f",
+ "problem": {
+  "of": [
+   "subtract",
+   [
+    "add",
+    [
+     "power",
+     "aa",
+     2
+    ],
+    [
+     "multiply",
+     "aa",
+     "bb",
+     "h"
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "power",
+     "bb",
+     2
+    ],
+    "f"
+   ]
+  ],
+  "operation": "expand"
+ },
+ "symbols": {
+  "aa": {
+   "domain": "complex"
+  },
+  "bb": {
+   "domain": "complex"
+  },
+  "f": {
+   "domain": "complex"
+  },
+  "h": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "subtract",
+      [
+       "add",
+       [
+        "power",
+        "aa",
+        2
+       ],
+       [
+        "multiply",
+        "aa",
+        "bb",
+        "h"
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "power",
+        "bb",
+        2
+       ],
+       "f"
+      ]
+     ],
+     "operation": "expand"
+    }
+   ],
+   "text": [
+    "s1: expand aa^2 + aa*bb*h - bb^2*f"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expanded"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "8830856ad0f74e291b47fefe14add8cc94acda9b2eb8028b71da647d870650fb",
+  "site": "Published program or test",
+  "url": "https://github.com/BK-Modding/hyperellipticcurve_cryptography/blob/3d517bac3adc4c17b4a709f11c592ceeb786d4aa/mathematica/example_3_ord.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

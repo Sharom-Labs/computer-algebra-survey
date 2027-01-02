@@ -12,7 +12,7 @@
  "origin_kind": "question",
  "drawn": "chosen",
  "wanted": "The curvature of r = l/(1 + e cos h) at the angle h.",
- "text": "curvature of [l*cos(h)/(1 + e0*cos(h)), l*sin(h)/(1 + e0*cos(h))] at h",
+ "text": "curvature of [l*cos(h)/(1 + e0*cos(h)), l*sin(h)/(1 + e0*cos(h))] at h, for e0 < 1",
  "problem": {
   "operation": "curve_curvature",
   "curve": [

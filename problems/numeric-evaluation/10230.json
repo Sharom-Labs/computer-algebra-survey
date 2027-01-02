@@ -1,0 +1,139 @@
+{
+ "id": 10230,
+ "name": "mathematica-evaluate-6ac05978af75",
+ "title": "Decimal digits of sum(1/(j^2 - 1), j, 2, 10^4)",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "evaluate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The digits.",
+ "text": "sum(1/(j^2 - 1), j, 2, 10^4) to 15 digits",
+ "problem": {
+  "digits": [
+   15
+  ],
+  "of": [
+   "sum",
+   [
+    "divide",
+    1,
+    [
+     "subtract",
+     [
+      "power",
+      "j",
+      2
+     ],
+     1
+    ]
+   ],
+   "j",
+   2,
+   [
+    "power",
+    10,
+    4
+   ]
+  ],
+  "operation": "evaluate"
+ },
+ "symbols": {
+  "j": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "digits": [
+      15
+     ],
+     "name": "s1",
+     "of": [
+      "sum",
+      [
+       "divide",
+       1,
+       [
+        "subtract",
+        [
+         "power",
+         "j",
+         2
+        ],
+        1
+       ]
+      ],
+      "j",
+      2,
+      [
+       "power",
+       10,
+       4
+      ]
+     ],
+     "operation": "evaluate"
+    }
+   ],
+   "text": [
+    "s1: sum(1/(j^2 - 1), j, 2, 10^4) to 15 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": [
+   "sum",
+   [
+    "divide",
+    1,
+    [
+     "subtract",
+     [
+      "power",
+      "j",
+      2
+     ],
+     1
+    ]
+   ],
+   "j",
+   2,
+   [
+    "power",
+    10,
+    4
+   ]
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "26ae40a9e574a7b0fbe2ad63739fd8028270156b626b3a3c4f83b8f02eaab70d",
+  "site": "Published program or test",
+  "url": "https://github.com/Starrynightzyq/SEU-NumericalAnalysis-Exercises/blob/7004b86cb8c1ced70567c2fbadac366bc9cee8bd/code/chapter1/q1-1.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

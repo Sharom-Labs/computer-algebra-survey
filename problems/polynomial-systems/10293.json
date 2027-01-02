@@ -1,0 +1,183 @@
+{
+ "id": 10293,
+ "name": "fricas-solve-6404fccdb94c",
+ "title": "System x^3 + x - y^2 + 4 = 0, x*y + 2 = 0",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve x^3 + x - y^2 + 4 = 0, x*y + 2 = 0 for x, y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "add",
+       [
+        "power",
+        "x",
+        3
+       ],
+       "x"
+      ],
+      [
+       "power",
+       "y",
+       2
+      ]
+     ],
+     4
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      "x",
+      "y"
+     ],
+     2
+    ],
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "add",
+          [
+           "power",
+           "x",
+           3
+          ],
+          "x"
+         ],
+         [
+          "power",
+          "y",
+          2
+         ]
+        ],
+        4
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         "x",
+         "y"
+        ],
+        2
+       ],
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x^3 + x - y^2 + 4 = 0, x*y + 2 = 0 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "0.854484010314608810888",
+    "y": "-2.34059382721933972673"
+   },
+   {
+    "x": "-1.10689469582753019026 + i*0.42181401618112491717",
+    "y": "1.57773619588459388235 + i*0.601241693332774445143"
+   },
+   {
+    "x": "-1.10689469582753019026 + i*-0.42181401618112491717",
+    "y": "1.57773619588459388235 + i*-0.601241693332774445143"
+   },
+   {
+    "x": "0.67965269067022578482 + i*1.69537253878940015444",
+    "y": "-0.407439282274924018985 + i*1.01634464171956502523"
+   },
+   {
+    "x": "0.67965269067022578482 + i*-1.69537253878940015444",
+    "y": "-0.407439282274924018985 + i*-1.01634464171956502523"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "BSD-2-Clause",
+  "sha256": "fee96fe1507759feb9775947b2c8f646c39097b06f06c7ca29b3f497f6313779",
+  "site": "Published program or test",
+  "url": "https://github.com/daly/axiom/blob/351e6e2beb142071a2b01738f09e0fea7586d5e5/src/input/equation2.input.pamphlet",
+  "written_for": "FriCAS"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,108 @@
+{
+ "id": 10324,
+ "name": "maple-expand-d22396d773de",
+ "title": "Expanded form of (x - 1)*(x + 9)*(x^2 - 23)",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "expand",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The expanded form.",
+ "text": "expand (x - 1)*(x + 9)*(x^2 - 23)",
+ "problem": {
+  "of": [
+   "multiply",
+   [
+    "subtract",
+    "x",
+    1
+   ],
+   [
+    "add",
+    "x",
+    9
+   ],
+   [
+    "subtract",
+    [
+     "power",
+     "x",
+     2
+    ],
+    23
+   ]
+  ],
+  "operation": "expand"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "subtract",
+       "x",
+       1
+      ],
+      [
+       "add",
+       "x",
+       9
+      ],
+      [
+       "subtract",
+       [
+        "power",
+        "x",
+        2
+       ],
+       23
+      ]
+     ],
+     "operation": "expand"
+    }
+   ],
+   "text": [
+    "s1: expand (x - 1)*(x + 9)*(x^2 - 23)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expanded"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "1fcea48cc3a670dcd39e85906a7b7535e4971545344ee146fe331ec0c4d4d2a8",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/a/84259",
+  "written_for": "Maple"
+ },
+ "converted": "by program"
+}

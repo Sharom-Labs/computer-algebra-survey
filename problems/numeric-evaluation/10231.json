@@ -1,0 +1,300 @@
+{
+ "id": 10231,
+ "name": "mathematica-evaluate-7173803db201",
+ "title": "Decimal digits of an expression with sqrt",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "evaluate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The digits.",
+ "text": "(5/3)^(5/6)/((2/3)^(2/3) + (5/3)^(5/6) + 2*2^(2/3)*5^(5/6)/(3*sqrt(3))) to 15 digits",
+ "problem": {
+  "digits": [
+   15
+  ],
+  "of": [
+   "divide",
+   [
+    "power",
+    [
+     "divide",
+     5,
+     3
+    ],
+    [
+     "divide",
+     5,
+     6
+    ]
+   ],
+   [
+    "add",
+    [
+     "power",
+     [
+      "divide",
+      2,
+      3
+     ],
+     [
+      "divide",
+      2,
+      3
+     ]
+    ],
+    [
+     "power",
+     [
+      "divide",
+      5,
+      3
+     ],
+     [
+      "divide",
+      5,
+      6
+     ]
+    ],
+    [
+     "divide",
+     [
+      "multiply",
+      2,
+      [
+       "power",
+       2,
+       [
+        "divide",
+        2,
+        3
+       ]
+      ],
+      [
+       "power",
+       5,
+       [
+        "divide",
+        5,
+        6
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      3,
+      [
+       "sqrt",
+       3
+      ]
+     ]
+    ]
+   ]
+  ],
+  "operation": "evaluate"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "digits": [
+      15
+     ],
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "power",
+       [
+        "divide",
+        5,
+        3
+       ],
+       [
+        "divide",
+        5,
+        6
+       ]
+      ],
+      [
+       "add",
+       [
+        "power",
+        [
+         "divide",
+         2,
+         3
+        ],
+        [
+         "divide",
+         2,
+         3
+        ]
+       ],
+       [
+        "power",
+        [
+         "divide",
+         5,
+         3
+        ],
+        [
+         "divide",
+         5,
+         6
+        ]
+       ],
+       [
+        "divide",
+        [
+         "multiply",
+         2,
+         [
+          "power",
+          2,
+          [
+           "divide",
+           2,
+           3
+          ]
+         ],
+         [
+          "power",
+          5,
+          [
+           "divide",
+           5,
+           6
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         3,
+         [
+          "sqrt",
+          3
+         ]
+        ]
+       ]
+      ]
+     ],
+     "operation": "evaluate"
+    }
+   ],
+   "text": [
+    "s1: (5/3)^(5/6)/((2/3)^(2/3) + (5/3)^(5/6) + 2*2^(2/3)*5^(5/6)/(3*sqrt(3))) to 15 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": [
+   "divide",
+   [
+    "power",
+    [
+     "divide",
+     5,
+     3
+    ],
+    [
+     "divide",
+     5,
+     6
+    ]
+   ],
+   [
+    "add",
+    [
+     "power",
+     [
+      "divide",
+      2,
+      3
+     ],
+     [
+      "divide",
+      2,
+      3
+     ]
+    ],
+    [
+     "power",
+     [
+      "divide",
+      5,
+      3
+     ],
+     [
+      "divide",
+      5,
+      6
+     ]
+    ],
+    [
+     "divide",
+     [
+      "multiply",
+      2,
+      [
+       "power",
+       2,
+       [
+        "divide",
+        2,
+        3
+       ]
+      ],
+      [
+       "power",
+       5,
+       [
+        "divide",
+        5,
+        6
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      3,
+      [
+       "sqrt",
+       3
+      ]
+     ]
+    ]
+   ]
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "a72b2570e6d7bca7b6bdc5ff409c8a80016c2fd560cc9ebe83264a1bab432a4d",
+  "site": "Published program or test",
+  "url": "https://github.com/erelsgl/bitcoin-simulations/blob/79bfa0930ab9ad17be59b9cad1ec6e7c3530aa3b/old/market-equilibrium-symbolic.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

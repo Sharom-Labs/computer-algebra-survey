@@ -1,0 +1,144 @@
+{
+ "id": 10048,
+ "name": "fricas-solve-71627bd56339",
+ "title": "Equation x^4 - 5*x^2 + 4 = 0",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve x^4 - 5*x^2 + 4 = 0 for x",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "power",
+       "x",
+       4
+      ],
+      [
+       "multiply",
+       5,
+       [
+        "power",
+        "x",
+        2
+       ]
+      ]
+     ],
+     4
+    ],
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "power",
+          "x",
+          4
+         ],
+         [
+          "multiply",
+          5,
+          [
+           "power",
+           "x",
+           2
+          ]
+         ]
+        ],
+        4
+       ],
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x^4 - 5*x^2 + 4 = 0 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "-2"
+   },
+   {
+    "x": "-1"
+   },
+   {
+    "x": "1"
+   },
+   {
+    "x": "2"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": null,
+  "sha256": "ce1cfa6fafbb864541bddb5296054cc7427feb7b1b8a192472a1998aa2fd095d",
+  "site": "Published program or test",
+  "url": "https://github.com/Foadsf/fricas-pro-cli/blob/c596208bdeeffe4c95f7c310c78b332f7d5e2698/examples/004_symbolic_solve.input",
+  "written_for": "FriCAS"
+ },
+ "converted": "by program"
+}

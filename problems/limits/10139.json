@@ -1,0 +1,100 @@
+{
+ "id": 10139,
+ "name": "mathematica-limit-e6c8a041f81b",
+ "title": "Limit of (1 + 1/x)^x as x goes to oo",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limit",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of (1 + 1/x)^x as x -> oo",
+ "problem": {
+  "of": [
+   "power",
+   [
+    "add",
+    1,
+    [
+     "divide",
+     1,
+     "x"
+    ]
+   ],
+   "x"
+  ],
+  "operation": "limit",
+  "to": [
+   "const",
+   "oo"
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "power",
+      [
+       "add",
+       1,
+       [
+        "divide",
+        1,
+        "x"
+       ]
+      ],
+      "x"
+     ],
+     "operation": "limit",
+     "to": [
+      "const",
+      "oo"
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: limit of (1 + 1/x)^x as x -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "34cfc1e29c68ac182703b3a38f5ebe7a76f38701bf7c4edc9604866535a57c1b",
+  "site": "Published program or test",
+  "url": "https://github.com/Amirrezahmi/Mathematica-Wolfram-notebooks/blob/d3d5e0ea18c6df292a3f93ce2cdbad28ca96ed78/notebook%20samples/sample4.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,150 @@
+{
+ "id": 10234,
+ "name": "mathematica-evaluate-77427fa685e6",
+ "title": "Decimal digits of 0 + 1/2*(sqrt(1 - 0^2) - 0)",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "evaluate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The digits.",
+ "text": "0 + 1/2*(sqrt(1 - 0^2) - 0) to 15 digits",
+ "problem": {
+  "digits": [
+   15
+  ],
+  "of": [
+   "add",
+   0,
+   [
+    "multiply",
+    [
+     "divide",
+     1,
+     2
+    ],
+    [
+     "subtract",
+     [
+      "sqrt",
+      [
+       "subtract",
+       1,
+       [
+        "power",
+        0,
+        2
+       ]
+      ]
+     ],
+     0
+    ]
+   ]
+  ],
+  "operation": "evaluate"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "digits": [
+      15
+     ],
+     "name": "s1",
+     "of": [
+      "add",
+      0,
+      [
+       "multiply",
+       [
+        "divide",
+        1,
+        2
+       ],
+       [
+        "subtract",
+        [
+         "sqrt",
+         [
+          "subtract",
+          1,
+          [
+           "power",
+           0,
+           2
+          ]
+         ]
+        ],
+        0
+       ]
+      ]
+     ],
+     "operation": "evaluate"
+    }
+   ],
+   "text": [
+    "s1: 0 + 1/2*(sqrt(1 - 0^2) - 0) to 15 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": [
+   "add",
+   0,
+   [
+    "multiply",
+    [
+     "divide",
+     1,
+     2
+    ],
+    [
+     "subtract",
+     [
+      "sqrt",
+      [
+       "subtract",
+       1,
+       [
+        "power",
+        0,
+        2
+       ]
+      ]
+     ],
+     0
+    ]
+   ]
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "59a6fe25844f439dafa9ab86c485037c2e729ae738150b6bb2a6534a1d1a6b42",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/62950",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

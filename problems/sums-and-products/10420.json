@@ -1,0 +1,102 @@
+{
+ "id": 10420,
+ "name": "mathematica-sum-5111dd0a7177",
+ "title": "Sum of 1/(1 + 2^j) from 1 to oo",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "sum",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The sum, without a sum sign.",
+ "text": "sum 1/(1 + 2^j) for j from 1 to oo",
+ "problem": {
+  "from": 1,
+  "of": [
+   "divide",
+   1,
+   [
+    "add",
+    1,
+    [
+     "power",
+     2,
+     "j"
+    ]
+   ]
+  ],
+  "operation": "sum",
+  "to": [
+   "const",
+   "oo"
+  ],
+  "variable": "j"
+ },
+ "symbols": {
+  "j": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 1,
+     "name": "s1",
+     "of": [
+      "divide",
+      1,
+      [
+       "add",
+       1,
+       [
+        "power",
+        2,
+        "j"
+       ]
+      ]
+     ],
+     "operation": "sum",
+     "to": [
+      "const",
+      "oo"
+     ],
+     "variable": "j"
+    }
+   ],
+   "text": [
+    "s1: sum 1/(1 + 2^j) for j from 1 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "68968d49eaa2a0b2ef9c855b1e160657a4e38e4a9d92b1059ae19aedc97b3d64",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/q/2979983",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,313 @@
+{
+ "id": 10176,
+ "name": "mathematica-solve-dab2caa39f7c",
+ "title": "System of 4 equations for a1, a2, b1, b2",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "solve",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve a1 + a2 = 0, -a1 - 2*a2 + b1 + b2 = 1, 1/2*a1 + 2*a2 - b1 - 2*b2 = 0, -1/6*a1 - 4/3*a2 + 1/2*b1 + 2*b2 = 0 for a1, a2, b1, b2",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     "a1",
+     "a2"
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "negate",
+       "a1"
+      ],
+      [
+       "multiply",
+       2,
+       "a2"
+      ]
+     ],
+     "b1",
+     "b2"
+    ],
+    1
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "subtract",
+      [
+       "add",
+       [
+        "multiply",
+        [
+         "divide",
+         1,
+         2
+        ],
+        "a1"
+       ],
+       [
+        "multiply",
+        2,
+        "a2"
+       ]
+      ],
+      "b1"
+     ],
+     [
+      "multiply",
+      2,
+      "b2"
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "multiply",
+       [
+        "divide",
+        -1,
+        6
+       ],
+       "a1"
+      ],
+      [
+       "multiply",
+       [
+        "divide",
+        4,
+        3
+       ],
+       "a2"
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "divide",
+       1,
+       2
+      ],
+      "b1"
+     ],
+     [
+      "multiply",
+      2,
+      "b2"
+     ]
+    ],
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "a1",
+   "a2",
+   "b1",
+   "b2"
+  ]
+ },
+ "symbols": {
+  "a1": {
+   "domain": "complex"
+  },
+  "a2": {
+   "domain": "complex"
+  },
+  "b1": {
+   "domain": "complex"
+  },
+  "b2": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        "a1",
+        "a2"
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "negate",
+          "a1"
+         ],
+         [
+          "multiply",
+          2,
+          "a2"
+         ]
+        ],
+        "b1",
+        "b2"
+       ],
+       1
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "add",
+          [
+           "multiply",
+           [
+            "divide",
+            1,
+            2
+           ],
+           "a1"
+          ],
+          [
+           "multiply",
+           2,
+           "a2"
+          ]
+         ],
+         "b1"
+        ],
+        [
+         "multiply",
+         2,
+         "b2"
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "multiply",
+          [
+           "divide",
+           -1,
+           6
+          ],
+          "a1"
+         ],
+         [
+          "multiply",
+          [
+           "divide",
+           4,
+           3
+          ],
+          "a2"
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "divide",
+          1,
+          2
+         ],
+         "b1"
+        ],
+        [
+         "multiply",
+         2,
+         "b2"
+        ]
+       ],
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "a1",
+      "a2",
+      "b1",
+      "b2"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve a1 + a2 = 0, -a1 - 2*a2 + b1 + b2 = 1, 1/2*a1 + 2*a2 - b1 - 2*b2 = 0, -1/6*a1 - 4/3*a2 + 1/2*b1 + 2*b2 = 0 for a1, a2, b1, b2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "a1": "4*(0 + 0 - 0) + 12*(-(0) - 2*0 + 0 + 0 - 1) + 18*(1/2*0 + 2*0 - 0 - 2*0 - 0) + 12*(-1/6*0 - 4/3*0 + 1/2*0 + 2*0 - 0)",
+    "a2": "-5*(0 + 0 - 0) + -12*(-(0) - 2*0 + 0 + 0 - 1) + -18*(1/2*0 + 2*0 - 0 - 2*0 - 0) + -12*(-1/6*0 - 4/3*0 + 1/2*0 + 2*0 - 0)",
+    "b1": "-4*(0 + 0 - 0) + -8*(-(0) - 2*0 + 0 + 0 - 1) + -10*(1/2*0 + 2*0 - 0 - 2*0 - 0) + -6*(-1/6*0 - 4/3*0 + 1/2*0 + 2*0 - 0)",
+    "b2": "-2*(0 + 0 - 0) + -5*(-(0) - 2*0 + 0 + 0 - 1) + -8*(1/2*0 + 2*0 - 0 - 2*0 - 0) + -6*(-1/6*0 - 4/3*0 + 1/2*0 + 2*0 - 0)"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "BSD-3-Clause",
+  "sha256": "2b0439b98a575e5ecd3e331fd4b6daaf82d6fe6a1844fd6cb1ab1e38a69c1765",
+  "site": "Published program or test",
+  "url": "https://github.com/bxl295/m4extreme/blob/2a4a20ebb5b4e971698f7c981de140d31a5e550c/SRC/External/stlib/packages/numerical/interpolation/Interpolation1D.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

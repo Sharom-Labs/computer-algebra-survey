@@ -31,6 +31,8 @@ def evaluate(system, step, results):
     for n in step["digits"]:
         try:
             r = S.N(system.build(step["of"], results), n)
+            if r.is_number and r.as_real_imag()[1].is_Float and abs(r.as_real_imag()[1]) < S.Float(10) ** -n:
+                r = r.as_real_imag()[0]  # an imaginary part that is 0 as far as its digits say, such as 0.e-23*I
             out.append({"asked": n, "text": str(r)} if r.is_number and not r.atoms(S.Integral, S.Sum) else {"asked": n, "why": f"not a number: {r}"[:150]})
         except (ArithmeticError, ValueError, NotImplementedError, TypeError) as error:
             out.append({"asked": n, "why": f"{type(error).__name__}: {error}"[:150]})

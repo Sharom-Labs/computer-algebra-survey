@@ -1,0 +1,104 @@
+{
+ "id": 10046,
+ "name": "mathematica-distribution-function-5018543e2d00",
+ "title": "Distribution function of X",
+ "since": "2027.1",
+ "topic": "distributions",
+ "secondary_topics": [],
+ "subtopic": "distribution function",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The distribution function.",
+ "text": "probability that X <= x, as a function of x, for X ~ normal(a, b)",
+ "problem": {
+  "of": "X",
+  "operation": "distribution_function",
+  "random": [
+   [
+    "X",
+    [
+     "normal",
+     "a",
+     "b"
+    ]
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "a": {
+   "domain": "real"
+  },
+  "b": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "x": {
+   "domain": "real"
+  },
+  "X": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": "X",
+     "operation": "distribution_function",
+     "random": [
+      [
+       "X",
+       [
+        "normal",
+        "a",
+        "b"
+       ]
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: probability that X <= x, as a function of x, for X ~ normal(a, b)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "special": [
+   {
+    "x": "0"
+   }
+  ],
+  "value": "(1 + erf((x - a)/b/sqrt(2)))/2"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "6c83140860bd503cc1c8a21b4ae70c792bb48e6c0198997fd63b5a75aa634487",
+  "site": "Published program or test",
+  "url": "https://github.com/johannesgerer/MathematicaNotes/blob/642b4949467a975e4483fcb669b828777b9db5ba/finance/postbank%20finance%20award%202008%20hedgefunds/anwendung/fitting1.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

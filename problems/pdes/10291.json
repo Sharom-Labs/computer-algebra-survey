@@ -1,0 +1,293 @@
+{
+ "id": 10291,
+ "name": "mathematica-solve-pde-6748a7efead0",
+ "title": "A partial differential equation with many terms",
+ "since": "2027.1",
+ "topic": "pdes",
+ "secondary_topics": [],
+ "subtopic": "solve pde",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The solution.",
+ "text": "solve derivative(u(x, y), x, 2) + derivative(u(x, y), y, 2) = -2*x^3 + 6*x*(1 - y)*y for u, with u(0, y) = 0, u(1, y) = (1 - y)*y, u(x, 0) = 0, u(x, 1) = 0",
+ "problem": {
+  "conditions": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "u",
+     0,
+     "y"
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "call",
+     "u",
+     1,
+     "y"
+    ],
+    [
+     "multiply",
+     [
+      "subtract",
+      1,
+      "y"
+     ],
+     "y"
+    ]
+   ],
+   [
+    "eq",
+    [
+     "call",
+     "u",
+     "x",
+     0
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "call",
+     "u",
+     "x",
+     1
+    ],
+    0
+   ]
+  ],
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "call",
+       "u",
+       "x",
+       "y"
+      ],
+      "x",
+      2
+     ],
+     [
+      "derivative",
+      [
+       "call",
+       "u",
+       "x",
+       "y"
+      ],
+      "y",
+      2
+     ]
+    ],
+    [
+     "add",
+     [
+      "multiply",
+      -2,
+      [
+       "power",
+       "x",
+       3
+      ]
+     ],
+     [
+      "multiply",
+      6,
+      "x",
+      [
+       "subtract",
+       1,
+       "y"
+      ],
+      "y"
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "u"
+  ],
+  "operation": "solve_pde",
+  "variables": [
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "conditions": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "u",
+        0,
+        "y"
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "call",
+        "u",
+        1,
+        "y"
+       ],
+       [
+        "multiply",
+        [
+         "subtract",
+         1,
+         "y"
+        ],
+        "y"
+       ]
+      ],
+      [
+       "eq",
+       [
+        "call",
+        "u",
+        "x",
+        0
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "call",
+        "u",
+        "x",
+        1
+       ],
+       0
+      ]
+     ],
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "x",
+          "y"
+         ],
+         "x",
+         2
+        ],
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "x",
+          "y"
+         ],
+         "y",
+         2
+        ]
+       ],
+       [
+        "add",
+        [
+         "multiply",
+         -2,
+         [
+          "power",
+          "x",
+          3
+         ]
+        ],
+        [
+         "multiply",
+         6,
+         "x",
+         [
+          "subtract",
+          1,
+          "y"
+         ],
+         "y"
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "u"
+     ],
+     "name": "s1",
+     "operation": "solve_pde",
+     "variables": [
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(u(x, y), x, 2) + derivative(u(x, y), y, 2) = -2*x^3 + 6*x*(1 - y)*y for u, with u(0, y) = 0, u(1, y) = (1 - y)*y, u(x, 0) = 0, u(x, 1) = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "44730bb3d0374b282ceeaeadcfcbc9a205dafb1794cd824bc8d05ca7faa6a3fe",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/27703",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,134 @@
+{
+ "id": 10104,
+ "name": "maple-integrate-760ac245390b",
+ "title": "Integral of 1/sqrt(cos(t) - cos(pi/4)) from 0 to pi/4",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The integral, without an integral sign.",
+ "text": "integrate 1/sqrt(cos(t) - cos(pi/4)) by t from 0 to pi/4",
+ "problem": {
+  "from": 0,
+  "of": [
+   "divide",
+   1,
+   [
+    "sqrt",
+    [
+     "subtract",
+     [
+      "cos",
+      "t"
+     ],
+     [
+      "cos",
+      [
+       "divide",
+       [
+        "const",
+        "pi"
+       ],
+       4
+      ]
+     ]
+    ]
+   ]
+  ],
+  "operation": "integrate",
+  "to": [
+   "divide",
+   [
+    "const",
+    "pi"
+   ],
+   4
+  ],
+  "variable": "t"
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 0,
+     "name": "s1",
+     "of": [
+      "divide",
+      1,
+      [
+       "sqrt",
+       [
+        "subtract",
+        [
+         "cos",
+         "t"
+        ],
+        [
+         "cos",
+         [
+          "divide",
+          [
+           "const",
+           "pi"
+          ],
+          4
+         ]
+        ]
+       ]
+      ]
+     ],
+     "operation": "integrate",
+     "to": [
+      "divide",
+      [
+       "const",
+       "pi"
+      ],
+      4
+     ],
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: integrate 1/sqrt(cos(t) - cos(pi/4)) by t from 0 to pi/4"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "1d5a16a8557c17958f980cd15e7ec383478a71d837266ca918f824322e6cf7cb",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/19046596",
+  "written_for": "Maple"
+ },
+ "converted": "by program"
+}

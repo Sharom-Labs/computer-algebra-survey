@@ -1,0 +1,121 @@
+{
+ "id": 10191,
+ "name": "mathematica-determinant-34e0395368d1",
+ "title": "Determinant of matrix([d1, p1x - p2x], [d2, q1x - q2x])",
+ "since": "2027.1",
+ "topic": "matrices",
+ "secondary_topics": [],
+ "subtopic": "determinant",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The determinant.",
+ "text": "determinant matrix([d1, p1x - p2x], [d2, q1x - q2x])",
+ "problem": {
+  "of": [
+   "matrix",
+   [
+    "list",
+    "d1",
+    [
+     "subtract",
+     "p1x",
+     "p2x"
+    ]
+   ],
+   [
+    "list",
+    "d2",
+    [
+     "subtract",
+     "q1x",
+     "q2x"
+    ]
+   ]
+  ],
+  "operation": "determinant"
+ },
+ "symbols": {
+  "d1": {
+   "domain": "complex"
+  },
+  "d2": {
+   "domain": "complex"
+  },
+  "p1x": {
+   "domain": "complex"
+  },
+  "p2x": {
+   "domain": "complex"
+  },
+  "q1x": {
+   "domain": "complex"
+  },
+  "q2x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "matrix",
+      [
+       "list",
+       "d1",
+       [
+        "subtract",
+        "p1x",
+        "p2x"
+       ]
+      ],
+      [
+       "list",
+       "d2",
+       [
+        "subtract",
+        "q1x",
+        "q2x"
+       ]
+      ]
+     ],
+     "operation": "determinant"
+    }
+   ],
+   "text": [
+    "s1: determinant matrix([d1, p1x - p2x], [d2, q1x - q2x])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "d4eed6ad089fd637b00f629be064d4e5202eb4a3087f84cf78d7bdb853ebeba6",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/114781",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

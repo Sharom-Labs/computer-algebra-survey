@@ -1,0 +1,194 @@
+{
+ "id": 10396,
+ "name": "mathematica-differentiate-00baa5204012",
+ "title": "Third derivative of an expression with bessel j, sinh, and sin",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [
+  "derivatives-and-series"
+ ],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate bessel_j(0, 5.3*r)*(sinh(7.85320462*z)/sinh(3.92660231) - sin(7.85320462*z)/sin(3.92660231)) by r, three times",
+ "problem": {
+  "of": [
+   "multiply",
+   [
+    "bessel_j",
+    0,
+    [
+     "multiply",
+     [
+      "decimal",
+      "5.3"
+     ],
+     "r"
+    ]
+   ],
+   [
+    "subtract",
+    [
+     "divide",
+     [
+      "sinh",
+      [
+       "multiply",
+       [
+        "decimal",
+        "7.85320462"
+       ],
+       "z"
+      ]
+     ],
+     [
+      "sinh",
+      [
+       "decimal",
+       "3.92660231"
+      ]
+     ]
+    ],
+    [
+     "divide",
+     [
+      "sin",
+      [
+       "multiply",
+       [
+        "decimal",
+        "7.85320462"
+       ],
+       "z"
+      ]
+     ],
+     [
+      "sin",
+      [
+       "decimal",
+       "3.92660231"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "operation": "differentiate",
+  "order": 3,
+  "variable": "r"
+ },
+ "symbols": {
+  "r": {
+   "domain": "complex"
+  },
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "bessel_j",
+       0,
+       [
+        "multiply",
+        [
+         "decimal",
+         "5.3"
+        ],
+        "r"
+       ]
+      ],
+      [
+       "subtract",
+       [
+        "divide",
+        [
+         "sinh",
+         [
+          "multiply",
+          [
+           "decimal",
+           "7.85320462"
+          ],
+          "z"
+         ]
+        ],
+        [
+         "sinh",
+         [
+          "decimal",
+          "3.92660231"
+         ]
+        ]
+       ],
+       [
+        "divide",
+        [
+         "sin",
+         [
+          "multiply",
+          [
+           "decimal",
+           "7.85320462"
+          ],
+          "z"
+         ]
+        ],
+        [
+         "sin",
+         [
+          "decimal",
+          "3.92660231"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "operation": "differentiate",
+     "order": 3,
+     "variable": "r"
+    }
+   ],
+   "text": [
+    "s1: differentiate bessel_j(0, 5.3*r)*(sinh(7.85320462*z)/sinh(3.92660231) - sin(7.85320462*z)/sin(3.92660231)) by r, three times"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "bdf53c99800de099f23af5326385bf50ae3c4f25ae5c14b060c88f9129ae8ce4",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/290311",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

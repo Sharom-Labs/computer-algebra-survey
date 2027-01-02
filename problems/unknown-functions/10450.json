@@ -1,0 +1,96 @@
+{
+ "id": 10450,
+ "name": "mathematica-differentiate-8f6f0ee97a76",
+ "title": "Derivative of f(x)*g(x)",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate f(x)*g(x) by x",
+ "problem": {
+  "of": [
+   "multiply",
+   [
+    "call",
+    "f",
+    "x"
+   ],
+   [
+    "call",
+    "g",
+    "x"
+   ]
+  ],
+  "operation": "differentiate",
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "f",
+  "g"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "call",
+       "f",
+       "x"
+      ],
+      [
+       "call",
+       "g",
+       "x"
+      ]
+     ],
+     "operation": "differentiate",
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: differentiate f(x)*g(x) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals_functions",
+  "value": "partial(f, [1], x)*g(x) + f(x)*partial(g, [1], x)"
+ },
+ "reference": {
+  "how": "Product and chain rules with unknown functions.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "ff69d7f507652e7cd68c8c4d1aa00e744e5faa329c66ea3613fb7fad8ebdbf61",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/12542106",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

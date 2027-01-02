@@ -1,0 +1,139 @@
+{
+ "id": 10228,
+ "name": "mathematica-evaluate-574279eee53b",
+ "title": "Decimal digits of sum(1/(x^2 + x + 1), x, 1, oo)",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "evaluate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The digits.",
+ "text": "sum(1/(x^2 + x + 1), x, 1, oo) to 5 digits",
+ "problem": {
+  "digits": [
+   5
+  ],
+  "of": [
+   "sum",
+   [
+    "divide",
+    1,
+    [
+     "add",
+     [
+      "power",
+      "x",
+      2
+     ],
+     "x",
+     1
+    ]
+   ],
+   "x",
+   1,
+   [
+    "const",
+    "oo"
+   ]
+  ],
+  "operation": "evaluate"
+ },
+ "symbols": {
+  "x": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "digits": [
+      5
+     ],
+     "name": "s1",
+     "of": [
+      "sum",
+      [
+       "divide",
+       1,
+       [
+        "add",
+        [
+         "power",
+         "x",
+         2
+        ],
+        "x",
+        1
+       ]
+      ],
+      "x",
+      1,
+      [
+       "const",
+       "oo"
+      ]
+     ],
+     "operation": "evaluate"
+    }
+   ],
+   "text": [
+    "s1: sum(1/(x^2 + x + 1), x, 1, oo) to 5 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": [
+   "sum",
+   [
+    "divide",
+    1,
+    [
+     "add",
+     [
+      "power",
+      "x",
+      2
+     ],
+     "x",
+     1
+    ]
+   ],
+   "x",
+   1,
+   [
+    "const",
+    "oo"
+   ]
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "ffacdf8b968cdacf65d4c58c40ea216cd3aab45cf5172e8bebbc6d38ad21d84a",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/16826",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

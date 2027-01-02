@@ -1,0 +1,147 @@
+{
+ "id": 10316,
+ "name": "mathematica-solve-d5c4ce7cb6ce",
+ "title": "System y^2 = 3*x, y = 2*x - 6",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve y^2 = 3*x, y = 2*x - 6 for x, y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "power",
+     "y",
+     2
+    ],
+    [
+     "multiply",
+     3,
+     "x"
+    ]
+   ],
+   [
+    "eq",
+    "y",
+    [
+     "subtract",
+     [
+      "multiply",
+      2,
+      "x"
+     ],
+     6
+    ]
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "power",
+        "y",
+        2
+       ],
+       [
+        "multiply",
+        3,
+        "x"
+       ]
+      ],
+      [
+       "eq",
+       "y",
+       [
+        "subtract",
+        [
+         "multiply",
+         2,
+         "x"
+        ],
+        6
+       ]
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve y^2 = 3*x, y = 2*x - 6 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "4.92116460960662270618",
+    "y": "3.84232921921324541237"
+   },
+   {
+    "x": "1.82883539039337729382",
+    "y": "-2.34232921921324541237"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "723d482e6f365859cb39e8058a93946dc5ce571647a5ef9dd23dbc09d8a50780",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/210840",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

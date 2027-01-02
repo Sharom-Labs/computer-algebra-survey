@@ -1,0 +1,103 @@
+{
+ "id": 10449,
+ "name": "mathematica-differentiate-6f70c7d2723e",
+ "title": "Derivative of x^2*(y(x) - 1)",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate x^2*(y(x) - 1) by x",
+ "problem": {
+  "of": [
+   "multiply",
+   [
+    "power",
+    "x",
+    2
+   ],
+   [
+    "subtract",
+    [
+     "call",
+     "y",
+     "x"
+    ],
+    1
+   ]
+  ],
+  "operation": "differentiate",
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "subtract",
+       [
+        "call",
+        "y",
+        "x"
+       ],
+       1
+      ]
+     ],
+     "operation": "differentiate",
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: differentiate x^2*(y(x) - 1) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals_functions",
+  "value": "(2*x^(2 - 1)*1)*(y(x) - 1) + x^2*(partial(y, [1], x) - 0)"
+ },
+ "reference": {
+  "how": "Product and chain rules with unknown functions.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "4974c68faeb83d559346722790c7a82a53be326bfb8c7b27f6191c4c1aaae0ab",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/232855",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

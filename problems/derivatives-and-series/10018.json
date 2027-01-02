@@ -1,0 +1,148 @@
+{
+ "id": 10018,
+ "name": "maple-differentiate-8ff927f654c1",
+ "title": "Derivative of a + b*x + c*x^2 + d*y^2 + v_e*y",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate a + b*x + c*x^2 + d*y^2 + v_e*y by y",
+ "problem": {
+  "of": [
+   "add",
+   "a",
+   [
+    "multiply",
+    "b",
+    "x"
+   ],
+   [
+    "multiply",
+    "c",
+    [
+     "power",
+     "x",
+     2
+    ]
+   ],
+   [
+    "multiply",
+    "d",
+    [
+     "power",
+     "y",
+     2
+    ]
+   ],
+   [
+    "multiply",
+    "v_e",
+    "y"
+   ]
+  ],
+  "operation": "differentiate",
+  "variable": "y"
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  },
+  "d": {
+   "domain": "complex"
+  },
+  "v_e": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "add",
+      "a",
+      [
+       "multiply",
+       "b",
+       "x"
+      ],
+      [
+       "multiply",
+       "c",
+       [
+        "power",
+        "x",
+        2
+       ]
+      ],
+      [
+       "multiply",
+       "d",
+       [
+        "power",
+        "y",
+        2
+       ]
+      ],
+      [
+       "multiply",
+       "v_e",
+       "y"
+      ]
+     ],
+     "operation": "differentiate",
+     "variable": "y"
+    }
+   ],
+   "text": [
+    "s1: differentiate a + b*x + c*x^2 + d*y^2 + v_e*y by y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "79aa79a27bf1dc8b7c28ebf5dd61670782b285019da3cd14afea2b1b80387342",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/36126375",
+  "written_for": "Maple"
+ },
+ "converted": "by program"
+}

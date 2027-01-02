@@ -1,0 +1,146 @@
+{
+ "id": 10033,
+ "name": "mathematica-differentiate-6907b85140df",
+ "title": "Derivative of x^(rho - 1)*(x^rho + y^rho)^(1/(rho - 1))",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate x^(rho - 1)*(x^rho + y^rho)^(1/(rho - 1)) by x",
+ "problem": {
+  "of": [
+   "multiply",
+   [
+    "power",
+    "x",
+    [
+     "subtract",
+     "rho",
+     1
+    ]
+   ],
+   [
+    "power",
+    [
+     "add",
+     [
+      "power",
+      "x",
+      "rho"
+     ],
+     [
+      "power",
+      "y",
+      "rho"
+     ]
+    ],
+    [
+     "divide",
+     1,
+     [
+      "subtract",
+      "rho",
+      1
+     ]
+    ]
+   ]
+  ],
+  "operation": "differentiate",
+  "variable": "x"
+ },
+ "symbols": {
+  "rho": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "power",
+       "x",
+       [
+        "subtract",
+        "rho",
+        1
+       ]
+      ],
+      [
+       "power",
+       [
+        "add",
+        [
+         "power",
+         "x",
+         "rho"
+        ],
+        [
+         "power",
+         "y",
+         "rho"
+        ]
+       ],
+       [
+        "divide",
+        1,
+        [
+         "subtract",
+         "rho",
+         1
+        ]
+       ]
+      ]
+     ],
+     "operation": "differentiate",
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: differentiate x^(rho - 1)*(x^rho + y^rho)^(1/(rho - 1)) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "9466874f7473db5ed768d4be4853fba328b15ec48c7114cf57e38e95cc654336",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/a/3978470",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

@@ -12,7 +12,7 @@
  "origin_kind": "question",
  "drawn": "chosen",
  "wanted": "The antiderivative first, then its values at both ends.",
- "text": "the steps of: integrate x",
+ "text": "the steps of: integrate x from 0 to 1",
  "problem": {
   "operation": "show_steps",
   "task": {

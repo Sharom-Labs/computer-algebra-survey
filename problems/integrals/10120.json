@@ -1,0 +1,94 @@
+{
+ "id": 10120,
+ "name": "reduce-integrate-551c1c3c16d0",
+ "title": "Integral of sqrt(1 - x^2) from 0 to 1",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "The integral, without an integral sign.",
+ "text": "integrate sqrt(1 - x^2) by x from 0 to 1",
+ "problem": {
+  "from": 0,
+  "of": [
+   "sqrt",
+   [
+    "subtract",
+    1,
+    [
+     "power",
+     "x",
+     2
+    ]
+   ]
+  ],
+  "operation": "integrate",
+  "to": 1,
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 0,
+     "name": "s1",
+     "of": [
+      "sqrt",
+      [
+       "subtract",
+       1,
+       [
+        "power",
+        "x",
+        2
+       ]
+      ]
+     ],
+     "operation": "integrate",
+     "to": 1,
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate sqrt(1 - x^2) by x from 0 to 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": null,
+  "sha256": "6fcc091bede588816ce252985b7463a0eab6b9aa07399d8745ccc94b2cccc706",
+  "site": "Published program or test",
+  "url": "https://sourceforge.net/p/reduce-algebra/mailman/message/30002622/",
+  "written_for": "REDUCE"
+ },
+ "converted": "by program"
+}

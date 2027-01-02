@@ -1,0 +1,134 @@
+{
+ "id": 10216,
+ "name": "fricas-simplify-6c823a1c63aa",
+ "title": "Shorter form of 2*arctan(exp(-3)) - arctan(-2*exp(-3)/(exp(-6) - 1))",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "simplify",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The shorter form.",
+ "text": "simplify 2*arctan(exp(-3)) - arctan(-2*exp(-3)/(exp(-6) - 1))",
+ "problem": {
+  "of": [
+   "subtract",
+   [
+    "multiply",
+    2,
+    [
+     "arctan",
+     [
+      "exp",
+      -3
+     ]
+    ]
+   ],
+   [
+    "arctan",
+    [
+     "divide",
+     [
+      "multiply",
+      -2,
+      [
+       "exp",
+       -3
+      ]
+     ],
+     [
+      "subtract",
+      [
+       "exp",
+       -6
+      ],
+      1
+     ]
+    ]
+   ]
+  ],
+  "operation": "simplify"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "subtract",
+      [
+       "multiply",
+       2,
+       [
+        "arctan",
+        [
+         "exp",
+         -3
+        ]
+       ]
+      ],
+      [
+       "arctan",
+       [
+        "divide",
+        [
+         "multiply",
+         -2,
+         [
+          "exp",
+          -3
+         ]
+        ],
+        [
+         "subtract",
+         [
+          "exp",
+          -6
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "operation": "simplify"
+    }
+   ],
+   "text": [
+    "s1: simplify 2*arctan(exp(-3)) - arctan(-2*exp(-3)/(exp(-6) - 1))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "short_form": true,
+  "value": "0"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "BSD-3-Clause",
+  "sha256": "a5aae648ab2299303b4e5c0fa60a973af0aca9d19b710aac082a669636c94cd4",
+  "site": "Published program or test",
+  "url": "https://github.com/fricas/fricas/blob/master/src/input/bugs2009.input#L17",
+  "written_for": "FriCAS"
+ },
+ "converted": "by program"
+}

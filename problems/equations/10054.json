@@ -1,0 +1,136 @@
+{
+ "id": 10054,
+ "name": "mathematica-solve-068e2ae1148f",
+ "title": "Equation x - m*b - m*c = 0",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve x - m*b - m*c = 0 for x",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "subtract",
+      "x",
+      [
+       "multiply",
+       "m",
+       "b"
+      ]
+     ],
+     [
+      "multiply",
+      "m",
+      "c"
+     ]
+    ],
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  },
+  "m": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "subtract",
+         "x",
+         [
+          "multiply",
+          "m",
+          "b"
+         ]
+        ],
+        [
+         "multiply",
+         "m",
+         "c"
+        ]
+       ],
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x - m*b - m*c = 0 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "-(-1*(m*b) + -1*(m*c))/1"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 2.5",
+  "sha256": "530ed4d860b9b8fd1ef8b0e79bf4095e0f70078914358c2f6f01021e14b63a47",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/3774118",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

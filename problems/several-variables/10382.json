@@ -1,0 +1,146 @@
+{
+ "id": 10382,
+ "name": "reduce-integrate-422fa536ec1b",
+ "title": "Double integral of 1",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The integral, without an integral sign.",
+ "text": "integrate integral(1, r, 2, 4*sin(3*theta)) by theta from pi/18 to 5*pi/18",
+ "problem": {
+  "from": [
+   "divide",
+   [
+    "const",
+    "pi"
+   ],
+   18
+  ],
+  "of": [
+   "integral",
+   1,
+   "r",
+   2,
+   [
+    "multiply",
+    4,
+    [
+     "sin",
+     [
+      "multiply",
+      3,
+      "theta"
+     ]
+    ]
+   ]
+  ],
+  "operation": "integrate",
+  "to": [
+   "divide",
+   [
+    "multiply",
+    5,
+    [
+     "const",
+     "pi"
+    ]
+   ],
+   18
+  ],
+  "variable": "theta"
+ },
+ "symbols": {
+  "r": {
+   "domain": "complex"
+  },
+  "theta": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": [
+      "divide",
+      [
+       "const",
+       "pi"
+      ],
+      18
+     ],
+     "name": "s1",
+     "of": [
+      "integral",
+      1,
+      "r",
+      2,
+      [
+       "multiply",
+       4,
+       [
+        "sin",
+        [
+         "multiply",
+         3,
+         "theta"
+        ]
+       ]
+      ]
+     ],
+     "operation": "integrate",
+     "to": [
+      "divide",
+      [
+       "multiply",
+       5,
+       [
+        "const",
+        "pi"
+       ]
+      ],
+      18
+     ],
+     "variable": "theta"
+    }
+   ],
+   "text": [
+    "s1: integrate integral(1, r, 2, 4*sin(3*theta)) by theta from pi/18 to 5*pi/18"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "0.913137675163039396498"
+ },
+ "reference": {
+  "how": "Two convergent gaussian quadratures.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "BSD-2-Clause",
+  "sha256": "5f14da3052c708cc7948a6e285685ecf9d7d65539e239f05d7a790697c61910b",
+  "site": "Published program or test",
+  "url": "https://github.com/reduce-algebra/reduce-algebra/blob/c15fb7cacb44248067de01d6239beac32b4a06ab/packages/regressions/2019-09-24-defint-with-rounded.tst",
+  "written_for": "REDUCE"
+ },
+ "converted": "by program"
+}

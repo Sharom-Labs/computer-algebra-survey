@@ -1,0 +1,120 @@
+{
+ "id": 10279,
+ "name": "mathematica-minimize-5ba307972dce",
+ "title": "Smallest value of x^2 + y^2",
+ "since": "2027.1",
+ "topic": "optimization",
+ "secondary_topics": [],
+ "subtopic": "minimize",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The smallest value, and where it is.",
+ "text": "minimize x^2 + y^2 over x, y with y = 1",
+ "problem": {
+  "constraints": [
+   "list",
+   [
+    "eq",
+    "y",
+    1
+   ]
+  ],
+  "of": [
+   "add",
+   [
+    "power",
+    "x",
+    2
+   ],
+   [
+    "power",
+    "y",
+    2
+   ]
+  ],
+  "operation": "minimize",
+  "variables": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "constraints": [
+      "list",
+      [
+       "eq",
+       "y",
+       1
+      ]
+     ],
+     "name": "s1",
+     "of": [
+      "add",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "power",
+       "y",
+       2
+      ]
+     ],
+     "operation": "minimize",
+     "variables": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: minimize x^2 + y^2 over x, y with y = 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "optimum",
+  "value": "1"
+ },
+ "reference": {
+  "how": "Quadratic optimality with linear constraints.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "cded69da5b424f7e31398bcc984292939214cc60ac6fd997b799f863b97ab750",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/6071874",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

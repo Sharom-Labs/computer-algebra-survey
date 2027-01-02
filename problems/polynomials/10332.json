@@ -1,0 +1,172 @@
+{
+ "id": 10332,
+ "name": "mathematica-expand-676fcb8479cb",
+ "title": "Expanded form of (1 + T)*(1 + 3*T + T^2)*(1 + 5*T + 10*T^2 + 5*T^3 + T^4)",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "expand",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The expanded form.",
+ "text": "expand (1 + T)*(1 + 3*T + T^2)*(1 + 5*T + 10*T^2 + 5*T^3 + T^4)",
+ "problem": {
+  "of": [
+   "multiply",
+   [
+    "add",
+    1,
+    "T"
+   ],
+   [
+    "add",
+    1,
+    [
+     "multiply",
+     3,
+     "T"
+    ],
+    [
+     "power",
+     "T",
+     2
+    ]
+   ],
+   [
+    "add",
+    1,
+    [
+     "multiply",
+     5,
+     "T"
+    ],
+    [
+     "multiply",
+     10,
+     [
+      "power",
+      "T",
+      2
+     ]
+    ],
+    [
+     "multiply",
+     5,
+     [
+      "power",
+      "T",
+      3
+     ]
+    ],
+    [
+     "power",
+     "T",
+     4
+    ]
+   ]
+  ],
+  "operation": "expand"
+ },
+ "symbols": {
+  "T": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "add",
+       1,
+       "T"
+      ],
+      [
+       "add",
+       1,
+       [
+        "multiply",
+        3,
+        "T"
+       ],
+       [
+        "power",
+        "T",
+        2
+       ]
+      ],
+      [
+       "add",
+       1,
+       [
+        "multiply",
+        5,
+        "T"
+       ],
+       [
+        "multiply",
+        10,
+        [
+         "power",
+         "T",
+         2
+        ]
+       ],
+       [
+        "multiply",
+        5,
+        [
+         "power",
+         "T",
+         3
+        ]
+       ],
+       [
+        "power",
+        "T",
+        4
+       ]
+      ]
+     ],
+     "operation": "expand"
+    }
+   ],
+   "text": [
+    "s1: expand (1 + T)*(1 + 3*T + T^2)*(1 + 5*T + 10*T^2 + 5*T^3 + T^4)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expanded"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "9d809f7fb1c0ac2abed9958de3ac71c72522b60dfd6517c0c61501ac96691322",
+  "site": "Published program or test",
+  "url": "https://github.com/TopologyApplied/ComputationalTopology/blob/1bf610aaad8dba24c39b0b5cefa91c3d3fcd35a1/Mathematica/dimredux11dH0.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,78 @@
+{
+ "id": 10444,
+ "name": "mathematica-calculate-units-c6feb094adc9",
+ "title": "Units: quantity(8.2, mile)",
+ "since": "2027.1",
+ "topic": "units",
+ "secondary_topics": [],
+ "subtopic": "calculate units",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The units.",
+ "text": "quantity(8.2, mile) in centimeter",
+ "problem": {
+  "in": "centimeter",
+  "of": [
+   "quantity",
+   [
+    "decimal",
+    "8.2"
+   ],
+   "mile"
+  ],
+  "operation": "calculate_units"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "in": "centimeter",
+     "name": "s1",
+     "of": [
+      "quantity",
+      [
+       "decimal",
+       "8.2"
+      ],
+      "mile"
+     ],
+     "operation": "calculate_units"
+    }
+   ],
+   "text": [
+    "s1: quantity(8.2, mile) in centimeter"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "quantity"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "30688370703ffae206d9c55acf8e68ce5b6540b780aba978d8545106c9ff4c79",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/a/15366",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

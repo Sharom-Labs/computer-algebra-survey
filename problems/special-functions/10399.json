@@ -1,0 +1,247 @@
+{
+ "id": 10399,
+ "name": "mathematica-differentiate-2ecf6f8505c7",
+ "title": "Derivative of an expression with bessel k and sqrt",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [
+  "derivatives-and-series"
+ ],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate 7*(4/(70.0*10^-3*(3*10^8)*pi)*((1.33 - 1)/(1.33 + 1)))*bessel_k(0, r/sqrt(70.0*10^-3/(1000*9.8))) by r",
+ "problem": {
+  "of": [
+   "multiply",
+   7,
+   [
+    "multiply",
+    [
+     "divide",
+     4,
+     [
+      "multiply",
+      [
+       "decimal",
+       "70.0"
+      ],
+      [
+       "power",
+       10,
+       -3
+      ],
+      [
+       "multiply",
+       3,
+       [
+        "power",
+        10,
+        8
+       ]
+      ],
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    ],
+    [
+     "divide",
+     [
+      "subtract",
+      [
+       "decimal",
+       "1.33"
+      ],
+      1
+     ],
+     [
+      "add",
+      [
+       "decimal",
+       "1.33"
+      ],
+      1
+     ]
+    ]
+   ],
+   [
+    "bessel_k",
+    0,
+    [
+     "divide",
+     "r",
+     [
+      "sqrt",
+      [
+       "divide",
+       [
+        "multiply",
+        [
+         "decimal",
+         "70.0"
+        ],
+        [
+         "power",
+         10,
+         -3
+        ]
+       ],
+       [
+        "multiply",
+        1000,
+        [
+         "decimal",
+         "9.8"
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "operation": "differentiate",
+  "variable": "r"
+ },
+ "symbols": {
+  "r": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "multiply",
+      7,
+      [
+       "multiply",
+       [
+        "divide",
+        4,
+        [
+         "multiply",
+         [
+          "decimal",
+          "70.0"
+         ],
+         [
+          "power",
+          10,
+          -3
+         ],
+         [
+          "multiply",
+          3,
+          [
+           "power",
+           10,
+           8
+          ]
+         ],
+         [
+          "const",
+          "pi"
+         ]
+        ]
+       ],
+       [
+        "divide",
+        [
+         "subtract",
+         [
+          "decimal",
+          "1.33"
+         ],
+         1
+        ],
+        [
+         "add",
+         [
+          "decimal",
+          "1.33"
+         ],
+         1
+        ]
+       ]
+      ],
+      [
+       "bessel_k",
+       0,
+       [
+        "divide",
+        "r",
+        [
+         "sqrt",
+         [
+          "divide",
+          [
+           "multiply",
+           [
+            "decimal",
+            "70.0"
+           ],
+           [
+            "power",
+            10,
+            -3
+           ]
+          ],
+          [
+           "multiply",
+           1000,
+           [
+            "decimal",
+            "9.8"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ],
+     "operation": "differentiate",
+     "variable": "r"
+    }
+   ],
+   "text": [
+    "s1: differentiate 7*(4/(70.0*10^-3*(3*10^8)*pi)*((1.33 - 1)/(1.33 + 1)))*bessel_k(0, r/sqrt(70.0*10^-3/(1000*9.8))) by r"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "ed4c0076277157d0bbf11a9b730fe7899f36dbe9a47fd4994e1b9729b3cddddf",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/266853",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,171 @@
+{
+ "id": 10314,
+ "name": "mathematica-solve-c811fdc1f125",
+ "title": "System x^2/4 + y^2/3 = 1, y = 2*x + 1",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve x^2/4 + y^2/3 = 1, y = 2*x + 1 for x, y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "divide",
+      [
+       "power",
+       "x",
+       2
+      ],
+      4
+     ],
+     [
+      "divide",
+      [
+       "power",
+       "y",
+       2
+      ],
+      3
+     ]
+    ],
+    1
+   ],
+   [
+    "eq",
+    "y",
+    [
+     "add",
+     [
+      "multiply",
+      2,
+      "x"
+     ],
+     1
+    ]
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "divide",
+         [
+          "power",
+          "x",
+          2
+         ],
+         4
+        ],
+        [
+         "divide",
+         [
+          "power",
+          "y",
+          2
+         ],
+         3
+        ]
+       ],
+       1
+      ],
+      [
+       "eq",
+       "y",
+       [
+        "add",
+        [
+         "multiply",
+         2,
+         "x"
+        ],
+        1
+       ]
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x^2/4 + y^2/3 = 1, y = 2*x + 1 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "0.352470445089424662589",
+    "y": "1.70494089017884932518"
+   },
+   {
+    "x": "-1.19457570824731939943",
+    "y": "-1.38915141649463879886"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "d2d5dbdb6e97ac08997bfa4926372e0125a05b009f84b1a7d6f9a555d917c673",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/280318",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

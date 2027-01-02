@@ -1,0 +1,153 @@
+{
+ "id": 10294,
+ "name": "fricas-solve-c909c6d6cd2d",
+ "title": "System 3*x^3 + y + 1 = 0, y - 1 = 0",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve 3*x^3 + y + 1 = 0, y - 1 = 0 for x, y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      3,
+      [
+       "power",
+       "x",
+       3
+      ]
+     ],
+     "y",
+     1
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     "y",
+     1
+    ],
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         3,
+         [
+          "power",
+          "x",
+          3
+         ]
+        ],
+        "y",
+        1
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        "y",
+        1
+       ],
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 3*x^3 + y + 1 = 0, y - 1 = 0 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "-0.873580464736298869047",
+    "y": "1"
+   },
+   {
+    "x": "0.436790232368149434524 + i*0.756542874711450794392",
+    "y": "1"
+   },
+   {
+    "x": "0.436790232368149434524 + i*-0.756542874711450794392",
+    "y": "1"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "BSD-2-Clause",
+  "sha256": "0966ddaa1942fe15003dbe4d3e0ebde479f8e3b97cd0b3b7a1c898a097fdd056",
+  "site": "Published program or test",
+  "url": "https://github.com/daly/axiom/blob/351e6e2beb142071a2b01738f09e0fea7586d5e5/src/input/equation2.input.pamphlet",
+  "written_for": "FriCAS"
+ },
+ "converted": "by program"
+}

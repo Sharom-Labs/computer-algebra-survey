@@ -190,7 +190,7 @@ def _expansion(system, step, results):
         for n in range(step["terms"], 4 * step["terms"] + 2):
             r = S.series(g("of"), g("variable"), g("at"), n)
             kept = r.xreplace({o: S.S.Zero for o in r.atoms(S.Order)})  # removeO leaves those inside a product
-            if kept == r or len(S.Add.make_args(S.expand(kept))) > step["terms"]:
+            if kept == r or len({t.as_independent(g("variable"))[1] for t in S.Add.make_args(S.expand(kept))}) > step["terms"]:
                 break
         return kept if kept != 0 else r
     r, answer = _asked(system, call)

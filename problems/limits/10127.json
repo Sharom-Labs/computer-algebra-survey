@@ -1,0 +1,127 @@
+{
+ "id": 10127,
+ "name": "mathematica-limit-2727e68a8921",
+ "title": "Limit of n^(log(n)/log(2))/1.001^n as n goes to oo",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limit",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of n^(log(n)/log(2))/1.001^n as n -> oo",
+ "problem": {
+  "of": [
+   "divide",
+   [
+    "power",
+    "n",
+    [
+     "divide",
+     [
+      "log",
+      "n"
+     ],
+     [
+      "log",
+      2
+     ]
+    ]
+   ],
+   [
+    "power",
+    [
+     "decimal",
+     "1.001"
+    ],
+    "n"
+   ]
+  ],
+  "operation": "limit",
+  "to": [
+   "const",
+   "oo"
+  ],
+  "variable": "n"
+ },
+ "symbols": {
+  "n": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "power",
+       "n",
+       [
+        "divide",
+        [
+         "log",
+         "n"
+        ],
+        [
+         "log",
+         2
+        ]
+       ]
+      ],
+      [
+       "power",
+       [
+        "decimal",
+        "1.001"
+       ],
+       "n"
+      ]
+     ],
+     "operation": "limit",
+     "to": [
+      "const",
+      "oo"
+     ],
+     "variable": "n"
+    }
+   ],
+   "text": [
+    "s1: limit of n^(log(n)/log(2))/1.001^n as n -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "7c8778fec813cf3f6df19d71e8d50f1923a0e03484571e19ffe907b81c063f13",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/q/7706085",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

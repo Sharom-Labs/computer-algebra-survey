@@ -1,0 +1,178 @@
+{
+ "id": 10269,
+ "name": "mathematica-solve-ode-f841a9511652",
+ "title": "A differential equation with many terms",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "solve ode",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "The solution.",
+ "text": "solve derivative(y(x), x, 2) + 4*derivative(y(x), x, 1) + 3*y(x) = 27*x^2 for y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "call",
+       "y",
+       "x"
+      ],
+      "x",
+      2
+     ],
+     [
+      "multiply",
+      4,
+      [
+       "derivative",
+       [
+        "call",
+        "y",
+        "x"
+       ],
+       "x",
+       1
+      ]
+     ],
+     [
+      "multiply",
+      3,
+      [
+       "call",
+       "y",
+       "x"
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     27,
+     [
+      "power",
+      "x",
+      2
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "y"
+  ],
+  "operation": "solve_ode",
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "y",
+          "x"
+         ],
+         "x",
+         2
+        ],
+        [
+         "multiply",
+         4,
+         [
+          "derivative",
+          [
+           "call",
+           "y",
+           "x"
+          ],
+          "x",
+          1
+         ]
+        ],
+        [
+         "multiply",
+         3,
+         [
+          "call",
+          "y",
+          "x"
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        27,
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "y"
+     ],
+     "name": "s1",
+     "operation": "solve_ode",
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(x), x, 2) + 4*derivative(y(x), x, 1) + 3*y(x) = 27*x^2 for y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "constants": 2,
+  "linear": true,
+  "method": "ode"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT-0",
+  "sha256": "27ff8ed8df9f9bc296ed9e310b9c2020b84cca78872cd8c7f0eb3c3246d57bbe",
+  "site": "Published program or test",
+  "url": "https://github.com/uwa-math3022/mathematica-intro/blob/977023a296b2a336de3849080c984b6ded6f5892/intro.wl",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

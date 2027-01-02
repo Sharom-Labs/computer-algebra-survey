@@ -1,0 +1,118 @@
+{
+ "id": 10086,
+ "name": "mathematica-solve-37053f80a526",
+ "title": "4 equations and inequalities",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve -2 < x, x < 10, -3 <= x, x <= 4 for x",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "lt",
+    -2,
+    "x"
+   ],
+   [
+    "lt",
+    "x",
+    10
+   ],
+   [
+    "le",
+    -3,
+    "x"
+   ],
+   [
+    "le",
+    "x",
+    4
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "lt",
+       -2,
+       "x"
+      ],
+      [
+       "lt",
+       "x",
+       10
+      ],
+      [
+       "le",
+       -3,
+       "x"
+      ],
+      [
+       "le",
+       "x",
+       4
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve -2 < x, x < 10, -3 <= x, x <= 4 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "region"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "a230b0dc71eef0cd16e6fadb939bff6e927c690c614146d45d1e9d1034351899",
+  "site": "Published program or test",
+  "url": "https://github.com/arjundavis/Mathematica-MS-Gate/blob/31b1099a504e011004ac9f4b08bdf7d2e3035165/Tutorials/Trial%20workbook.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

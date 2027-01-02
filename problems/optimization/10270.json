@@ -1,0 +1,118 @@
+{
+ "id": 10270,
+ "name": "mathematica-maximize-47d1215dcca1",
+ "title": "Largest value of 8 - x^2 - y^2",
+ "since": "2027.1",
+ "topic": "optimization",
+ "secondary_topics": [],
+ "subtopic": "maximize",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The largest value, and where it is.",
+ "text": "maximize 8 - x^2 - y^2 over x, y",
+ "problem": {
+  "of": [
+   "subtract",
+   [
+    "subtract",
+    8,
+    [
+     "power",
+     "x",
+     2
+    ]
+   ],
+   [
+    "power",
+    "y",
+    2
+   ]
+  ],
+  "operation": "maximize",
+  "variables": [
+   "list",
+   "x",
+   "y"
+  ],
+  "constraints": [
+   "list"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "subtract",
+      [
+       "subtract",
+       8,
+       [
+        "power",
+        "x",
+        2
+       ]
+      ],
+      [
+       "power",
+       "y",
+       2
+      ]
+     ],
+     "operation": "maximize",
+     "variables": [
+      "list",
+      "x",
+      "y"
+     ],
+     "constraints": [
+      "list"
+     ]
+    }
+   ],
+   "text": [
+    "s1: maximize 8 - x^2 - y^2 over x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "optimum",
+  "value": "8"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "5baeaca4f570c9c60c8dd46d6a97bbabde65ade46730b3786d275f634f81c2e2",
+  "site": "Published program or test",
+  "url": "https://github.com/ZhihaoAi/MATH-380-Assignments/blob/17595db9759115281e95c51d4e40c7b71e337de2/HW8/m380hw8.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

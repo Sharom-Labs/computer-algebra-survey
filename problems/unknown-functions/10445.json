@@ -1,0 +1,96 @@
+{
+ "id": 10445,
+ "name": "mathematica-differentiate-0ed890a93be5",
+ "title": "Derivative of u(tau) - v(tau)",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate u(tau) - v(tau) by tau",
+ "problem": {
+  "of": [
+   "subtract",
+   [
+    "call",
+    "u",
+    "tau"
+   ],
+   [
+    "call",
+    "v",
+    "tau"
+   ]
+  ],
+  "operation": "differentiate",
+  "variable": "tau"
+ },
+ "symbols": {
+  "tau": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "u",
+  "v"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "subtract",
+      [
+       "call",
+       "u",
+       "tau"
+      ],
+      [
+       "call",
+       "v",
+       "tau"
+      ]
+     ],
+     "operation": "differentiate",
+     "variable": "tau"
+    }
+   ],
+   "text": [
+    "s1: differentiate u(tau) - v(tau) by tau"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals_functions",
+  "value": "partial(u, [1], tau) - partial(v, [1], tau)"
+ },
+ "reference": {
+  "how": "Product and chain rules with unknown functions.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "11b8ca176f39bd5e51d47b0ed1fb1490e5aed30deaa206f9bc9807afd528898f",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/297724",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

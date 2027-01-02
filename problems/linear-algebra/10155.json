@@ -1,0 +1,204 @@
+{
+ "id": 10155,
+ "name": "maple-solve-d33bcf59d87c",
+ "title": "System of 4 equations for Ax, Ay, Bx, By",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "solve",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve Ax + Ay + 8.001598428 = 0, Bx + 20.08373119 = 0, By + Ay + 8.085329620 = 0, By + 0.315 = 0 for Ax, Ay, Bx, By",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     "Ax",
+     "Ay",
+     [
+      "decimal",
+      "8.001598428"
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "add",
+     "Bx",
+     [
+      "decimal",
+      "20.08373119"
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "add",
+     "By",
+     "Ay",
+     [
+      "decimal",
+      "8.085329620"
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "add",
+     "By",
+     [
+      "decimal",
+      "0.315"
+     ]
+    ],
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "Ax",
+   "Ay",
+   "Bx",
+   "By"
+  ]
+ },
+ "symbols": {
+  "Ax": {
+   "domain": "complex"
+  },
+  "Ay": {
+   "domain": "complex"
+  },
+  "Bx": {
+   "domain": "complex"
+  },
+  "By": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        "Ax",
+        "Ay",
+        [
+         "decimal",
+         "8.001598428"
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "add",
+        "Bx",
+        [
+         "decimal",
+         "20.08373119"
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "add",
+        "By",
+        "Ay",
+        [
+         "decimal",
+         "8.085329620"
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "add",
+        "By",
+        [
+         "decimal",
+         "0.315"
+        ]
+       ],
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "Ax",
+      "Ay",
+      "Bx",
+      "By"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve Ax + Ay + 8.001598428 = 0, Bx + 20.08373119 = 0, By + Ay + 8.085329620 = 0, By + 0.315 = 0 for Ax, Ay, Bx, By"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "Ax": "-1*(0 + 0 + 8.001598428 - 0) + 1*(0 + 0 + 8.085329620 - 0) + -1*(0 + 0.315 - 0)",
+    "Ay": "-1*(0 + 0 + 8.085329620 - 0) + 1*(0 + 0.315 - 0)",
+    "Bx": "-1*(0 + 20.08373119 - 0)",
+    "By": "-1*(0 + 0.315 - 0)"
+   }
+  ],
+  "method": "solutions",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "485aadc14d10431202b579f58c5439d56b98951320680fc573bb28f8c59705e3",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/11279347",
+  "written_for": "Maple"
+ },
+ "converted": "by program"
+}

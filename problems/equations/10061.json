@@ -1,0 +1,227 @@
+{
+ "id": 10061,
+ "name": "mathematica-solve-31312ad56991",
+ "title": "An equation with many terms",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "conditions",
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve h*1000*n*10^20/(8*pi^2)/((11.09 + del)*2.998*10^10) = 0.97959253*R^2 for R",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "divide",
+     [
+      "divide",
+      [
+       "multiply",
+       "h",
+       1000,
+       "n",
+       [
+        "power",
+        10,
+        20
+       ]
+      ],
+      [
+       "multiply",
+       8,
+       [
+        "power",
+        [
+         "const",
+         "pi"
+        ],
+        2
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "add",
+       [
+        "decimal",
+        "11.09"
+       ],
+       "del"
+      ],
+      [
+       "decimal",
+       "2.998"
+      ],
+      [
+       "power",
+       10,
+       10
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     [
+      "decimal",
+      "0.97959253"
+     ],
+     [
+      "power",
+      "R",
+      2
+     ]
+    ]
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "R"
+  ]
+ },
+ "symbols": {
+  "R": {
+   "domain": "complex"
+  },
+  "del": {
+   "domain": "complex"
+  },
+  "h": {
+   "domain": "complex"
+  },
+  "n": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "divide",
+        [
+         "divide",
+         [
+          "multiply",
+          "h",
+          1000,
+          "n",
+          [
+           "power",
+           10,
+           20
+          ]
+         ],
+         [
+          "multiply",
+          8,
+          [
+           "power",
+           [
+            "const",
+            "pi"
+           ],
+           2
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "add",
+          [
+           "decimal",
+           "11.09"
+          ],
+          "del"
+         ],
+         [
+          "decimal",
+          "2.998"
+         ],
+         [
+          "power",
+          10,
+          10
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "decimal",
+         "0.97959253"
+        ],
+        [
+         "power",
+         "R",
+         2
+        ]
+       ]
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "R"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve h*1000*n*10^20/(8*pi^2)/((11.09 + del)*2.998*10^10) = 0.97959253*R^2 for R"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "R": "(-(0) + sqrt(0^2 - 4*(-1*0.97959253)*(h*1000*n*10^20/(8*pi^2)/((11.09 + del)*2.998*10^10))))/(2*(-1*0.97959253))"
+   },
+   {
+    "R": "(-(0) - sqrt(0^2 - 4*(-1*0.97959253)*(h*1000*n*10^20/(8*pi^2)/((11.09 + del)*2.998*10^10))))/(2*(-1*0.97959253))"
+   }
+  ],
+  "method": "solutions",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "f9d85be85c820b8da0118944e30174f6664a9338bba0b24c6c27fc7eeaf3d461",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/q/5955275",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

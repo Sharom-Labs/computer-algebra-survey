@@ -1,0 +1,186 @@
+{
+ "id": 10453,
+ "name": "mathematica-differentiate-f56b51b70764",
+ "title": "Derivative of an expression with integral",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate (t - a)*integral(f(x)*g(x), x, a, t) - integral(f(x), x, a, t)*integral(g(x), x, a, t) by x",
+ "problem": {
+  "of": [
+   "subtract",
+   [
+    "multiply",
+    [
+     "subtract",
+     "t",
+     "a"
+    ],
+    [
+     "integral",
+     [
+      "multiply",
+      [
+       "call",
+       "f",
+       "x"
+      ],
+      [
+       "call",
+       "g",
+       "x"
+      ]
+     ],
+     "x",
+     "a",
+     "t"
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "integral",
+     [
+      "call",
+      "f",
+      "x"
+     ],
+     "x",
+     "a",
+     "t"
+    ],
+    [
+     "integral",
+     [
+      "call",
+      "g",
+      "x"
+     ],
+     "x",
+     "a",
+     "t"
+    ]
+   ]
+  ],
+  "operation": "differentiate",
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "a": {
+   "domain": "real"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "f",
+  "g"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "subtract",
+      [
+       "multiply",
+       [
+        "subtract",
+        "t",
+        "a"
+       ],
+       [
+        "integral",
+        [
+         "multiply",
+         [
+          "call",
+          "f",
+          "x"
+         ],
+         [
+          "call",
+          "g",
+          "x"
+         ]
+        ],
+        "x",
+        "a",
+        "t"
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "integral",
+        [
+         "call",
+         "f",
+         "x"
+        ],
+        "x",
+        "a",
+        "t"
+       ],
+       [
+        "integral",
+        [
+         "call",
+         "g",
+         "x"
+        ],
+        "x",
+        "a",
+        "t"
+       ]
+      ]
+     ],
+     "operation": "differentiate",
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: differentiate (t - a)*integral(f(x)*g(x), x, a, t) - integral(f(x), x, a, t)*integral(g(x), x, a, t) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals_functions",
+  "value": "0"
+ },
+ "reference": {
+  "how": "Product and chain rules with unknown functions.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "f3fdf1dc6fc9fc5d944e3360b3946fb5b6c015d94f514eed063b41772b3788b8",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4323786",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

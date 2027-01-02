@@ -1,0 +1,122 @@
+{
+ "id": 10058,
+ "name": "mathematica-solve-286690d52a14",
+ "title": "Equation -1 - x + x^2 = 0",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve -1 - x + x^2 = 0 for x",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "subtract",
+      -1,
+      "x"
+     ],
+     [
+      "power",
+      "x",
+      2
+     ]
+    ],
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "subtract",
+         -1,
+         "x"
+        ],
+        [
+         "power",
+         "x",
+         2
+        ]
+       ],
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve -1 - x + x^2 = 0 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "(--1 + sqrt((-1)^2 - 4*1*-1))/(2*1)"
+   },
+   {
+    "x": "(--1 - sqrt((-1)^2 - 4*1*-1))/(2*1)"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "930b39f4089278d84e07c3e66785e7d1dd38598983a912d364e10fe430135aa0",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/a/2075996",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

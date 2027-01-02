@@ -1,0 +1,134 @@
+{
+ "id": 10323,
+ "name": "giac-factor-42467bcd87f0",
+ "title": "Factors of x^4 + 12*x^3 + 54*x^2 + 108*x + 81",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "factor",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The factors.",
+ "text": "factor x^4 + 12*x^3 + 54*x^2 + 108*x + 81",
+ "problem": {
+  "of": [
+   "add",
+   [
+    "power",
+    "x",
+    4
+   ],
+   [
+    "multiply",
+    12,
+    [
+     "power",
+     "x",
+     3
+    ]
+   ],
+   [
+    "multiply",
+    54,
+    [
+     "power",
+     "x",
+     2
+    ]
+   ],
+   [
+    "multiply",
+    108,
+    "x"
+   ],
+   81
+  ],
+  "operation": "factor"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "add",
+      [
+       "power",
+       "x",
+       4
+      ],
+      [
+       "multiply",
+       12,
+       [
+        "power",
+        "x",
+        3
+       ]
+      ],
+      [
+       "multiply",
+       54,
+       [
+        "power",
+        "x",
+        2
+       ]
+      ],
+      [
+       "multiply",
+       108,
+       "x"
+      ],
+      81
+     ],
+     "operation": "factor"
+    }
+   ],
+   "text": [
+    "s1: factor x^4 + 12*x^3 + 54*x^2 + 108*x + 81"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "factored",
+  "factors": [
+   [
+    "x + 3",
+    4
+   ]
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "GPL-3.0",
+  "sha256": "7f3ba9b6d9f7377b1d64a03bf7f6ef52c8df871617cccca2d26e3270609630c7",
+  "site": "Published program or test",
+  "url": "https://github.com/sagemath/giac/blob/17111557c06948edf2599934d02ba393a54ae8db/check/testcas",
+  "written_for": "Giac"
+ },
+ "converted": "by program"
+}

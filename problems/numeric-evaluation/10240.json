@@ -1,0 +1,192 @@
+{
+ "id": 10240,
+ "name": "mathematica-evaluate-d3ab1ca9c32d",
+ "title": "Decimal digits of -100/3*(6*sqrt(21) - 25*pi + 75*arcsin(2/5))",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "evaluate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The digits.",
+ "text": "-100/3*(6*sqrt(21) - 25*pi + 75*arcsin(2/5)) to 15 digits",
+ "problem": {
+  "digits": [
+   15
+  ],
+  "of": [
+   "multiply",
+   [
+    "divide",
+    -100,
+    3
+   ],
+   [
+    "add",
+    [
+     "subtract",
+     [
+      "multiply",
+      6,
+      [
+       "sqrt",
+       21
+      ]
+     ],
+     [
+      "multiply",
+      25,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     75,
+     [
+      "arcsin",
+      [
+       "divide",
+       2,
+       5
+      ]
+     ]
+    ]
+   ]
+  ],
+  "operation": "evaluate"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "digits": [
+      15
+     ],
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "divide",
+       -100,
+       3
+      ],
+      [
+       "add",
+       [
+        "subtract",
+        [
+         "multiply",
+         6,
+         [
+          "sqrt",
+          21
+         ]
+        ],
+        [
+         "multiply",
+         25,
+         [
+          "const",
+          "pi"
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        75,
+        [
+         "arcsin",
+         [
+          "divide",
+          2,
+          5
+         ]
+        ]
+       ]
+      ]
+     ],
+     "operation": "evaluate"
+    }
+   ],
+   "text": [
+    "s1: -100/3*(6*sqrt(21) - 25*pi + 75*arcsin(2/5)) to 15 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": [
+   "multiply",
+   [
+    "divide",
+    -100,
+    3
+   ],
+   [
+    "add",
+    [
+     "subtract",
+     [
+      "multiply",
+      6,
+      [
+       "sqrt",
+       21
+      ]
+     ],
+     [
+      "multiply",
+      25,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     75,
+     [
+      "arcsin",
+      [
+       "divide",
+       2,
+       5
+      ]
+     ]
+    ]
+   ]
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "65ea4d5a1d9726762ddc0c34f58952c126e8aaec19787df6401067dd11a504c1",
+  "site": "Published program or test",
+  "url": "https://github.com/mikoim/funstuff/blob/3c391c76784a4bb37983c1a251773bfa61182ce1/system%20simulation/2017/week7/week7.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

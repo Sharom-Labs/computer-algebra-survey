@@ -1,0 +1,78 @@
+{
+ "id": 10442,
+ "name": "mathematica-calculate-units-500b06ca947f",
+ "title": "Units: quantity(8.0, meter)",
+ "since": "2027.1",
+ "topic": "units",
+ "secondary_topics": [],
+ "subtopic": "calculate units",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The units.",
+ "text": "quantity(8.0, meter) in kilometer",
+ "problem": {
+  "in": "kilometer",
+  "of": [
+   "quantity",
+   [
+    "decimal",
+    "8.0"
+   ],
+   "meter"
+  ],
+  "operation": "calculate_units"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "in": "kilometer",
+     "name": "s1",
+     "of": [
+      "quantity",
+      [
+       "decimal",
+       "8.0"
+      ],
+      "meter"
+     ],
+     "operation": "calculate_units"
+    }
+   ],
+   "text": [
+    "s1: quantity(8.0, meter) in kilometer"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "quantity"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "2e8fc6d4ae4464cf13f94aa0ae62b52e151e3ef9b7b9c48206f8672ee68abc81",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/a/155856",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

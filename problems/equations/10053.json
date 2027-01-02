@@ -1,0 +1,166 @@
+{
+ "id": 10053,
+ "name": "maple-solve-df76c8edc5ed",
+ "title": "Equation (x - 1/2)^2 + (y - 1/2)^2 = 1/4",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "conditions",
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve (x - 1/2)^2 + (y - 1/2)^2 = 1/4 for x",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      [
+       "subtract",
+       "x",
+       [
+        "divide",
+        1,
+        2
+       ]
+      ],
+      2
+     ],
+     [
+      "power",
+      [
+       "subtract",
+       "y",
+       [
+        "divide",
+        1,
+        2
+       ]
+      ],
+      2
+     ]
+    ],
+    [
+     "divide",
+     1,
+     4
+    ]
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         [
+          "subtract",
+          "x",
+          [
+           "divide",
+           1,
+           2
+          ]
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          "y",
+          [
+           "divide",
+           1,
+           2
+          ]
+         ],
+         2
+        ]
+       ],
+       [
+        "divide",
+        1,
+        4
+       ]
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve (x - 1/2)^2 + (y - 1/2)^2 = 1/4 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "(--1 + sqrt((-1)^2 - 4*1*(((-1*(1/2))*(-1*(1/2)) + (y - 1/2)^2) + -1*(1/4))))/(2*1)"
+   },
+   {
+    "x": "(--1 - sqrt((-1)^2 - 4*1*(((-1*(1/2))*(-1*(1/2)) + (y - 1/2)^2) + -1*(1/4))))/(2*1)"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "0d2dacbb93d40d607cc2cd9234fdebe8e663239f461f29e44278ac5146d79eb7",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/a/2406115",
+  "written_for": "Maple"
+ },
+ "converted": "by program"
+}

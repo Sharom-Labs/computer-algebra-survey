@@ -1,0 +1,144 @@
+{
+ "id": 10156,
+ "name": "mathematica-characteristic-polynomial-cfea64cbc167",
+ "title": "Characteristic polynomial of a 4 by 4 matrix",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "characteristic polynomial",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The characteristic polynomial.",
+ "text": "characteristic polynomial matrix([0, n, 0, c1], [R, 0, 4, c2], [0, R, 0, 0], [0, 0, R, c4]), variable x",
+ "problem": {
+  "of": [
+   "matrix",
+   [
+    "list",
+    0,
+    "n",
+    0,
+    "c1"
+   ],
+   [
+    "list",
+    "R",
+    0,
+    4,
+    "c2"
+   ],
+   [
+    "list",
+    0,
+    "R",
+    0,
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    "R",
+    "c4"
+   ]
+  ],
+  "operation": "characteristic_polynomial",
+  "variable": "x"
+ },
+ "symbols": {
+  "R": {
+   "domain": "complex"
+  },
+  "c1": {
+   "domain": "complex"
+  },
+  "c2": {
+   "domain": "complex"
+  },
+  "c4": {
+   "domain": "complex"
+  },
+  "n": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "matrix",
+      [
+       "list",
+       0,
+       "n",
+       0,
+       "c1"
+      ],
+      [
+       "list",
+       "R",
+       0,
+       4,
+       "c2"
+      ],
+      [
+       "list",
+       0,
+       "R",
+       0,
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       "R",
+       "c4"
+      ]
+     ],
+     "operation": "characteristic_polynomial",
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: characteristic polynomial matrix([0, n, 0, c1], [R, 0, 4, c2], [0, R, 0, 0], [0, 0, R, c4]), variable x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "(x - 0)*(x - 0)*(x - 0)*(x - c4) + -((x - 0)*(x - 0)*(0 - 0)*(0 - R)) + -((x - 0)*(0 - 4)*(0 - R)*(x - c4)) + (x - 0)*(0 - 4)*(0 - 0)*(0 - 0) + (x - 0)*(0 - c2)*(0 - R)*(0 - R) + -((x - 0)*(0 - c2)*(x - 0)*(0 - 0)) + -((0 - n)*(0 - R)*(x - 0)*(x - c4)) + (0 - n)*(0 - R)*(0 - 0)*(0 - R) + (0 - n)*(0 - 4)*(0 - 0)*(x - c4) + -((0 - n)*(0 - 4)*(0 - 0)*(0 - 0)) + -((0 - n)*(0 - c2)*(0 - 0)*(0 - R)) + (0 - n)*(0 - c2)*(x - 0)*(0 - 0) + (0 - 0)*(0 - R)*(0 - R)*(x - c4) + -((0 - 0)*(0 - R)*(0 - 0)*(0 - 0)) + -((0 - 0)*(x - 0)*(0 - 0)*(x - c4)) + (0 - 0)*(x - 0)*(0 - 0)*(0 - 0) + (0 - 0)*(0 - c2)*(0 - 0)*(0 - 0) + -((0 - 0)*(0 - c2)*(0 - R)*(0 - 0)) + -((0 - c1)*(0 - R)*(0 - R)*(0 - R)) + (0 - c1)*(0 - R)*(x - 0)*(0 - 0) + (0 - c1)*(x - 0)*(0 - 0)*(0 - R) + -((0 - c1)*(x - 0)*(x - 0)*(0 - 0)) + -((0 - c1)*(0 - 4)*(0 - 0)*(0 - 0)) + (0 - c1)*(0 - 4)*(0 - R)*(0 - 0)"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "1a0610371291e28c797c72028954790bd90d0bf4018f3f3a242d8d039e6e9277",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/q/7218331",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

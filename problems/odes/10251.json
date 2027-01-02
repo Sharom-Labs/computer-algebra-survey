@@ -1,0 +1,212 @@
+{
+ "id": 10251,
+ "name": "mathematica-solve-ode-646c4c84e842",
+ "title": "A differential equation with many terms",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "solve ode",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The solution.",
+ "text": "solve derivative(y(x), x, 2) - 2*derivative(y(x), x, 1) - 3*y(x) = 6*x + 4 for y, y(1) = 4, y'(1) = 2",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "subtract",
+      [
+       "derivative",
+       [
+        "call",
+        "y",
+        "x"
+       ],
+       "x",
+       2
+      ],
+      [
+       "multiply",
+       2,
+       [
+        "derivative",
+        [
+         "call",
+         "y",
+         "x"
+        ],
+        "x",
+        1
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      3,
+      [
+       "call",
+       "y",
+       "x"
+      ]
+     ]
+    ],
+    [
+     "add",
+     [
+      "multiply",
+      6,
+      "x"
+     ],
+     4
+    ]
+   ]
+  ],
+  "functions": [
+   "y"
+  ],
+  "initial": [
+   [
+    "y",
+    0,
+    1,
+    4
+   ],
+   [
+    "y",
+    1,
+    1,
+    2
+   ]
+  ],
+  "operation": "solve_ode",
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "derivative",
+          [
+           "call",
+           "y",
+           "x"
+          ],
+          "x",
+          2
+         ],
+         [
+          "multiply",
+          2,
+          [
+           "derivative",
+           [
+            "call",
+            "y",
+            "x"
+           ],
+           "x",
+           1
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         3,
+         [
+          "call",
+          "y",
+          "x"
+         ]
+        ]
+       ],
+       [
+        "add",
+        [
+         "multiply",
+         6,
+         "x"
+        ],
+        4
+       ]
+      ]
+     ],
+     "functions": [
+      "y"
+     ],
+     "initial": [
+      [
+       "y",
+       0,
+       1,
+       4
+      ],
+      [
+       "y",
+       1,
+       1,
+       2
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve_ode",
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(x), x, 2) - 2*derivative(y(x), x, 1) - 3*y(x) = 6*x + 4 for y, y(1) = 4, y'(1) = 2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "constants": 0,
+  "linear": true,
+  "method": "ode"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "5f3a6222de825c15ed06b0485c747950a4561aff609392e7acb210bd996579c2",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/236654",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

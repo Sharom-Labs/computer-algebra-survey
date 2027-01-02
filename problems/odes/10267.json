@@ -1,0 +1,134 @@
+{
+ "id": 10267,
+ "name": "mathematica-solve-ode-d3ca8774ebda",
+ "title": "Differential equation derivative(y(x), x, 1) + 2*y(x) = 0",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "solve ode",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The solution.",
+ "text": "solve derivative(y(x), x, 1) + 2*y(x) = 0 for y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "call",
+       "y",
+       "x"
+      ],
+      "x",
+      1
+     ],
+     [
+      "multiply",
+      2,
+      [
+       "call",
+       "y",
+       "x"
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "functions": [
+   "y"
+  ],
+  "operation": "solve_ode",
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "y",
+          "x"
+         ],
+         "x",
+         1
+        ],
+        [
+         "multiply",
+         2,
+         [
+          "call",
+          "y",
+          "x"
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "functions": [
+      "y"
+     ],
+     "name": "s1",
+     "operation": "solve_ode",
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(x), x, 1) + 2*y(x) = 0 for y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "constants": 1,
+  "linear": true,
+  "method": "ode"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "a79b88022e5e7cd4f34669d44257b2a48213008a8661226b741c46f3ae6541d6",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/q/47475617",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

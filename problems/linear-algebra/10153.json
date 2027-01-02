@@ -1,0 +1,135 @@
+{
+ "id": 10153,
+ "name": "fricas-solve-79081c664c64",
+ "title": "System x + y = 3, 2*x - y = 0",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "solve",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve x + y = 3, 2*x - y = 0 for x, y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     "x",
+     "y"
+    ],
+    3
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      2,
+      "x"
+     ],
+     "y"
+    ],
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        "x",
+        "y"
+       ],
+       3
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         2,
+         "x"
+        ],
+        "y"
+       ],
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x + y = 3, 2*x - y = 0 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "-1/3*(0 + 0 - 3) + -1/3*(2*0 - 0 - 0)",
+    "y": "-2/3*(0 + 0 - 3) + 1/3*(2*0 - 0 - 0)"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": null,
+  "sha256": "c148014e250604adb6fc623b6d5bfbdd91d40e898d27bcd15a5bc69e59bdb0d9",
+  "site": "Published program or test",
+  "url": "https://github.com/Foadsf/fricas-pro-cli/blob/c596208bdeeffe4c95f7c310c78b332f7d5e2698/examples/004_symbolic_solve.input",
+  "written_for": "FriCAS"
+ },
+ "converted": "by program"
+}

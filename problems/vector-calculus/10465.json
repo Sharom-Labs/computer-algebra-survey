@@ -1,0 +1,126 @@
+{
+ "id": 10465,
+ "name": "mathematica-gradient-7b0039207454",
+ "title": "Gradient of x^2 + y^2 + z^2 - 9",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "gradient",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The gradient.",
+ "text": "gradient of x^2 + y^2 + z^2 - 9",
+ "problem": {
+  "coordinates": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ],
+  "of": [
+   "subtract",
+   [
+    "add",
+    [
+     "power",
+     "x",
+     2
+    ],
+    [
+     "power",
+     "y",
+     2
+    ],
+    [
+     "power",
+     "z",
+     2
+    ]
+   ],
+   9
+  ],
+  "operation": "gradient"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "coordinates": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ],
+     "name": "s1",
+     "of": [
+      "subtract",
+      [
+       "add",
+       [
+        "power",
+        "x",
+        2
+       ],
+       [
+        "power",
+        "y",
+        2
+       ],
+       [
+        "power",
+        "z",
+        2
+       ]
+      ],
+      9
+     ],
+     "operation": "gradient"
+    }
+   ],
+   "text": [
+    "s1: gradient of x^2 + y^2 + z^2 - 9"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "vector_operation"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "d837d04dace2d425c5cf4ab4b03b6cfa69573e914032871b50e5bf3d4b423183",
+  "site": "Published program or test",
+  "url": "https://github.com/josedarioxyz/Mathematica/blob/f237479cb9ecde62496041d0d1d9a00a0e7ba9d5/Physics%20105A/1%20%5B105A%5D.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

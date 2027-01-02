@@ -1,0 +1,234 @@
+{
+ "id": 10200,
+ "name": "mathematica-inverse-5436de8765be",
+ "title": "Inverse of a 4 by 4 matrix",
+ "since": "2027.1",
+ "topic": "matrices",
+ "secondary_topics": [],
+ "subtopic": "inverse",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The inverse.",
+ "text": "inverse matrix([-exp(2*0), 0, 0, 0], [0, 1/(1 - sqrt(r*r0)/r), 0, 0], [0, 0, r^2, 0], [0, 0, 0, r^2*(sin(theta)*sin(theta))])",
+ "problem": {
+  "of": [
+   "matrix",
+   [
+    "list",
+    [
+     "negate",
+     [
+      "exp",
+      [
+       "multiply",
+       2,
+       0
+      ]
+     ]
+    ],
+    0,
+    0,
+    0
+   ],
+   [
+    "list",
+    0,
+    [
+     "divide",
+     1,
+     [
+      "subtract",
+      1,
+      [
+       "divide",
+       [
+        "sqrt",
+        [
+         "multiply",
+         "r",
+         "r0"
+        ]
+       ],
+       "r"
+      ]
+     ]
+    ],
+    0,
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    [
+     "power",
+     "r",
+     2
+    ],
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    0,
+    [
+     "multiply",
+     [
+      "power",
+      "r",
+      2
+     ],
+     [
+      "multiply",
+      [
+       "sin",
+       "theta"
+      ],
+      [
+       "sin",
+       "theta"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "operation": "inverse"
+ },
+ "symbols": {
+  "r": {
+   "domain": "complex"
+  },
+  "r0": {
+   "domain": "complex"
+  },
+  "theta": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "matrix",
+      [
+       "list",
+       [
+        "negate",
+        [
+         "exp",
+         [
+          "multiply",
+          2,
+          0
+         ]
+        ]
+       ],
+       0,
+       0,
+       0
+      ],
+      [
+       "list",
+       0,
+       [
+        "divide",
+        1,
+        [
+         "subtract",
+         1,
+         [
+          "divide",
+          [
+           "sqrt",
+           [
+            "multiply",
+            "r",
+            "r0"
+           ]
+          ],
+          "r"
+         ]
+        ]
+       ],
+       0,
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       [
+        "power",
+        "r",
+        2
+       ],
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       0,
+       [
+        "multiply",
+        [
+         "power",
+         "r",
+         2
+        ],
+        [
+         "multiply",
+         [
+          "sin",
+          "theta"
+         ],
+         [
+          "sin",
+          "theta"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "operation": "inverse"
+    }
+   ],
+   "text": [
+    "s1: inverse matrix([-exp(2*0), 0, 0, 0], [0, 1/(1 - sqrt(r*r0)/r), 0, 0], [0, 0, r^2, 0], [0, 0, 0, r^2*(sin(theta)*sin(theta))])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "inverse"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "c20ce7304e78722c0ab05cdd4b17a82c89c0af32e1db296d879820dcbd0fc2bb",
+  "site": "Stack Exchange",
+  "url": "https://physics.stackexchange.com/q/591165",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

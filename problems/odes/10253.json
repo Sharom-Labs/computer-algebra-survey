@@ -1,0 +1,110 @@
+{
+ "id": 10253,
+ "name": "mathematica-solve-ode-6fb2686f4e26",
+ "title": "Differential equation derivative(y(t), t, 1) = 2",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "solve ode",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The solution.",
+ "text": "solve derivative(y(t), t, 1) = 2 for y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "y",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    2
+   ]
+  ],
+  "functions": [
+   "y"
+  ],
+  "operation": "solve_ode",
+  "variable": "t"
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "y",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       2
+      ]
+     ],
+     "functions": [
+      "y"
+     ],
+     "name": "s1",
+     "operation": "solve_ode",
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(t), t, 1) = 2 for y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "constants": 1,
+  "linear": true,
+  "method": "ode"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "db39971b46d5ca100e02230bb5682f718c5d549442ef42edc3eadbd207b8b1d2",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/108750",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

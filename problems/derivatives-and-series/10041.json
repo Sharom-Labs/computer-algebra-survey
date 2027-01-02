@@ -1,0 +1,102 @@
+{
+ "id": 10041,
+ "name": "mathematica-series-65d45f4e245b",
+ "title": "Series of exp(x + x^2/2) at 0",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "series",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The series.",
+ "text": "series of exp(x + x^2/2) in x at 0, terms below order 7",
+ "problem": {
+  "at": 0,
+  "of": [
+   "exp",
+   [
+    "add",
+    "x",
+    [
+     "divide",
+     [
+      "power",
+      "x",
+      2
+     ],
+     2
+    ]
+   ]
+  ],
+  "operation": "series",
+  "order": 7,
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "at": 0,
+     "name": "s1",
+     "of": [
+      "exp",
+      [
+       "add",
+       "x",
+       [
+        "divide",
+        [
+         "power",
+         "x",
+         2
+        ],
+        2
+       ]
+      ]
+     ],
+     "operation": "series",
+     "order": 7,
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: series of exp(x + x^2/2) in x at 0, terms below order 7"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "68b0042cda7e2d851324c9237e532f4f22664ef3ab325c2c448e8684c9a7c948",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1562080",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

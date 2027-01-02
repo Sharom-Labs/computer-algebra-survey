@@ -1,0 +1,105 @@
+{
+ "id": 10001,
+ "name": "mathematica-asymptotic-expansion-5bb993f6fcbd",
+ "title": "Asymptotic expansion of e^(x/v)",
+ "since": "2027.1",
+ "topic": "asymptotics",
+ "secondary_topics": [],
+ "subtopic": "asymptotic expansion",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The asymptotic expansion.",
+ "text": "asymptotic expansion of e^(x/v) as v -> oo, first 4 terms",
+ "problem": {
+  "at": [
+   "const",
+   "oo"
+  ],
+  "of": [
+   "power",
+   [
+    "const",
+    "e"
+   ],
+   [
+    "divide",
+    "x",
+    "v"
+   ]
+  ],
+  "operation": "asymptotic_expansion",
+  "terms": 4,
+  "variable": "v"
+ },
+ "symbols": {
+  "v": {
+   "domain": "real"
+  },
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "at": [
+      "const",
+      "oo"
+     ],
+     "name": "s1",
+     "of": [
+      "power",
+      [
+       "const",
+       "e"
+      ],
+      [
+       "divide",
+       "x",
+       "v"
+      ]
+     ],
+     "operation": "asymptotic_expansion",
+     "terms": 4,
+     "variable": "v"
+    }
+   ],
+   "text": [
+    "s1: asymptotic expansion of e^(x/v) as v -> oo, first 4 terms"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "last": "(1/6*((x*x)*x))*v^-3",
+  "method": "expansion",
+  "value": "1/1 + (1/1*x)*v^-1 + (1/2*(x*x))*v^-2 + (1/6*((x*x)*x))*v^-3"
+ },
+ "reference": {
+  "how": "Quotient series in a local coordinate.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "3b94fdb5b6106bcad0e9e8884e798bf3ef34e66f44d50f70a17c906f7664a293",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/76182",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,175 @@
+{
+ "id": 10276,
+ "name": "mathematica-minimize-217990fc26bf",
+ "title": "Smallest value of x^2 + y^2 + z^2 + 8*x - 6*y - 4*z - 7",
+ "since": "2027.1",
+ "topic": "optimization",
+ "secondary_topics": [],
+ "subtopic": "minimize",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The smallest value, and where it is.",
+ "text": "minimize x^2 + y^2 + z^2 + 8*x - 6*y - 4*z - 7 over x, y, z",
+ "problem": {
+  "of": [
+   "subtract",
+   [
+    "subtract",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "power",
+       "y",
+       2
+      ],
+      [
+       "power",
+       "z",
+       2
+      ],
+      [
+       "multiply",
+       8,
+       "x"
+      ]
+     ],
+     [
+      "multiply",
+      6,
+      "y"
+     ]
+    ],
+    [
+     "multiply",
+     4,
+     "z"
+    ]
+   ],
+   7
+  ],
+  "operation": "minimize",
+  "variables": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ],
+  "constraints": [
+   "list"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "subtract",
+      [
+       "subtract",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "power",
+          "x",
+          2
+         ],
+         [
+          "power",
+          "y",
+          2
+         ],
+         [
+          "power",
+          "z",
+          2
+         ],
+         [
+          "multiply",
+          8,
+          "x"
+         ]
+        ],
+        [
+         "multiply",
+         6,
+         "y"
+        ]
+       ],
+       [
+        "multiply",
+        4,
+        "z"
+       ]
+      ],
+      7
+     ],
+     "operation": "minimize",
+     "variables": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ],
+     "constraints": [
+      "list"
+     ]
+    }
+   ],
+   "text": [
+    "s1: minimize x^2 + y^2 + z^2 + 8*x - 6*y - 4*z - 7 over x, y, z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "optimum",
+  "value": "-36"
+ },
+ "reference": {
+  "how": "Quadratic optimality with linear constraints.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "3ddb8e9942f97d266c60061a1a9ed91b9b0c4b7759b1054eec60fa4938d59255",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/a/224464",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

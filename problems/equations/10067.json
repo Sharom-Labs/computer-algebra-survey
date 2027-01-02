@@ -1,0 +1,121 @@
+{
+ "id": 10067,
+ "name": "mathematica-solve-a1bc984ab35a",
+ "title": "Equation a + b + 2*c + 5 = 0",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve a + b + 2*c + 5 = 0 for c",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     "a",
+     "b",
+     [
+      "multiply",
+      2,
+      "c"
+     ],
+     5
+    ],
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "c"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        "a",
+        "b",
+        [
+         "multiply",
+         2,
+         "c"
+        ],
+        5
+       ],
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "c"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve a + b + 2*c + 5 = 0 for c"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "c": "-((a + b) + 5)/2"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "f584f14b69150a923aae821582d092e063d4451f49838b6b857b4d67603bc5da",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/235884",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

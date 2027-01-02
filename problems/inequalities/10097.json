@@ -1,0 +1,112 @@
+{
+ "id": 10097,
+ "name": "mathematica-solve-cbcd36bc17c7",
+ "title": "Inequality 3*c < 7*(6*c)",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve 3*c < 7*(6*c) for c",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "lt",
+    [
+     "multiply",
+     3,
+     "c"
+    ],
+    [
+     "multiply",
+     7,
+     [
+      "multiply",
+      6,
+      "c"
+     ]
+    ]
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "c"
+  ]
+ },
+ "symbols": {
+  "c": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "lt",
+       [
+        "multiply",
+        3,
+        "c"
+       ],
+       [
+        "multiply",
+        7,
+        [
+         "multiply",
+         6,
+         "c"
+        ]
+       ]
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "c"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 3*c < 7*(6*c) for c"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "region"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "0f82108a41f445e90bae864d17adf21cd87e5122b62f054b591c8e94d34c936d",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/28271",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

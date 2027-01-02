@@ -1,0 +1,122 @@
+{
+ "id": 10152,
+ "name": "fricas-eigenvalues-fd9289b38be2",
+ "title": "Eigenvalues of matrix([1, 2, 3, 4], [2, 3, 4, 5], [3, 4, 5, 6], [4, 5, 6, 7])",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "eigenvalues",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The eigenvalues.",
+ "text": "eigenvalues matrix([1, 2, 3, 4], [2, 3, 4, 5], [3, 4, 5, 6], [4, 5, 6, 7])",
+ "problem": {
+  "of": [
+   "matrix",
+   [
+    "list",
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    "list",
+    2,
+    3,
+    4,
+    5
+   ],
+   [
+    "list",
+    3,
+    4,
+    5,
+    6
+   ],
+   [
+    "list",
+    4,
+    5,
+    6,
+    7
+   ]
+  ],
+  "operation": "eigenvalues"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "matrix",
+      [
+       "list",
+       1,
+       2,
+       3,
+       4
+      ],
+      [
+       "list",
+       2,
+       3,
+       4,
+       5
+      ],
+      [
+       "list",
+       3,
+       4,
+       5,
+       6
+      ],
+      [
+       "list",
+       4,
+       5,
+       6,
+       7
+      ]
+     ],
+     "operation": "eigenvalues"
+    }
+   ],
+   "text": [
+    "s1: eigenvalues matrix([1, 2, 3, 4], [2, 3, 4, 5], [3, 4, 5, 6], [4, 5, 6, 7])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "eigenvalues"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "BSD-2-Clause",
+  "sha256": "5043918c1a8eb411192884767b39cb61b7b17fdde66075e508eed983ec6820f2",
+  "site": "Published program or test",
+  "url": "https://github.com/daly/axiom/blob/351e6e2beb142071a2b01738f09e0fea7586d5e5/src/input/linalg.input.pamphlet",
+  "written_for": "FriCAS"
+ },
+ "converted": "by program"
+}

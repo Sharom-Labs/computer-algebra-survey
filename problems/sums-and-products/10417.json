@@ -1,0 +1,132 @@
+{
+ "id": 10417,
+ "name": "mathematica-sum-3fcb2f30c4b0",
+ "title": "Sum of abs((-8/10)^n - (-8/10)^(n - 1)) from 1 to oo",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "sum",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The sum, without a sum sign.",
+ "text": "sum abs((-8/10)^n - (-8/10)^(n - 1)) for n from 1 to oo",
+ "problem": {
+  "from": 1,
+  "of": [
+   "abs",
+   [
+    "subtract",
+    [
+     "power",
+     [
+      "divide",
+      -8,
+      10
+     ],
+     "n"
+    ],
+    [
+     "power",
+     [
+      "divide",
+      -8,
+      10
+     ],
+     [
+      "subtract",
+      "n",
+      1
+     ]
+    ]
+   ]
+  ],
+  "operation": "sum",
+  "to": [
+   "const",
+   "oo"
+  ],
+  "variable": "n"
+ },
+ "symbols": {
+  "n": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 1,
+     "name": "s1",
+     "of": [
+      "abs",
+      [
+       "subtract",
+       [
+        "power",
+        [
+         "divide",
+         -8,
+         10
+        ],
+        "n"
+       ],
+       [
+        "power",
+        [
+         "divide",
+         -8,
+         10
+        ],
+        [
+         "subtract",
+         "n",
+         1
+        ]
+       ]
+      ]
+     ],
+     "operation": "sum",
+     "to": [
+      "const",
+      "oo"
+     ],
+     "variable": "n"
+    }
+   ],
+   "text": [
+    "s1: sum abs((-8/10)^n - (-8/10)^(n - 1)) for n from 1 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "0db6a8e69a1686a0d60464d6a3ced8bf7b8052c5f94dbc581c0cc5963f133de7",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/a/3224932",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

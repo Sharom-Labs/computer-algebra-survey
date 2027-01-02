@@ -1,0 +1,315 @@
+{
+ "id": 10038,
+ "name": "mathematica-differentiate-e204f434b698",
+ "title": "Derivative of an expression with log",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate ((2^m - 2)/(2^m - 1) + 1/(2^m - 1)*(1/2^m)^x)^(log(3)/log(2))/((3^m - 5)/(3^m - 2) + 3/(3^m - 2)*(2/3^m)^x) by x",
+ "problem": {
+  "of": [
+   "divide",
+   [
+    "power",
+    [
+     "add",
+     [
+      "divide",
+      [
+       "subtract",
+       [
+        "power",
+        2,
+        "m"
+       ],
+       2
+      ],
+      [
+       "subtract",
+       [
+        "power",
+        2,
+        "m"
+       ],
+       1
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "divide",
+       1,
+       [
+        "subtract",
+        [
+         "power",
+         2,
+         "m"
+        ],
+        1
+       ]
+      ],
+      [
+       "power",
+       [
+        "divide",
+        1,
+        [
+         "power",
+         2,
+         "m"
+        ]
+       ],
+       "x"
+      ]
+     ]
+    ],
+    [
+     "divide",
+     [
+      "log",
+      3
+     ],
+     [
+      "log",
+      2
+     ]
+    ]
+   ],
+   [
+    "add",
+    [
+     "divide",
+     [
+      "subtract",
+      [
+       "power",
+       3,
+       "m"
+      ],
+      5
+     ],
+     [
+      "subtract",
+      [
+       "power",
+       3,
+       "m"
+      ],
+      2
+     ]
+    ],
+    [
+     "multiply",
+     [
+      "divide",
+      3,
+      [
+       "subtract",
+       [
+        "power",
+        3,
+        "m"
+       ],
+       2
+      ]
+     ],
+     [
+      "power",
+      [
+       "divide",
+       2,
+       [
+        "power",
+        3,
+        "m"
+       ]
+      ],
+      "x"
+     ]
+    ]
+   ]
+  ],
+  "operation": "differentiate",
+  "variable": "x"
+ },
+ "symbols": {
+  "m": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "power",
+       [
+        "add",
+        [
+         "divide",
+         [
+          "subtract",
+          [
+           "power",
+           2,
+           "m"
+          ],
+          2
+         ],
+         [
+          "subtract",
+          [
+           "power",
+           2,
+           "m"
+          ],
+          1
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "divide",
+          1,
+          [
+           "subtract",
+           [
+            "power",
+            2,
+            "m"
+           ],
+           1
+          ]
+         ],
+         [
+          "power",
+          [
+           "divide",
+           1,
+           [
+            "power",
+            2,
+            "m"
+           ]
+          ],
+          "x"
+         ]
+        ]
+       ],
+       [
+        "divide",
+        [
+         "log",
+         3
+        ],
+        [
+         "log",
+         2
+        ]
+       ]
+      ],
+      [
+       "add",
+       [
+        "divide",
+        [
+         "subtract",
+         [
+          "power",
+          3,
+          "m"
+         ],
+         5
+        ],
+        [
+         "subtract",
+         [
+          "power",
+          3,
+          "m"
+         ],
+         2
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "divide",
+         3,
+         [
+          "subtract",
+          [
+           "power",
+           3,
+           "m"
+          ],
+          2
+         ]
+        ],
+        [
+         "power",
+         [
+          "divide",
+          2,
+          [
+           "power",
+           3,
+           "m"
+          ]
+         ],
+         "x"
+        ]
+       ]
+      ]
+     ],
+     "operation": "differentiate",
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: differentiate ((2^m - 2)/(2^m - 1) + 1/(2^m - 1)*(1/2^m)^x)^(log(3)/log(2))/((3^m - 5)/(3^m - 2) + 3/(3^m - 2)*(2/3^m)^x) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "dc587c646d9247047124e9a3c5242abd9b96a6ab2ad4c5a4ce757918a50fdc7c",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/q/3566002",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

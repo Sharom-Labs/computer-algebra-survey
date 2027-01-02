@@ -1,0 +1,134 @@
+{
+ "id": 10264,
+ "name": "mathematica-solve-ode-bde03acbf334",
+ "title": "Differential equation derivative(y(x), x, 2) - 4*y(x) = 1",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "solve ode",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The solution.",
+ "text": "solve derivative(y(x), x, 2) - 4*y(x) = 1 for y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "derivative",
+      [
+       "call",
+       "y",
+       "x"
+      ],
+      "x",
+      2
+     ],
+     [
+      "multiply",
+      4,
+      [
+       "call",
+       "y",
+       "x"
+      ]
+     ]
+    ],
+    1
+   ]
+  ],
+  "functions": [
+   "y"
+  ],
+  "operation": "solve_ode",
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "derivative",
+         [
+          "call",
+          "y",
+          "x"
+         ],
+         "x",
+         2
+        ],
+        [
+         "multiply",
+         4,
+         [
+          "call",
+          "y",
+          "x"
+         ]
+        ]
+       ],
+       1
+      ]
+     ],
+     "functions": [
+      "y"
+     ],
+     "name": "s1",
+     "operation": "solve_ode",
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(x), x, 2) - 4*y(x) = 1 for y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "constants": 2,
+  "linear": true,
+  "method": "ode"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "48607a4a9cb6e7920b233c836142300013588347a7dec862c8214e17bd5fdf53",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/141827",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

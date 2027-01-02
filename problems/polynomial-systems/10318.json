@@ -1,0 +1,187 @@
+{
+ "id": 10318,
+ "name": "mathematica-solve-ec8b7f263ced",
+ "title": "System x^4 + y^4 - 1 = 0, x^2 - 4 = 0",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve x^4 + y^4 - 1 = 0, x^2 - 4 = 0 for x, y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "power",
+       "x",
+       4
+      ],
+      [
+       "power",
+       "y",
+       4
+      ]
+     ],
+     1
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "power",
+      "x",
+      2
+     ],
+     4
+    ],
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "power",
+          "x",
+          4
+         ],
+         [
+          "power",
+          "y",
+          4
+         ]
+        ],
+        1
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "power",
+         "x",
+         2
+        ],
+        4
+       ],
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x^4 + y^4 - 1 = 0, x^2 - 4 = 0 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "2",
+    "y": "-1.39157884185687030105 + i*1.39157884185687030105"
+   },
+   {
+    "x": "2",
+    "y": "-1.39157884185687030105 + i*-1.39157884185687030105"
+   },
+   {
+    "x": "2",
+    "y": "1.39157884185687030105 + i*-1.39157884185687030105"
+   },
+   {
+    "x": "2",
+    "y": "1.39157884185687030105 + i*1.39157884185687030105"
+   },
+   {
+    "x": "-2",
+    "y": "-1.39157884185687030105 + i*1.39157884185687030105"
+   },
+   {
+    "x": "-2",
+    "y": "-1.39157884185687030105 + i*-1.39157884185687030105"
+   },
+   {
+    "x": "-2",
+    "y": "1.39157884185687030105 + i*-1.39157884185687030105"
+   },
+   {
+    "x": "-2",
+    "y": "1.39157884185687030105 + i*1.39157884185687030105"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "ac03f35b53c17be5ea47a95782d93019a47730e4718fb906b0a9ee2d20369116",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/103116",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

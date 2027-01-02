@@ -1,0 +1,165 @@
+{
+ "id": 10016,
+ "name": "maple-differentiate-6ba2b928099e",
+ "title": "Derivative of arcsin(x*(1 - y^2)^(1/2) + y*(1 - x^2)^(1/2))",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate arcsin(x*(1 - y^2)^(1/2) + y*(1 - x^2)^(1/2)) by x",
+ "problem": {
+  "of": [
+   "arcsin",
+   [
+    "add",
+    [
+     "multiply",
+     "x",
+     [
+      "power",
+      [
+       "subtract",
+       1,
+       [
+        "power",
+        "y",
+        2
+       ]
+      ],
+      [
+       "divide",
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     "y",
+     [
+      "power",
+      [
+       "subtract",
+       1,
+       [
+        "power",
+        "x",
+        2
+       ]
+      ],
+      [
+       "divide",
+       1,
+       2
+      ]
+     ]
+    ]
+   ]
+  ],
+  "operation": "differentiate",
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "arcsin",
+      [
+       "add",
+       [
+        "multiply",
+        "x",
+        [
+         "power",
+         [
+          "subtract",
+          1,
+          [
+           "power",
+           "y",
+           2
+          ]
+         ],
+         [
+          "divide",
+          1,
+          2
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        "y",
+        [
+         "power",
+         [
+          "subtract",
+          1,
+          [
+           "power",
+           "x",
+           2
+          ]
+         ],
+         [
+          "divide",
+          1,
+          2
+         ]
+        ]
+       ]
+      ]
+     ],
+     "operation": "differentiate",
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: differentiate arcsin(x*(1 - y^2)^(1/2) + y*(1 - x^2)^(1/2)) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "d632204974357ab4309e6a5fac10e0716752a4d7d22090e81010a94d57ea54d7",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/a/4217832",
+  "written_for": "Maple"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,138 @@
+{
+ "id": 10334,
+ "name": "mathematica-expand-894a7baa724d",
+ "title": "Expanded form of (a + c - b + 1)^3 + (-b + a + c + 2)^4",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "expand",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The expanded form.",
+ "text": "expand (a + c - b + 1)^3 + (-b + a + c + 2)^4",
+ "problem": {
+  "of": [
+   "add",
+   [
+    "power",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "add",
+       "a",
+       "c"
+      ],
+      "b"
+     ],
+     1
+    ],
+    3
+   ],
+   [
+    "power",
+    [
+     "add",
+     [
+      "negate",
+      "b"
+     ],
+     "a",
+     "c",
+     2
+    ],
+    4
+   ]
+  ],
+  "operation": "expand"
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "add",
+      [
+       "power",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "add",
+          "a",
+          "c"
+         ],
+         "b"
+        ],
+        1
+       ],
+       3
+      ],
+      [
+       "power",
+       [
+        "add",
+        [
+         "negate",
+         "b"
+        ],
+        "a",
+        "c",
+        2
+       ],
+       4
+      ]
+     ],
+     "operation": "expand"
+    }
+   ],
+   "text": [
+    "s1: expand (a + c - b + 1)^3 + (-b + a + c + 2)^4"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expanded"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "3d3d3b386bed8082f6ceb00924f2e4485168baec711d3db923978257d1d5c0cd",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/304239",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

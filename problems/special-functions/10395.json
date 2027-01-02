@@ -1,0 +1,172 @@
+{
+ "id": 10395,
+ "name": "fricas-differentiate-21f02258d72a",
+ "title": "Derivative of x/(exp(x) + x)*erf(x*exp(x) + 1) + erf(x*exp(x) + 1)^2",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [
+  "derivatives-and-series"
+ ],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate x/(exp(x) + x)*erf(x*exp(x) + 1) + erf(x*exp(x) + 1)^2 by x",
+ "problem": {
+  "of": [
+   "add",
+   [
+    "multiply",
+    [
+     "divide",
+     "x",
+     [
+      "add",
+      [
+       "exp",
+       "x"
+      ],
+      "x"
+     ]
+    ],
+    [
+     "erf",
+     [
+      "add",
+      [
+       "multiply",
+       "x",
+       [
+        "exp",
+        "x"
+       ]
+      ],
+      1
+     ]
+    ]
+   ],
+   [
+    "power",
+    [
+     "erf",
+     [
+      "add",
+      [
+       "multiply",
+       "x",
+       [
+        "exp",
+        "x"
+       ]
+      ],
+      1
+     ]
+    ],
+    2
+   ]
+  ],
+  "operation": "differentiate",
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "add",
+      [
+       "multiply",
+       [
+        "divide",
+        "x",
+        [
+         "add",
+         [
+          "exp",
+          "x"
+         ],
+         "x"
+        ]
+       ],
+       [
+        "erf",
+        [
+         "add",
+         [
+          "multiply",
+          "x",
+          [
+           "exp",
+           "x"
+          ]
+         ],
+         1
+        ]
+       ]
+      ],
+      [
+       "power",
+       [
+        "erf",
+        [
+         "add",
+         [
+          "multiply",
+          "x",
+          [
+           "exp",
+           "x"
+          ]
+         ],
+         1
+        ]
+       ],
+       2
+      ]
+     ],
+     "operation": "differentiate",
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: differentiate x/(exp(x) + x)*erf(x*exp(x) + 1) + erf(x*exp(x) + 1)^2 by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "BSD-3-Clause",
+  "sha256": "f1514d542c1625f7b7f424f1699cd09450c3c37f55b71d5d17d7e9e87a7a917d",
+  "site": "Published program or test",
+  "url": "https://github.com/fricas/fricas/blob/f6c146ab9517fd88a3ebe49c1e996616aee61c61/src/input/integ.input",
+  "written_for": "FriCAS"
+ },
+ "converted": "by program"
+}

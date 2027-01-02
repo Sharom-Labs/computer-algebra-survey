@@ -14,7 +14,7 @@
  "origin_kind": "question",
  "drawn": "chosen",
  "wanted": "The expression as a polynomial in x, where cosh(t) = x/2.",
- "text": "in cosh(t) + cosh(3*t) put cosh(t) := x/2",
+ "text": "in cosh(t) + cosh(3*t) put cosh(t) := x/2, for x > 2",
  "problem": {
   "operation": "substitute",
   "of": [

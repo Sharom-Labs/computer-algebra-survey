@@ -1,0 +1,128 @@
+{
+ "id": 10344,
+ "name": "mathematica-factor-2ffa47ec45ce",
+ "title": "Factors of 1 + 3*x^3 + 3*x^6 + x^9",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "factor",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The factors.",
+ "text": "factor 1 + 3*x^3 + 3*x^6 + x^9",
+ "problem": {
+  "of": [
+   "add",
+   1,
+   [
+    "multiply",
+    3,
+    [
+     "power",
+     "x",
+     3
+    ]
+   ],
+   [
+    "multiply",
+    3,
+    [
+     "power",
+     "x",
+     6
+    ]
+   ],
+   [
+    "power",
+    "x",
+    9
+   ]
+  ],
+  "operation": "factor"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "add",
+      1,
+      [
+       "multiply",
+       3,
+       [
+        "power",
+        "x",
+        3
+       ]
+      ],
+      [
+       "multiply",
+       3,
+       [
+        "power",
+        "x",
+        6
+       ]
+      ],
+      [
+       "power",
+       "x",
+       9
+      ]
+     ],
+     "operation": "factor"
+    }
+   ],
+   "text": [
+    "s1: factor 1 + 3*x^3 + 3*x^6 + x^9"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "factored",
+  "factors": [
+   [
+    "x + 1",
+    3
+   ],
+   [
+    "x^2 - x + 1",
+    3
+   ]
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "da2bac8ceed517f868213b32e6c8fa57c106fb45761204e7456b5890c70ed026",
+  "site": "Published program or test",
+  "url": "https://github.com/rtullydo/math350/blob/3592819031296d16b0e24b55a9692b3eb1659a71/assets/350_lecture_1.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

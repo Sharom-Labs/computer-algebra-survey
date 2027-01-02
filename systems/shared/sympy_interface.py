@@ -147,6 +147,8 @@ class SymPyInterface:
         return [name, *map(r, a)] if name in HEADS or name in NAMES else ["opaque", name, *map(r, a)]
 
     def value(self, x):
+        if isinstance(x, S.Basic) and x.has(S.exp_polar):
+            x = S.unpolarify(x)  # the documented way from exp_polar back to ordinary numbers
         return x, {"kind": "value", "value": self.read(x)}
 
     def region(self, s, x):

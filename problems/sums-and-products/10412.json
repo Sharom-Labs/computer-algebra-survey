@@ -1,0 +1,135 @@
+{
+ "id": 10412,
+ "name": "maple-sum-69841a5d29c0",
+ "title": "Sum of sum(binomial(2, 2*k - j)*binomial(2, j), j, 0, 2*k) from 0 to 1",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "sum",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The sum, without a sum sign.",
+ "text": "sum sum(binomial(2, 2*k - j)*binomial(2, j), j, 0, 2*k) for k from 0 to 1",
+ "problem": {
+  "from": 0,
+  "of": [
+   "sum",
+   [
+    "multiply",
+    [
+     "binomial",
+     2,
+     [
+      "subtract",
+      [
+       "multiply",
+       2,
+       "k"
+      ],
+      "j"
+     ]
+    ],
+    [
+     "binomial",
+     2,
+     "j"
+    ]
+   ],
+   "j",
+   0,
+   [
+    "multiply",
+    2,
+    "k"
+   ]
+  ],
+  "operation": "sum",
+  "to": 1,
+  "variable": "k"
+ },
+ "symbols": {
+  "j": {
+   "domain": "complex"
+  },
+  "k": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 0,
+     "name": "s1",
+     "of": [
+      "sum",
+      [
+       "multiply",
+       [
+        "binomial",
+        2,
+        [
+         "subtract",
+         [
+          "multiply",
+          2,
+          "k"
+         ],
+         "j"
+        ]
+       ],
+       [
+        "binomial",
+        2,
+        "j"
+       ]
+      ],
+      "j",
+      0,
+      [
+       "multiply",
+       2,
+       "k"
+      ]
+     ],
+     "operation": "sum",
+     "to": 1,
+     "variable": "k"
+    }
+   ],
+   "text": [
+    "s1: sum sum(binomial(2, 2*k - j)*binomial(2, j), j, 0, 2*k) for k from 0 to 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "3d3979d956fe9db0144e922c43da3094d24956ec9e672c088b9cbb164a9884e6",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/a/1480194",
+  "written_for": "Maple"
+ },
+ "converted": "by program"
+}

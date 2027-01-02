@@ -1,0 +1,120 @@
+{
+ "id": 10074,
+ "name": "mathematica-solve-fc57afb4686f",
+ "title": "Equation y = 2 + x + x^2",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "conditions",
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve y = 2 + x + x^2 for x",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    "y",
+    [
+     "add",
+     2,
+     "x",
+     [
+      "power",
+      "x",
+      2
+     ]
+    ]
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       "y",
+       [
+        "add",
+        2,
+        "x",
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve y = 2 + x + x^2 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "(--1 + sqrt((-1)^2 - 4*-1*(y + -1*2)))/(2*-1)"
+   },
+   {
+    "x": "(--1 - sqrt((-1)^2 - 4*-1*(y + -1*2)))/(2*-1)"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "9990de6dcfa347bffe365ca53028a0ddee42f78e41b0b2c89d0badc2a1e1a82e",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/23990498",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

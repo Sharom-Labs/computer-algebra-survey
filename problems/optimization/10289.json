@@ -1,0 +1,170 @@
+{
+ "id": 10289,
+ "name": "mathematica-minimize-fea08f5d6b29",
+ "title": "Smallest value of x^2 + y^2",
+ "since": "2027.1",
+ "topic": "optimization",
+ "secondary_topics": [],
+ "subtopic": "minimize",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The smallest value, and where it is.",
+ "text": "minimize x^2 + y^2 over x, y with 3*x + 2*y >= 7, x + 2*y >= 6",
+ "problem": {
+  "constraints": [
+   "list",
+   [
+    "ge",
+    [
+     "add",
+     [
+      "multiply",
+      3,
+      "x"
+     ],
+     [
+      "multiply",
+      2,
+      "y"
+     ]
+    ],
+    7
+   ],
+   [
+    "ge",
+    [
+     "add",
+     "x",
+     [
+      "multiply",
+      2,
+      "y"
+     ]
+    ],
+    6
+   ]
+  ],
+  "of": [
+   "add",
+   [
+    "power",
+    "x",
+    2
+   ],
+   [
+    "power",
+    "y",
+    2
+   ]
+  ],
+  "operation": "minimize",
+  "variables": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "constraints": [
+      "list",
+      [
+       "ge",
+       [
+        "add",
+        [
+         "multiply",
+         3,
+         "x"
+        ],
+        [
+         "multiply",
+         2,
+         "y"
+        ]
+       ],
+       7
+      ],
+      [
+       "ge",
+       [
+        "add",
+        "x",
+        [
+         "multiply",
+         2,
+         "y"
+        ]
+       ],
+       6
+      ]
+     ],
+     "name": "s1",
+     "of": [
+      "add",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "power",
+       "y",
+       2
+      ]
+     ],
+     "operation": "minimize",
+     "variables": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: minimize x^2 + y^2 over x, y with 3*x + 2*y >= 7, x + 2*y >= 6"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "optimum",
+  "value": "7.2"
+ },
+ "reference": {
+  "how": "Quadratic optimality with linear constraints.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "235c6c98c48e2f98182b9ad4b79f75df015dab23b3d64507a3486bd5d647f7e9",
+  "site": "Published program or test",
+  "url": "https://github.com/Sean98i/Examples/blob/9e2f9de6ce78c9afd42a8f40f78e9a42c4bf3b60/Support%20Vector%20Machines/Support%20Vector%20Machines-solution.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

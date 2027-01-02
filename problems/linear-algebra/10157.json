@@ -1,0 +1,102 @@
+{
+ "id": 10157,
+ "name": "mathematica-eigenvalues-5258eabd35e1",
+ "title": "Eigenvalues of a 3 by 3 matrix",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "eigenvalues",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The eigenvalues.",
+ "text": "eigenvalues matrix([6585, 7579, 6717], [7579, 11002, 12324], [6717, 12324, 17030])",
+ "problem": {
+  "of": [
+   "matrix",
+   [
+    "list",
+    6585,
+    7579,
+    6717
+   ],
+   [
+    "list",
+    7579,
+    11002,
+    12324
+   ],
+   [
+    "list",
+    6717,
+    12324,
+    17030
+   ]
+  ],
+  "operation": "eigenvalues"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "matrix",
+      [
+       "list",
+       6585,
+       7579,
+       6717
+      ],
+      [
+       "list",
+       7579,
+       11002,
+       12324
+      ],
+      [
+       "list",
+       6717,
+       12324,
+       17030
+      ]
+     ],
+     "operation": "eigenvalues"
+    }
+   ],
+   "text": [
+    "s1: eigenvalues matrix([6585, 7579, 6717], [7579, 11002, 12324], [6717, 12324, 17030])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "eigenvalues"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "4a6735eda713356b29e12b494185ed66871499f314927b60b97f17b3211599c4",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/149830",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

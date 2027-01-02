@@ -1,0 +1,113 @@
+{
+ "id": 10361,
+ "name": "mathematica-integrate-2e7780cfe3e8",
+ "title": "Triple integral of x + y + z",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The integral, without an integral sign.",
+ "text": "integrate integral(integral(x + y + z, z, -1, 1), y, -1, 1) by x from -1 to 1",
+ "problem": {
+  "from": -1,
+  "of": [
+   "integral",
+   [
+    "integral",
+    [
+     "add",
+     "x",
+     "y",
+     "z"
+    ],
+    "z",
+    -1,
+    1
+   ],
+   "y",
+   -1,
+   1
+  ],
+  "operation": "integrate",
+  "to": 1,
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "complex"
+  },
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": -1,
+     "name": "s1",
+     "of": [
+      "integral",
+      [
+       "integral",
+       [
+        "add",
+        "x",
+        "y",
+        "z"
+       ],
+       "z",
+       -1,
+       1
+      ],
+      "y",
+      -1,
+      1
+     ],
+     "operation": "integrate",
+     "to": 1,
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate integral(integral(x + y + z, z, -1, 1), y, -1, 1) by x from -1 to 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "0"
+ },
+ "reference": {
+  "how": "Exact integration of an iterated polynomial.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "Apache-2.0",
+  "sha256": "9428aea2a90071a0449f343778a31d13977254480b5ed7f5e15671258281c416",
+  "site": "Published program or test",
+  "url": "https://github.com/rebcabin/Mathematica-Projects/blob/a865418369d7ba8a9dc24b85169f496fcda9a07e/MISC/UnevaluatedExpressions001.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

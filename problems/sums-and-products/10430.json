@@ -1,0 +1,96 @@
+{
+ "id": 10430,
+ "name": "mathematica-sum-dbbfbdf4a98a",
+ "title": "Sum of 1/(j^2 - 1) from 2 to 11",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "sum",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The sum, without a sum sign.",
+ "text": "sum 1/(j^2 - 1) for j from 2 to 11",
+ "problem": {
+  "from": 2,
+  "of": [
+   "divide",
+   1,
+   [
+    "subtract",
+    [
+     "power",
+     "j",
+     2
+    ],
+    1
+   ]
+  ],
+  "operation": "sum",
+  "to": 11,
+  "variable": "j"
+ },
+ "symbols": {
+  "j": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 2,
+     "name": "s1",
+     "of": [
+      "divide",
+      1,
+      [
+       "subtract",
+       [
+        "power",
+        "j",
+        2
+       ],
+       1
+      ]
+     ],
+     "operation": "sum",
+     "to": 11,
+     "variable": "j"
+    }
+   ],
+   "text": [
+    "s1: sum 1/(j^2 - 1) for j from 2 to 11"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "59d31ea252132fc9738bce2ec7733c2397ec9304ae0390c0ddea21443f8b8643",
+  "site": "Published program or test",
+  "url": "https://github.com/Starrynightzyq/SEU-NumericalAnalysis-Exercises/blob/7004b86cb8c1ced70567c2fbadac366bc9cee8bd/code/chapter1/q1-1.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

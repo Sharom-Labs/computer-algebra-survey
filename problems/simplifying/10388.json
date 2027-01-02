@@ -1,0 +1,296 @@
+{
+ "id": 10388,
+ "name": "mathematica-simplify-07ebb76bcbb2",
+ "title": "Shorter form of a long expression",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "simplify",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The shorter form.",
+ "text": "simplify 0.14*0.9*personal + 0.13*0.93*auto + 0.12*0.97*home + 0.125*0.95*farm + 0.1*0.98*commercial - (0.1*personal + 0.07*auto + 0.03*home + 0.05*farm + 0.02*commercial)",
+ "problem": {
+  "of": [
+   "subtract",
+   [
+    "add",
+    [
+     "multiply",
+     [
+      "decimal",
+      "0.14"
+     ],
+     [
+      "decimal",
+      "0.9"
+     ],
+     "personal"
+    ],
+    [
+     "multiply",
+     [
+      "decimal",
+      "0.13"
+     ],
+     [
+      "decimal",
+      "0.93"
+     ],
+     "auto"
+    ],
+    [
+     "multiply",
+     [
+      "decimal",
+      "0.12"
+     ],
+     [
+      "decimal",
+      "0.97"
+     ],
+     "home"
+    ],
+    [
+     "multiply",
+     [
+      "decimal",
+      "0.125"
+     ],
+     [
+      "decimal",
+      "0.95"
+     ],
+     "farm"
+    ],
+    [
+     "multiply",
+     [
+      "decimal",
+      "0.1"
+     ],
+     [
+      "decimal",
+      "0.98"
+     ],
+     "commercial"
+    ]
+   ],
+   [
+    "add",
+    [
+     "multiply",
+     [
+      "decimal",
+      "0.1"
+     ],
+     "personal"
+    ],
+    [
+     "multiply",
+     [
+      "decimal",
+      "0.07"
+     ],
+     "auto"
+    ],
+    [
+     "multiply",
+     [
+      "decimal",
+      "0.03"
+     ],
+     "home"
+    ],
+    [
+     "multiply",
+     [
+      "decimal",
+      "0.05"
+     ],
+     "farm"
+    ],
+    [
+     "multiply",
+     [
+      "decimal",
+      "0.02"
+     ],
+     "commercial"
+    ]
+   ]
+  ],
+  "operation": "simplify"
+ },
+ "symbols": {
+  "auto": {
+   "domain": "complex"
+  },
+  "commercial": {
+   "domain": "complex"
+  },
+  "farm": {
+   "domain": "complex"
+  },
+  "home": {
+   "domain": "complex"
+  },
+  "personal": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "subtract",
+      [
+       "add",
+       [
+        "multiply",
+        [
+         "decimal",
+         "0.14"
+        ],
+        [
+         "decimal",
+         "0.9"
+        ],
+        "personal"
+       ],
+       [
+        "multiply",
+        [
+         "decimal",
+         "0.13"
+        ],
+        [
+         "decimal",
+         "0.93"
+        ],
+        "auto"
+       ],
+       [
+        "multiply",
+        [
+         "decimal",
+         "0.12"
+        ],
+        [
+         "decimal",
+         "0.97"
+        ],
+        "home"
+       ],
+       [
+        "multiply",
+        [
+         "decimal",
+         "0.125"
+        ],
+        [
+         "decimal",
+         "0.95"
+        ],
+        "farm"
+       ],
+       [
+        "multiply",
+        [
+         "decimal",
+         "0.1"
+        ],
+        [
+         "decimal",
+         "0.98"
+        ],
+        "commercial"
+       ]
+      ],
+      [
+       "add",
+       [
+        "multiply",
+        [
+         "decimal",
+         "0.1"
+        ],
+        "personal"
+       ],
+       [
+        "multiply",
+        [
+         "decimal",
+         "0.07"
+        ],
+        "auto"
+       ],
+       [
+        "multiply",
+        [
+         "decimal",
+         "0.03"
+        ],
+        "home"
+       ],
+       [
+        "multiply",
+        [
+         "decimal",
+         "0.05"
+        ],
+        "farm"
+       ],
+       [
+        "multiply",
+        [
+         "decimal",
+         "0.02"
+        ],
+        "commercial"
+       ]
+      ]
+     ],
+     "operation": "simplify"
+    }
+   ],
+   "text": [
+    "s1: simplify 0.14*0.9*personal + 0.13*0.93*auto + 0.12*0.97*home + 0.125*0.95*farm + 0.1*0.98*commercial - (0.1*personal + 0.07*auto + 0.03*home + 0.05*farm + 0.02*commercial)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "short_form": true,
+  "value": "13/500*personal + 54/625*home + 11/160*farm + 39/500*commercial + 509/10000*auto"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "7c86d7654fab9471ed018d28e080a3013a403e509ac4dcb756f1c0c3daa14ec4",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/66124",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,116 @@
+{
+ "id": 10458,
+ "name": "mathematica-curl-cd5a6ec22fe8",
+ "title": "Curl of [-y^2/2, 0, 0]",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "curl",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The curl.",
+ "text": "curl of [-y^2/2, 0, 0]",
+ "problem": {
+  "coordinates": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ],
+  "of": [
+   "list",
+   [
+    "divide",
+    [
+     "negate",
+     [
+      "power",
+      "y",
+      2
+     ]
+    ],
+    2
+   ],
+   0,
+   0
+  ],
+  "operation": "curl"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "coordinates": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ],
+     "name": "s1",
+     "of": [
+      "list",
+      [
+       "divide",
+       [
+        "negate",
+        [
+         "power",
+         "y",
+         2
+        ]
+       ],
+       2
+      ],
+      0,
+      0
+     ],
+     "operation": "curl"
+    }
+   ],
+   "text": [
+    "s1: curl of [-y^2/2, 0, 0]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "vector_operation"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "ce909ce903dca4360670232eea774737f09fdf8132defc870a965c7111b26ac1",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/a/17178",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

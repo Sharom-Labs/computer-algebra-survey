@@ -1,0 +1,106 @@
+{
+ "id": 10032,
+ "name": "mathematica-differentiate-5fcdf2c0fbfc",
+ "title": "Derivative of t^a*(1 - t)^b",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate t^a*(1 - t)^b by t",
+ "problem": {
+  "of": [
+   "multiply",
+   [
+    "power",
+    "t",
+    "a"
+   ],
+   [
+    "power",
+    [
+     "subtract",
+     1,
+     "t"
+    ],
+    "b"
+   ]
+  ],
+  "operation": "differentiate",
+  "variable": "t"
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "power",
+       "t",
+       "a"
+      ],
+      [
+       "power",
+       [
+        "subtract",
+        1,
+        "t"
+       ],
+       "b"
+      ]
+     ],
+     "operation": "differentiate",
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: differentiate t^a*(1 - t)^b by t"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "da1933c8fd3d1dfb1476298a36848db90bbf7aebc1a179f1f0be849e391b576f",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/7853815",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

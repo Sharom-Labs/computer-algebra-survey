@@ -1,0 +1,173 @@
+{
+ "id": 10297,
+ "name": "mathematica-solve-11c2fd684202",
+ "title": "System x^2 + y^3 + 1 = 0, x + y^2 - 1 = 0",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve x^2 + y^3 + 1 = 0, x + y^2 - 1 = 0 for x, y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      "x",
+      2
+     ],
+     [
+      "power",
+      "y",
+      3
+     ],
+     1
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      "x",
+      [
+       "power",
+       "y",
+       2
+      ]
+     ],
+     1
+    ],
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         "x",
+         2
+        ],
+        [
+         "power",
+         "y",
+         3
+        ],
+        1
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         "x",
+         [
+          "power",
+          "y",
+          2
+         ]
+        ],
+        1
+       ],
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x^2 + y^3 + 1 = 0, x + y^2 - 1 = 0 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "-2.13039543476727879288",
+    "y": "-1.76929235423863141524"
+   },
+   {
+    "x": "0",
+    "y": "-1"
+   },
+   {
+    "x": "0.565197717383639396438 + i*-1.04342743589303215447",
+    "y": "0.88464617711931570762 + i*0.589742805022205501647"
+   },
+   {
+    "x": "0.565197717383639396438 + i*1.04342743589303215447",
+    "y": "0.88464617711931570762 + i*-0.589742805022205501647"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "e92fe2d5d2015321da01d486023aab87fdfa18e256e392f6f0dcccda5f2c5d75",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/79267",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

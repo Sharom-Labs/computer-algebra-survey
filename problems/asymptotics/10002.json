@@ -1,0 +1,80 @@
+{
+ "id": 10002,
+ "name": "mathematica-asymptotic-expansion-dc6072bd6b9e",
+ "title": "Asymptotic expansion of sin(x)",
+ "since": "2027.1",
+ "topic": "asymptotics",
+ "secondary_topics": [],
+ "subtopic": "asymptotic expansion",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The asymptotic expansion.",
+ "text": "asymptotic expansion of sin(x) as x -> 0, first 3 terms",
+ "problem": {
+  "at": 0,
+  "of": [
+   "sin",
+   "x"
+  ],
+  "operation": "asymptotic_expansion",
+  "terms": 3,
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "at": 0,
+     "name": "s1",
+     "of": [
+      "sin",
+      "x"
+     ],
+     "operation": "asymptotic_expansion",
+     "terms": 3,
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: asymptotic expansion of sin(x) as x -> 0, first 3 terms"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "last": "(1/120)*x^5",
+  "method": "expansion",
+  "value": "1*x^1 + -(1/6)*x^3 + (1/120)*x^5"
+ },
+ "reference": {
+  "how": "Quotient series in a local coordinate.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "f1fa5fe0024c4a19a46f97291a04023f846c7b51f1b417d61302c54710064a18",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/a/216551",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

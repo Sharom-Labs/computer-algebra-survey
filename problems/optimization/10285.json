@@ -1,0 +1,152 @@
+{
+ "id": 10285,
+ "name": "mathematica-minimize-a8da15ffd225",
+ "title": "Smallest value of x^2 + (y - 0.5)^2",
+ "since": "2027.1",
+ "topic": "optimization",
+ "secondary_topics": [],
+ "subtopic": "minimize",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The smallest value, and where it is.",
+ "text": "minimize x^2 + (y - 0.5)^2 over x, y with y >= 0, y >= x + 1",
+ "problem": {
+  "constraints": [
+   "list",
+   [
+    "ge",
+    "y",
+    0
+   ],
+   [
+    "ge",
+    "y",
+    [
+     "add",
+     "x",
+     1
+    ]
+   ]
+  ],
+  "of": [
+   "add",
+   [
+    "power",
+    "x",
+    2
+   ],
+   [
+    "power",
+    [
+     "subtract",
+     "y",
+     [
+      "decimal",
+      "0.5"
+     ]
+    ],
+    2
+   ]
+  ],
+  "operation": "minimize",
+  "variables": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "constraints": [
+      "list",
+      [
+       "ge",
+       "y",
+       0
+      ],
+      [
+       "ge",
+       "y",
+       [
+        "add",
+        "x",
+        1
+       ]
+      ]
+     ],
+     "name": "s1",
+     "of": [
+      "add",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "power",
+       [
+        "subtract",
+        "y",
+        [
+         "decimal",
+         "0.5"
+        ]
+       ],
+       2
+      ]
+     ],
+     "operation": "minimize",
+     "variables": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: minimize x^2 + (y - 0.5)^2 over x, y with y >= 0, y >= x + 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "optimum",
+  "value": "0.125"
+ },
+ "reference": {
+  "how": "Quadratic optimality with linear constraints.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "45e341cd3a608f6f49b2c2baab7213873e56468dbf0d2e7d258e0992762991bc",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/61256",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

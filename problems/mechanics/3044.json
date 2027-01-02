@@ -12,7 +12,7 @@
  "origin_kind": "question",
  "drawn": "chosen",
  "wanted": "The accelerations of the wedge and of the block for L = M v^2/2 + m((v + u)^2 tan(h)^2 + u^2)/2 + m g (x + y) tan(h).",
- "text": "accelerations of x, y (velocities v, u) for the Lagrangian M*v^2/2 + m/2*((v + u)^2*tan(h)^2 + u^2) + m*g*(x + y)*tan(h)",
+ "text": "accelerations of x, y (velocities v, u) for the Lagrangian M*v^2/2 + m/2*((v + u)^2*tan(h)^2 + u^2) + m*g*(x + y)*tan(h), for h < 3/2",
  "problem": {
   "operation": "accelerations",
   "of": [

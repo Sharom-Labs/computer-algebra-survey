@@ -1,0 +1,115 @@
+{
+ "id": 10274,
+ "name": "mathematica-maximize-cdddff3793d8",
+ "title": "Largest value of -5*x^2 + 2*x + 3",
+ "since": "2027.1",
+ "topic": "optimization",
+ "secondary_topics": [],
+ "subtopic": "maximize",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The largest value, and where it is.",
+ "text": "maximize -5*x^2 + 2*x + 3 over x",
+ "problem": {
+  "of": [
+   "add",
+   [
+    "multiply",
+    -5,
+    [
+     "power",
+     "x",
+     2
+    ]
+   ],
+   [
+    "multiply",
+    2,
+    "x"
+   ],
+   3
+  ],
+  "operation": "maximize",
+  "variables": [
+   "list",
+   "x"
+  ],
+  "constraints": [
+   "list"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "add",
+      [
+       "multiply",
+       -5,
+       [
+        "power",
+        "x",
+        2
+       ]
+      ],
+      [
+       "multiply",
+       2,
+       "x"
+      ],
+      3
+     ],
+     "operation": "maximize",
+     "variables": [
+      "list",
+      "x"
+     ],
+     "constraints": [
+      "list"
+     ]
+    }
+   ],
+   "text": [
+    "s1: maximize -5*x^2 + 2*x + 3 over x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "optimum",
+  "value": "3.2"
+ },
+ "reference": {
+  "how": "Quadratic optimality with linear constraints.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "b153e55857d1fd414761abac29222dd4579a63d54dffcfb28a283dd2f897afc6",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/110541",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

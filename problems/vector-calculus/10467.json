@@ -1,0 +1,111 @@
+{
+ "id": 10467,
+ "name": "mathematica-gradient-8bebca6c7f42",
+ "title": "Gradient of x^2 + y^2 - 1",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "gradient",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The gradient.",
+ "text": "gradient of x^2 + y^2 - 1",
+ "problem": {
+  "coordinates": [
+   "list",
+   "x",
+   "y"
+  ],
+  "of": [
+   "subtract",
+   [
+    "add",
+    [
+     "power",
+     "x",
+     2
+    ],
+    [
+     "power",
+     "y",
+     2
+    ]
+   ],
+   1
+  ],
+  "operation": "gradient"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "coordinates": [
+      "list",
+      "x",
+      "y"
+     ],
+     "name": "s1",
+     "of": [
+      "subtract",
+      [
+       "add",
+       [
+        "power",
+        "x",
+        2
+       ],
+       [
+        "power",
+        "y",
+        2
+       ]
+      ],
+      1
+     ],
+     "operation": "gradient"
+    }
+   ],
+   "text": [
+    "s1: gradient of x^2 + y^2 - 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "vector_operation"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "790342c1e4486f2c09583d0e33a4da7d5b81c07e23ac0b9b964a8e596561fc8a",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/a/246551",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

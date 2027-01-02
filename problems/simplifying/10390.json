@@ -1,0 +1,166 @@
+{
+ "id": 10390,
+ "name": "mathematica-simplify-99c30b5d78ee",
+ "title": "Shorter form of 4*x^3 + 5*x^2 + 3 - 3*(2*x^2 - 6*x + 1)",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "simplify",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The shorter form.",
+ "text": "simplify 4*x^3 + 5*x^2 + 3 - 3*(2*x^2 - 6*x + 1)",
+ "problem": {
+  "of": [
+   "subtract",
+   [
+    "add",
+    [
+     "multiply",
+     4,
+     [
+      "power",
+      "x",
+      3
+     ]
+    ],
+    [
+     "multiply",
+     5,
+     [
+      "power",
+      "x",
+      2
+     ]
+    ],
+    3
+   ],
+   [
+    "multiply",
+    3,
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "multiply",
+       2,
+       [
+        "power",
+        "x",
+        2
+       ]
+      ],
+      [
+       "multiply",
+       6,
+       "x"
+      ]
+     ],
+     1
+    ]
+   ]
+  ],
+  "operation": "simplify"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "subtract",
+      [
+       "add",
+       [
+        "multiply",
+        4,
+        [
+         "power",
+         "x",
+         3
+        ]
+       ],
+       [
+        "multiply",
+        5,
+        [
+         "power",
+         "x",
+         2
+        ]
+       ],
+       3
+      ],
+      [
+       "multiply",
+       3,
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "multiply",
+          2,
+          [
+           "power",
+           "x",
+           2
+          ]
+         ],
+         [
+          "multiply",
+          6,
+          "x"
+         ]
+        ],
+        1
+       ]
+      ]
+     ],
+     "operation": "simplify"
+    }
+   ],
+   "text": [
+    "s1: simplify 4*x^3 + 5*x^2 + 3 - 3*(2*x^2 - 6*x + 1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "short_form": true,
+  "value": "18*x + -1*x^2 + 4*x^3"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "72acbeef4d6103f92a030a3bbff84128c5b86d3896b624895a711279291d8788",
+  "site": "Published program or test",
+  "url": "https://github.com/roshanjrajan/Mathematica-CS_Sail_2016/blob/534170a550e540ffe9c8347905c78e2be8d17504/PracticeCdf.cdf",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

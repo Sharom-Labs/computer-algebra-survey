@@ -1,0 +1,161 @@
+{
+ "id": 10384,
+ "name": "fricas-simplify-992d7d4e8853",
+ "title": "Shorter form of exp((exp(a) + 1)/exp(b))*exp(-(2*exp(a) + 1)/exp(b))",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "simplify",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The shorter form.",
+ "text": "simplify exp((exp(a) + 1)/exp(b))*exp(-(2*exp(a) + 1)/exp(b))",
+ "problem": {
+  "of": [
+   "multiply",
+   [
+    "exp",
+    [
+     "divide",
+     [
+      "add",
+      [
+       "exp",
+       "a"
+      ],
+      1
+     ],
+     [
+      "exp",
+      "b"
+     ]
+    ]
+   ],
+   [
+    "exp",
+    [
+     "divide",
+     [
+      "negate",
+      [
+       "add",
+       [
+        "multiply",
+        2,
+        [
+         "exp",
+         "a"
+        ]
+       ],
+       1
+      ]
+     ],
+     [
+      "exp",
+      "b"
+     ]
+    ]
+   ]
+  ],
+  "operation": "simplify"
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "exp",
+       [
+        "divide",
+        [
+         "add",
+         [
+          "exp",
+          "a"
+         ],
+         1
+        ],
+        [
+         "exp",
+         "b"
+        ]
+       ]
+      ],
+      [
+       "exp",
+       [
+        "divide",
+        [
+         "negate",
+         [
+          "add",
+          [
+           "multiply",
+           2,
+           [
+            "exp",
+            "a"
+           ]
+          ],
+          1
+         ]
+        ],
+        [
+         "exp",
+         "b"
+        ]
+       ]
+      ]
+     ],
+     "operation": "simplify"
+    }
+   ],
+   "text": [
+    "s1: simplify exp((exp(a) + 1)/exp(b))*exp(-(2*exp(a) + 1)/exp(b))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "short_form": true,
+  "value": "exp(-exp(a - b))"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "BSD-3-Clause",
+  "sha256": "235d1a82a03feb867b5c3bf96c36fb63476c16e555b2316f73c40d11ddbc28a1",
+  "site": "Published program or test",
+  "url": "https://github.com/fricas/fricas/blob/master/src/input/bugs2017.input#L65",
+  "written_for": "FriCAS"
+ },
+ "converted": "by program"
+}

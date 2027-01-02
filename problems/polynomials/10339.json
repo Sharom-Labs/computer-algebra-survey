@@ -1,0 +1,133 @@
+{
+ "id": 10339,
+ "name": "mathematica-expand-de3967b02ef1",
+ "title": "Expanded form of (-11 + 4*v_i + x)*(-12 + 4*v_i + x)*(-13 + 4*v_i + x)",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "expand",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The expanded form.",
+ "text": "expand (-11 + 4*v_i + x)*(-12 + 4*v_i + x)*(-13 + 4*v_i + x)",
+ "problem": {
+  "of": [
+   "multiply",
+   [
+    "add",
+    -11,
+    [
+     "multiply",
+     4,
+     "v_i"
+    ],
+    "x"
+   ],
+   [
+    "add",
+    -12,
+    [
+     "multiply",
+     4,
+     "v_i"
+    ],
+    "x"
+   ],
+   [
+    "add",
+    -13,
+    [
+     "multiply",
+     4,
+     "v_i"
+    ],
+    "x"
+   ]
+  ],
+  "operation": "expand"
+ },
+ "symbols": {
+  "v_i": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "add",
+       -11,
+       [
+        "multiply",
+        4,
+        "v_i"
+       ],
+       "x"
+      ],
+      [
+       "add",
+       -12,
+       [
+        "multiply",
+        4,
+        "v_i"
+       ],
+       "x"
+      ],
+      [
+       "add",
+       -13,
+       [
+        "multiply",
+        4,
+        "v_i"
+       ],
+       "x"
+      ]
+     ],
+     "operation": "expand"
+    }
+   ],
+   "text": [
+    "s1: expand (-11 + 4*v_i + x)*(-12 + 4*v_i + x)*(-13 + 4*v_i + x)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expanded"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "dc4ec8c49d2708822281b63132b72082fa705de631972e196f578cd9af9e4b42",
+  "site": "Published program or test",
+  "url": "https://github.com/Swicano/AdventCode/blob/3b6f425c773f05911bcc8d8d2f3cf5eb64bfdeff/day4%20Code%20Advent.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

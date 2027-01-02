@@ -1,0 +1,100 @@
+{
+ "id": 10149,
+ "name": "reduce-limit-d3359335f9f1",
+ "title": "Limit of (sin(x) - x)/x^3 as x goes to 0",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limit",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of (sin(x) - x)/x^3 as x -> 0",
+ "problem": {
+  "of": [
+   "divide",
+   [
+    "subtract",
+    [
+     "sin",
+     "x"
+    ],
+    "x"
+   ],
+   [
+    "power",
+    "x",
+    3
+   ]
+  ],
+  "operation": "limit",
+  "to": 0,
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "subtract",
+       [
+        "sin",
+        "x"
+       ],
+       "x"
+      ],
+      [
+       "power",
+       "x",
+       3
+      ]
+     ],
+     "operation": "limit",
+     "to": 0,
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: limit of (sin(x) - x)/x^3 as x -> 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "BSD-2-Clause",
+  "sha256": "8bed70c96f44f8ad9fd94423f93c7cd2685b1ebd638b8b4c6a23dcfaaec7f4bf",
+  "site": "Published program or test",
+  "url": "https://reduce-algebra.sourceforge.io/",
+  "written_for": "REDUCE"
+ },
+ "converted": "by program"
+}

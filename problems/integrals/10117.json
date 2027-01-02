@@ -1,0 +1,238 @@
+{
+ "id": 10117,
+ "name": "mathematica-integrate-c6389d058eb9",
+ "title": "Integral of an expression with sqrt from 0 to oo",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The integral, without an integral sign.",
+ "text": "integrate e^(-r/2)*(1 - r/2)/sqrt(2)*(-1/r)*(e^(-r/2)*(1 - r/2)/sqrt(2))*r^2 by r from 0 to oo",
+ "problem": {
+  "from": 0,
+  "of": [
+   "multiply",
+   [
+    "divide",
+    [
+     "multiply",
+     [
+      "power",
+      [
+       "const",
+       "e"
+      ],
+      [
+       "divide",
+       [
+        "negate",
+        "r"
+       ],
+       2
+      ]
+     ],
+     [
+      "subtract",
+      1,
+      [
+       "divide",
+       "r",
+       2
+      ]
+     ]
+    ],
+    [
+     "sqrt",
+     2
+    ]
+   ],
+   [
+    "divide",
+    -1,
+    "r"
+   ],
+   [
+    "divide",
+    [
+     "multiply",
+     [
+      "power",
+      [
+       "const",
+       "e"
+      ],
+      [
+       "divide",
+       [
+        "negate",
+        "r"
+       ],
+       2
+      ]
+     ],
+     [
+      "subtract",
+      1,
+      [
+       "divide",
+       "r",
+       2
+      ]
+     ]
+    ],
+    [
+     "sqrt",
+     2
+    ]
+   ],
+   [
+    "power",
+    "r",
+    2
+   ]
+  ],
+  "operation": "integrate",
+  "to": [
+   "const",
+   "oo"
+  ],
+  "variable": "r"
+ },
+ "symbols": {
+  "r": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 0,
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "divide",
+       [
+        "multiply",
+        [
+         "power",
+         [
+          "const",
+          "e"
+         ],
+         [
+          "divide",
+          [
+           "negate",
+           "r"
+          ],
+          2
+         ]
+        ],
+        [
+         "subtract",
+         1,
+         [
+          "divide",
+          "r",
+          2
+         ]
+        ]
+       ],
+       [
+        "sqrt",
+        2
+       ]
+      ],
+      [
+       "divide",
+       -1,
+       "r"
+      ],
+      [
+       "divide",
+       [
+        "multiply",
+        [
+         "power",
+         [
+          "const",
+          "e"
+         ],
+         [
+          "divide",
+          [
+           "negate",
+           "r"
+          ],
+          2
+         ]
+        ],
+        [
+         "subtract",
+         1,
+         [
+          "divide",
+          "r",
+          2
+         ]
+        ]
+       ],
+       [
+        "sqrt",
+        2
+       ]
+      ],
+      [
+       "power",
+       "r",
+       2
+      ]
+     ],
+     "operation": "integrate",
+     "to": [
+      "const",
+      "oo"
+     ],
+     "variable": "r"
+    }
+   ],
+   "text": [
+    "s1: integrate e^(-r/2)*(1 - r/2)/sqrt(2)*(-1/r)*(e^(-r/2)*(1 - r/2)/sqrt(2))*r^2 by r from 0 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "4b462f5c55a5fc721962d27dffb399b5d8a91ac73a041b945ef420f162eab7ae",
+  "site": "Stack Exchange",
+  "url": "https://physics.stackexchange.com/q/749155",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

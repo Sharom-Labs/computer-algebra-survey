@@ -1,0 +1,151 @@
+{
+ "id": 10198,
+ "name": "mathematica-determinant-c5d2744338c3",
+ "title": "Determinant of a 2 by 2 matrix",
+ "since": "2027.1",
+ "topic": "matrices",
+ "secondary_topics": [],
+ "subtopic": "determinant",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The determinant.",
+ "text": "determinant matrix([-sin(phi), cos(phi)*cos(theta)], [cos(phi), cos(theta)*sin(phi)])",
+ "problem": {
+  "of": [
+   "matrix",
+   [
+    "list",
+    [
+     "negate",
+     [
+      "sin",
+      "phi"
+     ]
+    ],
+    [
+     "multiply",
+     [
+      "cos",
+      "phi"
+     ],
+     [
+      "cos",
+      "theta"
+     ]
+    ]
+   ],
+   [
+    "list",
+    [
+     "cos",
+     "phi"
+    ],
+    [
+     "multiply",
+     [
+      "cos",
+      "theta"
+     ],
+     [
+      "sin",
+      "phi"
+     ]
+    ]
+   ]
+  ],
+  "operation": "determinant"
+ },
+ "symbols": {
+  "phi": {
+   "domain": "complex"
+  },
+  "theta": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "matrix",
+      [
+       "list",
+       [
+        "negate",
+        [
+         "sin",
+         "phi"
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "cos",
+         "phi"
+        ],
+        [
+         "cos",
+         "theta"
+        ]
+       ]
+      ],
+      [
+       "list",
+       [
+        "cos",
+        "phi"
+       ],
+       [
+        "multiply",
+        [
+         "cos",
+         "theta"
+        ],
+        [
+         "sin",
+         "phi"
+        ]
+       ]
+      ]
+     ],
+     "operation": "determinant"
+    }
+   ],
+   "text": [
+    "s1: determinant matrix([-sin(phi), cos(phi)*cos(theta)], [cos(phi), cos(theta)*sin(phi)])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "6406f5ba90cfbc46aa44c25760975289de950917559fec6caeb1ece19199f48e",
+  "site": "Published program or test",
+  "url": "https://github.com/pcmagic/stokes_flow/blob/464d512d3739eee77b33d1ebf2f27dae6cfa0423/head_Force/dtheta_dphi_dpsi_2.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

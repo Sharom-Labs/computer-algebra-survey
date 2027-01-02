@@ -1,0 +1,145 @@
+{
+ "id": 10134,
+ "name": "mathematica-limit-a71277bc9082",
+ "title": "Limit of integral(exp(-t)/t, t, 1, 1 + x^2)/(3*x^2) as x goes to 0",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limit",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of integral(exp(-t)/t, t, 1, 1 + x^2)/(3*x^2) as x -> 0",
+ "problem": {
+  "of": [
+   "divide",
+   [
+    "integral",
+    [
+     "divide",
+     [
+      "exp",
+      [
+       "negate",
+       "t"
+      ]
+     ],
+     "t"
+    ],
+    "t",
+    1,
+    [
+     "add",
+     1,
+     [
+      "power",
+      "x",
+      2
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    3,
+    [
+     "power",
+     "x",
+     2
+    ]
+   ]
+  ],
+  "operation": "limit",
+  "to": 0,
+  "variable": "x"
+ },
+ "symbols": {
+  "t": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "integral",
+       [
+        "divide",
+        [
+         "exp",
+         [
+          "negate",
+          "t"
+         ]
+        ],
+        "t"
+       ],
+       "t",
+       1,
+       [
+        "add",
+        1,
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       3,
+       [
+        "power",
+        "x",
+        2
+       ]
+      ]
+     ],
+     "operation": "limit",
+     "to": 0,
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: limit of integral(exp(-t)/t, t, 1, 1 + x^2)/(3*x^2) as x -> 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "018d0ed0e1ab80cb13592ee0bc21a83dfc292986a7fcf7731c5e9f242519c495",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/a/280446",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,122 @@
+{
+ "id": 10057,
+ "name": "mathematica-solve-257344bbd4ed",
+ "title": "Equation 6*x + 5*y = 2",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve 6*x + 5*y = 2 for x",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      6,
+      "x"
+     ],
+     [
+      "multiply",
+      5,
+      "y"
+     ]
+    ],
+    2
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         6,
+         "x"
+        ],
+        [
+         "multiply",
+         5,
+         "y"
+        ]
+       ],
+       2
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 6*x + 5*y = 2 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "-(5*y + -1*2)/6"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "2b24da6cc0366d1daa6c0a9bf6af72d102af1877cecf09ed389293b2d9b462c8",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1315019",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

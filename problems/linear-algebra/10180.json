@@ -1,0 +1,229 @@
+{
+ "id": 10180,
+ "name": "reduce-solve-ac1e17d192c9",
+ "title": "System of 3 equations for x1, x2, x3",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "solve",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve 2*x1 + x2 + 3*x3 - 9 = 0, x1 - 2*x2 + x3 + 2 = 0, 3*x1 + 2*x2 + 2*x3 - 7 = 0 for x1, x2, x3",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "multiply",
+       2,
+       "x1"
+      ],
+      "x2",
+      [
+       "multiply",
+       3,
+       "x3"
+      ]
+     ],
+     9
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "subtract",
+      "x1",
+      [
+       "multiply",
+       2,
+       "x2"
+      ]
+     ],
+     "x3",
+     2
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "multiply",
+       3,
+       "x1"
+      ],
+      [
+       "multiply",
+       2,
+       "x2"
+      ],
+      [
+       "multiply",
+       2,
+       "x3"
+      ]
+     ],
+     7
+    ],
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x1",
+   "x2",
+   "x3"
+  ]
+ },
+ "symbols": {
+  "x1": {
+   "domain": "complex"
+  },
+  "x2": {
+   "domain": "complex"
+  },
+  "x3": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "multiply",
+          2,
+          "x1"
+         ],
+         "x2",
+         [
+          "multiply",
+          3,
+          "x3"
+         ]
+        ],
+        9
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "subtract",
+         "x1",
+         [
+          "multiply",
+          2,
+          "x2"
+         ]
+        ],
+        "x3",
+        2
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "multiply",
+          3,
+          "x1"
+         ],
+         [
+          "multiply",
+          2,
+          "x2"
+         ],
+         [
+          "multiply",
+          2,
+          "x3"
+         ]
+        ],
+        7
+       ],
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x1",
+      "x2",
+      "x3"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 2*x1 + x2 + 3*x3 - 9 = 0, x1 - 2*x2 + x3 + 2 = 0, 3*x1 + 2*x2 + 2*x3 - 7 = 0 for x1, x2, x3"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x1": "6/13*(2*0 + 0 + 3*0 - 9 - 0) + -4/13*(0 - 2*0 + 0 + 2 - 0) + -7/13*(3*0 + 2*0 + 2*0 - 7 - 0)",
+    "x2": "-1/13*(2*0 + 0 + 3*0 - 9 - 0) + 5/13*(0 - 2*0 + 0 + 2 - 0) + -1/13*(3*0 + 2*0 + 2*0 - 7 - 0)",
+    "x3": "-8/13*(2*0 + 0 + 3*0 - 9 - 0) + 1/13*(0 - 2*0 + 0 + 2 - 0) + 5/13*(3*0 + 2*0 + 2*0 - 7 - 0)"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "BSD-2-Clause",
+  "sha256": "86cf5f803a3f3f3b38fb3072a8fba11434bad97a95bf6c1b27560056aa531660",
+  "site": "Published program or test",
+  "url": "https://github.com/reduce-algebra/reduce-algebra/blob/c15fb7cacb44248067de01d6239beac32b4a06ab/packages/solve/solve.tst",
+  "written_for": "REDUCE"
+ },
+ "converted": "by program"
+}

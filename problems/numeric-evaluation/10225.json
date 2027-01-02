@@ -1,0 +1,189 @@
+{
+ "id": 10225,
+ "name": "mathematica-evaluate-32c3fc60c7d8",
+ "title": "Decimal digits of 4 + 1/(1 + 1/(3 + 1/(1 + 1/(8 + 4 - 4))))",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "evaluate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The digits.",
+ "text": "4 + 1/(1 + 1/(3 + 1/(1 + 1/(8 + 4 - 4)))) to 15 digits",
+ "problem": {
+  "digits": [
+   15
+  ],
+  "of": [
+   "add",
+   4,
+   [
+    "divide",
+    1,
+    [
+     "add",
+     1,
+     [
+      "divide",
+      1,
+      [
+       "add",
+       3,
+       [
+        "divide",
+        1,
+        [
+         "add",
+         1,
+         [
+          "divide",
+          1,
+          [
+           "subtract",
+           [
+            "add",
+            8,
+            4
+           ],
+           4
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "operation": "evaluate"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "digits": [
+      15
+     ],
+     "name": "s1",
+     "of": [
+      "add",
+      4,
+      [
+       "divide",
+       1,
+       [
+        "add",
+        1,
+        [
+         "divide",
+         1,
+         [
+          "add",
+          3,
+          [
+           "divide",
+           1,
+           [
+            "add",
+            1,
+            [
+             "divide",
+             1,
+             [
+              "subtract",
+              [
+               "add",
+               8,
+               4
+              ],
+              4
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ],
+     "operation": "evaluate"
+    }
+   ],
+   "text": [
+    "s1: 4 + 1/(1 + 1/(3 + 1/(1 + 1/(8 + 4 - 4)))) to 15 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": [
+   "add",
+   4,
+   [
+    "divide",
+    1,
+    [
+     "add",
+     1,
+     [
+      "divide",
+      1,
+      [
+       "add",
+       3,
+       [
+        "divide",
+        1,
+        [
+         "add",
+         1,
+         [
+          "divide",
+          1,
+          [
+           "subtract",
+           [
+            "add",
+            8,
+            4
+           ],
+           4
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "Unlicense",
+  "sha256": "58400564bbc7d4432e6a5b1373ab28e81b4453a3afdbe9dbe647c8b3f67b5511",
+  "site": "Published program or test",
+  "url": "https://github.com/itteerde/OpenCourseWare/blob/1bc11b396c80595675a2f3d08a500ad87e47553d/Computer%20Science/Programming%20Languages/Mathematica/Project%20Euler/p0064.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

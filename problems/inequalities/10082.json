@@ -1,0 +1,121 @@
+{
+ "id": 10082,
+ "name": "mathematica-solve-199cd803784c",
+ "title": "2 equations and inequalities",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve -5 < x^3, x^3 < 5 for x",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "lt",
+    -5,
+    [
+     "power",
+     "x",
+     3
+    ]
+   ],
+   [
+    "lt",
+    [
+     "power",
+     "x",
+     3
+    ],
+    5
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "lt",
+       -5,
+       [
+        "power",
+        "x",
+        3
+       ]
+      ],
+      [
+       "lt",
+       [
+        "power",
+        "x",
+        3
+       ],
+       5
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve -5 < x^3, x^3 < 5 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "region",
+  "points": [
+   "-2.70997594667669698935",
+   "0",
+   "2.70997594667669698935"
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "53053bdeca8bfa6c9a657db8b544718d7ba5e37a09a6e57c758f0f4d9cc681dc",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/304084",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

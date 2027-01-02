@@ -1,0 +1,106 @@
+{
+ "id": 10145,
+ "name": "reduce-limit-6b63e2b0986f",
+ "title": "Limit of log(1 + 1/x)*sin(x) as x goes to 0",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limit",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of log(1 + 1/x)*sin(x) as x -> 0",
+ "problem": {
+  "of": [
+   "multiply",
+   [
+    "log",
+    [
+     "add",
+     1,
+     [
+      "divide",
+      1,
+      "x"
+     ]
+    ]
+   ],
+   [
+    "sin",
+    "x"
+   ]
+  ],
+  "operation": "limit",
+  "to": 0,
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "log",
+       [
+        "add",
+        1,
+        [
+         "divide",
+         1,
+         "x"
+        ]
+       ]
+      ],
+      [
+       "sin",
+       "x"
+      ]
+     ],
+     "operation": "limit",
+     "to": 0,
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: limit of log(1 + 1/x)*sin(x) as x -> 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "BSD-2-Clause",
+  "sha256": "d7e8bc24aacee8685f97701479a77d3103da8f4d18c2d2063fcf73b8656bd435",
+  "site": "Published program or test",
+  "url": "https://reduce-algebra.sourceforge.io/",
+  "written_for": "REDUCE"
+ },
+ "converted": "by program"
+}

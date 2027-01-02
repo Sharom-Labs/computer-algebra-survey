@@ -1,0 +1,159 @@
+{
+ "id": 10248,
+ "name": "mathematica-solve-ode-3c8a67364bc2",
+ "title": "Differential equation derivative(f(t), t, 1) + v/V*f(t) = m/V",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "solve ode",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The solution.",
+ "text": "solve derivative(f(t), t, 1) + v/V*f(t) = m/V for f",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "call",
+       "f",
+       "t"
+      ],
+      "t",
+      1
+     ],
+     [
+      "multiply",
+      [
+       "divide",
+       "v",
+       "V"
+      ],
+      [
+       "call",
+       "f",
+       "t"
+      ]
+     ]
+    ],
+    [
+     "divide",
+     "m",
+     "V"
+    ]
+   ]
+  ],
+  "functions": [
+   "f"
+  ],
+  "operation": "solve_ode",
+  "variable": "t"
+ },
+ "symbols": {
+  "V": {
+   "domain": "complex"
+  },
+  "m": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "real"
+  },
+  "v": {
+   "domain": "complex"
+  }
+ },
+ "functions": [
+  "f"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "f",
+          "t"
+         ],
+         "t",
+         1
+        ],
+        [
+         "multiply",
+         [
+          "divide",
+          "v",
+          "V"
+         ],
+         [
+          "call",
+          "f",
+          "t"
+         ]
+        ]
+       ],
+       [
+        "divide",
+        "m",
+        "V"
+       ]
+      ]
+     ],
+     "functions": [
+      "f"
+     ],
+     "name": "s1",
+     "operation": "solve_ode",
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: solve derivative(f(t), t, 1) + v/V*f(t) = m/V for f"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "constants": 1,
+  "linear": true,
+  "method": "ode"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "6d39dc3d2f11fb3ea58c2f8eb0ffe7df16f8b726d72eb28e78716a4bf5d4203d",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/q/455577",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,156 @@
+{
+ "id": 10286,
+ "name": "mathematica-minimize-b48d2c1f47f8",
+ "title": "Smallest value of (a + i*b)*(a - i*b)",
+ "since": "2027.1",
+ "topic": "optimization",
+ "secondary_topics": [],
+ "subtopic": "minimize",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The smallest value, and where it is.",
+ "text": "minimize (a + i*b)*(a - i*b) over a, b with a + b = 5",
+ "problem": {
+  "constraints": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     "a",
+     "b"
+    ],
+    5
+   ]
+  ],
+  "of": [
+   "multiply",
+   [
+    "add",
+    "a",
+    [
+     "multiply",
+     [
+      "const",
+      "i"
+     ],
+     "b"
+    ]
+   ],
+   [
+    "subtract",
+    "a",
+    [
+     "multiply",
+     [
+      "const",
+      "i"
+     ],
+     "b"
+    ]
+   ]
+  ],
+  "operation": "minimize",
+  "variables": [
+   "list",
+   "a",
+   "b"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "real"
+  },
+  "b": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "constraints": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        "a",
+        "b"
+       ],
+       5
+      ]
+     ],
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "add",
+       "a",
+       [
+        "multiply",
+        [
+         "const",
+         "i"
+        ],
+        "b"
+       ]
+      ],
+      [
+       "subtract",
+       "a",
+       [
+        "multiply",
+        [
+         "const",
+         "i"
+        ],
+        "b"
+       ]
+      ]
+     ],
+     "operation": "minimize",
+     "variables": [
+      "list",
+      "a",
+      "b"
+     ]
+    }
+   ],
+   "text": [
+    "s1: minimize (a + i*b)*(a - i*b) over a, b with a + b = 5"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "optimum",
+  "value": "12.5"
+ },
+ "reference": {
+  "how": "Quadratic optimality with linear constraints.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "ab8777ff3a0a47be74b5593324a7dde2a548ec1a592bfeddea65b7639306b253",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/11920",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

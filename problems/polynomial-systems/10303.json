@@ -1,0 +1,203 @@
+{
+ "id": 10303,
+ "name": "mathematica-solve-3808600f87be",
+ "title": "System x^2/400 + y^2/256 = 1, x^2/144 - y^2/289 = 1",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve x^2/400 + y^2/256 = 1, x^2/144 - y^2/289 = 1 for x, y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "divide",
+      [
+       "power",
+       "x",
+       2
+      ],
+      400
+     ],
+     [
+      "divide",
+      [
+       "power",
+       "y",
+       2
+      ],
+      256
+     ]
+    ],
+    1
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "divide",
+      [
+       "power",
+       "x",
+       2
+      ],
+      144
+     ],
+     [
+      "divide",
+      [
+       "power",
+       "y",
+       2
+      ],
+      289
+     ]
+    ],
+    1
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "divide",
+         [
+          "power",
+          "x",
+          2
+         ],
+         400
+        ],
+        [
+         "divide",
+         [
+          "power",
+          "y",
+          2
+         ],
+         256
+        ]
+       ],
+       1
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "divide",
+         [
+          "power",
+          "x",
+          2
+         ],
+         144
+        ],
+        [
+         "divide",
+         [
+          "power",
+          "y",
+          2
+         ],
+         289
+        ]
+       ],
+       1
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x^2/400 + y^2/256 = 1, x^2/144 - y^2/289 = 1 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "14.3491388489619752358",
+    "y": "-11.1456456586262658865"
+   },
+   {
+    "x": "14.3491388489619752358",
+    "y": "11.1456456586262658865"
+   },
+   {
+    "x": "-14.3491388489619752358",
+    "y": "-11.1456456586262658865"
+   },
+   {
+    "x": "-14.3491388489619752358",
+    "y": "11.1456456586262658865"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "c748a5d6162e2721ba3439d5d4e92e8859aa06383fcb2c127094f5eee33d1034",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/234477",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

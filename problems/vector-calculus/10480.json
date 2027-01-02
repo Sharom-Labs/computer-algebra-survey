@@ -1,0 +1,111 @@
+{
+ "id": 10480,
+ "name": "mathematica-laplacian-d60c7fc3d672",
+ "title": "Laplacian of x/(x^2 + y^2)",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "laplacian",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The Laplacian.",
+ "text": "laplacian of x/(x^2 + y^2)",
+ "problem": {
+  "coordinates": [
+   "list",
+   "x",
+   "y"
+  ],
+  "of": [
+   "divide",
+   "x",
+   [
+    "add",
+    [
+     "power",
+     "x",
+     2
+    ],
+    [
+     "power",
+     "y",
+     2
+    ]
+   ]
+  ],
+  "operation": "laplacian"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "coordinates": [
+      "list",
+      "x",
+      "y"
+     ],
+     "name": "s1",
+     "of": [
+      "divide",
+      "x",
+      [
+       "add",
+       [
+        "power",
+        "x",
+        2
+       ],
+       [
+        "power",
+        "y",
+        2
+       ]
+      ]
+     ],
+     "operation": "laplacian"
+    }
+   ],
+   "text": [
+    "s1: laplacian of x/(x^2 + y^2)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "vector_operation"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "a321947fab9c037af056eb84a94fe228813b6103de77c484ca34211bb7e2ef5b",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/140418",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

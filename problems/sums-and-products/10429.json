@@ -1,0 +1,451 @@
+{
+ "id": 10429,
+ "name": "mathematica-sum-c65ea1ae4cb0",
+ "title": "Sum of an expression with sqrt from 1 to 100",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "sum",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The sum, without a sum sign.",
+ "text": "sum 100^3*(2*k - 1)^2*((k - 1)*k*(sqrt(1 + 0.7^2) - 1)^2 + 100^2*0.7^2)/((k - 1)^2*(sqrt(1 + 0.7^2) - 1)^2 + 100^2*0.7^2)^2/(k^2*(sqrt(1 + 0.7^2) - 1)^2 + 100^2*0.7^2)^2 for k from 1 to 100",
+ "problem": {
+  "from": 1,
+  "of": [
+   "divide",
+   [
+    "divide",
+    [
+     "multiply",
+     [
+      "power",
+      100,
+      3
+     ],
+     [
+      "power",
+      [
+       "subtract",
+       [
+        "multiply",
+        2,
+        "k"
+       ],
+       1
+      ],
+      2
+     ],
+     [
+      "add",
+      [
+       "multiply",
+       [
+        "subtract",
+        "k",
+        1
+       ],
+       "k",
+       [
+        "power",
+        [
+         "subtract",
+         [
+          "sqrt",
+          [
+           "add",
+           1,
+           [
+            "power",
+            [
+             "decimal",
+             "0.7"
+            ],
+            2
+           ]
+          ]
+         ],
+         1
+        ],
+        2
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "power",
+        100,
+        2
+       ],
+       [
+        "power",
+        [
+         "decimal",
+         "0.7"
+        ],
+        2
+       ]
+      ]
+     ]
+    ],
+    [
+     "power",
+     [
+      "add",
+      [
+       "multiply",
+       [
+        "power",
+        [
+         "subtract",
+         "k",
+         1
+        ],
+        2
+       ],
+       [
+        "power",
+        [
+         "subtract",
+         [
+          "sqrt",
+          [
+           "add",
+           1,
+           [
+            "power",
+            [
+             "decimal",
+             "0.7"
+            ],
+            2
+           ]
+          ]
+         ],
+         1
+        ],
+        2
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "power",
+        100,
+        2
+       ],
+       [
+        "power",
+        [
+         "decimal",
+         "0.7"
+        ],
+        2
+       ]
+      ]
+     ],
+     2
+    ]
+   ],
+   [
+    "power",
+    [
+     "add",
+     [
+      "multiply",
+      [
+       "power",
+       "k",
+       2
+      ],
+      [
+       "power",
+       [
+        "subtract",
+        [
+         "sqrt",
+         [
+          "add",
+          1,
+          [
+           "power",
+           [
+            "decimal",
+            "0.7"
+           ],
+           2
+          ]
+         ]
+        ],
+        1
+       ],
+       2
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "power",
+       100,
+       2
+      ],
+      [
+       "power",
+       [
+        "decimal",
+        "0.7"
+       ],
+       2
+      ]
+     ]
+    ],
+    2
+   ]
+  ],
+  "operation": "sum",
+  "to": 100,
+  "variable": "k"
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 1,
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "divide",
+       [
+        "multiply",
+        [
+         "power",
+         100,
+         3
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          [
+           "multiply",
+           2,
+           "k"
+          ],
+          1
+         ],
+         2
+        ],
+        [
+         "add",
+         [
+          "multiply",
+          [
+           "subtract",
+           "k",
+           1
+          ],
+          "k",
+          [
+           "power",
+           [
+            "subtract",
+            [
+             "sqrt",
+             [
+              "add",
+              1,
+              [
+               "power",
+               [
+                "decimal",
+                "0.7"
+               ],
+               2
+              ]
+             ]
+            ],
+            1
+           ],
+           2
+          ]
+         ],
+         [
+          "multiply",
+          [
+           "power",
+           100,
+           2
+          ],
+          [
+           "power",
+           [
+            "decimal",
+            "0.7"
+           ],
+           2
+          ]
+         ]
+        ]
+       ],
+       [
+        "power",
+        [
+         "add",
+         [
+          "multiply",
+          [
+           "power",
+           [
+            "subtract",
+            "k",
+            1
+           ],
+           2
+          ],
+          [
+           "power",
+           [
+            "subtract",
+            [
+             "sqrt",
+             [
+              "add",
+              1,
+              [
+               "power",
+               [
+                "decimal",
+                "0.7"
+               ],
+               2
+              ]
+             ]
+            ],
+            1
+           ],
+           2
+          ]
+         ],
+         [
+          "multiply",
+          [
+           "power",
+           100,
+           2
+          ],
+          [
+           "power",
+           [
+            "decimal",
+            "0.7"
+           ],
+           2
+          ]
+         ]
+        ],
+        2
+       ]
+      ],
+      [
+       "power",
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "power",
+          "k",
+          2
+         ],
+         [
+          "power",
+          [
+           "subtract",
+           [
+            "sqrt",
+            [
+             "add",
+             1,
+             [
+              "power",
+              [
+               "decimal",
+               "0.7"
+              ],
+              2
+             ]
+            ]
+           ],
+           1
+          ],
+          2
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "power",
+          100,
+          2
+         ],
+         [
+          "power",
+          [
+           "decimal",
+           "0.7"
+          ],
+          2
+         ]
+        ]
+       ],
+       2
+      ]
+     ],
+     "operation": "sum",
+     "to": 100,
+     "variable": "k"
+    }
+   ],
+   "text": [
+    "s1: sum 100^3*(2*k - 1)^2*((k - 1)*k*(sqrt(1 + 0.7^2) - 1)^2 + 100^2*0.7^2)/((k - 1)^2*(sqrt(1 + 0.7^2) - 1)^2 + 100^2*0.7^2)^2/(k^2*(sqrt(1 + 0.7^2) - 1)^2 + 100^2*0.7^2)^2 for k from 1 to 100"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "3a48cfc9cfd54b63febb16ff4b2c7897ecebe271ccbdbfbd5f5b24fedea293c5",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1592675",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

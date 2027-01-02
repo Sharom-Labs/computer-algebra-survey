@@ -1,0 +1,87 @@
+{
+ "id": 10079,
+ "name": "mathematica-variance-e850232f54d1",
+ "title": "Variance of X",
+ "since": "2027.1",
+ "topic": "expectations",
+ "secondary_topics": [],
+ "subtopic": "variance",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The variance.",
+ "text": "variance of X for X ~ uniform(0, 1)",
+ "problem": {
+  "of": "X",
+  "operation": "variance",
+  "random": [
+   [
+    "X",
+    [
+     "uniform",
+     0,
+     1
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": "X",
+     "operation": "variance",
+     "random": [
+      [
+       "X",
+       [
+        "uniform",
+        0,
+        1
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: variance of X for X ~ uniform(0, 1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "(1 - 0)^2/12"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "3bf2966b9b090468e7189c7387cb05bd90293ed2121371c4f6afda3567f406f4",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/a/303380",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

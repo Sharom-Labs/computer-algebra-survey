@@ -1,0 +1,276 @@
+{
+ "id": 10423,
+ "name": "mathematica-sum-6ddb4db3fbbb",
+ "title": "Sum of an expression with factorial and gamma from 0 to oo",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [
+  "special-functions"
+ ],
+ "subtopic": "sum",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The sum, without a sum sign.",
+ "text": "sum (-1)^k/factorial(k)*(3/53/(1 - 3/53)^(1 - 1/(3/53)))^(k + 1)*gamma((k + 1)/(3/53))/gamma((k + 1)/(3/53) - k + 1) for k from 0 to oo",
+ "problem": {
+  "from": 0,
+  "of": [
+   "divide",
+   [
+    "multiply",
+    [
+     "divide",
+     [
+      "power",
+      -1,
+      "k"
+     ],
+     [
+      "factorial",
+      "k"
+     ]
+    ],
+    [
+     "power",
+     [
+      "divide",
+      [
+       "divide",
+       3,
+       53
+      ],
+      [
+       "power",
+       [
+        "subtract",
+        1,
+        [
+         "divide",
+         3,
+         53
+        ]
+       ],
+       [
+        "subtract",
+        1,
+        [
+         "divide",
+         1,
+         [
+          "divide",
+          3,
+          53
+         ]
+        ]
+       ]
+      ]
+     ],
+     [
+      "add",
+      "k",
+      1
+     ]
+    ],
+    [
+     "gamma",
+     [
+      "divide",
+      [
+       "add",
+       "k",
+       1
+      ],
+      [
+       "divide",
+       3,
+       53
+      ]
+     ]
+    ]
+   ],
+   [
+    "gamma",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "divide",
+       [
+        "add",
+        "k",
+        1
+       ],
+       [
+        "divide",
+        3,
+        53
+       ]
+      ],
+      "k"
+     ],
+     1
+    ]
+   ]
+  ],
+  "operation": "sum",
+  "to": [
+   "const",
+   "oo"
+  ],
+  "variable": "k"
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 0,
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       [
+        "divide",
+        [
+         "power",
+         -1,
+         "k"
+        ],
+        [
+         "factorial",
+         "k"
+        ]
+       ],
+       [
+        "power",
+        [
+         "divide",
+         [
+          "divide",
+          3,
+          53
+         ],
+         [
+          "power",
+          [
+           "subtract",
+           1,
+           [
+            "divide",
+            3,
+            53
+           ]
+          ],
+          [
+           "subtract",
+           1,
+           [
+            "divide",
+            1,
+            [
+             "divide",
+             3,
+             53
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "add",
+         "k",
+         1
+        ]
+       ],
+       [
+        "gamma",
+        [
+         "divide",
+         [
+          "add",
+          "k",
+          1
+         ],
+         [
+          "divide",
+          3,
+          53
+         ]
+        ]
+       ]
+      ],
+      [
+       "gamma",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "divide",
+          [
+           "add",
+           "k",
+           1
+          ],
+          [
+           "divide",
+           3,
+           53
+          ]
+         ],
+         "k"
+        ],
+        1
+       ]
+      ]
+     ],
+     "operation": "sum",
+     "to": [
+      "const",
+      "oo"
+     ],
+     "variable": "k"
+    }
+   ],
+   "text": [
+    "s1: sum (-1)^k/factorial(k)*(3/53/(1 - 3/53)^(1 - 1/(3/53)))^(k + 1)*gamma((k + 1)/(3/53))/gamma((k + 1)/(3/53) - k + 1) for k from 0 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "c7b2478b96a2aebb4e8d0d33a7b57cc1ecfd485a5e7985c840d25ac0f4f8e4f3",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/q/5061516",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

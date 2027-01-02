@@ -1,0 +1,102 @@
+{
+ "id": 10329,
+ "name": "mathematica-expand-31c4b1c38f5a",
+ "title": "Expanded form of (4^2 + 4^2)/4^2",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "expand",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The expanded form.",
+ "text": "expand (4^2 + 4^2)/4^2",
+ "problem": {
+  "of": [
+   "divide",
+   [
+    "add",
+    [
+     "power",
+     4,
+     2
+    ],
+    [
+     "power",
+     4,
+     2
+    ]
+   ],
+   [
+    "power",
+    4,
+    2
+   ]
+  ],
+  "operation": "expand"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "add",
+       [
+        "power",
+        4,
+        2
+       ],
+       [
+        "power",
+        4,
+        2
+       ]
+      ],
+      [
+       "power",
+       4,
+       2
+      ]
+     ],
+     "operation": "expand"
+    }
+   ],
+   "text": [
+    "s1: expand (4^2 + 4^2)/4^2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expanded"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "80e795aafbec1420777297c8314601a3883c386938adccf451481a55e70ae964",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/275184",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

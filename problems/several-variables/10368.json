@@ -1,0 +1,127 @@
+{
+ "id": 10368,
+ "name": "mathematica-integrate-630c3a4bac85",
+ "title": "Triple integral of 1",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The integral, without an integral sign.",
+ "text": "integrate integral(integral(1, y, 0, 1 - x), z, 0, 1 - x^2) by x from 0 to 1",
+ "problem": {
+  "from": 0,
+  "of": [
+   "integral",
+   [
+    "integral",
+    1,
+    "y",
+    0,
+    [
+     "subtract",
+     1,
+     "x"
+    ]
+   ],
+   "z",
+   0,
+   [
+    "subtract",
+    1,
+    [
+     "power",
+     "x",
+     2
+    ]
+   ]
+  ],
+  "operation": "integrate",
+  "to": 1,
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "complex"
+  },
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 0,
+     "name": "s1",
+     "of": [
+      "integral",
+      [
+       "integral",
+       1,
+       "y",
+       0,
+       [
+        "subtract",
+        1,
+        "x"
+       ]
+      ],
+      "z",
+      0,
+      [
+       "subtract",
+       1,
+       [
+        "power",
+        "x",
+        2
+       ]
+      ]
+     ],
+     "operation": "integrate",
+     "to": 1,
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate integral(integral(1, y, 0, 1 - x), z, 0, 1 - x^2) by x from 0 to 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "5/12"
+ },
+ "reference": {
+  "how": "Exact integration of an iterated polynomial.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "99afdb62dc9c557fa0e527cf0d0a48730987ba026fc92d11c1cf8df1870cd20c",
+  "site": "Published program or test",
+  "url": "https://github.com/NathanYee/QEA-Homework/blob/535346962150cec6e3bbbe935d0bd54e812b83b7/module1/homework/hw2/hw2.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,174 @@
+{
+ "id": 10258,
+ "name": "mathematica-solve-ode-83b8f4380ea9",
+ "title": "Differential equation derivative(p(t), t, 1) = 1/10*(2/100)*(1 - p(t))",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "solve ode",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The solution.",
+ "text": "solve derivative(p(t), t, 1) = 1/10*(2/100)*(1 - p(t)) for p, p(0) = 0.01",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "p",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "multiply",
+     [
+      "divide",
+      1,
+      10
+     ],
+     [
+      "divide",
+      2,
+      100
+     ],
+     [
+      "subtract",
+      1,
+      [
+       "call",
+       "p",
+       "t"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "p"
+  ],
+  "initial": [
+   [
+    "p",
+    0,
+    0,
+    [
+     "decimal",
+     "0.01"
+    ]
+   ]
+  ],
+  "operation": "solve_ode",
+  "variable": "t"
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "p"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "p",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "multiply",
+        [
+         "divide",
+         1,
+         10
+        ],
+        [
+         "divide",
+         2,
+         100
+        ],
+        [
+         "subtract",
+         1,
+         [
+          "call",
+          "p",
+          "t"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "p"
+     ],
+     "initial": [
+      [
+       "p",
+       0,
+       0,
+       [
+        "decimal",
+        "0.01"
+       ]
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve_ode",
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: solve derivative(p(t), t, 1) = 1/10*(2/100)*(1 - p(t)) for p, p(0) = 0.01"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "constants": 0,
+  "linear": true,
+  "method": "ode"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "806834ab8c8f54195c8e3134c01b08d7006c499d704b9fb74dd9e9204f7a861e",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/19965230",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

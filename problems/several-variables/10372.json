@@ -1,0 +1,228 @@
+{
+ "id": 10372,
+ "name": "mathematica-integrate-855027e57d23",
+ "title": "Double integral of y^2 - 2*x^2*y + 6*x^3 - 3*x*y + 2*y - 6",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The integral, without an integral sign.",
+ "text": "integrate integral(y^2 - 2*x^2*y + 6*x^3 - 3*x*y + 2*y - 6, y, 2*x^2 - 2, 3*x) by x from -1/2 to 2",
+ "problem": {
+  "from": [
+   "divide",
+   -1,
+   2
+  ],
+  "of": [
+   "integral",
+   [
+    "subtract",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "add",
+       [
+        "subtract",
+        [
+         "power",
+         "y",
+         2
+        ],
+        [
+         "multiply",
+         2,
+         [
+          "power",
+          "x",
+          2
+         ],
+         "y"
+        ]
+       ],
+       [
+        "multiply",
+        6,
+        [
+         "power",
+         "x",
+         3
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       3,
+       "x",
+       "y"
+      ]
+     ],
+     [
+      "multiply",
+      2,
+      "y"
+     ]
+    ],
+    6
+   ],
+   "y",
+   [
+    "subtract",
+    [
+     "multiply",
+     2,
+     [
+      "power",
+      "x",
+      2
+     ]
+    ],
+    2
+   ],
+   [
+    "multiply",
+    3,
+    "x"
+   ]
+  ],
+  "operation": "integrate",
+  "to": 2,
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": [
+      "divide",
+      -1,
+      2
+     ],
+     "name": "s1",
+     "of": [
+      "integral",
+      [
+       "subtract",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "add",
+          [
+           "subtract",
+           [
+            "power",
+            "y",
+            2
+           ],
+           [
+            "multiply",
+            2,
+            [
+             "power",
+             "x",
+             2
+            ],
+            "y"
+           ]
+          ],
+          [
+           "multiply",
+           6,
+           [
+            "power",
+            "x",
+            3
+           ]
+          ]
+         ],
+         [
+          "multiply",
+          3,
+          "x",
+          "y"
+         ]
+        ],
+        [
+         "multiply",
+         2,
+         "y"
+        ]
+       ],
+       6
+      ],
+      "y",
+      [
+       "subtract",
+       [
+        "multiply",
+        2,
+        [
+         "power",
+         "x",
+         2
+        ]
+       ],
+       2
+      ],
+      [
+       "multiply",
+       3,
+       "x"
+      ]
+     ],
+     "operation": "integrate",
+     "to": 2,
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate integral(y^2 - 2*x^2*y + 6*x^3 - 3*x*y + 2*y - 6, y, 2*x^2 - 2, 3*x) by x from -1/2 to 2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "-36625/2688"
+ },
+ "reference": {
+  "how": "Iterated elementary antiderivatives.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "3feccfad6c6d5be60b80338f6c72a10a3568409b1a3c62d2ba2bfb03da23a49e",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/q/858560",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

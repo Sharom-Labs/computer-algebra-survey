@@ -1,0 +1,204 @@
+{
+ "id": 10392,
+ "name": "mathematica-simplify-bc3b5b34a7fd",
+ "title": "Shorter form of a long expression",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "simplify",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The shorter form.",
+ "text": "simplify 4/(m^2*(m - 1)^2) + 4*(2*(2*m - 3))/(m*(m - 1)*m*(m - 1)*(m - 2)*(m - 3))",
+ "problem": {
+  "of": [
+   "add",
+   [
+    "divide",
+    4,
+    [
+     "multiply",
+     [
+      "power",
+      "m",
+      2
+     ],
+     [
+      "power",
+      [
+       "subtract",
+       "m",
+       1
+      ],
+      2
+     ]
+    ]
+   ],
+   [
+    "divide",
+    [
+     "multiply",
+     4,
+     [
+      "multiply",
+      2,
+      [
+       "subtract",
+       [
+        "multiply",
+        2,
+        "m"
+       ],
+       3
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     "m",
+     [
+      "subtract",
+      "m",
+      1
+     ],
+     "m",
+     [
+      "subtract",
+      "m",
+      1
+     ],
+     [
+      "subtract",
+      "m",
+      2
+     ],
+     [
+      "subtract",
+      "m",
+      3
+     ]
+    ]
+   ]
+  ],
+  "operation": "simplify"
+ },
+ "symbols": {
+  "m": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "add",
+      [
+       "divide",
+       4,
+       [
+        "multiply",
+        [
+         "power",
+         "m",
+         2
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          "m",
+          1
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       "divide",
+       [
+        "multiply",
+        4,
+        [
+         "multiply",
+         2,
+         [
+          "subtract",
+          [
+           "multiply",
+           2,
+           "m"
+          ],
+          3
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        "m",
+        [
+         "subtract",
+         "m",
+         1
+        ],
+        "m",
+        [
+         "subtract",
+         "m",
+         1
+        ],
+        [
+         "subtract",
+         "m",
+         2
+        ],
+        [
+         "subtract",
+         "m",
+         3
+        ]
+       ]
+      ]
+     ],
+     "operation": "simplify"
+    }
+   ],
+   "text": [
+    "s1: simplify 4/(m^2*(m - 1)^2) + 4*(2*(2*m - 3))/(m*(m - 1)*m*(m - 1)*(m - 2)*(m - 3))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "short_form": true,
+  "value": "4/(-6*m + 11*m^2 + -6*m^3 + m^4)"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "Apache-2.0",
+  "sha256": "ab3edcd997175efe71ec6edaa4b9f0e2039cebeebe0b7728c4635a5bbd958c74",
+  "site": "Published program or test",
+  "url": "https://github.com/dougalsutherland/igms/blob/756301ebb65889f689a0d4d3d524dd152dbc85fd/notes/mmd-simplify.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

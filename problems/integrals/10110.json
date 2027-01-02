@@ -1,0 +1,156 @@
+{
+ "id": 10110,
+ "name": "mathematica-integrate-25570edc1a7e",
+ "title": "Integral of sqrt(-x)*e^(-(1/2)*(-1 + x)^2) from -oo to 0",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The integral, without an integral sign.",
+ "text": "integrate sqrt(-x)*e^(-(1/2)*(-1 + x)^2) by x from -oo to 0",
+ "problem": {
+  "from": [
+   "negate",
+   [
+    "const",
+    "oo"
+   ]
+  ],
+  "of": [
+   "multiply",
+   [
+    "sqrt",
+    [
+     "negate",
+     "x"
+    ]
+   ],
+   [
+    "power",
+    [
+     "const",
+     "e"
+    ],
+    [
+     "multiply",
+     [
+      "negate",
+      [
+       "divide",
+       1,
+       2
+      ]
+     ],
+     [
+      "power",
+      [
+       "add",
+       -1,
+       "x"
+      ],
+      2
+     ]
+    ]
+   ]
+  ],
+  "operation": "integrate",
+  "to": 0,
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": [
+      "negate",
+      [
+       "const",
+       "oo"
+      ]
+     ],
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "sqrt",
+       [
+        "negate",
+        "x"
+       ]
+      ],
+      [
+       "power",
+       [
+        "const",
+        "e"
+       ],
+       [
+        "multiply",
+        [
+         "negate",
+         [
+          "divide",
+          1,
+          2
+         ]
+        ],
+        [
+         "power",
+         [
+          "add",
+          -1,
+          "x"
+         ],
+         2
+        ]
+       ]
+      ]
+     ],
+     "operation": "integrate",
+     "to": 0,
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate sqrt(-x)*e^(-(1/2)*(-1 + x)^2) by x from -oo to 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "cf07ae72ac6edde9f65d43caa8da97481df81d9e5b6f6febf88acf5c07d1e4d6",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/8562272",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

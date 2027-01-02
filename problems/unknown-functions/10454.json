@@ -1,0 +1,103 @@
+{
+ "id": 10454,
+ "name": "mathematica-differentiate-fca47272e251",
+ "title": "Derivative of y(x)^2 + y(x)",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate y(x)^2 + y(x) by x",
+ "problem": {
+  "of": [
+   "add",
+   [
+    "power",
+    [
+     "call",
+     "y",
+     "x"
+    ],
+    2
+   ],
+   [
+    "call",
+    "y",
+    "x"
+   ]
+  ],
+  "operation": "differentiate",
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "add",
+      [
+       "power",
+       [
+        "call",
+        "y",
+        "x"
+       ],
+       2
+      ],
+      [
+       "call",
+       "y",
+       "x"
+      ]
+     ],
+     "operation": "differentiate",
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: differentiate y(x)^2 + y(x) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals_functions",
+  "value": "2*y(x)^(2 - 1)*partial(y, [1], x) + partial(y, [1], x)"
+ },
+ "reference": {
+  "how": "Product and chain rules with unknown functions.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "d327f0e2f97f2e5a7b30d14359fba4920c1ea6907ecd88e851a945119f1be687",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/240832",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

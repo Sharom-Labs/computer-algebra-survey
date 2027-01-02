@@ -1,0 +1,72 @@
+{
+ "id": 10004,
+ "name": "mathematica-simplify-fadcfe81d0bd",
+ "title": "Shorter form of binomial(20, 3)",
+ "since": "2027.1",
+ "topic": "combinatorics",
+ "secondary_topics": [],
+ "subtopic": "simplify",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The shorter form.",
+ "text": "simplify binomial(20, 3)",
+ "problem": {
+  "of": [
+   "binomial",
+   20,
+   3
+  ],
+  "operation": "simplify"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "binomial",
+      20,
+      3
+     ],
+     "operation": "simplify"
+    }
+   ],
+   "text": [
+    "s1: simplify binomial(20, 3)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "short_form": true,
+  "value": "1140"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "8ae4a4a938c6d52f5ef3dc2cc3dd229aab980c76f693d0f132ddca7a513f5830",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/28759703",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

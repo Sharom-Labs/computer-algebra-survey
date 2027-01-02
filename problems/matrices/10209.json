@@ -1,0 +1,122 @@
+{
+ "id": 10209,
+ "name": "mathematica-matrix-exponential-aa5e29fbae01",
+ "title": "Matrix exponential of matrix([2, 0, 0, 0], [0, 3, 0, 0], [0, 0, 4, 0], [0, 0, 0, 5])",
+ "since": "2027.1",
+ "topic": "matrices",
+ "secondary_topics": [],
+ "subtopic": "matrix exponential",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The matrix exponential.",
+ "text": "matrix exponential matrix([2, 0, 0, 0], [0, 3, 0, 0], [0, 0, 4, 0], [0, 0, 0, 5])",
+ "problem": {
+  "of": [
+   "matrix",
+   [
+    "list",
+    2,
+    0,
+    0,
+    0
+   ],
+   [
+    "list",
+    0,
+    3,
+    0,
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    4,
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    0,
+    5
+   ]
+  ],
+  "operation": "matrix_exponential"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "matrix",
+      [
+       "list",
+       2,
+       0,
+       0,
+       0
+      ],
+      [
+       "list",
+       0,
+       3,
+       0,
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       4,
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       0,
+       5
+      ]
+     ],
+     "operation": "matrix_exponential"
+    }
+   ],
+   "text": [
+    "s1: matrix exponential matrix([2, 0, 0, 0], [0, 3, 0, 0], [0, 0, 4, 0], [0, 0, 0, 5])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "matrix"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "bf977ed9e5483e38a015e734550148752f85b15651fd5983eade850ac8f841f3",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/a/4220086",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

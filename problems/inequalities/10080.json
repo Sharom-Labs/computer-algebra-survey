@@ -1,0 +1,144 @@
+{
+ "id": 10080,
+ "name": "mathematica-solve-00450244e134",
+ "title": "Inequality (1 + x)/((-2 + x)*(3 + 2*x)) >= 0",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve (1 + x)/((-2 + x)*(3 + 2*x)) >= 0 for x",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "ge",
+    [
+     "divide",
+     [
+      "add",
+      1,
+      "x"
+     ],
+     [
+      "multiply",
+      [
+       "add",
+       -2,
+       "x"
+      ],
+      [
+       "add",
+       3,
+       [
+        "multiply",
+        2,
+        "x"
+       ]
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "ge",
+       [
+        "divide",
+        [
+         "add",
+         1,
+         "x"
+        ],
+        [
+         "multiply",
+         [
+          "add",
+          -2,
+          "x"
+         ],
+         [
+          "add",
+          3,
+          [
+           "multiply",
+           2,
+           "x"
+          ]
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve (1 + x)/((-2 + x)*(3 + 2*x)) >= 0 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "region",
+  "points": [
+   "-2.5",
+   "-1.25",
+   "0.5",
+   "3"
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "a0f217478eb10ee2bb82b012ed896e39397c47a80da78391056c7788ae8de99e",
+  "site": "Published program or test",
+  "url": "https://github.com/lucas-larsson/IX1307/blob/ad57f0e87939e6687a4a32a1a7ff3899054b9086/Dennis_Hadzialic_inlamningsuppgift_1.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

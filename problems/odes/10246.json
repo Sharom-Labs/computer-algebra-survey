@@ -1,0 +1,202 @@
+{
+ "id": 10246,
+ "name": "mathematica-solve-ode-2cc178dc4e3c",
+ "title": "A differential equation with many terms",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "solve ode",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The solution.",
+ "text": "solve derivative(x(t), t, 2) + 2.7*x(t) + 1.1*derivative(x(t), t, 1) = 0 for x, x(0) = 2, x'(0) = 0",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "call",
+       "x",
+       "t"
+      ],
+      "t",
+      2
+     ],
+     [
+      "multiply",
+      [
+       "decimal",
+       "2.7"
+      ],
+      [
+       "call",
+       "x",
+       "t"
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "decimal",
+       "1.1"
+      ],
+      [
+       "derivative",
+       [
+        "call",
+        "x",
+        "t"
+       ],
+       "t",
+       1
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "functions": [
+   "x"
+  ],
+  "initial": [
+   [
+    "x",
+    0,
+    0,
+    2
+   ],
+   [
+    "x",
+    1,
+    0,
+    0
+   ]
+  ],
+  "operation": "solve_ode",
+  "variable": "t"
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "x"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "x",
+          "t"
+         ],
+         "t",
+         2
+        ],
+        [
+         "multiply",
+         [
+          "decimal",
+          "2.7"
+         ],
+         [
+          "call",
+          "x",
+          "t"
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "decimal",
+          "1.1"
+         ],
+         [
+          "derivative",
+          [
+           "call",
+           "x",
+           "t"
+          ],
+          "t",
+          1
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "functions": [
+      "x"
+     ],
+     "initial": [
+      [
+       "x",
+       0,
+       0,
+       2
+      ],
+      [
+       "x",
+       1,
+       0,
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve_ode",
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: solve derivative(x(t), t, 2) + 2.7*x(t) + 1.1*derivative(x(t), t, 1) = 0 for x, x(0) = 2, x'(0) = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "constants": 0,
+  "linear": true,
+  "method": "ode"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "594774cff57823b645ec83df5131b6ddb9a810a6393dee996244db9fb76b9c42",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/185506",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

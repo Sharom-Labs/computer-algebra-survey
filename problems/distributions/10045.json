@@ -1,0 +1,92 @@
+{
+ "id": 10045,
+ "name": "mathematica-distribution-function-03baf34c34bb",
+ "title": "Distribution function of X",
+ "since": "2027.1",
+ "topic": "distributions",
+ "secondary_topics": [],
+ "subtopic": "distribution function",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The distribution function.",
+ "text": "probability that X <= bins, as a function of bins, for X ~ normal(0, 1)",
+ "problem": {
+  "of": "X",
+  "operation": "distribution_function",
+  "random": [
+   [
+    "X",
+    [
+     "normal",
+     0,
+     1
+    ]
+   ]
+  ],
+  "variable": "bins"
+ },
+ "symbols": {
+  "bins": {
+   "domain": "real"
+  },
+  "X": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": "X",
+     "operation": "distribution_function",
+     "random": [
+      [
+       "X",
+       [
+        "normal",
+        0,
+        1
+       ]
+      ]
+     ],
+     "variable": "bins"
+    }
+   ],
+   "text": [
+    "s1: probability that X <= bins, as a function of bins, for X ~ normal(0, 1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "(1 + erf((bins - 0)/1/sqrt(2)))/2"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "68dffd917d4e6e6ffbf0b0ffe8a6aa1683bfecaa332071d7669626cd94117b59",
+  "site": "Stack Exchange",
+  "url": "https://mathoverflow.net/q/296987",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

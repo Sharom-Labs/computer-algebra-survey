@@ -1,0 +1,184 @@
+{
+ "id": 10347,
+ "name": "mathematica-factor-f850a8c41fcd",
+ "title": "Factors of 8*T^2 - 7*T^4 + 5*T^5 - 5*T^2 - T^3",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "factor",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The factors.",
+ "text": "factor 8*T^2 - 7*T^4 + 5*T^5 - 5*T^2 - T^3",
+ "problem": {
+  "of": [
+   "subtract",
+   [
+    "subtract",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "multiply",
+       8,
+       [
+        "power",
+        "T",
+        2
+       ]
+      ],
+      [
+       "multiply",
+       7,
+       [
+        "power",
+        "T",
+        4
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      5,
+      [
+       "power",
+       "T",
+       5
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     5,
+     [
+      "power",
+      "T",
+      2
+     ]
+    ]
+   ],
+   [
+    "power",
+    "T",
+    3
+   ]
+  ],
+  "operation": "factor"
+ },
+ "symbols": {
+  "T": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "subtract",
+      [
+       "subtract",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "multiply",
+          8,
+          [
+           "power",
+           "T",
+           2
+          ]
+         ],
+         [
+          "multiply",
+          7,
+          [
+           "power",
+           "T",
+           4
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         5,
+         [
+          "power",
+          "T",
+          5
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        5,
+        [
+         "power",
+         "T",
+         2
+        ]
+       ]
+      ],
+      [
+       "power",
+       "T",
+       3
+      ]
+     ],
+     "operation": "factor"
+    }
+   ],
+   "text": [
+    "s1: factor 8*T^2 - 7*T^4 + 5*T^5 - 5*T^2 - T^3"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "factored",
+  "factors": [
+   [
+    "5*T + 3",
+    1
+   ],
+   [
+    "T - 1",
+    2
+   ],
+   [
+    "T",
+    2
+   ]
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "2d6799e5aa23d35cda3279de616d6d34779bc1ad11fb67d4fcb0bc890755d4de",
+  "site": "Published program or test",
+  "url": "https://github.com/TopologyApplied/ComputationalTopology/blob/1bf610aaad8dba24c39b0b5cefa91c3d3fcd35a1/Mathematica/dimredux10dH0.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

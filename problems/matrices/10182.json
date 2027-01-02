@@ -1,0 +1,102 @@
+{
+ "id": 10182,
+ "name": "fricas-determinant-a018d2f846f0",
+ "title": "Determinant of matrix([1, 2, 1], [-2, 3, 4], [-1, 5, 5])",
+ "since": "2027.1",
+ "topic": "matrices",
+ "secondary_topics": [],
+ "subtopic": "determinant",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The determinant.",
+ "text": "determinant matrix([1, 2, 1], [-2, 3, 4], [-1, 5, 5])",
+ "problem": {
+  "of": [
+   "matrix",
+   [
+    "list",
+    1,
+    2,
+    1
+   ],
+   [
+    "list",
+    -2,
+    3,
+    4
+   ],
+   [
+    "list",
+    -1,
+    5,
+    5
+   ]
+  ],
+  "operation": "determinant"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "matrix",
+      [
+       "list",
+       1,
+       2,
+       1
+      ],
+      [
+       "list",
+       -2,
+       3,
+       4
+      ],
+      [
+       "list",
+       -1,
+       5,
+       5
+      ]
+     ],
+     "operation": "determinant"
+    }
+   ],
+   "text": [
+    "s1: determinant matrix([1, 2, 1], [-2, 3, 4], [-1, 5, 5])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "BSD-2-Clause",
+  "sha256": "cfeedbf908224f5dce1f0bd9de835f8e2e99670c8e5ed66c286c6f253a989976",
+  "site": "Published program or test",
+  "url": "https://github.com/daly/axiom/blob/351e6e2beb142071a2b01738f09e0fea7586d5e5/src/input/linalg.input.pamphlet",
+  "written_for": "FriCAS"
+ },
+ "converted": "by program"
+}

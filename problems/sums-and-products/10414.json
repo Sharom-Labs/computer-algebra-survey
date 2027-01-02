@@ -1,0 +1,347 @@
+{
+ "id": 10414,
+ "name": "mathematica-sum-01c1ecaea8fc",
+ "title": "Sum of an expression with factorial and gamma from 0 to oo",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [
+  "special-functions"
+ ],
+ "subtopic": "sum",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The sum, without a sum sign.",
+ "text": "sum (-1)^k/factorial(k)*((1 - 1/1.06)/(1 - (1 - 1/1.06))^(1 - 1/(1 - 1/1.06)))^(k + 1)*gamma((k + 1)/(1 - 1/1.06))/gamma((k + 1)/(1 - 1/1.06) - k + 1) for k from 0 to oo",
+ "problem": {
+  "from": 0,
+  "of": [
+   "divide",
+   [
+    "multiply",
+    [
+     "divide",
+     [
+      "power",
+      -1,
+      "k"
+     ],
+     [
+      "factorial",
+      "k"
+     ]
+    ],
+    [
+     "power",
+     [
+      "divide",
+      [
+       "subtract",
+       1,
+       [
+        "divide",
+        1,
+        [
+         "decimal",
+         "1.06"
+        ]
+       ]
+      ],
+      [
+       "power",
+       [
+        "subtract",
+        1,
+        [
+         "subtract",
+         1,
+         [
+          "divide",
+          1,
+          [
+           "decimal",
+           "1.06"
+          ]
+         ]
+        ]
+       ],
+       [
+        "subtract",
+        1,
+        [
+         "divide",
+         1,
+         [
+          "subtract",
+          1,
+          [
+           "divide",
+           1,
+           [
+            "decimal",
+            "1.06"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ],
+     [
+      "add",
+      "k",
+      1
+     ]
+    ],
+    [
+     "gamma",
+     [
+      "divide",
+      [
+       "add",
+       "k",
+       1
+      ],
+      [
+       "subtract",
+       1,
+       [
+        "divide",
+        1,
+        [
+         "decimal",
+         "1.06"
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "gamma",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "divide",
+       [
+        "add",
+        "k",
+        1
+       ],
+       [
+        "subtract",
+        1,
+        [
+         "divide",
+         1,
+         [
+          "decimal",
+          "1.06"
+         ]
+        ]
+       ]
+      ],
+      "k"
+     ],
+     1
+    ]
+   ]
+  ],
+  "operation": "sum",
+  "to": [
+   "const",
+   "oo"
+  ],
+  "variable": "k"
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 0,
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       [
+        "divide",
+        [
+         "power",
+         -1,
+         "k"
+        ],
+        [
+         "factorial",
+         "k"
+        ]
+       ],
+       [
+        "power",
+        [
+         "divide",
+         [
+          "subtract",
+          1,
+          [
+           "divide",
+           1,
+           [
+            "decimal",
+            "1.06"
+           ]
+          ]
+         ],
+         [
+          "power",
+          [
+           "subtract",
+           1,
+           [
+            "subtract",
+            1,
+            [
+             "divide",
+             1,
+             [
+              "decimal",
+              "1.06"
+             ]
+            ]
+           ]
+          ],
+          [
+           "subtract",
+           1,
+           [
+            "divide",
+            1,
+            [
+             "subtract",
+             1,
+             [
+              "divide",
+              1,
+              [
+               "decimal",
+               "1.06"
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "add",
+         "k",
+         1
+        ]
+       ],
+       [
+        "gamma",
+        [
+         "divide",
+         [
+          "add",
+          "k",
+          1
+         ],
+         [
+          "subtract",
+          1,
+          [
+           "divide",
+           1,
+           [
+            "decimal",
+            "1.06"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "gamma",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "divide",
+          [
+           "add",
+           "k",
+           1
+          ],
+          [
+           "subtract",
+           1,
+           [
+            "divide",
+            1,
+            [
+             "decimal",
+             "1.06"
+            ]
+           ]
+          ]
+         ],
+         "k"
+        ],
+        1
+       ]
+      ]
+     ],
+     "operation": "sum",
+     "to": [
+      "const",
+      "oo"
+     ],
+     "variable": "k"
+    }
+   ],
+   "text": [
+    "s1: sum (-1)^k/factorial(k)*((1 - 1/1.06)/(1 - (1 - 1/1.06))^(1 - 1/(1 - 1/1.06)))^(k + 1)*gamma((k + 1)/(1 - 1/1.06))/gamma((k + 1)/(1 - 1/1.06) - k + 1) for k from 0 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "17ab010cd6252ea786e41e6813d5b54dd16aee7a1e6f68785eba23268c6b27f3",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/q/5061516",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

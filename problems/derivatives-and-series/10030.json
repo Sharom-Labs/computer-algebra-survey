@@ -1,0 +1,202 @@
+{
+ "id": 10030,
+ "name": "mathematica-differentiate-48a202711f3f",
+ "title": "Derivative of sqrt(2*f/m*(3 - cos(kx*a) - 2*cos(kx*a/2)*cos(sqrt(3)*ky*a/2)))",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate sqrt(2*f/m*(3 - cos(kx*a) - 2*cos(kx*a/2)*cos(sqrt(3)*ky*a/2))) by kx",
+ "problem": {
+  "of": [
+   "sqrt",
+   [
+    "multiply",
+    [
+     "divide",
+     [
+      "multiply",
+      2,
+      "f"
+     ],
+     "m"
+    ],
+    [
+     "subtract",
+     [
+      "subtract",
+      3,
+      [
+       "cos",
+       [
+        "multiply",
+        "kx",
+        "a"
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      2,
+      [
+       "cos",
+       [
+        "divide",
+        [
+         "multiply",
+         "kx",
+         "a"
+        ],
+        2
+       ]
+      ],
+      [
+       "cos",
+       [
+        "divide",
+        [
+         "multiply",
+         [
+          "sqrt",
+          3
+         ],
+         "ky",
+         "a"
+        ],
+        2
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "operation": "differentiate",
+  "variable": "kx"
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "f": {
+   "domain": "complex"
+  },
+  "kx": {
+   "domain": "complex"
+  },
+  "ky": {
+   "domain": "complex"
+  },
+  "m": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "sqrt",
+      [
+       "multiply",
+       [
+        "divide",
+        [
+         "multiply",
+         2,
+         "f"
+        ],
+        "m"
+       ],
+       [
+        "subtract",
+        [
+         "subtract",
+         3,
+         [
+          "cos",
+          [
+           "multiply",
+           "kx",
+           "a"
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         2,
+         [
+          "cos",
+          [
+           "divide",
+           [
+            "multiply",
+            "kx",
+            "a"
+           ],
+           2
+          ]
+         ],
+         [
+          "cos",
+          [
+           "divide",
+           [
+            "multiply",
+            [
+             "sqrt",
+             3
+            ],
+            "ky",
+            "a"
+           ],
+           2
+          ]
+         ]
+        ]
+       ]
+      ]
+     ],
+     "operation": "differentiate",
+     "variable": "kx"
+    }
+   ],
+   "text": [
+    "s1: differentiate sqrt(2*f/m*(3 - cos(kx*a) - 2*cos(kx*a/2)*cos(sqrt(3)*ky*a/2))) by kx"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "8fe8483d642407e4b6761b0a08ceb7b06d93b8a82a75b669dffdeead05975f58",
+  "site": "Stack Exchange",
+  "url": "https://physics.stackexchange.com/q/554445",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

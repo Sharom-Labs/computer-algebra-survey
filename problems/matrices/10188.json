@@ -1,0 +1,146 @@
+{
+ "id": 10188,
+ "name": "mathematica-determinant-2713b6ae56b1",
+ "title": "Determinant of a 5 by 5 matrix",
+ "since": "2027.1",
+ "topic": "matrices",
+ "secondary_topics": [],
+ "subtopic": "determinant",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The determinant.",
+ "text": "determinant matrix([0, 0, 2, -4, 5], [0, 0, 3, 2, -3], [2, 3, -10, 10, 3], [-4, 2, 10, -32, -5], [5, -3, 3, -5, -30])",
+ "problem": {
+  "of": [
+   "matrix",
+   [
+    "list",
+    0,
+    0,
+    2,
+    -4,
+    5
+   ],
+   [
+    "list",
+    0,
+    0,
+    3,
+    2,
+    -3
+   ],
+   [
+    "list",
+    2,
+    3,
+    -10,
+    10,
+    3
+   ],
+   [
+    "list",
+    -4,
+    2,
+    10,
+    -32,
+    -5
+   ],
+   [
+    "list",
+    5,
+    -3,
+    3,
+    -5,
+    -30
+   ]
+  ],
+  "operation": "determinant"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "matrix",
+      [
+       "list",
+       0,
+       0,
+       2,
+       -4,
+       5
+      ],
+      [
+       "list",
+       0,
+       0,
+       3,
+       2,
+       -3
+      ],
+      [
+       "list",
+       2,
+       3,
+       -10,
+       10,
+       3
+      ],
+      [
+       "list",
+       -4,
+       2,
+       10,
+       -32,
+       -5
+      ],
+      [
+       "list",
+       5,
+       -3,
+       3,
+       -5,
+       -30
+      ]
+     ],
+     "operation": "determinant"
+    }
+   ],
+   "text": [
+    "s1: determinant matrix([0, 0, 2, -4, 5], [0, 0, 3, 2, -3], [2, 3, -10, 10, 3], [-4, 2, 10, -32, -5], [5, -3, 3, -5, -30])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "c8fc49413194d71a504d8cd233cbc5af93345b01775d80273f9f3d8f56b06a9b",
+  "site": "Published program or test",
+  "url": "https://github.com/kirillzx/Math-projects/blob/df19363985e333dd15999f31077e24bf4e6d63dc/Optimization%20methods/task14.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

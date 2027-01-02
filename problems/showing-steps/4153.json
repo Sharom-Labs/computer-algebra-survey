@@ -12,7 +12,7 @@
  "origin_kind": "question",
  "drawn": "chosen",
  "wanted": "(x + b) a/(c d) + (x - b) h/(f g) = 0 for x, with every step.",
- "text": "the steps of: solve [(x + b)*a/(c*d) + (x - b)*h/(f*g) = 0]",
+ "text": "the steps of: solve (x + b)*a/(c*d) + (x - b)*h/(f*g) = 0 for x",
  "problem": {
   "operation": "show_steps",
   "task": {

@@ -1,0 +1,258 @@
+{
+ "id": 10238,
+ "name": "mathematica-evaluate-afa29369e2a5",
+ "title": "Decimal digits of 4*(-e^(-(7)*3) + e^(-(7)*5))*pi/(7*(3^2 - 5^2))",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "evaluate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The digits.",
+ "text": "4*(-e^(-(7)*3) + e^(-(7)*5))*pi/(7*(3^2 - 5^2)) to 15 digits",
+ "problem": {
+  "digits": [
+   15
+  ],
+  "of": [
+   "divide",
+   [
+    "multiply",
+    4,
+    [
+     "add",
+     [
+      "negate",
+      [
+       "power",
+       [
+        "const",
+        "e"
+       ],
+       [
+        "multiply",
+        [
+         "negate",
+         7
+        ],
+        3
+       ]
+      ]
+     ],
+     [
+      "power",
+      [
+       "const",
+       "e"
+      ],
+      [
+       "multiply",
+       [
+        "negate",
+        7
+       ],
+       5
+      ]
+     ]
+    ],
+    [
+     "const",
+     "pi"
+    ]
+   ],
+   [
+    "multiply",
+    7,
+    [
+     "subtract",
+     [
+      "power",
+      3,
+      2
+     ],
+     [
+      "power",
+      5,
+      2
+     ]
+    ]
+   ]
+  ],
+  "operation": "evaluate"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "digits": [
+      15
+     ],
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       4,
+       [
+        "add",
+        [
+         "negate",
+         [
+          "power",
+          [
+           "const",
+           "e"
+          ],
+          [
+           "multiply",
+           [
+            "negate",
+            7
+           ],
+           3
+          ]
+         ]
+        ],
+        [
+         "power",
+         [
+          "const",
+          "e"
+         ],
+         [
+          "multiply",
+          [
+           "negate",
+           7
+          ],
+          5
+         ]
+        ]
+       ],
+       [
+        "const",
+        "pi"
+       ]
+      ],
+      [
+       "multiply",
+       7,
+       [
+        "subtract",
+        [
+         "power",
+         3,
+         2
+        ],
+        [
+         "power",
+         5,
+         2
+        ]
+       ]
+      ]
+     ],
+     "operation": "evaluate"
+    }
+   ],
+   "text": [
+    "s1: 4*(-e^(-(7)*3) + e^(-(7)*5))*pi/(7*(3^2 - 5^2)) to 15 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": [
+   "divide",
+   [
+    "multiply",
+    4,
+    [
+     "add",
+     [
+      "negate",
+      [
+       "power",
+       [
+        "const",
+        "e"
+       ],
+       [
+        "multiply",
+        [
+         "negate",
+         7
+        ],
+        3
+       ]
+      ]
+     ],
+     [
+      "power",
+      [
+       "const",
+       "e"
+      ],
+      [
+       "multiply",
+       [
+        "negate",
+        7
+       ],
+       5
+      ]
+     ]
+    ],
+    [
+     "const",
+     "pi"
+    ]
+   ],
+   [
+    "multiply",
+    7,
+    [
+     "subtract",
+     [
+      "power",
+      3,
+      2
+     ],
+     [
+      "power",
+      5,
+      2
+     ]
+    ]
+   ]
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "171990b57636de1c139f73d18b96fecef68811a35a1fedfc25b12a27f319bfc6",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/260887",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

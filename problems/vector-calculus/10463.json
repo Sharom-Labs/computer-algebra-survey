@@ -1,0 +1,115 @@
+{
+ "id": 10463,
+ "name": "mathematica-gradient-41d1668d7bd6",
+ "title": "Gradient of sin(10*x)*cos(10*y)",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "gradient",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The gradient.",
+ "text": "gradient of sin(10*x)*cos(10*y)",
+ "problem": {
+  "coordinates": [
+   "list",
+   "x",
+   "y"
+  ],
+  "of": [
+   "multiply",
+   [
+    "sin",
+    [
+     "multiply",
+     10,
+     "x"
+    ]
+   ],
+   [
+    "cos",
+    [
+     "multiply",
+     10,
+     "y"
+    ]
+   ]
+  ],
+  "operation": "gradient"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "coordinates": [
+      "list",
+      "x",
+      "y"
+     ],
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "sin",
+       [
+        "multiply",
+        10,
+        "x"
+       ]
+      ],
+      [
+       "cos",
+       [
+        "multiply",
+        10,
+        "y"
+       ]
+      ]
+     ],
+     "operation": "gradient"
+    }
+   ],
+   "text": [
+    "s1: gradient of sin(10*x)*cos(10*y)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "vector_operation"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "ad44f25bf0d288897845b7a86daf6035d314db0b8fb3b8191d80910002d48fb1",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/138926",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

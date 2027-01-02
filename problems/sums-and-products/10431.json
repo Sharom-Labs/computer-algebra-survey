@@ -1,0 +1,110 @@
+{
+ "id": 10431,
+ "name": "mathematica-sum-ea7c94c359c7",
+ "title": "Sum of (-1)^n/(n - (-1)^n) from 1 to oo",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "sum",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The sum, without a sum sign.",
+ "text": "sum (-1)^n/(n - (-1)^n) for n from 1 to oo",
+ "problem": {
+  "from": 1,
+  "of": [
+   "divide",
+   [
+    "power",
+    -1,
+    "n"
+   ],
+   [
+    "subtract",
+    "n",
+    [
+     "power",
+     -1,
+     "n"
+    ]
+   ]
+  ],
+  "operation": "sum",
+  "to": [
+   "const",
+   "oo"
+  ],
+  "variable": "n"
+ },
+ "symbols": {
+  "n": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 1,
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "power",
+       -1,
+       "n"
+      ],
+      [
+       "subtract",
+       "n",
+       [
+        "power",
+        -1,
+        "n"
+       ]
+      ]
+     ],
+     "operation": "sum",
+     "to": [
+      "const",
+      "oo"
+     ],
+     "variable": "n"
+    }
+   ],
+   "text": [
+    "s1: sum (-1)^n/(n - (-1)^n) for n from 1 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "86588536d127513691ae8952a0a5ffb99e3c764a9f463f76f536266f7e72956f",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/39316",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

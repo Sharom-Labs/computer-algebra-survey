@@ -1,0 +1,128 @@
+{
+ "id": 10336,
+ "name": "mathematica-expand-b691928bcb8c",
+ "title": "Expanded form of (a*x + b*y + c*x^2)^2",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "expand",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The expanded form.",
+ "text": "expand (a*x + b*y + c*x^2)^2",
+ "problem": {
+  "of": [
+   "power",
+   [
+    "add",
+    [
+     "multiply",
+     "a",
+     "x"
+    ],
+    [
+     "multiply",
+     "b",
+     "y"
+    ],
+    [
+     "multiply",
+     "c",
+     [
+      "power",
+      "x",
+      2
+     ]
+    ]
+   ],
+   2
+  ],
+  "operation": "expand"
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "power",
+      [
+       "add",
+       [
+        "multiply",
+        "a",
+        "x"
+       ],
+       [
+        "multiply",
+        "b",
+        "y"
+       ],
+       [
+        "multiply",
+        "c",
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ],
+      2
+     ],
+     "operation": "expand"
+    }
+   ],
+   "text": [
+    "s1: expand (a*x + b*y + c*x^2)^2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expanded"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "e6c45969fba612654c91e70a63ddaf98459657d91bb6eff769d2e733bce03c63",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/207083",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

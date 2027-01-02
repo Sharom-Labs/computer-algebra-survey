@@ -1,0 +1,72 @@
+{
+ "id": 10210,
+ "name": "fricas-simplify-5d894f5bf885",
+ "title": "Shorter form of lcm(21, 6)",
+ "since": "2027.1",
+ "topic": "number-theory",
+ "secondary_topics": [],
+ "subtopic": "simplify",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "The shorter form.",
+ "text": "simplify lcm(21, 6)",
+ "problem": {
+  "of": [
+   "lcm",
+   21,
+   6
+  ],
+  "operation": "simplify"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "lcm",
+      21,
+      6
+     ],
+     "operation": "simplify"
+    }
+   ],
+   "text": [
+    "s1: simplify lcm(21, 6)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "short_form": true,
+  "value": "42"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": null,
+  "sha256": "b1335a353772aea04e3b39988c6a4e130b99444c6a1ba97ad1f61cca329896e4",
+  "site": "Published program or test",
+  "url": "https://github.com/Foadsf/fricas-pro-cli/blob/c596208bdeeffe4c95f7c310c78b332f7d5e2698/examples/003_number_theory.input",
+  "written_for": "FriCAS"
+ },
+ "converted": "by program"
+}

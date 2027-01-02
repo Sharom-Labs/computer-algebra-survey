@@ -1,0 +1,108 @@
+{
+ "id": 10407,
+ "name": "mathematica-differentiate-c361f3b293ad",
+ "title": "Derivative of A^mu*bessel_k(mu, A*r)",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [
+  "derivatives-and-series"
+ ],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate A^mu*bessel_k(mu, A*r) by A",
+ "problem": {
+  "of": [
+   "multiply",
+   [
+    "power",
+    "A",
+    "mu"
+   ],
+   [
+    "bessel_k",
+    "mu",
+    [
+     "multiply",
+     "A",
+     "r"
+    ]
+   ]
+  ],
+  "operation": "differentiate",
+  "variable": "A"
+ },
+ "symbols": {
+  "A": {
+   "domain": "complex"
+  },
+  "mu": {
+   "domain": "complex"
+  },
+  "r": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "power",
+       "A",
+       "mu"
+      ],
+      [
+       "bessel_k",
+       "mu",
+       [
+        "multiply",
+        "A",
+        "r"
+       ]
+      ]
+     ],
+     "operation": "differentiate",
+     "variable": "A"
+    }
+   ],
+   "text": [
+    "s1: differentiate A^mu*bessel_k(mu, A*r) by A"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "75a9f98d2e358e1735ef67d1b27cd0e57641894dc4bcab55fc40d5b1941361c5",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/50648",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

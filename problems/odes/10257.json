@@ -1,0 +1,159 @@
+{
+ "id": 10257,
+ "name": "mathematica-solve-ode-7ed54524f81a",
+ "title": "Differential equation a*derivative(y(t), t, 1) + b*(y(t) - y0) = 0",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "solve ode",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The solution.",
+ "text": "solve a*derivative(y(t), t, 1) + b*(y(t) - y0) = 0 for y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      "a",
+      [
+       "derivative",
+       [
+        "call",
+        "y",
+        "t"
+       ],
+       "t",
+       1
+      ]
+     ],
+     [
+      "multiply",
+      "b",
+      [
+       "subtract",
+       [
+        "call",
+        "y",
+        "t"
+       ],
+       "y0"
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "functions": [
+   "y"
+  ],
+  "operation": "solve_ode",
+  "variable": "t"
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "real"
+  },
+  "y0": {
+   "domain": "complex"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         "a",
+         [
+          "derivative",
+          [
+           "call",
+           "y",
+           "t"
+          ],
+          "t",
+          1
+         ]
+        ],
+        [
+         "multiply",
+         "b",
+         [
+          "subtract",
+          [
+           "call",
+           "y",
+           "t"
+          ],
+          "y0"
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "functions": [
+      "y"
+     ],
+     "name": "s1",
+     "operation": "solve_ode",
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: solve a*derivative(y(t), t, 1) + b*(y(t) - y0) = 0 for y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "constants": 1,
+  "linear": true,
+  "method": "ode"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "26c342444e42707be4da3db4bd8310f4e20ff45c73d4bf0b06fb7d7b7aa1588f",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/23990498",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

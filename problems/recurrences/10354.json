@@ -1,0 +1,140 @@
+{
+ "id": 10354,
+ "name": "mathematica-solve-recurrence-f363d7644346",
+ "title": "Recurrence dif(t + 1) = dif(t)/2",
+ "since": "2027.1",
+ "topic": "recurrences",
+ "secondary_topics": [],
+ "subtopic": "solve recurrence",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "A formula for the terms.",
+ "text": "solve dif(t + 1) = dif(t)/2 for dif, dif(0) = 1",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "dif",
+     [
+      "add",
+      "t",
+      1
+     ]
+    ],
+    [
+     "divide",
+     [
+      "call",
+      "dif",
+      "t"
+     ],
+     2
+    ]
+   ]
+  ],
+  "functions": [
+   "dif"
+  ],
+  "initial": [
+   [
+    "dif",
+    0,
+    0,
+    1
+   ]
+  ],
+  "operation": "solve_recurrence",
+  "variable": "t"
+ },
+ "symbols": {
+  "t": {
+   "domain": "integer"
+  }
+ },
+ "functions": [
+  "dif"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "dif",
+        [
+         "add",
+         "t",
+         1
+        ]
+       ],
+       [
+        "divide",
+        [
+         "call",
+         "dif",
+         "t"
+        ],
+        2
+       ]
+      ]
+     ],
+     "functions": [
+      "dif"
+     ],
+     "initial": [
+      [
+       "dif",
+       0,
+       0,
+       1
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve_recurrence",
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: solve dif(t + 1) = dif(t)/2 for dif, dif(0) = 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "constants": 0,
+  "from": 0,
+  "method": "recurrence"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "Apache-2.0",
+  "sha256": "4f72d0079c5f7ec0d46235009cd87a93189dcc5884aa6583b329b8351ad252ce",
+  "site": "Published program or test",
+  "url": "https://github.com/freekdh/GeneticRescue/blob/62226b4fd2ba25a1891bf02e3d0272b67897409f/Models/Analytical_models/2Locus_models.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

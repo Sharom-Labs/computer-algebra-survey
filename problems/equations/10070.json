@@ -1,0 +1,165 @@
+{
+ "id": 10070,
+ "name": "mathematica-solve-b0b2ea3e6d03",
+ "title": "Equation 9*d^3 - 36*d^2 - 12*d + 16 = 0",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve 9*d^3 - 36*d^2 - 12*d + 16 = 0 for d",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "subtract",
+       [
+        "multiply",
+        9,
+        [
+         "power",
+         "d",
+         3
+        ]
+       ],
+       [
+        "multiply",
+        36,
+        [
+         "power",
+         "d",
+         2
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       12,
+       "d"
+      ]
+     ],
+     16
+    ],
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "d"
+  ]
+ },
+ "symbols": {
+  "d": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "subtract",
+          [
+           "multiply",
+           9,
+           [
+            "power",
+            "d",
+            3
+           ]
+          ],
+          [
+           "multiply",
+           36,
+           [
+            "power",
+            "d",
+            2
+           ]
+          ]
+         ],
+         [
+          "multiply",
+          12,
+          "d"
+         ]
+        ],
+        16
+       ],
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "d"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 9*d^3 - 36*d^2 - 12*d + 16 = 0 for d"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "d": "-0.766401377061726699399"
+   },
+   {
+    "d": "0.55016978968101125628"
+   },
+   {
+    "d": "4.21623158738071544312"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "e8197c6eaff55e41e733a778e404b1811ebc03d9c9f9a05eb9bf763cef723267",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/279285",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

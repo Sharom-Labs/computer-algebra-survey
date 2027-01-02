@@ -24,6 +24,7 @@ HELP = r"""
 survey$string[x_] := "\"" <> StringReplace[x, {"\\" -> "\\\\", "\"" -> "\\\"", "\n" -> "\\n", "\t" -> " "}] <> "\"";
 survey$digits[x_Integer] := ToString[x];
 survey$digits[x_Real] := If[x == 0 || Precision[x] < 1, "0", Module[{d = RealDigits[x, 10, Round[Precision[x]]]}, If[x < 0, "-", ""] <> "0." <> StringJoin[ToString /@ d[[1]]] <> "e" <> ToString[d[[2]]]]];
+survey$digits[x_Complex] := survey$digits[Re[x]] /; Im[x] == 0;
 survey$digits[x_] := "not a number: " <> StringTake[ToString[x, InputForm], UpTo[100]];
 survey$number[x_Real | x_Integer | x_Rational] := StringReplace[ToString[N[x], InputForm], {"*^" -> "e", RegularExpression["`[0-9.]*"] -> ""}];
 survey$number[x_Complex] := survey$number[Re[x]] <> "," <> survey$number[Im[x]];

@@ -1,0 +1,180 @@
+{
+ "id": 10241,
+ "name": "mathematica-evaluate-df67ce44f91d",
+ "title": "Decimal digits of -7 - 4*sqrt(2) + 2*sqrt(2*(10 + 7*sqrt(2)))",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "evaluate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The digits.",
+ "text": "-7 - 4*sqrt(2) + 2*sqrt(2*(10 + 7*sqrt(2))) to 5 digits",
+ "problem": {
+  "digits": [
+   5
+  ],
+  "of": [
+   "add",
+   [
+    "subtract",
+    -7,
+    [
+     "multiply",
+     4,
+     [
+      "sqrt",
+      2
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    2,
+    [
+     "sqrt",
+     [
+      "multiply",
+      2,
+      [
+       "add",
+       10,
+       [
+        "multiply",
+        7,
+        [
+         "sqrt",
+         2
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "operation": "evaluate"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "digits": [
+      5
+     ],
+     "name": "s1",
+     "of": [
+      "add",
+      [
+       "subtract",
+       -7,
+       [
+        "multiply",
+        4,
+        [
+         "sqrt",
+         2
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       2,
+       [
+        "sqrt",
+        [
+         "multiply",
+         2,
+         [
+          "add",
+          10,
+          [
+           "multiply",
+           7,
+           [
+            "sqrt",
+            2
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ],
+     "operation": "evaluate"
+    }
+   ],
+   "text": [
+    "s1: -7 - 4*sqrt(2) + 2*sqrt(2*(10 + 7*sqrt(2))) to 5 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": [
+   "add",
+   [
+    "subtract",
+    -7,
+    [
+     "multiply",
+     4,
+     [
+      "sqrt",
+      2
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    2,
+    [
+     "sqrt",
+     [
+      "multiply",
+      2,
+      [
+       "add",
+       10,
+       [
+        "multiply",
+        7,
+        [
+         "sqrt",
+         2
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "151e172689c02b7670e176e317dcceebe5858576d72081ffaf44d5595263cf6d",
+  "site": "Published program or test",
+  "url": "https://github.com/hanzopgp/MasterBioInformaticsPTs/blob/320a969d6ced7b6e76dd89cf1835a9428b52ae10/S1/MM062/TME/TME2/2TPTD1/M2DurandEnzo.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

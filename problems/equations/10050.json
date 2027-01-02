@@ -1,0 +1,141 @@
+{
+ "id": 10050,
+ "name": "maple-solve-0b885bb09e70",
+ "title": "Equation 12*x - 6*y + 6*z = 0",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve 12*x - 6*y + 6*z = 0 for z",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "multiply",
+       12,
+       "x"
+      ],
+      [
+       "multiply",
+       6,
+       "y"
+      ]
+     ],
+     [
+      "multiply",
+      6,
+      "z"
+     ]
+    ],
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  },
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "multiply",
+          12,
+          "x"
+         ],
+         [
+          "multiply",
+          6,
+          "y"
+         ]
+        ],
+        [
+         "multiply",
+         6,
+         "z"
+        ]
+       ],
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 12*x - 6*y + 6*z = 0 for z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "z": "-(12*x - 6*y)/6"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "933d0b9a924184fdd4b2cc936b737d87f47732e3917f7b8f4063bf960dc71a61",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/q/667525",
+  "written_for": "Maple"
+ },
+ "converted": "by program"
+}

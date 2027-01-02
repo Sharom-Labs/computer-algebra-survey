@@ -33,6 +33,13 @@ def _delta(x):
     return mp.mpf(0)
 
 
+def _q_digamma(z, q):
+    """The logarithmic derivative by z of the q-gamma function, for 0 < q < 1."""
+    if isinstance(q, mp.mpc) or not 0 < q < 1:
+        raise Undefined("q_digamma outside 0 < q < 1")
+    return -mp.log(1 - q) + mp.log(q) * mp.nsum(lambda n: q ** (n + z) / (1 - q ** (n + z)), [0, mp.inf])
+
+
 HEADS = {
     "partial": (3, None, _partial),
     "airy_ai": (1, 1, mp.airyai), "airy_bi": (1, 1, mp.airybi),
@@ -42,6 +49,7 @@ HEADS = {
     "beta": (2, 2, mp.beta), "hurwitz_zeta": (2, 2, mp.zeta), "harmonic": (1, 1, mp.harmonic),
     "dirac_delta": (1, 1, _delta),
     # only in answers of systems
+    "q_digamma": (2, 2, _q_digamma),
     "airy_ai_prime": (1, 1, lambda x: mp.airyai(x, derivative=1)), "airy_bi_prime": (1, 1, lambda x: mp.airybi(x, derivative=1)),
     "rising_factorial": (2, 2, mp.rf), "falling_factorial": (2, 2, mp.ff), "arcoth": (1, 1, mp.acoth),
 }

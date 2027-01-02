@@ -1,0 +1,428 @@
+{
+ "id": 10208,
+ "name": "mathematica-inverse-f173c04e66a4",
+ "title": "Inverse of a 3 by 3 matrix",
+ "since": "2027.1",
+ "topic": "matrices",
+ "secondary_topics": [],
+ "subtopic": "inverse",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The inverse.",
+ "text": "inverse matrix([1/(26.25*(6.894745*10^9)), -0.28/(26.25*(6.894745*10^9)), 0], [-(1.49*(6.894745*10^9)*0.28/(26.25*(6.894745*10^9)))/(1.49*(6.894745*10^9)), 1/(1.49*(6.894745*10^9)), 0], [0, 0, 1/(1.04*(6.894745*10^9))])",
+ "problem": {
+  "of": [
+   "matrix",
+   [
+    "list",
+    [
+     "divide",
+     1,
+     [
+      "multiply",
+      [
+       "decimal",
+       "26.25"
+      ],
+      [
+       "multiply",
+       [
+        "decimal",
+        "6.894745"
+       ],
+       [
+        "power",
+        10,
+        9
+       ]
+      ]
+     ]
+    ],
+    [
+     "divide",
+     [
+      "negate",
+      [
+       "decimal",
+       "0.28"
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "decimal",
+       "26.25"
+      ],
+      [
+       "multiply",
+       [
+        "decimal",
+        "6.894745"
+       ],
+       [
+        "power",
+        10,
+        9
+       ]
+      ]
+     ]
+    ],
+    0
+   ],
+   [
+    "list",
+    [
+     "divide",
+     [
+      "negate",
+      [
+       "divide",
+       [
+        "multiply",
+        [
+         "decimal",
+         "1.49"
+        ],
+        [
+         "multiply",
+         [
+          "decimal",
+          "6.894745"
+         ],
+         [
+          "power",
+          10,
+          9
+         ]
+        ],
+        [
+         "decimal",
+         "0.28"
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "decimal",
+         "26.25"
+        ],
+        [
+         "multiply",
+         [
+          "decimal",
+          "6.894745"
+         ],
+         [
+          "power",
+          10,
+          9
+         ]
+        ]
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "decimal",
+       "1.49"
+      ],
+      [
+       "multiply",
+       [
+        "decimal",
+        "6.894745"
+       ],
+       [
+        "power",
+        10,
+        9
+       ]
+      ]
+     ]
+    ],
+    [
+     "divide",
+     1,
+     [
+      "multiply",
+      [
+       "decimal",
+       "1.49"
+      ],
+      [
+       "multiply",
+       [
+        "decimal",
+        "6.894745"
+       ],
+       [
+        "power",
+        10,
+        9
+       ]
+      ]
+     ]
+    ],
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    [
+     "divide",
+     1,
+     [
+      "multiply",
+      [
+       "decimal",
+       "1.04"
+      ],
+      [
+       "multiply",
+       [
+        "decimal",
+        "6.894745"
+       ],
+       [
+        "power",
+        10,
+        9
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "operation": "inverse"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "matrix",
+      [
+       "list",
+       [
+        "divide",
+        1,
+        [
+         "multiply",
+         [
+          "decimal",
+          "26.25"
+         ],
+         [
+          "multiply",
+          [
+           "decimal",
+           "6.894745"
+          ],
+          [
+           "power",
+           10,
+           9
+          ]
+         ]
+        ]
+       ],
+       [
+        "divide",
+        [
+         "negate",
+         [
+          "decimal",
+          "0.28"
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "decimal",
+          "26.25"
+         ],
+         [
+          "multiply",
+          [
+           "decimal",
+           "6.894745"
+          ],
+          [
+           "power",
+           10,
+           9
+          ]
+         ]
+        ]
+       ],
+       0
+      ],
+      [
+       "list",
+       [
+        "divide",
+        [
+         "negate",
+         [
+          "divide",
+          [
+           "multiply",
+           [
+            "decimal",
+            "1.49"
+           ],
+           [
+            "multiply",
+            [
+             "decimal",
+             "6.894745"
+            ],
+            [
+             "power",
+             10,
+             9
+            ]
+           ],
+           [
+            "decimal",
+            "0.28"
+           ]
+          ],
+          [
+           "multiply",
+           [
+            "decimal",
+            "26.25"
+           ],
+           [
+            "multiply",
+            [
+             "decimal",
+             "6.894745"
+            ],
+            [
+             "power",
+             10,
+             9
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "decimal",
+          "1.49"
+         ],
+         [
+          "multiply",
+          [
+           "decimal",
+           "6.894745"
+          ],
+          [
+           "power",
+           10,
+           9
+          ]
+         ]
+        ]
+       ],
+       [
+        "divide",
+        1,
+        [
+         "multiply",
+         [
+          "decimal",
+          "1.49"
+         ],
+         [
+          "multiply",
+          [
+           "decimal",
+           "6.894745"
+          ],
+          [
+           "power",
+           10,
+           9
+          ]
+         ]
+        ]
+       ],
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       [
+        "divide",
+        1,
+        [
+         "multiply",
+         [
+          "decimal",
+          "1.04"
+         ],
+         [
+          "multiply",
+          [
+           "decimal",
+           "6.894745"
+          ],
+          [
+           "power",
+           10,
+           9
+          ]
+         ]
+        ]
+       ]
+      ]
+     ],
+     "operation": "inverse"
+    }
+   ],
+   "text": [
+    "s1: inverse matrix([1/(26.25*(6.894745*10^9)), -0.28/(26.25*(6.894745*10^9)), 0], [-(1.49*(6.894745*10^9)*0.28/(26.25*(6.894745*10^9)))/(1.49*(6.894745*10^9)), 1/(1.49*(6.894745*10^9)), 0], [0, 0, 1/(1.04*(6.894745*10^9))])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "inverse"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "37f853c2d999fd3588b61a4bd8f72bed6c12d2f152a2bf323627d02065168006",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/219452",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

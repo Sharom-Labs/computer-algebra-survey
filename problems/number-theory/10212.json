@@ -1,0 +1,72 @@
+{
+ "id": 10212,
+ "name": "singular-simplify-79106790e07d",
+ "title": "Shorter form of gcd(0, 3123)",
+ "since": "2027.1",
+ "topic": "number-theory",
+ "secondary_topics": [],
+ "subtopic": "simplify",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The shorter form.",
+ "text": "simplify gcd(0, 3123)",
+ "problem": {
+  "of": [
+   "gcd",
+   0,
+   3123
+  ],
+  "operation": "simplify"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "gcd",
+      0,
+      3123
+     ],
+     "operation": "simplify"
+    }
+   ],
+   "text": [
+    "s1: simplify gcd(0, 3123)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "short_form": true,
+  "value": "3123"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "GPL-2.0-or-later",
+  "sha256": "3a82e64d4ef644f13c9264968f9449a5cf0f96cd3c95300b9c6a5b628b543878",
+  "site": "Published program or test",
+  "url": "https://github.com/Singular/Singular/blob/a3baf0312f97d202bea00aa67f690be4eecbf404/Tst/Short/gcdp_s.tst",
+  "written_for": "Singular"
+ },
+ "converted": "by program"
+}

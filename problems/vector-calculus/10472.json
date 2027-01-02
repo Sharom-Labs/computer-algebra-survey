@@ -1,0 +1,109 @@
+{
+ "id": 10472,
+ "name": "mathematica-gradient-b6a17f7cb60e",
+ "title": "Gradient of a*f1 - T*f2",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "gradient",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The gradient.",
+ "text": "gradient of a*f1 - T*f2",
+ "problem": {
+  "coordinates": [
+   "list",
+   "a",
+   "T"
+  ],
+  "of": [
+   "subtract",
+   [
+    "multiply",
+    "a",
+    "f1"
+   ],
+   [
+    "multiply",
+    "T",
+    "f2"
+   ]
+  ],
+  "operation": "gradient"
+ },
+ "symbols": {
+  "T": {
+   "domain": "real"
+  },
+  "a": {
+   "domain": "real"
+  },
+  "f1": {
+   "domain": "real"
+  },
+  "f2": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "coordinates": [
+      "list",
+      "a",
+      "T"
+     ],
+     "name": "s1",
+     "of": [
+      "subtract",
+      [
+       "multiply",
+       "a",
+       "f1"
+      ],
+      [
+       "multiply",
+       "T",
+       "f2"
+      ]
+     ],
+     "operation": "gradient"
+    }
+   ],
+   "text": [
+    "s1: gradient of a*f1 - T*f2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "vector_operation"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "9e1bf362907d011da6cac55cb1a189e1a5b1bb3fc02391da0030cefbf3730285",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/a/297226",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

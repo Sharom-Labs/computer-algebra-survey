@@ -1,0 +1,127 @@
+{
+ "id": 10273,
+ "name": "mathematica-maximize-8e33be1475c3",
+ "title": "Largest value of 5*x^2 + x + 2",
+ "since": "2027.1",
+ "topic": "optimization",
+ "secondary_topics": [],
+ "subtopic": "maximize",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The largest value, and where it is.",
+ "text": "maximize 5*x^2 + x + 2 over x with -5 <= x, x <= 5",
+ "problem": {
+  "constraints": [
+   "list",
+   [
+    "le",
+    -5,
+    "x"
+   ],
+   [
+    "le",
+    "x",
+    5
+   ]
+  ],
+  "of": [
+   "add",
+   [
+    "multiply",
+    5,
+    [
+     "power",
+     "x",
+     2
+    ]
+   ],
+   "x",
+   2
+  ],
+  "operation": "maximize",
+  "variables": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "constraints": [
+      "list",
+      [
+       "le",
+       -5,
+       "x"
+      ],
+      [
+       "le",
+       "x",
+       5
+      ]
+     ],
+     "name": "s1",
+     "of": [
+      "add",
+      [
+       "multiply",
+       5,
+       [
+        "power",
+        "x",
+        2
+       ]
+      ],
+      "x",
+      2
+     ],
+     "operation": "maximize",
+     "variables": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: maximize 5*x^2 + x + 2 over x with -5 <= x, x <= 5"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "optimum",
+  "value": "132"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "ea09d8d185a3cc27660e3e13c98bd0ed6b11c655c09ac56574a40df5cf40d512",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/a/37227",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

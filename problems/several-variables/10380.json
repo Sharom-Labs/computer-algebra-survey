@@ -1,0 +1,96 @@
+{
+ "id": 10380,
+ "name": "mathematica-integrate-de11596ce596",
+ "title": "Double integral of 1/2",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The integral, without an integral sign.",
+ "text": "integrate integral(1/2, y, 0, 1) by z from 0 to 2",
+ "problem": {
+  "from": 0,
+  "of": [
+   "integral",
+   [
+    "divide",
+    1,
+    2
+   ],
+   "y",
+   0,
+   1
+  ],
+  "operation": "integrate",
+  "to": 2,
+  "variable": "z"
+ },
+ "symbols": {
+  "y": {
+   "domain": "complex"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 0,
+     "name": "s1",
+     "of": [
+      "integral",
+      [
+       "divide",
+       1,
+       2
+      ],
+      "y",
+      0,
+      1
+     ],
+     "operation": "integrate",
+     "to": 2,
+     "variable": "z"
+    }
+   ],
+   "text": [
+    "s1: integrate integral(1/2, y, 0, 1) by z from 0 to 2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1"
+ },
+ "reference": {
+  "how": "Exact integration of an iterated polynomial.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "f0e5043ebd8dae405e77c37cf542e720a421cd4c834a6a60f9480f1bfc6fcf7b",
+  "site": "Published program or test",
+  "url": "https://github.com/leakec/tfc/blob/f814be4643270498a68bb0859720191ff7216012/examples/TfcBook/Chapter_2/Problem_3.cdf",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,138 @@
+{
+ "id": 10419,
+ "name": "mathematica-sum-491f11df08ab",
+ "title": "Sum of (-1)^j*(1 - j)^(2*1 - 1)*binomial(2*1, j) from 0 to 1",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "sum",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The sum, without a sum sign.",
+ "text": "sum (-1)^j*(1 - j)^(2*1 - 1)*binomial(2*1, j) for j from 0 to 1",
+ "problem": {
+  "from": 0,
+  "of": [
+   "multiply",
+   [
+    "power",
+    -1,
+    "j"
+   ],
+   [
+    "power",
+    [
+     "subtract",
+     1,
+     "j"
+    ],
+    [
+     "subtract",
+     [
+      "multiply",
+      2,
+      1
+     ],
+     1
+    ]
+   ],
+   [
+    "binomial",
+    [
+     "multiply",
+     2,
+     1
+    ],
+    "j"
+   ]
+  ],
+  "operation": "sum",
+  "to": 1,
+  "variable": "j"
+ },
+ "symbols": {
+  "j": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 0,
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "power",
+       -1,
+       "j"
+      ],
+      [
+       "power",
+       [
+        "subtract",
+        1,
+        "j"
+       ],
+       [
+        "subtract",
+        [
+         "multiply",
+         2,
+         1
+        ],
+        1
+       ]
+      ],
+      [
+       "binomial",
+       [
+        "multiply",
+        2,
+        1
+       ],
+       "j"
+      ]
+     ],
+     "operation": "sum",
+     "to": 1,
+     "variable": "j"
+    }
+   ],
+   "text": [
+    "s1: sum (-1)^j*(1 - j)^(2*1 - 1)*binomial(2*1, j) for j from 0 to 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "2c31e9cd45178158f466c8802f92cd12f73e0ed557956f1f0aa3d4368559a0b4",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/q/2552591",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

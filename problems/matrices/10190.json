@@ -1,0 +1,171 @@
+{
+ "id": 10190,
+ "name": "mathematica-determinant-33eaea0d6dbc",
+ "title": "Determinant of a 4 by 4 matrix",
+ "since": "2027.1",
+ "topic": "matrices",
+ "secondary_topics": [],
+ "subtopic": "determinant",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The determinant.",
+ "text": "determinant matrix([ap, b, c, d], [v_e, fp, g, h], [v_i, j, kp, l], [m, n, o, pq])",
+ "problem": {
+  "of": [
+   "matrix",
+   [
+    "list",
+    "ap",
+    "b",
+    "c",
+    "d"
+   ],
+   [
+    "list",
+    "v_e",
+    "fp",
+    "g",
+    "h"
+   ],
+   [
+    "list",
+    "v_i",
+    "j",
+    "kp",
+    "l"
+   ],
+   [
+    "list",
+    "m",
+    "n",
+    "o",
+    "pq"
+   ]
+  ],
+  "operation": "determinant"
+ },
+ "symbols": {
+  "ap": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  },
+  "d": {
+   "domain": "complex"
+  },
+  "fp": {
+   "domain": "complex"
+  },
+  "g": {
+   "domain": "complex"
+  },
+  "h": {
+   "domain": "complex"
+  },
+  "j": {
+   "domain": "complex"
+  },
+  "kp": {
+   "domain": "complex"
+  },
+  "l": {
+   "domain": "complex"
+  },
+  "m": {
+   "domain": "complex"
+  },
+  "n": {
+   "domain": "complex"
+  },
+  "o": {
+   "domain": "complex"
+  },
+  "pq": {
+   "domain": "complex"
+  },
+  "v_e": {
+   "domain": "complex"
+  },
+  "v_i": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "matrix",
+      [
+       "list",
+       "ap",
+       "b",
+       "c",
+       "d"
+      ],
+      [
+       "list",
+       "v_e",
+       "fp",
+       "g",
+       "h"
+      ],
+      [
+       "list",
+       "v_i",
+       "j",
+       "kp",
+       "l"
+      ],
+      [
+       "list",
+       "m",
+       "n",
+       "o",
+       "pq"
+      ]
+     ],
+     "operation": "determinant"
+    }
+   ],
+   "text": [
+    "s1: determinant matrix([ap, b, c, d], [v_e, fp, g, h], [v_i, j, kp, l], [m, n, o, pq])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "ffd1ee9d578fd98f2e03327beab96dd21375595890887eba6475d3c1e34ff840",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/q/49595340",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

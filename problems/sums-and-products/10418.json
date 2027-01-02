@@ -1,0 +1,118 @@
+{
+ "id": 10418,
+ "name": "mathematica-sum-40b7ffff28ea",
+ "title": "Sum of exp(v_i^2*2*pi*i/5) from 0 to 4",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "sum",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The sum, without a sum sign.",
+ "text": "sum exp(v_i^2*2*pi*i/5) for v_i from 0 to 4",
+ "problem": {
+  "from": 0,
+  "of": [
+   "exp",
+   [
+    "divide",
+    [
+     "multiply",
+     [
+      "power",
+      "v_i",
+      2
+     ],
+     2,
+     [
+      "const",
+      "pi"
+     ],
+     [
+      "const",
+      "i"
+     ]
+    ],
+    5
+   ]
+  ],
+  "operation": "sum",
+  "to": 4,
+  "variable": "v_i"
+ },
+ "symbols": {
+  "v_i": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 0,
+     "name": "s1",
+     "of": [
+      "exp",
+      [
+       "divide",
+       [
+        "multiply",
+        [
+         "power",
+         "v_i",
+         2
+        ],
+        2,
+        [
+         "const",
+         "pi"
+        ],
+        [
+         "const",
+         "i"
+        ]
+       ],
+       5
+      ]
+     ],
+     "operation": "sum",
+     "to": 4,
+     "variable": "v_i"
+    }
+   ],
+   "text": [
+    "s1: sum exp(v_i^2*2*pi*i/5) for v_i from 0 to 4"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "f253b91cfa2b5e0e58eb64d1322f0edbd78c8143956c519ab3466223768a4631",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/291641",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

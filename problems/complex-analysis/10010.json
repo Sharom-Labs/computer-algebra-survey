@@ -1,0 +1,95 @@
+{
+ "id": 10010,
+ "name": "mathematica-residue-93ddaaca0348",
+ "title": "Residue of 1/(z^3 - 1) at 1",
+ "since": "2027.1",
+ "topic": "complex-analysis",
+ "secondary_topics": [],
+ "subtopic": "residue",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The residue.",
+ "text": "residue of 1/(z^3 - 1) at z = 1",
+ "problem": {
+  "at": 1,
+  "of": [
+   "divide",
+   1,
+   [
+    "subtract",
+    [
+     "power",
+     "z",
+     3
+    ],
+    1
+   ]
+  ],
+  "operation": "residue",
+  "variable": "z"
+ },
+ "symbols": {
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "at": 1,
+     "name": "s1",
+     "of": [
+      "divide",
+      1,
+      [
+       "subtract",
+       [
+        "power",
+        "z",
+        3
+       ],
+       1
+      ]
+     ],
+     "operation": "residue",
+     "variable": "z"
+    }
+   ],
+   "text": [
+    "s1: residue of 1/(z^3 - 1) at z = 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "0.333333333333333333333"
+ },
+ "reference": {
+  "how": "Local quotient series division.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "e961dc387082aa2271e76e89bed7037e880f2b38ccd7fe51381457c3be669501",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/a/4056960",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

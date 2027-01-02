@@ -1,0 +1,136 @@
+{
+ "id": 10084,
+ "name": "mathematica-solve-3370635c9f59",
+ "title": "Inequality 2*d^2 >= 2*d*(1 + d^2)",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve 2*d^2 >= 2*d*(1 + d^2) for d",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "ge",
+    [
+     "multiply",
+     2,
+     [
+      "power",
+      "d",
+      2
+     ]
+    ],
+    [
+     "multiply",
+     2,
+     "d",
+     [
+      "add",
+      1,
+      [
+       "power",
+       "d",
+       2
+      ]
+     ]
+    ]
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "d"
+  ]
+ },
+ "symbols": {
+  "d": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "ge",
+       [
+        "multiply",
+        2,
+        [
+         "power",
+         "d",
+         2
+        ]
+       ],
+       [
+        "multiply",
+        2,
+        "d",
+        [
+         "add",
+         1,
+         [
+          "power",
+          "d",
+          2
+         ]
+        ]
+       ]
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "d"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 2*d^2 >= 2*d*(1 + d^2) for d"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "region",
+  "points": [
+   "-1",
+   "1"
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "e426e98a35546a826051c25e79a128f2cb6ee779e2692e21c8254bafbfad67ff",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/200297",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

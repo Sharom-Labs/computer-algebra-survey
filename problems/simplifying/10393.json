@@ -1,0 +1,123 @@
+{
+ "id": 10393,
+ "name": "mathematica-simplify-f252ffded3bb",
+ "title": "Shorter form of cos(omegan*t)^2 + sin(omegan*t)^2",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "simplify",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The shorter form.",
+ "text": "simplify cos(omegan*t)^2 + sin(omegan*t)^2",
+ "problem": {
+  "of": [
+   "add",
+   [
+    "power",
+    [
+     "cos",
+     [
+      "multiply",
+      "omegan",
+      "t"
+     ]
+    ],
+    2
+   ],
+   [
+    "power",
+    [
+     "sin",
+     [
+      "multiply",
+      "omegan",
+      "t"
+     ]
+    ],
+    2
+   ]
+  ],
+  "operation": "simplify"
+ },
+ "symbols": {
+  "omegan": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "add",
+      [
+       "power",
+       [
+        "cos",
+        [
+         "multiply",
+         "omegan",
+         "t"
+        ]
+       ],
+       2
+      ],
+      [
+       "power",
+       [
+        "sin",
+        [
+         "multiply",
+         "omegan",
+         "t"
+        ]
+       ],
+       2
+      ]
+     ],
+     "operation": "simplify"
+    }
+   ],
+   "text": [
+    "s1: simplify cos(omegan*t)^2 + sin(omegan*t)^2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "short_form": true,
+  "value": "1"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "d6ad01245367aa38e7c3adfaae6d278fe9c5710a1a2e2d6bc683b0b5e1cded08",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/180073",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

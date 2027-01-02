@@ -1,0 +1,151 @@
+{
+ "id": 10370,
+ "name": "mathematica-integrate-7ca68123d9b1",
+ "title": "Double integral of 3*x + y^2",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The integral, without an integral sign.",
+ "text": "integrate integral(3*x + y^2, y, 1 - x, -(2/3)*x + 2) by x from 0 to 3",
+ "problem": {
+  "from": 0,
+  "of": [
+   "integral",
+   [
+    "add",
+    [
+     "multiply",
+     3,
+     "x"
+    ],
+    [
+     "power",
+     "y",
+     2
+    ]
+   ],
+   "y",
+   [
+    "subtract",
+    1,
+    "x"
+   ],
+   [
+    "add",
+    [
+     "multiply",
+     [
+      "negate",
+      [
+       "divide",
+       2,
+       3
+      ]
+     ],
+     "x"
+    ],
+    2
+   ]
+  ],
+  "operation": "integrate",
+  "to": 3,
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real",
+   "sign": "nonnegative"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 0,
+     "name": "s1",
+     "of": [
+      "integral",
+      [
+       "add",
+       [
+        "multiply",
+        3,
+        "x"
+       ],
+       [
+        "power",
+        "y",
+        2
+       ]
+      ],
+      "y",
+      [
+       "subtract",
+       1,
+       "x"
+      ],
+      [
+       "add",
+       [
+        "multiply",
+        [
+         "negate",
+         [
+          "divide",
+          2,
+          3
+         ]
+        ],
+        "x"
+       ],
+       2
+      ]
+     ],
+     "operation": "integrate",
+     "to": 3,
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate integral(3*x + y^2, y, 1 - x, -(2/3)*x + 2) by x from 0 to 3"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "103/4"
+ },
+ "reference": {
+  "how": "Exact integration of an iterated polynomial.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "4d0e32dd8f463e24baefb34204865e30d6e5e0fe7525b421b982798d3b621544",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/101272",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

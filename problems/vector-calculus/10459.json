@@ -1,0 +1,102 @@
+{
+ "id": 10459,
+ "name": "mathematica-gradient-112d20534828",
+ "title": "Gradient of z - (1 + x + y)",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "gradient",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The gradient.",
+ "text": "gradient of z - (1 + x + y)",
+ "problem": {
+  "coordinates": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ],
+  "of": [
+   "subtract",
+   "z",
+   [
+    "add",
+    1,
+    "x",
+    "y"
+   ]
+  ],
+  "operation": "gradient"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "coordinates": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ],
+     "name": "s1",
+     "of": [
+      "subtract",
+      "z",
+      [
+       "add",
+       1,
+       "x",
+       "y"
+      ]
+     ],
+     "operation": "gradient"
+    }
+   ],
+   "text": [
+    "s1: gradient of z - (1 + x + y)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "vector_operation"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "954466deb297c7edd5d09dc393606f1d6a97a253a221666fc7721ab7da7054e0",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/a/234762",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

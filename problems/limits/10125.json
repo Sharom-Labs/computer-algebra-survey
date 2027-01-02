@@ -1,0 +1,128 @@
+{
+ "id": 10125,
+ "name": "mathematica-limit-15b1b73a3fcb",
+ "title": "Limit of 1 + 1 + z + 1*log(1) + 1*log(1) + z*log(z) as z goes to 0",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limit",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of 1 + 1 + z + 1*log(1) + 1*log(1) + z*log(z) as z -> 0",
+ "problem": {
+  "of": [
+   "add",
+   1,
+   1,
+   "z",
+   [
+    "multiply",
+    1,
+    [
+     "log",
+     1
+    ]
+   ],
+   [
+    "multiply",
+    1,
+    [
+     "log",
+     1
+    ]
+   ],
+   [
+    "multiply",
+    "z",
+    [
+     "log",
+     "z"
+    ]
+   ]
+  ],
+  "operation": "limit",
+  "to": 0,
+  "variable": "z"
+ },
+ "symbols": {
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "add",
+      1,
+      1,
+      "z",
+      [
+       "multiply",
+       1,
+       [
+        "log",
+        1
+       ]
+      ],
+      [
+       "multiply",
+       1,
+       [
+        "log",
+        1
+       ]
+      ],
+      [
+       "multiply",
+       "z",
+       [
+        "log",
+        "z"
+       ]
+      ]
+     ],
+     "operation": "limit",
+     "to": 0,
+     "variable": "z"
+    }
+   ],
+   "text": [
+    "s1: limit of 1 + 1 + z + 1*log(1) + 1*log(1) + z*log(z) as z -> 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "64bd6bbc47b76b784c2c5586d3f5a629c56e0a2f0a134fb55cfbc41e22ff2adb",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/7395296",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

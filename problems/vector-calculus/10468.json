@@ -1,0 +1,116 @@
+{
+ "id": 10468,
+ "name": "mathematica-gradient-a71f08e935a4",
+ "title": "Gradient of x*y + y*z - 1",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "gradient",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The gradient.",
+ "text": "gradient of x*y + y*z - 1",
+ "problem": {
+  "coordinates": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ],
+  "of": [
+   "subtract",
+   [
+    "add",
+    [
+     "multiply",
+     "x",
+     "y"
+    ],
+    [
+     "multiply",
+     "y",
+     "z"
+    ]
+   ],
+   1
+  ],
+  "operation": "gradient"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "coordinates": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ],
+     "name": "s1",
+     "of": [
+      "subtract",
+      [
+       "add",
+       [
+        "multiply",
+        "x",
+        "y"
+       ],
+       [
+        "multiply",
+        "y",
+        "z"
+       ]
+      ],
+      1
+     ],
+     "operation": "gradient"
+    }
+   ],
+   "text": [
+    "s1: gradient of x*y + y*z - 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "vector_operation"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "4d02df3571fd6ecd3b407380f68d48cc2f8101be6be12530aca1008936576acd",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/a/63358",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

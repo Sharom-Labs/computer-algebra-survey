@@ -12,7 +12,7 @@
  "origin_kind": "question",
  "drawn": "chosen",
  "wanted": "Each step from x^2 - 5 = 4 to x = 3 or x = -3.",
- "text": "the steps of: solve [x^2 - 5 = 4]",
+ "text": "the steps of: solve x^2 - 5 = 4 for x",
  "problem": {
   "operation": "show_steps",
   "task": {

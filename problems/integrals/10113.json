@@ -1,0 +1,156 @@
+{
+ "id": 10113,
+ "name": "mathematica-integrate-7e84da8379db",
+ "title": "Integral of 2*e^-r*(-1/r)*(2*e^-r)*r^2 from 0 to oo",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The integral, without an integral sign.",
+ "text": "integrate 2*e^-r*(-1/r)*(2*e^-r)*r^2 by r from 0 to oo",
+ "problem": {
+  "from": 0,
+  "of": [
+   "multiply",
+   2,
+   [
+    "power",
+    [
+     "const",
+     "e"
+    ],
+    [
+     "negate",
+     "r"
+    ]
+   ],
+   [
+    "divide",
+    -1,
+    "r"
+   ],
+   [
+    "multiply",
+    2,
+    [
+     "power",
+     [
+      "const",
+      "e"
+     ],
+     [
+      "negate",
+      "r"
+     ]
+    ]
+   ],
+   [
+    "power",
+    "r",
+    2
+   ]
+  ],
+  "operation": "integrate",
+  "to": [
+   "const",
+   "oo"
+  ],
+  "variable": "r"
+ },
+ "symbols": {
+  "r": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 0,
+     "name": "s1",
+     "of": [
+      "multiply",
+      2,
+      [
+       "power",
+       [
+        "const",
+        "e"
+       ],
+       [
+        "negate",
+        "r"
+       ]
+      ],
+      [
+       "divide",
+       -1,
+       "r"
+      ],
+      [
+       "multiply",
+       2,
+       [
+        "power",
+        [
+         "const",
+         "e"
+        ],
+        [
+         "negate",
+         "r"
+        ]
+       ]
+      ],
+      [
+       "power",
+       "r",
+       2
+      ]
+     ],
+     "operation": "integrate",
+     "to": [
+      "const",
+      "oo"
+     ],
+     "variable": "r"
+    }
+   ],
+   "text": [
+    "s1: integrate 2*e^-r*(-1/r)*(2*e^-r)*r^2 by r from 0 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "0e33302c013a77fcd6df3cb9cc4a06d57dfaa9be94c0de0352864a17b4376af1",
+  "site": "Stack Exchange",
+  "url": "https://physics.stackexchange.com/q/750256",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

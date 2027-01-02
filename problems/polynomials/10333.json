@@ -1,0 +1,244 @@
+{
+ "id": 10333,
+ "name": "mathematica-expand-7720130f058a",
+ "title": "Expanded form of a long expression",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "expand",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The expanded form.",
+ "text": "expand ((x - 1)^2)^5 + 6*((x - 1)^2)^4 - 42*((x - 1)^2)^3 - 142*((x - 1)^2)^2 + 467*(x - 1)^2 + 422",
+ "problem": {
+  "of": [
+   "add",
+   [
+    "subtract",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "power",
+       [
+        "power",
+        [
+         "subtract",
+         "x",
+         1
+        ],
+        2
+       ],
+       5
+      ],
+      [
+       "multiply",
+       6,
+       [
+        "power",
+        [
+         "power",
+         [
+          "subtract",
+          "x",
+          1
+         ],
+         2
+        ],
+        4
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      42,
+      [
+       "power",
+       [
+        "power",
+        [
+         "subtract",
+         "x",
+         1
+        ],
+        2
+       ],
+       3
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     142,
+     [
+      "power",
+      [
+       "power",
+       [
+        "subtract",
+        "x",
+        1
+       ],
+       2
+      ],
+      2
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    467,
+    [
+     "power",
+     [
+      "subtract",
+      "x",
+      1
+     ],
+     2
+    ]
+   ],
+   422
+  ],
+  "operation": "expand"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "add",
+      [
+       "subtract",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "power",
+          [
+           "power",
+           [
+            "subtract",
+            "x",
+            1
+           ],
+           2
+          ],
+          5
+         ],
+         [
+          "multiply",
+          6,
+          [
+           "power",
+           [
+            "power",
+            [
+             "subtract",
+             "x",
+             1
+            ],
+            2
+           ],
+           4
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         42,
+         [
+          "power",
+          [
+           "power",
+           [
+            "subtract",
+            "x",
+            1
+           ],
+           2
+          ],
+          3
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        142,
+        [
+         "power",
+         [
+          "power",
+          [
+           "subtract",
+           "x",
+           1
+          ],
+          2
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       467,
+       [
+        "power",
+        [
+         "subtract",
+         "x",
+         1
+        ],
+        2
+       ]
+      ],
+      422
+     ],
+     "operation": "expand"
+    }
+   ],
+   "text": [
+    "s1: expand ((x - 1)^2)^5 + 6*((x - 1)^2)^4 - 42*((x - 1)^2)^3 - 142*((x - 1)^2)^2 + 467*(x - 1)^2 + 422"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expanded"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "96b14d05daea38f2edf4e2b45b58f8dcaa6abd69702ee7c1c43021fd1f7e711d",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/76413",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

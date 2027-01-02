@@ -1,0 +1,210 @@
+{
+ "id": 10168,
+ "name": "mathematica-solve-8f8cf33cadcd",
+ "title": "System 2*x - y = 0, -x + 2*y - z = -1, -3*y + 4*z = 4*a",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "solve",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve 2*x - y = 0, -x + 2*y - z = -1, -3*y + 4*z = 4*a for x, y, z",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      2,
+      "x"
+     ],
+     "y"
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "negate",
+       "x"
+      ],
+      [
+       "multiply",
+       2,
+       "y"
+      ]
+     ],
+     "z"
+    ],
+    -1
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      -3,
+      "y"
+     ],
+     [
+      "multiply",
+      4,
+      "z"
+     ]
+    ],
+    [
+     "multiply",
+     4,
+     "a"
+    ]
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  },
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         2,
+         "x"
+        ],
+        "y"
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "negate",
+          "x"
+         ],
+         [
+          "multiply",
+          2,
+          "y"
+         ]
+        ],
+        "z"
+       ],
+       -1
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         -3,
+         "y"
+        ],
+        [
+         "multiply",
+         4,
+         "z"
+        ]
+       ],
+       [
+        "multiply",
+        4,
+        "a"
+       ]
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 2*x - y = 0, -x + 2*y - z = -1, -3*y + 4*z = 4*a for x, y, z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "-5/6*(2*0 - 0 - 0) + -2/3*(-(0) + 2*0 - 0 - -1) + -1/6*(-3*0 + 4*0 - 4*a)",
+    "y": "-2/3*(2*0 - 0 - 0) + -4/3*(-(0) + 2*0 - 0 - -1) + -1/3*(-3*0 + 4*0 - 4*a)",
+    "z": "-1/2*(2*0 - 0 - 0) + -1*(-(0) + 2*0 - 0 - -1) + -1/2*(-3*0 + 4*0 - 4*a)"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "04e96541cc86a1aade4409e2799d1ff0fa880016ba1610a88a8cb015fc544bf5",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/q/466504",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

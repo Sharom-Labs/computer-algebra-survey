@@ -1,0 +1,117 @@
+{
+ "id": 10221,
+ "name": "mathematica-evaluate-20c739ea1127",
+ "title": "Decimal digits of (52 + 68 + 52 + 52 + 36 + 60 + 52 + 48 + 60 + 60)/10",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "evaluate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The digits.",
+ "text": "(52 + 68 + 52 + 52 + 36 + 60 + 52 + 48 + 60 + 60)/10 to 15 digits",
+ "problem": {
+  "digits": [
+   15
+  ],
+  "of": [
+   "divide",
+   [
+    "add",
+    52,
+    68,
+    52,
+    52,
+    36,
+    60,
+    52,
+    48,
+    60,
+    60
+   ],
+   10
+  ],
+  "operation": "evaluate"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "digits": [
+      15
+     ],
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "add",
+       52,
+       68,
+       52,
+       52,
+       36,
+       60,
+       52,
+       48,
+       60,
+       60
+      ],
+      10
+     ],
+     "operation": "evaluate"
+    }
+   ],
+   "text": [
+    "s1: (52 + 68 + 52 + 52 + 36 + 60 + 52 + 48 + 60 + 60)/10 to 15 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": [
+   "divide",
+   [
+    "add",
+    52,
+    68,
+    52,
+    52,
+    36,
+    60,
+    52,
+    48,
+    60,
+    60
+   ],
+   10
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "3b188e32a9f672f1f76b5161c1553acb85be3b1ee6087c8fa8ae62be6c456378",
+  "site": "Published program or test",
+  "url": "https://github.com/huvers/reservoir_computing/blob/feab4f21509979845312e0d355137c8ff4362c9b/ReservoirComputing.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,160 @@
+{
+ "id": 10322,
+ "name": "fricas-factor-c3d622f83c6a",
+ "title": "Factors of x^4 - 8*x^3 + 23*x^2 - 28*x + 12",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "factor",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The factors.",
+ "text": "factor x^4 - 8*x^3 + 23*x^2 - 28*x + 12",
+ "problem": {
+  "of": [
+   "add",
+   [
+    "subtract",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "power",
+       "x",
+       4
+      ],
+      [
+       "multiply",
+       8,
+       [
+        "power",
+        "x",
+        3
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      23,
+      [
+       "power",
+       "x",
+       2
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     28,
+     "x"
+    ]
+   ],
+   12
+  ],
+  "operation": "factor"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "add",
+      [
+       "subtract",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "power",
+          "x",
+          4
+         ],
+         [
+          "multiply",
+          8,
+          [
+           "power",
+           "x",
+           3
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         23,
+         [
+          "power",
+          "x",
+          2
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        28,
+        "x"
+       ]
+      ],
+      12
+     ],
+     "operation": "factor"
+    }
+   ],
+   "text": [
+    "s1: factor x^4 - 8*x^3 + 23*x^2 - 28*x + 12"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "factored",
+  "factors": [
+   [
+    "x - 3",
+    1
+   ],
+   [
+    "x - 1",
+    1
+   ],
+   [
+    "x - 2",
+    2
+   ]
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "BSD-3-Clause",
+  "sha256": "b58ff591c30325809c0d634169a234e0171cbef71ecebda8af2c339a02ace04c",
+  "site": "Published program or test",
+  "url": "https://github.com/fricas/fricas/blob/f6c146ab9517fd88a3ebe49c1e996616aee61c61/src/input/tutchap2.input",
+  "written_for": "FriCAS"
+ },
+ "converted": "by program"
+}

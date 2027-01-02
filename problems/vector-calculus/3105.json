@@ -11,7 +11,7 @@
  "origin": "textbook",
  "drawn": "chosen",
  "wanted": "The area for the radii a > b.",
- "text": "area of [(a + b*cos(u))*cos(v), (a + b*cos(u))*sin(v), b*sin(u)], u from 0 to 2*pi and v from 0 to 2*pi",
+ "text": "area of [(a + b*cos(u))*cos(v), (a + b*cos(u))*sin(v), b*sin(u)], u from 0 to 2*pi and v from 0 to 2*pi, for a > b",
  "problem": {
   "operation": "surface_area",
   "surface": [

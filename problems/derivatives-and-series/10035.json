@@ -1,0 +1,106 @@
+{
+ "id": 10035,
+ "name": "mathematica-differentiate-84f592119742",
+ "title": "Derivative of exp(t)^2 + (t^2)^2",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate exp(t)^2 + (t^2)^2 by t",
+ "problem": {
+  "of": [
+   "add",
+   [
+    "power",
+    [
+     "exp",
+     "t"
+    ],
+    2
+   ],
+   [
+    "power",
+    [
+     "power",
+     "t",
+     2
+    ],
+    2
+   ]
+  ],
+  "operation": "differentiate",
+  "variable": "t"
+ },
+ "symbols": {
+  "t": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "add",
+      [
+       "power",
+       [
+        "exp",
+        "t"
+       ],
+       2
+      ],
+      [
+       "power",
+       [
+        "power",
+        "t",
+        2
+       ],
+       2
+      ]
+     ],
+     "operation": "differentiate",
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: differentiate exp(t)^2 + (t^2)^2 by t"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "549cb59c355a347467262283781dec64b684fc719f1afbe961acc09f1f9c4187",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/a/2888196",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

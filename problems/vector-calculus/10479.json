@@ -1,0 +1,109 @@
+{
+ "id": 10479,
+ "name": "mathematica-laplacian-b476d973440e",
+ "title": "Laplacian of sin(x^2 + y^2)",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "laplacian",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The Laplacian.",
+ "text": "laplacian of sin(x^2 + y^2)",
+ "problem": {
+  "coordinates": [
+   "list",
+   "x",
+   "y"
+  ],
+  "of": [
+   "sin",
+   [
+    "add",
+    [
+     "power",
+     "x",
+     2
+    ],
+    [
+     "power",
+     "y",
+     2
+    ]
+   ]
+  ],
+  "operation": "laplacian"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "coordinates": [
+      "list",
+      "x",
+      "y"
+     ],
+     "name": "s1",
+     "of": [
+      "sin",
+      [
+       "add",
+       [
+        "power",
+        "x",
+        2
+       ],
+       [
+        "power",
+        "y",
+        2
+       ]
+      ]
+     ],
+     "operation": "laplacian"
+    }
+   ],
+   "text": [
+    "s1: laplacian of sin(x^2 + y^2)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "vector_operation"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "28f2dec7cbfe806e9a131d038437a83e831fd1b93c5c1deab413b5b42e6845c4",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/a/196958",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

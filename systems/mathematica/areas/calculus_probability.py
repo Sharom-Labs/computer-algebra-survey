@@ -3,6 +3,7 @@
 Random variables are written as Distributed[x, distribution]. A function of them is a TransformedDistribution, whose density and
 quantiles the kernel is asked for. If the parameter of one distribution is another random variable, expected values are nested.
 """
+import json
 import re
 
 from convert import Reader
@@ -24,7 +25,12 @@ def _zeta(r, a):
     return ["zeta", r(a[0])] if len(a) == 1 else ["hurwitz_zeta", r(a[0]), r(a[1])] if len(a) == 2 else ["opaque", "Zeta", *map(r, a)]
 
 
+def _q_digamma(r, a):
+    return ["q_digamma", *map(r, a[1:])] if len(a) == 3 and a[0] == 0 else ["opaque", "QPolyGamma", *map(r, a)]
+
+
 READ = {
+    "QPolyGamma": _q_digamma,
     "RealAbs": lambda r, a: ["abs", r(a[0])], "RealSign": lambda r, a: ["sign", r(a[0])],
     "Sinc": _else_opaque("Sinc", 1, lambda x: ["piecewise", ["list", 1, ["eq", x, 0]], ["list", ["divide", ["sin", x], x], ["const", "true"]]]),
     "FactorialPower": _else_opaque("FactorialPower", 2, lambda x, n: ["falling_factorial", x, n]),
@@ -247,7 +253,7 @@ CALLS = {
     "mellin_transform": _plain("MellinTransform"), "z_transform": _z, "inverse_z_transform": _inverse_z,
     "residue": lambda job, s: f"Residue[{job.w(s['of'])}, {{{_x(job, s)}, {job.w(s['at'])}}}]", "contour_integral": _contour,
     "minimum": _extreme("MinValue"), "infimum": _extreme("MinValue"), "maximum": _extreme("MaxValue"), "euler_lagrange": _euler_lagrange,
-    "asymptotic_expansion": lambda job, s: f"Asymptotic[{job.w(s['of'])}, {_x(job, s)} -> {job.w(s['at'])}, SeriesTermGoal -> {s['terms'] + 1}]",  # one more, because a constant beside a growing exponential counts as a term
+    "asymptotic_expansion": lambda job, s: f"Asymptotic[{job.w(s['of'])}, {_x(job, s)} -> {job.w(s['at'])}, SeriesTermGoal -> {s['terms'] + 1 if '"oo"' in json.dumps(s['at']) else 2 * s['terms'] + 2}]",  # one more, because a constant beside a growing exponential counts as a term; at a number, powers with the coefficient 0 count too
     "asymptotic_inverse": lambda job, s: f"AsymptoticSolve[{job.w(s['of'])} == {_x(job, s, 'result')}, {_x(job, s)}, {_x(job, s, 'result')} -> {job.w(s['at'])}, SeriesTermGoal -> {s['terms']}]",
     "probability": _probability, "expectation": lambda job, s: _mean(job, s, job.w(s["of"])), "variance": _variance, "covariance": _covariance,
     "density": _of_distribution("PDF"), "mass": _of_distribution("PDF"), "distribution_function": _of_distribution("CDF"), "quantile": _of_distribution("Quantile"),

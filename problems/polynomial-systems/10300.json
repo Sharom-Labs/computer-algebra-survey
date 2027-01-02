@@ -1,0 +1,256 @@
+{
+ "id": 10300,
+ "name": "mathematica-solve-1d90bf6a9f68",
+ "title": "System of 2 equations for x, y",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve (x - 0)^2 + (y - 0)^2 = 19^2, (x - 0)^2/11.4935^2 + (y - 15)^2/1.5^2 = 1 for x, y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      [
+       "subtract",
+       "x",
+       0
+      ],
+      2
+     ],
+     [
+      "power",
+      [
+       "subtract",
+       "y",
+       0
+      ],
+      2
+     ]
+    ],
+    [
+     "power",
+     19,
+     2
+    ]
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "divide",
+      [
+       "power",
+       [
+        "subtract",
+        "x",
+        0
+       ],
+       2
+      ],
+      [
+       "power",
+       [
+        "decimal",
+        "11.4935"
+       ],
+       2
+      ]
+     ],
+     [
+      "divide",
+      [
+       "power",
+       [
+        "subtract",
+        "y",
+        15
+       ],
+       2
+      ],
+      [
+       "power",
+       [
+        "decimal",
+        "1.5"
+       ],
+       2
+      ]
+     ]
+    ],
+    1
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         [
+          "subtract",
+          "x",
+          0
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          "y",
+          0
+         ],
+         2
+        ]
+       ],
+       [
+        "power",
+        19,
+        2
+       ]
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "divide",
+         [
+          "power",
+          [
+           "subtract",
+           "x",
+           0
+          ],
+          2
+         ],
+         [
+          "power",
+          [
+           "decimal",
+           "11.4935"
+          ],
+          2
+         ]
+        ],
+        [
+         "divide",
+         [
+          "power",
+          [
+           "subtract",
+           "y",
+           15
+          ],
+          2
+         ],
+         [
+          "power",
+          [
+           "decimal",
+           "1.5"
+          ],
+          2
+         ]
+        ]
+       ],
+       1
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve (x - 0)^2 + (y - 0)^2 = 19^2, (x - 0)^2/11.4935^2 + (y - 15)^2/1.5^2 = 1 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "-11.3196755660038761017 + i*-0.00484268580059197807309",
+    "y": "15.2599142014749653462 + i*-0.00359226345620583300266"
+   },
+   {
+    "x": "11.3196755660038761017 + i*-0.00484268580059197807309",
+    "y": "15.2599142014749653462 + i*0.00359226345620583300266"
+   },
+   {
+    "x": "11.3196755660038761017 + i*0.00484268580059197807309",
+    "y": "15.2599142014749653462 + i*-0.00359226345620583300266"
+   },
+   {
+    "x": "-11.3196755660038761017 + i*0.00484268580059197807309",
+    "y": "15.2599142014749653462 + i*0.00359226345620583300266"
+   }
+  ],
+  "method": "solutions",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "d5de27d00211302de5340ac418cce34ba36036a3a7f553a7b299bdf7e7da321c",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/147245",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

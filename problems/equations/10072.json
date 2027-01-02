@@ -1,0 +1,120 @@
+{
+ "id": 10072,
+ "name": "mathematica-solve-e50c59e892a9",
+ "title": "Equation 2*x*(a - x) = 0",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "conditions",
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve 2*x*(a - x) = 0 for x",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "multiply",
+     2,
+     "x",
+     [
+      "subtract",
+      "a",
+      "x"
+     ]
+    ],
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "multiply",
+        2,
+        "x",
+        [
+         "subtract",
+         "a",
+         "x"
+        ]
+       ],
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 2*x*(a - x) = 0 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "(-(2*a) + sqrt((2*a)^2 - 4*-2*0))/(2*-2)"
+   },
+   {
+    "x": "(-(2*a) - sqrt((2*a)^2 - 4*-2*0))/(2*-2)"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "1badf1e19b5417ec258c59bc95eebb540c46b92ac48f9c5edb1a70fe5dff4d8e",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/q/8355218",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

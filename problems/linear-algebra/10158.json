@@ -1,0 +1,102 @@
+{
+ "id": 10158,
+ "name": "mathematica-eigenvalues-f3b20fd8aed6",
+ "title": "Eigenvalues of matrix([1, 1, 1], [1, 0, 0], [0, 1, 0])",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "eigenvalues",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The eigenvalues.",
+ "text": "eigenvalues matrix([1, 1, 1], [1, 0, 0], [0, 1, 0])",
+ "problem": {
+  "of": [
+   "matrix",
+   [
+    "list",
+    1,
+    1,
+    1
+   ],
+   [
+    "list",
+    1,
+    0,
+    0
+   ],
+   [
+    "list",
+    0,
+    1,
+    0
+   ]
+  ],
+  "operation": "eigenvalues"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "matrix",
+      [
+       "list",
+       1,
+       1,
+       1
+      ],
+      [
+       "list",
+       1,
+       0,
+       0
+      ],
+      [
+       "list",
+       0,
+       1,
+       0
+      ]
+     ],
+     "operation": "eigenvalues"
+    }
+   ],
+   "text": [
+    "s1: eigenvalues matrix([1, 1, 1], [1, 0, 0], [0, 1, 0])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "eigenvalues"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "1245552a37017ec91862524a6dfbedbc8f8a7dedd57ce1e08be42a5ddda72cf7",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/221785",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

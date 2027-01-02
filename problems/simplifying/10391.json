@@ -1,0 +1,174 @@
+{
+ "id": 10391,
+ "name": "mathematica-simplify-a5d0cd5fa67c",
+ "title": "Shorter form of 2*t^2 - 4.6*t + 1.2 - (1 - 4*t)*(0.3*t - 1)",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "simplify",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The shorter form.",
+ "text": "simplify 2*t^2 - 4.6*t + 1.2 - (1 - 4*t)*(0.3*t - 1)",
+ "problem": {
+  "of": [
+   "subtract",
+   [
+    "add",
+    [
+     "subtract",
+     [
+      "multiply",
+      2,
+      [
+       "power",
+       "t",
+       2
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "decimal",
+       "4.6"
+      ],
+      "t"
+     ]
+    ],
+    [
+     "decimal",
+     "1.2"
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "subtract",
+     1,
+     [
+      "multiply",
+      4,
+      "t"
+     ]
+    ],
+    [
+     "subtract",
+     [
+      "multiply",
+      [
+       "decimal",
+       "0.3"
+      ],
+      "t"
+     ],
+     1
+    ]
+   ]
+  ],
+  "operation": "simplify"
+ },
+ "symbols": {
+  "t": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "subtract",
+      [
+       "add",
+       [
+        "subtract",
+        [
+         "multiply",
+         2,
+         [
+          "power",
+          "t",
+          2
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "decimal",
+          "4.6"
+         ],
+         "t"
+        ]
+       ],
+       [
+        "decimal",
+        "1.2"
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "subtract",
+        1,
+        [
+         "multiply",
+         4,
+         "t"
+        ]
+       ],
+       [
+        "subtract",
+        [
+         "multiply",
+         [
+          "decimal",
+          "0.3"
+         ],
+         "t"
+        ],
+        1
+       ]
+      ]
+     ],
+     "operation": "simplify"
+    }
+   ],
+   "text": [
+    "s1: simplify 2*t^2 - 4.6*t + 1.2 - (1 - 4*t)*(0.3*t - 1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "short_form": true,
+  "value": "11/5 + -89/10*t + 16/5*t^2"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "1b656e1560aa0823b367c60fa003a58b445a6838bb2b375f1d1c135e5204f22a",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/166529",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

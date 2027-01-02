@@ -1,0 +1,183 @@
+{
+ "id": 10170,
+ "name": "mathematica-solve-96ad3f740e50",
+ "title": "System x + 2*y = z, z - 2*x = 3*z, y - z = 5*x",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "solve",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve x + 2*y = z, z - 2*x = 3*z, y - z = 5*x for x, y, z",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     "x",
+     [
+      "multiply",
+      2,
+      "y"
+     ]
+    ],
+    "z"
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     "z",
+     [
+      "multiply",
+      2,
+      "x"
+     ]
+    ],
+    [
+     "multiply",
+     3,
+     "z"
+    ]
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     "y",
+     "z"
+    ],
+    [
+     "multiply",
+     5,
+     "x"
+    ]
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  },
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        "x",
+        [
+         "multiply",
+         2,
+         "y"
+        ]
+       ],
+       "z"
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        "z",
+        [
+         "multiply",
+         2,
+         "x"
+        ]
+       ],
+       [
+        "multiply",
+        3,
+        "z"
+       ]
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        "y",
+        "z"
+       ],
+       [
+        "multiply",
+        5,
+        "x"
+       ]
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x + 2*y = z, z - 2*x = 3*z, y - z = 5*x for x, y, z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "-1/10*(0 + 2*0 - 0) + -1/20*(0 - 2*0 - 3*0) + 1/5*(0 - 0 - 5*0)",
+    "y": "-2/5*(0 + 2*0 - 0) + 3/10*(0 - 2*0 - 3*0) + -1/5*(0 - 0 - 5*0)",
+    "z": "1/10*(0 + 2*0 - 0) + 11/20*(0 - 2*0 - 3*0) + -1/5*(0 - 0 - 5*0)"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "2ce629ee5c84ef1623bf6f1769117ac9ac88fcfe264aa18c2155eac04876ecfa",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/34483",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

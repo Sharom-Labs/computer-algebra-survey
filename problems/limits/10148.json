@@ -1,0 +1,122 @@
+{
+ "id": 10148,
+ "name": "reduce-limit-c6a150ab33c9",
+ "title": "Limit of sinh(2*x)^2/log(1 + x^2) as x goes to 0",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limit",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of sinh(2*x)^2/log(1 + x^2) as x -> 0",
+ "problem": {
+  "of": [
+   "divide",
+   [
+    "power",
+    [
+     "sinh",
+     [
+      "multiply",
+      2,
+      "x"
+     ]
+    ],
+    2
+   ],
+   [
+    "log",
+    [
+     "add",
+     1,
+     [
+      "power",
+      "x",
+      2
+     ]
+    ]
+   ]
+  ],
+  "operation": "limit",
+  "to": 0,
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "power",
+       [
+        "sinh",
+        [
+         "multiply",
+         2,
+         "x"
+        ]
+       ],
+       2
+      ],
+      [
+       "log",
+       [
+        "add",
+        1,
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ]
+     ],
+     "operation": "limit",
+     "to": 0,
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: limit of sinh(2*x)^2/log(1 + x^2) as x -> 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "BSD-2-Clause",
+  "sha256": "e359fd0c741176bd48d18de6bd60f50fdf456742bdca2c06a1f5b1cd3d7135f5",
+  "site": "Published program or test",
+  "url": "https://reduce-algebra.sourceforge.io/",
+  "written_for": "REDUCE"
+ },
+ "converted": "by program"
+}

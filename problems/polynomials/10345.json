@@ -1,0 +1,146 @@
+{
+ "id": 10345,
+ "name": "mathematica-factor-628a97d34443",
+ "title": "Factors of 1/6*(-1 + k)^2*(6 - 5*k + k^2)",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "factor",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The factors.",
+ "text": "factor 1/6*(-1 + k)^2*(6 - 5*k + k^2)",
+ "problem": {
+  "of": [
+   "multiply",
+   [
+    "divide",
+    1,
+    6
+   ],
+   [
+    "power",
+    [
+     "add",
+     -1,
+     "k"
+    ],
+    2
+   ],
+   [
+    "add",
+    [
+     "subtract",
+     6,
+     [
+      "multiply",
+      5,
+      "k"
+     ]
+    ],
+    [
+     "power",
+     "k",
+     2
+    ]
+   ]
+  ],
+  "operation": "factor"
+ },
+ "symbols": {
+  "k": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "divide",
+       1,
+       6
+      ],
+      [
+       "power",
+       [
+        "add",
+        -1,
+        "k"
+       ],
+       2
+      ],
+      [
+       "add",
+       [
+        "subtract",
+        6,
+        [
+         "multiply",
+         5,
+         "k"
+        ]
+       ],
+       [
+        "power",
+        "k",
+        2
+       ]
+      ]
+     ],
+     "operation": "factor"
+    }
+   ],
+   "text": [
+    "s1: factor 1/6*(-1 + k)^2*(6 - 5*k + k^2)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "factored",
+  "factors": [
+   [
+    "k - 3",
+    1
+   ],
+   [
+    "k - 2",
+    1
+   ],
+   [
+    "k - 1",
+    2
+   ]
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "d401289cb82836eae4d8dcbd90757c57732b77b11a7903e835b28fa215bf25d5",
+  "site": "Published program or test",
+  "url": "https://github.com/TopologyApplied/ComputationalTopology/blob/1bf610aaad8dba24c39b0b5cefa91c3d3fcd35a1/Mathematica/dimredux4dH0.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

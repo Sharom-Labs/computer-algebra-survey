@@ -1,0 +1,180 @@
+{
+ "id": 10164,
+ "name": "mathematica-solve-6da249bc1481",
+ "title": "System 2*x1 - 4*x2 = -5*x3, 3*x1 + 2*x2 = 3*x3",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "solve",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve 2*x1 - 4*x2 = -5*x3, 3*x1 + 2*x2 = 3*x3 for x1, x2",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      2,
+      "x1"
+     ],
+     [
+      "multiply",
+      4,
+      "x2"
+     ]
+    ],
+    [
+     "multiply",
+     -5,
+     "x3"
+    ]
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      3,
+      "x1"
+     ],
+     [
+      "multiply",
+      2,
+      "x2"
+     ]
+    ],
+    [
+     "multiply",
+     3,
+     "x3"
+    ]
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x1",
+   "x2"
+  ]
+ },
+ "symbols": {
+  "x1": {
+   "domain": "complex"
+  },
+  "x2": {
+   "domain": "complex"
+  },
+  "x3": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         2,
+         "x1"
+        ],
+        [
+         "multiply",
+         4,
+         "x2"
+        ]
+       ],
+       [
+        "multiply",
+        -5,
+        "x3"
+       ]
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         3,
+         "x1"
+        ],
+        [
+         "multiply",
+         2,
+         "x2"
+        ]
+       ],
+       [
+        "multiply",
+        3,
+        "x3"
+       ]
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x1",
+      "x2"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 2*x1 - 4*x2 = -5*x3, 3*x1 + 2*x2 = 3*x3 for x1, x2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x1": "-1/8*(2*0 - 4*0 - -5*x3) + -1/4*(3*0 + 2*0 - 3*x3)",
+    "x2": "3/16*(2*0 - 4*0 - -5*x3) + -1/8*(3*0 + 2*0 - 3*x3)"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "8d88626cab770c8e8cdc506cc7e2fe40ff2865fa50376dfaa64f06079855b9c9",
+  "site": "Published program or test",
+  "url": "https://github.com/kirillzx/Math-projects/blob/df19363985e333dd15999f31077e24bf4e6d63dc/Optimization%20methods/task14.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

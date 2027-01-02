@@ -1,0 +1,128 @@
+{
+ "id": 10460,
+ "name": "mathematica-gradient-19086b6722a7",
+ "title": "Gradient of 1/sqrt((x + s)^2 + y^2)",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "gradient",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The gradient.",
+ "text": "gradient of 1/sqrt((x + s)^2 + y^2)",
+ "problem": {
+  "coordinates": [
+   "list",
+   "x",
+   "y"
+  ],
+  "of": [
+   "divide",
+   1,
+   [
+    "sqrt",
+    [
+     "add",
+     [
+      "power",
+      [
+       "add",
+       "x",
+       "s"
+      ],
+      2
+     ],
+     [
+      "power",
+      "y",
+      2
+     ]
+    ]
+   ]
+  ],
+  "operation": "gradient"
+ },
+ "symbols": {
+  "s": {
+   "domain": "real"
+  },
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "coordinates": [
+      "list",
+      "x",
+      "y"
+     ],
+     "name": "s1",
+     "of": [
+      "divide",
+      1,
+      [
+       "sqrt",
+       [
+        "add",
+        [
+         "power",
+         [
+          "add",
+          "x",
+          "s"
+         ],
+         2
+        ],
+        [
+         "power",
+         "y",
+         2
+        ]
+       ]
+      ]
+     ],
+     "operation": "gradient"
+    }
+   ],
+   "text": [
+    "s1: gradient of 1/sqrt((x + s)^2 + y^2)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "vector_operation"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "78e1f0caf4d7b84a58d22e5dca3b40fb5af66080c9bd622fcdd3d78ca8e4788c",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/a/191756",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

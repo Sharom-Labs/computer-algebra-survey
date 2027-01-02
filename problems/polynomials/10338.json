@@ -1,0 +1,179 @@
+{
+ "id": 10338,
+ "name": "mathematica-expand-d985f6ab2eda",
+ "title": "Expanded form of (-eta*g1 - 2*g2*k + r0 - g0*r0)*(eta*g1 + g2*k + g0*r0)",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "expand",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The expanded form.",
+ "text": "expand (-eta*g1 - 2*g2*k + r0 - g0*r0)*(eta*g1 + g2*k + g0*r0)",
+ "problem": {
+  "of": [
+   "multiply",
+   [
+    "subtract",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "multiply",
+       [
+        "negate",
+        "eta"
+       ],
+       "g1"
+      ],
+      [
+       "multiply",
+       2,
+       "g2",
+       "k"
+      ]
+     ],
+     "r0"
+    ],
+    [
+     "multiply",
+     "g0",
+     "r0"
+    ]
+   ],
+   [
+    "add",
+    [
+     "multiply",
+     "eta",
+     "g1"
+    ],
+    [
+     "multiply",
+     "g2",
+     "k"
+    ],
+    [
+     "multiply",
+     "g0",
+     "r0"
+    ]
+   ]
+  ],
+  "operation": "expand"
+ },
+ "symbols": {
+  "eta": {
+   "domain": "complex"
+  },
+  "g0": {
+   "domain": "complex"
+  },
+  "g1": {
+   "domain": "complex"
+  },
+  "g2": {
+   "domain": "complex"
+  },
+  "k": {
+   "domain": "complex"
+  },
+  "r0": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "subtract",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "multiply",
+          [
+           "negate",
+           "eta"
+          ],
+          "g1"
+         ],
+         [
+          "multiply",
+          2,
+          "g2",
+          "k"
+         ]
+        ],
+        "r0"
+       ],
+       [
+        "multiply",
+        "g0",
+        "r0"
+       ]
+      ],
+      [
+       "add",
+       [
+        "multiply",
+        "eta",
+        "g1"
+       ],
+       [
+        "multiply",
+        "g2",
+        "k"
+       ],
+       [
+        "multiply",
+        "g0",
+        "r0"
+       ]
+      ]
+     ],
+     "operation": "expand"
+    }
+   ],
+   "text": [
+    "s1: expand (-eta*g1 - 2*g2*k + r0 - g0*r0)*(eta*g1 + g2*k + g0*r0)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expanded"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "557c2a04ce408c4d85f279f0a9f83cc80cb77ca5c9582aca8c536fddc061d8e4",
+  "site": "Published program or test",
+  "url": "https://github.com/giordano/NbodyGradient.jl/blob/04925d6eb7269a448481deec4c54a3e122cabcc9/paper/Notebooks/Gradient_of_r_Kepler_then_Drift.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

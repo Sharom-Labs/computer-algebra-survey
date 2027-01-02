@@ -1,0 +1,95 @@
+{
+ "id": 10078,
+ "name": "mathematica-expectation-9e366dd65649",
+ "title": "Expected value of 2*x",
+ "since": "2027.1",
+ "topic": "expectations",
+ "secondary_topics": [],
+ "subtopic": "expectation",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The expected value.",
+ "text": "expected value of 2*x for x ~ normal(10, 10)",
+ "problem": {
+  "of": [
+   "multiply",
+   2,
+   "x"
+  ],
+  "operation": "expectation",
+  "random": [
+   [
+    "x",
+    [
+     "normal",
+     10,
+     10
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "multiply",
+      2,
+      "x"
+     ],
+     "operation": "expectation",
+     "random": [
+      [
+       "x",
+       [
+        "normal",
+        10,
+        10
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: expected value of 2*x for x ~ normal(10, 10)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "0 + 2*10 + 0*(10^2 + 10^2)"
+ },
+ "reference": {
+  "how": "Literal distribution moments.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "59c23418a447b4922dbd8bfa1c7d28a12ed7f6dc7619cd9ae31c4fbd670f18d1",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/263174",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

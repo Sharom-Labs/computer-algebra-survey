@@ -1,0 +1,106 @@
+{
+ "id": 10475,
+ "name": "mathematica-gradient-da6e3b7c3da3",
+ "title": "Gradient of z - sin(x*y)",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "gradient",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The gradient.",
+ "text": "gradient of z - sin(x*y)",
+ "problem": {
+  "coordinates": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ],
+  "of": [
+   "subtract",
+   "z",
+   [
+    "sin",
+    [
+     "multiply",
+     "x",
+     "y"
+    ]
+   ]
+  ],
+  "operation": "gradient"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "coordinates": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ],
+     "name": "s1",
+     "of": [
+      "subtract",
+      "z",
+      [
+       "sin",
+       [
+        "multiply",
+        "x",
+        "y"
+       ]
+      ]
+     ],
+     "operation": "gradient"
+    }
+   ],
+   "text": [
+    "s1: gradient of z - sin(x*y)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "vector_operation"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "cbd255f5b9923f84229691a2af5c6f49ac70d62abde9a535a8b81249c6f811de",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/a/282938",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

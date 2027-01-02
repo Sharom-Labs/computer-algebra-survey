@@ -1,0 +1,242 @@
+{
+ "id": 10154,
+ "name": "maple-solve-8011d5499dfc",
+ "title": "System of 3 equations for a, a1, a0",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "solve",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve 4*a = 443*a1/3.14 + a0, 7*a = 20*a1/3.14 + a0, 105*a = 543*a1/3.14 + a0 for a, a1, a0",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "multiply",
+     4,
+     "a"
+    ],
+    [
+     "add",
+     [
+      "divide",
+      [
+       "multiply",
+       443,
+       "a1"
+      ],
+      [
+       "decimal",
+       "3.14"
+      ]
+     ],
+     "a0"
+    ]
+   ],
+   [
+    "eq",
+    [
+     "multiply",
+     7,
+     "a"
+    ],
+    [
+     "add",
+     [
+      "divide",
+      [
+       "multiply",
+       20,
+       "a1"
+      ],
+      [
+       "decimal",
+       "3.14"
+      ]
+     ],
+     "a0"
+    ]
+   ],
+   [
+    "eq",
+    [
+     "multiply",
+     105,
+     "a"
+    ],
+    [
+     "add",
+     [
+      "divide",
+      [
+       "multiply",
+       543,
+       "a1"
+      ],
+      [
+       "decimal",
+       "3.14"
+      ]
+     ],
+     "a0"
+    ]
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "a",
+   "a1",
+   "a0"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "a0": {
+   "domain": "complex"
+  },
+  "a1": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "multiply",
+        4,
+        "a"
+       ],
+       [
+        "add",
+        [
+         "divide",
+         [
+          "multiply",
+          443,
+          "a1"
+         ],
+         [
+          "decimal",
+          "3.14"
+         ]
+        ],
+        "a0"
+       ]
+      ],
+      [
+       "eq",
+       [
+        "multiply",
+        7,
+        "a"
+       ],
+       [
+        "add",
+        [
+         "divide",
+         [
+          "multiply",
+          20,
+          "a1"
+         ],
+         [
+          "decimal",
+          "3.14"
+         ]
+        ],
+        "a0"
+       ]
+      ],
+      [
+       "eq",
+       [
+        "multiply",
+        105,
+        "a"
+       ],
+       [
+        "add",
+        [
+         "divide",
+         [
+          "multiply",
+          543,
+          "a1"
+         ],
+         [
+          "decimal",
+          "3.14"
+         ]
+        ],
+        "a0"
+       ]
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "a",
+      "a1",
+      "a0"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 4*a = 443*a1/3.14 + a0, 7*a = 20*a1/3.14 + a0, 105*a = 543*a1/3.14 + a0 for a, a1, a0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "a": "0",
+    "a0": "0",
+    "a1": "0"
+   }
+  ],
+  "method": "solutions",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "90f286fce286fef135c9be450850e5ed004e771cb2fdcea5615043d33a4e7a78",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/17324634",
+  "written_for": "Maple"
+ },
+ "converted": "by program"
+}

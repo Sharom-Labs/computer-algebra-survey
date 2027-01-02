@@ -1,0 +1,189 @@
+{
+ "id": 10088,
+ "name": "mathematica-solve-4b831bbc1f73",
+ "title": "Inequality 2*d^2 >= -((2*(1 + d) + 4*d^3/(1 - d))*(d - 1))",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve 2*d^2 >= -((2*(1 + d) + 4*d^3/(1 - d))*(d - 1)) for d",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "ge",
+    [
+     "multiply",
+     2,
+     [
+      "power",
+      "d",
+      2
+     ]
+    ],
+    [
+     "negate",
+     [
+      "multiply",
+      [
+       "add",
+       [
+        "multiply",
+        2,
+        [
+         "add",
+         1,
+         "d"
+        ]
+       ],
+       [
+        "divide",
+        [
+         "multiply",
+         4,
+         [
+          "power",
+          "d",
+          3
+         ]
+        ],
+        [
+         "subtract",
+         1,
+         "d"
+        ]
+       ]
+      ],
+      [
+       "subtract",
+       "d",
+       1
+      ]
+     ]
+    ]
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "d"
+  ]
+ },
+ "symbols": {
+  "d": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "ge",
+       [
+        "multiply",
+        2,
+        [
+         "power",
+         "d",
+         2
+        ]
+       ],
+       [
+        "negate",
+        [
+         "multiply",
+         [
+          "add",
+          [
+           "multiply",
+           2,
+           [
+            "add",
+            1,
+            "d"
+           ]
+          ],
+          [
+           "divide",
+           [
+            "multiply",
+            4,
+            [
+             "power",
+             "d",
+             3
+            ]
+           ],
+           [
+            "subtract",
+            1,
+            "d"
+           ]
+          ]
+         ],
+         [
+          "subtract",
+          "d",
+          1
+         ]
+        ]
+       ]
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "d"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 2*d^2 >= -((2*(1 + d) + 4*d^3/(1 - d))*(d - 1)) for d"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "region",
+  "points": [
+   "-1.56519771738363939644",
+   "0.217401141308180301781",
+   "2"
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "3c157ed339b0bec779b2bfbcec941b02b8b74db81db5224e97eb6c56844c7dea",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/200304",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,136 @@
+{
+ "id": 10389,
+ "name": "mathematica-simplify-153927dd08e0",
+ "title": "Shorter form of sin(3*v_pi/14)^2 + cos(3*v_pi/14)^2",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "simplify",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The shorter form.",
+ "text": "simplify sin(3*v_pi/14)^2 + cos(3*v_pi/14)^2",
+ "problem": {
+  "of": [
+   "add",
+   [
+    "power",
+    [
+     "sin",
+     [
+      "divide",
+      [
+       "multiply",
+       3,
+       "v_pi"
+      ],
+      14
+     ]
+    ],
+    2
+   ],
+   [
+    "power",
+    [
+     "cos",
+     [
+      "divide",
+      [
+       "multiply",
+       3,
+       "v_pi"
+      ],
+      14
+     ]
+    ],
+    2
+   ]
+  ],
+  "operation": "simplify"
+ },
+ "symbols": {
+  "v_pi": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "add",
+      [
+       "power",
+       [
+        "sin",
+        [
+         "divide",
+         [
+          "multiply",
+          3,
+          "v_pi"
+         ],
+         14
+        ]
+       ],
+       2
+      ],
+      [
+       "power",
+       [
+        "cos",
+        [
+         "divide",
+         [
+          "multiply",
+          3,
+          "v_pi"
+         ],
+         14
+        ]
+       ],
+       2
+      ]
+     ],
+     "operation": "simplify"
+    }
+   ],
+   "text": [
+    "s1: simplify sin(3*v_pi/14)^2 + cos(3*v_pi/14)^2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "short_form": true,
+  "value": "1"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "960b957fc6630cced1c346db578d18cf7c3d53224a059c6563a7669e2dde4efd",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/8178627",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

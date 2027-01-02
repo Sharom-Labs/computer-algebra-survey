@@ -1,0 +1,194 @@
+{
+ "id": 10302,
+ "name": "mathematica-solve-241bd9542932",
+ "title": "System -26.81 = 194*k + k*l*32.9, 22.2 = -74*k + k*l*59.7",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve -26.81 = 194*k + k*l*32.9, 22.2 = -74*k + k*l*59.7 for k, l",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "negate",
+     [
+      "decimal",
+      "26.81"
+     ]
+    ],
+    [
+     "add",
+     [
+      "multiply",
+      194,
+      "k"
+     ],
+     [
+      "multiply",
+      "k",
+      "l",
+      [
+       "decimal",
+       "32.9"
+      ]
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "decimal",
+     "22.2"
+    ],
+    [
+     "add",
+     [
+      "multiply",
+      -74,
+      "k"
+     ],
+     [
+      "multiply",
+      "k",
+      "l",
+      [
+       "decimal",
+       "59.7"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "k",
+   "l"
+  ]
+ },
+ "symbols": {
+  "k": {
+   "domain": "complex"
+  },
+  "l": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "negate",
+        [
+         "decimal",
+         "26.81"
+        ]
+       ],
+       [
+        "add",
+        [
+         "multiply",
+         194,
+         "k"
+        ],
+        [
+         "multiply",
+         "k",
+         "l",
+         [
+          "decimal",
+          "32.9"
+         ]
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "decimal",
+        "22.2"
+       ],
+       [
+        "add",
+        [
+         "multiply",
+         -74,
+         "k"
+        ],
+        [
+         "multiply",
+         "k",
+         "l",
+         [
+          "decimal",
+          "59.7"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "k",
+      "l"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve -26.81 = 194*k + k*l*32.9, 22.2 = -74*k + k*l*59.7 for k, l"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "k": "-0.166300690619559944066",
+    "l": "-0.996534869882798205185"
+   }
+  ],
+  "method": "solutions",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "784cc2589f5ca62b0f0cededf459ae6b95a6f1a6eb6e048abb13380a36354925",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/6055",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

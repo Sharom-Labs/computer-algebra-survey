@@ -1,0 +1,164 @@
+{
+ "id": 10126,
+ "name": "mathematica-limit-212c993500e8",
+ "title": "Limit of im((1 + i*t)^(1/(1 + i*t))*csch(pi*t)) as t goes to 0",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limit",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of im((1 + i*t)^(1/(1 + i*t))*csch(pi*t)) as t -> 0",
+ "problem": {
+  "of": [
+   "im",
+   [
+    "multiply",
+    [
+     "power",
+     [
+      "add",
+      1,
+      [
+       "multiply",
+       [
+        "const",
+        "i"
+       ],
+       "t"
+      ]
+     ],
+     [
+      "divide",
+      1,
+      [
+       "add",
+       1,
+       [
+        "multiply",
+        [
+         "const",
+         "i"
+        ],
+        "t"
+       ]
+      ]
+     ]
+    ],
+    [
+     "csch",
+     [
+      "multiply",
+      [
+       "const",
+       "pi"
+      ],
+      "t"
+     ]
+    ]
+   ]
+  ],
+  "operation": "limit",
+  "to": 0,
+  "variable": "t"
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "im",
+      [
+       "multiply",
+       [
+        "power",
+        [
+         "add",
+         1,
+         [
+          "multiply",
+          [
+           "const",
+           "i"
+          ],
+          "t"
+         ]
+        ],
+        [
+         "divide",
+         1,
+         [
+          "add",
+          1,
+          [
+           "multiply",
+           [
+            "const",
+            "i"
+           ],
+           "t"
+          ]
+         ]
+        ]
+       ],
+       [
+        "csch",
+        [
+         "multiply",
+         [
+          "const",
+          "pi"
+         ],
+         "t"
+        ]
+       ]
+      ]
+     ],
+     "operation": "limit",
+     "to": 0,
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: limit of im((1 + i*t)^(1/(1 + i*t))*csch(pi*t)) as t -> 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "75f37ded204e15baec7355de67fe0a22b553754f7b23cd3a51efaee1c671b325",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4530094",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

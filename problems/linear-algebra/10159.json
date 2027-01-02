@@ -1,0 +1,108 @@
+{
+ "id": 10159,
+ "name": "mathematica-nullspace-aed43efc09b5",
+ "title": "Nullspace of matrix([2, 4, 6, 5], [-1, -2, 2, 0], [0, 0, 8, 4])",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "nullspace",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The nullspace.",
+ "text": "nullspace matrix([2, 4, 6, 5], [-1, -2, 2, 0], [0, 0, 8, 4])",
+ "problem": {
+  "of": [
+   "matrix",
+   [
+    "list",
+    2,
+    4,
+    6,
+    5
+   ],
+   [
+    "list",
+    -1,
+    -2,
+    2,
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    8,
+    4
+   ]
+  ],
+  "operation": "nullspace"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "matrix",
+      [
+       "list",
+       2,
+       4,
+       6,
+       5
+      ],
+      [
+       "list",
+       -1,
+       -2,
+       2,
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       8,
+       4
+      ]
+     ],
+     "operation": "nullspace"
+    }
+   ],
+   "text": [
+    "s1: nullspace matrix([2, 4, 6, 5], [-1, -2, 2, 0], [0, 0, 8, 4])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "kernel"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "3f507c76eba32e7a19e1fed63d8d75f81b2c79dacaa577d6c1f1bdb935441e25",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4665629",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

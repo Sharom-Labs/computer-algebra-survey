@@ -1,0 +1,109 @@
+{
+ "id": 10042,
+ "name": "mathematica-density-5e16257be80d",
+ "title": "Density of X",
+ "since": "2027.1",
+ "topic": "distributions",
+ "secondary_topics": [],
+ "subtopic": "density",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The density.",
+ "text": "density at x of X for X ~ normal(0.044, 0.040)",
+ "problem": {
+  "of": "X",
+  "operation": "density",
+  "random": [
+   [
+    "X",
+    [
+     "normal",
+     [
+      "decimal",
+      "0.044"
+     ],
+     [
+      "decimal",
+      "0.040"
+     ]
+    ]
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "X": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": "X",
+     "operation": "density",
+     "random": [
+      [
+       "X",
+       [
+        "normal",
+        [
+         "decimal",
+         "0.044"
+        ],
+        [
+         "decimal",
+         "0.040"
+        ]
+       ]
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: density at x of X for X ~ normal(0.044, 0.040)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "special": [
+   {
+    "x": "0"
+   }
+  ],
+  "value": "exp(-(((x - 0.044)/0.040)^2/2))/(0.040*sqrt(2*pi))"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "CC BY-SA 2.5",
+  "sha256": "2bd67b8810ca3c7865e5b7e81a16762d9093ae778b742fb9f6ec5887a4c70049",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/4889827",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

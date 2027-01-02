@@ -1,0 +1,102 @@
+{
+ "id": 10142,
+ "name": "reduce-limit-4f4c62f633a2",
+ "title": "Limit of x^2 - 6*x + 4 as x goes to 2",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limit",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of x^2 - 6*x + 4 as x -> 2",
+ "problem": {
+  "of": [
+   "add",
+   [
+    "subtract",
+    [
+     "power",
+     "x",
+     2
+    ],
+    [
+     "multiply",
+     6,
+     "x"
+    ]
+   ],
+   4
+  ],
+  "operation": "limit",
+  "to": 2,
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "add",
+      [
+       "subtract",
+       [
+        "power",
+        "x",
+        2
+       ],
+       [
+        "multiply",
+        6,
+        "x"
+       ]
+      ],
+      4
+     ],
+     "operation": "limit",
+     "to": 2,
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: limit of x^2 - 6*x + 4 as x -> 2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "BSD-2-Clause",
+  "sha256": "f194b667e32459856e61d300496db9be8ce51d6832a36f694545cb583afda3c2",
+  "site": "Published program or test",
+  "url": "https://reduce-algebra.sourceforge.io/",
+  "written_for": "REDUCE"
+ },
+ "converted": "by program"
+}

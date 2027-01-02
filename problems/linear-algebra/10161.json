@@ -1,0 +1,159 @@
+{
+ "id": 10161,
+ "name": "mathematica-solve-456f260bfbc2",
+ "title": "System m/s^2 = x, -1/(2*s^2) = y",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "solve",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve m/s^2 = x, -1/(2*s^2) = y for x, y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "divide",
+     "m",
+     [
+      "power",
+      "s",
+      2
+     ]
+    ],
+    "x"
+   ],
+   [
+    "eq",
+    [
+     "divide",
+     -1,
+     [
+      "multiply",
+      2,
+      [
+       "power",
+       "s",
+       2
+      ]
+     ]
+    ],
+    "y"
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "m": {
+   "domain": "complex"
+  },
+  "s": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "divide",
+        "m",
+        [
+         "power",
+         "s",
+         2
+        ]
+       ],
+       "x"
+      ],
+      [
+       "eq",
+       [
+        "divide",
+        -1,
+        [
+         "multiply",
+         2,
+         [
+          "power",
+          "s",
+          2
+         ]
+        ]
+       ],
+       "y"
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve m/s^2 = x, -1/(2*s^2) = y for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "1*(m/s^2 - 0)",
+    "y": "1*(-1/(2*s^2) - 0)"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "ea734803ba45d3e6fc110cd142040b5ac1f743f2aaaff06e73b210f4fc39dadb",
+  "site": "Published program or test",
+  "url": "https://github.com/ngphloc/mum/blob/e2b2682d9e61cd090b4e6dd0ffbd054ea0b64fbf/articles/ContinuousObservationHMM-Kasmera/artifact/ContinuousObservationHMM-HFSP-1.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

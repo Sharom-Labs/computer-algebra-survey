@@ -1,0 +1,137 @@
+{
+ "id": 10262,
+ "name": "mathematica-solve-ode-a4562f7d98d1",
+ "title": "Differential equation derivative(y(x), x, 1) = a*y(x) + 1",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "solve ode",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The solution.",
+ "text": "solve derivative(y(x), x, 1) = a*y(x) + 1 for y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "y",
+      "x"
+     ],
+     "x",
+     1
+    ],
+    [
+     "add",
+     [
+      "multiply",
+      "a",
+      [
+       "call",
+       "y",
+       "x"
+      ]
+     ],
+     1
+    ]
+   ]
+  ],
+  "functions": [
+   "y"
+  ],
+  "operation": "solve_ode",
+  "variable": "x"
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "y",
+         "x"
+        ],
+        "x",
+        1
+       ],
+       [
+        "add",
+        [
+         "multiply",
+         "a",
+         [
+          "call",
+          "y",
+          "x"
+         ]
+        ],
+        1
+       ]
+      ]
+     ],
+     "functions": [
+      "y"
+     ],
+     "name": "s1",
+     "operation": "solve_ode",
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(x), x, 1) = a*y(x) + 1 for y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "constants": 1,
+  "linear": true,
+  "method": "ode"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "ecc68a71bd97744c8c1f9bcaee068c3ff7d68dc53c23721cc48745239155e217",
+  "site": "Published program or test",
+  "url": "https://github.com/NoseKnowsAll/NoseKnowsAll.github.io/blob/b2cff3e33cc2087770fb4aecb38b7925ad8d6e5a/textbook/content/Mathematica/MathematicaLectureNotebook1.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

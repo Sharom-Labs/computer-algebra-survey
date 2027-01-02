@@ -1,0 +1,142 @@
+{
+ "id": 10062,
+ "name": "mathematica-solve-5b64c50f2cdc",
+ "title": "Equation x^2 + 2*x^2 + 2*x + 1 = 0",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve x^2 + 2*x^2 + 2*x + 1 = 0 for x",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      "x",
+      2
+     ],
+     [
+      "multiply",
+      2,
+      [
+       "power",
+       "x",
+       2
+      ]
+     ],
+     [
+      "multiply",
+      2,
+      "x"
+     ],
+     1
+    ],
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         "x",
+         2
+        ],
+        [
+         "multiply",
+         2,
+         [
+          "power",
+          "x",
+          2
+         ]
+        ],
+        [
+         "multiply",
+         2,
+         "x"
+        ],
+        1
+       ],
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x^2 + 2*x^2 + 2*x + 1 = 0 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "(-(2) + sqrt(2^2 - 4*3*1))/(2*3)"
+   },
+   {
+    "x": "(-(2) - sqrt(2^2 - 4*3*1))/(2*3)"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "6cd3cb6fe033fa9a27ebf3c451ab4113f358305d1b55b3c4f7b8e202f7e2e949",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/q/75313535",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

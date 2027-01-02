@@ -1,0 +1,144 @@
+{
+ "id": 10214,
+ "name": "fricas-simplify-095008b32833",
+ "title": "Shorter form of log((2*exp(3) + 1)/sqrt(4*exp(6) + 4*exp(3) + 1))",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "simplify",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The shorter form.",
+ "text": "simplify log((2*exp(3) + 1)/sqrt(4*exp(6) + 4*exp(3) + 1))",
+ "problem": {
+  "of": [
+   "log",
+   [
+    "divide",
+    [
+     "add",
+     [
+      "multiply",
+      2,
+      [
+       "exp",
+       3
+      ]
+     ],
+     1
+    ],
+    [
+     "sqrt",
+     [
+      "add",
+      [
+       "multiply",
+       4,
+       [
+        "exp",
+        6
+       ]
+      ],
+      [
+       "multiply",
+       4,
+       [
+        "exp",
+        3
+       ]
+      ],
+      1
+     ]
+    ]
+   ]
+  ],
+  "operation": "simplify"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "log",
+      [
+       "divide",
+       [
+        "add",
+        [
+         "multiply",
+         2,
+         [
+          "exp",
+          3
+         ]
+        ],
+        1
+       ],
+       [
+        "sqrt",
+        [
+         "add",
+         [
+          "multiply",
+          4,
+          [
+           "exp",
+           6
+          ]
+         ],
+         [
+          "multiply",
+          4,
+          [
+           "exp",
+           3
+          ]
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "operation": "simplify"
+    }
+   ],
+   "text": [
+    "s1: simplify log((2*exp(3) + 1)/sqrt(4*exp(6) + 4*exp(3) + 1))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "short_form": true,
+  "value": "0"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "BSD-3-Clause",
+  "sha256": "8753eff94e6c531279ab55ef694191d5825c7706274a6644c85aa91a8c3008c5",
+  "site": "Published program or test",
+  "url": "https://github.com/fricas/fricas/blob/master/src/input/bugs2009.input#L16",
+  "written_for": "FriCAS"
+ },
+ "converted": "by program"
+}

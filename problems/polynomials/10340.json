@@ -1,0 +1,162 @@
+{
+ "id": 10340,
+ "name": "mathematica-expand-edd9e84ee644",
+ "title": "Expanded form of a*(-b*s11 + a*s12) + b*(-b*s12 + a*s22)",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "expand",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The expanded form.",
+ "text": "expand a*(-b*s11 + a*s12) + b*(-b*s12 + a*s22)",
+ "problem": {
+  "of": [
+   "add",
+   [
+    "multiply",
+    "a",
+    [
+     "add",
+     [
+      "multiply",
+      [
+       "negate",
+       "b"
+      ],
+      "s11"
+     ],
+     [
+      "multiply",
+      "a",
+      "s12"
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    "b",
+    [
+     "add",
+     [
+      "multiply",
+      [
+       "negate",
+       "b"
+      ],
+      "s12"
+     ],
+     [
+      "multiply",
+      "a",
+      "s22"
+     ]
+    ]
+   ]
+  ],
+  "operation": "expand"
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "s11": {
+   "domain": "complex"
+  },
+  "s12": {
+   "domain": "complex"
+  },
+  "s22": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "add",
+      [
+       "multiply",
+       "a",
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "negate",
+          "b"
+         ],
+         "s11"
+        ],
+        [
+         "multiply",
+         "a",
+         "s12"
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       "b",
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "negate",
+          "b"
+         ],
+         "s12"
+        ],
+        [
+         "multiply",
+         "a",
+         "s22"
+        ]
+       ]
+      ]
+     ],
+     "operation": "expand"
+    }
+   ],
+   "text": [
+    "s1: expand a*(-b*s11 + a*s12) + b*(-b*s12 + a*s22)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expanded"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "d453af9a7e7c69307685d1d1114990fb624d59724ff17cbec6d0f159828a15cb",
+  "site": "Published program or test",
+  "url": "https://github.com/scanberg/viamdutils/blob/36294a8a07fc7900d5dae921a2fa3fc9eed30226/ext/svd3/svd3/svd_math.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

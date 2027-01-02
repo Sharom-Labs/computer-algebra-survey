@@ -1,0 +1,131 @@
+{
+ "id": 10008,
+ "name": "mathematica-residue-5b140a632728",
+ "title": "Residue of z^2/(exp(z) - 1)^2 at 2*pi*i",
+ "since": "2027.1",
+ "topic": "complex-analysis",
+ "secondary_topics": [],
+ "subtopic": "residue",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The residue.",
+ "text": "residue of z^2/(exp(z) - 1)^2 at z = 2*pi*i",
+ "problem": {
+  "at": [
+   "multiply",
+   2,
+   [
+    "const",
+    "pi"
+   ],
+   [
+    "const",
+    "i"
+   ]
+  ],
+  "of": [
+   "divide",
+   [
+    "power",
+    "z",
+    2
+   ],
+   [
+    "power",
+    [
+     "subtract",
+     [
+      "exp",
+      "z"
+     ],
+     1
+    ],
+    2
+   ]
+  ],
+  "operation": "residue",
+  "variable": "z"
+ },
+ "symbols": {
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "at": [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ],
+      [
+       "const",
+       "i"
+      ]
+     ],
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "power",
+       "z",
+       2
+      ],
+      [
+       "power",
+       [
+        "subtract",
+        [
+         "exp",
+         "z"
+        ],
+        1
+       ],
+       2
+      ]
+     ],
+     "operation": "residue",
+     "variable": "z"
+    }
+   ],
+   "text": [
+    "s1: residue of z^2/(exp(z) - 1)^2 at z = 2*pi*i"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "39.4784176043574344753 + i*12.5663706143591729539"
+ },
+ "reference": {
+  "how": "Local quotient series division.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "690e441579797976d43f0c4361b0241b16c309d72216b05306160f166b549c88",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/164301",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

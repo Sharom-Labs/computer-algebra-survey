@@ -1,0 +1,170 @@
+{
+ "id": 10189,
+ "name": "mathematica-determinant-32839643b269",
+ "title": "Determinant of a 3 by 3 matrix",
+ "since": "2027.1",
+ "topic": "matrices",
+ "secondary_topics": [],
+ "subtopic": "determinant",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The determinant.",
+ "text": "determinant matrix([sin(θ1)*cos(φ1), sin(θ1)*sin(φ1), cos(θ1)], [sin(θ2), 0, cos(θ2)], [0, 0, 1])",
+ "problem": {
+  "of": [
+   "matrix",
+   [
+    "list",
+    [
+     "multiply",
+     [
+      "sin",
+      "θ1"
+     ],
+     [
+      "cos",
+      "φ1"
+     ]
+    ],
+    [
+     "multiply",
+     [
+      "sin",
+      "θ1"
+     ],
+     [
+      "sin",
+      "φ1"
+     ]
+    ],
+    [
+     "cos",
+     "θ1"
+    ]
+   ],
+   [
+    "list",
+    [
+     "sin",
+     "θ2"
+    ],
+    0,
+    [
+     "cos",
+     "θ2"
+    ]
+   ],
+   [
+    "list",
+    0,
+    0,
+    1
+   ]
+  ],
+  "operation": "determinant"
+ },
+ "symbols": {
+  "θ1": {
+   "domain": "complex"
+  },
+  "θ2": {
+   "domain": "complex"
+  },
+  "φ1": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "matrix",
+      [
+       "list",
+       [
+        "multiply",
+        [
+         "sin",
+         "θ1"
+        ],
+        [
+         "cos",
+         "φ1"
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "sin",
+         "θ1"
+        ],
+        [
+         "sin",
+         "φ1"
+        ]
+       ],
+       [
+        "cos",
+        "θ1"
+       ]
+      ],
+      [
+       "list",
+       [
+        "sin",
+        "θ2"
+       ],
+       0,
+       [
+        "cos",
+        "θ2"
+       ]
+      ],
+      [
+       "list",
+       0,
+       0,
+       1
+      ]
+     ],
+     "operation": "determinant"
+    }
+   ],
+   "text": [
+    "s1: determinant matrix([sin(θ1)*cos(φ1), sin(θ1)*sin(φ1), cos(θ1)], [sin(θ2), 0, cos(θ2)], [0, 0, 1])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "cb85c6a19482ec22cf37ea9130ecdad7b58ce63eeb2666a1dc00410eb88e1435",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/a/192450",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

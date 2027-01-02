@@ -1,0 +1,159 @@
+{
+ "id": 10060,
+ "name": "mathematica-solve-2be0dd7ce7f5",
+ "title": "Equation (x2 - x0)^2 + (y2 - y0)^2 = r^2",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "conditions",
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve (x2 - x0)^2 + (y2 - y0)^2 = r^2 for x2",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      [
+       "subtract",
+       "x2",
+       "x0"
+      ],
+      2
+     ],
+     [
+      "power",
+      [
+       "subtract",
+       "y2",
+       "y0"
+      ],
+      2
+     ]
+    ],
+    [
+     "power",
+     "r",
+     2
+    ]
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x2"
+  ]
+ },
+ "symbols": {
+  "r": {
+   "domain": "complex"
+  },
+  "x0": {
+   "domain": "complex"
+  },
+  "x2": {
+   "domain": "complex"
+  },
+  "y0": {
+   "domain": "complex"
+  },
+  "y2": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         [
+          "subtract",
+          "x2",
+          "x0"
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          "y2",
+          "y0"
+         ],
+         2
+        ]
+       ],
+       [
+        "power",
+        "r",
+        2
+       ]
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x2"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve (x2 - x0)^2 + (y2 - y0)^2 = r^2 for x2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x2": "(-(-1*x0 + -1*x0) + sqrt((-1*x0 + -1*x0)^2 - 4*1*(((-1*x0)*(-1*x0) + (y2 - y0)^2) + -1*r^2)))/(2*1)"
+   },
+   {
+    "x2": "(-(-1*x0 + -1*x0) - sqrt((-1*x0 + -1*x0)^2 - 4*1*(((-1*x0)*(-1*x0) + (y2 - y0)^2) + -1*r^2)))/(2*1)"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "0344c675f8e3d5551056c88a4af4015d9a7d8bc366c0cf8a3897b4f690ffcf44",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/53355139",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

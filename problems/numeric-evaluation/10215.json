@@ -1,0 +1,342 @@
+{
+ "id": 10215,
+ "name": "fricas-simplify-53e0b90529fe",
+ "title": "Shorter form of an expression with sqrt and log",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "simplify",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The shorter form.",
+ "text": "simplify ((4 + sqrt(3))*log(4 + 2*sqrt(3))^2 + (5 - sqrt(3))*log(10 + 6*sqrt(3)))/((4 + sqrt(3))*log(10 + 6*sqrt(3))^2 + 27/8*(5 - sqrt(3))*log(4 + 2*sqrt(3))) + log(1 + sqrt(2))",
+ "problem": {
+  "of": [
+   "add",
+   [
+    "divide",
+    [
+     "add",
+     [
+      "multiply",
+      [
+       "add",
+       4,
+       [
+        "sqrt",
+        3
+       ]
+      ],
+      [
+       "power",
+       [
+        "log",
+        [
+         "add",
+         4,
+         [
+          "multiply",
+          2,
+          [
+           "sqrt",
+           3
+          ]
+         ]
+        ]
+       ],
+       2
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "subtract",
+       5,
+       [
+        "sqrt",
+        3
+       ]
+      ],
+      [
+       "log",
+       [
+        "add",
+        10,
+        [
+         "multiply",
+         6,
+         [
+          "sqrt",
+          3
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "add",
+     [
+      "multiply",
+      [
+       "add",
+       4,
+       [
+        "sqrt",
+        3
+       ]
+      ],
+      [
+       "power",
+       [
+        "log",
+        [
+         "add",
+         10,
+         [
+          "multiply",
+          6,
+          [
+           "sqrt",
+           3
+          ]
+         ]
+        ]
+       ],
+       2
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "divide",
+       27,
+       8
+      ],
+      [
+       "subtract",
+       5,
+       [
+        "sqrt",
+        3
+       ]
+      ],
+      [
+       "log",
+       [
+        "add",
+        4,
+        [
+         "multiply",
+         2,
+         [
+          "sqrt",
+          3
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "log",
+    [
+     "add",
+     1,
+     [
+      "sqrt",
+      2
+     ]
+    ]
+   ]
+  ],
+  "operation": "simplify"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "add",
+      [
+       "divide",
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "add",
+          4,
+          [
+           "sqrt",
+           3
+          ]
+         ],
+         [
+          "power",
+          [
+           "log",
+           [
+            "add",
+            4,
+            [
+             "multiply",
+             2,
+             [
+              "sqrt",
+              3
+             ]
+            ]
+           ]
+          ],
+          2
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "subtract",
+          5,
+          [
+           "sqrt",
+           3
+          ]
+         ],
+         [
+          "log",
+          [
+           "add",
+           10,
+           [
+            "multiply",
+            6,
+            [
+             "sqrt",
+             3
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "add",
+          4,
+          [
+           "sqrt",
+           3
+          ]
+         ],
+         [
+          "power",
+          [
+           "log",
+           [
+            "add",
+            10,
+            [
+             "multiply",
+             6,
+             [
+              "sqrt",
+              3
+             ]
+            ]
+           ]
+          ],
+          2
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "divide",
+          27,
+          8
+         ],
+         [
+          "subtract",
+          5,
+          [
+           "sqrt",
+           3
+          ]
+         ],
+         [
+          "log",
+          [
+           "add",
+           4,
+           [
+            "multiply",
+            2,
+            [
+             "sqrt",
+             3
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "log",
+       [
+        "add",
+        1,
+        [
+         "sqrt",
+         2
+        ]
+       ]
+      ]
+     ],
+     "operation": "simplify"
+    }
+   ],
+   "text": [
+    "s1: simplify ((4 + sqrt(3))*log(4 + 2*sqrt(3))^2 + (5 - sqrt(3))*log(10 + 6*sqrt(3)))/((4 + sqrt(3))*log(10 + 6*sqrt(3))^2 + 27/8*(5 - sqrt(3))*log(4 + 2*sqrt(3))) + log(1 + sqrt(2))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "short_form": true,
+  "value": "4/9 + log(1 + sqrt(2))"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "BSD-3-Clause",
+  "sha256": "85363a853d8342375608dfc2cbd2fcc968436582cc4d84233fb2cfb814945d5d",
+  "site": "Published program or test",
+  "url": "https://github.com/fricas/fricas/blob/master/src/input/bugs2012.input#L22",
+  "written_for": "FriCAS"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,187 @@
+{
+ "id": 10319,
+ "name": "mathematica-solve-ecdd0d715fa9",
+ "title": "System (1 - x - y)*x = 0, (4 - 7*x - 3*y)*y = 0",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve (1 - x - y)*x = 0, (4 - 7*x - 3*y)*y = 0 for x, y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "multiply",
+     [
+      "subtract",
+      [
+       "subtract",
+       1,
+       "x"
+      ],
+      "y"
+     ],
+     "x"
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "multiply",
+     [
+      "subtract",
+      [
+       "subtract",
+       4,
+       [
+        "multiply",
+        7,
+        "x"
+       ]
+      ],
+      [
+       "multiply",
+       3,
+       "y"
+      ]
+     ],
+     "y"
+    ],
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "multiply",
+        [
+         "subtract",
+         [
+          "subtract",
+          1,
+          "x"
+         ],
+         "y"
+        ],
+        "x"
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "multiply",
+        [
+         "subtract",
+         [
+          "subtract",
+          4,
+          [
+           "multiply",
+           7,
+           "x"
+          ]
+         ],
+         [
+          "multiply",
+          3,
+          "y"
+         ]
+        ],
+        "y"
+       ],
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve (1 - x - y)*x = 0, (4 - 7*x - 3*y)*y = 0 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "0",
+    "y": "1.33333333333333333333"
+   },
+   {
+    "x": "0",
+    "y": "0"
+   },
+   {
+    "x": "0.25",
+    "y": "0.75"
+   },
+   {
+    "x": "1",
+    "y": "0"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "3f2741b0382ad1b5dd88a69d0f57afc0faaf75f71abdec2f18ed464b9ecff1fa",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/80284",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

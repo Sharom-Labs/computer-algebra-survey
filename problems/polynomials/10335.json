@@ -1,0 +1,163 @@
+{
+ "id": 10335,
+ "name": "mathematica-expand-8bd9693078c4",
+ "title": "Expanded form of (n0 + n1 - n2 - n3)^2 - 2*((n0 - n1)^2 + (n2 - n3)^2)",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "expand",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The expanded form.",
+ "text": "expand (n0 + n1 - n2 - n3)^2 - 2*((n0 - n1)^2 + (n2 - n3)^2)",
+ "problem": {
+  "of": [
+   "subtract",
+   [
+    "power",
+    [
+     "subtract",
+     [
+      "subtract",
+      [
+       "add",
+       "n0",
+       "n1"
+      ],
+      "n2"
+     ],
+     "n3"
+    ],
+    2
+   ],
+   [
+    "multiply",
+    2,
+    [
+     "add",
+     [
+      "power",
+      [
+       "subtract",
+       "n0",
+       "n1"
+      ],
+      2
+     ],
+     [
+      "power",
+      [
+       "subtract",
+       "n2",
+       "n3"
+      ],
+      2
+     ]
+    ]
+   ]
+  ],
+  "operation": "expand"
+ },
+ "symbols": {
+  "n0": {
+   "domain": "complex"
+  },
+  "n1": {
+   "domain": "complex"
+  },
+  "n2": {
+   "domain": "complex"
+  },
+  "n3": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "subtract",
+      [
+       "power",
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "add",
+          "n0",
+          "n1"
+         ],
+         "n2"
+        ],
+        "n3"
+       ],
+       2
+      ],
+      [
+       "multiply",
+       2,
+       [
+        "add",
+        [
+         "power",
+         [
+          "subtract",
+          "n0",
+          "n1"
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          "n2",
+          "n3"
+         ],
+         2
+        ]
+       ]
+      ]
+     ],
+     "operation": "expand"
+    }
+   ],
+   "text": [
+    "s1: expand (n0 + n1 - n2 - n3)^2 - 2*((n0 - n1)^2 + (n2 - n3)^2)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expanded"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "8b9d24c0b0eaaf12254ba769559a754df78febaf8a21055b3c14a0563411b63a",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/208180",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

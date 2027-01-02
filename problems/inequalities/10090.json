@@ -1,0 +1,176 @@
+{
+ "id": 10090,
+ "name": "mathematica-solve-79d951cb7710",
+ "title": "Inequality 10*p^3*(1 - p)^2 + 5*p^4*(1 - p) + p^3 < p",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve 10*p^3*(1 - p)^2 + 5*p^4*(1 - p) + p^3 < p for p",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "lt",
+    [
+     "add",
+     [
+      "multiply",
+      10,
+      [
+       "power",
+       "p",
+       3
+      ],
+      [
+       "power",
+       [
+        "subtract",
+        1,
+        "p"
+       ],
+       2
+      ]
+     ],
+     [
+      "multiply",
+      5,
+      [
+       "power",
+       "p",
+       4
+      ],
+      [
+       "subtract",
+       1,
+       "p"
+      ]
+     ],
+     [
+      "power",
+      "p",
+      3
+     ]
+    ],
+    "p"
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "p"
+  ]
+ },
+ "symbols": {
+  "p": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "lt",
+       [
+        "add",
+        [
+         "multiply",
+         10,
+         [
+          "power",
+          "p",
+          3
+         ],
+         [
+          "power",
+          [
+           "subtract",
+           1,
+           "p"
+          ],
+          2
+         ]
+        ],
+        [
+         "multiply",
+         5,
+         [
+          "power",
+          "p",
+          4
+         ],
+         [
+          "subtract",
+          1,
+          "p"
+         ]
+        ],
+        [
+         "power",
+         "p",
+         3
+        ]
+       ],
+       "p"
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "p"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 10*p^3*(1 - p)^2 + 5*p^4*(1 - p) + p^3 < p for p"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "region",
+  "points": [
+   "-1.25666840890711700244",
+   "-0.128334204453558501221",
+   "0.212768970830673313089",
+   "0.712768970830673313089",
+   "1.41556523362288518813",
+   "2.83113046724577037626"
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "77af817efa8bba8afbd6309469f3425631e3253be367c2634f156182c8343d9d",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4553757",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

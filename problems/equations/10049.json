@@ -1,0 +1,186 @@
+{
+ "id": 10049,
+ "name": "fricas-solve-e35d539b39de",
+ "title": "Equation 64*z^4 + 64*z^3 + 32*z^2 - 8*z + 1 = 0",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve 64*z^4 + 64*z^3 + 32*z^2 - 8*z + 1 = 0 for z",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "add",
+       [
+        "multiply",
+        64,
+        [
+         "power",
+         "z",
+         4
+        ]
+       ],
+       [
+        "multiply",
+        64,
+        [
+         "power",
+         "z",
+         3
+        ]
+       ],
+       [
+        "multiply",
+        32,
+        [
+         "power",
+         "z",
+         2
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       8,
+       "z"
+      ]
+     ],
+     1
+    ],
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "z"
+  ]
+ },
+ "symbols": {
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "add",
+          [
+           "multiply",
+           64,
+           [
+            "power",
+            "z",
+            4
+           ]
+          ],
+          [
+           "multiply",
+           64,
+           [
+            "power",
+            "z",
+            3
+           ]
+          ],
+          [
+           "multiply",
+           32,
+           [
+            "power",
+            "z",
+            2
+           ]
+          ]
+         ],
+         [
+          "multiply",
+          8,
+          "z"
+         ]
+        ],
+        1
+       ],
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 64*z^4 + 64*z^3 + 32*z^2 - 8*z + 1 = 0 for z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "z": "0.1035533905932737622 + i*0.1035533905932737622"
+   },
+   {
+    "z": "0.1035533905932737622 + i*-0.1035533905932737622"
+   },
+   {
+    "z": "-0.6035533905932737622 + i*0.6035533905932737622"
+   },
+   {
+    "z": "-0.6035533905932737622 + i*-0.6035533905932737622"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "BSD-3-Clause",
+  "sha256": "fa8d7980e4c45c4263e54da0f2bea279df55842eda1ba9ca64566b86c4f416b1",
+  "site": "Published program or test",
+  "url": "https://github.com/fricas/fricas/blob/f6c146ab9517fd88a3ebe49c1e996616aee61c61/src/input/bugs2024.input",
+  "written_for": "FriCAS"
+ },
+ "converted": "by program"
+}

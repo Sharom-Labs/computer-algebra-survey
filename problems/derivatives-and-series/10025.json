@@ -1,0 +1,131 @@
+{
+ "id": 10025,
+ "name": "mathematica-differentiate-118df5cafd6c",
+ "title": "Derivative of (log(theta/(1 - theta)) - betazero - x*betaone)/betaone",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate (log(theta/(1 - theta)) - betazero - x*betaone)/betaone by betaone",
+ "problem": {
+  "of": [
+   "divide",
+   [
+    "subtract",
+    [
+     "subtract",
+     [
+      "log",
+      [
+       "divide",
+       "theta",
+       [
+        "subtract",
+        1,
+        "theta"
+       ]
+      ]
+     ],
+     "betazero"
+    ],
+    [
+     "multiply",
+     "x",
+     "betaone"
+    ]
+   ],
+   "betaone"
+  ],
+  "operation": "differentiate",
+  "variable": "betaone"
+ },
+ "symbols": {
+  "betaone": {
+   "domain": "complex"
+  },
+  "betazero": {
+   "domain": "complex"
+  },
+  "theta": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "subtract",
+       [
+        "subtract",
+        [
+         "log",
+         [
+          "divide",
+          "theta",
+          [
+           "subtract",
+           1,
+           "theta"
+          ]
+         ]
+        ],
+        "betazero"
+       ],
+       [
+        "multiply",
+        "x",
+        "betaone"
+       ]
+      ],
+      "betaone"
+     ],
+     "operation": "differentiate",
+     "variable": "betaone"
+    }
+   ],
+   "text": [
+    "s1: differentiate (log(theta/(1 - theta)) - betazero - x*betaone)/betaone by betaone"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "66c24237aeb316f8bb24bd61d30bd2cca1e87d9859a6fb5b080e6866499d158a",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/q/18053352",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

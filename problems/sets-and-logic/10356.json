@@ -1,0 +1,78 @@
+{
+ "id": 10356,
+ "name": "mathematica-decide-b6cb39d503f7",
+ "title": "Is it true that (p or q)?",
+ "since": "2027.1",
+ "topic": "sets-and-logic",
+ "secondary_topics": [],
+ "subtopic": "decide",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Yes or no.",
+ "text": "is it true that (p or q)?",
+ "problem": {
+  "claim": [
+   "or",
+   "p",
+   "q"
+  ],
+  "operation": "decide"
+ },
+ "symbols": {
+  "p": {
+   "domain": "boolean"
+  },
+  "q": {
+   "domain": "boolean"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "claim": [
+      "or",
+      "p",
+      "q"
+     ],
+     "name": "s1",
+     "operation": "decide"
+    }
+   ],
+   "text": [
+    "s1: is it true that (p or q)?"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "logic",
+  "value": "false"
+ },
+ "reference": {
+  "how": "Exhaustive boolean assignments.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "a75d84c8eb9d39a0c58b197098a659c0b7d5cb07bd4c8601b39c1e683d01525a",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/109390",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

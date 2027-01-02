@@ -1,0 +1,192 @@
+{
+ "id": 10187,
+ "name": "mathematica-determinant-24e084fb03c2",
+ "title": "Determinant of a 4 by 4 matrix",
+ "since": "2027.1",
+ "topic": "matrices",
+ "secondary_topics": [],
+ "subtopic": "determinant",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The determinant.",
+ "text": "determinant matrix([1, 1, 1, 0], [x1, x2, x3, x5 - x4], [y1, y2, y3, y5 - y4], [z1, z2, z3, z5 - z4])",
+ "problem": {
+  "of": [
+   "matrix",
+   [
+    "list",
+    1,
+    1,
+    1,
+    0
+   ],
+   [
+    "list",
+    "x1",
+    "x2",
+    "x3",
+    [
+     "subtract",
+     "x5",
+     "x4"
+    ]
+   ],
+   [
+    "list",
+    "y1",
+    "y2",
+    "y3",
+    [
+     "subtract",
+     "y5",
+     "y4"
+    ]
+   ],
+   [
+    "list",
+    "z1",
+    "z2",
+    "z3",
+    [
+     "subtract",
+     "z5",
+     "z4"
+    ]
+   ]
+  ],
+  "operation": "determinant"
+ },
+ "symbols": {
+  "x1": {
+   "domain": "complex"
+  },
+  "x2": {
+   "domain": "complex"
+  },
+  "x3": {
+   "domain": "complex"
+  },
+  "x4": {
+   "domain": "complex"
+  },
+  "x5": {
+   "domain": "complex"
+  },
+  "y1": {
+   "domain": "complex"
+  },
+  "y2": {
+   "domain": "complex"
+  },
+  "y3": {
+   "domain": "complex"
+  },
+  "y4": {
+   "domain": "complex"
+  },
+  "y5": {
+   "domain": "complex"
+  },
+  "z1": {
+   "domain": "complex"
+  },
+  "z2": {
+   "domain": "complex"
+  },
+  "z3": {
+   "domain": "complex"
+  },
+  "z4": {
+   "domain": "complex"
+  },
+  "z5": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "matrix",
+      [
+       "list",
+       1,
+       1,
+       1,
+       0
+      ],
+      [
+       "list",
+       "x1",
+       "x2",
+       "x3",
+       [
+        "subtract",
+        "x5",
+        "x4"
+       ]
+      ],
+      [
+       "list",
+       "y1",
+       "y2",
+       "y3",
+       [
+        "subtract",
+        "y5",
+        "y4"
+       ]
+      ],
+      [
+       "list",
+       "z1",
+       "z2",
+       "z3",
+       [
+        "subtract",
+        "z5",
+        "z4"
+       ]
+      ]
+     ],
+     "operation": "determinant"
+    }
+   ],
+   "text": [
+    "s1: determinant matrix([1, 1, 1, 0], [x1, x2, x3, x5 - x4], [y1, y2, y3, y5 - y4], [z1, z2, z3, z5 - z4])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 2.5",
+  "sha256": "7f18b4409e536229f9ee0b1e3eafc380483999ae44fa2aeb422a1f819aa78734",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/q/3519260",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

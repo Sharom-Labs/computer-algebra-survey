@@ -1,0 +1,155 @@
+{
+ "id": 10298,
+ "name": "mathematica-solve-17aadd3e243c",
+ "title": "System y^2 = 13*x + 17, y = 193*x + 29",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve y^2 = 13*x + 17, y = 193*x + 29 for x, y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "power",
+     "y",
+     2
+    ],
+    [
+     "add",
+     [
+      "multiply",
+      13,
+      "x"
+     ],
+     17
+    ]
+   ],
+   [
+    "eq",
+    "y",
+    [
+     "add",
+     [
+      "multiply",
+      193,
+      "x"
+     ],
+     29
+    ]
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "power",
+        "y",
+        2
+       ],
+       [
+        "add",
+        [
+         "multiply",
+         13,
+         "x"
+        ],
+        17
+       ]
+      ],
+      [
+       "eq",
+       "y",
+       [
+        "add",
+        [
+         "multiply",
+         193,
+         "x"
+        ],
+        29
+       ]
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve y^2 = 13*x + 17, y = 193*x + 29 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "-0.129985368835583149462",
+    "y": "3.91282381473245215386"
+   },
+   {
+    "x": "-0.170183763221653286416",
+    "y": "-3.84546630177908427821"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "815d87159bf1e6da94077c8a4cf16b06d6694886f6ac846a265686ae9851b9bf",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/6669",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

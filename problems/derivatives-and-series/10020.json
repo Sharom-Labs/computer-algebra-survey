@@ -1,0 +1,215 @@
+{
+ "id": 10020,
+ "name": "maple-differentiate-f1fb9384ab82",
+ "title": "Derivative of a long expression",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate 25*x__A^2 + 100*x__B^2 - lambda*(6*x__A + 11*x__B + 4*x__C - E__P) - mu*(x__A + x__B + x__C - 1) by x__A",
+ "problem": {
+  "of": [
+   "subtract",
+   [
+    "subtract",
+    [
+     "add",
+     [
+      "multiply",
+      25,
+      [
+       "power",
+       "x__A",
+       2
+      ]
+     ],
+     [
+      "multiply",
+      100,
+      [
+       "power",
+       "x__B",
+       2
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     "lambda",
+     [
+      "subtract",
+      [
+       "add",
+       [
+        "multiply",
+        6,
+        "x__A"
+       ],
+       [
+        "multiply",
+        11,
+        "x__B"
+       ],
+       [
+        "multiply",
+        4,
+        "x__C"
+       ]
+      ],
+      "E__P"
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    "mu",
+    [
+     "subtract",
+     [
+      "add",
+      "x__A",
+      "x__B",
+      "x__C"
+     ],
+     1
+    ]
+   ]
+  ],
+  "operation": "differentiate",
+  "variable": "x__A"
+ },
+ "symbols": {
+  "E__P": {
+   "domain": "complex"
+  },
+  "lambda": {
+   "domain": "complex"
+  },
+  "mu": {
+   "domain": "complex"
+  },
+  "x__A": {
+   "domain": "complex"
+  },
+  "x__B": {
+   "domain": "complex"
+  },
+  "x__C": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "subtract",
+      [
+       "subtract",
+       [
+        "add",
+        [
+         "multiply",
+         25,
+         [
+          "power",
+          "x__A",
+          2
+         ]
+        ],
+        [
+         "multiply",
+         100,
+         [
+          "power",
+          "x__B",
+          2
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        "lambda",
+        [
+         "subtract",
+         [
+          "add",
+          [
+           "multiply",
+           6,
+           "x__A"
+          ],
+          [
+           "multiply",
+           11,
+           "x__B"
+          ],
+          [
+           "multiply",
+           4,
+           "x__C"
+          ]
+         ],
+         "E__P"
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       "mu",
+       [
+        "subtract",
+        [
+         "add",
+         "x__A",
+         "x__B",
+         "x__C"
+        ],
+        1
+       ]
+      ]
+     ],
+     "operation": "differentiate",
+     "variable": "x__A"
+    }
+   ],
+   "text": [
+    "s1: differentiate 25*x__A^2 + 100*x__B^2 - lambda*(6*x__A + 11*x__B + 4*x__C - E__P) - mu*(x__A + x__B + x__C - 1) by x__A"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "31857727b11f1432dece482eb7d2540c9ed9ed13800d7ab4b652e042f137dd2d",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/77367636",
+  "written_for": "Maple"
+ },
+ "converted": "by program"
+}

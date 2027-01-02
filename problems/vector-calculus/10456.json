@@ -1,0 +1,116 @@
+{
+ "id": 10456,
+ "name": "mathematica-curl-24bf342a4286",
+ "title": "Curl of [-y/2, x/2, 0]",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "curl",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The curl.",
+ "text": "curl of [-y/2, x/2, 0]",
+ "problem": {
+  "coordinates": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ],
+  "of": [
+   "list",
+   [
+    "divide",
+    [
+     "negate",
+     "y"
+    ],
+    2
+   ],
+   [
+    "divide",
+    "x",
+    2
+   ],
+   0
+  ],
+  "operation": "curl"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "coordinates": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ],
+     "name": "s1",
+     "of": [
+      "list",
+      [
+       "divide",
+       [
+        "negate",
+        "y"
+       ],
+       2
+      ],
+      [
+       "divide",
+       "x",
+       2
+      ],
+      0
+     ],
+     "operation": "curl"
+    }
+   ],
+   "text": [
+    "s1: curl of [-y/2, x/2, 0]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "vector_operation"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "3a100c983dbe965c950280fd9dbcf65e5cd7d027a187127f8deb6004f9b44dcc",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/a/17178",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

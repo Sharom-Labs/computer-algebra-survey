@@ -1,0 +1,134 @@
+{
+ "id": 10091,
+ "name": "mathematica-solve-956101d928b3",
+ "title": "Inequality x^3 - 2*x^2 + 5 < 0",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve x^3 - 2*x^2 + 5 < 0 for x",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "lt",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "power",
+       "x",
+       3
+      ],
+      [
+       "multiply",
+       2,
+       [
+        "power",
+        "x",
+        2
+       ]
+      ]
+     ],
+     5
+    ],
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "lt",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "power",
+          "x",
+          3
+         ],
+         [
+          "multiply",
+          2,
+          [
+           "power",
+           "x",
+           2
+          ]
+         ]
+        ],
+        5
+       ],
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x^3 - 2*x^2 + 5 < 0 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "region",
+  "points": [
+   "-2.24189656303447985579",
+   "-0.241896563034479855789"
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "314950ccb873da1cefa519a3daf9a0115ac540895c17156d3e3c23f4817ed6d1",
+  "site": "Published program or test",
+  "url": "https://github.com/rtullydo/math350/blob/3592819031296d16b0e24b55a9692b3eb1659a71/assets/350_lecture_15.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

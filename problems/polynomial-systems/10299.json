@@ -1,0 +1,147 @@
+{
+ "id": 10299,
+ "name": "mathematica-solve-18da51490b2c",
+ "title": "System x^2 + 5 = y, 7*x - 5 = y",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve x^2 + 5 = y, 7*x - 5 = y for x, y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      "x",
+      2
+     ],
+     5
+    ],
+    "y"
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      7,
+      "x"
+     ],
+     5
+    ],
+    "y"
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         "x",
+         2
+        ],
+        5
+       ],
+       "y"
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         7,
+         "x"
+        ],
+        5
+       ],
+       "y"
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x^2 + 5 = y, 7*x - 5 = y for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "5",
+    "y": "30"
+   },
+   {
+    "x": "2",
+    "y": "9"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "31231cf085da725f9af242a03177cda05c064b7bcaa5bfdbace31fed0039483a",
+  "site": "Published program or test",
+  "url": "https://github.com/arjundavis/Mathematica-MS-Gate/blob/31b1099a504e011004ac9f4b08bdf7d2e3035165/Tutorials/Trial%20workbook.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,130 @@
+{
+ "id": 10371,
+ "name": "mathematica-integrate-7cd2ed2bce28",
+ "title": "Double integral of x*(1 + x^2 + y^2)",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The integral, without an integral sign.",
+ "text": "integrate integral(x*(1 + x^2 + y^2), y, 0, 2 - x) by x from 1 to 2",
+ "problem": {
+  "from": 1,
+  "of": [
+   "integral",
+   [
+    "multiply",
+    "x",
+    [
+     "add",
+     1,
+     [
+      "power",
+      "x",
+      2
+     ],
+     [
+      "power",
+      "y",
+      2
+     ]
+    ]
+   ],
+   "y",
+   0,
+   [
+    "subtract",
+    2,
+    "x"
+   ]
+  ],
+  "operation": "integrate",
+  "to": 2,
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 1,
+     "name": "s1",
+     "of": [
+      "integral",
+      [
+       "multiply",
+       "x",
+       [
+        "add",
+        1,
+        [
+         "power",
+         "x",
+         2
+        ],
+        [
+         "power",
+         "y",
+         2
+        ]
+       ]
+      ],
+      "y",
+      0,
+      [
+       "subtract",
+       2,
+       "x"
+      ]
+     ],
+     "operation": "integrate",
+     "to": 2,
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate integral(x*(1 + x^2 + y^2), y, 0, 2 - x) by x from 1 to 2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "31/15"
+ },
+ "reference": {
+  "how": "Exact integration of an iterated polynomial.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "465430e91db6e6a92b4b8906e6372d53813459e3c178627461504871ba607cfd",
+  "site": "Published program or test",
+  "url": "https://github.com/tzavellas/ComputationalPhysics/blob/7dd95d1a55faa4d467b9a96c7ee1933e88652370/Assignment1/ex1.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

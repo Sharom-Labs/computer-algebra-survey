@@ -1,0 +1,127 @@
+{
+ "id": 10169,
+ "name": "mathematica-solve-91c951977829",
+ "title": "System concentrations = 0, equilibrium = 0, requirements = 0",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "solve",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve concentrations = 0, equilibrium = 0, requirements = 0 for concentrations, equilibrium, requirements",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    "concentrations",
+    0
+   ],
+   [
+    "eq",
+    "equilibrium",
+    0
+   ],
+   [
+    "eq",
+    "requirements",
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "concentrations",
+   "equilibrium",
+   "requirements"
+  ]
+ },
+ "symbols": {
+  "concentrations": {
+   "domain": "complex"
+  },
+  "equilibrium": {
+   "domain": "complex"
+  },
+  "requirements": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       "concentrations",
+       0
+      ],
+      [
+       "eq",
+       "equilibrium",
+       0
+      ],
+      [
+       "eq",
+       "requirements",
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "concentrations",
+      "equilibrium",
+      "requirements"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve concentrations = 0, equilibrium = 0, requirements = 0 for concentrations, equilibrium, requirements"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "concentrations": "-1*(0 - 0)",
+    "equilibrium": "-1*(0 - 0)",
+    "requirements": "-1*(0 - 0)"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "fbfca6c2f5f9c2dbfd89a97f121a6d3adcea43e66d5b63253184d54b7919822b",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/9823",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

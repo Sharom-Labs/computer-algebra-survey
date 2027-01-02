@@ -1,0 +1,165 @@
+{
+ "id": 10065,
+ "name": "mathematica-solve-7e67703ea4d4",
+ "title": "Equation 3*x^5 + 4*x^3 + 5*x^2 = 148",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve 3*x^5 + 4*x^3 + 5*x^2 = 148 for x",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      3,
+      [
+       "power",
+       "x",
+       5
+      ]
+     ],
+     [
+      "multiply",
+      4,
+      [
+       "power",
+       "x",
+       3
+      ]
+     ],
+     [
+      "multiply",
+      5,
+      [
+       "power",
+       "x",
+       2
+      ]
+     ]
+    ],
+    148
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         3,
+         [
+          "power",
+          "x",
+          5
+         ]
+        ],
+        [
+         "multiply",
+         4,
+         [
+          "power",
+          "x",
+          3
+         ]
+        ],
+        [
+         "multiply",
+         5,
+         [
+          "power",
+          "x",
+          2
+         ]
+        ]
+       ],
+       148
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 3*x^5 + 4*x^3 + 5*x^2 = 148 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "2"
+   },
+   {
+    "x": "-1.68837185570012829212 + i*-1.28293391813548398299"
+   },
+   {
+    "x": "-1.68837185570012829212 + i*1.28293391813548398299"
+   },
+   {
+    "x": "0.688371855700128292119 + i*-2.23872044477893704142"
+   },
+   {
+    "x": "0.688371855700128292119 + i*2.23872044477893704142"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "440305663bef7df8c1b7d92c0c9df40b320e8e12db1126ede5727b3886c64aa6",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/26054919",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

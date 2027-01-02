@@ -1,0 +1,150 @@
+{
+ "id": 10222,
+ "name": "mathematica-evaluate-25371988a136",
+ "title": "Decimal digits of exp(-1/3^2)*bessel_i(0, 1/3^2)",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "evaluate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The digits.",
+ "text": "exp(-1/3^2)*bessel_i(0, 1/3^2) to 15 digits",
+ "problem": {
+  "digits": [
+   15
+  ],
+  "of": [
+   "multiply",
+   [
+    "exp",
+    [
+     "divide",
+     -1,
+     [
+      "power",
+      3,
+      2
+     ]
+    ]
+   ],
+   [
+    "bessel_i",
+    0,
+    [
+     "divide",
+     1,
+     [
+      "power",
+      3,
+      2
+     ]
+    ]
+   ]
+  ],
+  "operation": "evaluate"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "digits": [
+      15
+     ],
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "exp",
+       [
+        "divide",
+        -1,
+        [
+         "power",
+         3,
+         2
+        ]
+       ]
+      ],
+      [
+       "bessel_i",
+       0,
+       [
+        "divide",
+        1,
+        [
+         "power",
+         3,
+         2
+        ]
+       ]
+      ]
+     ],
+     "operation": "evaluate"
+    }
+   ],
+   "text": [
+    "s1: exp(-1/3^2)*bessel_i(0, 1/3^2) to 15 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": [
+   "multiply",
+   [
+    "exp",
+    [
+     "divide",
+     -1,
+     [
+      "power",
+      3,
+      2
+     ]
+    ]
+   ],
+   [
+    "bessel_i",
+    0,
+    [
+     "divide",
+     1,
+     [
+      "power",
+      3,
+      2
+     ]
+    ]
+   ]
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "aa0191338e5ddfdbd13eb0b13ed3c79d3f0c6457102fa2e53ff0ae13076619df",
+  "site": "Published program or test",
+  "url": "https://github.com/sutoiku/autostat/blob/b0e6588e587450c4cbdb19a021d847f7571ba466/notes/custom_PERnc_kernel_numerics.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

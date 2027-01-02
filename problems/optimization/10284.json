@@ -1,0 +1,121 @@
+{
+ "id": 10284,
+ "name": "mathematica-minimize-a75254224573",
+ "title": "Smallest value of x^4 - 3*x^2 + x",
+ "since": "2027.1",
+ "topic": "optimization",
+ "secondary_topics": [],
+ "subtopic": "minimize",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The smallest value, and where it is.",
+ "text": "minimize x^4 - 3*x^2 + x over x",
+ "problem": {
+  "of": [
+   "add",
+   [
+    "subtract",
+    [
+     "power",
+     "x",
+     4
+    ],
+    [
+     "multiply",
+     3,
+     [
+      "power",
+      "x",
+      2
+     ]
+    ]
+   ],
+   "x"
+  ],
+  "operation": "minimize",
+  "variables": [
+   "list",
+   "x"
+  ],
+  "constraints": [
+   "list"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "add",
+      [
+       "subtract",
+       [
+        "power",
+        "x",
+        4
+       ],
+       [
+        "multiply",
+        3,
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ],
+      "x"
+     ],
+     "operation": "minimize",
+     "variables": [
+      "list",
+      "x"
+     ],
+     "constraints": [
+      "list"
+     ]
+    }
+   ],
+   "text": [
+    "s1: minimize x^4 - 3*x^2 + x over x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "optimum",
+  "value": "-3.51390503893478902141"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "4eb1f4f680c57d7e51d501c458d65fca5fc345992b7be47b9eb2950426c497b9",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/188802",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

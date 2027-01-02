@@ -1,0 +1,134 @@
+{
+ "id": 10387,
+ "name": "fricas-simplify-ff6962add980",
+ "title": "Shorter form of sqrt(x)*x^(2/3)*x^(3/4)*x^(1/12)",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "simplify",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The shorter form.",
+ "text": "simplify sqrt(x)*x^(2/3)*x^(3/4)*x^(1/12)",
+ "problem": {
+  "of": [
+   "multiply",
+   [
+    "sqrt",
+    "x"
+   ],
+   [
+    "power",
+    "x",
+    [
+     "divide",
+     2,
+     3
+    ]
+   ],
+   [
+    "power",
+    "x",
+    [
+     "divide",
+     3,
+     4
+    ]
+   ],
+   [
+    "power",
+    "x",
+    [
+     "divide",
+     1,
+     12
+    ]
+   ]
+  ],
+  "operation": "simplify"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "sqrt",
+       "x"
+      ],
+      [
+       "power",
+       "x",
+       [
+        "divide",
+        2,
+        3
+       ]
+      ],
+      [
+       "power",
+       "x",
+       [
+        "divide",
+        3,
+        4
+       ]
+      ],
+      [
+       "power",
+       "x",
+       [
+        "divide",
+        1,
+        12
+       ]
+      ]
+     ],
+     "operation": "simplify"
+    }
+   ],
+   "text": [
+    "s1: simplify sqrt(x)*x^(2/3)*x^(3/4)*x^(1/12)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "short_form": true,
+  "value": "x^2"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "BSD-3-Clause",
+  "sha256": "075930337eac095f2aed35f4bb2c1045dec83ee4321586a2a35de5e3e7253e2c",
+  "site": "Published program or test",
+  "url": "https://github.com/fricas/fricas/blob/master/src/input/bugs2015.input#L76",
+  "written_for": "FriCAS"
+ },
+ "converted": "by program"
+}

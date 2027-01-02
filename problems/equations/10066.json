@@ -1,0 +1,122 @@
+{
+ "id": 10066,
+ "name": "mathematica-solve-800ed64b8365",
+ "title": "Equation (x - 1)*(x - 2) = 0",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve (x - 1)*(x - 2) = 0 for x",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "multiply",
+     [
+      "subtract",
+      "x",
+      1
+     ],
+     [
+      "subtract",
+      "x",
+      2
+     ]
+    ],
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "multiply",
+        [
+         "subtract",
+         "x",
+         1
+        ],
+        [
+         "subtract",
+         "x",
+         2
+        ]
+       ],
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve (x - 1)*(x - 2) = 0 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "(--3 + sqrt((-3)^2 - 4*1*2))/(2*1)"
+   },
+   {
+    "x": "(--3 - sqrt((-3)^2 - 4*1*2))/(2*1)"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "54d43f3f6a3b43d34efe8bfab11de7ac2f5178becbc5c6df88d5e0a0e9c923df",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/q/7162341",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

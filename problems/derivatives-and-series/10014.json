@@ -1,0 +1,147 @@
+{
+ "id": 10014,
+ "name": "maple-differentiate-3aac4ae45dfa",
+ "title": "Derivative of 2/((x3 - x2)/(y3 - y2) + (x2 - x1)/(y2 - y1))",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate 2/((x3 - x2)/(y3 - y2) + (x2 - x1)/(y2 - y1)) by x2",
+ "problem": {
+  "of": [
+   "divide",
+   2,
+   [
+    "add",
+    [
+     "divide",
+     [
+      "subtract",
+      "x3",
+      "x2"
+     ],
+     [
+      "subtract",
+      "y3",
+      "y2"
+     ]
+    ],
+    [
+     "divide",
+     [
+      "subtract",
+      "x2",
+      "x1"
+     ],
+     [
+      "subtract",
+      "y2",
+      "y1"
+     ]
+    ]
+   ]
+  ],
+  "operation": "differentiate",
+  "variable": "x2"
+ },
+ "symbols": {
+  "x1": {
+   "domain": "complex"
+  },
+  "x2": {
+   "domain": "complex"
+  },
+  "x3": {
+   "domain": "complex"
+  },
+  "y1": {
+   "domain": "complex"
+  },
+  "y2": {
+   "domain": "complex"
+  },
+  "y3": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "divide",
+      2,
+      [
+       "add",
+       [
+        "divide",
+        [
+         "subtract",
+         "x3",
+         "x2"
+        ],
+        [
+         "subtract",
+         "y3",
+         "y2"
+        ]
+       ],
+       [
+        "divide",
+        [
+         "subtract",
+         "x2",
+         "x1"
+        ],
+        [
+         "subtract",
+         "y2",
+         "y1"
+        ]
+       ]
+      ]
+     ],
+     "operation": "differentiate",
+     "variable": "x2"
+    }
+   ],
+   "text": [
+    "s1: differentiate 2/((x3 - x2)/(y3 - y2) + (x2 - x1)/(y2 - y1)) by x2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "91131aa31b1b065eb8d00d536f7f3b0485864437635d59b58062e0159ef401de",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/28507307",
+  "written_for": "Maple"
+ },
+ "converted": "by program"
+}

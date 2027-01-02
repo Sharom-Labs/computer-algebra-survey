@@ -1,0 +1,123 @@
+{
+ "id": 10440,
+ "name": "mathematica-laplace-transform-5a09e7e359c9",
+ "title": "Laplace transform of 78/10^5*sin(2*pi*5*t)",
+ "since": "2027.1",
+ "topic": "transforms",
+ "secondary_topics": [],
+ "subtopic": "laplace transform",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The Laplace transform.",
+ "text": "Laplace transform of 78/10^5*sin(2*pi*5*t) from t to s",
+ "problem": {
+  "of": [
+   "multiply",
+   [
+    "divide",
+    78,
+    [
+     "power",
+     10,
+     5
+    ]
+   ],
+   [
+    "sin",
+    [
+     "multiply",
+     2,
+     [
+      "const",
+      "pi"
+     ],
+     5,
+     "t"
+    ]
+   ]
+  ],
+  "operation": "laplace_transform",
+  "result": "s",
+  "variable": "t"
+ },
+ "symbols": {
+  "s": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "divide",
+       78,
+       [
+        "power",
+        10,
+        5
+       ]
+      ],
+      [
+       "sin",
+       [
+        "multiply",
+        2,
+        [
+         "const",
+         "pi"
+        ],
+        5,
+        "t"
+       ]
+      ]
+     ],
+     "operation": "laplace_transform",
+     "result": "s",
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: Laplace transform of 78/10^5*sin(2*pi*5*t) from t to s"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "78/10^5*(2*pi*5/(s^2 + (2*pi*5)^2))"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "5a114995ccb4e83ed45e1301ad977a086cf91891a3cf9e45cd146528f14e11d9",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/250548",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

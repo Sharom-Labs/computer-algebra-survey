@@ -1,0 +1,128 @@
+{
+ "id": 10028,
+ "name": "mathematica-differentiate-34b5a24a790f",
+ "title": "Second derivative of log(exp((x + 1)^2) + exp((x - 1)^2))",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate log(exp((x + 1)^2) + exp((x - 1)^2)) by x, twice",
+ "problem": {
+  "of": [
+   "log",
+   [
+    "add",
+    [
+     "exp",
+     [
+      "power",
+      [
+       "add",
+       "x",
+       1
+      ],
+      2
+     ]
+    ],
+    [
+     "exp",
+     [
+      "power",
+      [
+       "subtract",
+       "x",
+       1
+      ],
+      2
+     ]
+    ]
+   ]
+  ],
+  "operation": "differentiate",
+  "order": 2,
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "log",
+      [
+       "add",
+       [
+        "exp",
+        [
+         "power",
+         [
+          "add",
+          "x",
+          1
+         ],
+         2
+        ]
+       ],
+       [
+        "exp",
+        [
+         "power",
+         [
+          "subtract",
+          "x",
+          1
+         ],
+         2
+        ]
+       ]
+      ]
+     ],
+     "operation": "differentiate",
+     "order": 2,
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: differentiate log(exp((x + 1)^2) + exp((x - 1)^2)) by x, twice"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "052073d46b043b697942a7a64938fc2c9f6b8e368326f5d91c39730453b22629",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1480553",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

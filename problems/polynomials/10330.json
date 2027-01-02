@@ -1,0 +1,103 @@
+{
+ "id": 10330,
+ "name": "mathematica-expand-3a6e4267f2c7",
+ "title": "Expanded form of (a + b)*(a + b)*(a - b)",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "expand",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The expanded form.",
+ "text": "expand (a + b)*(a + b)*(a - b)",
+ "problem": {
+  "of": [
+   "multiply",
+   [
+    "add",
+    "a",
+    "b"
+   ],
+   [
+    "add",
+    "a",
+    "b"
+   ],
+   [
+    "subtract",
+    "a",
+    "b"
+   ]
+  ],
+  "operation": "expand"
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "add",
+       "a",
+       "b"
+      ],
+      [
+       "add",
+       "a",
+       "b"
+      ],
+      [
+       "subtract",
+       "a",
+       "b"
+      ]
+     ],
+     "operation": "expand"
+    }
+   ],
+   "text": [
+    "s1: expand (a + b)*(a + b)*(a - b)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expanded"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "54910f8da80e934b93859eaea52dc228d4584ea49b8fca733c9e0f077ea22b2c",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/319252",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

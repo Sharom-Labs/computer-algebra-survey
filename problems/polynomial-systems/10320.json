@@ -1,0 +1,151 @@
+{
+ "id": 10320,
+ "name": "mathematica-solve-f2ddd0809ad6",
+ "title": "System x - x*y = 0, 1 - x*y - y = 0",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve x - x*y = 0, 1 - x*y - y = 0 for x, y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     "x",
+     [
+      "multiply",
+      "x",
+      "y"
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "subtract",
+      1,
+      [
+       "multiply",
+       "x",
+       "y"
+      ]
+     ],
+     "y"
+    ],
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        "x",
+        [
+         "multiply",
+         "x",
+         "y"
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "subtract",
+         1,
+         [
+          "multiply",
+          "x",
+          "y"
+         ]
+        ],
+        "y"
+       ],
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x - x*y = 0, 1 - x*y - y = 0 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "0",
+    "y": "1"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "cd14ebd8a1eceea80b00b0152a66ce1a6ae81fd53c513ad679e7261092216994",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/a/2836747",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

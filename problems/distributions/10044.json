@@ -1,0 +1,92 @@
+{
+ "id": 10044,
+ "name": "mathematica-density-fa5758076c81",
+ "title": "Density of X",
+ "since": "2027.1",
+ "topic": "distributions",
+ "secondary_topics": [],
+ "subtopic": "density",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The density.",
+ "text": "density at x of X for X ~ normal(0, 5)",
+ "problem": {
+  "of": "X",
+  "operation": "density",
+  "random": [
+   [
+    "X",
+    [
+     "normal",
+     0,
+     5
+    ]
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "X": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": "X",
+     "operation": "density",
+     "random": [
+      [
+       "X",
+       [
+        "normal",
+        0,
+        5
+       ]
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: density at x of X for X ~ normal(0, 5)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "exp(-(((x - 0)/5)^2/2))/(5*sqrt(2*pi))"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "CC BY-SA 2.5",
+  "sha256": "e9695bae2592e2c9916f532a0d2103aeb2e4109b7c9e7cac835c252ba6a33610",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/q/3791314",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

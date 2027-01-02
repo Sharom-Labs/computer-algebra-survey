@@ -1,0 +1,167 @@
+{
+ "id": 10165,
+ "name": "mathematica-solve-76e53637b728",
+ "title": "System 2 + 4*b = a + 6*b, a + 6*b = 10*b",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "solve",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve 2 + 4*b = a + 6*b, a + 6*b = 10*b for a, b",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     2,
+     [
+      "multiply",
+      4,
+      "b"
+     ]
+    ],
+    [
+     "add",
+     "a",
+     [
+      "multiply",
+      6,
+      "b"
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "add",
+     "a",
+     [
+      "multiply",
+      6,
+      "b"
+     ]
+    ],
+    [
+     "multiply",
+     10,
+     "b"
+    ]
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "a",
+   "b"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        2,
+        [
+         "multiply",
+         4,
+         "b"
+        ]
+       ],
+       [
+        "add",
+        "a",
+        [
+         "multiply",
+         6,
+         "b"
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "add",
+        "a",
+        [
+         "multiply",
+         6,
+         "b"
+        ]
+       ],
+       [
+        "multiply",
+        10,
+        "b"
+       ]
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "a",
+      "b"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 2 + 4*b = a + 6*b, a + 6*b = 10*b for a, b"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "a": "2/3*(2 + 4*0 - (0 + 6*0)) + -1/3*(0 + 6*0 - 10*0)",
+    "b": "1/6*(2 + 4*0 - (0 + 6*0)) + 1/6*(0 + 6*0 - 10*0)"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "32dfbcc3288e07da6d1b6a7d7c8cce9762f70b6e321310ec9f260964918c92b8",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/137983",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

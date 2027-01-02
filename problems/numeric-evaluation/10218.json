@@ -1,0 +1,168 @@
+{
+ "id": 10218,
+ "name": "mathematica-evaluate-09f2639b437b",
+ "title": "Decimal digits of sqrt(2)*(pi^(3/2)/gamma(1/4)^2)",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "evaluate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The digits.",
+ "text": "sqrt(2)*(pi^(3/2)/gamma(1/4)^2) to 15 digits",
+ "problem": {
+  "digits": [
+   15
+  ],
+  "of": [
+   "multiply",
+   [
+    "sqrt",
+    2
+   ],
+   [
+    "divide",
+    [
+     "power",
+     [
+      "const",
+      "pi"
+     ],
+     [
+      "divide",
+      3,
+      2
+     ]
+    ],
+    [
+     "power",
+     [
+      "gamma",
+      [
+       "divide",
+       1,
+       4
+      ]
+     ],
+     2
+    ]
+   ]
+  ],
+  "operation": "evaluate"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "digits": [
+      15
+     ],
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "sqrt",
+       2
+      ],
+      [
+       "divide",
+       [
+        "power",
+        [
+         "const",
+         "pi"
+        ],
+        [
+         "divide",
+         3,
+         2
+        ]
+       ],
+       [
+        "power",
+        [
+         "gamma",
+         [
+          "divide",
+          1,
+          4
+         ]
+        ],
+        2
+       ]
+      ]
+     ],
+     "operation": "evaluate"
+    }
+   ],
+   "text": [
+    "s1: sqrt(2)*(pi^(3/2)/gamma(1/4)^2) to 15 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": [
+   "multiply",
+   [
+    "sqrt",
+    2
+   ],
+   [
+    "divide",
+    [
+     "power",
+     [
+      "const",
+      "pi"
+     ],
+     [
+      "divide",
+      3,
+      2
+     ]
+    ],
+    [
+     "power",
+     [
+      "gamma",
+      [
+       "divide",
+       1,
+       4
+      ]
+     ],
+     2
+    ]
+   ]
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "2548be47bed466df63944e5b4e5e3c282fa17708f30ec9ad83f0535b4db95586",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/315144",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

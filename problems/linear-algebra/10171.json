@@ -1,0 +1,193 @@
+{
+ "id": 10171,
+ "name": "mathematica-solve-ae82a585dd98",
+ "title": "System x + y + z = 2, 3*x - 2*y + z = 4, x - y + 5*z = 6",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "solve",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve x + y + z = 2, 3*x - 2*y + z = 4, x - y + 5*z = 6 for x, y, z",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     "x",
+     "y",
+     "z"
+    ],
+    2
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "multiply",
+       3,
+       "x"
+      ],
+      [
+       "multiply",
+       2,
+       "y"
+      ]
+     ],
+     "z"
+    ],
+    4
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "subtract",
+      "x",
+      "y"
+     ],
+     [
+      "multiply",
+      5,
+      "z"
+     ]
+    ],
+    6
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  },
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        "x",
+        "y",
+        "z"
+       ],
+       2
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "multiply",
+          3,
+          "x"
+         ],
+         [
+          "multiply",
+          2,
+          "y"
+         ]
+        ],
+        "z"
+       ],
+       4
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "subtract",
+         "x",
+         "y"
+        ],
+        [
+         "multiply",
+         5,
+         "z"
+        ]
+       ],
+       6
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x + y + z = 2, 3*x - 2*y + z = 4, x - y + 5*z = 6 for x, y, z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "-3/8*(0 + 0 + 0 - 2) + -1/4*(3*0 - 2*0 + 0 - 4) + 1/8*(0 - 0 + 5*0 - 6)",
+    "y": "-7/12*(0 + 0 + 0 - 2) + 1/6*(3*0 - 2*0 + 0 - 4) + 1/12*(0 - 0 + 5*0 - 6)",
+    "z": "-1/24*(0 + 0 + 0 - 2) + 1/12*(3*0 - 2*0 + 0 - 4) + -5/24*(0 - 0 + 5*0 - 6)"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "fe882ab9bab3f47d7d96aba6578e192dc14b801e566d01f2eed47621f5e9b526",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/42733860",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

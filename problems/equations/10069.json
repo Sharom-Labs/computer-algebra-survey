@@ -1,0 +1,155 @@
+{
+ "id": 10069,
+ "name": "mathematica-solve-ad2eaa2a668c",
+ "title": "Equation 6.78966*10^22*(m - x) = 9.0226522*10^22*x",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve 6.78966*10^22*(m - x) = 9.0226522*10^22*x for x",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "multiply",
+     [
+      "decimal",
+      "6.78966"
+     ],
+     [
+      "power",
+      10,
+      22
+     ],
+     [
+      "subtract",
+      "m",
+      "x"
+     ]
+    ],
+    [
+     "multiply",
+     [
+      "decimal",
+      "9.0226522"
+     ],
+     [
+      "power",
+      10,
+      22
+     ],
+     "x"
+    ]
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "m": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "multiply",
+        [
+         "decimal",
+         "6.78966"
+        ],
+        [
+         "power",
+         10,
+         22
+        ],
+        [
+         "subtract",
+         "m",
+         "x"
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "decimal",
+         "9.0226522"
+        ],
+        [
+         "power",
+         10,
+         22
+        ],
+        "x"
+       ]
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 6.78966*10^22*(m - x) = 9.0226522*10^22*x for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "-((6.78966*10^22)*m)/((6.78966*10^22)*-1 + -1*(9.0226522*10^22))"
+   }
+  ],
+  "method": "solutions",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "99032045a961ab4cf70bc090282ee126e73ed88ce42b0c23f0a02d96ac14f856",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/40234745",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

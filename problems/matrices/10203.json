@@ -1,0 +1,136 @@
+{
+ "id": 10203,
+ "name": "mathematica-inverse-989ed0db8060",
+ "title": "Inverse of matrix([cos(A), -sin(A), 0], [sin(A), cos(A), 0], [0, 0, 1])",
+ "since": "2027.1",
+ "topic": "matrices",
+ "secondary_topics": [],
+ "subtopic": "inverse",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The inverse.",
+ "text": "inverse matrix([cos(A), -sin(A), 0], [sin(A), cos(A), 0], [0, 0, 1])",
+ "problem": {
+  "of": [
+   "matrix",
+   [
+    "list",
+    [
+     "cos",
+     "A"
+    ],
+    [
+     "negate",
+     [
+      "sin",
+      "A"
+     ]
+    ],
+    0
+   ],
+   [
+    "list",
+    [
+     "sin",
+     "A"
+    ],
+    [
+     "cos",
+     "A"
+    ],
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    1
+   ]
+  ],
+  "operation": "inverse"
+ },
+ "symbols": {
+  "A": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "matrix",
+      [
+       "list",
+       [
+        "cos",
+        "A"
+       ],
+       [
+        "negate",
+        [
+         "sin",
+         "A"
+        ]
+       ],
+       0
+      ],
+      [
+       "list",
+       [
+        "sin",
+        "A"
+       ],
+       [
+        "cos",
+        "A"
+       ],
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       1
+      ]
+     ],
+     "operation": "inverse"
+    }
+   ],
+   "text": [
+    "s1: inverse matrix([cos(A), -sin(A), 0], [sin(A), cos(A), 0], [0, 0, 1])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "inverse"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "b9c7017854d07f5cc4c595dd80333a5da7135aed8fde93106a2740f25cf17881",
+  "site": "Stack Exchange",
+  "url": "https://physics.stackexchange.com/q/613402",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

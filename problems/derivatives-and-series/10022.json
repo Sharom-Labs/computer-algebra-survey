@@ -1,0 +1,112 @@
+{
+ "id": 10022,
+ "name": "mathematica-differentiate-045c1f99a48b",
+ "title": "Derivative of arccos(x/2)/sqrt(2*x + 7)",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate arccos(x/2)/sqrt(2*x + 7) by x",
+ "problem": {
+  "of": [
+   "divide",
+   [
+    "arccos",
+    [
+     "divide",
+     "x",
+     2
+    ]
+   ],
+   [
+    "sqrt",
+    [
+     "add",
+     [
+      "multiply",
+      2,
+      "x"
+     ],
+     7
+    ]
+   ]
+  ],
+  "operation": "differentiate",
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "arccos",
+       [
+        "divide",
+        "x",
+        2
+       ]
+      ],
+      [
+       "sqrt",
+       [
+        "add",
+        [
+         "multiply",
+         2,
+         "x"
+        ],
+        7
+       ]
+      ]
+     ],
+     "operation": "differentiate",
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: differentiate arccos(x/2)/sqrt(2*x + 7) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "e0e5355b0f905e1430e956467ca7aa447e019a92cd442fcb88599c227d0c9ab6",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/q/2714922",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

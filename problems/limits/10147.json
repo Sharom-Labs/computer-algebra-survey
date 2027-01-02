@@ -1,0 +1,124 @@
+{
+ "id": 10147,
+ "name": "reduce-limit-8a43f7f37f1c",
+ "title": "Limit of exp(x)/((exp(x) + exp(-x))/2) as x goes to oo",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limit",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of exp(x)/((exp(x) + exp(-x))/2) as x -> oo",
+ "problem": {
+  "of": [
+   "divide",
+   [
+    "exp",
+    "x"
+   ],
+   [
+    "divide",
+    [
+     "add",
+     [
+      "exp",
+      "x"
+     ],
+     [
+      "exp",
+      [
+       "negate",
+       "x"
+      ]
+     ]
+    ],
+    2
+   ]
+  ],
+  "operation": "limit",
+  "to": [
+   "const",
+   "oo"
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "divide",
+      [
+       "exp",
+       "x"
+      ],
+      [
+       "divide",
+       [
+        "add",
+        [
+         "exp",
+         "x"
+        ],
+        [
+         "exp",
+         [
+          "negate",
+          "x"
+         ]
+        ]
+       ],
+       2
+      ]
+     ],
+     "operation": "limit",
+     "to": [
+      "const",
+      "oo"
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: limit of exp(x)/((exp(x) + exp(-x))/2) as x -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "BSD-2-Clause",
+  "sha256": "e548895db14bb957a62506bd98f0c66824d444bba28d84abd0fe44ff761ea94f",
+  "site": "Published program or test",
+  "url": "https://reduce-algebra.sourceforge.io/",
+  "written_for": "REDUCE"
+ },
+ "converted": "by program"
+}

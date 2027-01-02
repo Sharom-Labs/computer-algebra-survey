@@ -1,0 +1,218 @@
+{
+ "id": 10201,
+ "name": "mathematica-inverse-8efa29b4ae03",
+ "title": "Inverse of a 3 by 3 matrix",
+ "since": "2027.1",
+ "topic": "matrices",
+ "secondary_topics": [],
+ "subtopic": "inverse",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The inverse.",
+ "text": "inverse matrix([1/sqrt(5), 4/(3*sqrt(5)), -2/3], [-2/sqrt(5), 2/(3*sqrt(5)), -2/6], [0, -sqrt(5)/3, -2/3])",
+ "problem": {
+  "of": [
+   "matrix",
+   [
+    "list",
+    [
+     "divide",
+     1,
+     [
+      "sqrt",
+      5
+     ]
+    ],
+    [
+     "divide",
+     4,
+     [
+      "multiply",
+      3,
+      [
+       "sqrt",
+       5
+      ]
+     ]
+    ],
+    [
+     "divide",
+     -2,
+     3
+    ]
+   ],
+   [
+    "list",
+    [
+     "divide",
+     -2,
+     [
+      "sqrt",
+      5
+     ]
+    ],
+    [
+     "divide",
+     2,
+     [
+      "multiply",
+      3,
+      [
+       "sqrt",
+       5
+      ]
+     ]
+    ],
+    [
+     "divide",
+     -2,
+     6
+    ]
+   ],
+   [
+    "list",
+    0,
+    [
+     "divide",
+     [
+      "negate",
+      [
+       "sqrt",
+       5
+      ]
+     ],
+     3
+    ],
+    [
+     "divide",
+     -2,
+     3
+    ]
+   ]
+  ],
+  "operation": "inverse"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "matrix",
+      [
+       "list",
+       [
+        "divide",
+        1,
+        [
+         "sqrt",
+         5
+        ]
+       ],
+       [
+        "divide",
+        4,
+        [
+         "multiply",
+         3,
+         [
+          "sqrt",
+          5
+         ]
+        ]
+       ],
+       [
+        "divide",
+        -2,
+        3
+       ]
+      ],
+      [
+       "list",
+       [
+        "divide",
+        -2,
+        [
+         "sqrt",
+         5
+        ]
+       ],
+       [
+        "divide",
+        2,
+        [
+         "multiply",
+         3,
+         [
+          "sqrt",
+          5
+         ]
+        ]
+       ],
+       [
+        "divide",
+        -2,
+        6
+       ]
+      ],
+      [
+       "list",
+       0,
+       [
+        "divide",
+        [
+         "negate",
+         [
+          "sqrt",
+          5
+         ]
+        ],
+        3
+       ],
+       [
+        "divide",
+        -2,
+        3
+       ]
+      ]
+     ],
+     "operation": "inverse"
+    }
+   ],
+   "text": [
+    "s1: inverse matrix([1/sqrt(5), 4/(3*sqrt(5)), -2/3], [-2/sqrt(5), 2/(3*sqrt(5)), -2/6], [0, -sqrt(5)/3, -2/3])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "inverse"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "607bbd8165bb5d157f9cf52d5882e6287146ba2a0b5fbd521b83723d09263cfb",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/q/8687704",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

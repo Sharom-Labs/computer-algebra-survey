@@ -15,7 +15,7 @@
  "origin_kind": "question",
  "drawn": "chosen",
  "wanted": "x^2 = x in steps; dividing by x would lose x = 0.",
- "text": "the steps of: solve [x^2 = x]",
+ "text": "the steps of: solve x^2 = x for x",
  "problem": {
   "operation": "show_steps",
   "task": {

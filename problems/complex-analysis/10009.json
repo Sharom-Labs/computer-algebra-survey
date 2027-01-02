@@ -1,0 +1,103 @@
+{
+ "id": 10009,
+ "name": "mathematica-residue-73e5506fc823",
+ "title": "Residue of 1/(z*(z^1 - 1)) at 0",
+ "since": "2027.1",
+ "topic": "complex-analysis",
+ "secondary_topics": [],
+ "subtopic": "residue",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The residue.",
+ "text": "residue of 1/(z*(z^1 - 1)) at z = 0",
+ "problem": {
+  "at": 0,
+  "of": [
+   "divide",
+   1,
+   [
+    "multiply",
+    "z",
+    [
+     "subtract",
+     [
+      "power",
+      "z",
+      1
+     ],
+     1
+    ]
+   ]
+  ],
+  "operation": "residue",
+  "variable": "z"
+ },
+ "symbols": {
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "at": 0,
+     "name": "s1",
+     "of": [
+      "divide",
+      1,
+      [
+       "multiply",
+       "z",
+       [
+        "subtract",
+        [
+         "power",
+         "z",
+         1
+        ],
+        1
+       ]
+      ]
+     ],
+     "operation": "residue",
+     "variable": "z"
+    }
+   ],
+   "text": [
+    "s1: residue of 1/(z*(z^1 - 1)) at z = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "-1"
+ },
+ "reference": {
+  "how": "Local quotient series division.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "2a6badae269c989f212bc85da7892e9d5fb2d6c0e3fd554d141c08d4efea10a3",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/a/280540",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

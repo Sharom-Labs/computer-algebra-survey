@@ -1,0 +1,120 @@
+{
+ "id": 10373,
+ "name": "mathematica-integrate-90ca785ff8a8",
+ "title": "Double integral of x^2 + 5*y^2",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The integral, without an integral sign.",
+ "text": "integrate integral(x^2 + 5*y^2, y, -10, 10) by x from -10 to 10",
+ "problem": {
+  "from": -10,
+  "of": [
+   "integral",
+   [
+    "add",
+    [
+     "power",
+     "x",
+     2
+    ],
+    [
+     "multiply",
+     5,
+     [
+      "power",
+      "y",
+      2
+     ]
+    ]
+   ],
+   "y",
+   -10,
+   10
+  ],
+  "operation": "integrate",
+  "to": 10,
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": -10,
+     "name": "s1",
+     "of": [
+      "integral",
+      [
+       "add",
+       [
+        "power",
+        "x",
+        2
+       ],
+       [
+        "multiply",
+        5,
+        [
+         "power",
+         "y",
+         2
+        ]
+       ]
+      ],
+      "y",
+      -10,
+      10
+     ],
+     "operation": "integrate",
+     "to": 10,
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate integral(x^2 + 5*y^2, y, -10, 10) by x from -10 to 10"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "80000"
+ },
+ "reference": {
+  "how": "Exact integration of an iterated polynomial.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "aeaff18ce80f4005c0453a3197b9ff364f6b3a8e3ff05638a7c4fc3e7ce79273",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/43555874",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

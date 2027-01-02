@@ -1,0 +1,146 @@
+{
+ "id": 10093,
+ "name": "mathematica-solve-a2f65321d473",
+ "title": "2 equations and inequalities",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve 1 < 3*m - 1 - m, 3*m - 1 - m <= 3 for m",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "lt",
+    1,
+    [
+     "subtract",
+     [
+      "subtract",
+      [
+       "multiply",
+       3,
+       "m"
+      ],
+      1
+     ],
+     "m"
+    ]
+   ],
+   [
+    "le",
+    [
+     "subtract",
+     [
+      "subtract",
+      [
+       "multiply",
+       3,
+       "m"
+      ],
+      1
+     ],
+     "m"
+    ],
+    3
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "m"
+  ]
+ },
+ "symbols": {
+  "m": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "lt",
+       1,
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "multiply",
+          3,
+          "m"
+         ],
+         1
+        ],
+        "m"
+       ]
+      ],
+      [
+       "le",
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "multiply",
+          3,
+          "m"
+         ],
+         1
+        ],
+        "m"
+       ],
+       3
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "m"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 1 < 3*m - 1 - m, 3*m - 1 - m <= 3 for m"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "region"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "b0d2bee364a3c03c50f088600cafba09af5ae7ddcf651da6a102907d69231421",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/310864",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

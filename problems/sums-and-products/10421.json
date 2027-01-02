@@ -1,0 +1,256 @@
+{
+ "id": 10421,
+ "name": "mathematica-sum-57f2efb3f966",
+ "title": "Sum of a long expression from 0 to oo",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "sum",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The sum, without a sum sign.",
+ "text": "sum 1/(6*n + 1) - 1/(6*n + 2) - 2/(6*n + 3) - 1/(6*n + 4) + 1/(6*n + 5) + 2/(6*n + 6) for n from 0 to oo",
+ "problem": {
+  "from": 0,
+  "of": [
+   "add",
+   [
+    "subtract",
+    [
+     "subtract",
+     [
+      "subtract",
+      [
+       "divide",
+       1,
+       [
+        "add",
+        [
+         "multiply",
+         6,
+         "n"
+        ],
+        1
+       ]
+      ],
+      [
+       "divide",
+       1,
+       [
+        "add",
+        [
+         "multiply",
+         6,
+         "n"
+        ],
+        2
+       ]
+      ]
+     ],
+     [
+      "divide",
+      2,
+      [
+       "add",
+       [
+        "multiply",
+        6,
+        "n"
+       ],
+       3
+      ]
+     ]
+    ],
+    [
+     "divide",
+     1,
+     [
+      "add",
+      [
+       "multiply",
+       6,
+       "n"
+      ],
+      4
+     ]
+    ]
+   ],
+   [
+    "divide",
+    1,
+    [
+     "add",
+     [
+      "multiply",
+      6,
+      "n"
+     ],
+     5
+    ]
+   ],
+   [
+    "divide",
+    2,
+    [
+     "add",
+     [
+      "multiply",
+      6,
+      "n"
+     ],
+     6
+    ]
+   ]
+  ],
+  "operation": "sum",
+  "to": [
+   "const",
+   "oo"
+  ],
+  "variable": "n"
+ },
+ "symbols": {
+  "n": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 0,
+     "name": "s1",
+     "of": [
+      "add",
+      [
+       "subtract",
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "divide",
+          1,
+          [
+           "add",
+           [
+            "multiply",
+            6,
+            "n"
+           ],
+           1
+          ]
+         ],
+         [
+          "divide",
+          1,
+          [
+           "add",
+           [
+            "multiply",
+            6,
+            "n"
+           ],
+           2
+          ]
+         ]
+        ],
+        [
+         "divide",
+         2,
+         [
+          "add",
+          [
+           "multiply",
+           6,
+           "n"
+          ],
+          3
+         ]
+        ]
+       ],
+       [
+        "divide",
+        1,
+        [
+         "add",
+         [
+          "multiply",
+          6,
+          "n"
+         ],
+         4
+        ]
+       ]
+      ],
+      [
+       "divide",
+       1,
+       [
+        "add",
+        [
+         "multiply",
+         6,
+         "n"
+        ],
+        5
+       ]
+      ],
+      [
+       "divide",
+       2,
+       [
+        "add",
+        [
+         "multiply",
+         6,
+         "n"
+        ],
+        6
+       ]
+      ]
+     ],
+     "operation": "sum",
+     "to": [
+      "const",
+      "oo"
+     ],
+     "variable": "n"
+    }
+   ],
+   "text": [
+    "s1: sum 1/(6*n + 1) - 1/(6*n + 2) - 2/(6*n + 3) - 1/(6*n + 4) + 1/(6*n + 5) + 2/(6*n + 6) for n from 0 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "eed499447f8cdea33fb5266609a2885bd724c9ca6512b56c8e88caa1b270f356",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1067567",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

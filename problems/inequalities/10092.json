@@ -1,0 +1,171 @@
+{
+ "id": 10092,
+ "name": "mathematica-solve-a0807b9a260b",
+ "title": "2 equations and inequalities",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve x^2 - 4*x + 3 < 0, x^2 - 6*x + 8 < 0 for x",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "lt",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "multiply",
+       4,
+       "x"
+      ]
+     ],
+     3
+    ],
+    0
+   ],
+   [
+    "lt",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "multiply",
+       6,
+       "x"
+      ]
+     ],
+     8
+    ],
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "lt",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "power",
+          "x",
+          2
+         ],
+         [
+          "multiply",
+          4,
+          "x"
+         ]
+        ],
+        3
+       ],
+       0
+      ],
+      [
+       "lt",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "power",
+          "x",
+          2
+         ],
+         [
+          "multiply",
+          6,
+          "x"
+         ]
+        ],
+        8
+       ],
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x^2 - 4*x + 3 < 0, x^2 - 6*x + 8 < 0 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "region",
+  "points": [
+   "0",
+   "1.5",
+   "2.5",
+   "3.5",
+   "5"
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "7630dd39142047e59fdd486a540d615440d880ebaa435ad526c2a8498cb5574b",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/288823",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

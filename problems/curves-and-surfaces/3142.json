@@ -12,7 +12,7 @@
  "origin_kind": "question",
  "drawn": "chosen",
  "wanted": "The volume inside ((R + a cos v) cos u, (R + a cos v) sin u, b sin v), as a third of the flux of (x, y, z).",
- "text": "flux of [x/3, y/3, z/3] through [(R + a*cos(v))*cos(u), (R + a*cos(v))*sin(u), b*sin(v)], u from 0 to 2*pi and v from 0 to 2*pi",
+ "text": "flux of [x/3, y/3, z/3] through [(R + a*cos(v))*cos(u), (R + a*cos(v))*sin(u), b*sin(v)], u from 0 to 2*pi and v from 0 to 2*pi, for R > a",
  "problem": {
   "operation": "surface_integral",
   "of": [

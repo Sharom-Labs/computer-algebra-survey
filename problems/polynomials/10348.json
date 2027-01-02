@@ -1,0 +1,123 @@
+{
+ "id": 10348,
+ "name": "symbolics-expand-46732f0b127e",
+ "title": "Expanded form of gx - (a*b + b)*x - a*b",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "expand",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The expanded form.",
+ "text": "expand gx - (a*b + b)*x - a*b",
+ "problem": {
+  "of": [
+   "subtract",
+   [
+    "subtract",
+    "gx",
+    [
+     "multiply",
+     [
+      "add",
+      [
+       "multiply",
+       "a",
+       "b"
+      ],
+      "b"
+     ],
+     "x"
+    ]
+   ],
+   [
+    "multiply",
+    "a",
+    "b"
+   ]
+  ],
+  "operation": "expand"
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "gx": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "subtract",
+      [
+       "subtract",
+       "gx",
+       [
+        "multiply",
+        [
+         "add",
+         [
+          "multiply",
+          "a",
+          "b"
+         ],
+         "b"
+        ],
+        "x"
+       ]
+      ],
+      [
+       "multiply",
+       "a",
+       "b"
+      ]
+     ],
+     "operation": "expand"
+    }
+   ],
+   "text": [
+    "s1: expand gx - (a*b + b)*x - a*b"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expanded"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "62322b7b969e8d9a75a5e1b6e6a047c9dd6b6b83e9908f474463ad958955916b",
+  "site": "Published program or test",
+  "url": "https://github.com/JuliaSymbolics/Symbolics.jl/blob/e311bf5126cc3450d393ced49e103fe01cd9d269/test/utils.jl",
+  "written_for": "Symbolics.jl"
+ },
+ "converted": "by program"
+}

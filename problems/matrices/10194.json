@@ -1,0 +1,121 @@
+{
+ "id": 10194,
+ "name": "mathematica-determinant-6f283a6a275d",
+ "title": "Determinant of matrix([1, 1, 1], [y2, y3, y4], [z2, z3, z4])",
+ "since": "2027.1",
+ "topic": "matrices",
+ "secondary_topics": [],
+ "subtopic": "determinant",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The determinant.",
+ "text": "determinant matrix([1, 1, 1], [y2, y3, y4], [z2, z3, z4])",
+ "problem": {
+  "of": [
+   "matrix",
+   [
+    "list",
+    1,
+    1,
+    1
+   ],
+   [
+    "list",
+    "y2",
+    "y3",
+    "y4"
+   ],
+   [
+    "list",
+    "z2",
+    "z3",
+    "z4"
+   ]
+  ],
+  "operation": "determinant"
+ },
+ "symbols": {
+  "y2": {
+   "domain": "complex"
+  },
+  "y3": {
+   "domain": "complex"
+  },
+  "y4": {
+   "domain": "complex"
+  },
+  "z2": {
+   "domain": "complex"
+  },
+  "z3": {
+   "domain": "complex"
+  },
+  "z4": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "matrix",
+      [
+       "list",
+       1,
+       1,
+       1
+      ],
+      [
+       "list",
+       "y2",
+       "y3",
+       "y4"
+      ],
+      [
+       "list",
+       "z2",
+       "z3",
+       "z4"
+      ]
+     ],
+     "operation": "determinant"
+    }
+   ],
+   "text": [
+    "s1: determinant matrix([1, 1, 1], [y2, y3, y4], [z2, z3, z4])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "c271666d9aaed6bcd5f6861080afed2aa17a8d6b2a8823d38198d5037bac2c5f",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/41975",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

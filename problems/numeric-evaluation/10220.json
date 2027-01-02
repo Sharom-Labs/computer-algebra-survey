@@ -1,0 +1,225 @@
+{
+ "id": 10220,
+ "name": "mathematica-evaluate-1fbbb1025049",
+ "title": "Decimal digits of 2*sqrt(1 + 100/pi^2)/(1 + sqrt(1 + 100/pi^2))*175",
+ "since": "2027.1",
+ "topic": "numeric-evaluation",
+ "secondary_topics": [],
+ "subtopic": "evaluate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The digits.",
+ "text": "2*sqrt(1 + 100/pi^2)/(1 + sqrt(1 + 100/pi^2))*175 to 15 digits",
+ "problem": {
+  "digits": [
+   15
+  ],
+  "of": [
+   "multiply",
+   [
+    "divide",
+    [
+     "multiply",
+     2,
+     [
+      "sqrt",
+      [
+       "add",
+       1,
+       [
+        "divide",
+        100,
+        [
+         "power",
+         [
+          "const",
+          "pi"
+         ],
+         2
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "add",
+     1,
+     [
+      "sqrt",
+      [
+       "add",
+       1,
+       [
+        "divide",
+        100,
+        [
+         "power",
+         [
+          "const",
+          "pi"
+         ],
+         2
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   175
+  ],
+  "operation": "evaluate"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "digits": [
+      15
+     ],
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "divide",
+       [
+        "multiply",
+        2,
+        [
+         "sqrt",
+         [
+          "add",
+          1,
+          [
+           "divide",
+           100,
+           [
+            "power",
+            [
+             "const",
+             "pi"
+            ],
+            2
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "add",
+        1,
+        [
+         "sqrt",
+         [
+          "add",
+          1,
+          [
+           "divide",
+           100,
+           [
+            "power",
+            [
+             "const",
+             "pi"
+            ],
+            2
+           ]
+          ]
+         ]
+        ]
+       ]
+      ],
+      175
+     ],
+     "operation": "evaluate"
+    }
+   ],
+   "text": [
+    "s1: 2*sqrt(1 + 100/pi^2)/(1 + sqrt(1 + 100/pi^2))*175 to 15 digits"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "digits",
+  "value": [
+   "multiply",
+   [
+    "divide",
+    [
+     "multiply",
+     2,
+     [
+      "sqrt",
+      [
+       "add",
+       1,
+       [
+        "divide",
+        100,
+        [
+         "power",
+         [
+          "const",
+          "pi"
+         ],
+         2
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "add",
+     1,
+     [
+      "sqrt",
+      [
+       "add",
+       1,
+       [
+        "divide",
+        100,
+        [
+         "power",
+         [
+          "const",
+          "pi"
+         ],
+         2
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   175
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC0-1.0",
+  "sha256": "822d275cf355aad6e45ef790de4cd0e36dd697b07296a324bf0e9d9d0693e152",
+  "site": "Published program or test",
+  "url": "https://github.com/tigertooth4/Kossel-XL/blob/c3401793d8eca4ff1e4f70de6359ee031aa0e5f5/DeltaPrecision.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

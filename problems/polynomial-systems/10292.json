@@ -1,0 +1,173 @@
+{
+ "id": 10292,
+ "name": "fricas-solve-0188ae75b70e",
+ "title": "System 3*x^3 + y + 1 = 0, y^2 - 4 = 0",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve 3*x^3 + y + 1 = 0, y^2 - 4 = 0 for x, y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      3,
+      [
+       "power",
+       "x",
+       3
+      ]
+     ],
+     "y",
+     1
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "power",
+      "y",
+      2
+     ],
+     4
+    ],
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         3,
+         [
+          "power",
+          "x",
+          3
+         ]
+        ],
+        "y",
+        1
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "power",
+         "y",
+         2
+        ],
+        4
+       ],
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 3*x^3 + y + 1 = 0, y^2 - 4 = 0 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "-1",
+    "y": "2"
+   },
+   {
+    "x": "0.693361274350634704843",
+    "y": "-2"
+   },
+   {
+    "x": "-0.346680637175317352422 + i*0.600468477588001363338",
+    "y": "-2"
+   },
+   {
+    "x": "-0.346680637175317352422 + i*-0.600468477588001363338",
+    "y": "-2"
+   },
+   {
+    "x": "0.5 + i*0.866025403784438646764",
+    "y": "2"
+   },
+   {
+    "x": "0.5 + i*-0.866025403784438646764",
+    "y": "2"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": null,
+  "sha256": "5b1096874d12ff74241af5faee4a96a8ec2d5373e3e8e9cee3bf09ca00a15d68",
+  "site": "Published program or test",
+  "url": "https://www.mail-archive.com/fricas-devel%40googlegroups.com/msg16854.html",
+  "written_for": "FriCAS"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,88 @@
+{
+ "id": 10379,
+ "name": "mathematica-integrate-d3c49eaaf186",
+ "title": "Double integral of 1",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The integral, without an integral sign.",
+ "text": "integrate integral(1, x, y, 1) by y from 0 to 1",
+ "problem": {
+  "from": 0,
+  "of": [
+   "integral",
+   1,
+   "x",
+   "y",
+   1
+  ],
+  "operation": "integrate",
+  "to": 1,
+  "variable": "y"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 0,
+     "name": "s1",
+     "of": [
+      "integral",
+      1,
+      "x",
+      "y",
+      1
+     ],
+     "operation": "integrate",
+     "to": 1,
+     "variable": "y"
+    }
+   ],
+   "text": [
+    "s1: integrate integral(1, x, y, 1) by y from 0 to 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1/2"
+ },
+ "reference": {
+  "how": "Exact integration of an iterated polynomial.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 4.0",
+  "sha256": "44ed64e86a6024109abdc11b4fb7086a73b0af955ce32eab7997ce24e18987d3",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/206457",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

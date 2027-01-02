@@ -1,0 +1,127 @@
+{
+ "id": 10383,
+ "name": "fricas-simplify-3d9dfd179646",
+ "title": "Shorter form of (a^b)^c*a^(b - d)*a^d",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "simplify",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The shorter form.",
+ "text": "simplify (a^b)^c*a^(b - d)*a^d",
+ "problem": {
+  "of": [
+   "multiply",
+   [
+    "power",
+    [
+     "power",
+     "a",
+     "b"
+    ],
+    "c"
+   ],
+   [
+    "power",
+    "a",
+    [
+     "subtract",
+     "b",
+     "d"
+    ]
+   ],
+   [
+    "power",
+    "a",
+    "d"
+   ]
+  ],
+  "operation": "simplify"
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  },
+  "d": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "multiply",
+      [
+       "power",
+       [
+        "power",
+        "a",
+        "b"
+       ],
+       "c"
+      ],
+      [
+       "power",
+       "a",
+       [
+        "subtract",
+        "b",
+        "d"
+       ]
+      ],
+      [
+       "power",
+       "a",
+       "d"
+      ]
+     ],
+     "operation": "simplify"
+    }
+   ],
+   "text": [
+    "s1: simplify (a^b)^c*a^(b - d)*a^d"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "short_form": true,
+  "value": "(a^b)^(c + 1)"
+ },
+ "reference": {
+  "how": "A shared Mathematica comparison is pending.",
+  "kind": "to be run"
+ },
+ "source": {
+  "license": "BSD-3-Clause",
+  "sha256": "158a60ec0ebf2b45bc2a5fc742a588fe60e80c21d7fe265021f84495e963391c",
+  "site": "Published program or test",
+  "url": "https://github.com/fricas/fricas/blob/master/src/input/bugs2024.input#L20",
+  "written_for": "FriCAS"
+ },
+ "converted": "by program"
+}

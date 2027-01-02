@@ -1,0 +1,137 @@
+{
+ "id": 10256,
+ "name": "mathematica-solve-ode-7980f1b9ce02",
+ "title": "Differential equation derivative(f(x), x, 1) = A/x*f(x)",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "solve ode",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The solution.",
+ "text": "solve derivative(f(x), x, 1) = A/x*f(x) for f",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "f",
+      "x"
+     ],
+     "x",
+     1
+    ],
+    [
+     "multiply",
+     [
+      "divide",
+      "A",
+      "x"
+     ],
+     [
+      "call",
+      "f",
+      "x"
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "f"
+  ],
+  "operation": "solve_ode",
+  "variable": "x"
+ },
+ "symbols": {
+  "A": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "f"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "f",
+         "x"
+        ],
+        "x",
+        1
+       ],
+       [
+        "multiply",
+        [
+         "divide",
+         "A",
+         "x"
+        ],
+        [
+         "call",
+         "f",
+         "x"
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "f"
+     ],
+     "name": "s1",
+     "operation": "solve_ode",
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: solve derivative(f(x), x, 1) = A/x*f(x) for f"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "constants": 1,
+  "linear": true,
+  "method": "ode"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "1f4f49d48d9310953ab8c2668e68e285c384af027ca13e1e2f2df302978edaf4",
+  "site": "Published program or test",
+  "url": "https://github.com/johannesgerer/MathematicaNotes/blob/642b4949467a975e4483fcb669b828777b9db5ba/physics/dirac%20equation%20graphene/graphen.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

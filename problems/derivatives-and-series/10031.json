@@ -1,0 +1,106 @@
+{
+ "id": 10031,
+ "name": "mathematica-differentiate-559898777fd7",
+ "title": "Derivative of 3*x^3 - 2*log(x)",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate 3*x^3 - 2*log(x) by x",
+ "problem": {
+  "of": [
+   "subtract",
+   [
+    "multiply",
+    3,
+    [
+     "power",
+     "x",
+     3
+    ]
+   ],
+   [
+    "multiply",
+    2,
+    [
+     "log",
+     "x"
+    ]
+   ]
+  ],
+  "operation": "differentiate",
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "subtract",
+      [
+       "multiply",
+       3,
+       [
+        "power",
+        "x",
+        3
+       ]
+      ],
+      [
+       "multiply",
+       2,
+       [
+        "log",
+        "x"
+       ]
+      ]
+     ],
+     "operation": "differentiate",
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: differentiate 3*x^3 - 2*log(x) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "156180b1fbfed749af51c84deea0a99eb1df2199fe694efd172adc766dc0ec7a",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/19946677",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

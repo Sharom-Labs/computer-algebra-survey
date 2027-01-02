@@ -1,0 +1,130 @@
+{
+ "id": 10138,
+ "name": "mathematica-limit-e6b9b3355de6",
+ "title": "Limit of e^(1/(1 - 1/10^n) - 1) as n goes to oo",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limit",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of e^(1/(1 - 1/10^n) - 1) as n -> oo",
+ "problem": {
+  "of": [
+   "power",
+   [
+    "const",
+    "e"
+   ],
+   [
+    "subtract",
+    [
+     "divide",
+     1,
+     [
+      "subtract",
+      1,
+      [
+       "divide",
+       1,
+       [
+        "power",
+        10,
+        "n"
+       ]
+      ]
+     ]
+    ],
+    1
+   ]
+  ],
+  "operation": "limit",
+  "to": [
+   "const",
+   "oo"
+  ],
+  "variable": "n"
+ },
+ "symbols": {
+  "n": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "power",
+      [
+       "const",
+       "e"
+      ],
+      [
+       "subtract",
+       [
+        "divide",
+        1,
+        [
+         "subtract",
+         1,
+         [
+          "divide",
+          1,
+          [
+           "power",
+           10,
+           "n"
+          ]
+         ]
+        ]
+       ],
+       1
+      ]
+     ],
+     "operation": "limit",
+     "to": [
+      "const",
+      "oo"
+     ],
+     "variable": "n"
+    }
+   ],
+   "text": [
+    "s1: limit of e^(1/(1 - 1/10^n) - 1) as n -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "17ecf764aceacf841d5b3a1ae5eeddd144f82c51e4b18b4b7e744223338a65b6",
+  "site": "Published program or test",
+  "url": "https://github.com/utensil/mathematica-notebooks/blob/12ef45a9c48180c1c7fb1102fb5a8ae648d7fe45/early-featured/math-basic-problems-deduction.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

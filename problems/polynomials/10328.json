@@ -1,0 +1,140 @@
+{
+ "id": 10328,
+ "name": "mathematica-expand-1c96f36fa9b5",
+ "title": "Expanded form of 1/12*y*(24 + y*(-36 + y*(-4 + 3*y))) - 6",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "expand",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The expanded form.",
+ "text": "expand 1/12*y*(24 + y*(-36 + y*(-4 + 3*y))) - 6",
+ "problem": {
+  "of": [
+   "subtract",
+   [
+    "multiply",
+    [
+     "divide",
+     1,
+     12
+    ],
+    "y",
+    [
+     "add",
+     24,
+     [
+      "multiply",
+      "y",
+      [
+       "add",
+       -36,
+       [
+        "multiply",
+        "y",
+        [
+         "add",
+         -4,
+         [
+          "multiply",
+          3,
+          "y"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   6
+  ],
+  "operation": "expand"
+ },
+ "symbols": {
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "subtract",
+      [
+       "multiply",
+       [
+        "divide",
+        1,
+        12
+       ],
+       "y",
+       [
+        "add",
+        24,
+        [
+         "multiply",
+         "y",
+         [
+          "add",
+          -36,
+          [
+           "multiply",
+           "y",
+           [
+            "add",
+            -4,
+            [
+             "multiply",
+             3,
+             "y"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ],
+      6
+     ],
+     "operation": "expand"
+    }
+   ],
+   "text": [
+    "s1: expand 1/12*y*(24 + y*(-36 + y*(-4 + 3*y))) - 6"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expanded"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "2db82d4a3418979d09894f126b90bd2855a3fd5414d807c270461eb335da74e0",
+  "site": "Published program or test",
+  "url": "https://github.com/charleskawczynski/Oceananigans.jl/blob/c34e6cd2166bbaa057186ffa795d348c1802485f/validation/convergence_tests/derive_forced_fixed_slip.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

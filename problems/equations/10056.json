@@ -1,0 +1,166 @@
+{
+ "id": 10056,
+ "name": "mathematica-solve-134f086cf5b3",
+ "title": "Equation 6*x + 5*(55/97 + sqrt(2637/9409)*cosh(t)) = 2",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve 6*x + 5*(55/97 + sqrt(2637/9409)*cosh(t)) = 2 for x",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      6,
+      "x"
+     ],
+     [
+      "multiply",
+      5,
+      [
+       "add",
+       [
+        "divide",
+        55,
+        97
+       ],
+       [
+        "multiply",
+        [
+         "sqrt",
+         [
+          "divide",
+          2637,
+          9409
+         ]
+        ],
+        [
+         "cosh",
+         "t"
+        ]
+       ]
+      ]
+     ]
+    ],
+    2
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         6,
+         "x"
+        ],
+        [
+         "multiply",
+         5,
+         [
+          "add",
+          [
+           "divide",
+           55,
+           97
+          ],
+          [
+           "multiply",
+           [
+            "sqrt",
+            [
+             "divide",
+             2637,
+             9409
+            ]
+           ],
+           [
+            "cosh",
+            "t"
+           ]
+          ]
+         ]
+        ]
+       ],
+       2
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 6*x + 5*(55/97 + sqrt(2637/9409)*cosh(t)) = 2 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "-(5*(55/97 + sqrt(2637/9409)*cosh(t)) + -1*2)/6"
+   }
+  ],
+  "method": "solutions"
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "5fc5947dee6ab8ad27dbecca00442202d136593a40d755f947f424e645df9895",
+  "site": "Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1315019",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

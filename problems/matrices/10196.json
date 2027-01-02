@@ -1,0 +1,102 @@
+{
+ "id": 10196,
+ "name": "mathematica-determinant-9db3af31f3c5",
+ "title": "Determinant of matrix([1, 1, 2], [0, 1, 1], [1, 0, 2])",
+ "since": "2027.1",
+ "topic": "matrices",
+ "secondary_topics": [],
+ "subtopic": "determinant",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The determinant.",
+ "text": "determinant matrix([1, 1, 2], [0, 1, 1], [1, 0, 2])",
+ "problem": {
+  "of": [
+   "matrix",
+   [
+    "list",
+    1,
+    1,
+    2
+   ],
+   [
+    "list",
+    0,
+    1,
+    1
+   ],
+   [
+    "list",
+    1,
+    0,
+    2
+   ]
+  ],
+  "operation": "determinant"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "of": [
+      "matrix",
+      [
+       "list",
+       1,
+       1,
+       2
+      ],
+      [
+       "list",
+       0,
+       1,
+       1
+      ],
+      [
+       "list",
+       1,
+       0,
+       2
+      ]
+     ],
+     "operation": "determinant"
+    }
+   ],
+   "text": [
+    "s1: determinant matrix([1, 1, 2], [0, 1, 1], [1, 0, 2])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "MIT",
+  "sha256": "7c1e3e591141b96c1d520f2f8cf216c4a5535d44ff4b682a4e5172e457e483d7",
+  "site": "Published program or test",
+  "url": "https://github.com/npflueger/npflueger.github.io/blob/3ad3d6d26d011af1d32e3d98ebfd85c1a152b7a7/teaching/272-18spring/labs/4-GramSchmidt.nb",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

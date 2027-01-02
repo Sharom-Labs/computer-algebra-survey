@@ -1,0 +1,93 @@
+{
+ "id": 10376,
+ "name": "mathematica-integrate-b0cf760c4603",
+ "title": "Double integral of MP",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The integral, without an integral sign.",
+ "text": "integrate integral(MP, p, 0, 1) by k from 0 to 1",
+ "problem": {
+  "from": 0,
+  "of": [
+   "integral",
+   "MP",
+   "p",
+   0,
+   1
+  ],
+  "operation": "integrate",
+  "to": 1,
+  "variable": "k"
+ },
+ "symbols": {
+  "MP": {
+   "domain": "complex"
+  },
+  "k": {
+   "domain": "real"
+  },
+  "p": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "from": 0,
+     "name": "s1",
+     "of": [
+      "integral",
+      "MP",
+      "p",
+      0,
+      1
+     ],
+     "operation": "integrate",
+     "to": 1,
+     "variable": "k"
+    }
+   ],
+   "text": [
+    "s1: integrate integral(MP, p, 0, 1) by k from 0 to 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "MP"
+ },
+ "reference": {
+  "how": "Exact integration of an iterated polynomial.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "CC BY-SA 3.0",
+  "sha256": "d971d202fc57bf2bbfd9090f6ed6b22d70a6b4b32471a0fa5a82dc9217956508",
+  "site": "Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/133864",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

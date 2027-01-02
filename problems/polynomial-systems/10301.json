@@ -1,0 +1,178 @@
+{
+ "id": 10301,
+ "name": "mathematica-solve-1fabaed62cb4",
+ "title": "System 2.2*x + 8*y = 0, x^2 - 3*y^2 = 1",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve 2.2*x + 8*y = 0, x^2 - 3*y^2 = 1 for x, y",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      [
+       "decimal",
+       "2.2"
+      ],
+      "x"
+     ],
+     [
+      "multiply",
+      8,
+      "y"
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "power",
+      "x",
+      2
+     ],
+     [
+      "multiply",
+      3,
+      [
+       "power",
+       "y",
+       2
+      ]
+     ]
+    ],
+    1
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "decimal",
+          "2.2"
+         ],
+         "x"
+        ],
+        [
+         "multiply",
+         8,
+         "y"
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "power",
+         "x",
+         2
+        ],
+        [
+         "multiply",
+         3,
+         [
+          "power",
+          "y",
+          2
+         ]
+        ]
+       ],
+       1
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 2.2*x + 8*y = 0, x^2 - 3*y^2 = 1 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "known": [
+   {
+    "x": "1.13730026807236696826",
+    "y": "-0.312757573719900916271"
+   },
+   {
+    "x": "-1.13730026807236696826",
+    "y": "0.312757573719900916271"
+   }
+  ],
+  "method": "solutions",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "how": "Literal roots or linear elimination, checked by substitution.",
+  "kind": "derived"
+ },
+ "source": {
+  "license": "MIT-0",
+  "sha256": "fe4ab021d16babf513d3776e39c2d1b52e673c0ad77ddf97be883350c544b746",
+  "site": "Published program or test",
+  "url": "https://github.com/uwa-math3022/mathematica-intro/blob/977023a296b2a336de3849080c984b6ded6f5892/intro.wl",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}

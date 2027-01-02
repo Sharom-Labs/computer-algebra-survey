@@ -1,0 +1,114 @@
+{
+ "id": 10085,
+ "name": "mathematica-solve-33a51fbb03e3",
+ "title": "2 equations and inequalities",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "Every solution.",
+ "text": "solve x^2 = 1, x > 0 for x",
+ "problem": {
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "power",
+     "x",
+     2
+    ],
+    1
+   ],
+   [
+    "gt",
+    "x",
+    0
+   ]
+  ],
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "0^0": "1",
+  "log": "principal",
+  "numbers": "decimals are exact",
+  "power": "principal",
+  "sqrt": "principal"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "power",
+        "x",
+        2
+       ],
+       1
+      ],
+      [
+       "gt",
+       "x",
+       0
+      ]
+     ],
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x^2 = 1, x > 0 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "region",
+  "points": [
+   "-2",
+   "-0.5",
+   "0.5",
+   "2"
+  ]
+ },
+ "reference": {
+  "how": "The checker tests the answer against the mathematical definition.",
+  "kind": "direct"
+ },
+ "source": {
+  "license": "CC BY-SA 2.5",
+  "sha256": "4ef99ba79585e86127dc50e89e45dc21ea811c88eb76a7501b1f78e9394cfd3c",
+  "site": "Stack Exchange",
+  "url": "https://stackoverflow.com/a/2925854",
+  "written_for": "Mathematica"
+ },
+ "converted": "by program"
+}
