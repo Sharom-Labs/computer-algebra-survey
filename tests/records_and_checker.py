@@ -12,7 +12,7 @@ from evaluate import symbols
 from expressions import HEADS, heads, parse, show
 from mathematica_conversion import offline
 from report import report, size
-from survey import ROOT, edition_hash, job_for, job_hash, load, operations, problems, stored_runs
+from survey import RESULTS, ROOT, edition_hash, job_for, job_hash, load, operations, problems, stored_runs, system_info
 
 
 
@@ -170,8 +170,12 @@ def main():
         faults += [f"{key} used twice: {k}" for k, n in Counter(p[key] for p in everything).items() if n > 1]
 
     current, tried = {(p["id"], w["name"]): (p, w) for p in everything for w in p["ways"]}, Counter()
+    confirmed = json.loads((RESULTS / "confirmed.json").read_text())
     for path in stored_runs():
         d = load(path)
+        if not system_info(d["system"])["made_by_us"]:
+            faults += [f"{path.name}: {r['id']} [{r['way']}] counts as wrong, but nobody has confirmed it by hand in confirmed.json" for r in d["results"]
+                       if r["summary"] == "wrong" and f"{r['id']} {r['way']}" not in confirmed.get(d["system"], {})]
         if d["edition_hash"] != edition_hash():
             faults.append(f"{path.name}: belongs to other problems, rules, or checker")
         for r in d["results"]:

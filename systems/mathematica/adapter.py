@@ -216,7 +216,7 @@ class Job:
 
     def answer(self, s, out):
         tree, op, r = out["tree"], s["operation"], self.reader.read
-        shown = self.readable(out["text"])[:2000]
+        shown = self.readable(re.sub(r"^survey\$unchanged\[(.*)\]$", r"\1", out["text"], flags=re.S))[:2000]
         kind = tree[0] if isinstance(tree, list) else None
         if given := area_files.first(STEPS["ANSWERS"].get(op, []), self, s, out):
             return {"shown": shown, **given}

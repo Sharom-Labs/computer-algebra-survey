@@ -2,7 +2,7 @@
 import mpmath as mp
 
 import extend  # noqa: F401  (loads checker/kinds)
-from check import conditional, findings, found, reached, samples, tree, unevaluated
+from check import conditional, findings, found, reached, samples, same, tree, unevaluated
 from evaluate import Undefined, Unknown, symbols, value
 from expressions import walk
 
@@ -148,6 +148,19 @@ def claims(raw):
     return out
 
 
+def not_expanded(problem, answer):
+    """Is this "series" the function itself? That is no wrong series, but a question given back."""
+    of, seen = tree(problem["problem"]["of"]), 0
+    for p in samples(problem, problem["symbols"])[:6]:
+        try:
+            if not same(value(answer, p), value(of, p), 1e-9):
+                return False
+            seen += 1
+        except (Undefined, Unknown):
+            pass
+    return seen > 0
+
+
 def report(problem, way, raw):
     state, why = outcome(raw, problem)
     check = way.get("check") or problem["check"]
@@ -157,6 +170,8 @@ def report(problem, way, raw):
     none_right = none_right or "does not converge" in why and check["method"] == "equals" and tree(check["value"]) in INFINITE
     if none_right:
         f = found("yes")
+    elif problem["problem"]["operation"] == "series" and state == "answered" and raw["steps"][-1]["kind"] == "value" and not_expanded(problem, raw["steps"][-1]["value"]) and findings(problem, way, raw["steps"][-1])["correct"] != "yes":
+        out["outcome"], f = "returned unchanged", found("undecided", correct_why="the function itself, not expanded")
     elif state == "answered" and raw["steps"][-1]["kind"] == "none":
         f = found("undecided" if check["method"] == "computed" else "no", correct_why=f"says: {why}")
     elif state in ("answered", "partly answered") or state == "returned unchanged" and raw["steps"][-1]["kind"] == "value" and not any(unevaluated(reached(x, samples(problem, problem["symbols"]))) for x in trees(raw["steps"][-1])):
