@@ -132,7 +132,7 @@ function grids() {
   $('topics').replaceChildren(head(['Topic', 'Problems']), body);
 }
 function tables() {
-  const rows = D.problems.filter(p => p.approach), two = el('tbody');
+  const rows = D.problems.filter(p => p.approach && p.ways.some(w => w.name === 'better')), two = el('tbody');
   for (const [name, label] of [['author', "The author's way"], ['better', 'A better way']])
     two.append(el('tr', {}, el('th', {scope: 'row'}, label), el('td', {class: 'soft'}, number(rows.length)), ...columns().map(s => cell(rows, s, byWay(name), label.toLowerCase()))));
   $('clumsy').replaceChildren(head(['Asked', 'Problems']), two);
@@ -167,7 +167,7 @@ function problem(p) {
       if (a) body.append(el('tr', {}, el('th', {scope: 'row'}, s.name), el('td', {class: group(a)}, a.summary), el('td', {}, el('code', {}, a.answer), a.call ? el('div', {class: 'small soft'}, a.also && a.summary === 'right' ? 'Right in another documented way, not in the first: ' : 'Asked: ', el('code', {}, a.call)) : null, a.confirmed ? el('div', {class: 'small soft'}, 'Repeated by hand: ', el('code', {}, a.confirmed.call), ' ' + a.confirmed.numbers) : null, ...(a.also || []).map(o => el('div', {class: 'small soft'}, `${a.summary === 'right' ? 'Asked first' : 'Also asked'}, ${o.summary}: `, el('code', {}, o.call), ' gave ', el('code', {}, o.answer))), all(a))));
       else body.append(el('tr', {}, el('th', {scope: 'row'}, s.name), el('td', {class: 'soft'}, 'not run yet'), el('td')));
     }
-    box.append(el('div', {class: 'small soft'}, p.approach ? (w.name === 'author' ? "The author's way: " : 'The better way: ') : w.name === 'documented' ? 'A second way, as in the documentation of a system: ' : 'Run as: ', el('code', {}, w.text.join('; '))), el('div', {class: 'scroll'}, el('table', {}, body)));
+    box.append(el('div', {class: 'small soft'}, ['author', 'better'].includes(w.name) ? (w.name === 'author' ? "The author's way: " : 'The better way: ') : p.ways.length > 1 && w.name !== 'documented' ? w.name[0].toUpperCase() + w.name.slice(1) + ': ' : w.name === 'documented' ? 'A second way, as in the documentation of a system: ' : 'Run as: ', el('code', {}, w.text.join('; '))), el('div', {class: 'scroll'}, el('table', {}, body)));
   }
   return el('details', {id: p.number}, el('summary', {}, el('span', {class: 'soft'}, p.number + ' '), p.title), box);
 }

@@ -57,7 +57,9 @@ def standing(records, d):
     from the documentation counts if it is right."""
     rows, out = {(r["id"], r["way"]): r for r in d["results"]}, {}
     for p in records:
-        r, other = rows.get((p["id"], "better" if p["approach"] else p["ways"][0]["name"])), rows.get((p["id"], "documented"))
+        names = [w["name"] for w in p["ways"] if w["name"] != "documented"]
+        plain = "better" if "better" in names else names[-1 if p["approach"] else 0]  # the clearer way stands last
+        r, other = rows.get((p["id"], plain)), rows.get((p["id"], "documented"))
         r = other if other and state(other) == "right" else r
         out[p["id"]] = (state(r) if r else "wait", r)
     return out
