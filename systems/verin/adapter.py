@@ -162,7 +162,8 @@ class Verin:
         if op in ("simplify", "expand", "factor", "trigsimp"):
             x = g("of")
             for fact in self.facts:
-                x = x.assume(fact, refine=True)
+                if self.named(fact) <= self.named(x):
+                    x = x.assume(fact, refine=True)
             return self.value(getattr(x, "simplify" if op == "trigsimp" else op)())
         if op == "differentiate":
             return self.value(g("of").derivative(g("variable"), step.get("order", 1)))
