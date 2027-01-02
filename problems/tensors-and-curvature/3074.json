@@ -1,0 +1,291 @@
+{
+ "id": 3074,
+ "name": "geodesics-around-a-black-hole",
+ "title": "Geodesic equations of the Schwarzschild metric",
+ "since": "2027.1",
+ "topic": "tensors-and-curvature",
+ "secondary_topics": [],
+ "subtopic": "geodesics",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The four second derivatives by proper time, in terms of position and velocity.",
+ "text": "accelerations of t, r, h, p (velocities vt, vr, vh, vp) for the Lagrangian (-(1 - 2*M/r)*vt^2 + vr^2/(1 - 2*M/r) + r^2*vh^2 + r^2*sin(h)^2*vp^2)/2",
+ "problem": {
+  "operation": "accelerations",
+  "of": [
+   "divide",
+   [
+    "add",
+    [
+     "multiply",
+     [
+      "negate",
+      [
+       "subtract",
+       1,
+       [
+        "divide",
+        [
+         "multiply",
+         2,
+         "M"
+        ],
+        "r"
+       ]
+      ]
+     ],
+     [
+      "power",
+      "vt",
+      2
+     ]
+    ],
+    [
+     "divide",
+     [
+      "power",
+      "vr",
+      2
+     ],
+     [
+      "subtract",
+      1,
+      [
+       "divide",
+       [
+        "multiply",
+        2,
+        "M"
+       ],
+       "r"
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     [
+      "power",
+      "r",
+      2
+     ],
+     [
+      "power",
+      "vh",
+      2
+     ]
+    ],
+    [
+     "multiply",
+     [
+      "power",
+      "r",
+      2
+     ],
+     [
+      "power",
+      [
+       "sin",
+       "h"
+      ],
+      2
+     ],
+     [
+      "power",
+      "vp",
+      2
+     ]
+    ]
+   ],
+   2
+  ],
+  "positions": [
+   "list",
+   "t",
+   "r",
+   "h",
+   "p"
+  ],
+  "velocities": [
+   "list",
+   "vt",
+   "vr",
+   "vh",
+   "vp"
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  },
+  "r": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "h": {
+   "domain": "real"
+  },
+  "p": {
+   "domain": "real"
+  },
+  "vt": {
+   "domain": "real"
+  },
+  "vr": {
+   "domain": "real"
+  },
+  "vh": {
+   "domain": "real"
+  },
+  "vp": {
+   "domain": "real"
+  },
+  "M": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "accelerations",
+     "of": [
+      "divide",
+      [
+       "add",
+       [
+        "multiply",
+        [
+         "negate",
+         [
+          "subtract",
+          1,
+          [
+           "divide",
+           [
+            "multiply",
+            2,
+            "M"
+           ],
+           "r"
+          ]
+         ]
+        ],
+        [
+         "power",
+         "vt",
+         2
+        ]
+       ],
+       [
+        "divide",
+        [
+         "power",
+         "vr",
+         2
+        ],
+        [
+         "subtract",
+         1,
+         [
+          "divide",
+          [
+           "multiply",
+           2,
+           "M"
+          ],
+          "r"
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "power",
+         "r",
+         2
+        ],
+        [
+         "power",
+         "vh",
+         2
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "power",
+         "r",
+         2
+        ],
+        [
+         "power",
+         [
+          "sin",
+          "h"
+         ],
+         2
+        ],
+        [
+         "power",
+         "vp",
+         2
+        ]
+       ]
+      ],
+      2
+     ],
+     "positions": [
+      "list",
+      "t",
+      "r",
+      "h",
+      "p"
+     ],
+     "velocities": [
+      "list",
+      "vt",
+      "vr",
+      "vh",
+      "vp"
+     ]
+    }
+   ],
+   "text": [
+    "s1: accelerations of t, r, h, p (velocities vt, vr, vh, vp) for the Lagrangian (-(1 - 2*M/r)*vt^2 + vr^2/(1 - 2*M/r) + r^2*vh^2 + r^2*sin(h)^2*vp^2)/2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "accelerations"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "notes": "h and p are the angles theta and phi. The author then asks for a closed solution of the system, which needs elliptic functions; only the equations are asked here.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/71088964",
+  "license": "CC BY-SA 4.0",
+  "sha256": "5ddc95c4eecdd5ffd83f4dd7185b8cd17a416a49847ffb774e2a9b0100509889"
+ },
+ "converted": "by hand"
+}

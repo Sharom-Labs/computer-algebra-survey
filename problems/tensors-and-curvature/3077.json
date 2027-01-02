@@ -1,0 +1,709 @@
+{
+ "id": 3077,
+ "name": "kerr-is-a-vacuum",
+ "title": "Ricci tensor of a rotating black hole",
+ "since": "2027.1",
+ "topic": "tensors-and-curvature",
+ "secondary_topics": [],
+ "subtopic": "curvature",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "physicist",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "wanted": "The Ricci tensor of the Kerr metric in Boyer-Lindquist coordinates; every component is zero.",
+ "text": "ricci of the metric [[-(1 - 2*M*r/(r^2 + a^2*cos(theta)^2)), 0, 0, -2*M*a*r*sin(theta)^2/(r^2 + a^2*cos(theta)^2)], [0, (r^2 + a^2*cos(theta)^2)/(r^2 - 2*M*r + a^2), 0, 0], [0, 0, r^2 + a^2*cos(theta)^2, 0], [-2*M*a*r*sin(theta)^2/(r^2 + a^2*cos(theta)^2), 0, 0, (r^2 + a^2 + 2*M*a^2*r*sin(theta)^2/(r^2 + a^2*cos(theta)^2))*sin(theta)^2]] in the coordinates t, r, theta, phi",
+ "problem": {
+  "operation": "curvature",
+  "quantity": "ricci",
+  "metric": [
+   "list",
+   [
+    "list",
+    [
+     "negate",
+     [
+      "subtract",
+      1,
+      [
+       "divide",
+       [
+        "multiply",
+        2,
+        "M",
+        "r"
+       ],
+       [
+        "add",
+        [
+         "power",
+         "r",
+         2
+        ],
+        [
+         "multiply",
+         [
+          "power",
+          "a",
+          2
+         ],
+         [
+          "power",
+          [
+           "cos",
+           "theta"
+          ],
+          2
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    0,
+    0,
+    [
+     "divide",
+     [
+      "multiply",
+      -2,
+      "M",
+      "a",
+      "r",
+      [
+       "power",
+       [
+        "sin",
+        "theta"
+       ],
+       2
+      ]
+     ],
+     [
+      "add",
+      [
+       "power",
+       "r",
+       2
+      ],
+      [
+       "multiply",
+       [
+        "power",
+        "a",
+        2
+       ],
+       [
+        "power",
+        [
+         "cos",
+         "theta"
+        ],
+        2
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "list",
+    0,
+    [
+     "divide",
+     [
+      "add",
+      [
+       "power",
+       "r",
+       2
+      ],
+      [
+       "multiply",
+       [
+        "power",
+        "a",
+        2
+       ],
+       [
+        "power",
+        [
+         "cos",
+         "theta"
+        ],
+        2
+       ]
+      ]
+     ],
+     [
+      "add",
+      [
+       "subtract",
+       [
+        "power",
+        "r",
+        2
+       ],
+       [
+        "multiply",
+        2,
+        "M",
+        "r"
+       ]
+      ],
+      [
+       "power",
+       "a",
+       2
+      ]
+     ]
+    ],
+    0,
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    [
+     "add",
+     [
+      "power",
+      "r",
+      2
+     ],
+     [
+      "multiply",
+      [
+       "power",
+       "a",
+       2
+      ],
+      [
+       "power",
+       [
+        "cos",
+        "theta"
+       ],
+       2
+      ]
+     ]
+    ],
+    0
+   ],
+   [
+    "list",
+    [
+     "divide",
+     [
+      "multiply",
+      -2,
+      "M",
+      "a",
+      "r",
+      [
+       "power",
+       [
+        "sin",
+        "theta"
+       ],
+       2
+      ]
+     ],
+     [
+      "add",
+      [
+       "power",
+       "r",
+       2
+      ],
+      [
+       "multiply",
+       [
+        "power",
+        "a",
+        2
+       ],
+       [
+        "power",
+        [
+         "cos",
+         "theta"
+        ],
+        2
+       ]
+      ]
+     ]
+    ],
+    0,
+    0,
+    [
+     "multiply",
+     [
+      "add",
+      [
+       "power",
+       "r",
+       2
+      ],
+      [
+       "power",
+       "a",
+       2
+      ],
+      [
+       "divide",
+       [
+        "multiply",
+        2,
+        "M",
+        [
+         "power",
+         "a",
+         2
+        ],
+        "r",
+        [
+         "power",
+         [
+          "sin",
+          "theta"
+         ],
+         2
+        ]
+       ],
+       [
+        "add",
+        [
+         "power",
+         "r",
+         2
+        ],
+        [
+         "multiply",
+         [
+          "power",
+          "a",
+          2
+         ],
+         [
+          "power",
+          [
+           "cos",
+           "theta"
+          ],
+          2
+         ]
+        ]
+       ]
+      ]
+     ],
+     [
+      "power",
+      [
+       "sin",
+       "theta"
+      ],
+      2
+     ]
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "t",
+   "r",
+   "theta",
+   "phi"
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  },
+  "r": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "theta": {
+   "domain": "real"
+  },
+  "phi": {
+   "domain": "real"
+  },
+  "M": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "lt",
+   "a",
+   "M"
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1",
+  "curvature": "Gamma^k_ij is element [k][i][j]; R^a_bcd = d_c Gamma^a_bd - d_d Gamma^a_bc + Gamma^a_ce Gamma^e_bd - Gamma^a_de Gamma^e_bc is element [a][b][c][d]; R_bd = R^a_bad, so that spheres have positive curvature"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "curvature",
+     "quantity": "ricci",
+     "metric": [
+      "list",
+      [
+       "list",
+       [
+        "negate",
+        [
+         "subtract",
+         1,
+         [
+          "divide",
+          [
+           "multiply",
+           2,
+           "M",
+           "r"
+          ],
+          [
+           "add",
+           [
+            "power",
+            "r",
+            2
+           ],
+           [
+            "multiply",
+            [
+             "power",
+             "a",
+             2
+            ],
+            [
+             "power",
+             [
+              "cos",
+              "theta"
+             ],
+             2
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       0,
+       0,
+       [
+        "divide",
+        [
+         "multiply",
+         -2,
+         "M",
+         "a",
+         "r",
+         [
+          "power",
+          [
+           "sin",
+           "theta"
+          ],
+          2
+         ]
+        ],
+        [
+         "add",
+         [
+          "power",
+          "r",
+          2
+         ],
+         [
+          "multiply",
+          [
+           "power",
+           "a",
+           2
+          ],
+          [
+           "power",
+           [
+            "cos",
+            "theta"
+           ],
+           2
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "list",
+       0,
+       [
+        "divide",
+        [
+         "add",
+         [
+          "power",
+          "r",
+          2
+         ],
+         [
+          "multiply",
+          [
+           "power",
+           "a",
+           2
+          ],
+          [
+           "power",
+           [
+            "cos",
+            "theta"
+           ],
+           2
+          ]
+         ]
+        ],
+        [
+         "add",
+         [
+          "subtract",
+          [
+           "power",
+           "r",
+           2
+          ],
+          [
+           "multiply",
+           2,
+           "M",
+           "r"
+          ]
+         ],
+         [
+          "power",
+          "a",
+          2
+         ]
+        ]
+       ],
+       0,
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       [
+        "add",
+        [
+         "power",
+         "r",
+         2
+        ],
+        [
+         "multiply",
+         [
+          "power",
+          "a",
+          2
+         ],
+         [
+          "power",
+          [
+           "cos",
+           "theta"
+          ],
+          2
+         ]
+        ]
+       ],
+       0
+      ],
+      [
+       "list",
+       [
+        "divide",
+        [
+         "multiply",
+         -2,
+         "M",
+         "a",
+         "r",
+         [
+          "power",
+          [
+           "sin",
+           "theta"
+          ],
+          2
+         ]
+        ],
+        [
+         "add",
+         [
+          "power",
+          "r",
+          2
+         ],
+         [
+          "multiply",
+          [
+           "power",
+           "a",
+           2
+          ],
+          [
+           "power",
+           [
+            "cos",
+            "theta"
+           ],
+           2
+          ]
+         ]
+        ]
+       ],
+       0,
+       0,
+       [
+        "multiply",
+        [
+         "add",
+         [
+          "power",
+          "r",
+          2
+         ],
+         [
+          "power",
+          "a",
+          2
+         ],
+         [
+          "divide",
+          [
+           "multiply",
+           2,
+           "M",
+           [
+            "power",
+            "a",
+            2
+           ],
+           "r",
+           [
+            "power",
+            [
+             "sin",
+             "theta"
+            ],
+            2
+           ]
+          ],
+          [
+           "add",
+           [
+            "power",
+            "r",
+            2
+           ],
+           [
+            "multiply",
+            [
+             "power",
+             "a",
+             2
+            ],
+            [
+             "power",
+             [
+              "cos",
+              "theta"
+             ],
+             2
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "power",
+         [
+          "sin",
+          "theta"
+         ],
+         2
+        ]
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "t",
+      "r",
+      "theta",
+      "phi"
+     ]
+    }
+   ],
+   "text": [
+    "s1: ricci of the metric [[-(1 - 2*M*r/(r^2 + a^2*cos(theta)^2)), 0, 0, -2*M*a*r*sin(theta)^2/(r^2 + a^2*cos(theta)^2)], [0, (r^2 + a^2*cos(theta)^2)/(r^2 - 2*M*r + a^2), 0, 0], [0, 0, r^2 + a^2*cos(theta)^2, 0], [-2*M*a*r*sin(theta)^2/(r^2 + a^2*cos(theta)^2), 0, 0, (r^2 + a^2 + 2*M*a^2*r*sin(theta)^2/(r^2 + a^2*cos(theta)^2))*sin(theta)^2]] in the coordinates t, r, theta, phi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "curvature",
+  "range": {
+   "M": [
+    0.8,
+    1.2
+   ],
+   "a": [
+    0.2,
+    0.7
+   ],
+   "r": [
+    3,
+    5
+   ],
+   "theta": [
+    0.4,
+    1.2
+   ]
+  }
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "tests": "Whether large trigonometric fractions are recognized as zero.",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

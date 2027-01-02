@@ -1,0 +1,142 @@
+{
+ "id": 3129,
+ "name": "parametrize-a-nodal-cubic",
+ "title": "Parametric form of a cubic with a double point",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "equations of curves",
+ "difficulties": [],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A parametric form of (1 + x)y^2 = (y + 2x)x; lines through the origin give one.",
+ "text": "parametric form of (1 + x)*y^2 = (y + 2*x)*x, in x, y",
+ "problem": {
+  "operation": "parametrize",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "multiply",
+     [
+      "add",
+      1,
+      "x"
+     ],
+     [
+      "power",
+      "y",
+      2
+     ]
+    ],
+    [
+     "multiply",
+     [
+      "add",
+      "y",
+      [
+       "multiply",
+       2,
+       "x"
+      ]
+     ],
+     "x"
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "parametrize",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "multiply",
+        [
+         "add",
+         1,
+         "x"
+        ],
+        [
+         "power",
+         "y",
+         2
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "add",
+         "y",
+         [
+          "multiply",
+          2,
+          "x"
+         ]
+        ],
+        "x"
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: parametric form of (1 + x)*y^2 = (y + 2*x)*x, in x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "parametrization",
+  "dimension": 1
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/896639",
+  "license": "CC BY-SA 3.0",
+  "sha256": "4358fd11b3ebf6f9bef0d8c395f8aaf5eccae2f52aa6e99ac19181dbd060e133"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,225 @@
+{
+ "id": 3010,
+ "name": "switched-load-at-time-three",
+ "title": "Second-order equation with a load that starts at t = 3",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "linear, second order",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The solution of y'' + 5y' + 6y = t H(t - 3) with y(0) = 2, y'(0) = 0, without integrals.",
+ "text": "solve derivative(y(t), t, 2) + 5*derivative(y(t), t, 1) + 6*y(t) = t*heaviside(t - 3) for y, y(0) = 2, y'(0) = 0",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "call",
+       "y",
+       "t"
+      ],
+      "t",
+      2
+     ],
+     [
+      "multiply",
+      5,
+      [
+       "derivative",
+       [
+        "call",
+        "y",
+        "t"
+       ],
+       "t",
+       1
+      ]
+     ],
+     [
+      "multiply",
+      6,
+      [
+       "call",
+       "y",
+       "t"
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     "t",
+     [
+      "heaviside",
+      [
+       "subtract",
+       "t",
+       3
+      ]
+     ]
+    ]
+   ]
+  ],
+  "variable": "t",
+  "initial": [
+   [
+    "y",
+    0,
+    0,
+    2
+   ],
+   [
+    "y",
+    1,
+    0,
+    0
+   ]
+  ],
+  "functions": [
+   "y"
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real",
+   "sign": "nonnegative"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "y",
+          "t"
+         ],
+         "t",
+         2
+        ],
+        [
+         "multiply",
+         5,
+         [
+          "derivative",
+          [
+           "call",
+           "y",
+           "t"
+          ],
+          "t",
+          1
+         ]
+        ],
+        [
+         "multiply",
+         6,
+         [
+          "call",
+          "y",
+          "t"
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        "t",
+        [
+         "heaviside",
+         [
+          "subtract",
+          "t",
+          3
+         ]
+        ]
+       ]
+      ]
+     ],
+     "variable": "t",
+     "initial": [
+      [
+       "y",
+       0,
+       0,
+       2
+      ],
+      [
+       "y",
+       1,
+       0,
+       0
+      ]
+     ],
+     "functions": [
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(t), t, 2) + 5*derivative(y(t), t, 1) + 6*y(t) = t*heaviside(t - 3) for y, y(0) = 2, y'(0) = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 0,
+  "special": [
+   {
+    "t": "1"
+   },
+   {
+    "t": "2"
+   },
+   {
+    "t": "4"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "Ask SageMath",
+  "url": "https://ask.sagemath.org/question/81418/remove-integrals-from-ode-solved-by-desolve/",
+  "license": "CC BY-SA 3.0",
+  "sha256": "c46392b9ac91f9111e5ef451c7f536ac7c44d336529d3b9ab507bb83c7aed4ca"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,207 @@
+{
+ "id": 3112,
+ "name": "circle-on-a-hyperboloid",
+ "title": "Length of a circle on a hyperboloid",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "length",
+ "difficulties": [],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The length of the circle x^2 + y^2 = 4 on x^2 + y^2 - z^2 = 1, upper half.",
+ "text": "length of [2*cos(t), 2*sin(t), sqrt(3)], t from 0 to 2*pi",
+ "problem": {
+  "operation": "arc_length",
+  "curve": [
+   "list",
+   [
+    "multiply",
+    2,
+    [
+     "cos",
+     "t"
+    ]
+   ],
+   [
+    "multiply",
+    2,
+    [
+     "sin",
+     "t"
+    ]
+   ],
+   [
+    "sqrt",
+    3
+   ]
+  ],
+  "variable": "t",
+  "from": 0,
+  "to": [
+   "multiply",
+   2,
+   [
+    "const",
+    "pi"
+   ]
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "arc_length",
+     "curve": [
+      "list",
+      [
+       "multiply",
+       2,
+       [
+        "cos",
+        "t"
+       ]
+      ],
+      [
+       "multiply",
+       2,
+       [
+        "sin",
+        "t"
+       ]
+      ],
+      [
+       "sqrt",
+       3
+      ]
+     ],
+     "variable": "t",
+     "from": 0,
+     "to": [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: length of [2*cos(t), 2*sin(t), sqrt(3)], t from 0 to 2*pi"
+   ]
+  },
+  {
+   "name": "from the definition",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "sqrt",
+      [
+       "add",
+       [
+        "power",
+        [
+         "derivative",
+         [
+          "multiply",
+          2,
+          [
+           "cos",
+           "t"
+          ]
+         ],
+         "t",
+         1
+        ],
+        2
+       ],
+       [
+        "power",
+        [
+         "derivative",
+         [
+          "multiply",
+          2,
+          [
+           "sin",
+           "t"
+          ]
+         ],
+         "t",
+         1
+        ],
+        2
+       ],
+       [
+        "power",
+        [
+         "derivative",
+         [
+          "sqrt",
+          3
+         ],
+         "t",
+         1
+        ],
+        2
+       ]
+      ]
+     ],
+     "variable": "t",
+     "from": 0,
+     "to": [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate sqrt(derivative(2*cos(t), t, 1)^2 + derivative(2*sin(t), t, 1)^2 + derivative(sqrt(3), t, 1)^2) over t from 0 to 2*pi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "4*pi"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "notes": "The author goes through the first fundamental form of a wrong parametrization; the circle lies in the plane z = sqrt(3).",
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/3224865",
+  "license": "CC BY-SA 4.0",
+  "sha256": "d4a267d50eae8d68a455f87df249b147f33ed5bcf5759480b21c95040d64fab0"
+ },
+ "converted": "by hand"
+}

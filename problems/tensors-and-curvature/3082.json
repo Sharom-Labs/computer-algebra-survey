@@ -1,0 +1,223 @@
+{
+ "id": 3082,
+ "name": "minkowski-metric-in-spherical-coordinates",
+ "title": "Flat spacetime in spherical coordinates",
+ "since": "2027.1",
+ "topic": "tensors-and-curvature",
+ "secondary_topics": [],
+ "subtopic": "metrics",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The metric diag(1, -1, -1, -1) after the change to t, r, theta, phi.",
+ "text": "metric that [t, r*sin(theta)*cos(phi), r*sin(theta)*sin(phi), r*cos(theta)] takes over from the space with the metric [[1, 0, 0, 0], [0, -1, 0, 0], [0, 0, -1, 0], [0, 0, 0, -1]], in the coordinates t, r, theta, phi",
+ "problem": {
+  "operation": "induced_metric",
+  "surface": [
+   "list",
+   "t",
+   [
+    "multiply",
+    "r",
+    [
+     "sin",
+     "theta"
+    ],
+    [
+     "cos",
+     "phi"
+    ]
+   ],
+   [
+    "multiply",
+    "r",
+    [
+     "sin",
+     "theta"
+    ],
+    [
+     "sin",
+     "phi"
+    ]
+   ],
+   [
+    "multiply",
+    "r",
+    [
+     "cos",
+     "theta"
+    ]
+   ]
+  ],
+  "metric": [
+   "list",
+   [
+    "list",
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    "list",
+    0,
+    -1,
+    0,
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    -1,
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    0,
+    -1
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "t",
+   "r",
+   "theta",
+   "phi"
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  },
+  "r": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "theta": {
+   "domain": "real"
+  },
+  "phi": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "induced_metric",
+     "surface": [
+      "list",
+      "t",
+      [
+       "multiply",
+       "r",
+       [
+        "sin",
+        "theta"
+       ],
+       [
+        "cos",
+        "phi"
+       ]
+      ],
+      [
+       "multiply",
+       "r",
+       [
+        "sin",
+        "theta"
+       ],
+       [
+        "sin",
+        "phi"
+       ]
+      ],
+      [
+       "multiply",
+       "r",
+       [
+        "cos",
+        "theta"
+       ]
+      ]
+     ],
+     "metric": [
+      "list",
+      [
+       "list",
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       "list",
+       0,
+       -1,
+       0,
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       -1,
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       0,
+       -1
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "t",
+      "r",
+      "theta",
+      "phi"
+     ]
+    }
+   ],
+   "text": [
+    "s1: metric that [t, r*sin(theta)*cos(phi), r*sin(theta)*sin(phi), r*cos(theta)] takes over from the space with the metric [[1, 0, 0, 0], [0, -1, 0, 0], [0, 0, -1, 0], [0, 0, 0, -1]], in the coordinates t, r, theta, phi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "array",
+  "value": "[[1, 0, 0, 0], [0, -1, 0, 0], [0, 0, -r^2, 0], [0, 0, 0, -r^2*sin(theta)^2]]"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "J^T g J with the Jacobian matrix J. Not compared with Mathematica yet."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/293985",
+  "license": "CC BY-SA 4.0",
+  "sha256": "ab3730c3e2e0ed3896d5bd36ee4f4a18eda677ebab17dc0b909000b7dccbe15e"
+ },
+ "converted": "by hand"
+}

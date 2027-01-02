@@ -1,0 +1,186 @@
+{
+ "id": 3022,
+ "name": "stiff-two-point-problem",
+ "title": "y'' = 900(y - 1 + 2x)",
+ "since": "2027.1",
+ "topic": "boundary-and-eigenvalue-problems",
+ "secondary_topics": [],
+ "subtopic": "two-point problems",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The solution with y(0) = 5 and y(2) = 10, which has thin layers at both ends.",
+ "text": "solve derivative(y(x), x, 2) = 900*(y(x) - 1 + 2*x) for y, y(0) = 5, y(2) = 10",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "y",
+      "x"
+     ],
+     "x",
+     2
+    ],
+    [
+     "multiply",
+     900,
+     [
+      "add",
+      [
+       "subtract",
+       [
+        "call",
+        "y",
+        "x"
+       ],
+       1
+      ],
+      [
+       "multiply",
+       2,
+       "x"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "variable": "x",
+  "initial": [
+   [
+    "y",
+    0,
+    0,
+    5
+   ],
+   [
+    "y",
+    0,
+    2,
+    10
+   ]
+  ],
+  "functions": [
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "nonnegative"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "y",
+         "x"
+        ],
+        "x",
+        2
+       ],
+       [
+        "multiply",
+        900,
+        [
+         "add",
+         [
+          "subtract",
+          [
+           "call",
+           "y",
+           "x"
+          ],
+          1
+         ],
+         [
+          "multiply",
+          2,
+          "x"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "initial": [
+      [
+       "y",
+       0,
+       0,
+       5
+      ],
+      [
+       "y",
+       0,
+       2,
+       10
+      ]
+     ],
+     "functions": [
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(x), x, 2) = 900*(y(x) - 1 + 2*x) for y, y(0) = 5, y(2) = 10"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 0,
+  "range": {
+   "x": [
+    0,
+    2
+   ]
+  }
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/25956788",
+  "license": "CC BY-SA 4.0",
+  "sha256": "9e553b412d53c3583a5aa247191c5a41ff0bb1158b4b0ccb8569d329bbcb151f"
+ },
+ "converted": "by hand"
+}

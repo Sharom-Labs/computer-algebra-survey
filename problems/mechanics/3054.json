@@ -1,0 +1,173 @@
+{
+ "id": 3054,
+ "name": "motion-in-a-rotating-frame",
+ "title": "Motion in a rotating frame",
+ "since": "2027.1",
+ "topic": "mechanics",
+ "secondary_topics": [],
+ "subtopic": "equations of motion",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "x'' and y'' of a free particle in a frame that turns with the speed O: the Coriolis and centrifugal terms.",
+ "text": "accelerations of x, y (velocities u, v) for the Lagrangian m/2*((u - O*y)^2 + (v + O*x)^2)",
+ "problem": {
+  "operation": "accelerations",
+  "of": [
+   "multiply",
+   [
+    "divide",
+    "m",
+    2
+   ],
+   [
+    "add",
+    [
+     "power",
+     [
+      "subtract",
+      "u",
+      [
+       "multiply",
+       "O",
+       "y"
+      ]
+     ],
+     2
+    ],
+    [
+     "power",
+     [
+      "add",
+      "v",
+      [
+       "multiply",
+       "O",
+       "x"
+      ]
+     ],
+     2
+    ]
+   ]
+  ],
+  "positions": [
+   "list",
+   "x",
+   "y"
+  ],
+  "velocities": [
+   "list",
+   "u",
+   "v"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "u": {
+   "domain": "real"
+  },
+  "v": {
+   "domain": "real"
+  },
+  "m": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "O": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "accelerations",
+     "of": [
+      "multiply",
+      [
+       "divide",
+       "m",
+       2
+      ],
+      [
+       "add",
+       [
+        "power",
+        [
+         "subtract",
+         "u",
+         [
+          "multiply",
+          "O",
+          "y"
+         ]
+        ],
+        2
+       ],
+       [
+        "power",
+        [
+         "add",
+         "v",
+         [
+          "multiply",
+          "O",
+          "x"
+         ]
+        ],
+        2
+       ]
+      ]
+     ],
+     "positions": [
+      "list",
+      "x",
+      "y"
+     ],
+     "velocities": [
+      "list",
+      "u",
+      "v"
+     ]
+    }
+   ],
+   "text": [
+    "s1: accelerations of x, y (velocities u, v) for the Lagrangian m/2*((u - O*y)^2 + (v + O*x)^2)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "accelerations"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

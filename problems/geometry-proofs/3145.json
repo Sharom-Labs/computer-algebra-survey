@@ -1,0 +1,178 @@
+{
+ "id": 3145,
+ "name": "distances-of-five-points",
+ "title": "Determinant of the distances of five points",
+ "since": "2027.1",
+ "topic": "geometry-proofs",
+ "secondary_topics": [],
+ "subtopic": "metric relations",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The Cayley-Menger determinant of five points in space, which is exactly 0.",
+ "text": "determinant [[0, 1, 1, 1, 1, 1], [1, 0, 4565, 7106, 5961, 5189], [1, 4565, 0, 14261, 9986, 2316], [1, 7106, 14261, 0, 6949, 8365], [1, 5961, 9986, 6949, 0, 11702], [1, 5189, 2316, 8365, 11702, 0]]",
+ "problem": {
+  "operation": "determinant",
+  "of": [
+   "list",
+   [
+    "list",
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    "list",
+    1,
+    0,
+    4565,
+    7106,
+    5961,
+    5189
+   ],
+   [
+    "list",
+    1,
+    4565,
+    0,
+    14261,
+    9986,
+    2316
+   ],
+   [
+    "list",
+    1,
+    7106,
+    14261,
+    0,
+    6949,
+    8365
+   ],
+   [
+    "list",
+    1,
+    5961,
+    9986,
+    6949,
+    0,
+    11702
+   ],
+   [
+    "list",
+    1,
+    5189,
+    2316,
+    8365,
+    11702,
+    0
+   ]
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "determinant",
+     "of": [
+      "list",
+      [
+       "list",
+       0,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       "list",
+       1,
+       0,
+       4565,
+       7106,
+       5961,
+       5189
+      ],
+      [
+       "list",
+       1,
+       4565,
+       0,
+       14261,
+       9986,
+       2316
+      ],
+      [
+       "list",
+       1,
+       7106,
+       14261,
+       0,
+       6949,
+       8365
+      ],
+      [
+       "list",
+       1,
+       5961,
+       9986,
+       6949,
+       0,
+       11702
+      ],
+      [
+       "list",
+       1,
+       5189,
+       2316,
+       8365,
+       11702,
+       0
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: determinant [[0, 1, 1, 1, 1, 1], [1, 0, 4565, 7106, 5961, 5189], [1, 4565, 0, 14261, 9986, 2316], [1, 7106, 14261, 0, 6949, 8365], [1, 5961, 9986, 6949, 0, 11702], [1, 5189, 2316, 8365, 11702, 0]]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "0"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Five points of space have no volume in four dimensions."
+ },
+ "notes": "The author got -0.1565 with rounded numbers.",
+ "source": {
+  "written_for": "MATLAB",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/2027050",
+  "license": "CC BY-SA 3.0",
+  "sha256": "c5d08310a37abfc9dc4f09976509dafeb2f117955f5d358f62f07b018a6882b5"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,97 @@
+{
+ "id": 3096,
+ "name": "field-with-sources-has-no-vector-potential",
+ "title": "A field that has no vector potential",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "potentials",
+ "difficulties": [
+  "no answer exists"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The statement that (x, y, z) is not a curl.",
+ "text": "a vector potential of [x, y, z]",
+ "problem": {
+  "operation": "vector_potential",
+  "of": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ],
+  "coordinates": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "vector_potential",
+     "of": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ],
+     "coordinates": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: a vector potential of [x, y, z]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "potential",
+  "operator": "curl",
+  "none": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The divergence is 3."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

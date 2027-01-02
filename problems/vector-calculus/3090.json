@@ -1,0 +1,230 @@
+{
+ "id": 3090,
+ "name": "curl-of-a-polynomial-field",
+ "title": "Curl of (y^2 z, -xy, z^2)",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "operators in Cartesian coordinates",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The three components.",
+ "text": "curl of [y^2*z, -x*y, z^2]",
+ "problem": {
+  "operation": "curl",
+  "of": [
+   "list",
+   [
+    "multiply",
+    [
+     "power",
+     "y",
+     2
+    ],
+    "z"
+   ],
+   [
+    "multiply",
+    [
+     "negate",
+     "x"
+    ],
+    "y"
+   ],
+   [
+    "power",
+    "z",
+    2
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "curl",
+     "of": [
+      "list",
+      [
+       "multiply",
+       [
+        "power",
+        "y",
+        2
+       ],
+       "z"
+      ],
+      [
+       "multiply",
+       [
+        "negate",
+        "x"
+       ],
+       "y"
+      ],
+      [
+       "power",
+       "z",
+       2
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: curl of [y^2*z, -x*y, z^2]"
+   ]
+  },
+  {
+   "name": "from the definition",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "compute",
+     "of": [
+      "list",
+      [
+       "subtract",
+       [
+        "derivative",
+        [
+         "power",
+         "z",
+         2
+        ],
+        "y",
+        1
+       ],
+       [
+        "derivative",
+        [
+         "multiply",
+         [
+          "negate",
+          "x"
+         ],
+         "y"
+        ],
+        "z",
+        1
+       ]
+      ],
+      [
+       "subtract",
+       [
+        "derivative",
+        [
+         "multiply",
+         [
+          "power",
+          "y",
+          2
+         ],
+         "z"
+        ],
+        "z",
+        1
+       ],
+       [
+        "derivative",
+        [
+         "power",
+         "z",
+         2
+        ],
+        "x",
+        1
+       ]
+      ],
+      [
+       "subtract",
+       [
+        "derivative",
+        [
+         "multiply",
+         [
+          "negate",
+          "x"
+         ],
+         "y"
+        ],
+        "x",
+        1
+       ],
+       [
+        "derivative",
+        [
+         "multiply",
+         [
+          "power",
+          "y",
+          2
+         ],
+         "z"
+        ],
+        "y",
+        1
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: compute [derivative(z^2, y, 1) - derivative(-x*y, z, 1), derivative(y^2*z, z, 1) - derivative(z^2, x, 1), derivative(-x*y, x, 1) - derivative(y^2*z, y, 1)]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "vector_operation"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/58698370",
+  "license": "CC BY-SA 4.0",
+  "sha256": "274e731a70b86ada25bf964949f59aa67982aec5c287aa43cf2183ea2458d4f6"
+ },
+ "converted": "by hand"
+}

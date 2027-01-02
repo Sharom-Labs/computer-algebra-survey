@@ -1,0 +1,198 @@
+{
+ "id": 3070,
+ "name": "curvature-of-a-spatial-slice",
+ "title": "Ricci tensor of a closed universe's space",
+ "since": "2027.1",
+ "topic": "tensors-and-curvature",
+ "secondary_topics": [],
+ "subtopic": "curvature",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The Ricci tensor; the author's check with a frame gives its mixed components.",
+ "text": "ricci of the metric [[1/(1 - r^2), 0, 0], [0, r^2, 0], [0, 0, r^2*sin(theta)^2]] in the coordinates r, theta, phi",
+ "problem": {
+  "operation": "curvature",
+  "quantity": "ricci",
+  "metric": [
+   "list",
+   [
+    "list",
+    [
+     "divide",
+     1,
+     [
+      "subtract",
+      1,
+      [
+       "power",
+       "r",
+       2
+      ]
+     ]
+    ],
+    0,
+    0
+   ],
+   [
+    "list",
+    0,
+    [
+     "power",
+     "r",
+     2
+    ],
+    0
+   ],
+   [
+    "list",
+    0,
+    0,
+    [
+     "multiply",
+     [
+      "power",
+      "r",
+      2
+     ],
+     [
+      "power",
+      [
+       "sin",
+       "theta"
+      ],
+      2
+     ]
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "r",
+   "theta",
+   "phi"
+  ]
+ },
+ "symbols": {
+  "r": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "theta": {
+   "domain": "real"
+  },
+  "phi": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1",
+  "curvature": "Gamma^k_ij is element [k][i][j]; R^a_bcd = d_c Gamma^a_bd - d_d Gamma^a_bc + Gamma^a_ce Gamma^e_bd - Gamma^a_de Gamma^e_bc is element [a][b][c][d]; R_bd = R^a_bad, so that spheres have positive curvature"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "curvature",
+     "quantity": "ricci",
+     "metric": [
+      "list",
+      [
+       "list",
+       [
+        "divide",
+        1,
+        [
+         "subtract",
+         1,
+         [
+          "power",
+          "r",
+          2
+         ]
+        ]
+       ],
+       0,
+       0
+      ],
+      [
+       "list",
+       0,
+       [
+        "power",
+        "r",
+        2
+       ],
+       0
+      ],
+      [
+       "list",
+       0,
+       0,
+       [
+        "multiply",
+        [
+         "power",
+         "r",
+         2
+        ],
+        [
+         "power",
+         [
+          "sin",
+          "theta"
+         ],
+         2
+        ]
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "r",
+      "theta",
+      "phi"
+     ]
+    }
+   ],
+   "text": [
+    "s1: ricci of the metric [[1/(1 - r^2), 0, 0], [0, r^2, 0], [0, 0, r^2*sin(theta)^2]] in the coordinates r, theta, phi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "curvature",
+  "range": {
+   "r": [
+    0.1,
+    0.9
+   ]
+  }
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1584049",
+  "license": "CC BY-SA 3.0",
+  "sha256": "56144f77ad90a7ebe31c15ec94c4137f28763c309f1161c07b11550e7765f0bd"
+ },
+ "converted": "by hand"
+}

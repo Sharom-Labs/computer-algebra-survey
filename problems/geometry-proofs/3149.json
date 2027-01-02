@@ -1,0 +1,275 @@
+{
+ "id": 3149,
+ "name": "heron-formula",
+ "title": "Heron's formula",
+ "since": "2027.1",
+ "topic": "geometry-proofs",
+ "secondary_topics": [],
+ "subtopic": "areas",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "Whether 16 times the squared area from the sides is 4a^2b^2 - (a^2 + b^2 - c^2)^2. It is.",
+ "text": "is it true: 16*((a + b + c)/2)*((a + b + c)/2 - a)*((a + b + c)/2 - b)*((a + b + c)/2 - c) = 4*a^2*b^2 - (a^2 + b^2 - c^2)^2",
+ "problem": {
+  "operation": "decide",
+  "claim": [
+   "eq",
+   [
+    "multiply",
+    16,
+    [
+     "divide",
+     [
+      "add",
+      "a",
+      "b",
+      "c"
+     ],
+     2
+    ],
+    [
+     "subtract",
+     [
+      "divide",
+      [
+       "add",
+       "a",
+       "b",
+       "c"
+      ],
+      2
+     ],
+     "a"
+    ],
+    [
+     "subtract",
+     [
+      "divide",
+      [
+       "add",
+       "a",
+       "b",
+       "c"
+      ],
+      2
+     ],
+     "b"
+    ],
+    [
+     "subtract",
+     [
+      "divide",
+      [
+       "add",
+       "a",
+       "b",
+       "c"
+      ],
+      2
+     ],
+     "c"
+    ]
+   ],
+   [
+    "subtract",
+    [
+     "multiply",
+     4,
+     [
+      "power",
+      "a",
+      2
+     ],
+     [
+      "power",
+      "b",
+      2
+     ]
+    ],
+    [
+     "power",
+     [
+      "subtract",
+      [
+       "add",
+       [
+        "power",
+        "a",
+        2
+       ],
+       [
+        "power",
+        "b",
+        2
+       ]
+      ],
+      [
+       "power",
+       "c",
+       2
+      ]
+     ],
+     2
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "b": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "c": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "decide",
+     "claim": [
+      "eq",
+      [
+       "multiply",
+       16,
+       [
+        "divide",
+        [
+         "add",
+         "a",
+         "b",
+         "c"
+        ],
+        2
+       ],
+       [
+        "subtract",
+        [
+         "divide",
+         [
+          "add",
+          "a",
+          "b",
+          "c"
+         ],
+         2
+        ],
+        "a"
+       ],
+       [
+        "subtract",
+        [
+         "divide",
+         [
+          "add",
+          "a",
+          "b",
+          "c"
+         ],
+         2
+        ],
+        "b"
+       ],
+       [
+        "subtract",
+        [
+         "divide",
+         [
+          "add",
+          "a",
+          "b",
+          "c"
+         ],
+         2
+        ],
+        "c"
+       ]
+      ],
+      [
+       "subtract",
+       [
+        "multiply",
+        4,
+        [
+         "power",
+         "a",
+         2
+        ],
+        [
+         "power",
+         "b",
+         2
+        ]
+       ],
+       [
+        "power",
+        [
+         "subtract",
+         [
+          "add",
+          [
+           "power",
+           "a",
+           2
+          ],
+          [
+           "power",
+           "b",
+           2
+          ]
+         ],
+         [
+          "power",
+          "c",
+          2
+         ]
+        ],
+        2
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: is it true: 16*((a + b + c)/2)*((a + b + c)/2 - a)*((a + b + c)/2 - b)*((a + b + c)/2 - c) = 4*a^2*b^2 - (a^2 + b^2 - c^2)^2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "truth",
+  "value": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "A classical theorem."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

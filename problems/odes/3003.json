@@ -1,0 +1,165 @@
+{
+ "id": 3003,
+ "name": "clairaut-equation",
+ "title": "y = x y' + y'^2",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "nonlinear, first order",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The lines and the parabola that they touch.",
+ "text": "solve y(x) = x*derivative(y(x), x, 1) + derivative(y(x), x, 1)^2 for y",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "y",
+     "x"
+    ],
+    [
+     "add",
+     [
+      "multiply",
+      "x",
+      [
+       "derivative",
+       [
+        "call",
+        "y",
+        "x"
+       ],
+       "x",
+       1
+      ]
+     ],
+     [
+      "power",
+      [
+       "derivative",
+       [
+        "call",
+        "y",
+        "x"
+       ],
+       "x",
+       1
+      ],
+      2
+     ]
+    ]
+   ]
+  ],
+  "variable": "x",
+  "functions": [
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "y",
+        "x"
+       ],
+       [
+        "add",
+        [
+         "multiply",
+         "x",
+         [
+          "derivative",
+          [
+           "call",
+           "y",
+           "x"
+          ],
+          "x",
+          1
+         ]
+        ],
+        [
+         "power",
+         [
+          "derivative",
+          [
+           "call",
+           "y",
+           "x"
+          ],
+          "x",
+          1
+         ],
+         2
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "functions": [
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve y(x) = x*derivative(y(x), x, 1) + derivative(y(x), x, 1)^2 for y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 1,
+  "also": [
+   {
+    "y": "-x^2/4"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,149 @@
+{
+ "id": 3063,
+ "name": "christoffel-symbols-of-a-sphere",
+ "title": "Christoffel symbols of a sphere",
+ "since": "2027.1",
+ "topic": "tensors-and-curvature",
+ "secondary_topics": [],
+ "subtopic": "connection",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The symbols of the surface r = constant.",
+ "text": "christoffel of the metric [[r^2, 0], [0, r^2*sin(theta)^2]] in the coordinates theta, phi",
+ "problem": {
+  "operation": "curvature",
+  "quantity": "christoffel",
+  "metric": [
+   "list",
+   [
+    "list",
+    [
+     "power",
+     "r",
+     2
+    ],
+    0
+   ],
+   [
+    "list",
+    0,
+    [
+     "multiply",
+     [
+      "power",
+      "r",
+      2
+     ],
+     [
+      "power",
+      [
+       "sin",
+       "theta"
+      ],
+      2
+     ]
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "theta",
+   "phi"
+  ]
+ },
+ "symbols": {
+  "r": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "theta": {
+   "domain": "real"
+  },
+  "phi": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1",
+  "curvature": "Gamma^k_ij is element [k][i][j]; R^a_bcd = d_c Gamma^a_bd - d_d Gamma^a_bc + Gamma^a_ce Gamma^e_bd - Gamma^a_de Gamma^e_bc is element [a][b][c][d]; R_bd = R^a_bad, so that spheres have positive curvature"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "curvature",
+     "quantity": "christoffel",
+     "metric": [
+      "list",
+      [
+       "list",
+       [
+        "power",
+        "r",
+        2
+       ],
+       0
+      ],
+      [
+       "list",
+       0,
+       [
+        "multiply",
+        [
+         "power",
+         "r",
+         2
+        ],
+        [
+         "power",
+         [
+          "sin",
+          "theta"
+         ],
+         2
+        ]
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "theta",
+      "phi"
+     ]
+    }
+   ],
+   "text": [
+    "s1: christoffel of the metric [[r^2, 0], [0, r^2*sin(theta)^2]] in the coordinates theta, phi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "curvature"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "notes": "The author's three-dimensional form with a zero for dr^2 has no inverse; on the sphere itself the metric is two-dimensional.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/33453941",
+  "license": "CC BY-SA 3.0",
+  "sha256": "096934fd0846815e9c04cebb29d841171ea6dabe3f56f3da21a0a31f0323262d"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,243 @@
+{
+ "id": 3014,
+ "name": "decay-far-below",
+ "title": "Current that dies out with depth",
+ "since": "2027.1",
+ "topic": "boundary-and-eigenvalue-problems",
+ "secondary_topics": [],
+ "subtopic": "conditions at infinity",
+ "difficulties": [],
+ "asked_by": "physicist",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The solution of w'' = 2i pi^2 w that goes to 0 for x -> -oo, with w'(0) = i s.",
+ "text": "solve derivative(y(x), x, 2) - 2*i*pi^2*y(x) = 0 for y, with at(derivative(y(x), x, 1), x, 0) = i*s, y(-60) = 0",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "derivative",
+      [
+       "call",
+       "y",
+       "x"
+      ],
+      "x",
+      2
+     ],
+     [
+      "multiply",
+      2,
+      [
+       "const",
+       "i"
+      ],
+      [
+       "power",
+       [
+        "const",
+        "pi"
+       ],
+       2
+      ],
+      [
+       "call",
+       "y",
+       "x"
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "variable": "x",
+  "conditions": [
+   "list",
+   [
+    "eq",
+    [
+     "at",
+     [
+      "derivative",
+      [
+       "call",
+       "y",
+       "x"
+      ],
+      "x",
+      1
+     ],
+     "x",
+     0
+    ],
+    [
+     "multiply",
+     [
+      "const",
+      "i"
+     ],
+     "s"
+    ]
+   ],
+   [
+    "eq",
+    [
+     "call",
+     "y",
+     -60
+    ],
+    0
+   ]
+  ],
+  "functions": [
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "negative"
+  },
+  "s": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "derivative",
+         [
+          "call",
+          "y",
+          "x"
+         ],
+         "x",
+         2
+        ],
+        [
+         "multiply",
+         2,
+         [
+          "const",
+          "i"
+         ],
+         [
+          "power",
+          [
+           "const",
+           "pi"
+          ],
+          2
+         ],
+         [
+          "call",
+          "y",
+          "x"
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "variable": "x",
+     "conditions": [
+      "list",
+      [
+       "eq",
+       [
+        "at",
+        [
+         "derivative",
+         [
+          "call",
+          "y",
+          "x"
+         ],
+         "x",
+         1
+        ],
+        "x",
+        0
+       ],
+       [
+        "multiply",
+        [
+         "const",
+         "i"
+        ],
+        "s"
+       ]
+      ],
+      [
+       "eq",
+       [
+        "call",
+        "y",
+        -60
+       ],
+       0
+      ]
+     ],
+     "functions": [
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(x), x, 2) - 2*i*pi^2*y(x) = 0 for y, with at(derivative(y(x), x, 1), x, 0) = i*s, y(-60) = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 0,
+  "range": {
+   "x": [
+    -2,
+    0
+   ]
+  }
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/130817",
+  "license": "CC BY-SA 3.0",
+  "sha256": "5d929dae3f2bc1d59651ff82e6f991da51666823e6f26c6960210c68813a7fc9"
+ },
+ "converted": "by hand"
+}

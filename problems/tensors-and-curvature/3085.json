@@ -1,0 +1,499 @@
+{
+ "id": 3085,
+ "name": "thermodynamic-metric-of-a-black-hole",
+ "title": "Scalar curvature of a two-dimensional metric",
+ "since": "2027.1",
+ "topic": "tensors-and-curvature",
+ "secondary_topics": [],
+ "subtopic": "invariants",
+ "difficulties": [],
+ "asked_by": "physicist",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "The Ricci scalar of a metric on mass and spin; short form hoped for.",
+ "text": "ricci scalar of the metric [[-4*(sqrt(1 - J^2/M^4)^3 + 1 - 3*J^2/M^4)/sqrt(1 - J^2/M^4)^3, -4*J/(M^3*sqrt(1 - J^2/M^4)^3)], [-4*J/(M^3*sqrt(1 - J^2/M^4)^3), 2/(M^2*sqrt(1 - J^2/M^4)^3)]] in the coordinates M, J",
+ "problem": {
+  "operation": "curvature",
+  "quantity": "ricci_scalar",
+  "metric": [
+   "list",
+   [
+    "list",
+    [
+     "divide",
+     [
+      "multiply",
+      -4,
+      [
+       "subtract",
+       [
+        "add",
+        [
+         "power",
+         [
+          "sqrt",
+          [
+           "subtract",
+           1,
+           [
+            "divide",
+            [
+             "power",
+             "J",
+             2
+            ],
+            [
+             "power",
+             "M",
+             4
+            ]
+           ]
+          ]
+         ],
+         3
+        ],
+        1
+       ],
+       [
+        "divide",
+        [
+         "multiply",
+         3,
+         [
+          "power",
+          "J",
+          2
+         ]
+        ],
+        [
+         "power",
+         "M",
+         4
+        ]
+       ]
+      ]
+     ],
+     [
+      "power",
+      [
+       "sqrt",
+       [
+        "subtract",
+        1,
+        [
+         "divide",
+         [
+          "power",
+          "J",
+          2
+         ],
+         [
+          "power",
+          "M",
+          4
+         ]
+        ]
+       ]
+      ],
+      3
+     ]
+    ],
+    [
+     "divide",
+     [
+      "multiply",
+      -4,
+      "J"
+     ],
+     [
+      "multiply",
+      [
+       "power",
+       "M",
+       3
+      ],
+      [
+       "power",
+       [
+        "sqrt",
+        [
+         "subtract",
+         1,
+         [
+          "divide",
+          [
+           "power",
+           "J",
+           2
+          ],
+          [
+           "power",
+           "M",
+           4
+          ]
+         ]
+        ]
+       ],
+       3
+      ]
+     ]
+    ]
+   ],
+   [
+    "list",
+    [
+     "divide",
+     [
+      "multiply",
+      -4,
+      "J"
+     ],
+     [
+      "multiply",
+      [
+       "power",
+       "M",
+       3
+      ],
+      [
+       "power",
+       [
+        "sqrt",
+        [
+         "subtract",
+         1,
+         [
+          "divide",
+          [
+           "power",
+           "J",
+           2
+          ],
+          [
+           "power",
+           "M",
+           4
+          ]
+         ]
+        ]
+       ],
+       3
+      ]
+     ]
+    ],
+    [
+     "divide",
+     2,
+     [
+      "multiply",
+      [
+       "power",
+       "M",
+       2
+      ],
+      [
+       "power",
+       [
+        "sqrt",
+        [
+         "subtract",
+         1,
+         [
+          "divide",
+          [
+           "power",
+           "J",
+           2
+          ],
+          [
+           "power",
+           "M",
+           4
+          ]
+         ]
+        ]
+       ],
+       3
+      ]
+     ]
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "M",
+   "J"
+  ]
+ },
+ "symbols": {
+  "M": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "J": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1",
+  "curvature": "Gamma^k_ij is element [k][i][j]; R^a_bcd = d_c Gamma^a_bd - d_d Gamma^a_bc + Gamma^a_ce Gamma^e_bd - Gamma^a_de Gamma^e_bc is element [a][b][c][d]; R_bd = R^a_bad, so that spheres have positive curvature"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "curvature",
+     "quantity": "ricci_scalar",
+     "metric": [
+      "list",
+      [
+       "list",
+       [
+        "divide",
+        [
+         "multiply",
+         -4,
+         [
+          "subtract",
+          [
+           "add",
+           [
+            "power",
+            [
+             "sqrt",
+             [
+              "subtract",
+              1,
+              [
+               "divide",
+               [
+                "power",
+                "J",
+                2
+               ],
+               [
+                "power",
+                "M",
+                4
+               ]
+              ]
+             ]
+            ],
+            3
+           ],
+           1
+          ],
+          [
+           "divide",
+           [
+            "multiply",
+            3,
+            [
+             "power",
+             "J",
+             2
+            ]
+           ],
+           [
+            "power",
+            "M",
+            4
+           ]
+          ]
+         ]
+        ],
+        [
+         "power",
+         [
+          "sqrt",
+          [
+           "subtract",
+           1,
+           [
+            "divide",
+            [
+             "power",
+             "J",
+             2
+            ],
+            [
+             "power",
+             "M",
+             4
+            ]
+           ]
+          ]
+         ],
+         3
+        ]
+       ],
+       [
+        "divide",
+        [
+         "multiply",
+         -4,
+         "J"
+        ],
+        [
+         "multiply",
+         [
+          "power",
+          "M",
+          3
+         ],
+         [
+          "power",
+          [
+           "sqrt",
+           [
+            "subtract",
+            1,
+            [
+             "divide",
+             [
+              "power",
+              "J",
+              2
+             ],
+             [
+              "power",
+              "M",
+              4
+             ]
+            ]
+           ]
+          ],
+          3
+         ]
+        ]
+       ]
+      ],
+      [
+       "list",
+       [
+        "divide",
+        [
+         "multiply",
+         -4,
+         "J"
+        ],
+        [
+         "multiply",
+         [
+          "power",
+          "M",
+          3
+         ],
+         [
+          "power",
+          [
+           "sqrt",
+           [
+            "subtract",
+            1,
+            [
+             "divide",
+             [
+              "power",
+              "J",
+              2
+             ],
+             [
+              "power",
+              "M",
+              4
+             ]
+            ]
+           ]
+          ],
+          3
+         ]
+        ]
+       ],
+       [
+        "divide",
+        2,
+        [
+         "multiply",
+         [
+          "power",
+          "M",
+          2
+         ],
+         [
+          "power",
+          [
+           "sqrt",
+           [
+            "subtract",
+            1,
+            [
+             "divide",
+             [
+              "power",
+              "J",
+              2
+             ],
+             [
+              "power",
+              "M",
+              4
+             ]
+            ]
+           ]
+          ],
+          3
+         ]
+        ]
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "M",
+      "J"
+     ]
+    }
+   ],
+   "text": [
+    "s1: ricci scalar of the metric [[-4*(sqrt(1 - J^2/M^4)^3 + 1 - 3*J^2/M^4)/sqrt(1 - J^2/M^4)^3, -4*J/(M^3*sqrt(1 - J^2/M^4)^3)], [-4*J/(M^3*sqrt(1 - J^2/M^4)^3), 2/(M^2*sqrt(1 - J^2/M^4)^3)]] in the coordinates M, J"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "curvature",
+  "range": {
+   "M": [
+    1.2,
+    2
+   ],
+   "J": [
+    -1,
+    1
+   ]
+  }
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "sage-support mailing list",
+  "url": "https://www.mail-archive.com/sage-support%40googlegroups.com/msg45132.html",
+  "license": null,
+  "sha256": "e2cbac96fed39f71a132b01c42d7a2933eedc2b9daacbc314f69bd7780e13697"
+ },
+ "converted": "by hand"
+}

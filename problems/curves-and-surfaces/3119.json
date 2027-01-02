@@ -1,0 +1,146 @@
+{
+ "id": 3119,
+ "name": "equation-of-a-three-leaved-rose",
+ "title": "Equation of a three-leaved rose",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "equations of curves",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The equation in x and y of r = cos(3t).",
+ "text": "equation in x, y of [cos(3*t)*cos(t), cos(3*t)*sin(t)]",
+ "problem": {
+  "operation": "implicitize",
+  "of": [
+   "list",
+   [
+    "multiply",
+    [
+     "cos",
+     [
+      "multiply",
+      3,
+      "t"
+     ]
+    ],
+    [
+     "cos",
+     "t"
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "cos",
+     [
+      "multiply",
+      3,
+      "t"
+     ]
+    ],
+    [
+     "sin",
+     "t"
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "implicitize",
+     "of": [
+      "list",
+      [
+       "multiply",
+       [
+        "cos",
+        [
+         "multiply",
+         3,
+         "t"
+        ]
+       ],
+       [
+        "cos",
+        "t"
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "cos",
+        [
+         "multiply",
+         3,
+         "t"
+        ]
+       ],
+       [
+        "sin",
+        "t"
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: equation in x, y of [cos(3*t)*cos(t), cos(3*t)*sin(t)]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "locus",
+  "equation": "(x^2 + y^2)^2 - x^3 + 3*x*y^2"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

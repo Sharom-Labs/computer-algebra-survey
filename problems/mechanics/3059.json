@@ -1,0 +1,343 @@
+{
+ "id": 3059,
+ "name": "two-masses-on-a-falling-rod",
+ "title": "Two masses on a falling rod",
+ "since": "2027.1",
+ "topic": "mechanics",
+ "secondary_topics": [],
+ "subtopic": "equations of motion",
+ "difficulties": [],
+ "asked_by": "engineer",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "x'', y'', and h'' of a mass M with a mass m at the distance l/2; the rod turns evenly.",
+ "text": "accelerations of x, y, h (velocities vx, vy, w) for the Lagrangian M/2*(vx^2 + vy^2) + m/2*((vx - l/2*sin(h)*w)^2 + (vy + l/2*cos(h)*w)^2) - g*(M*y + m*(y + l/2*sin(h)))",
+ "problem": {
+  "operation": "accelerations",
+  "of": [
+   "subtract",
+   [
+    "add",
+    [
+     "multiply",
+     [
+      "divide",
+      "M",
+      2
+     ],
+     [
+      "add",
+      [
+       "power",
+       "vx",
+       2
+      ],
+      [
+       "power",
+       "vy",
+       2
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     [
+      "divide",
+      "m",
+      2
+     ],
+     [
+      "add",
+      [
+       "power",
+       [
+        "subtract",
+        "vx",
+        [
+         "multiply",
+         [
+          "divide",
+          "l",
+          2
+         ],
+         [
+          "sin",
+          "h"
+         ],
+         "w"
+        ]
+       ],
+       2
+      ],
+      [
+       "power",
+       [
+        "add",
+        "vy",
+        [
+         "multiply",
+         [
+          "divide",
+          "l",
+          2
+         ],
+         [
+          "cos",
+          "h"
+         ],
+         "w"
+        ]
+       ],
+       2
+      ]
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    "g",
+    [
+     "add",
+     [
+      "multiply",
+      "M",
+      "y"
+     ],
+     [
+      "multiply",
+      "m",
+      [
+       "add",
+       "y",
+       [
+        "multiply",
+        [
+         "divide",
+         "l",
+         2
+        ],
+        [
+         "sin",
+         "h"
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "positions": [
+   "list",
+   "x",
+   "y",
+   "h"
+  ],
+  "velocities": [
+   "list",
+   "vx",
+   "vy",
+   "w"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "h": {
+   "domain": "real"
+  },
+  "vx": {
+   "domain": "real"
+  },
+  "vy": {
+   "domain": "real"
+  },
+  "w": {
+   "domain": "real"
+  },
+  "M": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "m": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "l": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "g": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "accelerations",
+     "of": [
+      "subtract",
+      [
+       "add",
+       [
+        "multiply",
+        [
+         "divide",
+         "M",
+         2
+        ],
+        [
+         "add",
+         [
+          "power",
+          "vx",
+          2
+         ],
+         [
+          "power",
+          "vy",
+          2
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "divide",
+         "m",
+         2
+        ],
+        [
+         "add",
+         [
+          "power",
+          [
+           "subtract",
+           "vx",
+           [
+            "multiply",
+            [
+             "divide",
+             "l",
+             2
+            ],
+            [
+             "sin",
+             "h"
+            ],
+            "w"
+           ]
+          ],
+          2
+         ],
+         [
+          "power",
+          [
+           "add",
+           "vy",
+           [
+            "multiply",
+            [
+             "divide",
+             "l",
+             2
+            ],
+            [
+             "cos",
+             "h"
+            ],
+            "w"
+           ]
+          ],
+          2
+         ]
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       "g",
+       [
+        "add",
+        [
+         "multiply",
+         "M",
+         "y"
+        ],
+        [
+         "multiply",
+         "m",
+         [
+          "add",
+          "y",
+          [
+           "multiply",
+           [
+            "divide",
+            "l",
+            2
+           ],
+           [
+            "sin",
+            "h"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ],
+     "positions": [
+      "list",
+      "x",
+      "y",
+      "h"
+     ],
+     "velocities": [
+      "list",
+      "vx",
+      "vy",
+      "w"
+     ]
+    }
+   ],
+   "text": [
+    "s1: accelerations of x, y, h (velocities vx, vy, w) for the Lagrangian M/2*(vx^2 + vy^2) + m/2*((vx - l/2*sin(h)*w)^2 + (vy + l/2*cos(h)*w)^2) - g*(M*y + m*(y + l/2*sin(h)))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "accelerations"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Physics Stack Exchange",
+  "url": "https://physics.stackexchange.com/q/571780",
+  "license": "CC BY-SA 4.0",
+  "sha256": "370a1a8e32811711b7f5a6f0ad8c77f449e0374d20770bd0a00a2bb4c9e5f954"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,188 @@
+{
+ "id": 3103,
+ "name": "potential-that-is-an-angle",
+ "title": "Potential of the field around a wire",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "potentials",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "physicist",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A function whose gradient is A x r/|A x r|^2 for A along the z-axis.",
+ "text": "a potential of [-y/(A*(x^2 + y^2)), x/(A*(x^2 + y^2)), 0]",
+ "problem": {
+  "operation": "potential",
+  "of": [
+   "list",
+   [
+    "divide",
+    [
+     "negate",
+     "y"
+    ],
+    [
+     "multiply",
+     "A",
+     [
+      "add",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "power",
+       "y",
+       2
+      ]
+     ]
+    ]
+   ],
+   [
+    "divide",
+    "x",
+    [
+     "multiply",
+     "A",
+     [
+      "add",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "power",
+       "y",
+       2
+      ]
+     ]
+    ]
+   ],
+   0
+  ],
+  "coordinates": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  },
+  "A": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "potential",
+     "of": [
+      "list",
+      [
+       "divide",
+       [
+        "negate",
+        "y"
+       ],
+       [
+        "multiply",
+        "A",
+        [
+         "add",
+         [
+          "power",
+          "x",
+          2
+         ],
+         [
+          "power",
+          "y",
+          2
+         ]
+        ]
+       ]
+      ],
+      [
+       "divide",
+       "x",
+       [
+        "multiply",
+        "A",
+        [
+         "add",
+         [
+          "power",
+          "x",
+          2
+         ],
+         [
+          "power",
+          "y",
+          2
+         ]
+        ]
+       ]
+      ],
+      0
+     ],
+     "coordinates": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: a potential of [-y/(A*(x^2 + y^2)), x/(A*(x^2 + y^2)), 0]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "potential"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "notes": "Only local: once around the axis it changes by 2 pi/A. The axis was put along z.",
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/2413687",
+  "license": "CC BY-SA 3.0",
+  "sha256": "89be52cc4981b9c689a466690bff19a4b5aa85da39321285a4d0cb3fdee40a14"
+ },
+ "converted": "by hand"
+}

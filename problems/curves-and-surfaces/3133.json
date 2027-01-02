@@ -1,0 +1,154 @@
+{
+ "id": 3133,
+ "name": "quadratic-parametrization-is-a-parabola",
+ "title": "Equation of a curve given by two quadratics",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "equations of curves",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The equation of (-a^2 + 150a, -3a^2 + 500a) in x and y.",
+ "text": "equation in x, y of [-a^2 + 150*a, -3*a^2 + 500*a]",
+ "problem": {
+  "operation": "implicitize",
+  "of": [
+   "list",
+   [
+    "add",
+    [
+     "negate",
+     [
+      "power",
+      "a",
+      2
+     ]
+    ],
+    [
+     "multiply",
+     150,
+     "a"
+    ]
+   ],
+   [
+    "add",
+    [
+     "multiply",
+     -3,
+     [
+      "power",
+      "a",
+      2
+     ]
+    ],
+    [
+     "multiply",
+     500,
+     "a"
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "a": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "implicitize",
+     "of": [
+      "list",
+      [
+       "add",
+       [
+        "negate",
+        [
+         "power",
+         "a",
+         2
+        ]
+       ],
+       [
+        "multiply",
+        150,
+        "a"
+       ]
+      ],
+      [
+       "add",
+       [
+        "multiply",
+        -3,
+        [
+         "power",
+         "a",
+         2
+        ]
+       ],
+       [
+        "multiply",
+        500,
+        "a"
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: equation in x, y of [-a^2 + 150*a, -3*a^2 + 500*a]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "locus",
+  "equation": "(y - 3*x)^2 - 7500*(y - 3*x) + 2500*x"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "notes": "The terms of degree 2 are a square, so it is a parabola.",
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/962352",
+  "license": "CC BY-SA 3.0",
+  "sha256": "8baa4a2defd2c811493e3355a9b5d5eade40eed93cdd59d2e0e7cbef15234f61"
+ },
+ "converted": "by hand"
+}

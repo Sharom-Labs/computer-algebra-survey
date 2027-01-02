@@ -1,0 +1,214 @@
+{
+ "id": 3150,
+ "name": "line-through-the-centroid",
+ "title": "The centroid is on the medians",
+ "since": "2027.1",
+ "topic": "geometry-proofs",
+ "secondary_topics": [],
+ "subtopic": "collinear points",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Whether the line from a corner through the centroid meets the opposite side in its middle. It does.",
+ "text": "is it true: ((a + c + f)/3 - a)*((d + g)/2 - b) - ((b + d + g)/3 - b)*((c + f)/2 - a) = 0",
+ "problem": {
+  "operation": "decide",
+  "claim": [
+   "eq",
+   [
+    "subtract",
+    [
+     "multiply",
+     [
+      "subtract",
+      [
+       "divide",
+       [
+        "add",
+        "a",
+        "c",
+        "f"
+       ],
+       3
+      ],
+      "a"
+     ],
+     [
+      "subtract",
+      [
+       "divide",
+       [
+        "add",
+        "d",
+        "g"
+       ],
+       2
+      ],
+      "b"
+     ]
+    ],
+    [
+     "multiply",
+     [
+      "subtract",
+      [
+       "divide",
+       [
+        "add",
+        "b",
+        "d",
+        "g"
+       ],
+       3
+      ],
+      "b"
+     ],
+     [
+      "subtract",
+      [
+       "divide",
+       [
+        "add",
+        "c",
+        "f"
+       ],
+       2
+      ],
+      "a"
+     ]
+    ]
+   ],
+   0
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "real"
+  },
+  "b": {
+   "domain": "real"
+  },
+  "c": {
+   "domain": "real"
+  },
+  "d": {
+   "domain": "real"
+  },
+  "f": {
+   "domain": "real"
+  },
+  "g": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "decide",
+     "claim": [
+      "eq",
+      [
+       "subtract",
+       [
+        "multiply",
+        [
+         "subtract",
+         [
+          "divide",
+          [
+           "add",
+           "a",
+           "c",
+           "f"
+          ],
+          3
+         ],
+         "a"
+        ],
+        [
+         "subtract",
+         [
+          "divide",
+          [
+           "add",
+           "d",
+           "g"
+          ],
+          2
+         ],
+         "b"
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "subtract",
+         [
+          "divide",
+          [
+           "add",
+           "b",
+           "d",
+           "g"
+          ],
+          3
+         ],
+         "b"
+        ],
+        [
+         "subtract",
+         [
+          "divide",
+          [
+           "add",
+           "c",
+           "f"
+          ],
+          2
+         ],
+         "a"
+        ]
+       ]
+      ],
+      0
+     ]
+    }
+   ],
+   "text": [
+    "s1: is it true: ((a + c + f)/3 - a)*((d + g)/2 - b) - ((b + d + g)/3 - b)*((c + f)/2 - a) = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "truth",
+  "value": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Expands to zero."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4242034",
+  "license": "CC BY-SA 4.0",
+  "sha256": "59eaf128030cf1478320e845fcc9ca689e094b86758d85e28061175199055c99"
+ },
+ "converted": "by hand"
+}

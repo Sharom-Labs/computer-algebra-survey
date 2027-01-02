@@ -1,0 +1,253 @@
+{
+ "id": 3132,
+ "name": "plane-through-the-cut-of-two-quadrics",
+ "title": "Plane that contains the cut of two surfaces",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "equations of curves",
+ "difficulties": [],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The plane with all points of x^2 + 2y^2 - z^2 + 3x = 1 and 2x^2 + 4y^2 - 2z^2 - 5y = 0.",
+ "text": "plane that contains all points with x^2 + 2*y^2 - z^2 + 3*x = 1, 2*x^2 + 4*y^2 - 2*z^2 - 5*y = 0",
+ "problem": {
+  "operation": "plane_of_curve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "add",
+       [
+        "power",
+        "x",
+        2
+       ],
+       [
+        "multiply",
+        2,
+        [
+         "power",
+         "y",
+         2
+        ]
+       ]
+      ],
+      [
+       "power",
+       "z",
+       2
+      ]
+     ],
+     [
+      "multiply",
+      3,
+      "x"
+     ]
+    ],
+    1
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "subtract",
+      [
+       "add",
+       [
+        "multiply",
+        2,
+        [
+         "power",
+         "x",
+         2
+        ]
+       ],
+       [
+        "multiply",
+        4,
+        [
+         "power",
+         "y",
+         2
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       2,
+       [
+        "power",
+        "z",
+        2
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      5,
+      "y"
+     ]
+    ],
+    0
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "plane_of_curve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "add",
+          [
+           "power",
+           "x",
+           2
+          ],
+          [
+           "multiply",
+           2,
+           [
+            "power",
+            "y",
+            2
+           ]
+          ]
+         ],
+         [
+          "power",
+          "z",
+          2
+         ]
+        ],
+        [
+         "multiply",
+         3,
+         "x"
+        ]
+       ],
+       1
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "add",
+          [
+           "multiply",
+           2,
+           [
+            "power",
+            "x",
+            2
+           ]
+          ],
+          [
+           "multiply",
+           4,
+           [
+            "power",
+            "y",
+            2
+           ]
+          ]
+         ],
+         [
+          "multiply",
+          2,
+          [
+           "power",
+           "z",
+           2
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         5,
+         "y"
+        ]
+       ],
+       0
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: plane that contains all points with x^2 + 2*y^2 - z^2 + 3*x = 1, 2*x^2 + 4*y^2 - 2*z^2 - 5*y = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "locus",
+  "equation": "6*x + 5*y - 2"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Twice the first equation minus the second."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1315019",
+  "license": "CC BY-SA 3.0",
+  "sha256": "54e9904f7869f9d0a2ae79f0b60f3ef690c472453f90c2b80f809978d8c659e8"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,574 @@
+{
+ "id": 3055,
+ "name": "pendulum-on-a-spinning-disk",
+ "title": "Spring pendulum on a spinning disk",
+ "since": "2027.1",
+ "topic": "mechanics",
+ "secondary_topics": [],
+ "subtopic": "equations of motion",
+ "difficulties": [
+  "size",
+  "trap"
+ ],
+ "asked_by": "physicist",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "p'', h'', and s'' of a mass on a spring of length l + s at the edge of a disk with radius R that turns with the speed O.",
+ "text": "accelerations of p, h, s (velocities vp, vh, vs) for the Lagrangian m/2*((-R*O*sin(O*t) + vs*sin(h)*cos(p) + (l + s)*(cos(h)*cos(p)*vh - sin(h)*sin(p)*vp))^2 + (R*O*cos(O*t) + vs*sin(h)*sin(p) + (l + s)*(cos(h)*sin(p)*vh + sin(h)*cos(p)*vp))^2 + (-vs*cos(h) + (l + s)*sin(h)*vh)^2) + m*g*(l + s)*cos(h) - k*s^2/2",
+ "problem": {
+  "operation": "accelerations",
+  "of": [
+   "subtract",
+   [
+    "add",
+    [
+     "multiply",
+     [
+      "divide",
+      "m",
+      2
+     ],
+     [
+      "add",
+      [
+       "power",
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "negate",
+          "R"
+         ],
+         "O",
+         [
+          "sin",
+          [
+           "multiply",
+           "O",
+           "t"
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         "vs",
+         [
+          "sin",
+          "h"
+         ],
+         [
+          "cos",
+          "p"
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "add",
+          "l",
+          "s"
+         ],
+         [
+          "subtract",
+          [
+           "multiply",
+           [
+            "cos",
+            "h"
+           ],
+           [
+            "cos",
+            "p"
+           ],
+           "vh"
+          ],
+          [
+           "multiply",
+           [
+            "sin",
+            "h"
+           ],
+           [
+            "sin",
+            "p"
+           ],
+           "vp"
+          ]
+         ]
+        ]
+       ],
+       2
+      ],
+      [
+       "power",
+       [
+        "add",
+        [
+         "multiply",
+         "R",
+         "O",
+         [
+          "cos",
+          [
+           "multiply",
+           "O",
+           "t"
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         "vs",
+         [
+          "sin",
+          "h"
+         ],
+         [
+          "sin",
+          "p"
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "add",
+          "l",
+          "s"
+         ],
+         [
+          "add",
+          [
+           "multiply",
+           [
+            "cos",
+            "h"
+           ],
+           [
+            "sin",
+            "p"
+           ],
+           "vh"
+          ],
+          [
+           "multiply",
+           [
+            "sin",
+            "h"
+           ],
+           [
+            "cos",
+            "p"
+           ],
+           "vp"
+          ]
+         ]
+        ]
+       ],
+       2
+      ],
+      [
+       "power",
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "negate",
+          "vs"
+         ],
+         [
+          "cos",
+          "h"
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "add",
+          "l",
+          "s"
+         ],
+         [
+          "sin",
+          "h"
+         ],
+         "vh"
+        ]
+       ],
+       2
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     "m",
+     "g",
+     [
+      "add",
+      "l",
+      "s"
+     ],
+     [
+      "cos",
+      "h"
+     ]
+    ]
+   ],
+   [
+    "divide",
+    [
+     "multiply",
+     "k",
+     [
+      "power",
+      "s",
+      2
+     ]
+    ],
+    2
+   ]
+  ],
+  "positions": [
+   "list",
+   "p",
+   "h",
+   "s"
+  ],
+  "velocities": [
+   "list",
+   "vp",
+   "vh",
+   "vs"
+  ],
+  "variable": "t"
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  },
+  "p": {
+   "domain": "real"
+  },
+  "h": {
+   "domain": "real"
+  },
+  "s": {
+   "domain": "real"
+  },
+  "vp": {
+   "domain": "real"
+  },
+  "vh": {
+   "domain": "real"
+  },
+  "vs": {
+   "domain": "real"
+  },
+  "R": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "O": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "l": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "m": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "k": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "g": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "accelerations",
+     "of": [
+      "subtract",
+      [
+       "add",
+       [
+        "multiply",
+        [
+         "divide",
+         "m",
+         2
+        ],
+        [
+         "add",
+         [
+          "power",
+          [
+           "add",
+           [
+            "multiply",
+            [
+             "negate",
+             "R"
+            ],
+            "O",
+            [
+             "sin",
+             [
+              "multiply",
+              "O",
+              "t"
+             ]
+            ]
+           ],
+           [
+            "multiply",
+            "vs",
+            [
+             "sin",
+             "h"
+            ],
+            [
+             "cos",
+             "p"
+            ]
+           ],
+           [
+            "multiply",
+            [
+             "add",
+             "l",
+             "s"
+            ],
+            [
+             "subtract",
+             [
+              "multiply",
+              [
+               "cos",
+               "h"
+              ],
+              [
+               "cos",
+               "p"
+              ],
+              "vh"
+             ],
+             [
+              "multiply",
+              [
+               "sin",
+               "h"
+              ],
+              [
+               "sin",
+               "p"
+              ],
+              "vp"
+             ]
+            ]
+           ]
+          ],
+          2
+         ],
+         [
+          "power",
+          [
+           "add",
+           [
+            "multiply",
+            "R",
+            "O",
+            [
+             "cos",
+             [
+              "multiply",
+              "O",
+              "t"
+             ]
+            ]
+           ],
+           [
+            "multiply",
+            "vs",
+            [
+             "sin",
+             "h"
+            ],
+            [
+             "sin",
+             "p"
+            ]
+           ],
+           [
+            "multiply",
+            [
+             "add",
+             "l",
+             "s"
+            ],
+            [
+             "add",
+             [
+              "multiply",
+              [
+               "cos",
+               "h"
+              ],
+              [
+               "sin",
+               "p"
+              ],
+              "vh"
+             ],
+             [
+              "multiply",
+              [
+               "sin",
+               "h"
+              ],
+              [
+               "cos",
+               "p"
+              ],
+              "vp"
+             ]
+            ]
+           ]
+          ],
+          2
+         ],
+         [
+          "power",
+          [
+           "add",
+           [
+            "multiply",
+            [
+             "negate",
+             "vs"
+            ],
+            [
+             "cos",
+             "h"
+            ]
+           ],
+           [
+            "multiply",
+            [
+             "add",
+             "l",
+             "s"
+            ],
+            [
+             "sin",
+             "h"
+            ],
+            "vh"
+           ]
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        "m",
+        "g",
+        [
+         "add",
+         "l",
+         "s"
+        ],
+        [
+         "cos",
+         "h"
+        ]
+       ]
+      ],
+      [
+       "divide",
+       [
+        "multiply",
+        "k",
+        [
+         "power",
+         "s",
+         2
+        ]
+       ],
+       2
+      ]
+     ],
+     "positions": [
+      "list",
+      "p",
+      "h",
+      "s"
+     ],
+     "velocities": [
+      "list",
+      "vp",
+      "vh",
+      "vs"
+     ],
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: accelerations of p, h, s (velocities vp, vh, vs) for the Lagrangian m/2*((-R*O*sin(O*t) + vs*sin(h)*cos(p) + (l + s)*(cos(h)*cos(p)*vh - sin(h)*sin(p)*vp))^2 + (R*O*cos(O*t) + vs*sin(h)*sin(p) + (l + s)*(cos(h)*sin(p)*vh + sin(h)*cos(p)*vp))^2 + (-vs*cos(h) + (l + s)*sin(h)*vh)^2) + m*g*(l + s)*cos(h) - k*s^2/2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "accelerations",
+  "range": {
+   "s": [
+    -0.1,
+    0.5
+   ],
+   "h": [
+    0.3,
+    1.2
+   ],
+   "l": [
+    1,
+    2
+   ]
+  }
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "notes": "The author adds the three velocities before squaring, and adds the potential energy instead of subtracting it; the problem here is the one that the picture of the system means.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Physics Stack Exchange",
+  "url": "https://physics.stackexchange.com/q/818137",
+  "license": "CC BY-SA 4.0",
+  "sha256": "526ee930dceca9a4490e096b028f34b5926898aeaac72b5e57dae2919f4bfb93"
+ },
+ "converted": "by hand"
+}

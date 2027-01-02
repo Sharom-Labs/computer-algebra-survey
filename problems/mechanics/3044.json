@@ -1,0 +1,251 @@
+{
+ "id": 3044,
+ "name": "block-on-a-sliding-wedge",
+ "title": "Block on a sliding wedge",
+ "since": "2027.1",
+ "topic": "mechanics",
+ "secondary_topics": [],
+ "subtopic": "equations of motion",
+ "difficulties": [],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The accelerations of the wedge and of the block for L = M v^2/2 + m((v + u)^2 tan(h)^2 + u^2)/2 + m g (x + y) tan(h).",
+ "text": "accelerations of x, y (velocities v, u) for the Lagrangian M*v^2/2 + m/2*((v + u)^2*tan(h)^2 + u^2) + m*g*(x + y)*tan(h)",
+ "problem": {
+  "operation": "accelerations",
+  "of": [
+   "add",
+   [
+    "divide",
+    [
+     "multiply",
+     "M",
+     [
+      "power",
+      "v",
+      2
+     ]
+    ],
+    2
+   ],
+   [
+    "multiply",
+    [
+     "divide",
+     "m",
+     2
+    ],
+    [
+     "add",
+     [
+      "multiply",
+      [
+       "power",
+       [
+        "add",
+        "v",
+        "u"
+       ],
+       2
+      ],
+      [
+       "power",
+       [
+        "tan",
+        "h"
+       ],
+       2
+      ]
+     ],
+     [
+      "power",
+      "u",
+      2
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    "m",
+    "g",
+    [
+     "add",
+     "x",
+     "y"
+    ],
+    [
+     "tan",
+     "h"
+    ]
+   ]
+  ],
+  "positions": [
+   "list",
+   "x",
+   "y"
+  ],
+  "velocities": [
+   "list",
+   "v",
+   "u"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "v": {
+   "domain": "real"
+  },
+  "u": {
+   "domain": "real"
+  },
+  "M": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "m": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "g": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "h": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "lt",
+   "h",
+   [
+    "divide",
+    3,
+    2
+   ]
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "accelerations",
+     "of": [
+      "add",
+      [
+       "divide",
+       [
+        "multiply",
+        "M",
+        [
+         "power",
+         "v",
+         2
+        ]
+       ],
+       2
+      ],
+      [
+       "multiply",
+       [
+        "divide",
+        "m",
+        2
+       ],
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "power",
+          [
+           "add",
+           "v",
+           "u"
+          ],
+          2
+         ],
+         [
+          "power",
+          [
+           "tan",
+           "h"
+          ],
+          2
+         ]
+        ],
+        [
+         "power",
+         "u",
+         2
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       "m",
+       "g",
+       [
+        "add",
+        "x",
+        "y"
+       ],
+       [
+        "tan",
+        "h"
+       ]
+      ]
+     ],
+     "positions": [
+      "list",
+      "x",
+      "y"
+     ],
+     "velocities": [
+      "list",
+      "v",
+      "u"
+     ]
+    }
+   ],
+   "text": [
+    "s1: accelerations of x, y (velocities v, u) for the Lagrangian M*v^2/2 + m/2*((v + u)^2*tan(h)^2 + u^2) + m*g*(x + y)*tan(h)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "accelerations"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4203476",
+  "license": "CC BY-SA 4.0",
+  "sha256": "fbe5e82e38bd2217332e0755b170dbc3606b398f762335a8ecf05192f83c5300"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,409 @@
+{
+ "id": 3089,
+ "name": "closed-curve-in-a-plane",
+ "title": "Line integral along a closed curve in a tilted plane",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "line integrals",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The integral of (y e^x, x^2 + e^x, z^2 e^z) along (cos t + 1, sin t + 1, 1 - cos t - sin t).",
+ "text": "integral of the field [y*exp(x), x^2 + exp(x), z^2*exp(z)] along [cos(t) + 1, sin(t) + 1, 1 - cos(t) - sin(t)], t from 0 to 2*pi",
+ "problem": {
+  "operation": "line_integral",
+  "of": [
+   "list",
+   [
+    "multiply",
+    "y",
+    [
+     "exp",
+     "x"
+    ]
+   ],
+   [
+    "add",
+    [
+     "power",
+     "x",
+     2
+    ],
+    [
+     "exp",
+     "x"
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "power",
+     "z",
+     2
+    ],
+    [
+     "exp",
+     "z"
+    ]
+   ]
+  ],
+  "curve": [
+   "list",
+   [
+    "add",
+    [
+     "cos",
+     "t"
+    ],
+    1
+   ],
+   [
+    "add",
+    [
+     "sin",
+     "t"
+    ],
+    1
+   ],
+   [
+    "subtract",
+    [
+     "subtract",
+     1,
+     [
+      "cos",
+      "t"
+     ]
+    ],
+    [
+     "sin",
+     "t"
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ],
+  "variable": "t",
+  "from": 0,
+  "to": [
+   "multiply",
+   2,
+   [
+    "const",
+    "pi"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "line_integral",
+     "of": [
+      "list",
+      [
+       "multiply",
+       "y",
+       [
+        "exp",
+        "x"
+       ]
+      ],
+      [
+       "add",
+       [
+        "power",
+        "x",
+        2
+       ],
+       [
+        "exp",
+        "x"
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "power",
+        "z",
+        2
+       ],
+       [
+        "exp",
+        "z"
+       ]
+      ]
+     ],
+     "curve": [
+      "list",
+      [
+       "add",
+       [
+        "cos",
+        "t"
+       ],
+       1
+      ],
+      [
+       "add",
+       [
+        "sin",
+        "t"
+       ],
+       1
+      ],
+      [
+       "subtract",
+       [
+        "subtract",
+        1,
+        [
+         "cos",
+         "t"
+        ]
+       ],
+       [
+        "sin",
+        "t"
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ],
+     "variable": "t",
+     "from": 0,
+     "to": [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: integral of the field [y*exp(x), x^2 + exp(x), z^2*exp(z)] along [cos(t) + 1, sin(t) + 1, 1 - cos(t) - sin(t)], t from 0 to 2*pi"
+   ]
+  },
+  {
+   "name": "from the definition",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "add",
+      [
+       "multiply",
+       [
+        "add",
+        [
+         "sin",
+         "t"
+        ],
+        1
+       ],
+       [
+        "exp",
+        [
+         "add",
+         [
+          "cos",
+          "t"
+         ],
+         1
+        ]
+       ],
+       [
+        "derivative",
+        [
+         "add",
+         [
+          "cos",
+          "t"
+         ],
+         1
+        ],
+        "t",
+        1
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "add",
+        [
+         "power",
+         [
+          "add",
+          [
+           "cos",
+           "t"
+          ],
+          1
+         ],
+         2
+        ],
+        [
+         "exp",
+         [
+          "add",
+          [
+           "cos",
+           "t"
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        "derivative",
+        [
+         "add",
+         [
+          "sin",
+          "t"
+         ],
+         1
+        ],
+        "t",
+        1
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "power",
+        [
+         "subtract",
+         [
+          "subtract",
+          1,
+          [
+           "cos",
+           "t"
+          ]
+         ],
+         [
+          "sin",
+          "t"
+         ]
+        ],
+        2
+       ],
+       [
+        "exp",
+        [
+         "subtract",
+         [
+          "subtract",
+          1,
+          [
+           "cos",
+           "t"
+          ]
+         ],
+         [
+          "sin",
+          "t"
+         ]
+        ]
+       ],
+       [
+        "derivative",
+        [
+         "subtract",
+         [
+          "subtract",
+          1,
+          [
+           "cos",
+           "t"
+          ]
+         ],
+         [
+          "sin",
+          "t"
+         ]
+        ],
+        "t",
+        1
+       ]
+      ]
+     ],
+     "variable": "t",
+     "from": 0,
+     "to": [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate (sin(t) + 1)*exp(cos(t) + 1)*derivative(cos(t) + 1, t, 1) + ((cos(t) + 1)^2 + exp(cos(t) + 1))*derivative(sin(t) + 1, t, 1) + (1 - cos(t) - sin(t))^2*exp(1 - cos(t) - sin(t))*derivative(1 - cos(t) - sin(t), t, 1) over t from 0 to 2*pi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "2*pi"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Integrated from the definition. Not compared with Mathematica yet."
+ },
+ "notes": "The formulas of the question are pictures; the components are read from the order of the terms in its code. All but x^2 dy is the gradient of y e^x + (z^2 - 2z + 2) e^z.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/55763787",
+  "license": "CC BY-SA 4.0",
+  "sha256": "182a98b4c384a7b1a12aae7bc05a3ade9c2d606df2d659c314251fdca8e1a592"
+ },
+ "converted": "by hand"
+}

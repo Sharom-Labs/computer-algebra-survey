@@ -1,0 +1,736 @@
+{
+ "id": 3098,
+ "name": "flux-of-a-curl-through-a-paraboloid",
+ "title": "Flux of a curl through a paraboloid",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "surface integrals",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The flux to the right (along +y) of the curl of (2xyz + 5z, e^x cos(yz), x^2 y) through y = 10 - x^2 - z^2, y >= 1.",
+ "text": "flux of [x^2 + y*exp(x)*sin(y*z), 5, exp(x)*cos(y*z) - 2*x*z] through [p*sin(t), 10 - p^2, p*cos(t)], p from 0 to 3 and t from 0 to 2*pi",
+ "problem": {
+  "operation": "surface_integral",
+  "of": [
+   "list",
+   [
+    "add",
+    [
+     "power",
+     "x",
+     2
+    ],
+    [
+     "multiply",
+     "y",
+     [
+      "exp",
+      "x"
+     ],
+     [
+      "sin",
+      [
+       "multiply",
+       "y",
+       "z"
+      ]
+     ]
+    ]
+   ],
+   5,
+   [
+    "subtract",
+    [
+     "multiply",
+     [
+      "exp",
+      "x"
+     ],
+     [
+      "cos",
+      [
+       "multiply",
+       "y",
+       "z"
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     2,
+     "x",
+     "z"
+    ]
+   ]
+  ],
+  "surface": [
+   "list",
+   [
+    "multiply",
+    "p",
+    [
+     "sin",
+     "t"
+    ]
+   ],
+   [
+    "subtract",
+    10,
+    [
+     "power",
+     "p",
+     2
+    ]
+   ],
+   [
+    "multiply",
+    "p",
+    [
+     "cos",
+     "t"
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ],
+  "ranges": [
+   "list",
+   [
+    "list",
+    "p",
+    0,
+    3
+   ],
+   [
+    "list",
+    "t",
+    0,
+    [
+     "multiply",
+     2,
+     [
+      "const",
+      "pi"
+     ]
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  },
+  "p": {
+   "domain": "real"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1",
+  "normal": "the cross product of the derivatives by the first and the second parameter"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "surface_integral",
+     "of": [
+      "list",
+      [
+       "add",
+       [
+        "power",
+        "x",
+        2
+       ],
+       [
+        "multiply",
+        "y",
+        [
+         "exp",
+         "x"
+        ],
+        [
+         "sin",
+         [
+          "multiply",
+          "y",
+          "z"
+         ]
+        ]
+       ]
+      ],
+      5,
+      [
+       "subtract",
+       [
+        "multiply",
+        [
+         "exp",
+         "x"
+        ],
+        [
+         "cos",
+         [
+          "multiply",
+          "y",
+          "z"
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        2,
+        "x",
+        "z"
+       ]
+      ]
+     ],
+     "surface": [
+      "list",
+      [
+       "multiply",
+       "p",
+       [
+        "sin",
+        "t"
+       ]
+      ],
+      [
+       "subtract",
+       10,
+       [
+        "power",
+        "p",
+        2
+       ]
+      ],
+      [
+       "multiply",
+       "p",
+       [
+        "cos",
+        "t"
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ],
+     "ranges": [
+      "list",
+      [
+       "list",
+       "p",
+       0,
+       3
+      ],
+      [
+       "list",
+       "t",
+       0,
+       [
+        "multiply",
+        2,
+        [
+         "const",
+         "pi"
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: flux of [x^2 + y*exp(x)*sin(y*z), 5, exp(x)*cos(y*z) - 2*x*z] through [p*sin(t), 10 - p^2, p*cos(t)], p from 0 to 3 and t from 0 to 2*pi"
+   ]
+  },
+  {
+   "name": "from the definition",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "integral",
+      [
+       "add",
+       [
+        "multiply",
+        [
+         "add",
+         [
+          "power",
+          [
+           "multiply",
+           "p",
+           [
+            "sin",
+            "t"
+           ]
+          ],
+          2
+         ],
+         [
+          "multiply",
+          [
+           "subtract",
+           10,
+           [
+            "power",
+            "p",
+            2
+           ]
+          ],
+          [
+           "exp",
+           [
+            "multiply",
+            "p",
+            [
+             "sin",
+             "t"
+            ]
+           ]
+          ],
+          [
+           "sin",
+           [
+            "multiply",
+            [
+             "subtract",
+             10,
+             [
+              "power",
+              "p",
+              2
+             ]
+            ],
+            [
+             "multiply",
+             "p",
+             [
+              "cos",
+              "t"
+             ]
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "subtract",
+         [
+          "multiply",
+          [
+           "derivative",
+           [
+            "subtract",
+            10,
+            [
+             "power",
+             "p",
+             2
+            ]
+           ],
+           "p",
+           1
+          ],
+          [
+           "derivative",
+           [
+            "multiply",
+            "p",
+            [
+             "cos",
+             "t"
+            ]
+           ],
+           "t",
+           1
+          ]
+         ],
+         [
+          "multiply",
+          [
+           "derivative",
+           [
+            "multiply",
+            "p",
+            [
+             "cos",
+             "t"
+            ]
+           ],
+           "p",
+           1
+          ],
+          [
+           "derivative",
+           [
+            "subtract",
+            10,
+            [
+             "power",
+             "p",
+             2
+            ]
+           ],
+           "t",
+           1
+          ]
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        5,
+        [
+         "subtract",
+         [
+          "multiply",
+          [
+           "derivative",
+           [
+            "multiply",
+            "p",
+            [
+             "cos",
+             "t"
+            ]
+           ],
+           "p",
+           1
+          ],
+          [
+           "derivative",
+           [
+            "multiply",
+            "p",
+            [
+             "sin",
+             "t"
+            ]
+           ],
+           "t",
+           1
+          ]
+         ],
+         [
+          "multiply",
+          [
+           "derivative",
+           [
+            "multiply",
+            "p",
+            [
+             "sin",
+             "t"
+            ]
+           ],
+           "p",
+           1
+          ],
+          [
+           "derivative",
+           [
+            "multiply",
+            "p",
+            [
+             "cos",
+             "t"
+            ]
+           ],
+           "t",
+           1
+          ]
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "subtract",
+         [
+          "multiply",
+          [
+           "exp",
+           [
+            "multiply",
+            "p",
+            [
+             "sin",
+             "t"
+            ]
+           ]
+          ],
+          [
+           "cos",
+           [
+            "multiply",
+            [
+             "subtract",
+             10,
+             [
+              "power",
+              "p",
+              2
+             ]
+            ],
+            [
+             "multiply",
+             "p",
+             [
+              "cos",
+              "t"
+             ]
+            ]
+           ]
+          ]
+         ],
+         [
+          "multiply",
+          2,
+          [
+           "multiply",
+           "p",
+           [
+            "sin",
+            "t"
+           ]
+          ],
+          [
+           "multiply",
+           "p",
+           [
+            "cos",
+            "t"
+           ]
+          ]
+         ]
+        ],
+        [
+         "subtract",
+         [
+          "multiply",
+          [
+           "derivative",
+           [
+            "multiply",
+            "p",
+            [
+             "sin",
+             "t"
+            ]
+           ],
+           "p",
+           1
+          ],
+          [
+           "derivative",
+           [
+            "subtract",
+            10,
+            [
+             "power",
+             "p",
+             2
+            ]
+           ],
+           "t",
+           1
+          ]
+         ],
+         [
+          "multiply",
+          [
+           "derivative",
+           [
+            "subtract",
+            10,
+            [
+             "power",
+             "p",
+             2
+            ]
+           ],
+           "p",
+           1
+          ],
+          [
+           "derivative",
+           [
+            "multiply",
+            "p",
+            [
+             "sin",
+             "t"
+            ]
+           ],
+           "t",
+           1
+          ]
+         ]
+        ]
+       ]
+      ],
+      "p",
+      0,
+      3
+     ],
+     "variable": "t",
+     "from": 0,
+     "to": [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate integral(((p*sin(t))^2 + (10 - p^2)*exp(p*sin(t))*sin((10 - p^2)*(p*cos(t))))*(derivative(10 - p^2, p, 1)*derivative(p*cos(t), t, 1) - derivative(p*cos(t), p, 1)*derivative(10 - p^2, t, 1)) + 5*(derivative(p*cos(t), p, 1)*derivative(p*sin(t), t, 1) - derivative(p*sin(t), p, 1)*derivative(p*cos(t), t, 1)) + (exp(p*sin(t))*cos((10 - p^2)*(p*cos(t))) - 2*(p*sin(t))*(p*cos(t)))*(derivative(p*sin(t), p, 1)*derivative(10 - p^2, t, 1) - derivative(10 - p^2, p, 1)*derivative(p*sin(t), t, 1)), p, 0, 3) over t from 0 to 2*pi"
+   ]
+  },
+  {
+   "name": "along the edge, by Stokes",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "line_integral",
+     "of": [
+      "list",
+      [
+       "add",
+       [
+        "multiply",
+        2,
+        "x",
+        "y",
+        "z"
+       ],
+       [
+        "multiply",
+        5,
+        "z"
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "exp",
+        "x"
+       ],
+       [
+        "cos",
+        [
+         "multiply",
+         "y",
+         "z"
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "power",
+        "x",
+        2
+       ],
+       "y"
+      ]
+     ],
+     "curve": [
+      "list",
+      [
+       "multiply",
+       3,
+       [
+        "sin",
+        "t"
+       ]
+      ],
+      1,
+      [
+       "multiply",
+       3,
+       [
+        "cos",
+        "t"
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ],
+     "variable": "t",
+     "from": 0,
+     "to": [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: integral of the field [2*x*y*z + 5*z, exp(x)*cos(y*z), x^2*y] along [3*sin(t), 1, 3*cos(t)], t from 0 to 2*pi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "45*pi"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Integrated from the definition. Not compared with Mathematica yet."
+ },
+ "notes": "Integrating over the surface directly leads to integrals without a closed form that cancel; along the edge, or through the flat disk y = 1, it is easy.",
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1203512",
+  "license": "CC BY-SA 3.0",
+  "sha256": "12f8f9797fb035d59856b5c9a6453af8f4a5312775d25d38b0ab43b5b4b06931"
+ },
+ "converted": "by hand"
+}

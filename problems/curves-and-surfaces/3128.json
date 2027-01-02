@@ -1,0 +1,189 @@
+{
+ "id": 3128,
+ "name": "parametrize-a-cubic-surface",
+ "title": "Parametric form of a cubic surface",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "equations of surfaces",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "A parametric form with two parameters of x^2 + y^2 - x^2 z + y^2 z + z^2 = 1.",
+ "text": "parametric form of x^2 + y^2 - x^2*z + y^2*z + z^2 - 1 = 0, in x, y, z",
+ "problem": {
+  "operation": "parametrize",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "subtract",
+       [
+        "add",
+        [
+         "power",
+         "x",
+         2
+        ],
+        [
+         "power",
+         "y",
+         2
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "power",
+         "x",
+         2
+        ],
+        "z"
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "power",
+        "y",
+        2
+       ],
+       "z"
+      ],
+      [
+       "power",
+       "z",
+       2
+      ]
+     ],
+     1
+    ],
+    0
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "parametrize",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "subtract",
+          [
+           "add",
+           [
+            "power",
+            "x",
+            2
+           ],
+           [
+            "power",
+            "y",
+            2
+           ]
+          ],
+          [
+           "multiply",
+           [
+            "power",
+            "x",
+            2
+           ],
+           "z"
+          ]
+         ],
+         [
+          "multiply",
+          [
+           "power",
+           "y",
+           2
+          ],
+          "z"
+         ],
+         [
+          "power",
+          "z",
+          2
+         ]
+        ],
+        1
+       ],
+       0
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: parametric form of x^2 + y^2 - x^2*z + y^2*z + z^2 - 1 = 0, in x, y, z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "parametrization",
+  "dimension": 2
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://github.com/Observatorio-de-Matematica/Maxima-References/blob/37a92d63e621a4cd189b67ac1161030055d0a250/mailing_list_2000-2016/2008.txt",
+  "license": null,
+  "sha256": "3d5d7a3e296119c16289f0c5a0e2d0550ed2f1833bbeb582076df73f3a976c64"
+ },
+ "converted": "by hand"
+}

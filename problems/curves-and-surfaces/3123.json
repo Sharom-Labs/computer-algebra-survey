@@ -1,0 +1,161 @@
+{
+ "id": 3123,
+ "name": "length-of-the-unit-circle",
+ "title": "Length of the unit circle",
+ "since": "2027.1",
+ "topic": "curves-and-surfaces",
+ "secondary_topics": [],
+ "subtopic": "length",
+ "difficulties": [],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "2 pi, from the parametric form.",
+ "text": "length of [cos(t), sin(t)], t from 0 to 2*pi",
+ "problem": {
+  "operation": "arc_length",
+  "curve": [
+   "list",
+   [
+    "cos",
+    "t"
+   ],
+   [
+    "sin",
+    "t"
+   ]
+  ],
+  "variable": "t",
+  "from": 0,
+  "to": [
+   "multiply",
+   2,
+   [
+    "const",
+    "pi"
+   ]
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "arc_length",
+     "curve": [
+      "list",
+      [
+       "cos",
+       "t"
+      ],
+      [
+       "sin",
+       "t"
+      ]
+     ],
+     "variable": "t",
+     "from": 0,
+     "to": [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: length of [cos(t), sin(t)], t from 0 to 2*pi"
+   ]
+  },
+  {
+   "name": "from the definition",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "sqrt",
+      [
+       "add",
+       [
+        "power",
+        [
+         "derivative",
+         [
+          "cos",
+          "t"
+         ],
+         "t",
+         1
+        ],
+        2
+       ],
+       [
+        "power",
+        [
+         "derivative",
+         [
+          "sin",
+          "t"
+         ],
+         "t",
+         1
+        ],
+        2
+       ]
+      ]
+     ],
+     "variable": "t",
+     "from": 0,
+     "to": [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate sqrt(derivative(cos(t), t, 1)^2 + derivative(sin(t), t, 1)^2) over t from 0 to 2*pi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "2*pi"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Calculated from the definition. Not compared with Mathematica yet."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/60708828",
+  "license": "CC BY-SA 4.0",
+  "sha256": "88be6f10a81d3f7b78aa937361c0b748e22a343201cacf4209f6fa8cec2f3a41"
+ },
+ "converted": "by hand"
+}

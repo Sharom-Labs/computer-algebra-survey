@@ -1,0 +1,187 @@
+{
+ "id": 3008,
+ "name": "spherical-wave-with-either-sign",
+ "title": "y'' + 2y'/x = B y",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "linear, second order",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "physicist",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The general solution, which must also hold for negative B and for B = 0.",
+ "text": "solve derivative(y(x), x, 2) + 2/x*derivative(y(x), x, 1) - B*y(x) = 0 for y",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "derivative",
+       [
+        "call",
+        "y",
+        "x"
+       ],
+       "x",
+       2
+      ],
+      [
+       "multiply",
+       [
+        "divide",
+        2,
+        "x"
+       ],
+       [
+        "derivative",
+        [
+         "call",
+         "y",
+         "x"
+        ],
+        "x",
+        1
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      "B",
+      [
+       "call",
+       "y",
+       "x"
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "variable": "x",
+  "functions": [
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "B": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "derivative",
+          [
+           "call",
+           "y",
+           "x"
+          ],
+          "x",
+          2
+         ],
+         [
+          "multiply",
+          [
+           "divide",
+           2,
+           "x"
+          ],
+          [
+           "derivative",
+           [
+            "call",
+            "y",
+            "x"
+           ],
+           "x",
+           1
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         "B",
+         [
+          "call",
+          "y",
+          "x"
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "variable": "x",
+     "functions": [
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(x), x, 2) + 2/x*derivative(y(x), x, 1) - B*y(x) = 0 for y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 2,
+  "special": [
+   {
+    "B": "0"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "notes": "B is any real number, so B = 0 is part of the question: there, the two exponentials are the same, and the solution is C1 + C2/x. For B < 0 the exponentials are a cosine and a sine.",
+ "source": {
+  "written_for": "MATLAB",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/3984322",
+  "license": "CC BY-SA 4.0",
+  "sha256": "42a7beecb99cf285a6a848e1a965b724fd01dc59394036b838ef0a41a9c55da9"
+ },
+ "converted": "by hand"
+}

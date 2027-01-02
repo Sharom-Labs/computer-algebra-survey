@@ -1,0 +1,215 @@
+{
+ "id": 3101,
+ "name": "laplacian-at-a-reentrant-corner",
+ "title": "Laplacian of a function with a corner singularity",
+ "since": "2027.1",
+ "topic": "vector-calculus",
+ "secondary_topics": [],
+ "subtopic": "operators in curved coordinates",
+ "difficulties": [],
+ "asked_by": "engineer",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The Laplacian of r^(2/3) (1 - x^2)(1 - y^2) sin(2t/3) in polar coordinates.",
+ "text": "laplacian of r^(2/3)*(1 - r^2*cos(t)^2)*(1 - r^2*sin(t)^2)*sin(2*t/3) in cylindrical coordinates",
+ "problem": {
+  "operation": "laplacian",
+  "of": [
+   "multiply",
+   [
+    "power",
+    "r",
+    [
+     "divide",
+     2,
+     3
+    ]
+   ],
+   [
+    "subtract",
+    1,
+    [
+     "multiply",
+     [
+      "power",
+      "r",
+      2
+     ],
+     [
+      "power",
+      [
+       "cos",
+       "t"
+      ],
+      2
+     ]
+    ]
+   ],
+   [
+    "subtract",
+    1,
+    [
+     "multiply",
+     [
+      "power",
+      "r",
+      2
+     ],
+     [
+      "power",
+      [
+       "sin",
+       "t"
+      ],
+      2
+     ]
+    ]
+   ],
+   [
+    "sin",
+    [
+     "divide",
+     [
+      "multiply",
+      2,
+      "t"
+     ],
+     3
+    ]
+   ]
+  ],
+  "coordinates": [
+   "list",
+   "r",
+   "t",
+   "z"
+  ],
+  "system": "cylindrical"
+ },
+ "symbols": {
+  "r": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "t": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1",
+  "components": "along the unit vectors of the coordinates"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "laplacian",
+     "of": [
+      "multiply",
+      [
+       "power",
+       "r",
+       [
+        "divide",
+        2,
+        3
+       ]
+      ],
+      [
+       "subtract",
+       1,
+       [
+        "multiply",
+        [
+         "power",
+         "r",
+         2
+        ],
+        [
+         "power",
+         [
+          "cos",
+          "t"
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       "subtract",
+       1,
+       [
+        "multiply",
+        [
+         "power",
+         "r",
+         2
+        ],
+        [
+         "power",
+         [
+          "sin",
+          "t"
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       "sin",
+       [
+        "divide",
+        [
+         "multiply",
+         2,
+         "t"
+        ],
+        3
+       ]
+      ]
+     ],
+     "coordinates": [
+      "list",
+      "r",
+      "t",
+      "z"
+     ],
+     "system": "cylindrical"
+    }
+   ],
+   "text": [
+    "s1: laplacian of r^(2/3)*(1 - r^2*cos(t)^2)*(1 - r^2*sin(t)^2)*sin(2*t/3) in cylindrical coordinates"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "vector_operation"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "notes": "The author works with arccos(x/r) in Cartesian coordinates, which divides by zero on y = 0. In polar coordinates nothing goes wrong there.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/73282031",
+  "license": "CC BY-SA 4.0",
+  "sha256": "6930c26b0a77190d59b8c574cc08496d44629213a500456ba07274e5856568ed"
+ },
+ "converted": "by hand"
+}

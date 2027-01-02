@@ -1,0 +1,190 @@
+{
+ "id": 3028,
+ "name": "conditions-at-two-times",
+ "title": "Conditions at two different times",
+ "since": "2027.1",
+ "topic": "systems-of-odes",
+ "secondary_topics": [],
+ "subtopic": "linear, constant coefficients",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The solution of f' = g, g' = -g with f(1) = 0 and g(0) = 1.",
+ "text": "solve derivative(f(t), t, 1) = g(t), derivative(g(t), t, 1) = -g(t) for f, g, f(1) = 0, g(0) = 1",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "f",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "call",
+     "g",
+     "t"
+    ]
+   ],
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "g",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "negate",
+     [
+      "call",
+      "g",
+      "t"
+     ]
+    ]
+   ]
+  ],
+  "variable": "t",
+  "initial": [
+   [
+    "f",
+    0,
+    1,
+    0
+   ],
+   [
+    "g",
+    0,
+    0,
+    1
+   ]
+  ],
+  "functions": [
+   "f",
+   "g"
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "f",
+  "g"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "f",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "call",
+        "g",
+        "t"
+       ]
+      ],
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "g",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "negate",
+        [
+         "call",
+         "g",
+         "t"
+        ]
+       ]
+      ]
+     ],
+     "variable": "t",
+     "initial": [
+      [
+       "f",
+       0,
+       1,
+       0
+      ],
+      [
+       "g",
+       0,
+       0,
+       1
+      ]
+     ],
+     "functions": [
+      "f",
+      "g"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(f(t), t, 1) = g(t), derivative(g(t), t, 1) = -g(t) for f, g, f(1) = 0, g(0) = 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 0
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1396476",
+  "license": "CC BY-SA 3.0",
+  "sha256": "264c1ea0f045d0f3e9738480a8745ca82d9ecedd98c9fbfde8b7416b70132de0"
+ },
+ "converted": "by hand"
+}
