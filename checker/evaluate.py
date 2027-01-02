@@ -161,7 +161,10 @@ def binder(head, a, env):
     if head == "derivative":
         return mp.diff(body, env[a[1]], a[2])
     if head == "integral" and len(a) == 4:
-        return area(body, value(a[2], env), value(a[3], env))
+        low, high, mark = value(a[2], env), value(a[3], env), "(in an integral)"
+        if mark in env:  # one rule for an inner integral, because many of them would take too long
+            return mp.quad(body, [low, high])
+        return area(lambda x: value(a[0], {**env, mark: True, a[1]: x}), low, high)
     if head in ("sum", "product"):
         low, high = value(a[2], env), value(a[3], env)
         if mp.isinf(high):
