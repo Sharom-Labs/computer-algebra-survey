@@ -174,7 +174,10 @@ def binder(head, a, env):
     if head == "derivative":
         return mp.diff(body, env[a[1]], a[2])
     if head == "integral" and len(a) == 4:
-        return mp.quad(body, [value(a[2], env), value(a[3], env)])
+        low, high, mark = value(a[2], env), value(a[3], env), "(in an integral)"
+        if mark in env:  # one rule for an inner integral, because many of them would take too long
+            return mp.quad(body, [low, high])
+        return area(lambda x: value(a[0], {**env, mark: True, a[1]: x}), low, high)
     if head in ("sum", "product"):
         low, high = value(a[2], env), value(a[3], env)
         if mp.isinf(high):
@@ -184,6 +187,20 @@ def binder(head, a, env):
             r = r + body(mp.mpf(k)) if head == "sum" else r * body(mp.mpf(k))
         return r
     raise Unknown(head)
+
+
+def area(f, low, high, depth=7):
+    """The integral. Where the function has a corner, as sqrt(1 - cos(t)) has at 2 pi, one rule for the whole range is wrong in the fifth
+    digit, so the range is cut in halves until the two parts can be trusted. Without a trusted number there is none."""
+    total, error = mp.quad(f, [low, high], error=True)
+    if mp.isinf(low) or mp.isinf(high) or error <= mp.mpf(10) ** -14 * (1 + abs(total)):
+        return total
+    if not depth:
+        if error > mp.mpf(10) ** -10 * (1 + abs(total)):
+            raise Undefined("the integral has no reliable number")
+        return total
+    middle = (low + high) / 2
+    return area(f, low, middle, depth - 1) + area(f, middle, high, depth - 1)
 
 
 def symbols(e, bound=()):

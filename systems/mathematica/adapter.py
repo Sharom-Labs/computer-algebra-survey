@@ -216,7 +216,7 @@ class Job:
 
     def answer(self, s, out):
         tree, op, r = out["tree"], s["operation"], self.reader.read
-        shown = self.readable(out["text"])[:2000]
+        shown = self.readable(re.sub(r"^survey\$unchanged\[(.*)\]$", r"\1", out["text"], flags=re.S))[:2000]
         kind = tree[0] if isinstance(tree, list) else None
         if given := area_files.first(STEPS["ANSWERS"].get(op, []), self, s, out):
             return {"shown": shown, **given}
@@ -300,6 +300,9 @@ def start(path, limit=None):
                             text=True, errors="replace", preexec_fn=(lambda: resource.setrlimit(resource.RLIMIT_CPU, (limit, limit + 1))) if limit else None)
 
 
+NOT_STARTED = 75  # survey.py stores nothing then: the problem stays "not run yet"
+
+
 def patiently(path, limit=None):
     """Starts a kernel and returns it with its first line of ours. The license allows only a few kernels at a time: one that ends
     before its first line never started, which says nothing about a problem, so we wait and try again."""
@@ -310,10 +313,12 @@ def patiently(path, limit=None):
             kernel.stdin.flush()
         for line in kernel.stdout:
             if line.startswith("@@"):
+                print("@@started", file=sys.stderr, flush=True)
                 return kernel, line
         kernel.wait()
+        print("@@waiting", file=sys.stderr, flush=True)  # survey.py doesn't count this time
         time.sleep(20)
-    sys.exit("the kernel didn't start")
+    sys.exit(NOT_STARTED)
 
 
 def series():

@@ -107,6 +107,24 @@ def operations():
 
 # ---------------------------------------------------------------- running
 
+STARTED = []  # our process groups
+
+
+def end_all(*_):
+    """Stopped from outside: take along what we started, which would hold a license and a processor otherwise."""
+    for child in STARTED:
+        if child.poll() is None:
+            os.killpg(child.pid, signal.SIGKILL)
+    sys.exit("stopped")
+
+
+NOT_STARTED = 75  # an adapter's exit code: the system never started, for example because every license was in use
+
+
+def not_started():
+    sys.exit("The system didn't start, so this problem has no result and stays \"not run yet\". Everything before it is stored; run the same command again later.")
+
+
 def run_job(system, python, args, home, job):
     path = [ROOT / "checker", ROOT / "systems/shared", *([Path(args.library).resolve()] if args.library else [])]
     env = {"PATH": "/usr/bin:/bin", "HOME": home, "RAYON_NUM_THREADS": "1", "PYTHONHASHSEED": "0", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONIOENCODING": "utf-8", "PYTHONPATH": ":".join(map(str, path)),
@@ -116,6 +134,7 @@ def run_job(system, python, args, home, job):
     output, errors = tempfile.TemporaryFile("w+", encoding="utf-8", errors="replace"), tempfile.TemporaryFile("w+", encoding="utf-8", errors="replace")
     child = subprocess.Popen(["nice", "-n", "10", python, str(ROOT / "systems" / system / "adapter.py")], stdin=subprocess.PIPE, stdout=output,
                              stderr=errors, text=True, env=env, cwd=home, start_new_session=True)
+    STARTED[:] = [c for c in STARTED if c.poll() is None] + [child]
     try:
         child.stdin.write(json.dumps(job))
         child.stdin.close()
@@ -127,13 +146,16 @@ def run_job(system, python, args, home, job):
         time.sleep(0.1)
         _, memory, paused = group_usage(child.pid)
         peak = max(peak, memory)
-        if paused:  # paused from outside: that time doesn't count
+        waiting = os.pread(errors.fileno(), 20, max(0, os.fstat(errors.fileno()).st_size - 10)).endswith(b"@@waiting\n")
+        if paused or waiting:  # paused from outside, or without a license so far: that time doesn't count
             started += time.monotonic() - before
         if peak > MEMORY_KB or time.monotonic() - started > WALL_SECONDS:
             stopped = "too much memory" if peak > MEMORY_KB else "too slow (wall time)"
             os.killpg(child.pid, signal.SIGKILL)
             break
     code = child.wait()
+    if code == NOT_STARTED:
+        not_started()
     output.seek(0), errors.seek(0)
     out, err = output.read(), errors.read()
     output.close(), errors.close()
@@ -159,8 +181,10 @@ class Series:
         self.end()
         env = {"PATH": "/usr/bin:/bin", "HOME": self.home, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONIOENCODING": "utf-8", "PYTHONPATH": f"{ROOT / 'checker'}:{ROOT / 'systems/shared'}", **({"SURVEY_PROGRAM": self.args.program} if self.args.program else {})}
         self.child = subprocess.Popen(["nice", "-n", "10", sys.executable, str(ROOT / "systems" / self.system / "adapter.py"), "series"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, env=env, start_new_session=True)
+        STARTED[:] = [c for c in STARTED if c.poll() is None] + [self.child]
         self.left = self.size
-        self.read(1800, None)  # ready
+        if "stopped" in self.read(3600, None)[0]:  # not ready: the adapter gives up by itself before that
+            not_started()
 
     def end(self):
         if self.child and self.child.poll() is None:
@@ -252,6 +276,8 @@ def line(problem, way, row):
 
 def run(args):
     from report import report
+    for s in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+        signal.signal(s, end_all)
     info = system_info(args.system)
     if SURVEY["status"] == "frozen" and edition_hash() != SURVEY["hash"]:
         sys.exit("The edition is frozen, but its files have changed. Results would not belong to it.")
@@ -300,19 +326,20 @@ def run(args):
                 sys.exit(f"This is another version than system.json says ({info['version']}).")
             v = report(p, w, raw)
             if v["summary"] not in ("right", "as asked", "not offered", "not supported yet"):
-                raw, v = other_styles(args, home, python, info, p, w, job, raw, v, log)
+                raw, v = other_styles(args, home, python, info, p, w, job, raw, v, log, series)
             rows[key] = {"id": key[0], "number": number(p), "way": key[1], **v, "answer": shown(raw), "date": datetime.date.today().isoformat(), "job": job_hash(job), "adapter": adapter, "raw": raw}
             print(line(p, w, rows[key]), flush=True)
             write(folder_of_run, head, rows.values(), topics, p["topic"])
 
 
-def other_styles(args, home, python, info, p, w, job, raw, v, log):
+def other_styles(args, home, python, info, p, w, job, raw, v, log, series=None):
     """Before an answer counts as wrong or incomplete, the system is asked again in the other documented styles that its adapter knows.
     The first right answer stands, otherwise the one in the usual style; the rest are listed in raw["also_asked"]."""
     from report import report
     tried, best = [], (raw, v)
     for style in info.get("styles", []):
-        other, private = run_job(args.system, python, args, home, {**job, "style": style})
+        again = {**job, "style": style}  # in the same kernel: a second one would wait for a licence while ours holds one and does nothing
+        other, private = series.run(again) if series else run_job(args.system, python, args, home, again)
         log.write(json.dumps({"id": p["id"], "way": w["name"], "style": style, **private}) + "\n")
         other.pop("version", None)
         if not other["steps"] and "stopped" not in other:

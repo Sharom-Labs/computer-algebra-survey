@@ -7,7 +7,7 @@ import re
 from collections import Counter
 from html import escape
 
-from survey import EDITION, ROOT, SURVEY, edition_hash, load, number as full_number, problems, stored_runs
+from survey import EDITION, RESULTS, ROOT, SURVEY, edition_hash, load, number as full_number, problems, stored_runs
 
 LABELS = [("right", "Right"), ("partly", "Right in part"), ("wrong", "Wrong"), ("none", "No answer")]
 GROUPS = {"right": "right", "wrong": "wrong", **dict.fromkeys(("as asked", "results missing", "condition dropped", "not simplified", "partly answered"), "partly")}
@@ -46,13 +46,13 @@ def asked(raw):
 
 
 def results_page(sections, records, stored):
-    answers = {}
+    answers, confirmed = {}, json.loads((RESULTS / "confirmed.json").read_text())
     for d in stored:
         for r in d["results"]:
-            answers.setdefault(r["id"], {}).setdefault(r["way"], {})[d["system"]] = {**{k: r[k] for k in ("summary", "outcome", "correct", "complete", "conditions", "form", "claims", "notes") if r[k] not in (None, [], {}, "not applicable")}, "group": "gap" if r["summary"] == GAP else GROUPS.get(r["summary"], "none"), "answer": r["answer"][:600], **asked(r["raw"])}
+            answers.setdefault(r["id"], {}).setdefault(r["way"], {})[d["system"]] = {**{k: r[k] for k in ("summary", "outcome", "correct", "complete", "conditions", "form", "claims", "notes") if r[k] not in (None, [], {}, "not applicable")}, "group": "gap" if r["summary"] == GAP else GROUPS.get(r["summary"], "none"), "answer": r["answer"][:600], **asked(r["raw"]), **({"confirmed": c} if r["summary"] == "wrong" and (c := confirmed.get(d["system"], {}).get(f"{r['id']} {r['way']}")) else {})}
     systems = [{**{k: d[k] for k in ("system", "name", "version", "build", "machine")}, "dates": sorted({r["date"] for r in d["results"]})} for d in stored]
     kept = ("id", "name", "title", "topic", "secondary_topics", "subtopic", "difficulties", "origin", "origin_kind", "wanted", "text", "approach")
-    rows = [{**{k: p[k] for k in kept if k in p}, "number": full_number(p), "reference": p["reference"], "ways": [{"name": w["name"], "text": w["text"], "answers": answers.get(p["id"], {}).get(w["name"], {})} for w in p["ways"]],
+    rows = [{**{k: p[k] for k in kept if k in p}, "number": full_number(p), **({"notes": n} if (n := re.sub(r" *Level: \w+\.", "", p.get("notes", "")).strip()) else {}), "reference": p["reference"], "ways": [{"name": w["name"], "text": w["text"], "answers": answers.get(p["id"], {}).get(w["name"], {})} for w in p["ways"]],
              "for": p["source"]["written_for"], "site": p["source"]["site"], "url": p["source"]["url"], "license": p["source"]["license"]} for p in records]
     data = {"edition": EDITION, "trial": SURVEY["trial"], "hash": edition_hash(), "systems": systems, "problems": rows, "sections": sections}
     fill("results.template.html", "results.html", name=SURVEY["name"], data=json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"))

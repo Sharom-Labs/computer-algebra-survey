@@ -189,6 +189,8 @@ class SymPyInterface:
             if isinstance(claim, S.Eq):
                 verdict = S.simplify(claim.lhs - claim.rhs)
                 verdict = True if verdict == 0 else verdict.is_zero
+                if verdict is None:  # the tutorial's second way: numbers at random points can refute a claim
+                    verdict = claim.lhs.equals(claim.rhs)
             else:
                 verdict = S.simplify(claim)
                 verdict = bool(verdict) if verdict in (S.true, S.false) else None
@@ -239,7 +241,8 @@ class SymPyInterface:
                     return r, {"kind": "none", "why": f"unsolved: {part}"[:200]}
             return r, {"kind": "solutions", "cases": [case]}
         try:
-            r = S.solve(equations, unknowns, dict=True)
+            # one equation is given as it is, not as a list: the documentation's form, and the list form loses some solutions
+            r = S.solve(equations[0], unknowns[0], dict=True) if len(equations) == len(unknowns) == 1 else S.solve(equations, unknowns, dict=True)
         except NotImplementedError as error:
             return None, {"kind": "none", "why": f"unsolved: {error}"[:200]}
         solutions = []
