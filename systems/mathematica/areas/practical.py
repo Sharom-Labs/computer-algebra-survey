@@ -100,7 +100,7 @@ def generated(job, step, out):
     include = f"{folder}/IncludeFiles/C"
     if set(re.findall(r"\b([A-Za-z]\w*)\(", got["text"])) <= C_NAMES:
         return run(back(got["text"]), "expression", '#include "mdefs.h"\n', [f"-I{include}"], [include])
-    if "MainEvaluate" in got["c"] or "Initialize_surveyf" not in got["c"]:
+    if "MainEvaluate" in got["c"] or "evaluateFunctionExpression" in got["c"] or "Initialize_surveyf" not in got["c"]:
         return {"kind": "none", "why": "not supported yet: neither CForm with its header nor Compile can write all of it as C"}
     machine = "MacOSX-ARM64" if os.uname().machine == "arm64" else "MacOSX-x86-64" if sys.platform == "darwin" else "Linux-x86-64"
     kind = "mint" if re.search(r"mint \*Res", got["c"]) else "mreal"
