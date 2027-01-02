@@ -101,7 +101,7 @@ class _Member:
                     rows.append([c / size for c in row])
             while rows:  # elimination with the largest pivot
                 i, j = max(((i, j) for i in range(len(rows)) for j in range(len(rows[0]))), key=lambda ij: abs(rows[ij[0]][ij[1]]))
-                if abs(rows[i][j]) < 1e-9:
+                if abs(rows[i][j]) < 1e-15:
                     break
                 pivot, rank = rows[i], rank + 1
                 rows = [[x - r[j] / pivot[j] * y for x, y in zip(r, pivot)] for k, r in enumerate(rows) if k != i]
@@ -136,6 +136,15 @@ def _covered(wanted, members, names, variables, points):
         return all(same(f[n](*(p[v] for v in variables)), value(wanted[n], p), 1e-9) for n in names)
     for m in members:
         starts = [None] if not m.constants else [mp.mpf(s) for s in ("0.1", -1, 1, 3, -4)] if len(m.constants) == 1 and not m.arbitrary else []
+        if m.constants and len(m.constants) <= 2 and not m.arbitrary:
+            kept = dict(m.numbers)
+            m.numbers.update({c: mp.mpf(0) for c in m.constants})
+            try:
+                if all(close(m, q) for q in points[:4]):
+                    return True
+            except (Undefined, ZeroDivisionError, OverflowError):
+                pass
+            m.numbers.update(kept)
         for start in starts:
             try:
                 if start is not None:
@@ -202,7 +211,8 @@ def _differential(problem, check, goal, answer, points):
             for p in points[:4]:
                 try:
                     most = max(most, m.rank(p, order))
-                    break
+                    if most >= want:
+                        break
                 except Undefined:
                     continue
         if most < want:
