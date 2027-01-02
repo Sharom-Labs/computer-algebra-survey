@@ -290,6 +290,10 @@ def main():
         answer_ = {"steps": [{"name": "s1", "kind": "solutions", "cases": [{"solutions": [{"y": parse(f"C1*10^300*exp({factor}*x)")}], "complete": True}]}]}
         if (got := report(steep, {"name": "direct"}, answer_)["summary"]) not in (wanted, "not confirmed yet"):
             faults.append(f"10^300*exp({factor}*x) for y' = y is judged: {got}, not {wanted}")
+    for equations, wanted in (("[x = 2, y = 3]", "condition dropped"), ("[x = 2, y = 3, y = 1]", "wrong"), ("[x = 2, y = 3, y^2 = 9]", "condition dropped"), ("[x = 3, y = 3]", "wrong")):  # x = 2, and no word about y
+        two = question("solve", {"method": "solutions", "none": "for general values of the parameters"}, {k: {"domain": "complex"} for k in "xy"}, equations=equations, unknowns="[x]")
+        if (got := report(two, {"name": "direct"}, {"steps": [{"name": "s1", **roots("2")}]})["summary"]) != wanted:
+            faults.append(f"x = 2 for {equations} is judged: {got}, not {wanted}")
     flat = question("solve_ode", {"method": "ode", "constants": 2, "linear": True}, {"x": {"domain": "real"}}, equations=parse("[derivative(y(x), x, 2) = y(x)]", ["y"]), functions=["y"], variable="x")
     flat["functions"] = ["y"]
     for text, wanted in (("C1*10^300*exp(x) + C2*10^-300*exp(-x)", "right"), ("C1*10^300*exp(x) + C2*10^-300*exp(x)", "results missing"), ("C1*exp(x) + C2*(sin(x)^2 + cos(x)^2 - 1)", "results missing")):

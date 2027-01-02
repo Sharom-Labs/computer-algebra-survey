@@ -414,7 +414,7 @@ def main():
         from build import build
         return build()
     own = environment("checker", ROOT / "checker/requirements.txt")
-    if Path(sys.prefix) != ENVIRONMENTS / "checker":
+    if Path(sys.prefix).resolve() != (ENVIRONMENTS / "checker").resolve():
         os.execv(own, [own, str(ROOT / "survey.py"), *sys.argv[1:]])
     sys.path[:0] = [str(ROOT / "checker"), str(ROOT / "tests"), str(ROOT / "site")]
     sys.dont_write_bytecode = True

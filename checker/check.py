@@ -3,6 +3,7 @@
 `findings` says separately whether an answer is correct, whether it is complete, and how it treats its conditions.
 "Correct" is strong numeric evidence at many points, not a proof; "not correct" comes with a point that shows it.
 """
+import itertools
 import random
 import signal
 
@@ -462,6 +463,24 @@ def entries(eq):
     return [["eq", x, y] for x, y in zip(left, right)] if [len(x) for x in eq[1][1:]] == [len(x) for x in eq[2][1:]] else [eq]
 
 
+def where_they_hold(equations, points, declared):
+    """Points where these equations, which contain only parameters, hold: some parameters are changed until they do. None if that fails."""
+    names, out = sorted(set().union(*map(symbols, equations))), []
+    fits = lambda env: all(same(value(e[1], env), value(e[2], env), mp.mpf(10) ** -20) for e in equations)
+    for p in points[:4]:
+        for some in itertools.islice(itertools.combinations(names, min(len(names), len(equations))), 20):
+            try:
+                gap = lambda *x: [mp.mpmathify(value(e[1], env) - value(e[2], env)) for env in [{**p, **dict(zip(some, x))}] for e in equations]
+                x = mp.findroot(gap if len(some) > 1 or len(equations) > 1 else lambda t: gap(t)[0], [p[u] for u in some] if len(some) > 1 or len(equations) > 1 else p[some[0]], maxsteps=40)
+                there = {**p, **dict(zip(some, [mp.re(t) if abs(mp.im(t)) < mp.mpf(10) ** -25 else t for t in (x if isinstance(x, mp.matrix) else [x])]))}
+                if fits(there) and not any(outside(there[u], declared.get(u, {})) for u in some):
+                    out.append(there)
+                    break
+            except (Undefined, Unknown, ValueError, ZeroDivisionError, OverflowError, TypeError):
+                continue
+    return out
+
+
 def solutions(problem, check, goal, answer, points, tolerance):
     unknowns, equations = goal["unknowns"][1:], [x for e in goal["equations"][1:] for x in entries(e)]
     params = set().union(*(symbols(e) for e in equations)) - set(unknowns)
@@ -591,6 +610,20 @@ def solutions(problem, check, goal, answer, points, tolerance):
     if unstated and not any(allowed):
         return found("no", "not known", "none stated", correct_why=unstated[0])
     if fails and not good:
+        # equations without any unknown say for which parameters there is a solution; an answer that is right there dropped that condition
+        bare = [e for e in equations if e[0] == "eq" and symbols(e) and not symbols(e) & set(unknowns)]
+        right = 0
+        for p in where_they_hold(bare, points, problem["symbols"]) if bare else ():
+            try:
+                wrong = at(p, None)[0]
+            except (Excluded, Undefined):
+                continue
+            if wrong:
+                break
+            right += 1
+        else:
+            if right:
+                return found("yes", "not known", "dropped", conditions_why=f"right only where {' and '.join(map(show, bare))[:200]}, and the answer doesn't say so")
         return found("no", "not known", "stated but wrong" if states else "none stated", correct_why=fails)
     if not good:
         return found("undecided", "not known", "needlessly narrow" if left_out else "not known", correct_why=left_out or note, conditions_why=left_out)

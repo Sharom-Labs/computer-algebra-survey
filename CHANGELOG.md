@@ -20,6 +20,8 @@ Not frozen; anything may still change.
 - Two corrections to the checker, both in favor of a system: a case that a system leaves unsolved was read as "no solution", and a condition on very small numbers, such as a coefficient of 10^-14 that isn't 0, was taken for one on 0.
 - Both pages let a reader choose which systems their tables show. The choice is part of the address.
 - "No solution" counts as right where the problem has none for general values of its parameters (eight random problems say so now).
+- SymPy 1.14.0 has now run every problem, and its wrong answers were repeated by hand.
+- A solution that is right only where an equation without any unknown holds, and doesn't say so, is a dropped condition. If that equation can never hold, the answer is wrong.
 - Mathematica has now run every problem, also those of calculus and probability, and those about several cores.
 - Mathematica has now run the 238 problems drawn at random.
 - The checker judges each part of a general solution alone as well, tests families at values that their own conditions allow, and measures rounding against the size of the terms.

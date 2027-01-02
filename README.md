@@ -27,7 +27,7 @@ python3 survey.py check                  # checks the records, the checker, and 
 | sympy-Bela 0.1.8 | `run bela` | yes |
 | Mathematica 15.0.0 | `run mathematica`, with your own Mathematica or Wolfram Engine | yes |
 | Verin, commit b5702186f | `run verin --python PATH`, with a package you built | yes, from a debug build |
-| SymPy 1.14.0 | `run sympy` | not yet |
+| SymPy 1.14.0 | `run sympy` | yes |
 
 ## What is where
 
