@@ -424,9 +424,10 @@ def solutions(problem, check, goal, answer, points, tolerance):
     states = any(c.get("condition") not in (None, ["const", "true"]) for c in answer["cases"]) or any(conditional(x) for c in answer["cases"] for s in c.get("solutions", []) for x in s.values())
     says_all = all(c.get("complete", True) for c in answer["cases"])
 
-    def at(env, known):
-        """(what is wrong, what is missing, is the whole set known?) at one point; Excluded if no case holds there."""
-        here, loose = env, []
+    def at(env, known, listed=False):
+        """(what is wrong, what is missing, is the whole set known?) at one point; Excluded if no case holds there. At a `listed`
+        special point, a formula without a value gives no solution, and if there is one, a condition was dropped."""
+        here, loose, lost = env, [], []
         env = {k: x for k, x in env.items() if k not in unknowns}
         case, got = chosen(answer["cases"], env), []
         if case is None:
@@ -438,6 +439,10 @@ def solutions(problem, check, goal, answer, points, tolerance):
                 got.append(({u: answered(lambda: value(row[u], env)) for u in unknowns}, text))
             except Excluded:
                 pass
+            except Undefined:
+                if not listed:
+                    raise
+                lost.append(text)
         for s in case.get("solutions", []):
             # an unknown that is missing, or equal to itself, may have any value: take the one of this point
             free = [u for u in unknowns if s.get(u, u) == u]
@@ -473,6 +478,8 @@ def solutions(problem, check, goal, answer, points, tolerance):
         missing = [] if loose else [w for w in want if not any(all(same(s[u], w[u], max(tolerance, 1e-10)) for u in unknowns) for s, _ in got)]
         if loose:
             return "", "", False
+        if missing and lost:
+            return "", f"{text_of(missing[0], unknowns)}{where}, where {lost[0][:120]} has no value", whole
         if missing and not got:
             # "no solution" is itself a claim, and here it is false
             return f"says that there is no solution{where}, but {text_of(missing[0], unknowns)} is one", "", whole
@@ -506,7 +513,7 @@ def solutions(problem, check, goal, answer, points, tolerance):
     dropped = ""
     for p, known in special_points(check, samples(problem, problem["symbols"])):
         try:
-            wrong, lacks, _ = at(p, known)
+            wrong, lacks, _ = at(p, known, listed=bool(known))
         except Undefined:
             continue
         dropped = dropped or wrong or (lacks and f"missing {lacks}")

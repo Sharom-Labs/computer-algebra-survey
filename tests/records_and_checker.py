@@ -113,6 +113,7 @@ def roots(*values):
     return {"kind": "solutions", "cases": [{"solutions": [{"x": parse(v)} for v in values], "complete": True}]}
 
 
+QUADRATIC = question("solve", {"method": "solutions", "special": [{"a": "0", "known": [{"x": "-c/b"}]}]}, {k: {"domain": "real"} for k in "abcx"}, equations="[a*x^2 + b*x + c = 0]", unknowns="[x]")
 # mistakes that the checker once let through: (what, question, answer, a field of the findings, what it has to be)
 ONCE_MISSED = [
     ("the last of 20 digits", question("compute", {"method": "equals", "value": "100000000000000000039"}, of="10^20 + 39"), {"kind": "value", "value": 100000000000000000038}, "correct", "no"),
@@ -121,6 +122,8 @@ ONCE_MISSED = [
     *((f"a solution that isn't {sign or domain}", question("solve", {"method": "solutions", "known": [{"x": "2"}]}, {"x": {"domain": domain, **({"sign": sign} if sign else {})}}, equations=f"[{e} = 0]", unknowns="[x]"), roots("2", other), "correct", "no")
       for domain, sign, e, other in (("real", "nonnegative", "x^2 - x - 2", "-1"), ("natural", None, "x^2 - x - 2", "-1"), ("integer", None, "2*x^2 - 5*x + 2", "1/2"), ("complex", "nonzero", "x^2 - 2*x", "0"))),
     ("0 where nonnegative is asked", question("solve", {"method": "solutions", "known": [{"x": "2"}, {"x": "0"}]}, {"x": {"domain": "real", "sign": "nonnegative"}}, equations="[x^2 - 2*x = 0]", unknowns="[x]"), roots("2", "0"), "correct", "yes"),
+    ("a formula that has no value for a = 0", QUADRATIC, roots("(-b + sqrt(b^2 - 4*a*c))/(2*a)", "(-b - sqrt(b^2 - 4*a*c))/(2*a)"), "conditions", "dropped"),
+    ("a formula that holds for a = 0 too", QUADRATIC, {"kind": "solutions", "cases": [{**roots("-c/b")["cases"][0], "condition": parse("a = 0")}, roots("(-b + sqrt(b^2 - 4*a*c))/(2*a)", "(-b - sqrt(b^2 - 4*a*c))/(2*a)")["cases"][0]]}, "conditions", "all stated"),
 ]
 
 
