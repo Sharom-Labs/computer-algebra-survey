@@ -454,6 +454,20 @@ def solutions(problem, check, goal, answer, points, tolerance):
     points = points if params else points[:1] or [{}]
     states = any(c.get("condition") not in (None, ["const", "true"]) for c in answer["cases"]) or any(conditional(x) for c in answer["cases"] for s in c.get("solutions", []) for x in s.values())
     says_all = all(c.get("complete", True) for c in answer["cases"])
+    unstated, allowed = [], []  # families with letters that solve the equations, and give values that the problem doesn't allow for some of the letters
+
+    def has_member(row, free, env):
+        """Does the family give allowed values for all unknowns anywhere?"""
+        rng, kind = random.Random(5), {u: problem["symbols"].get(u, {}) for u in unknowns}
+        tries = [{u: value(tree(w[u]), {}) for u in free} for w in check.get("members", [])]
+        tries += [{u: mp.mpf(rng.randint(-12, 12)) if kind[u].get("domain") in ("integer", "natural") else mp.mpf(rng.uniform(-6, 6)) for u in free} for _ in range(300)]
+        for t in tries:
+            try:
+                if not any(outside(value(row[u], {**env, **t}), kind[u]) for u in unknowns):
+                    return True
+            except (Undefined, Excluded, ZeroDivisionError, OverflowError):
+                pass
+        return False
 
     def at(env, known, listed=False):
         """(what is wrong, what is missing, is the whole set known?) at one point; Excluded if no case holds there. At a `listed`
@@ -464,10 +478,10 @@ def solutions(problem, check, goal, answer, points, tolerance):
         if case is None:
             raise Excluded("outside the conditions")
 
-        def add(row, env, text):
+        def add(row, env, text, free=()):
             # a solution with its own condition is none where the condition doesn't hold
             try:
-                got.append(({u: answered(lambda: value(row[u], env)) for u in unknowns}, text))
+                got.append(({u: answered(lambda: value(row[u], env)) for u in unknowns}, text, row, free))
             except Excluded:
                 pass
             except Undefined:
@@ -478,14 +492,14 @@ def solutions(problem, check, goal, answer, points, tolerance):
             # an unknown that is missing, or equal to itself, may have any value: take the one of this point
             free = [u for u in unknowns if s.get(u, u) == u]
             if len(free) < len(unknowns) and not any(u in symbols(s[u]) for u in unknowns if u not in free):
-                add({**s, **{u: u for u in free}}, {**env, **{u: here[u] for u in free}}, show(["list", *(s.get(u, u) for u in unknowns)]))
+                add({**s, **{u: u for u in free}}, {**env, **{u: here[u] for u in free}}, show(["list", *(s.get(u, u) for u in unknowns)]), free)
                 loose.extend(free)
         for family in case.get("families", []):
             for n in range(-4, 5):
                 add(family["element"], {**env, **{p: mp.mpf(n) for p in family["parameters"]}}, f"member {n} of a family")
         where = point_text(env, params)
         where = f" at {where}" if where else ""
-        for s, text in got:
+        for s, text, row, free in got:
             for eq in equations:
                 try:
                     left, right = value(eq[1], {**env, **s}), value(eq[2], {**env, **s})
@@ -499,6 +513,10 @@ def solutions(problem, check, goal, answer, points, tolerance):
                 if check.get("extra_allowed"):
                     continue
                 if isinstance(x, (mp.mpf, mp.mpc)) and outside(x, d):
+                    if free:  # right wherever the values are allowed, and the answer doesn't say where that is
+                        unstated.append(f"{u} = {mp.nstr(x, 6)} is {outside(x, d)}{where}, and the answer doesn't say for which letters it is allowed")
+                        allowed.append(has_member(row, free, env))
+                        break
                     return f"{u} = {mp.nstr(x, 6)} is {outside(x, d)}{where}", "", False
         whole = known is not None
         if known is not None:
@@ -506,7 +524,7 @@ def solutions(problem, check, goal, answer, points, tolerance):
         else:
             roots, whole = search(problem, goal, env)
             want = [{unknowns[0]: r} for r in roots]
-        missing = [] if loose else [w for w in want if not any(all(same(s[u], w[u], max(tolerance, 1e-10)) for u in unknowns) for s, _ in got)]
+        missing = [] if loose else [w for w in want if not any(all(same(s[u], w[u], max(tolerance, 1e-10)) for u in unknowns) for s, *_ in got)]
         if loose:
             return "", "", False
         if missing and lost:
@@ -517,7 +535,7 @@ def solutions(problem, check, goal, answer, points, tolerance):
         if missing:
             return "", f"{text_of(missing[0], unknowns)}{where}", whole
         distinct = []
-        for s, _ in got:
+        for s, *_ in got:
             if not any(all(same(s[u], d[u], 1e-10) for u in unknowns) for d in distinct):
                 distinct.append(s)
         if "count" in check and len(distinct) < check["count"]:
@@ -540,11 +558,13 @@ def solutions(problem, check, goal, answer, points, tolerance):
             fails = fails or wrong
             continue
         good, whole, missing = good + 1, whole and all_known, missing or lacks
+    if unstated and not any(allowed):
+        return found("no", "not known", "none stated", correct_why=unstated[0])
     if fails and not good:
         return found("no", "not known", "stated but wrong" if states else "none stated", correct_why=fails)
     if not good:
         return found("undecided", "not known", "needlessly narrow" if left_out else "not known", correct_why=left_out or note, conditions_why=left_out)
-    dropped = fails  # solutions for a part of the values of the letters, and the answer doesn't say so
+    dropped = fails or "".join(unstated[:1])  # solutions for a part of the values of the letters, and the answer doesn't say so
     for p, known in special_points(check, samples(problem, problem["symbols"])):
         try:
             wrong, lacks, _ = at(p, known, listed=bool(known))

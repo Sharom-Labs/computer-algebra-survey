@@ -10,7 +10,7 @@ import math
 from fractions import Fraction
 
 import mpmath as mp
-from check import Excluded, answered, found, tree
+from check import Excluded, answered, found, same, tree
 from evaluate import Undefined, Unknown, real, symbols, value
 from exact import WHOLE, exact
 from expressions import show
@@ -223,12 +223,21 @@ def _integer(e, env):
         return int(mp.nint(x))
 
 
+def _solves_as_fractions(row, unknowns, env, equations):
+    """Only the kind of number is wrong: the equations hold."""
+    try:
+        s = {u: answered(lambda: value(row[u], {k: mp.mpf(v) for k, v in env.items()})) for u in unknowns}
+        return all(same(value(e[1], s), value(e[2], s), 1e-15) for e in equations)
+    except (Undefined, Unknown, ZeroDivisionError):
+        return False
+
+
 def _integer_solutions(problem, check, goal, answer, points):
     """`known`: all solutions, or some of them if `infinite`; then each must be a member of a family that the answer gives."""
     unknowns, claims = goal["unknowns"][1:], [*goal["equations"][1:], *problem.get("assume", [])]
     known = [tuple(exact(tree(k[u])) for u in unknowns) for k in check["known"]]
     signs = {"positive": lambda x: x > 0, "negative": lambda x: x < 0, "nonnegative": lambda x: x >= 0, "nonzero": lambda x: x != 0}
-    got, rows = set(), []
+    got, rows, unstated = set(), [], ""
     for c in answer["cases"]:
         rows += [(s, ()) for s in c.get("solutions", [])] + [(f["element"], tuple(f["parameters"])) for f in c.get("families", [])]
     for row, names in rows:
@@ -241,24 +250,39 @@ def _integer_solutions(problem, check, goal, answer, points):
             except Excluded:
                 continue
             except (ValueError, OverflowError) as error:
+                if free and not names and _solves_as_fractions(row, unknowns, env, goal["equations"][1:]):
+                    unstated = unstated or f"{error}, and the answer doesn't say for which letters it is allowed"
+                    continue
                 return found("no", "not known", correct_why=str(error))
             text = ", ".join(f"{u} = {x}" for u, x in s.items())
+            allowed = True
             for u, x in s.items():
                 d = problem["symbols"][u]
                 if "sign" in d and not signs[d["sign"]](x) or d["domain"] == "natural" and x < 0:
+                    if free and all(exact(c, s) for c in goal["equations"][1:]):  # also in a family over the whole numbers: its sign isn't stated
+                        unstated = unstated or f"{text[:200]} is outside the allowed numbers, and the answer doesn't say for which letters it is allowed"
+                        allowed = False
+                        break
                     return found("no", "not known", correct_why=f"{text[:200]} is outside the allowed numbers")
+            if not allowed:
+                continue
             if not all(exact(c, s) for c in claims):
+                if free and all(exact(c, s) for c in goal["equations"][1:]):  # only an assumption fails
+                    unstated = unstated or f"{text[:200]} breaks an assumption, and the answer doesn't say for which letters it holds"
+                    continue
                 return found("no", "not known", correct_why=f"{text[:200]} is not a solution")
             got.add(tuple(s.values()))
+    if unstated and not got:
+        return found("no", "not known", correct_why=unstated)
     missing = next((k for k in known if k not in got), None)
     if missing is not None:
         text = ", ".join(f"{u} = {x}" for u, x in zip(unknowns, missing))
         if not got:
             return found("no", "not known", correct_why=f"says that there is no solution, but {text} is one")
-        return found("yes", "some missing", complete_why=text)
+        return found("yes", "some missing", "dropped" if unstated else "not applicable", complete_why=text, conditions_why=unstated)
     if not check.get("infinite") and got - set(known):
         raise Unknown("more solutions than we know")
-    return found("yes", "every result", "none needed")
+    return found("yes", "every result", "dropped" if unstated else "none needed", conditions_why=unstated)
 
 
 def _residues(problem, check, goal, answer, points):

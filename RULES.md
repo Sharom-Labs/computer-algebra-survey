@@ -66,7 +66,9 @@ An answer can be right in one respect and not in another, so each question about
 
 "Dropped" isn't the same as "not correct": the answer holds in general, but not at a special value that it doesn't mention; or
 a solution of an equation solves it only for a part of the values of the letters, and the answer doesn't say for which. What
-solves it nowhere is not correct.
+solves it nowhere is not correct. If the unknowns are whole numbers (or have a sign), and a formula with free letters solves the
+equations, but gives allowed values only for some of the letters without saying so, that is a dropped condition too; a value
+without letters that isn't allowed is not correct.
 It is always shown. If a system says that there is no solution, and there is one for ordinary values, that is not correct.
 
 Size is the number of numbers, letters, and functions in an expression.
@@ -77,6 +79,7 @@ The summary on the pages is the first line that fits:
 |---|---|
 | time limit, memory limit, crashed, error raised, not offered, not supported yet, says it can't | the outcome is that, and it isn't the right answer to the question |
 | as asked | not right for what was wanted, but right for the question as the author put it |
+| not confirmed yet | correct is "no", and nobody has repeated the call by hand yet; correct is then given as "undecided" |
 | wrong | correct is "no" |
 | returned unchanged | nothing was done, and the question isn't its own right answer |
 | partly answered | a part was left undone |
@@ -92,7 +95,7 @@ right in part; "wrong" as wrong; and the rest as no answer, except these. Four s
 | State | Whose it is | Counted |
 |---|---|---|
 | not run yet | ours: the problem is in the survey, and the system comes later | no |
-| not supported by the survey yet | ours: no call in our adapter, an answer that we can't read, or a check that doesn't exist or can't decide; the page lists them with the reason | no |
+| not supported by the survey yet | ours: no call in our adapter, an answer that we can't read, a check that doesn't exist or can't decide, or a "wrong" that nobody has repeated by hand yet; the page lists them with the reason | no |
 | not offered | the system's: it has no such ability, and the result says where we read that | yes |
 | no answer | the system's: it has the ability, and gave none | yes |
 

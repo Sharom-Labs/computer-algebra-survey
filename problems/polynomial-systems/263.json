@@ -212,7 +212,8 @@
  ],
  "approach": null,
  "check": {
-  "method": "solutions"
+  "method": "solutions",
+  "members": [{"b": "20", "g": "30", "f": "46", "t": "2", "go": "1", "sa": "8", "result": "57"}]
  },
  "reference": {
   "kind": "direct",

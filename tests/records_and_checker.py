@@ -12,7 +12,7 @@ from evaluate import symbols
 from expressions import HEADS, heads, parse, show
 from mathematica_conversion import offline
 from report import report, size
-from survey import RESULTS, ROOT, edition_hash, job_for, job_hash, load, operations, problems, stored_runs, system_info
+from survey import ROOT, edition_hash, job_for, job_hash, judged, load, operations, problems, stored_runs
 
 
 
@@ -126,7 +126,12 @@ def roots(*values):
 
 QUADRATIC = question("solve", {"method": "solutions", "special": [{"a": "0", "known": [{"x": "-c/b"}]}]}, {**{k: {"domain": "real"} for k in "abc"}, "x": {"domain": "complex"}}, equations="[a*x^2 + b*x + c = 0]", unknowns="[x]")
 # mistakes that the checker once let through: (what, question, answer, a field of the findings, what it has to be)
+WHOLE = {u: {"domain": "integer"} for u in "kn"}
 ONCE_MISSED = [
+    *((f"whole numbers: {what}", question("solve", check, WHOLE, equations=f"[{e}]", unknowns="[k, n]"), {"kind": "solutions", "cases": [{"solutions": [{"k": parse(k), "n": parse(n)}], "complete": True}]}, field, wanted)
+      for check in ({"method": "solutions"}, {"method": "integer_solutions", "infinite": True, "known": []})
+      for what, e, k, n, field, wanted in (("a family that is whole for some letters", "2*k - 3*n = 1", "3*n/2 + 1/2", "n", "conditions", "dropped"), ("that family is right", "2*k - 3*n = 1", "3*n/2 + 1/2", "n", "correct", "yes"),
+                                           ("a family that is never whole", "2*k - 2*n = 1", "n + 1/2", "n", "correct", "no"), ("a fraction", "2*k - 3*n = 1", "1/2", "0", "correct", "no"))),
     *((f"{what} x + y = 1", question("solve", {"method": "condition", "value": "x + y = 1", "points": [{"x": "0", "y": "1"}]}, {"x": {"domain": "real"}, "y": {"domain": "real"}}, equations="[x + y = 1]", unknowns="[x, y]"),
        {"kind": "solutions", "cases": [{"solutions": [{"x": parse(x), "y": "y"}], "complete": True}]}, "correct", wanted) for what, x, wanted in (("a line beside", "1 - y + 1/1000", "no"), ("the line", "1 - y", "yes"))),
     ("the last of 20 digits", question("compute", {"method": "equals", "value": "100000000000000000039"}, of="10^20 + 39"), {"kind": "value", "value": 100000000000000000038}, "correct", "no"),
@@ -172,12 +177,8 @@ def main():
         faults += [f"{key} used twice: {k}" for k, n in Counter(p[key] for p in everything).items() if n > 1]
 
     current, tried = {(p["id"], w["name"]): (p, w) for p in everything for w in p["ways"]}, Counter()
-    confirmed = json.loads((RESULTS / "confirmed.json").read_text())
     for path in stored_runs():
         d = load(path)
-        if not system_info(d["system"])["made_by_us"]:
-            faults += [f"{path.name}: {r['id']} [{r['way']}] counts as wrong, but nobody has confirmed it by hand in confirmed.json" for r in d["results"]
-                       if r["summary"] == "wrong" and f"{r['id']} {r['way']}" not in confirmed.get(d["system"], {})]
         if d["edition_hash"] != edition_hash():
             faults.append(f"{path.name}: belongs to other problems, rules, or checker")
         for r in d["results"]:
@@ -185,7 +186,7 @@ def main():
             where = f"{path.name}: {r['id']} [{r['way']}]"
             if r["job"] != job_hash(job_for(p, way)):
                 faults.append(f"{where}: the problem changed since the run")
-            new = report(p, way, r["raw"])
+            new = judged(d["system"], p, way, r["raw"])
             faults += [f"{where}: {k} is stored as {r[k]}, but is now {v}" for k, v in new.items() if r[k] != v]
             if new["correct"] != "yes" or r["raw"]["steps"][-1]["kind"] == "none":
                 continue

@@ -79,7 +79,7 @@ def intervals(system, equation, x):
 
 
 def whole(system, equation, unknowns):
-    """`diophantine` doesn't look at signs: single solutions that break them are left out; a family that holds some can't be cut down."""
+    """`diophantine` doesn't look at signs: single solutions that break them are left out; a family that holds some can't be cut down, and is given as it is."""
     try:
         found = S.diophantine(equal_to_zero(equation), syms=unknowns, permute=True)
     except (NotImplementedError, TypeError) as error:
@@ -88,8 +88,6 @@ def whole(system, equation, unknowns):
     for row in map(lambda r: dict(zip(unknowns, r)), found):
         letters = sorted(set().union(*(x.free_symbols for x in row.values())), key=str)
         element = {u.name: system.read(x) for u, x in row.items()}
-        if letters and signed(unknowns):
-            return found, {"kind": "none", "why": f"unsolved: diophantine gives a family without regard to the signs: {found}"[:300]}
         if letters:
             case["families"].append({"element": element, "parameters": {t.name: "integer" for t in letters}})
         elif allowed(system, row):

@@ -118,6 +118,7 @@
  "approach": null,
  "check": {
   "method": "integer_solutions",
+  "reach": 2,
   "known": [
    {
     "x": "1766319049",

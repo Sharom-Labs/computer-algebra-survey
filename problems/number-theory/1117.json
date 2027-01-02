@@ -121,6 +121,7 @@
  "approach": null,
  "check": {
   "method": "integer_solutions",
+  "reach": 60,
   "known": [
    {
     "x": "4",

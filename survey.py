@@ -327,9 +327,22 @@ def run(args):
             v = report(p, w, raw)
             if v["summary"] not in ("right", "as asked", "not offered", "not supported yet"):
                 raw, v = other_styles(args, home, python, info, p, w, job, raw, v, log, series)
+            v = judged(args.system, p, w, raw)
             rows[key] = {"id": key[0], "number": number(p), "way": key[1], **v, "answer": shown(raw), "date": datetime.date.today().isoformat(), "job": job_hash(job), "adapter": adapter, "raw": raw}
             print(line(p, w, rows[key]), flush=True)
             write(folder_of_run, head, rows.values(), topics, p["topic"])
+
+
+def judged(system, p, w, raw):
+    """The report on an answer. "Wrong" stands only after someone has repeated it by hand."""
+    from report import report
+    found = report(p, w, raw)
+    if found["summary"] == "wrong":
+        confirmed = json.loads((RESULTS / "confirmed.json").read_text()).get(system, {})
+        if f"{p['id']} {w['name']}" not in confirmed:
+            why = found["notes"].get("correct_why", "")
+            found.update(summary="not confirmed yet", correct="undecided", notes={**found["notes"], "correct_why": f"not confirmed by hand yet: {why}"})
+    return found
 
 
 def other_styles(args, home, python, info, p, w, job, raw, v, log, series=None):
@@ -357,14 +370,13 @@ def other_styles(args, home, python, info, p, w, job, raw, v, log, series=None):
 
 def judge_again():
     """The stored answers under the present checker. Answers themselves don't change."""
-    from report import report
     current, changed = {(p["id"], w["name"]): (p, w) for p in problems() for w in p["ways"]}, 0
     for path in stored_runs():
         d = load(path)
         d["results"] = [r for r in d["results"] if (r["id"], r["way"]) in current and job_hash(job_for(*current[r["id"], r["way"]])) == r["job"]]
         for r in d["results"]:
             p, w = current[r["id"], r["way"]]
-            old, new = r["summary"], report(p, w, r["raw"])
+            old, new = r["summary"], judged(d["system"], p, w, r["raw"])
             r.update(new, answer=shown(r["raw"]), number=number(p))
             if new["summary"] != old:
                 changed += 1
