@@ -78,7 +78,7 @@ CALLS = {
     "gradient": operator, "divergence": operator, "curl": operator, "laplacian": operator,
     "induced_metric": lambda job, s: f"Simplify[Transpose[D[{job.w(s['surface'])}, {{{job.w(s['coordinates'])}}}]] . {job.w(s['metric'])} . D[{job.w(s['surface'])}, {{{job.w(s['coordinates'])}}}]]",
     "lie_bracket": lambda job, s: f"With[{{f = {job.w(s['of'])}, x = {job.w(s['coordinates'])}}}, Simplify[D[f[[2]], {{x}}] . f[[1]] - D[f[[1]], {{x}}] . f[[2]]]]",
-    "potential": lambda job, s: f"DSolve[Thread[Grad[{unknown(job, s)}, {job.w(s['coordinates'])}] == {job.w(s['of'])}], {unknown(job, s)}, {job.w(s['coordinates'])}]",
+    "potential": lambda job, s: f"Block[{{$Assumptions = True}}, DSolve[Thread[Grad[{unknown(job, s)}, {job.w(s['coordinates'])}] == {job.w(s['of'])}], {unknown(job, s)}, {job.w(s['coordinates'])}]]",
     "line_integral": lambda job, s: f"Integrate[Simplify[({job.w(s['of'])} /. {places(job, s, 'curve')}) . D[{job.w(s['curve'])}, {job.names.there[s['variable']]}]], {span(job, s)}]",
     "arc_length": lambda job, s: f"ArcLength[{job.w(s['curve'])}, {span(job, s)}]",
     "surface_integral": surface, "surface_area": surface,

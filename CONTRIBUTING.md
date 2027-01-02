@@ -24,6 +24,10 @@ people can add areas at the same time:
 
 Topics are in `schema/sections.json`. Results are stored with one file per topic. After a merge, run `judge`, `check`, and `page`.
 
+**Before a system's answer is published as wrong**, whichever system it is, someone runs the exact call by hand, in the form that its documentation
+gives and without the settings of our adapter, and checks the answer with numbers that don't come from our checker. Several "wrong"
+answers turned out to be ours.
+
 **A problem**: it has to come from something a person really wrote, with a link. Use your own words, not the author's text,
 and leave out people's names. Add how an answer can be checked. New problems go into the next edition.
 

@@ -4,7 +4,7 @@ READ = {"AiryAi": lambda r, a: ["airy_ai", r(a[0])], "AiryBi": lambda r, a: ["ai
 
 def eigenproblem(job, s):
     x, equations = job.names.there[s["variable"]], [job.w(e) for e in [*s["equations"][1:], *s["conditions"][1:]]]
-    return f"DSolve[{{{', '.join(equations)}}}, {{{', '.join(f'{job.names.there[f]}[{x}]' for f in s['functions'])}}}, {x}]"
+    return f"Block[{{$Assumptions = True}}, DSolve[{{{', '.join(equations)}}}, {{{', '.join(f'{job.names.there[f]}[{x}]' for f in s['functions'])}}}, {x}]]"  # the adapter asks DSolve without assumptions
 
 
 def parts(e):

@@ -8,6 +8,8 @@ Not frozen; anything may still change.
 - 26 partial differential equations, 56 to 81, chosen for their topic.
 - 238 problems between 82 and 326, drawn at random from programs for eight systems.
 - 184 problems of algebra, whole numbers, counting, recurrences, logic, and optimization (1000 to 1183); 160 of differential equations, mechanics, and geometry (from 3000); 287 of calculus and probability (2000 to 2286); and 92 of practical features (4000 to 4091).
+- Correction: Mathematica's answer to 3.2.61 was listed as wrong for a short time. The mistake was ours: our adapter set assumptions about the variables for the whole session. Asked as its documentation says, Mathematica is right.
+- An answer that isn't right is asked for again in other documented ways, and the results show each call to Mathematica.
 - Problems go in before every system has run them. "Not run yet", "not supported by the survey yet", "not offered", and "no answer" are kept apart; only the last two count, and the progress page lists the gaps of the survey.
 - Further practical features: parallelism, speed (empty until a dedicated timing run), size of expressions, saving and loading, showing steps, and units. Further topics in the other areas.
 - Mathematica runs up to 25 problems in one kernel, which is cleared between them; whatever isn't right is repeated in a fresh kernel.

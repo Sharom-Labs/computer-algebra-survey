@@ -103,6 +103,8 @@ def outcome(raw, problem):
     a = raw["steps"][-1]
     if a["kind"] == "none":
         why = a["why"]
+        if why.startswith("the value does not exist") and problem["check"]["method"] != "no_limit":  # nan or Indeterminate, where there is a value
+            return "says it can't", why
         if "does not exist" in why or "does not converge" in why:
             return "answered", why
         if why.startswith("not offered") and "[" in why:  # with the place where we read it

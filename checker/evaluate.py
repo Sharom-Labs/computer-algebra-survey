@@ -35,7 +35,7 @@ F = {
     "sinh": mp.sinh, "cosh": mp.cosh, "tanh": mp.tanh, "sech": mp.sech, "csch": mp.csch, "coth": mp.coth,
     "arsinh": mp.asinh, "arcosh": mp.acosh, "artanh": mp.atanh, "binomial": mp.binomial,
     "lambert_w": lambda k, x: mp.lambertw(x, int(k)), "digamma": mp.digamma, "polygamma": lambda n, x: mp.psi(int(n), x),
-    "polylog": mp.polylog, "gamma_upper": lambda s, x: mp.gammainc(s, x), "gamma_lower": lambda s, x: mp.gammainc(s, 0, x),
+    "polylog": mp.polylog, "gamma_upper": lambda s, x: gamma_upper(s, x), "gamma_lower": lambda s, x: mp.gammainc(s, 0, x),
     "bessel_j": mp.besselj, "bessel_y": mp.bessely, "bessel_i": mp.besseli, "bessel_k": mp.besselk,
     "min": min, "max": max, "fresnel_s": mp.fresnels, "fresnel_c": mp.fresnelc,
     "elliptic_k": mp.ellipk, "elliptic_e": mp.ellipe, "elliptic_f": mp.ellipf, "elliptic_e_incomplete": mp.ellipe,
@@ -51,6 +51,19 @@ def real(x):
         if x.imag == 0 or abs(x.imag) <= mp.mpf(10) ** (-mp.mp.dps + 12) * (1 + abs(x.real)):
             return x.real
     return x
+
+
+def gamma_upper(s, x):
+    """With s = 1/2, -1/2, -3/2, ... by the complementary error function: the general series can take minutes near x = 0."""
+    steps = mp.mpf(1) / 2 - s
+    if not x or not mp.isint(steps) or not 0 <= steps <= 10:
+        return mp.gammainc(s, x)
+    with mp.workdps(mp.mp.dps + 10 + int(abs(mp.log10(abs(x))) * (int(steps) + 1)) if abs(mp.log10(abs(x))) < 100 else mp.mp.dps):
+        total, order = mp.sqrt(mp.pi) * mp.erfc(mp.sqrt(x)), mp.mpf(1) / 2
+        for _ in range(int(steps)):
+            order -= 1
+            total = (total - x ** order * mp.exp(-x)) / order
+    return +total
 
 
 def same(x, y, tolerance=mp.mpf(10) ** -12):

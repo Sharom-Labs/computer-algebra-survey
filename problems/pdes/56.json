@@ -276,6 +276,146 @@
    "text": [
     "s1: solve derivative(u(S, t), t, 1) = v^2*S^2/2*derivative(u(S, t), S, 2) + r*S*derivative(u(S, t), S, 1) - r*u(S, t) for u, with u(S, 0) = max(S - K, 0)"
    ]
+  },
+  {
+   "name": "documented",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_pde",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "q",
+          "S"
+         ],
+         "q",
+         1
+        ],
+        [
+         "multiply",
+         [
+          "divide",
+          [
+           "multiply",
+           [
+            "power",
+            "v",
+            2
+           ],
+           [
+            "power",
+            "S",
+            2
+           ]
+          ],
+          2
+         ],
+         [
+          "derivative",
+          [
+           "call",
+           "u",
+           "q",
+           "S"
+          ],
+          "S",
+          2
+         ]
+        ],
+        [
+         "multiply",
+         "r",
+         "S",
+         [
+          "derivative",
+          [
+           "call",
+           "u",
+           "q",
+           "S"
+          ],
+          "S",
+          1
+         ]
+        ],
+        [
+         "negate",
+         [
+          "multiply",
+          "r",
+          [
+           "call",
+           "u",
+           "q",
+           "S"
+          ]
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "variables": [
+      "q",
+      "S"
+     ],
+     "conditions": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "u",
+        "T",
+        "S"
+       ],
+       [
+        "max",
+        [
+         "subtract",
+         "S",
+         "K"
+        ],
+        0
+       ]
+      ]
+     ],
+     "functions": [
+      "u"
+     ],
+     "then_replace": [
+      [
+       "q",
+       [
+        "subtract",
+        "T",
+        "t"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(u(q, S), q, 1) + v^2*S^2/2*derivative(u(q, S), S, 2) + r*S*derivative(u(q, S), S, 1) - r*u(q, S) = 0 for u, with u(T, S) = max(S - K, 0), and put q := T - t into the solution"
+   ],
+   "symbols": {
+    "q": {
+     "domain": "real"
+    },
+    "T": {
+     "domain": "real",
+     "sign": "positive"
+    }
+   }
   }
  ],
  "approach": null,
@@ -295,5 +435,5 @@
  },
  "converted": "by hand",
  "drawn": "chosen",
- "notes": "The value at t = 0 is meant as the limit for t -> 0+."
+ "notes": "The value at t = 0 is meant as the limit for t -> 0+. The second way asks backward in time from T, as the documentation of Mathematica's DSolve writes this equation."
 }

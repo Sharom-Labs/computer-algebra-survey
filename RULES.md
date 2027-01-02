@@ -114,6 +114,12 @@ Each record says so in `reference`:
 3. **derived**: where systems differ, we find out which one is right, and the record says why. We also worked out the answers to the
    problems that we picked by hand.
 
+Before an answer counts as wrong, incomplete, or missing, we look for a mistake of ours, and we ask the system again in the other ways
+that its documentation gives, where our adapter knows some. For Mathematica these are: the assumptions for the whole session, none at all,
+and the assumptions as an option of the function. The first right answer counts. The results show the call, and what else was asked.
+Some problems have a second way of asking, as the documentation of a system writes the question. Each system gets both, and the
+second one counts for it if it is right.
+
 Problems are added as soon as their records are checked, and the systems run later. Until Mathematica has run, a reference of
 kind 2 rests on our own expectation (`to be run`).
 

@@ -99,7 +99,11 @@
    ],
    "text": [
     "s1: solve y = x^2, y = 2 for x, y numerically from -1, -5"
-   ]
+   ],
+   "asked": {
+    "method": "solutions",
+    "extra_allowed": true
+   }
   },
   {
    "name": "better",

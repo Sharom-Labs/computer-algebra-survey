@@ -7,5 +7,6 @@
   "program": ["WolframKernel", "/Applications/Wolfram Engine.app/Contents/MacOS/WolframKernel", "/Applications/Wolfram.app/Contents/MacOS/WolframKernel", "/Applications/Mathematica.app/Contents/MacOS/WolframKernel"],
   "made_by_us": false,
   "series": 25,
+  "styles": ["plain", "option"],
   "how": "Install Mathematica or the Wolfram Engine, and activate it. If the kernel isn't found, give it: python3 survey.py run mathematica --program PATH"
 }
