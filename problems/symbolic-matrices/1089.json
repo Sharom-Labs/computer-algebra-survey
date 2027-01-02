@@ -80,8 +80,8 @@
   "value": "matrix([2^n, n*2^(n - 1)], [0, 2^n])"
  },
  "reference": {
-  "kind": "derived",
-  "how": "Worked out by hand."
+  "kind": "Mathematica",
+  "how": "Worked out by hand; Mathematica 15.0.0 gives the same."
  },
  "notes": "",
  "source": {

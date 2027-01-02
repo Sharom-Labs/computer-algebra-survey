@@ -123,7 +123,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "Worked out by hand."
+  "how": "Worked out by hand: from m = 4 on, the sum ends in the digit 3, and no square does."
  },
  "notes": "From m = 4 on the sum ends in 3, and no square does.",
  "source": {

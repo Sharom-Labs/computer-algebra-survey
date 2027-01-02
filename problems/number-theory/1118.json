@@ -283,7 +283,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "Worked out by hand."
+  "how": "Worked out by hand, and compared with all solutions in a cube; Mathematica 15.0.0 gives the same family. sympy-Bela gives fractions for some of its parameters, although all four unknowns are whole numbers."
  },
  "notes": "",
  "source": {

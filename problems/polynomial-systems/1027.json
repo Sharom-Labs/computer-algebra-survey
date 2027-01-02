@@ -142,7 +142,7 @@
   "method": "residues"
  },
  "reference": {
-  "kind": "direct",
+  "kind": "derived",
   "how": "The checker tries all residues."
  },
  "notes": "",

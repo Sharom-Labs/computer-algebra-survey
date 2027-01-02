@@ -75,8 +75,8 @@
   "value": "16*x^4 + 8*x^3 - 16*x^2 - 8*x + 1"
  },
  "reference": {
-  "kind": "derived",
-  "how": "Worked out by hand."
+  "kind": "Mathematica",
+  "how": "Worked out by hand; Mathematica 15.0.0 gives the same."
  },
  "notes": "",
  "source": {

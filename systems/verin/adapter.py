@@ -59,7 +59,7 @@ class Verin:
             return V.Integer(e)
         if isinstance(e, str):
             if self.symbols[e] is None:
-                raise NotImplementedError("letters for true or false")
+                raise area_files.NotOffered("letters for true or false", "no such domain in the package at this commit")
             return self.symbols[e]
         head, *a = e
         if head == "const" and a[0] in ("zoo", "euler_gamma"):
@@ -255,7 +255,11 @@ class Verin:
             case["solutions"] += [row(v) for v in e[2:]]
         elif name == "ImageSet":
             params = {p: domains.get(p, "unknown itself") for p in e[3:] if isinstance(p, str)}
-            case["families"].append({"element": row(e[2]), "parameters": params})
+            element = row(e[2])
+            if params and all(element.get(p) == p for p in params):  # some unknowns may have any value, and the others follow
+                case["solutions"].append(element)
+            else:
+                case["families"].append({"element": element, "parameters": params})
         elif name == "union":
             for x in e[2:]:
                 self.parts(x, case, unknowns, variable, domains)

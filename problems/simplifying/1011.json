@@ -99,8 +99,8 @@
   "short_form": true
  },
  "reference": {
-  "kind": "derived",
-  "how": "Worked out by hand."
+  "kind": "Mathematica",
+  "how": "Worked out by hand; Mathematica 15.0.0 gives the same."
  },
  "notes": "The sum s satisfies s^3 = 4 - 3 s, whose only real root is 1. With principal cube roots the value would be complex.",
  "source": {

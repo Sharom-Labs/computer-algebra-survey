@@ -125,7 +125,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "Worked out by hand."
+  "how": "Worked out by hand: between 1 and 2 the two distances always add up to 1, and outside they add up to more."
  },
  "notes": "",
  "source": {

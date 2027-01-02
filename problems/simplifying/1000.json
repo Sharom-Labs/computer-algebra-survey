@@ -80,8 +80,8 @@
   "short_form": true
  },
  "reference": {
-  "kind": "derived",
-  "how": "Worked out by hand."
+  "kind": "Mathematica",
+  "how": "Worked out by hand; Mathematica 15.0.0 gives the same."
  },
  "notes": "The square of sqrt(3) - sqrt(2) is 5 - 2 sqrt(6), and it is positive.",
  "source": {

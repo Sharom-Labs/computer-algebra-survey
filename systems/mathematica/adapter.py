@@ -64,6 +64,7 @@ survey$used = "";
 survey$solve[all_, unknowns_, domain___] := Module[{first, second, lost = False},
   survey$used = "";
   Check[first = Solve[all, unknowns, domain], lost = True, {Solve::ifun, Solve::nsmet, Solve::inex}];
+  If[first === {{}}, Return[Reduce[all, unknowns, domain]]];  (* Solve's sign for a solution set with an interior *)
   If[Head[first] === List && ! lost, first,
     second = Solve[all, unknowns, domain, Method -> Reduce];
     If[Head[second] === List, survey$used = ", Method -> Reduce"; second, first]]];
@@ -220,7 +221,7 @@ class Job:
         if given := area_files.first(STEPS["ANSWERS"].get(op, []), self, s, out):
             return {"shown": shown, **given}
         unsolved = {"kind": "none", "why": f"unsolved: {shown[:200]}", "shown": shown}
-        if op == "solve" and inequality(s):
+        if op == "solve" and (inequality(s) or kind in ("Inequality", "And", "Or", "Less", "LessEqual", "Greater", "GreaterEqual")):
             return unsolved if kind == "Reduce" else {"kind": "solutions", "cases": [{"region": r(tree), "solutions": [], "complete": True}], "shown": shown}
         if op in ("solve", "solve_numerically"):
             if kind != "List":

@@ -116,7 +116,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "Worked out by hand."
+  "how": "Found by trying all whole numbers up to 1152, which is enough because totient(n)^2 is at least n/2. Mathematica 15.0.0 gives the same, but adds ten negative numbers if n > 0 is also given as an assumption for the whole session."
  },
  "notes": "",
  "source": {

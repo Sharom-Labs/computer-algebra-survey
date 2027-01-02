@@ -158,8 +158,8 @@
   "from": 0
  },
  "reference": {
-  "kind": "direct",
-  "how": "The checker puts the formula into the recurrence and the start values."
+  "kind": "derived",
+  "how": "Worked out by hand: take logarithms. Mathematica 15.0.0 has 2 pi i too much in the exponent, so that its value at n = 2 is no longer real, with and without assumptions."
  },
  "notes": "The logarithm turns it into a linear recurrence.",
  "source": {
