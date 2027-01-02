@@ -1,0 +1,291 @@
+{
+ "id": 4099,
+ "name": "parallel-integrals-of-products",
+ "title": "A table of integrals of polynomials",
+ "since": "2027.1",
+ "topic": "parallelism",
+ "secondary_topics": [],
+ "subtopic": "several at once",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Integrals of products of polynomials from -1 to 1, many at once.",
+ "text": "A table of integrals of polynomials: 8 questions",
+ "problem": {
+  "operation": "parallel",
+  "jobs": [
+   {
+    "operation": "integrate",
+    "of": [
+     "multiply",
+     [
+      "subtract",
+      [
+       "power",
+       "x",
+       "n"
+      ],
+      1
+     ],
+     [
+      "add",
+      [
+       "power",
+       "x",
+       [
+        "add",
+        "n",
+        2
+       ]
+      ],
+      "x"
+     ]
+    ],
+    "variable": "x",
+    "from": -1,
+    "to": 1,
+    "for": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  ],
+  "workers": 4,
+  "rounds": 1,
+  "how": "threads"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "threads",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "parallel",
+     "jobs": [
+      {
+       "operation": "integrate",
+       "of": [
+        "multiply",
+        [
+         "subtract",
+         [
+          "power",
+          "x",
+          "n"
+         ],
+         1
+        ],
+        [
+         "add",
+         [
+          "power",
+          "x",
+          [
+           "add",
+           "n",
+           2
+          ]
+         ],
+         "x"
+        ]
+       ],
+       "variable": "x",
+       "from": -1,
+       "to": 1,
+       "for": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      }
+     ],
+     "workers": 4,
+     "rounds": 1,
+     "how": "threads"
+    }
+   ],
+   "text": [
+    "s1: A table of integrals of polynomials: 8 questions, by threads"
+   ]
+  },
+  {
+   "name": "processes",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "parallel",
+     "jobs": [
+      {
+       "operation": "integrate",
+       "of": [
+        "multiply",
+        [
+         "subtract",
+         [
+          "power",
+          "x",
+          "n"
+         ],
+         1
+        ],
+        [
+         "add",
+         [
+          "power",
+          "x",
+          [
+           "add",
+           "n",
+           2
+          ]
+         ],
+         "x"
+        ]
+       ],
+       "variable": "x",
+       "from": -1,
+       "to": 1,
+       "for": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      }
+     ],
+     "workers": 4,
+     "rounds": 1,
+     "how": "processes"
+    }
+   ],
+   "text": [
+    "s1: A table of integrals of polynomials: 8 questions, by processes"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "parallel",
+  "jobs": [
+   {
+    "method": "equals",
+    "value": [
+     "subtract",
+     [
+      "add",
+      [
+       "divide",
+       2,
+       [
+        "add",
+        [
+         "multiply",
+         2,
+         "n"
+        ],
+        3
+       ]
+      ],
+      [
+       "divide",
+       [
+        "subtract",
+        1,
+        [
+         "power",
+         -1,
+         [
+          "add",
+          "n",
+          2
+         ]
+        ]
+       ],
+       [
+        "add",
+        "n",
+        2
+       ]
+      ]
+     ],
+     [
+      "divide",
+      [
+       "subtract",
+       1,
+       [
+        "power",
+        -1,
+        [
+         "add",
+         "n",
+         3
+        ]
+       ]
+      ],
+      [
+       "add",
+       "n",
+       3
+      ]
+     ]
+    ],
+    "for": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Integrated term by term."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/8021501",
+  "license": "CC BY-SA 3.0",
+  "sha256": "4e8d04b832a31ba08f6051aae214d10310df7cd0b0638f6ba95c80d1c049c319"
+ },
+ "converted": "by hand"
+}

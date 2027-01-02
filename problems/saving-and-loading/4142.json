@@ -1,0 +1,143 @@
+{
+ "id": 4142,
+ "name": "save-several-results",
+ "title": "Three results in one file",
+ "since": "2027.1",
+ "topic": "saving-and-loading",
+ "secondary_topics": [],
+ "subtopic": "same value again",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Several expressions in one file, each still the one that it was.",
+ "text": "save [x + 1, x^2 + 2, sin(x) + 3], and open it in a new session",
+ "problem": {
+  "operation": "save",
+  "of": [
+   "list",
+   [
+    "add",
+    "x",
+    1
+   ],
+   [
+    "add",
+    [
+     "power",
+     "x",
+     2
+    ],
+    2
+   ],
+   [
+    "add",
+    [
+     "sin",
+     "x"
+    ],
+    3
+   ]
+  ],
+  "then": [
+   {
+    "operation": "compute",
+    "of": [
+     "ref",
+     "saved"
+    ]
+   }
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "save",
+     "of": [
+      "list",
+      [
+       "add",
+       "x",
+       1
+      ],
+      [
+       "add",
+       [
+        "power",
+        "x",
+        2
+       ],
+       2
+      ],
+      [
+       "add",
+       [
+        "sin",
+        "x"
+       ],
+       3
+      ]
+     ],
+     "then": [
+      {
+       "operation": "compute",
+       "of": [
+        "ref",
+        "saved"
+       ]
+      }
+     ]
+    }
+   ],
+   "text": [
+    "s1: save [x + 1, x^2 + 2, sin(x) + 3], and open it in a new session"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "saved",
+  "then": [
+   {
+    "method": "list",
+    "values": [
+     "x + 1",
+     "x^2 + 2",
+     "sin(x) + 3"
+    ]
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The same three expressions."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/207778",
+  "license": "CC BY-SA 4.0",
+  "sha256": "d7e6bf95dfcddff076e05c9cc6eb78240e2f88d15fb662850f7245219dc49183"
+ },
+ "converted": "by hand"
+}

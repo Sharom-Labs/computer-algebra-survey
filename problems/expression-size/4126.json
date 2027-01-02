@@ -1,0 +1,104 @@
+{
+ "id": 4126,
+ "name": "size-many-letters",
+ "title": "A sum with a million different letters",
+ "since": "2027.1",
+ "topic": "expression-size",
+ "secondary_topics": [],
+ "subtopic": "one growing expression",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "tests": "Every letter is a new one, so that tables of names are tested too.",
+ "wanted": "v1 + 2 v2 + 3 v3 + ..., and its value when every letter is 1.",
+ "text": "A sum with a million different letters, sizes 10,000, 100,000, 1,000,000",
+ "problem": {
+  "operation": "grow",
+  "build": {
+   "letters": [
+    "multiply",
+    "k",
+    "v"
+   ]
+  },
+  "probe": {
+   "kind": "value",
+   "at": {
+    "*": 1
+   },
+   "modulo": 2147483647
+  },
+  "sizes": [
+   10000,
+   100000,
+   1000000
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "grow",
+     "build": {
+      "letters": [
+       "multiply",
+       "k",
+       "v"
+      ]
+     },
+     "probe": {
+      "kind": "value",
+      "at": {
+       "*": 1
+      },
+      "modulo": 2147483647
+     },
+     "sizes": [
+      10000,
+      100000,
+      1000000
+     ]
+    }
+   ],
+   "text": [
+    "s1: A sum with a million different letters, sizes 10,000, 100,000, 1,000,000"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "sizes",
+  "expected": {
+   "10000": "50005000",
+   "100000": "705082706",
+   "1000000": "1784293896"
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "1 + 2 + ... + n."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,173 @@
+{
+ "id": 4096,
+ "name": "parallel-function-that-remembers",
+ "title": "A function that stores its values",
+ "since": "2027.1",
+ "topic": "parallelism",
+ "secondary_topics": [],
+ "subtopic": "several at once",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Values of a function that stores what it has worked out, first asked for by several workers at the same time.",
+ "text": "A function that stores its values: 9 questions, 3 times over",
+ "problem": {
+  "operation": "parallel",
+  "jobs": [
+   {
+    "operation": "evaluate",
+    "of": [
+     "sin",
+     "n"
+    ],
+    "digits": [
+     30
+    ],
+    "for": [
+     1,
+     2,
+     3,
+     1,
+     2,
+     3,
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "workers": 4,
+  "rounds": 3,
+  "how": "threads"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "threads",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "parallel",
+     "jobs": [
+      {
+       "operation": "evaluate",
+       "of": [
+        "sin",
+        "n"
+       ],
+       "digits": [
+        30
+       ],
+       "for": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        1,
+        2,
+        3
+       ]
+      }
+     ],
+     "workers": 4,
+     "rounds": 3,
+     "how": "threads"
+    }
+   ],
+   "text": [
+    "s1: A function that stores its values: 9 questions, 3 times over, by threads"
+   ]
+  },
+  {
+   "name": "processes",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "parallel",
+     "jobs": [
+      {
+       "operation": "evaluate",
+       "of": [
+        "sin",
+        "n"
+       ],
+       "digits": [
+        30
+       ],
+       "for": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        1,
+        2,
+        3
+       ]
+      }
+     ],
+     "workers": 4,
+     "rounds": 3,
+     "how": "processes"
+    }
+   ],
+   "text": [
+    "s1: A function that stores its values: 9 questions, 3 times over, by processes"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "parallel",
+  "jobs": [
+   {
+    "method": "digits",
+    "value": [
+     "sin",
+     "n"
+    ],
+    "for": [
+     1,
+     2,
+     3,
+     1,
+     2,
+     3,
+     1,
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The checker evaluates the sine itself."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/1259",
+  "license": "CC BY-SA 3.0",
+  "sha256": "168b610dd400a611d85b3f2d8e1e825c07d212a591a4cd4c180ad7d475d40077"
+ },
+ "converted": "by hand"
+}

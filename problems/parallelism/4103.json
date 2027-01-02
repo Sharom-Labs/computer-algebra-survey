@@ -1,0 +1,266 @@
+{
+ "id": 4103,
+ "name": "parallel-list-in-order",
+ "title": "Results in the order of the questions",
+ "since": "2027.1",
+ "topic": "parallelism",
+ "secondary_topics": [],
+ "subtopic": "several at once",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Each number moved by 5, up or down by its sign. In the author's program the workers filled a list that the session never saw.",
+ "text": "Results in the order of the questions: 10 questions",
+ "problem": {
+  "operation": "parallel",
+  "jobs": [
+   {
+    "operation": "compute",
+    "of": [
+     "piecewise",
+     [
+      "list",
+      [
+       "add",
+       "n",
+       5
+      ],
+      [
+       "le",
+       "n",
+       0
+      ]
+     ],
+     [
+      "list",
+      [
+       "subtract",
+       "n",
+       5
+      ],
+      [
+       "gt",
+       "n",
+       0
+      ]
+     ]
+    ],
+    "for": [
+     3,
+     -2,
+     7,
+     0,
+     -9,
+     4,
+     -1,
+     8,
+     12,
+     -6
+    ]
+   }
+  ],
+  "workers": 4,
+  "rounds": 1,
+  "how": "threads"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "threads",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "parallel",
+     "jobs": [
+      {
+       "operation": "compute",
+       "of": [
+        "piecewise",
+        [
+         "list",
+         [
+          "add",
+          "n",
+          5
+         ],
+         [
+          "le",
+          "n",
+          0
+         ]
+        ],
+        [
+         "list",
+         [
+          "subtract",
+          "n",
+          5
+         ],
+         [
+          "gt",
+          "n",
+          0
+         ]
+        ]
+       ],
+       "for": [
+        3,
+        -2,
+        7,
+        0,
+        -9,
+        4,
+        -1,
+        8,
+        12,
+        -6
+       ]
+      }
+     ],
+     "workers": 4,
+     "rounds": 1,
+     "how": "threads"
+    }
+   ],
+   "text": [
+    "s1: Results in the order of the questions: 10 questions, by threads"
+   ]
+  },
+  {
+   "name": "processes",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "parallel",
+     "jobs": [
+      {
+       "operation": "compute",
+       "of": [
+        "piecewise",
+        [
+         "list",
+         [
+          "add",
+          "n",
+          5
+         ],
+         [
+          "le",
+          "n",
+          0
+         ]
+        ],
+        [
+         "list",
+         [
+          "subtract",
+          "n",
+          5
+         ],
+         [
+          "gt",
+          "n",
+          0
+         ]
+        ]
+       ],
+       "for": [
+        3,
+        -2,
+        7,
+        0,
+        -9,
+        4,
+        -1,
+        8,
+        12,
+        -6
+       ]
+      }
+     ],
+     "workers": 4,
+     "rounds": 1,
+     "how": "processes"
+    }
+   ],
+   "text": [
+    "s1: Results in the order of the questions: 10 questions, by processes"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "parallel",
+  "jobs": [
+   {
+    "method": "equals",
+    "value": [
+     "piecewise",
+     [
+      "list",
+      [
+       "add",
+       "n",
+       5
+      ],
+      [
+       "le",
+       "n",
+       0
+      ]
+     ],
+     [
+      "list",
+      [
+       "subtract",
+       "n",
+       5
+      ],
+      [
+       "gt",
+       "n",
+       0
+      ]
+     ]
+    ],
+    "for": [
+     3,
+     -2,
+     7,
+     0,
+     -9,
+     4,
+     -1,
+     8,
+     12,
+     -6
+    ]
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "By hand."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/1770",
+  "license": "CC BY-SA 3.0",
+  "sha256": "27fbc6fab73a1e8a2dd9b9c5303f6b2d83c4c9052ed73a66baa5cdc8a720fca5"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,136 @@
+{
+ "id": 4107,
+ "name": "speed-determinant-with-letters",
+ "title": "Medium: a determinant with letters",
+ "since": "2027.1",
+ "topic": "speed",
+ "secondary_topics": [],
+ "subtopic": "medium",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The determinant of a matrix with letters: 7 by 7, with the entries x^min(p, q) + y.",
+ "text": "A determinant with letters",
+ "problem": {
+  "operation": "grow",
+  "build": {
+   "matrix": [
+    "add",
+    [
+     "power",
+     "x",
+     [
+      "min",
+      "p",
+      "q"
+     ]
+    ],
+    "y"
+   ]
+  },
+  "then": {
+   "operation": "determinant"
+  },
+  "sizes": [
+   7
+  ],
+  "probe": {
+   "kind": "value",
+   "at": {
+    "x": 3,
+    "y": 5
+   },
+   "modulo": 2147483647
+  }
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "grow",
+     "build": {
+      "matrix": [
+       "add",
+       [
+        "power",
+        "x",
+        [
+         "min",
+         "p",
+         "q"
+        ]
+       ],
+       "y"
+      ]
+     },
+     "then": {
+      "operation": "determinant"
+     },
+     "sizes": [
+      7
+     ],
+     "probe": {
+      "kind": "value",
+      "at": {
+       "x": 3,
+       "y": 5
+      },
+      "modulo": 2147483647
+     }
+    }
+   ],
+   "text": [
+    "s1: A determinant with letters"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "sizes",
+  "expected": {
+   "7": "2024107965"
+  },
+  "timing": {
+   "class": "medium",
+   "runs": 10,
+   "repeat_within_a_run": 1,
+   "processor_seconds": 60,
+   "megabytes": 3500
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The determinant was worked out with fractions at x = 3 and y = 5."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/129465",
+  "license": "CC BY-SA 3.0",
+  "sha256": "45fa27385cd12f63002f54c2ca88428a8b75401d8309c0ff11140960c9e5fb65"
+ },
+ "converted": "by hand"
+}

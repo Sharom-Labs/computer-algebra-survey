@@ -1,0 +1,118 @@
+{
+ "id": 4106,
+ "name": "speed-derivatives-of-a-growing-function",
+ "title": "Medium: the tenth derivative",
+ "since": "2027.1",
+ "topic": "speed",
+ "secondary_topics": [],
+ "subtopic": "medium",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Derivatives of derivatives of a product with an exponential function, which grow from step to step.",
+ "text": "The tenth derivative",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "multiply",
+   [
+    "power",
+    "r",
+    10
+   ],
+   [
+    "exp",
+    [
+     "divide",
+     [
+      "multiply",
+      -3,
+      "r"
+     ],
+     2
+    ]
+   ]
+  ],
+  "variable": "r",
+  "order": 10
+ },
+ "symbols": {
+  "r": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "multiply",
+      [
+       "power",
+       "r",
+       10
+      ],
+      [
+       "exp",
+       [
+        "divide",
+        [
+         "multiply",
+         -3,
+         "r"
+        ],
+        2
+       ]
+      ]
+     ],
+     "variable": "r",
+     "order": 10
+    }
+   ],
+   "text": [
+    "s1: The tenth derivative"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "exp(-3*r/2)*((3628800)/1*r^0 + (-54432000)/1*r^1 + (183708000)/1*r^2 + (-244944000)/1*r^3 + (160744500)/1*r^4 + (-57868020)/1*r^5 + (24111675)/2*r^6 + (-1476225)/1*r^7 + (13286025)/128*r^8 + (-492075)/128*r^9 + (59049)/1024*r^10)",
+  "timing": {
+   "class": "medium",
+   "runs": 10,
+   "repeat_within_a_run": 1,
+   "processor_seconds": 60,
+   "megabytes": 3500
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Leibniz's rule for the tenth derivative of a product."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/56160804",
+  "license": "CC BY-SA 4.0",
+  "sha256": "4d97797d806222901e134fc7ef8f77d88e22184c24bcead6f8f21368617f1bf0"
+ },
+ "converted": "by hand"
+}

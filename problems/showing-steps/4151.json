@@ -1,0 +1,141 @@
+{
+ "id": 4151,
+ "name": "steps-limit-of-a-quotient",
+ "title": "Why a limit is 0",
+ "since": "2027.1",
+ "topic": "showing-steps",
+ "secondary_topics": [],
+ "subtopic": "limit",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "How n^log2(n)/1.001^n goes to 0.",
+ "text": "the steps of: limit n^(log(n)/log(2))/(1001/1000)^n",
+ "problem": {
+  "operation": "show_steps",
+  "task": {
+   "operation": "limit",
+   "of": [
+    "divide",
+    [
+     "power",
+     "n",
+     [
+      "divide",
+      [
+       "log",
+       "n"
+      ],
+      [
+       "log",
+       2
+      ]
+     ]
+    ],
+    [
+     "power",
+     [
+      "divide",
+      1001,
+      1000
+     ],
+     "n"
+    ]
+   ],
+   "variable": "n",
+   "to": [
+    "const",
+    "oo"
+   ]
+  }
+ },
+ "symbols": {
+  "n": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "show_steps",
+     "task": {
+      "operation": "limit",
+      "of": [
+       "divide",
+       [
+        "power",
+        "n",
+        [
+         "divide",
+         [
+          "log",
+          "n"
+         ],
+         [
+          "log",
+          2
+         ]
+        ]
+       ],
+       [
+        "power",
+        [
+         "divide",
+         1001,
+         1000
+        ],
+        "n"
+       ]
+      ],
+      "variable": "n",
+      "to": [
+       "const",
+       "oo"
+      ]
+     }
+    }
+   ],
+   "text": [
+    "s1: the steps of: limit n^(log(n)/log(2))/(1001/1000)^n"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "steps",
+  "answer": {
+   "method": "equals",
+   "value": "0"
+  },
+  "least": 2
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The exponent goes to minus infinity, since log(n)^2/n goes to 0."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/7706085",
+  "license": "CC BY-SA 3.0",
+  "sha256": "a2c1df59a3f3c7ad8f074346912ad40c95b417f65af5042fa74349820a8157f1"
+ },
+ "converted": "by hand"
+}

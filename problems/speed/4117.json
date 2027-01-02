@@ -1,0 +1,135 @@
+{
+ "id": 4117,
+ "name": "speed-solve-a-quadratic",
+ "title": "Everyday: a quadratic equation",
+ "since": "2027.1",
+ "topic": "speed",
+ "secondary_topics": [],
+ "subtopic": "everyday",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The solutions of x^2 - 5x + 6 = 0.",
+ "text": "A quadratic equation",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "multiply",
+       5,
+       "x"
+      ]
+     ],
+     6
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "power",
+          "x",
+          2
+         ],
+         [
+          "multiply",
+          5,
+          "x"
+         ]
+        ],
+        6
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: A quadratic equation"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "known": [
+   {
+    "x": "2"
+   },
+   {
+    "x": "3"
+   }
+  ],
+  "timing": {
+   "class": "everyday",
+   "runs": 30,
+   "repeat_within_a_run": 1000,
+   "processor_seconds": 60,
+   "megabytes": 3500
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "(x - 2)(x - 3)."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": null,
+  "site": "algebra",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

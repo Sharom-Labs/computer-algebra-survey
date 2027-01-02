@@ -1,0 +1,75 @@
+{
+ "id": 4159,
+ "name": "units-celsius-to-fahrenheit",
+ "title": "25 °C in °F",
+ "since": "2027.1",
+ "topic": "units",
+ "secondary_topics": [],
+ "subtopic": "units that fit",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A temperature of 25 °C in °F; the scales have different zeros.",
+ "text": "quantity(25, degree_celsius) in degree_fahrenheit",
+ "problem": {
+  "operation": "calculate_units",
+  "of": [
+   "quantity",
+   25,
+   "degree_celsius"
+  ],
+  "in": "degree_fahrenheit"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "calculate_units",
+     "of": [
+      "quantity",
+      25,
+      "degree_celsius"
+     ],
+     "in": "degree_fahrenheit"
+    }
+   ],
+   "text": [
+    "s1: quantity(25, degree_celsius) in degree_fahrenheit"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "quantity"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand from the definitions of the units; the checker does it a second time."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": "MATLAB Symbolic Math Toolbox",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/1025145",
+  "license": "CC BY-SA 2.5",
+  "sha256": "d2d7b7cf73bbe917917e78b23c9aa9a051bf693f35e831ebfc184c1ff645726a"
+ },
+ "converted": "by hand"
+}

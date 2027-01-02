@@ -1,0 +1,153 @@
+{
+ "id": 4148,
+ "name": "steps-equation-with-fractions",
+ "title": "An equation with the unknown below the line",
+ "since": "2027.1",
+ "topic": "showing-steps",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "5/(x + 4) = 4 + 3/(x - 2), solved in steps that a student can compare.",
+ "text": "the steps of: solve [5/(x + 4) = 4 + 3/(x - 2)]",
+ "problem": {
+  "operation": "show_steps",
+  "task": {
+   "operation": "solve",
+   "equations": [
+    "list",
+    [
+     "eq",
+     [
+      "divide",
+      5,
+      [
+       "add",
+       "x",
+       4
+      ]
+     ],
+     [
+      "add",
+      4,
+      [
+       "divide",
+       3,
+       [
+        "subtract",
+        "x",
+        2
+       ]
+      ]
+     ]
+    ]
+   ],
+   "unknowns": [
+    "list",
+    "x"
+   ]
+  }
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "show_steps",
+     "task": {
+      "operation": "solve",
+      "equations": [
+       "list",
+       [
+        "eq",
+        [
+         "divide",
+         5,
+         [
+          "add",
+          "x",
+          4
+         ]
+        ],
+        [
+         "add",
+         4,
+         [
+          "divide",
+          3,
+          [
+           "subtract",
+           "x",
+           2
+          ]
+         ]
+        ]
+       ]
+      ],
+      "unknowns": [
+       "list",
+       "x"
+      ]
+     }
+    }
+   ],
+   "text": [
+    "s1: the steps of: solve [5/(x + 4) = 4 + 3/(x - 2)]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "steps",
+  "answer": {
+   "method": "solutions",
+   "known": [
+    {
+     "x": "1"
+    },
+    {
+     "x": "-5/2"
+    }
+   ]
+  },
+  "least": 2,
+  "known": [
+   "1",
+   "-5/2"
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Multiplied out and put in by hand."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/104100",
+  "license": "CC BY-SA 3.0",
+  "sha256": "beb82e8dcc722ab2553816dd2328121474cf137eb290a8168fd21ca99d7f3278"
+ },
+ "converted": "by hand"
+}

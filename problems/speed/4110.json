@@ -1,0 +1,90 @@
+{
+ "id": 4110,
+ "name": "speed-factor-x-to-the-60",
+ "title": "Medium: factor x^60 - 1",
+ "since": "2027.1",
+ "topic": "speed",
+ "secondary_topics": [],
+ "subtopic": "medium",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "x^60 - 1 as a product of cyclotomic polynomials.",
+ "text": "Factor x^60 - 1",
+ "problem": {
+  "operation": "factor",
+  "of": [
+   "subtract",
+   [
+    "power",
+    "x",
+    60
+   ],
+   1
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "factor",
+     "of": [
+      "subtract",
+      [
+       "power",
+       "x",
+       60
+      ],
+      1
+     ]
+    }
+   ],
+   "text": [
+    "s1: Factor x^60 - 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "x^60 - 1",
+  "timing": {
+   "class": "medium",
+   "runs": 10,
+   "repeat_within_a_run": 1,
+   "processor_seconds": 60,
+   "megabytes": 3500
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The value is that of the question; the form is judged in other topics."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": null,
+  "site": "algebra",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

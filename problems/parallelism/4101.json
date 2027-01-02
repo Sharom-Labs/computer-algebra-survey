@@ -1,0 +1,218 @@
+{
+ "id": 4101,
+ "name": "parallel-letters-in-other-processes",
+ "title": "Add one to a letter in another process",
+ "since": "2027.1",
+ "topic": "parallelism",
+ "secondary_topics": [],
+ "subtopic": "several at once",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "x + 1 and y + 1, worked out by workers; the letters that come back have to be the same letters.",
+ "text": "Add one to a letter in another process: 2 questions",
+ "problem": {
+  "operation": "parallel",
+  "jobs": [
+   {
+    "operation": "expand",
+    "of": [
+     "add",
+     [
+      "multiply",
+      [
+       "add",
+       "x",
+       1
+      ],
+      1
+     ],
+     [
+      "subtract",
+      "y",
+      "y"
+     ]
+    ]
+   },
+   {
+    "operation": "expand",
+    "of": [
+     "power",
+     [
+      "add",
+      "y",
+      1
+     ],
+     2
+    ]
+   }
+  ],
+  "workers": 4,
+  "rounds": 1,
+  "how": "threads"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "threads",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "parallel",
+     "jobs": [
+      {
+       "operation": "expand",
+       "of": [
+        "add",
+        [
+         "multiply",
+         [
+          "add",
+          "x",
+          1
+         ],
+         1
+        ],
+        [
+         "subtract",
+         "y",
+         "y"
+        ]
+       ]
+      },
+      {
+       "operation": "expand",
+       "of": [
+        "power",
+        [
+         "add",
+         "y",
+         1
+        ],
+        2
+       ]
+      }
+     ],
+     "workers": 4,
+     "rounds": 1,
+     "how": "threads"
+    }
+   ],
+   "text": [
+    "s1: Add one to a letter in another process: 2 questions, by threads"
+   ]
+  },
+  {
+   "name": "processes",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "parallel",
+     "jobs": [
+      {
+       "operation": "expand",
+       "of": [
+        "add",
+        [
+         "multiply",
+         [
+          "add",
+          "x",
+          1
+         ],
+         1
+        ],
+        [
+         "subtract",
+         "y",
+         "y"
+        ]
+       ]
+      },
+      {
+       "operation": "expand",
+       "of": [
+        "power",
+        [
+         "add",
+         "y",
+         1
+        ],
+        2
+       ]
+      }
+     ],
+     "workers": 4,
+     "rounds": 1,
+     "how": "processes"
+    }
+   ],
+   "text": [
+    "s1: Add one to a letter in another process: 2 questions, by processes"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "parallel",
+  "jobs": [
+   {
+    "method": "equals",
+    "value": [
+     "add",
+     "x",
+     1
+    ]
+   },
+   {
+    "method": "equals",
+    "value": [
+     "add",
+     [
+      "power",
+      "y",
+      2
+     ],
+     [
+      "multiply",
+      2,
+      "y"
+     ],
+     1
+    ]
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "By hand."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": "PARI/GP",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/69103414",
+  "license": "CC BY-SA 4.0",
+  "sha256": "8c933a0e5985d2169b15126f84deab1ef3806ba487c87635859b269f0a3f4d49"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,121 @@
+{
+ "id": 4164,
+ "name": "units-flow-per-bar",
+ "title": "From bar to pascal below the line",
+ "since": "2027.1",
+ "topic": "units",
+ "secondary_topics": [],
+ "subtopic": "units that fit",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "6.8221*10^(-9) L/s/bar in L/s/Pa.",
+ "text": "quantity(68221*10^(-13), liter/(second*bar)) in liter/(second*pascal)",
+ "problem": {
+  "operation": "calculate_units",
+  "of": [
+   "quantity",
+   [
+    "multiply",
+    68221,
+    [
+     "power",
+     10,
+     -13
+    ]
+   ],
+   [
+    "divide",
+    "liter",
+    [
+     "multiply",
+     "second",
+     "bar"
+    ]
+   ]
+  ],
+  "in": [
+   "divide",
+   "liter",
+   [
+    "multiply",
+    "second",
+    "pascal"
+   ]
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "calculate_units",
+     "of": [
+      "quantity",
+      [
+       "multiply",
+       68221,
+       [
+        "power",
+        10,
+        -13
+       ]
+      ],
+      [
+       "divide",
+       "liter",
+       [
+        "multiply",
+        "second",
+        "bar"
+       ]
+      ]
+     ],
+     "in": [
+      "divide",
+      "liter",
+      [
+       "multiply",
+       "second",
+       "pascal"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: quantity(68221*10^(-13), liter/(second*bar)) in liter/(second*pascal)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "quantity"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand from the definitions of the units; the checker does it a second time."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/76424",
+  "license": "CC BY-SA 3.0",
+  "sha256": "e86614cab4b5acd78f0ffaf64c7e53725d5bf4100aae0507dcc8fcde02770da1"
+ },
+ "converted": "by hand"
+}

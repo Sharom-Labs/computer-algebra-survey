@@ -1,0 +1,107 @@
+{
+ "id": 4173,
+ "name": "units-torque-from-power",
+ "title": "Power divided by angular velocity",
+ "since": "2027.1",
+ "topic": "units",
+ "secondary_topics": [],
+ "subtopic": "units that fit",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Power over angular velocity as a torque in newton meters; the radian must not get in the way. The numbers are ours.",
+ "text": "quantity(100, watt)/quantity(5, radian/second) in newton*meter",
+ "problem": {
+  "operation": "calculate_units",
+  "of": [
+   "divide",
+   [
+    "quantity",
+    100,
+    "watt"
+   ],
+   [
+    "quantity",
+    5,
+    [
+     "divide",
+     "radian",
+     "second"
+    ]
+   ]
+  ],
+  "in": [
+   "multiply",
+   "newton",
+   "meter"
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "calculate_units",
+     "of": [
+      "divide",
+      [
+       "quantity",
+       100,
+       "watt"
+      ],
+      [
+       "quantity",
+       5,
+       [
+        "divide",
+        "radian",
+        "second"
+       ]
+      ]
+     ],
+     "in": [
+      "multiply",
+      "newton",
+      "meter"
+     ]
+    }
+   ],
+   "text": [
+    "s1: quantity(100, watt)/quantity(5, radian/second) in newton*meter"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "quantity"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand from the definitions of the units; the checker does it a second time."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/182686",
+  "license": "CC BY-SA 4.0",
+  "sha256": "8c9df62297273878e48610f49bc0b21be453fafa481df023e38a9ef7fda3aa4d"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,100 @@
+{
+ "id": 4112,
+ "name": "speed-many-sums-of-fractions",
+ "title": "Heavy: the sum of 20,000 fractions",
+ "since": "2027.1",
+ "topic": "speed",
+ "secondary_topics": [],
+ "subtopic": "heavy",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "1 + 1/2 + 1/3 + ... + 1/20,000 as one fraction.",
+ "text": "The sum of 20,000 fractions",
+ "problem": {
+  "operation": "grow",
+  "build": {
+   "sum": [
+    "divide",
+    1,
+    "k"
+   ],
+   "index": "k"
+  },
+  "sizes": [
+   20000
+  ],
+  "probe": {
+   "kind": "value",
+   "modulo": 2147483647
+  }
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "grow",
+     "build": {
+      "sum": [
+       "divide",
+       1,
+       "k"
+      ],
+      "index": "k"
+     },
+     "sizes": [
+      20000
+     ],
+     "probe": {
+      "kind": "value",
+      "modulo": 2147483647
+     }
+    }
+   ],
+   "text": [
+    "s1: The sum of 20,000 fractions"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "sizes",
+  "expected": {
+   "20000": "1881751977"
+  },
+  "timing": {
+   "class": "heavy",
+   "runs": 3,
+   "repeat_within_a_run": 1,
+   "processor_seconds": 600,
+   "megabytes": 3500
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The fraction was added up with whole numbers modulo a prime."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": null,
+  "site": "number theory",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}
