@@ -1,0 +1,110 @@
+{
+ "id": 2095,
+ "name": "fourier-transform-of-a-gaussian",
+ "title": "Fourier transform of exp(-a x^2)",
+ "since": "2027.1",
+ "topic": "transforms",
+ "secondary_topics": [],
+ "subtopic": "Fourier transforms",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "A Gaussian again.",
+ "text": "Fourier transform: integral of 1*(exp(-a*x^2))*exp(-i*k*x) by x from -oo to oo",
+ "problem": {
+  "operation": "fourier_transform",
+  "of": [
+   "exp",
+   [
+    "multiply",
+    [
+     "negate",
+     "a"
+    ],
+    [
+     "power",
+     "x",
+     2
+    ]
+   ]
+  ],
+  "variable": "x",
+  "result": "k",
+  "factor": "1",
+  "kernel": "-i*k*x"
+ },
+ "symbols": {
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "x": {
+   "domain": "real"
+  },
+  "k": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "fourier_transform",
+     "of": [
+      "exp",
+      [
+       "multiply",
+       [
+        "negate",
+        "a"
+       ],
+       [
+        "power",
+        "x",
+        2
+       ]
+      ]
+     ],
+     "variable": "x",
+     "result": "k",
+     "factor": "1",
+     "kernel": "-i*k*x"
+    }
+   ],
+   "text": [
+    "s1: Fourier transform: integral of 1*(exp(-a*x^2))*exp(-i*k*x) by x from -oo to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "sqrt(pi/a)*exp(-k^2/(4*a))"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

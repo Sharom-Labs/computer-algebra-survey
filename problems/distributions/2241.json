@@ -1,0 +1,116 @@
+{
+ "id": 2241,
+ "name": "density-of-a-scaled-square",
+ "title": "Density of a X^2 for X uniform on (0, 1)",
+ "since": "2027.1",
+ "topic": "distributions",
+ "secondary_topics": [],
+ "subtopic": "functions of a random variable",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The density with a letter; with a number it worked.",
+ "text": "density at y of a*X^2 for X ~ uniform(0, 1)",
+ "problem": {
+  "operation": "density",
+  "of": [
+   "multiply",
+   "a",
+   [
+    "power",
+    "X",
+    2
+   ]
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "uniform",
+     0,
+     1
+    ]
+   ]
+  ],
+  "variable": "y"
+ },
+ "symbols": {
+  "X": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "density",
+     "of": [
+      "multiply",
+      "a",
+      [
+       "power",
+       "X",
+       2
+      ]
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "uniform",
+        0,
+        1
+       ]
+      ]
+     ],
+     "variable": "y"
+    }
+   ],
+   "text": [
+    "s1: density at y of a*X^2 for X ~ uniform(0, 1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "piecewise([1/(2*sqrt(a*y)), 0 < y and y < a], [0, true])"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/221140",
+  "license": "CC BY-SA 4.0",
+  "sha256": "ac83402fc2a9bbe96631e93e3e77a7cb0850bfadd6c68ec8f92434b7d153ed2c"
+ },
+ "converted": "by hand"
+}

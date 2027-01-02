@@ -1,0 +1,144 @@
+{
+ "id": 2072,
+ "name": "alternating-sum-of-two-binomials",
+ "title": "Alternating sum of C(c, j) C(j m, k) without its ends",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "binomial sums",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A short closed form for k < c.",
+ "text": "sum of (-1)^j*binomial(c, j)*binomial(j*m, k) for j from 1 to c - 1, for k < c",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "multiply",
+   [
+    "power",
+    -1,
+    "j"
+   ],
+   [
+    "binomial",
+    "c",
+    "j"
+   ],
+   [
+    "binomial",
+    [
+     "multiply",
+     "j",
+     "m"
+    ],
+    "k"
+   ]
+  ],
+  "variable": "j",
+  "from": 1,
+  "to": [
+   "subtract",
+   "c",
+   1
+  ]
+ },
+ "symbols": {
+  "c": {
+   "domain": "integer",
+   "sign": "positive"
+  },
+  "m": {
+   "domain": "integer",
+   "sign": "positive"
+  },
+  "k": {
+   "domain": "integer",
+   "sign": "positive"
+  },
+  "j": {
+   "domain": "natural"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "lt",
+   "k",
+   "c"
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "multiply",
+      [
+       "power",
+       -1,
+       "j"
+      ],
+      [
+       "binomial",
+       "c",
+       "j"
+      ],
+      [
+       "binomial",
+       [
+        "multiply",
+        "j",
+        "m"
+       ],
+       "k"
+      ]
+     ],
+     "variable": "j",
+     "from": 1,
+     "to": [
+      "subtract",
+      "c",
+      1
+     ]
+    }
+   ],
+   "text": [
+    "s1: sum of (-1)^j*binomial(c, j)*binomial(j*m, k) for j from 1 to c - 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "(-1)^(c + 1)*binomial(c*m, k)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "C(j m, k) is a polynomial of degree k < c in j, so the full alternating sum from 0 to c vanishes; the terms at 0 and c remain."
+ },
+ "notes": "The question leaves k free; here k < c, where the closed form is short.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1227123",
+  "license": "CC BY-SA 3.0",
+  "sha256": "92fbb88bd419ae3e08ae2acab776b28022ace65be5dfaa600b9a614196035ae7"
+ },
+ "converted": "by hand"
+}

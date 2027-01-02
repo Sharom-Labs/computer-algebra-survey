@@ -1,0 +1,87 @@
+{
+ "id": 2188,
+ "name": "residues-of-the-gamma-function",
+ "title": "Residue of gamma(z) at -n",
+ "since": "2027.1",
+ "topic": "complex-analysis",
+ "secondary_topics": [],
+ "subtopic": "residues with letters",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A residue at a symbolic pole.",
+ "text": "residue of gamma(z) at z = -n",
+ "problem": {
+  "operation": "residue",
+  "of": [
+   "gamma",
+   "z"
+  ],
+  "variable": "z",
+  "at": [
+   "negate",
+   "n"
+  ]
+ },
+ "symbols": {
+  "z": {
+   "domain": "complex"
+  },
+  "n": {
+   "domain": "natural"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "residue",
+     "of": [
+      "gamma",
+      "z"
+     ],
+     "variable": "z",
+     "at": [
+      "negate",
+      "n"
+     ]
+    }
+   ],
+   "text": [
+    "s1: residue of gamma(z) at z = -n"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "(-1)^n/factorial(n)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/180179",
+  "license": "CC BY-SA 4.0",
+  "sha256": "7e28fb4909123392a06f17e97335a8e2772d557a8f47bb4335a6b8aa7e0ebfbf"
+ },
+ "converted": "by hand"
+}

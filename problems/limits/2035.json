@@ -1,0 +1,146 @@
+{
+ "id": 2035,
+ "name": "limit-of-a-perturbed-riemann-sum",
+ "title": "Sum of sin(pi k/n)/(n + 1/k)",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limits of sums",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The limit of a sum that is almost a Riemann sum.",
+ "text": "limit of sum(sin(pi*k/n)/(n + 1/k), k, 1, n) as n -> oo",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "sum",
+   [
+    "divide",
+    [
+     "sin",
+     [
+      "divide",
+      [
+       "multiply",
+       [
+        "const",
+        "pi"
+       ],
+       "k"
+      ],
+      "n"
+     ]
+    ],
+    [
+     "add",
+     "n",
+     [
+      "divide",
+      1,
+      "k"
+     ]
+    ]
+   ],
+   "k",
+   1,
+   "n"
+  ],
+  "variable": "n",
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "n": {
+   "domain": "integer",
+   "sign": "positive"
+  },
+  "k": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "sum",
+      [
+       "divide",
+       [
+        "sin",
+        [
+         "divide",
+         [
+          "multiply",
+          [
+           "const",
+           "pi"
+          ],
+          "k"
+         ],
+         "n"
+        ]
+       ],
+       [
+        "add",
+        "n",
+        [
+         "divide",
+         1,
+         "k"
+        ]
+       ]
+      ],
+      "k",
+      1,
+      "n"
+     ],
+     "variable": "n",
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of sum(sin(pi*k/n)/(n + 1/k), k, 1, n) as n -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "2/pi"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Each denominator lies between n and n + 1, so the sum is squeezed between two Riemann sums of sin(pi t) on [0, 1]."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/64633",
+  "license": "CC BY-SA 4.0",
+  "sha256": "c02a669bcdffbaa8f9c9e397be99a7bf71019dba3b2ac6fe2a5ebee3ba1938d0"
+ },
+ "converted": "by hand"
+}

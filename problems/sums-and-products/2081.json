@@ -1,0 +1,129 @@
+{
+ "id": 2081,
+ "name": "sum-of-a-kronecker-delta",
+ "title": "Sum of a Kronecker delta over a range",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "finite sums",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "1 if the index lies in the range, otherwise 0.",
+ "text": "sum of piecewise([1, k = j], [0, true]) for k from 0 to n - 1",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "piecewise",
+   [
+    "list",
+    1,
+    [
+     "eq",
+     "k",
+     "j"
+    ]
+   ],
+   [
+    "list",
+    0,
+    [
+     "const",
+     "true"
+    ]
+   ]
+  ],
+  "variable": "k",
+  "from": 0,
+  "to": [
+   "subtract",
+   "n",
+   1
+  ]
+ },
+ "symbols": {
+  "n": {
+   "domain": "integer",
+   "sign": "positive"
+  },
+  "j": {
+   "domain": "integer"
+  },
+  "k": {
+   "domain": "natural"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "piecewise",
+      [
+       "list",
+       1,
+       [
+        "eq",
+        "k",
+        "j"
+       ]
+      ],
+      [
+       "list",
+       0,
+       [
+        "const",
+        "true"
+       ]
+      ]
+     ],
+     "variable": "k",
+     "from": 0,
+     "to": [
+      "subtract",
+      "n",
+      1
+     ]
+    }
+   ],
+   "text": [
+    "s1: sum of piecewise([1, k = j], [0, true]) for k from 0 to n - 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "piecewise([1, 0 <= j and j <= n - 1], [0, true])"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/71188296",
+  "license": "CC BY-SA 4.0",
+  "sha256": "8891a661ed34305da10d6d80d5ca1ef2bc6334a8622b7a9ce678712c253f1fc1"
+ },
+ "converted": "by hand"
+}

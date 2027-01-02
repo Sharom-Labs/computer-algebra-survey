@@ -1,0 +1,106 @@
+{
+ "id": 2264,
+ "name": "mean-of-a-uniform-number-below-one-half",
+ "title": "E(X | X < 1/2) for a uniform variable",
+ "since": "2027.1",
+ "topic": "expectations",
+ "secondary_topics": [],
+ "subtopic": "conditional expectations",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A condition that led to an endless recursion.",
+ "text": "expected value of X for X ~ uniform(0, 1) given X < 0.5",
+ "problem": {
+  "operation": "expectation",
+  "of": "X",
+  "random": [
+   [
+    "X",
+    [
+     "uniform",
+     0,
+     1
+    ]
+   ]
+  ],
+  "given": [
+   "lt",
+   "X",
+   [
+    "decimal",
+    "0.5"
+   ]
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "expectation",
+     "of": "X",
+     "random": [
+      [
+       "X",
+       [
+        "uniform",
+        0,
+        1
+       ]
+      ]
+     ],
+     "given": [
+      "lt",
+      "X",
+      [
+       "decimal",
+       "0.5"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: expected value of X for X ~ uniform(0, 1) given X < 0.5"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1/4"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/214019",
+  "license": "CC BY-SA 4.0",
+  "sha256": "b298a379ec2cdadb510df780b2a48956ec79672b9a90d6c63888428dcf21188b"
+ },
+ "converted": "by hand"
+}

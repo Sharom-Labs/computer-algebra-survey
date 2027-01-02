@@ -1,0 +1,152 @@
+{
+ "id": 2151,
+ "name": "sixth-power-of-the-stirling-quotient",
+ "title": "(x!/sqrt(pi) (x/e)^(-x))^6 for large x",
+ "since": "2027.1",
+ "topic": "asymptotics",
+ "secondary_topics": [],
+ "subtopic": "factorials",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The approximation of Ramanujan for the factorial.",
+ "text": "asymptotic expansion of (factorial(x)/sqrt(pi)*(x/e)^(-x))^6 as x -> oo, first 5 terms",
+ "problem": {
+  "operation": "asymptotic_expansion",
+  "of": [
+   "power",
+   [
+    "multiply",
+    [
+     "divide",
+     [
+      "factorial",
+      "x"
+     ],
+     [
+      "sqrt",
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    ],
+    [
+     "power",
+     [
+      "divide",
+      "x",
+      [
+       "const",
+       "e"
+      ]
+     ],
+     [
+      "negate",
+      "x"
+     ]
+    ]
+   ],
+   6
+  ],
+  "variable": "x",
+  "at": [
+   "const",
+   "oo"
+  ],
+  "terms": 5
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "asymptotic_expansion",
+     "of": [
+      "power",
+      [
+       "multiply",
+       [
+        "divide",
+        [
+         "factorial",
+         "x"
+        ],
+        [
+         "sqrt",
+         [
+          "const",
+          "pi"
+         ]
+        ]
+       ],
+       [
+        "power",
+        [
+         "divide",
+         "x",
+         [
+          "const",
+          "e"
+         ]
+        ],
+        [
+         "negate",
+         "x"
+        ]
+       ]
+      ],
+      6
+     ],
+     "variable": "x",
+     "at": [
+      "const",
+      "oo"
+     ],
+     "terms": 5
+    }
+   ],
+   "text": [
+    "s1: asymptotic expansion of (factorial(x)/sqrt(pi)*(x/e)^(-x))^6 as x -> oo, first 5 terms"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expansion",
+  "value": "8*x^3 + 4*x^2 + x + 1/30 - 11/(240*x)",
+  "last": "1/x"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1599424",
+  "license": "CC BY-SA 3.0",
+  "sha256": "35fc9d42933ffd5139a17dbc5fc317cf4418b4c20f6918a39f386f7dc60cddab"
+ },
+ "converted": "by hand"
+}

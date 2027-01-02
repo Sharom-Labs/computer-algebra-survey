@@ -1,0 +1,112 @@
+{
+ "id": 2177,
+ "name": "residue-at-infinity",
+ "title": "Residue of (z^2 - z + 2)/z at infinity",
+ "since": "2027.1",
+ "topic": "complex-analysis",
+ "secondary_topics": [],
+ "subtopic": "residues",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The residue at infinity has the opposite sign of the sum of all others.",
+ "text": "residue of (z^2 - z + 2)/z at z = zoo",
+ "problem": {
+  "operation": "residue",
+  "of": [
+   "divide",
+   [
+    "add",
+    [
+     "subtract",
+     [
+      "power",
+      "z",
+      2
+     ],
+     "z"
+    ],
+    2
+   ],
+   "z"
+  ],
+  "variable": "z",
+  "at": [
+   "const",
+   "zoo"
+  ]
+ },
+ "symbols": {
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "residue",
+     "of": [
+      "divide",
+      [
+       "add",
+       [
+        "subtract",
+        [
+         "power",
+         "z",
+         2
+        ],
+        "z"
+       ],
+       2
+      ],
+      "z"
+     ],
+     "variable": "z",
+     "at": [
+      "const",
+      "zoo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: residue of (z^2 - z + 2)/z at z = zoo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "-2"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/270241",
+  "license": "CC BY-SA 4.0",
+  "sha256": "8b616a84e4269b5ed60ed15c1c201c60c3d8e7963ee07ce8b3c4561d86add24c"
+ },
+ "converted": "by hand"
+}

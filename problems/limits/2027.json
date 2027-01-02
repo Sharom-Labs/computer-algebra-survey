@@ -1,0 +1,126 @@
+{
+ "id": 2027,
+ "name": "nested-square-roots-at-infinity",
+ "title": "sqrt(x + sqrt(x + sqrt(x))) - sqrt(x)",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "infinity minus infinity",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "oo - oo with roots.",
+ "text": "limit of sqrt(x + sqrt(x + sqrt(x))) - sqrt(x) as x -> oo",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "subtract",
+   [
+    "sqrt",
+    [
+     "add",
+     "x",
+     [
+      "sqrt",
+      [
+       "add",
+       "x",
+       [
+        "sqrt",
+        "x"
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "sqrt",
+    "x"
+   ]
+  ],
+  "variable": "x",
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "subtract",
+      [
+       "sqrt",
+       [
+        "add",
+        "x",
+        [
+         "sqrt",
+         [
+          "add",
+          "x",
+          [
+           "sqrt",
+           "x"
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "sqrt",
+       "x"
+      ]
+     ],
+     "variable": "x",
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of sqrt(x + sqrt(x + sqrt(x))) - sqrt(x) as x -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1/2"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

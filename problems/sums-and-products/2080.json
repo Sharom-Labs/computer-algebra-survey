@@ -1,0 +1,134 @@
+{
+ "id": 2080,
+ "name": "finite-sum-of-inverse-squares-with-a-letter",
+ "title": "Sum of 1/(x (n-k) + k)^2 for x > 0",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "finite sums",
+ "difficulties": [
+  "conditions",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A closed form that also holds for x = 1 and x = 2.",
+ "text": "sum of 1/(x*(n - k) + k)^2 for k from 1 to n",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "divide",
+   1,
+   [
+    "power",
+    [
+     "add",
+     [
+      "multiply",
+      "x",
+      [
+       "subtract",
+       "n",
+       "k"
+      ]
+     ],
+     "k"
+    ],
+    2
+   ]
+  ],
+  "variable": "k",
+  "from": 1,
+  "to": "n"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "n": {
+   "domain": "integer",
+   "sign": "positive"
+  },
+  "k": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "divide",
+      1,
+      [
+       "power",
+       [
+        "add",
+        [
+         "multiply",
+         "x",
+         [
+          "subtract",
+          "n",
+          "k"
+         ]
+        ],
+        "k"
+       ],
+       2
+      ]
+     ],
+     "variable": "k",
+     "from": 1,
+     "to": "n"
+    }
+   ],
+   "text": [
+    "s1: sum of 1/(x*(n - k) + k)^2 for k from 1 to n"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "piecewise([(polygamma(1, 1 + n*x/(1 - x)) - polygamma(1, 1 + n + n*x/(1 - x)))/(1 - x)^2, x < 1], [1/n, x = 1], [(polygamma(1, n/(x - 1)) - polygamma(1, n*x/(x - 1)))/(x - 1)^2, true])",
+  "special": [
+   {
+    "x": "1"
+   },
+   {
+    "x": "2"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The denominators are an arithmetic progression with the step 1 - x. For x > 1 it is read backwards, so that the arguments stay positive."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/221373",
+  "license": "CC BY-SA 4.0",
+  "sha256": "dab8a37498a12b2975e3cc94ce57477dd3e674d87dd76a8bb781cc6b10400415"
+ },
+ "converted": "by hand"
+}

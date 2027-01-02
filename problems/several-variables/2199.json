@@ -1,0 +1,144 @@
+{
+ "id": 2199,
+ "name": "minimum-with-an-exponential",
+ "title": "Minimum of 2 exp(x - 2) - 6x + x exp(x - 2)",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "extreme values",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The least value, exactly.",
+ "text": "minimum of 2*exp(x - 2) - 6*x + x*exp(x - 2) over x",
+ "problem": {
+  "operation": "minimum",
+  "of": [
+   "add",
+   [
+    "subtract",
+    [
+     "multiply",
+     2,
+     [
+      "exp",
+      [
+       "subtract",
+       "x",
+       2
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     6,
+     "x"
+    ]
+   ],
+   [
+    "multiply",
+    "x",
+    [
+     "exp",
+     [
+      "subtract",
+      "x",
+      2
+     ]
+    ]
+   ]
+  ],
+  "variables": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "minimum",
+     "of": [
+      "add",
+      [
+       "subtract",
+       [
+        "multiply",
+        2,
+        [
+         "exp",
+         [
+          "subtract",
+          "x",
+          2
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        6,
+        "x"
+       ]
+      ],
+      [
+       "multiply",
+       "x",
+       [
+        "exp",
+        [
+         "subtract",
+         "x",
+         2
+        ]
+       ]
+      ]
+     ],
+     "variables": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: minimum of 2*exp(x - 2) - 6*x + x*exp(x - 2) over x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "24 - 6*lambert_w(0, 6*exp(5)) - 6/lambert_w(0, 6*exp(5))"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The derivative is zero where (x + 3) exp(x - 2) = 6, so x = W(6 exp(5)) - 3."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/32399",
+  "license": "CC BY-SA 3.0",
+  "sha256": "2f92e8a417a824b64fe2ebce7b95fb8b091f2196e2cd63e7b3c557cb72aeba08"
+ },
+ "converted": "by hand"
+}

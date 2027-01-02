@@ -1,0 +1,188 @@
+{
+ "id": 2219,
+ "name": "minimal-surface-of-revolution-with-fixed-volume",
+ "title": "Euler-Lagrange equation for area with a fixed volume",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "Euler-Lagrange equations",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The sphere should satisfy it.",
+ "text": "Euler-Lagrange equations of the integral of 2*pi*y(x)*sqrt(1 + derivative(y(x), x, 1)^2) + l*pi*y(x)^2 by x",
+ "problem": {
+  "operation": "euler_lagrange",
+  "of": [
+   "add",
+   [
+    "multiply",
+    2,
+    [
+     "const",
+     "pi"
+    ],
+    [
+     "call",
+     "y",
+     "x"
+    ],
+    [
+     "sqrt",
+     [
+      "add",
+      1,
+      [
+       "power",
+       [
+        "derivative",
+        [
+         "call",
+         "y",
+         "x"
+        ],
+        "x",
+        1
+       ],
+       2
+      ]
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    "l",
+    [
+     "const",
+     "pi"
+    ],
+    [
+     "power",
+     [
+      "call",
+      "y",
+      "x"
+     ],
+     2
+    ]
+   ]
+  ],
+  "functions": [
+   "y"
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "l": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "euler_lagrange",
+     "of": [
+      "add",
+      [
+       "multiply",
+       2,
+       [
+        "const",
+        "pi"
+       ],
+       [
+        "call",
+        "y",
+        "x"
+       ],
+       [
+        "sqrt",
+        [
+         "add",
+         1,
+         [
+          "power",
+          [
+           "derivative",
+           [
+            "call",
+            "y",
+            "x"
+           ],
+           "x",
+           1
+          ],
+          2
+         ]
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       "l",
+       [
+        "const",
+        "pi"
+       ],
+       [
+        "power",
+        [
+         "call",
+         "y",
+         "x"
+        ],
+        2
+       ]
+      ]
+     ],
+     "functions": [
+      "y"
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: Euler-Lagrange equations of the integral of 2*pi*y(x)*sqrt(1 + derivative(y(x), x, 1)^2) + l*pi*y(x)^2 by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "same_equations",
+  "value": "(1 + partial(y, [1], x)^2 - y(x)*partial(y, [2], x))/(1 + partial(y, [1], x)^2)^(3/2) + l*y(x) = 0",
+  "order": 2
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1797554",
+  "license": "CC BY-SA 3.0",
+  "sha256": "30e766df37e121740bb98a5454241197206d3b1b28400d389de73366f665c93f"
+ },
+ "converted": "by hand"
+}

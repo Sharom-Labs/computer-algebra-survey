@@ -1,0 +1,111 @@
+{
+ "id": 2051,
+ "name": "reciprocal-of-2-plus-cosine-over-a-period",
+ "title": "Integral of 1/(2 + cos(x)) from 0 to 2 pi",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "definite integrals",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The usual antiderivative with tan(x/2) jumps at pi.",
+ "text": "integrate 1/(2 + cos(x)) by x from 0 to 2*pi",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "divide",
+   1,
+   [
+    "add",
+    2,
+    [
+     "cos",
+     "x"
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": 0,
+  "to": [
+   "multiply",
+   2,
+   [
+    "const",
+    "pi"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "divide",
+      1,
+      [
+       "add",
+       2,
+       [
+        "cos",
+        "x"
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate 1/(2 + cos(x)) by x from 0 to 2*pi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "2*pi/sqrt(3)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,131 @@
+{
+ "id": 2282,
+ "name": "tilted-poisson-mean",
+ "title": "E(X/c exp(t X/c)) for a Poisson variable with mean c",
+ "since": "2027.1",
+ "topic": "expectations",
+ "secondary_topics": [],
+ "subtopic": "moment generating functions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A derivative of the moment generating function.",
+ "text": "expected value of X/c*exp(t*X/c) for X ~ poisson(c)",
+ "problem": {
+  "operation": "expectation",
+  "of": [
+   "multiply",
+   [
+    "divide",
+    "X",
+    "c"
+   ],
+   [
+    "exp",
+    [
+     "divide",
+     [
+      "multiply",
+      "t",
+      "X"
+     ],
+     "c"
+    ]
+   ]
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "poisson",
+     "c"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "natural"
+  },
+  "c": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "expectation",
+     "of": [
+      "multiply",
+      [
+       "divide",
+       "X",
+       "c"
+      ],
+      [
+       "exp",
+       [
+        "divide",
+        [
+         "multiply",
+         "t",
+         "X"
+        ],
+        "c"
+       ]
+      ]
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "poisson",
+        "c"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: expected value of X/c*exp(t*X/c) for X ~ poisson(c)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "exp(t/c + c*(exp(t/c) - 1))"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/138368",
+  "license": "CC BY-SA 3.0",
+  "sha256": "891db8865c7bc57e1809c4a3c150ee70ea924e280166bb9fed4c43ae3fb1467a"
+ },
+ "converted": "by hand"
+}

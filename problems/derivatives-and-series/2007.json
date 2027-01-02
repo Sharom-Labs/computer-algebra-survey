@@ -1,0 +1,104 @@
+{
+ "id": 2007,
+ "name": "series-of-sin-squared-over-x-squared",
+ "title": "Series of (sin(z)/z)^2 at the removable singularity",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "Taylor series",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The Laurent series at a removable singularity.",
+ "text": "series of sin(z)^2/z^2 in z at 0, terms below order 5",
+ "problem": {
+  "operation": "series",
+  "of": [
+   "divide",
+   [
+    "power",
+    [
+     "sin",
+     "z"
+    ],
+    2
+   ],
+   [
+    "power",
+    "z",
+    2
+   ]
+  ],
+  "variable": "z",
+  "at": 0,
+  "order": 5
+ },
+ "symbols": {
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "series",
+     "of": [
+      "divide",
+      [
+       "power",
+       [
+        "sin",
+        "z"
+       ],
+       2
+      ],
+      [
+       "power",
+       "z",
+       2
+      ]
+     ],
+     "variable": "z",
+     "at": 0,
+     "order": 5
+    }
+   ],
+   "text": [
+    "s1: series of sin(z)^2/z^2 in z at 0, terms below order 5"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1 - z^2/3 + 2*z^4/45"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/2457178",
+  "license": "CC BY-SA 3.0",
+  "sha256": "87c0c3aa181548f27ae3de2e8af3c48c5e36d691fbfd80c3d54650352f101479"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,92 @@
+{
+ "id": 2138,
+ "name": "terminating-hypergeometric-function",
+ "title": "2F1(-4, 5; 1; x)",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [],
+ "subtopic": "hypergeometric functions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "wanted": "A polynomial in disguise.",
+ "text": "simplify hyper([-4, 5], [1], x)",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "hyper",
+   [
+    "list",
+    -4,
+    5
+   ],
+   [
+    "list",
+    1
+   ],
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "hyper",
+      [
+       "list",
+       -4,
+       5
+      ],
+      [
+       "list",
+       1
+      ],
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify hyper([-4, 5], [1], x)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1 - 20*x + 90*x^2 - 140*x^3 + 70*x^4"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "tests": "Whether the series is recognized to end, also for |x| > 1.",
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

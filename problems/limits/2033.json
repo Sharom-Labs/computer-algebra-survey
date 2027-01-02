@@ -1,0 +1,166 @@
+{
+ "id": 2033,
+ "name": "limit-of-integrals-of-sine-powers",
+ "title": "Integral of sin^n/(sin^n + cos^n) for n -> oo",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limits of integrals",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The limit of a sequence of integrals that are all equal.",
+ "text": "limit of integral(sin(x)^n/(sin(x)^n + cos(x)^n), x, 0, pi/2) as n -> oo",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "integral",
+   [
+    "divide",
+    [
+     "power",
+     [
+      "sin",
+      "x"
+     ],
+     "n"
+    ],
+    [
+     "add",
+     [
+      "power",
+      [
+       "sin",
+       "x"
+      ],
+      "n"
+     ],
+     [
+      "power",
+      [
+       "cos",
+       "x"
+      ],
+      "n"
+     ]
+    ]
+   ],
+   "x",
+   0,
+   [
+    "divide",
+    [
+     "const",
+     "pi"
+    ],
+    2
+   ]
+  ],
+  "variable": "n",
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "n": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "integral",
+      [
+       "divide",
+       [
+        "power",
+        [
+         "sin",
+         "x"
+        ],
+        "n"
+       ],
+       [
+        "add",
+        [
+         "power",
+         [
+          "sin",
+          "x"
+         ],
+         "n"
+        ],
+        [
+         "power",
+         [
+          "cos",
+          "x"
+         ],
+         "n"
+        ]
+       ]
+      ],
+      "x",
+      0,
+      [
+       "divide",
+       [
+        "const",
+        "pi"
+       ],
+       2
+      ]
+     ],
+     "variable": "n",
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of integral(sin(x)^n/(sin(x)^n + cos(x)^n), x, 0, pi/2) as n -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "pi/4"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Replacing x by pi/2 - x shows that every integral is pi/4."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/19874",
+  "license": "CC BY-SA 3.0",
+  "sha256": "8d20dab53cf6c64e824a164e4ff34a615c230b706392fd343a55e52671a9d851"
+ },
+ "converted": "by hand"
+}

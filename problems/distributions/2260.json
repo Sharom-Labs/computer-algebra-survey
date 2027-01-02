@@ -1,0 +1,134 @@
+{
+ "id": 2260,
+ "name": "density-of-the-sum-of-two-exponential-variables",
+ "title": "Density of X + Y for exponential variables with rates a and b",
+ "since": "2027.1",
+ "topic": "distributions",
+ "secondary_topics": [],
+ "subtopic": "sums of random variables",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "Two rates that may also be equal.",
+ "text": "density at z of X + Y for X ~ exponential(a), Y ~ exponential(b)",
+ "problem": {
+  "operation": "density",
+  "of": [
+   "add",
+   "X",
+   "Y"
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "exponential",
+     "a"
+    ]
+   ],
+   [
+    "Y",
+    [
+     "exponential",
+     "b"
+    ]
+   ]
+  ],
+  "variable": "z"
+ },
+ "symbols": {
+  "X": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "Y": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "b": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "z": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "density",
+     "of": [
+      "add",
+      "X",
+      "Y"
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "exponential",
+        "a"
+       ]
+      ],
+      [
+       "Y",
+       [
+        "exponential",
+        "b"
+       ]
+      ]
+     ],
+     "variable": "z"
+    }
+   ],
+   "text": [
+    "s1: density at z of X + Y for X ~ exponential(a), Y ~ exponential(b)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "piecewise([a*b*(exp(-a*z) - exp(-b*z))/(b - a), a != b], [a^2*z*exp(-a*z), true])",
+  "special": [
+   {
+    "a": "2",
+    "b": "2"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,113 @@
+{
+ "id": 2267,
+ "name": "expected-larger-of-two-dice",
+ "title": "E max(X, Y) for two dice",
+ "since": "2027.1",
+ "topic": "expectations",
+ "secondary_topics": [],
+ "subtopic": "discrete distributions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "wanted": "A finite sum over 36 cases.",
+ "text": "expected value of max(X, Y) for X ~ die(6), Y ~ die(6)",
+ "problem": {
+  "operation": "expectation",
+  "of": [
+   "max",
+   "X",
+   "Y"
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "die",
+     6
+    ]
+   ],
+   [
+    "Y",
+    [
+     "die",
+     6
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "integer",
+   "sign": "positive"
+  },
+  "Y": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "expectation",
+     "of": [
+      "max",
+      "X",
+      "Y"
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "die",
+        6
+       ]
+      ],
+      [
+       "Y",
+       [
+        "die",
+        6
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: expected value of max(X, Y) for X ~ die(6), Y ~ die(6)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "161/36"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "tests": "An exact result for a maximum of discrete variables.",
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

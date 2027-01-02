@@ -1,0 +1,120 @@
+{
+ "id": 2157,
+ "name": "expansion-with-irrational-powers",
+ "title": "(1 + x + x^sqrt(2))^sqrt(2) for large x",
+ "since": "2027.1",
+ "topic": "asymptotics",
+ "secondary_topics": [],
+ "subtopic": "irrational powers",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "More terms than the first; the system returned the function unchanged.",
+ "text": "asymptotic expansion of (1 + x + x^sqrt(2))^sqrt(2) as x -> oo, first 3 terms",
+ "problem": {
+  "operation": "asymptotic_expansion",
+  "of": [
+   "power",
+   [
+    "add",
+    1,
+    "x",
+    [
+     "power",
+     "x",
+     [
+      "sqrt",
+      2
+     ]
+    ]
+   ],
+   [
+    "sqrt",
+    2
+   ]
+  ],
+  "variable": "x",
+  "at": [
+   "const",
+   "oo"
+  ],
+  "terms": 3
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "asymptotic_expansion",
+     "of": [
+      "power",
+      [
+       "add",
+       1,
+       "x",
+       [
+        "power",
+        "x",
+        [
+         "sqrt",
+         2
+        ]
+       ]
+      ],
+      [
+       "sqrt",
+       2
+      ]
+     ],
+     "variable": "x",
+     "at": [
+      "const",
+      "oo"
+     ],
+     "terms": 3
+    }
+   ],
+   "text": [
+    "s1: asymptotic expansion of (1 + x + x^sqrt(2))^sqrt(2) as x -> oo, first 3 terms"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expansion",
+  "value": "x^2 + sqrt(2)*x^(3 - sqrt(2)) + (1 - sqrt(2)/2)*x^(4 - 2*sqrt(2))",
+  "last": "x^(4 - 2*sqrt(2))"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Write it as x^2 (1 + u + x^(-sqrt(2)))^sqrt(2) with u = x^(1 - sqrt(2)); the next term is of the order x^(5 - 3 sqrt(2))."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/274761",
+  "license": "CC BY-SA 4.0",
+  "sha256": "42beade0180b1bb4463265eb251fdedde7d84af784b5ba86dcec685b69ef1019"
+ },
+ "converted": "by hand"
+}

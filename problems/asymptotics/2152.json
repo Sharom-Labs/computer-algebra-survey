@@ -1,0 +1,126 @@
+{
+ "id": 2152,
+ "name": "gamma-quotient-with-half-step",
+ "title": "gamma((x + 1)/2)/gamma(x/2) for large x",
+ "since": "2027.1",
+ "topic": "asymptotics",
+ "secondary_topics": [],
+ "subtopic": "gamma function",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Not only the limit oo, but how it grows.",
+ "text": "leading term of gamma((x + 1)/2)/gamma(x/2) as x -> oo",
+ "problem": {
+  "operation": "asymptotic_expansion",
+  "of": [
+   "divide",
+   [
+    "gamma",
+    [
+     "divide",
+     [
+      "add",
+      "x",
+      1
+     ],
+     2
+    ]
+   ],
+   [
+    "gamma",
+    [
+     "divide",
+     "x",
+     2
+    ]
+   ]
+  ],
+  "variable": "x",
+  "at": [
+   "const",
+   "oo"
+  ],
+  "terms": 1
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "asymptotic_expansion",
+     "of": [
+      "divide",
+      [
+       "gamma",
+       [
+        "divide",
+        [
+         "add",
+         "x",
+         1
+        ],
+        2
+       ]
+      ],
+      [
+       "gamma",
+       [
+        "divide",
+        "x",
+        2
+       ]
+      ]
+     ],
+     "variable": "x",
+     "at": [
+      "const",
+      "oo"
+     ],
+     "terms": 1
+    }
+   ],
+   "text": [
+    "s1: leading term of gamma((x + 1)/2)/gamma(x/2) as x -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expansion",
+  "value": "sqrt(x/2)",
+  "last": "sqrt(x)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/234644",
+  "license": "CC BY-SA 4.0",
+  "sha256": "2478b8bae075984a859e7473a6523fd8775a7012705fc1bb82724f47fbafbb6a"
+ },
+ "converted": "by hand"
+}

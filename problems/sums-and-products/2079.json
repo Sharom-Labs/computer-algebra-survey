@@ -1,0 +1,112 @@
+{
+ "id": 2079,
+ "name": "difference-of-two-sums",
+ "title": "Two sums whose difference is one term",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "finite sums",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A simplification to n + 1.",
+ "text": "simplify sum(k, k, 1, n + 1) - sum(k, k, 1, n)",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "subtract",
+   [
+    "sum",
+    "k",
+    "k",
+    1,
+    [
+     "add",
+     "n",
+     1
+    ]
+   ],
+   [
+    "sum",
+    "k",
+    "k",
+    1,
+    "n"
+   ]
+  ]
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer",
+   "sign": "positive"
+  },
+  "n": {
+   "domain": "natural"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "subtract",
+      [
+       "sum",
+       "k",
+       "k",
+       1,
+       [
+        "add",
+        "n",
+        1
+       ]
+      ],
+      [
+       "sum",
+       "k",
+       "k",
+       1,
+       "n"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify sum(k, k, 1, n + 1) - sum(k, k, 1, n)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "n + 1"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/76453006",
+  "license": "CC BY-SA 4.0",
+  "sha256": "edcb9a8e081b9c33d88ac0381326b85799f3b9ec677b43351a76f0313d70f3ca"
+ },
+ "converted": "by hand"
+}

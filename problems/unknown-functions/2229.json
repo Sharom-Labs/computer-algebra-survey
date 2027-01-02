@@ -1,0 +1,115 @@
+{
+ "id": 2229,
+ "name": "integral-of-f-times-its-derivative",
+ "title": "Integral of f(x) f'(x) from a to b",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "fundamental theorem",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "A substitution with an unknown function.",
+ "text": "integrate f(x)*derivative(f(x), x, 1) by x from a to b",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "multiply",
+   [
+    "call",
+    "f",
+    "x"
+   ],
+   [
+    "derivative",
+    [
+     "call",
+     "f",
+     "x"
+    ],
+    "x",
+    1
+   ]
+  ],
+  "variable": "x",
+  "from": "a",
+  "to": "b"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "a": {
+   "domain": "real"
+  },
+  "b": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "f"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "multiply",
+      [
+       "call",
+       "f",
+       "x"
+      ],
+      [
+       "derivative",
+       [
+        "call",
+        "f",
+        "x"
+       ],
+       "x",
+       1
+      ]
+     ],
+     "variable": "x",
+     "from": "a",
+     "to": "b"
+    }
+   ],
+   "text": [
+    "s1: integrate f(x)*derivative(f(x), x, 1) by x from a to b"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals_functions",
+  "value": "(f(b)^2 - f(a)^2)/2"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

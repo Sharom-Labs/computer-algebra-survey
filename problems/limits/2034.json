@@ -1,0 +1,130 @@
+{
+ "id": 2034,
+ "name": "mean-of-an-exponential-variable-as-a-limit",
+ "title": "Integral of a x exp(-a x) from 0 to t for t -> oo",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limits of integrals",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Confirm the mean 1/a by a limit.",
+ "text": "limit of integral(a*x*exp(-a*x), x, 0, t) as t -> oo",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "integral",
+   [
+    "multiply",
+    "a",
+    "x",
+    [
+     "exp",
+     [
+      "multiply",
+      [
+       "negate",
+       "a"
+      ],
+      "x"
+     ]
+    ]
+   ],
+   "x",
+   0,
+   "t"
+  ],
+  "variable": "t",
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "t": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "integral",
+      [
+       "multiply",
+       "a",
+       "x",
+       [
+        "exp",
+        [
+         "multiply",
+         [
+          "negate",
+          "a"
+         ],
+         "x"
+        ]
+       ]
+      ],
+      "x",
+      0,
+      "t"
+     ],
+     "variable": "t",
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of integral(a*x*exp(-a*x), x, 0, t) as t -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1/a"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/49880817",
+  "license": "CC BY-SA 3.0",
+  "sha256": "d059f13c395b5b0a6015a1d117577d16d719fe2c647b9628292d115a7d51c4a9"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,124 @@
+{
+ "id": 2233,
+ "name": "difference-quotient-in-two-variables",
+ "title": "Limit of (f(x + h, y) - f(x, y))/h",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "limits that define a derivative",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Recognize a partial derivative; f is smooth.",
+ "text": "limit of (f(x + h, y) - f(x, y))/h as h -> 0",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "divide",
+   [
+    "subtract",
+    [
+     "call",
+     "f",
+     [
+      "add",
+      "x",
+      "h"
+     ],
+     "y"
+    ],
+    [
+     "call",
+     "f",
+     "x",
+     "y"
+    ]
+   ],
+   "h"
+  ],
+  "variable": "h",
+  "to": 0
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "h": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "f"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "divide",
+      [
+       "subtract",
+       [
+        "call",
+        "f",
+        [
+         "add",
+         "x",
+         "h"
+        ],
+        "y"
+       ],
+       [
+        "call",
+        "f",
+        "x",
+        "y"
+       ]
+      ],
+      "h"
+     ],
+     "variable": "h",
+     "to": 0
+    }
+   ],
+   "text": [
+    "s1: limit of (f(x + h, y) - f(x, y))/h as h -> 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals_functions",
+  "value": "partial(f, [1, 0], x, y)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "Every unknown function here is smooth.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/291954",
+  "license": "CC BY-SA 4.0",
+  "sha256": "5040867791a4791683e0163aea0b52c23d487a583ce9549bd9cda6740199b46c"
+ },
+ "converted": "by hand"
+}

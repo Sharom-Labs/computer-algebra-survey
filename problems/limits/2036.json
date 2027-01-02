@@ -1,0 +1,191 @@
+{
+ "id": 2036,
+ "name": "riemann-sum-of-a-cube-root",
+ "title": "Midpoint sum of (1 + x)^(1/3) on [0, 2]",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limits of sums",
+ "difficulties": [
+  "clumsy"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The limit as an integral.",
+ "text": "limit of sum(2/n*(1 + (2*k - 1)/n)^(1/3), k, 1, n) as n -> oo",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "sum",
+   [
+    "multiply",
+    [
+     "divide",
+     2,
+     "n"
+    ],
+    [
+     "power",
+     [
+      "add",
+      1,
+      [
+       "divide",
+       [
+        "subtract",
+        [
+         "multiply",
+         2,
+         "k"
+        ],
+        1
+       ],
+       "n"
+      ]
+     ],
+     [
+      "divide",
+      1,
+      3
+     ]
+    ]
+   ],
+   "k",
+   1,
+   "n"
+  ],
+  "variable": "n",
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "n": {
+   "domain": "integer",
+   "sign": "positive"
+  },
+  "k": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "author",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "sum",
+      [
+       "multiply",
+       [
+        "divide",
+        2,
+        "n"
+       ],
+       [
+        "power",
+        [
+         "add",
+         1,
+         [
+          "divide",
+          [
+           "subtract",
+           [
+            "multiply",
+            2,
+            "k"
+           ],
+           1
+          ],
+          "n"
+         ]
+        ],
+        [
+         "divide",
+         1,
+         3
+        ]
+       ]
+      ],
+      "k",
+      1,
+      "n"
+     ],
+     "variable": "n",
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of sum(2/n*(1 + (2*k - 1)/n)^(1/3), k, 1, n) as n -> oo"
+   ]
+  },
+  {
+   "name": "better",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "power",
+      [
+       "add",
+       1,
+       "x"
+      ],
+      [
+       "divide",
+       1,
+       3
+      ]
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": 2
+    }
+   ],
+   "text": [
+    "s1: integrate (1 + x)^(1/3) by x from 0 to 2"
+   ]
+  }
+ ],
+ "approach": {
+  "author": "Asks for the limit of a symbolic sum of cube roots, which has no useful closed form.",
+  "better": "Integrate (1 + x)^(1/3) from 0 to 2, which is what the sum approximates."
+ },
+ "check": {
+  "method": "equals",
+  "value": "3*(3^(4/3) - 1)/4"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "It is the midpoint sum of the integral of (1 + x)^(1/3) from 0 to 2."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/155002",
+  "license": "CC BY-SA 3.0",
+  "sha256": "da663cc615e1e3625529b227a8e2613106875db8626def23b031a376e6a51725"
+ },
+ "converted": "by hand"
+}

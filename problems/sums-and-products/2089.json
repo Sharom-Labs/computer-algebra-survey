@@ -1,0 +1,102 @@
+{
+ "id": 2089,
+ "name": "geometric-series-with-a-given-bound",
+ "title": "Geometric series for |x| < 1",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "infinite series",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The closed form without conditions, because |x| < 1 is known.",
+ "text": "sum of x^k for k from 0 to oo, for abs(x) < 1",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "power",
+   "x",
+   "k"
+  ],
+  "variable": "k",
+  "from": 0,
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "k": {
+   "domain": "natural"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "lt",
+   [
+    "abs",
+    "x"
+   ],
+   1
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "power",
+      "x",
+      "k"
+     ],
+     "variable": "k",
+     "from": 0,
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: sum of x^k for k from 0 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1/(1 - x)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/48118002",
+  "license": "CC BY-SA 3.0",
+  "sha256": "d38d4d6d18a467e5771d817c2374d381bb833e06f1038ba9a093775160e934ee"
+ },
+ "converted": "by hand"
+}

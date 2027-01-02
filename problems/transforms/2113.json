@@ -1,0 +1,156 @@
+{
+ "id": 2113,
+ "name": "inverse-laplace-transform-of-a-sum-with-a-constant",
+ "title": "Inverse of 1 - 9/(s+2) + 5/(s+1) - 1/(s+1)^2 for t > 0",
+ "since": "2027.1",
+ "topic": "transforms",
+ "secondary_topics": [],
+ "subtopic": "inverse Laplace transforms",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Each term alone is easy.",
+ "text": "inverse Laplace transform of 1 - 9/(s + 2) + 5/(s + 1) - 1/(s + 1)^2 from s to t",
+ "problem": {
+  "operation": "inverse_laplace_transform",
+  "of": [
+   "subtract",
+   [
+    "add",
+    [
+     "subtract",
+     1,
+     [
+      "divide",
+      9,
+      [
+       "add",
+       "s",
+       2
+      ]
+     ]
+    ],
+    [
+     "divide",
+     5,
+     [
+      "add",
+      "s",
+      1
+     ]
+    ]
+   ],
+   [
+    "divide",
+    1,
+    [
+     "power",
+     [
+      "add",
+      "s",
+      1
+     ],
+     2
+    ]
+   ]
+  ],
+  "variable": "s",
+  "result": "t"
+ },
+ "symbols": {
+  "s": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "inverse_laplace_transform",
+     "of": [
+      "subtract",
+      [
+       "add",
+       [
+        "subtract",
+        1,
+        [
+         "divide",
+         9,
+         [
+          "add",
+          "s",
+          2
+         ]
+        ]
+       ],
+       [
+        "divide",
+        5,
+        [
+         "add",
+         "s",
+         1
+        ]
+       ]
+      ],
+      [
+       "divide",
+       1,
+       [
+        "power",
+        [
+         "add",
+         "s",
+         1
+        ],
+        2
+       ]
+      ]
+     ],
+     "variable": "s",
+     "result": "t"
+    }
+   ],
+   "text": [
+    "s1: inverse Laplace transform of 1 - 9/(s + 2) + 5/(s + 1) - 1/(s + 1)^2 from s to t"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "5*exp(-t) - t*exp(-t) - 9*exp(-2*t)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "The delta at 0 may be stated or not, since only t > 0 is asked for.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/46839902",
+  "license": "CC BY-SA 3.0",
+  "sha256": "f657e97749edb447efabed71d26f65a0abb97e0fc3bd093ade7857042c7e11c0"
+ },
+ "converted": "by hand"
+}

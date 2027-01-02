@@ -1,0 +1,135 @@
+{
+ "id": 2121,
+ "name": "wronskian-of-the-airy-functions",
+ "title": "Ai(x) Bi'(x) - Ai'(x) Bi(x)",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [],
+ "subtopic": "Airy functions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "It is constant.",
+ "text": "simplify airy_ai(x)*derivative(airy_bi(x), x, 1) - derivative(airy_ai(x), x, 1)*airy_bi(x)",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "subtract",
+   [
+    "multiply",
+    [
+     "airy_ai",
+     "x"
+    ],
+    [
+     "derivative",
+     [
+      "airy_bi",
+      "x"
+     ],
+     "x",
+     1
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "derivative",
+     [
+      "airy_ai",
+      "x"
+     ],
+     "x",
+     1
+    ],
+    [
+     "airy_bi",
+     "x"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "subtract",
+      [
+       "multiply",
+       [
+        "airy_ai",
+        "x"
+       ],
+       [
+        "derivative",
+        [
+         "airy_bi",
+         "x"
+        ],
+        "x",
+        1
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "derivative",
+        [
+         "airy_ai",
+         "x"
+        ],
+        "x",
+        1
+       ],
+       [
+        "airy_bi",
+        "x"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify airy_ai(x)*derivative(airy_bi(x), x, 1) - derivative(airy_ai(x), x, 1)*airy_bi(x)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1/pi"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

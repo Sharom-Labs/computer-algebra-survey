@@ -1,0 +1,126 @@
+{
+ "id": 2041,
+ "name": "quotient-of-even-powers-at-minus-one",
+ "title": "(z^(2n) - 1)/(z^2 - 1) at z = -1 for a whole number n",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limits with letters",
+ "difficulties": [
+  "trap",
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The value n at z = -1, where the system said infinity or 0.",
+ "text": "limit of (z^(2*n) - 1)/(z^2 - 1) as z -> -1",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "divide",
+   [
+    "subtract",
+    [
+     "power",
+     "z",
+     [
+      "multiply",
+      2,
+      "n"
+     ]
+    ],
+    1
+   ],
+   [
+    "subtract",
+    [
+     "power",
+     "z",
+     2
+    ],
+    1
+   ]
+  ],
+  "variable": "z",
+  "to": -1
+ },
+ "symbols": {
+  "z": {
+   "domain": "real"
+  },
+  "n": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "divide",
+      [
+       "subtract",
+       [
+        "power",
+        "z",
+        [
+         "multiply",
+         2,
+         "n"
+        ]
+       ],
+       1
+      ],
+      [
+       "subtract",
+       [
+        "power",
+        "z",
+        2
+       ],
+       1
+      ]
+     ],
+     "variable": "z",
+     "to": -1
+    }
+   ],
+   "text": [
+    "s1: limit of (z^(2*n) - 1)/(z^2 - 1) as z -> -1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "n"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/58696112",
+  "license": "CC BY-SA 4.0",
+  "sha256": "1f2c8a7302975f548eeee34e6f9196d3f5beaa2b629b625a7f9f6e1347172ee1"
+ },
+ "converted": "by hand"
+}

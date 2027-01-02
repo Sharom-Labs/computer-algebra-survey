@@ -1,0 +1,85 @@
+{
+ "id": 2006,
+ "name": "series-of-log-of-cosine",
+ "title": "Series of log(cos(x))",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "Taylor series",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "A composition of two series.",
+ "text": "series of log(cos(x)) in x at 0, terms below order 9",
+ "problem": {
+  "operation": "series",
+  "of": [
+   "log",
+   [
+    "cos",
+    "x"
+   ]
+  ],
+  "variable": "x",
+  "at": 0,
+  "order": 9
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "series",
+     "of": [
+      "log",
+      [
+       "cos",
+       "x"
+      ]
+     ],
+     "variable": "x",
+     "at": 0,
+     "order": 9
+    }
+   ],
+   "text": [
+    "s1: series of log(cos(x)) in x at 0, terms below order 9"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "-x^2/2 - x^4/12 - x^6/45 - 17*x^8/2520"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,130 @@
+{
+ "id": 2129,
+ "name": "beta-integral-with-letters",
+ "title": "Integral of x^(a-1) (1 - x)^(b-1)",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [],
+ "subtopic": "beta function",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The beta function.",
+ "text": "integrate x^(a - 1)*(1 - x)^(b - 1) by x from 0 to 1",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "multiply",
+   [
+    "power",
+    "x",
+    [
+     "subtract",
+     "a",
+     1
+    ]
+   ],
+   [
+    "power",
+    [
+     "subtract",
+     1,
+     "x"
+    ],
+    [
+     "subtract",
+     "b",
+     1
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": 0,
+  "to": 1
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "b": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "multiply",
+      [
+       "power",
+       "x",
+       [
+        "subtract",
+        "a",
+        1
+       ]
+      ],
+      [
+       "power",
+       [
+        "subtract",
+        1,
+        "x"
+       ],
+       [
+        "subtract",
+        "b",
+        1
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": 1
+    }
+   ],
+   "text": [
+    "s1: integrate x^(a - 1)*(1 - x)^(b - 1) by x from 0 to 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "gamma(a)*gamma(b)/gamma(a + b)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

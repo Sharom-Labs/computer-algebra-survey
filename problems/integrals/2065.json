@@ -1,0 +1,141 @@
+{
+ "id": 2065,
+ "name": "sine-product-with-a-whole-number",
+ "title": "Integral of sin(3x) sin(n x) over a period",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "orthogonality",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "Orthogonality, with the cases n = 3 and n = -3.",
+ "text": "integrate sin(3*x)*sin(n*x) by x from -pi to pi",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "multiply",
+   [
+    "sin",
+    [
+     "multiply",
+     3,
+     "x"
+    ]
+   ],
+   [
+    "sin",
+    [
+     "multiply",
+     "n",
+     "x"
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": [
+   "negate",
+   [
+    "const",
+    "pi"
+   ]
+  ],
+  "to": [
+   "const",
+   "pi"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "n": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "multiply",
+      [
+       "sin",
+       [
+        "multiply",
+        3,
+        "x"
+       ]
+      ],
+      [
+       "sin",
+       [
+        "multiply",
+        "n",
+        "x"
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": [
+      "negate",
+      [
+       "const",
+       "pi"
+      ]
+     ],
+     "to": [
+      "const",
+      "pi"
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate sin(3*x)*sin(n*x) by x from -pi to pi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "piecewise([pi, n = 3], [-pi, n = -3], [0, true])",
+  "special": [
+   {
+    "n": "3"
+   },
+   {
+    "n": "-3"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Orthogonality of the sines; for n = 3 and n = -3 the integrand is sin(3x)^2 and its negative."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://sourceforge.net/p/maxima/mailman/message/36601864/",
+  "license": null,
+  "sha256": "5233b8ea991d7d9404e6a38cc6e4aa749c94fa055a826705f7d61f1e7de4f369"
+ },
+ "converted": "by hand"
+}

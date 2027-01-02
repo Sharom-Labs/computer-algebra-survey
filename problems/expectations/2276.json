@@ -1,0 +1,179 @@
+{
+ "id": 2276,
+ "name": "quotient-of-two-quadratic-forms",
+ "title": "Mean of a quotient of quadratic forms of normal variables",
+ "since": "2027.1",
+ "topic": "expectations",
+ "secondary_topics": [],
+ "subtopic": "functions of two variables",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The exact value; the numeric function of the system gave another one.",
+ "text": "expected value of (X^2 + Y^2/8)/(X^2 + Y^2/4) for X ~ normal(0, 1), Y ~ normal(0, 1)",
+ "problem": {
+  "operation": "expectation",
+  "of": [
+   "divide",
+   [
+    "add",
+    [
+     "power",
+     "X",
+     2
+    ],
+    [
+     "divide",
+     [
+      "power",
+      "Y",
+      2
+     ],
+     8
+    ]
+   ],
+   [
+    "add",
+    [
+     "power",
+     "X",
+     2
+    ],
+    [
+     "divide",
+     [
+      "power",
+      "Y",
+      2
+     ],
+     4
+    ]
+   ]
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "normal",
+     0,
+     1
+    ]
+   ],
+   [
+    "Y",
+    [
+     "normal",
+     0,
+     1
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "real"
+  },
+  "Y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "expectation",
+     "of": [
+      "divide",
+      [
+       "add",
+       [
+        "power",
+        "X",
+        2
+       ],
+       [
+        "divide",
+        [
+         "power",
+         "Y",
+         2
+        ],
+        8
+       ]
+      ],
+      [
+       "add",
+       [
+        "power",
+        "X",
+        2
+       ],
+       [
+        "divide",
+        [
+         "power",
+         "Y",
+         2
+        ],
+        4
+       ]
+      ]
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "normal",
+        0,
+        1
+       ]
+      ],
+      [
+       "Y",
+       [
+        "normal",
+        0,
+        1
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: expected value of (X^2 + Y^2/8)/(X^2 + Y^2/4) for X ~ normal(0, 1), Y ~ normal(0, 1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "5/6"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Only the angle matters: it is 1/2 + 1/2 times the mean of cos^2/(cos^2 + sin^2/4), which is 2/3."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/253135",
+  "license": "CC BY-SA 4.0",
+  "sha256": "f222871292c017eda86937826a5838d6088b0b2c1c5a8774fee670711396752d"
+ },
+ "converted": "by hand"
+}

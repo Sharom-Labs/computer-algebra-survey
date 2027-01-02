@@ -1,0 +1,100 @@
+{
+ "id": 2230,
+ "name": "integral-of-the-derivative-of-f",
+ "title": "Integral of f'(x) from a to b",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "fundamental theorem",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The system did it without limits, but not with them.",
+ "text": "integrate derivative(f(x), x, 1) by x from a to b",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "derivative",
+   [
+    "call",
+    "f",
+    "x"
+   ],
+   "x",
+   1
+  ],
+  "variable": "x",
+  "from": "a",
+  "to": "b"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "a": {
+   "domain": "real"
+  },
+  "b": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "f"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "derivative",
+      [
+       "call",
+       "f",
+       "x"
+      ],
+      "x",
+      1
+     ],
+     "variable": "x",
+     "from": "a",
+     "to": "b"
+    }
+   ],
+   "text": [
+    "s1: integrate derivative(f(x), x, 1) by x from a to b"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals_functions",
+  "value": "f(b) - f(a)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/126937",
+  "license": "CC BY-SA 3.0",
+  "sha256": "c53fe1eb2b043ffb5c48269e01848ce26a5103ff8515ae7b958ea99d50a876ca"
+ },
+ "converted": "by hand"
+}

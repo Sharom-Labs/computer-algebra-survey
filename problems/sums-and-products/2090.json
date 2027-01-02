@@ -1,0 +1,113 @@
+{
+ "id": 2090,
+ "name": "mean-of-a-geometric-variable-as-a-sum",
+ "title": "Sum of k (5/6)^(k-1)",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "infinite series",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "A simple convergent sum that was not simplified at infinity.",
+ "text": "sum of k*(5/6)^(k - 1) for k from 1 to oo",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "multiply",
+   "k",
+   [
+    "power",
+    [
+     "divide",
+     5,
+     6
+    ],
+    [
+     "subtract",
+     "k",
+     1
+    ]
+   ]
+  ],
+  "variable": "k",
+  "from": 1,
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "multiply",
+      "k",
+      [
+       "power",
+       [
+        "divide",
+        5,
+        6
+       ],
+       [
+        "subtract",
+        "k",
+        1
+       ]
+      ]
+     ],
+     "variable": "k",
+     "from": 1,
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: sum of k*(5/6)^(k - 1) for k from 1 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "36"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://github.com/Observatorio-de-Matematica/Maxima-References/blob/37a92d63e621a4cd189b67ac1161030055d0a250/mailing_list_2000-2016/2012.txt",
+  "license": null,
+  "sha256": "8c444cf9c10acb147af4fb49a81f3cca506c3a2df1cea5082b22391da32ff458"
+ },
+ "converted": "by hand"
+}

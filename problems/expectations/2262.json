@@ -1,0 +1,117 @@
+{
+ "id": 2262,
+ "name": "entropy-term-of-a-beta-variable",
+ "title": "E(-Q log(Q)) for a beta variable",
+ "since": "2027.1",
+ "topic": "expectations",
+ "secondary_topics": [],
+ "subtopic": "beta distribution",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A formula with digamma functions. The system gave it with the opposite sign.",
+ "text": "expected value of -Q*log(Q) for Q ~ beta_distribution(a, b)",
+ "problem": {
+  "operation": "expectation",
+  "of": [
+   "multiply",
+   [
+    "negate",
+    "Q"
+   ],
+   [
+    "log",
+    "Q"
+   ]
+  ],
+  "random": [
+   [
+    "Q",
+    [
+     "beta_distribution",
+     "a",
+     "b"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "Q": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "b": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "expectation",
+     "of": [
+      "multiply",
+      [
+       "negate",
+       "Q"
+      ],
+      [
+       "log",
+       "Q"
+      ]
+     ],
+     "random": [
+      [
+       "Q",
+       [
+        "beta_distribution",
+        "a",
+        "b"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: expected value of -Q*log(Q) for Q ~ beta_distribution(a, b)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "a*(digamma(a + b + 1) - digamma(a + 1))/(a + b)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "It is positive, because -q log(q) is positive on (0, 1).",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/35472",
+  "license": "CC BY-SA 3.0",
+  "sha256": "b628b08bffc70376c7ebb82fd118205b722c8d4325172adad4fa7c35cb5362a0"
+ },
+ "converted": "by hand"
+}

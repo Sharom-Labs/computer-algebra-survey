@@ -1,0 +1,99 @@
+{
+ "id": 2084,
+ "name": "sum-of-whole-thirds",
+ "title": "Sum of floor(k/3) for k up to n",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "finite sums",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A sum with integer division.",
+ "text": "sum of floor(k/3) for k from 0 to n",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "floor",
+   [
+    "divide",
+    "k",
+    3
+   ]
+  ],
+  "variable": "k",
+  "from": 0,
+  "to": "n"
+ },
+ "symbols": {
+  "k": {
+   "domain": "natural"
+  },
+  "n": {
+   "domain": "natural"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "floor",
+      [
+       "divide",
+       "k",
+       3
+      ]
+     ],
+     "variable": "k",
+     "from": 0,
+     "to": "n"
+    }
+   ],
+   "text": [
+    "s1: sum of floor(k/3) for k from 0 to n"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "floor(n*(n - 1)/6)",
+  "special": [
+   {
+    "n": "2"
+   },
+   {
+    "n": "5"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "With m = floor(n/3) the sum is 3 m (m-1)/2 + (n - 3m + 1) m; the short form agrees in all three cases of n modulo 3. Mathematica 15.0 agrees."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Sage",
+  "site": "Ask Sage",
+  "url": "https://ask.sagemath.org/question/83209/symbolic-summation-with-integer-division/",
+  "license": "CC BY-SA 3.0",
+  "sha256": "0b2f202f90ce0bfff5e81015544b3f03a35900ad8bdfbc4e8ec43684c32aa578"
+ },
+ "converted": "by hand"
+}

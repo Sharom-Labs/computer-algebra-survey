@@ -1,0 +1,206 @@
+{
+ "id": 2191,
+ "name": "largest-box-in-an-ellipsoid",
+ "title": "Largest x y z on the ellipsoid x^2/a^2 + y^2/b^2 + z^2/c^2 = 1",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "constrained extreme values",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "A maximum with one condition, by a multiplier of Lagrange.",
+ "text": "maximum of x*y*z over x, y, z with x^2/a^2 + y^2/b^2 + z^2/c^2 = 1",
+ "problem": {
+  "operation": "maximum",
+  "of": [
+   "multiply",
+   "x",
+   "y",
+   "z"
+  ],
+  "variables": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ],
+  "subject_to": [
+   [
+    "eq",
+    [
+     "add",
+     [
+      "divide",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "power",
+       "a",
+       2
+      ]
+     ],
+     [
+      "divide",
+      [
+       "power",
+       "y",
+       2
+      ],
+      [
+       "power",
+       "b",
+       2
+      ]
+     ],
+     [
+      "divide",
+      [
+       "power",
+       "z",
+       2
+      ],
+      [
+       "power",
+       "c",
+       2
+      ]
+     ]
+    ],
+    1
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "y": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "z": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "b": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "c": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "maximum",
+     "of": [
+      "multiply",
+      "x",
+      "y",
+      "z"
+     ],
+     "variables": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ],
+     "subject_to": [
+      [
+       "eq",
+       [
+        "add",
+        [
+         "divide",
+         [
+          "power",
+          "x",
+          2
+         ],
+         [
+          "power",
+          "a",
+          2
+         ]
+        ],
+        [
+         "divide",
+         [
+          "power",
+          "y",
+          2
+         ],
+         [
+          "power",
+          "b",
+          2
+         ]
+        ],
+        [
+         "divide",
+         [
+          "power",
+          "z",
+          2
+         ],
+         [
+          "power",
+          "c",
+          2
+         ]
+        ]
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: maximum of x*y*z over x, y, z with x^2/a^2 + y^2/b^2 + z^2/c^2 = 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "a*b*c/(3*sqrt(3))"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

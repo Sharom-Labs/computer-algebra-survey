@@ -1,0 +1,135 @@
+{
+ "id": 2096,
+ "name": "fourier-transform-of-a-growing-oscillation-before-0",
+ "title": "Fourier transform of t exp(a t) sin(a t) for t < 0",
+ "since": "2027.1",
+ "topic": "transforms",
+ "secondary_topics": [],
+ "subtopic": "Fourier transforms",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The transform with a step function.",
+ "text": "Fourier transform: integral of 1*(t*exp(a*t)*sin(a*t)*heaviside(-t))*exp(-2*pi*i*k*t) by t from -oo to oo",
+ "problem": {
+  "operation": "fourier_transform",
+  "of": [
+   "multiply",
+   "t",
+   [
+    "exp",
+    [
+     "multiply",
+     "a",
+     "t"
+    ]
+   ],
+   [
+    "sin",
+    [
+     "multiply",
+     "a",
+     "t"
+    ]
+   ],
+   [
+    "heaviside",
+    [
+     "negate",
+     "t"
+    ]
+   ]
+  ],
+  "variable": "t",
+  "result": "k",
+  "factor": "1",
+  "kernel": "-2*pi*i*k*t"
+ },
+ "symbols": {
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "t": {
+   "domain": "real"
+  },
+  "k": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "fourier_transform",
+     "of": [
+      "multiply",
+      "t",
+      [
+       "exp",
+       [
+        "multiply",
+        "a",
+        "t"
+       ]
+      ],
+      [
+       "sin",
+       [
+        "multiply",
+        "a",
+        "t"
+       ]
+      ],
+      [
+       "heaviside",
+       [
+        "negate",
+        "t"
+       ]
+      ]
+     ],
+     "variable": "t",
+     "result": "k",
+     "factor": "1",
+     "kernel": "-2*pi*i*k*t"
+    }
+   ],
+   "text": [
+    "s1: Fourier transform: integral of 1*(t*exp(a*t)*sin(a*t)*heaviside(-t))*exp(-2*pi*i*k*t) by t from -oo to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "2*a*(a - 2*pi*i*k)/((a - 2*pi*i*k)^2 + a^2)^2"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/64246444",
+  "license": "CC BY-SA 4.0",
+  "sha256": "1eb4b889f58ce946217edb82d3e6dbf3139d9e1b37b95f3b63e87a0ee19b091d"
+ },
+ "converted": "by hand"
+}

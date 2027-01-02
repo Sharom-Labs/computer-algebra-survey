@@ -1,0 +1,135 @@
+{
+ "id": 2214,
+ "name": "euler-equation-of-a-surface-of-revolution",
+ "title": "Euler-Lagrange equation of y sqrt(1 + y'^2)",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "Euler-Lagrange equations",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The equation of the catenary.",
+ "text": "Euler-Lagrange equations of the integral of y(x)*sqrt(1 + derivative(y(x), x, 1)^2) by x",
+ "problem": {
+  "operation": "euler_lagrange",
+  "of": [
+   "multiply",
+   [
+    "call",
+    "y",
+    "x"
+   ],
+   [
+    "sqrt",
+    [
+     "add",
+     1,
+     [
+      "power",
+      [
+       "derivative",
+       [
+        "call",
+        "y",
+        "x"
+       ],
+       "x",
+       1
+      ],
+      2
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "y"
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "euler_lagrange",
+     "of": [
+      "multiply",
+      [
+       "call",
+       "y",
+       "x"
+      ],
+      [
+       "sqrt",
+       [
+        "add",
+        1,
+        [
+         "power",
+         [
+          "derivative",
+          [
+           "call",
+           "y",
+           "x"
+          ],
+          "x",
+          1
+         ],
+         2
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "y"
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: Euler-Lagrange equations of the integral of y(x)*sqrt(1 + derivative(y(x), x, 1)^2) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "same_equations",
+  "value": "1 + partial(y, [1], x)^2 = y(x)*partial(y, [2], x)",
+  "order": 2
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/214797",
+  "license": "CC BY-SA 4.0",
+  "sha256": "f92cb9e5a18083e4cb44083cd047c4f45a83f2f061ede9b837adf9fd85a2bb12"
+ },
+ "converted": "by hand"
+}

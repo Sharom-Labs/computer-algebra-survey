@@ -1,0 +1,137 @@
+{
+ "id": 2175,
+ "name": "trigonometric-integral-by-residues",
+ "title": "Integral of 1/(a + b cos(t)) over a period for a > |b|",
+ "since": "2027.1",
+ "topic": "complex-analysis",
+ "secondary_topics": [
+  "integrals"
+ ],
+ "subtopic": "integrals by residues",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The standard example of the unit circle.",
+ "text": "integrate 1/(a + b*cos(t)) by t from 0 to 2*pi, for abs(b) < a",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "divide",
+   1,
+   [
+    "add",
+    "a",
+    [
+     "multiply",
+     "b",
+     [
+      "cos",
+      "t"
+     ]
+    ]
+   ]
+  ],
+  "variable": "t",
+  "from": 0,
+  "to": [
+   "multiply",
+   2,
+   [
+    "const",
+    "pi"
+   ]
+  ]
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "b": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "lt",
+   [
+    "abs",
+    "b"
+   ],
+   "a"
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "divide",
+      1,
+      [
+       "add",
+       "a",
+       [
+        "multiply",
+        "b",
+        [
+         "cos",
+         "t"
+        ]
+       ]
+      ]
+     ],
+     "variable": "t",
+     "from": 0,
+     "to": [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate 1/(a + b*cos(t)) by t from 0 to 2*pi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "2*pi/sqrt(a^2 - b^2)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

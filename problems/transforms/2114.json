@@ -1,0 +1,131 @@
+{
+ "id": 2114,
+ "name": "inverse-laplace-transform-of-an-arctangent",
+ "title": "Inverse of arctan(sqrt(2/s))/sqrt(2s)",
+ "since": "2027.1",
+ "topic": "transforms",
+ "secondary_topics": [],
+ "subtopic": "inverse Laplace transforms",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A real function; the system gave imaginary terms.",
+ "text": "inverse Laplace transform of arctan(sqrt(2)/sqrt(s))/(sqrt(2)*sqrt(s)) from s to t",
+ "problem": {
+  "operation": "inverse_laplace_transform",
+  "of": [
+   "divide",
+   [
+    "arctan",
+    [
+     "divide",
+     [
+      "sqrt",
+      2
+     ],
+     [
+      "sqrt",
+      "s"
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "sqrt",
+     2
+    ],
+    [
+     "sqrt",
+     "s"
+    ]
+   ]
+  ],
+  "variable": "s",
+  "result": "t"
+ },
+ "symbols": {
+  "s": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "t": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "inverse_laplace_transform",
+     "of": [
+      "divide",
+      [
+       "arctan",
+       [
+        "divide",
+        [
+         "sqrt",
+         2
+        ],
+        [
+         "sqrt",
+         "s"
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "sqrt",
+        2
+       ],
+       [
+        "sqrt",
+        "s"
+       ]
+      ]
+     ],
+     "variable": "s",
+     "result": "t"
+    }
+   ],
+   "text": [
+    "s1: inverse Laplace transform of arctan(sqrt(2)/sqrt(s))/(sqrt(2)*sqrt(s)) from s to t"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "sqrt(pi)*erf(sqrt(2*t))/(2*sqrt(2*t))"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "arctan(c/sqrt(s))/(c sqrt(s)) is the integral of 1/(s + c^2 u^2) for u from 0 to 1, which is inverted under the integral sign."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/285293",
+  "license": "CC BY-SA 4.0",
+  "sha256": "a1566ccaf5f418133e8269f87c23574fce4bc884d33b283ffa365d24e6337939"
+ },
+ "converted": "by hand"
+}

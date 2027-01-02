@@ -1,0 +1,194 @@
+{
+ "id": 2207,
+ "name": "gaussian-over-a-half-plane",
+ "title": "Integral of exp(-(x^2 + y^2)/2) over x + y <= z",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "multiple integrals",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The integral as a function of the boundary.",
+ "text": "integrate integral(exp(-x^2/2)*exp(-y^2/2), y, -oo, z - x) by x from -oo to oo",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "integral",
+   [
+    "multiply",
+    [
+     "exp",
+     [
+      "divide",
+      [
+       "negate",
+       [
+        "power",
+        "x",
+        2
+       ]
+      ],
+      2
+     ]
+    ],
+    [
+     "exp",
+     [
+      "divide",
+      [
+       "negate",
+       [
+        "power",
+        "y",
+        2
+       ]
+      ],
+      2
+     ]
+    ]
+   ],
+   "y",
+   [
+    "negate",
+    [
+     "const",
+     "oo"
+    ]
+   ],
+   [
+    "subtract",
+    "z",
+    "x"
+   ]
+  ],
+  "variable": "x",
+  "from": [
+   "negate",
+   [
+    "const",
+    "oo"
+   ]
+  ],
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "integral",
+      [
+       "multiply",
+       [
+        "exp",
+        [
+         "divide",
+         [
+          "negate",
+          [
+           "power",
+           "x",
+           2
+          ]
+         ],
+         2
+        ]
+       ],
+       [
+        "exp",
+        [
+         "divide",
+         [
+          "negate",
+          [
+           "power",
+           "y",
+           2
+          ]
+         ],
+         2
+        ]
+       ]
+      ],
+      "y",
+      [
+       "negate",
+       [
+        "const",
+        "oo"
+       ]
+      ],
+      [
+       "subtract",
+       "z",
+       "x"
+      ]
+     ],
+     "variable": "x",
+     "from": [
+      "negate",
+      [
+       "const",
+       "oo"
+      ]
+     ],
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate integral(exp(-x^2/2)*exp(-y^2/2), y, -oo, z - x) by x from -oo to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "pi*(1 + erf(z/2))"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Turn the axes by 45 degrees: the region is u <= z/sqrt(2)."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/225288",
+  "license": "CC BY-SA 4.0",
+  "sha256": "8c2d80ad16afbdafee1c12f6335cdc243fcadafa74922c53b886334820676e7c"
+ },
+ "converted": "by hand"
+}

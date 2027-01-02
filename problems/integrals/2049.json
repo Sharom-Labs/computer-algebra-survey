@@ -1,0 +1,110 @@
+{
+ "id": 2049,
+ "name": "integral-of-log-of-5-minus-4-cosine",
+ "title": "Integral of log(5 - 4 cos(x)) from 0 to pi",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "definite integrals",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "A definite integral that came out wrong by a dilogarithm on the wrong side of its cut.",
+ "text": "integrate log(5 - 4*cos(x)) by x from 0 to pi",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "log",
+   [
+    "subtract",
+    5,
+    [
+     "multiply",
+     4,
+     [
+      "cos",
+      "x"
+     ]
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": 0,
+  "to": [
+   "const",
+   "pi"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "log",
+      [
+       "subtract",
+       5,
+       [
+        "multiply",
+        4,
+        [
+         "cos",
+         "x"
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": [
+      "const",
+      "pi"
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate log(5 - 4*cos(x)) by x from 0 to pi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "2*pi*log(2)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "5 - 4 cos(x) = |2 - exp(i x)|^2, and the mean of log|2 - z| on the unit circle is log(2); quadrature gives the same number."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://sourceforge.net/p/maxima/mailman/message/58814299/",
+  "license": null,
+  "sha256": "b6bd84d74dbe3508609a49bea257b448d2dfd3daf12dd1b79d511aa4c5d2ddbd"
+ },
+ "converted": "by hand"
+}

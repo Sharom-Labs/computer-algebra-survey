@@ -1,0 +1,136 @@
+{
+ "id": 2237,
+ "name": "poisson-given-the-sum",
+ "title": "P(X = 2 | X + Y = 5) for two Poisson variables",
+ "since": "2027.1",
+ "topic": "distributions",
+ "secondary_topics": [],
+ "subtopic": "conditional probability",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "It is a binomial probability.",
+ "text": "probability of X = 2 for X ~ poisson(a), Y ~ poisson(b) given X + Y = 5",
+ "problem": {
+  "operation": "probability",
+  "of": [
+   "eq",
+   "X",
+   2
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "poisson",
+     "a"
+    ]
+   ],
+   [
+    "Y",
+    [
+     "poisson",
+     "b"
+    ]
+   ]
+  ],
+  "given": [
+   "eq",
+   [
+    "add",
+    "X",
+    "Y"
+   ],
+   5
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "natural"
+  },
+  "Y": {
+   "domain": "natural"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "b": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "probability",
+     "of": [
+      "eq",
+      "X",
+      2
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "poisson",
+        "a"
+       ]
+      ],
+      [
+       "Y",
+       [
+        "poisson",
+        "b"
+       ]
+      ]
+     ],
+     "given": [
+      "eq",
+      [
+       "add",
+       "X",
+       "Y"
+      ],
+      5
+     ]
+    }
+   ],
+   "text": [
+    "s1: probability of X = 2 for X ~ poisson(a), Y ~ poisson(b) given X + Y = 5"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "10*a^2*b^3/(a + b)^5"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

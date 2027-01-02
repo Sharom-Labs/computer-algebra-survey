@@ -1,0 +1,194 @@
+{
+ "id": 2209,
+ "name": "order-of-integration-matters",
+ "title": "Two orders of integration for (x - y)/(x + y)^3",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "multiple integrals",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The theorem of Fubini does not apply.",
+ "text": "is it true that integral(integral((x - y)/(x + y)^3, y, 0, 1), x, 0, 1) = integral(integral((x - y)/(x + y)^3, x, 0, 1), y, 0, 1)?",
+ "problem": {
+  "operation": "decide",
+  "claim": [
+   "eq",
+   [
+    "integral",
+    [
+     "integral",
+     [
+      "divide",
+      [
+       "subtract",
+       "x",
+       "y"
+      ],
+      [
+       "power",
+       [
+        "add",
+        "x",
+        "y"
+       ],
+       3
+      ]
+     ],
+     "y",
+     0,
+     1
+    ],
+    "x",
+    0,
+    1
+   ],
+   [
+    "integral",
+    [
+     "integral",
+     [
+      "divide",
+      [
+       "subtract",
+       "x",
+       "y"
+      ],
+      [
+       "power",
+       [
+        "add",
+        "x",
+        "y"
+       ],
+       3
+      ]
+     ],
+     "x",
+     0,
+     1
+    ],
+    "y",
+    0,
+    1
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "y": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "decide",
+     "claim": [
+      "eq",
+      [
+       "integral",
+       [
+        "integral",
+        [
+         "divide",
+         [
+          "subtract",
+          "x",
+          "y"
+         ],
+         [
+          "power",
+          [
+           "add",
+           "x",
+           "y"
+          ],
+          3
+         ]
+        ],
+        "y",
+        0,
+        1
+       ],
+       "x",
+       0,
+       1
+      ],
+      [
+       "integral",
+       [
+        "integral",
+        [
+         "divide",
+         [
+          "subtract",
+          "x",
+          "y"
+         ],
+         [
+          "power",
+          [
+           "add",
+           "x",
+           "y"
+          ],
+          3
+         ]
+        ],
+        "x",
+        0,
+        1
+       ],
+       "y",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: is it true that integral(integral((x - y)/(x + y)^3, y, 0, 1), x, 0, 1) = integral(integral((x - y)/(x + y)^3, x, 0, 1), y, 0, 1)?"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "truth",
+  "value": false
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The values are 1/2 and -1/2."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

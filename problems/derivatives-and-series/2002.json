@@ -1,0 +1,82 @@
+{
+ "id": 2002,
+ "name": "expansion-of-x-to-the-x-around-1",
+ "title": "Taylor polynomial of x^x at 1",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "Taylor series",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "An expansion around a point other than 0.",
+ "text": "series of x^x in x at 1, terms below order 4",
+ "problem": {
+  "operation": "series",
+  "of": [
+   "power",
+   "x",
+   "x"
+  ],
+  "variable": "x",
+  "at": 1,
+  "order": 4
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "series",
+     "of": [
+      "power",
+      "x",
+      "x"
+     ],
+     "variable": "x",
+     "at": 1,
+     "order": 4
+    }
+   ],
+   "text": [
+    "s1: series of x^x in x at 1, terms below order 4"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1 + (x - 1) + (x - 1)^2 + (x - 1)^3/2"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,156 @@
+{
+ "id": 2234,
+ "name": "second-difference-quotient",
+ "title": "Limit of (f(x + h) - 2 f(x) + f(x - h))/h^2",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "limits that define a derivative",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The second derivative of a smooth function.",
+ "text": "limit of (f(x + h) - 2*f(x) + f(x - h))/h^2 as h -> 0",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "divide",
+   [
+    "add",
+    [
+     "subtract",
+     [
+      "call",
+      "f",
+      [
+       "add",
+       "x",
+       "h"
+      ]
+     ],
+     [
+      "multiply",
+      2,
+      [
+       "call",
+       "f",
+       "x"
+      ]
+     ]
+    ],
+    [
+     "call",
+     "f",
+     [
+      "subtract",
+      "x",
+      "h"
+     ]
+    ]
+   ],
+   [
+    "power",
+    "h",
+    2
+   ]
+  ],
+  "variable": "h",
+  "to": 0
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "h": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "f"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "divide",
+      [
+       "add",
+       [
+        "subtract",
+        [
+         "call",
+         "f",
+         [
+          "add",
+          "x",
+          "h"
+         ]
+        ],
+        [
+         "multiply",
+         2,
+         [
+          "call",
+          "f",
+          "x"
+         ]
+        ]
+       ],
+       [
+        "call",
+        "f",
+        [
+         "subtract",
+         "x",
+         "h"
+        ]
+       ]
+      ],
+      [
+       "power",
+       "h",
+       2
+      ]
+     ],
+     "variable": "h",
+     "to": 0
+    }
+   ],
+   "text": [
+    "s1: limit of (f(x + h) - 2*f(x) + f(x - h))/h^2 as h -> 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals_functions",
+  "value": "partial(f, [2], x)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

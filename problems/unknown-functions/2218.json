@@ -1,0 +1,134 @@
+{
+ "id": 2218,
+ "name": "geodesics-in-polar-coordinates",
+ "title": "Equation of straight lines in polar coordinates",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "Euler-Lagrange equations",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The shortest lines of the plane.",
+ "text": "Euler-Lagrange equations of the integral of sqrt(r(t)^2 + derivative(r(t), t, 1)^2) by t",
+ "problem": {
+  "operation": "euler_lagrange",
+  "of": [
+   "sqrt",
+   [
+    "add",
+    [
+     "power",
+     [
+      "call",
+      "r",
+      "t"
+     ],
+     2
+    ],
+    [
+     "power",
+     [
+      "derivative",
+      [
+       "call",
+       "r",
+       "t"
+      ],
+      "t",
+      1
+     ],
+     2
+    ]
+   ]
+  ],
+  "functions": [
+   "r"
+  ],
+  "variable": "t"
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "r"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "euler_lagrange",
+     "of": [
+      "sqrt",
+      [
+       "add",
+       [
+        "power",
+        [
+         "call",
+         "r",
+         "t"
+        ],
+        2
+       ],
+       [
+        "power",
+        [
+         "derivative",
+         [
+          "call",
+          "r",
+          "t"
+         ],
+         "t",
+         1
+        ],
+        2
+       ]
+      ]
+     ],
+     "functions": [
+      "r"
+     ],
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: Euler-Lagrange equations of the integral of sqrt(r(t)^2 + derivative(r(t), t, 1)^2) by t"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "same_equations",
+  "value": "r(t)*partial(r, [2], t) = r(t)^2 + 2*partial(r, [1], t)^2",
+  "order": 2
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

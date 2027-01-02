@@ -1,0 +1,118 @@
+{
+ "id": 2066,
+ "name": "antiderivative-with-symbolic-power-in-the-sine",
+ "title": "Antiderivative of x^(n-1) sin(x^n)",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "powers with letters",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A substitution; n = 0 is another case.",
+ "text": "integrate x^(n - 1)*sin(x^n) by x",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "multiply",
+   [
+    "power",
+    "x",
+    [
+     "subtract",
+     "n",
+     1
+    ]
+   ],
+   [
+    "sin",
+    [
+     "power",
+     "x",
+     "n"
+    ]
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "n": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "multiply",
+      [
+       "power",
+       "x",
+       [
+        "subtract",
+        "n",
+        1
+       ]
+      ],
+      [
+       "sin",
+       [
+        "power",
+        "x",
+        "n"
+       ]
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate x^(n - 1)*sin(x^n) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "antiderivative",
+  "special": [
+   {
+    "n": "0"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker differentiates the answer."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/50903574",
+  "license": "CC BY-SA 4.0",
+  "sha256": "b3a957cb0f06516acbc476459f179612f1b081f91e4d3193d7e486766e91317d"
+ },
+ "converted": "by hand"
+}

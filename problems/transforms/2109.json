@@ -1,0 +1,101 @@
+{
+ "id": 2109,
+ "name": "z-transform-of-n-squared-over-2-to-the-n",
+ "title": "Z-transform of n^2/2^n",
+ "since": "2027.1",
+ "topic": "transforms",
+ "secondary_topics": [],
+ "subtopic": "Z-transforms",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The transform of a sequence.",
+ "text": "Z-transform: sum of (n^2/2^n)*z^(-n) for n from 0 to oo",
+ "problem": {
+  "operation": "z_transform",
+  "of": [
+   "divide",
+   [
+    "power",
+    "n",
+    2
+   ],
+   [
+    "power",
+    2,
+    "n"
+   ]
+  ],
+  "variable": "n",
+  "result": "z",
+  "from": 0
+ },
+ "symbols": {
+  "n": {
+   "domain": "natural"
+  },
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "z_transform",
+     "of": [
+      "divide",
+      [
+       "power",
+       "n",
+       2
+      ],
+      [
+       "power",
+       2,
+       "n"
+      ]
+     ],
+     "variable": "n",
+     "result": "z",
+     "from": 0
+    }
+   ],
+   "text": [
+    "s1: Z-transform: sum of (n^2/2^n)*z^(-n) for n from 0 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "2*z*(2*z + 1)/(2*z - 1)^3"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/6635236",
+  "license": "CC BY-SA 3.0",
+  "sha256": "1520e312f5b0c439d919d1e54c946fe1018b0a6f8887c8ba78ced31a5508b930"
+ },
+ "converted": "by hand"
+}

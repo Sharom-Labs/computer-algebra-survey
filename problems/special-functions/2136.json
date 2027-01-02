@@ -1,0 +1,177 @@
+{
+ "id": 2136,
+ "name": "limit-of-a-hypergeometric-function-in-its-parameters",
+ "title": "2F1 whose first and third parameters both tend to 0",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [],
+ "subtopic": "hypergeometric functions",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A limit where the quotient of the two parameters stays 1/2.",
+ "text": "limit of hyper([1/(1 + m), 11/10 + 1/(1 + m)], [2/(1 + m)], 1/3) as m -> oo",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "hyper",
+   [
+    "list",
+    [
+     "divide",
+     1,
+     [
+      "add",
+      1,
+      "m"
+     ]
+    ],
+    [
+     "add",
+     [
+      "divide",
+      11,
+      10
+     ],
+     [
+      "divide",
+      1,
+      [
+       "add",
+       1,
+       "m"
+      ]
+     ]
+    ]
+   ],
+   [
+    "list",
+    [
+     "divide",
+     2,
+     [
+      "add",
+      1,
+      "m"
+     ]
+    ]
+   ],
+   [
+    "divide",
+    1,
+    3
+   ]
+  ],
+  "variable": "m",
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "m": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "hyper",
+      [
+       "list",
+       [
+        "divide",
+        1,
+        [
+         "add",
+         1,
+         "m"
+        ]
+       ],
+       [
+        "add",
+        [
+         "divide",
+         11,
+         10
+        ],
+        [
+         "divide",
+         1,
+         [
+          "add",
+          1,
+          "m"
+         ]
+        ]
+       ]
+      ],
+      [
+       "list",
+       [
+        "divide",
+        2,
+        [
+         "add",
+         1,
+         "m"
+        ]
+       ]
+      ],
+      [
+       "divide",
+       1,
+       3
+      ]
+     ],
+     "variable": "m",
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of hyper([1/(1 + m), 11/10 + 1/(1 + m)], [2/(1 + m)], 1/3) as m -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "(1 + (3/2)^(11/10))/2"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "In each term (u)_k/(2u)_k tends to 1/2 for k > 0, so the limit is 1 + ((1 - 1/3)^(-11/10) - 1)/2."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/199867",
+  "license": "CC BY-SA 4.0",
+  "sha256": "4f0bcc3c73b8f5be8bf66e23f9e5addc2311dd734de38acfd820a01bc673ebb3"
+ },
+ "converted": "by hand"
+}

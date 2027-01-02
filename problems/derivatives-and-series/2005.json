@@ -1,0 +1,153 @@
+{
+ "id": 2005,
+ "name": "series-of-an-infinite-sum-of-exponentials",
+ "title": "Series in z of an infinite sum of exponentials",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "Taylor series",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The expansion at 0, with the infinite sums of the coefficients worked out.",
+ "text": "series of z*sum(exp(z) - exp((1 - 2^(-k))*z), k, 0, oo) in z at 0, terms below order 5",
+ "problem": {
+  "operation": "series",
+  "of": [
+   "multiply",
+   "z",
+   [
+    "sum",
+    [
+     "subtract",
+     [
+      "exp",
+      "z"
+     ],
+     [
+      "exp",
+      [
+       "multiply",
+       [
+        "subtract",
+        1,
+        [
+         "power",
+         2,
+         [
+          "negate",
+          "k"
+         ]
+        ]
+       ],
+       "z"
+      ]
+     ]
+    ],
+    "k",
+    0,
+    [
+     "const",
+     "oo"
+    ]
+   ]
+  ],
+  "variable": "z",
+  "at": 0,
+  "order": 5
+ },
+ "symbols": {
+  "z": {
+   "domain": "real"
+  },
+  "k": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "series",
+     "of": [
+      "multiply",
+      "z",
+      [
+       "sum",
+       [
+        "subtract",
+        [
+         "exp",
+         "z"
+        ],
+        [
+         "exp",
+         [
+          "multiply",
+          [
+           "subtract",
+           1,
+           [
+            "power",
+            2,
+            [
+             "negate",
+             "k"
+            ]
+           ]
+          ],
+          "z"
+         ]
+        ]
+       ],
+       "k",
+       0,
+       [
+        "const",
+        "oo"
+       ]
+      ]
+     ],
+     "variable": "z",
+     "at": 0,
+     "order": 5
+    }
+   ],
+   "text": [
+    "s1: series of z*sum(exp(z) - exp((1 - 2^(-k))*z), k, 0, oo) in z at 0, terms below order 5"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "2*z^2 + 4*z^3/3 + 11*z^4/21"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The coefficient of z^(m+1) is the sum over j of (1 - (1 - 2^(-j))^m)/m!, which is a sum of geometric series."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1929452",
+  "license": "CC BY-SA 3.0",
+  "sha256": "745dfed28b9f7431b8766fc5c1b3221e90aaae2d653613bbbb16c5078fb5b36b"
+ },
+ "converted": "by hand"
+}
