@@ -19,6 +19,46 @@
   "62 direct": {
    "call": "DSolve[{D[u[x, t], t] == D[u[x, t], {x, 2}], u[x, 0] == Cos[2 x], Derivative[1, 0][u][0, t] == 0, Derivative[1, 0][u][Pi, t] == 0}, u[x, t], {x, t}]",
    "numbers": "The answer is a sum of zeros. At x = 1.1, t = 0.7, exp(-4 t) cos(2 x) is -0.0358. The same for the region form of DSolve and for DSolveValue."
+  },
+  "4019 direct": {
+   "call": "Compile[{a, x}, Evaluate[D[ArcSin[a^x], x]]][0.999999, 0.001]",
+   "numbers": "Gives -0.022360685043. With 60 digits the same formula gives -0.022360685354. FunctionCompile gives the same as Compile."
+  },
+  "4021 direct": {
+   "call": "Compile[{x, m, s}, Evaluate[1/2 + Erf[(Log[x] - m)/Sqrt[2 s^2]]/2]][0.0001, 0, 1]",
+   "numbers": "Gives 0. erfc(-log(x)/sqrt(2))/2 is 1.6255e-20. FunctionCompile gives 0 too."
+  },
+  "4022 direct": {
+   "call": "Compile[{x, y}, Log[Exp[x] + Exp[y]]][-1000., -1001.]",
+   "numbers": "Gives Indeterminate. -1000 + log(1 + exp(-1)) is -999.6867. FunctionCompile gives Indeterminate too. At 1000 and 999 both are right."
+  },
+  "4024 direct": {
+   "call": "Compile[{x}, Evaluate[102/(2 x^3) (Sqrt[1 + 408/103 x^3 + (2 x^3/103)^2] - 1)]], at 0.0001 and 0.000001",
+   "numbers": "Gives 101.01253 and 0. With 60 digits it is 101.00971 at 0.0001. FunctionCompile gives the same as Compile."
+  },
+  "4032 direct": {
+   "call": "Compile[{a, b, c}, (-b + Sqrt[b^2 - 4 a c])/(2 a)][1, 1.*^8, 1]",
+   "numbers": "Gives -7.45e-9. With 60 digits it is -1.00e-8. FunctionCompile gives the same as Compile."
+  },
+  "4033 fortran": {
+   "call": "FortranForm[Piecewise[{{0, x^2 + y < 3 y}}, 1]]",
+   "numbers": "Gives Piecewise(List(List(0,x**2 + y.lt.3*y)),1). gfortran: function 'list' has no type. Fortran has no such functions."
+  },
+  "4034 fortran": {
+   "call": "FortranForm[Piecewise[{{2 x, -10 < x < 0}, {1, x > 0}}, Undefined]]",
+   "numbers": "Gives ConditionalExpression(Piecewise(List(...))). gfortran: function 'list' has no type. Fortran has no such functions."
+  },
+  "4036 fortran": {
+   "call": "FortranForm[Exp[-8.10000007371 z^2] + 8.10000007371 x^2]",
+   "numbers": "Writes 8.10000007371 without d0, which Fortran reads with 7 digits. At x = 0.5, z = 0.25 the code gives 2.627751746; with 40 digits it is 2.627751680."
+  },
+  "4039 fortran": {
+   "call": "FortranForm[2.74341*^-9/(0.000363856 + (z + 0.611425)^2)^(3/2)]",
+   "numbers": "Writes its decimals without d0, which Fortran reads with 7 digits. At z = 0 the code gives 1.19847074e-8; with 40 digits it is 1.19847066e-8."
+  },
+  "4040 fortran": {
+   "call": "FortranForm[Surd[x, 3]]",
+   "numbers": "Gives Surd(x,3). gfortran: function 'surd' has no type. Fortran has no such function."
   }
  },
  "bela": {
@@ -37,6 +77,92 @@
   "2188 direct": {
    "call": "residue(gamma(z), z, -n), with a nonnegative integer n",
    "numbers": "Gives 0. With n = 0, the same function gives 1."
+  },
+  "4017 direct": {
+   "call": "lambdify(r, elliptic_k(r/2))(0)",
+   "numbers": "NameError: elliptic_k is not defined, with SciPy installed too. K(0) is pi/2."
+  },
+  "4018 direct": {
+   "call": "lambdify(t, Integer(1))(array([1., 2., 3.]))",
+   "numbers": "Gives one number, 1, for three."
+  },
+  "4019 direct": {
+   "call": "lambdify((a, x), diff(asin(a**x), x))(0.999999, 0.001)",
+   "numbers": "Gives -0.022360685043. With 60 digits the same formula gives -0.022360685354."
+  },
+  "4020 direct": {
+   "call": "lambdify(p, Piecewise((1, And(p > -Rational(1, 10**10), p < Rational(1, 10**10))), (1/p, True)))(0.0)",
+   "numbers": "ZeroDivisionError. 0 lies between the two bounds, so it is 1."
+  },
+  "4021 direct": {
+   "call": "lambdify((x, m, s), Rational(1, 2) + erf((log(x) - m)/sqrt(2*s**2))/2)(1e-4, 0, 1)",
+   "numbers": "Gives 0. erfc(-log(x)/sqrt(2))/2 is 1.6255e-20."
+  },
+  "4022 direct": {
+   "call": "lambdify((x, y), log(exp(x) + exp(y))), at (1000, 999) and (-1000, -1001)",
+   "numbers": "Gives inf and -inf. 1000 + log(1 + exp(-1)) is 1000.3133, and -1000 + log(1 + exp(-1)) is -999.6867."
+  },
+  "4023 direct": {
+   "call": "lambdify((w, k), log((k - w)*exp((k - w)**5)))(1.0, 5.5)",
+   "numbers": "Gives inf. log(4.5) + 4.5**5 is 1846.785."
+  },
+  "4024 direct": {
+   "call": "lambdify(x, 102/(2*x**3)*(sqrt(1 + Rational(408, 103)*x**3 + (2*x**3/103)**2) - 1)), at 1e-4 and 1e-6",
+   "numbers": "Gives 101.01253 and 0. With 60 digits it is 101.00971 at 1e-4."
+  },
+  "4026 direct": {
+   "call": "lambdify((t, p), Piecewise((t**(1 - p)/(1 - p), Ne(p, 1)), (log(t), True)))(10.0, 1.0)",
+   "numbers": "ZeroDivisionError. log(10) is 2.302585."
+  },
+  "4032 direct": {
+   "call": "lambdify((a, b, c), (-b + sqrt(b**2 - 4*a*c))/(2*a))(1.0, 1e8, 1.0)",
+   "numbers": "Gives -7.45e-9. With 60 digits it is -1.00e-8."
+  },
+  "4034 rust": {
+   "call": "rust_code(Piecewise((2*x, And(x > -10, x < 0)), (1, x > 0), (nan, True)))",
+   "numbers": "The cases are 2.0*x and the whole number 1. rustc: if and else have incompatible types. The same with assign_to."
+  },
+  "4040 fortran": {
+   "call": "fcode(real_root(x, 3), standard=2008, source_format='free'), with a real x",
+   "numbers": "Gives merge(cmplx(0d0, 0d0), x/abs(x), ...). gfortran: the first two arguments of merge must have the same type. The same with assign_to."
+  },
+  "4045 fortran": {
+   "call": "fcode(Piecewise(..., (1/(sign(y) - y), abs(y) < 1), ...), assign_to='result', standard=2008, source_format='free')",
+   "numbers": "Gives merge(cmplx(0d0, 0d0), y/abs(y), ...) for sign(y). gfortran: the first two arguments of merge must have the same type."
+  },
+  "4042 c": {
+   "call": "ccode(51*(sqrt(1 + Rational(408, 103)*x**3 + 4*x**6/10609) - 1)/x**3)",
+   "numbers": "Compiled and run at x = 1e-4, the code gives 101.01253. With 60 digits it is 101.00971."
+  },
+  "4042 fortran": {
+   "call": "fcode(51*(sqrt(1 + Rational(408, 103)*x**3 + 4*x**6/10609) - 1)/x**3)",
+   "numbers": "Compiled and run at x = 1e-4, the code gives 101.01076. With 60 digits it is 101.00971."
+  },
+  "4042 javascript": {
+   "call": "jscode(51*(sqrt(1 + Rational(408, 103)*x**3 + 4*x**6/10609) - 1)/x**3)",
+   "numbers": "Run at x = 1e-4, the code gives 101.01076. With 60 digits it is 101.00971."
+  },
+  "4042 rust": {
+   "call": "rust_code(51*(sqrt(1 + Rational(408, 103)*x**3 + 4*x**6/10609) - 1)/x**3)",
+   "numbers": "Gives (...).sqrt() - 1. rustc: cannot subtract a whole number from f64."
+  },
+  "4051 direct": {
+   "call": "plot(1/sin(x), (x, -1, 1), show=False)[0].get_data()",
+   "numbers": "No break in the 1,000 points, so the line joins both sides of x = 0. With detect_poles=True, 99 of the 1,000 points are left out."
+  },
+  "4058 direct": {
+   "call": "plot(1/sin(1/x), (x, Rational(1, 20), 1), show=False)[0].get_data()",
+   "numbers": "No break in the 1,000 points, so the line crosses x = 1/pi. With detect_poles=True, 150 of the 1,000 points are left out."
+  },
+  "4088 direct": {
+   "call": "simplify(Add(*[cos(k*x)/sin((k + 1)*x)**2/(2 + cos(k*x)) for k in range(1, 13)])), and Ctrl-C after 7 s",
+   "numbers": "Still running after 32 more seconds of processor time. Ctrl-C in the first 5 s stops it at once."
+  }
+ },
+ "verin": {
+  "4173 direct": {
+   "call": "(100*si.W/(5*si.rad/si.s)).evaluate().convert_units(si.N*si.m)",
+   "numbers": "Refused; without the conversion it gives 20 m N/rad. In the SI the radian is 1, so it is 20 N m."
   }
  }
 }
