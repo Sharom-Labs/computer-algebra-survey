@@ -42,7 +42,8 @@ def _zeta(system, x):
 
 
 READ = {
-    "Derivative": _derivative, "Subs": _at, "AccumulationBounds": lambda system, x: ["opaque", "no_limit", *map(system.read, x.args)], "zeta": _zeta,
+    "Derivative": _derivative, "Subs": _at, "zeta": _zeta, "beta": _renamed("beta"),
+    "atan2": lambda system, x: ["arg", ["add", system.read(x.args[1]), ["multiply", ["const", "i"], system.read(x.args[0])]]],
     "legendre": _renamed("legendre_p"), "hermite": _renamed("hermite_h"), "laguerre": _renamed("laguerre_l"), "chebyshevt": _renamed("chebyshev_t"), "chebyshevu": _renamed("chebyshev_u"),
     "assoc_laguerre": lambda system, x: ["laguerre_l", system.read(x.args[0]), system.read(x.args[2]), system.read(x.args[1])],
     "DiracDelta": lambda system, x: ["dirac_delta", system.read(x.args[0])] if len(x.args) == 1 else ["opaque", "DiracDelta", *map(system.read, x.args)],
@@ -51,12 +52,25 @@ READ = {
 }
 
 
+def _gives_up(error):
+    return None, {"kind": "none", "why": " ".join(f"can't decide: {error}".split())[:300]}
+
+
+def _read(x, answer):
+    """nan says that there is no value, and so do bounds between which the values keep moving."""
+    if x is S.nan:
+        return x, {"kind": "none", "why": "the value does not exist (nan)"}
+    if isinstance(x, S.Basic) and x.has(S.AccumBounds):
+        return x, {"kind": "none", "why": f"the limit does not exist: {x}"[:300]}
+    return x, answer
+
+
 def _asked(system, call):
     """The system's own answer, or that it gives up."""
     try:
-        return system.value(call())
+        return _read(*system.value(call()))
     except NotImplementedError as error:
-        return None, {"kind": "none", "why": f"can't decide: {error}"[:300]}
+        return _gives_up(error)
 
 
 def _usual(system, step, results):
@@ -65,9 +79,9 @@ def _usual(system, step, results):
         return None
     system.inside = system.partial_form = True
     try:
-        return system.run(step, results)
+        return _read(*system.run(step, results))
     except NotImplementedError as error:
-        return None, {"kind": "none", "why": f"can't decide: {error}"[:300]}
+        return _gives_up(error)
     finally:
         system.inside = system.partial_form = False
 
@@ -104,7 +118,7 @@ def _converges(system, step, results):
     try:
         verdict = S.Sum(g("of"), (g("variable"), g("from"), S.oo)).is_convergent()
     except NotImplementedError as error:
-        return None, {"kind": "none", "why": f"can't decide: {error}"[:300]}
+        return _gives_up(error)
     return verdict, {"kind": "truth", "value": bool(verdict)}
 
 
@@ -159,23 +173,31 @@ def _euler_lagrange(system, step, results):
 
 
 def _expansion(system, step, results):
-    """`series` at infinity, where n is the first power of 1/x left out: more powers are asked for until there are enough terms."""
+    """`series` at infinity, where n is the first power of 1/x left out: more powers are asked for until there is
+    a term more than asked for, because some terms, such as -i in erfi, are exponentially small beside the others."""
     g = _letters(system, step, results)
 
     def call():
-        for n in range(step["terms"], 4 * step["terms"] + 1):
+        for n in range(step["terms"], 4 * step["terms"] + 2):
             r = S.series(g("of"), g("variable"), g("at"), n)
-            if not r.has(S.Order) or len(S.Add.make_args(S.expand(r.removeO()))) >= step["terms"]:
+            kept = r.xreplace({o: S.S.Zero for o in r.atoms(S.Order)})  # removeO leaves those inside a product
+            if kept == r or len(S.Add.make_args(S.expand(kept))) > step["terms"]:
                 break
-        return r.removeO()
+        return kept
     return _asked(system, call)
 
 
 # ---------------------------------------------------------------- probability
 
+def _whole_numbers(name, a, b):
+    if not (a.is_Integer and b.is_Integer):
+        raise NotImplementedError("a uniform distribution on whole numbers up to a letter")
+    return P.DiscreteUniform(name, list(range(int(a), int(b) + 1)))
+
+
 DISTRIBUTIONS = {
     "normal": P.Normal, "uniform": P.Uniform, "exponential": P.Exponential, "beta_distribution": P.Beta, "cauchy": P.Cauchy, "student_t": P.StudentT, "poisson": P.Poisson,
-    "binomial_distribution": P.Binomial, "geometric": P.Geometric, "die": P.Die, "discrete_uniform": lambda name, a, b: P.DiscreteUniform(name, list(range(int(a), int(b) + 1))),
+    "binomial_distribution": P.Binomial, "geometric": P.Geometric, "die": P.Die, "discrete_uniform": _whole_numbers,
     "weibull": lambda name, shape, scale: P.Weibull(name, scale, shape), "by_density": lambda name, f, x, a, b: P.ContinuousRV(x, f, S.Interval(a, b)),
     "discrete": lambda name, *pairs: P.FiniteRV(name, {v: p for v, p in pairs}),
 }
