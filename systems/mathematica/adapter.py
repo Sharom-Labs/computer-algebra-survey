@@ -13,6 +13,7 @@ import json
 import os
 import re
 import resource
+import select
 import shutil
 import signal
 import subprocess
@@ -324,6 +325,23 @@ def start(path, limit=None):
 NOT_STARTED = 75  # survey.py stores nothing then: the problem stays "not run yet"
 
 
+def said(kernel):
+    """The lines that a kernel writes, until it ends. A helper program that it started, such as a converter, can outlive it and keep
+    its output open, so the end of the output isn't the sign to wait for."""
+    place = kernel.stdout.fileno()
+    while True:
+        while b"\n" in (text := getattr(kernel, "unread", b"")):
+            line, kernel.unread = text.split(b"\n", 1)
+            yield line.decode(errors="replace") + "\n"
+        if select.select([place], [], [], 0.2)[0]:
+            new = os.read(place, 1 << 16)
+            if not new:
+                return
+            kernel.unread = text + new
+        elif kernel.poll() is not None:
+            return
+
+
 def patiently(path, limit=None):
     """Starts a kernel and returns it with its first line of ours. The license allows only a few kernels at a time: one that ends
     before its first line never started, which says nothing about a problem, so we wait and try again."""
@@ -335,7 +353,7 @@ def patiently(path, limit=None):
                 kernel.stdin.flush()
             except BrokenPipeError:  # it ended at once, without a license
                 pass
-        for line in kernel.stdout:
+        for line in said(kernel):
             if line.startswith("@@"):
                 print("@@started", file=sys.stderr, flush=True)
                 return kernel, line
@@ -365,7 +383,7 @@ def series():
             say('Quiet[Unprotect["Global`*"]; ClearAll["Global`*"]; Remove["Global`*"]]; ClearSystemCache[]; $Assumptions = True;')
             say(f'Get["{path}"];')
             steps = {s["name"]: s for s in work.steps}
-            for answer in kernel.stdout:
+            for answer in said(kernel):
                 if answer.startswith("@@ready"):
                     break
                 if answer.startswith("@@"):
@@ -401,7 +419,7 @@ def main():
         path = Path(folder) / "job.wl"
         path.write_text(script)
         kernel, first = patiently(path, limit)
-        for line in itertools.chain([first], kernel.stdout):
+        for line in itertools.chain([first], said(kernel)):
             if line.startswith("@@"):
                 record(out, work, steps, json.loads(line[2:]))
                 if "at_step" in out:

@@ -175,7 +175,7 @@ def opened(job, step, out):
     script.write_text("\n".join([MAIN.HEADER, 'WriteString["stdout", "@@{}\\n"];', f'survey$e = Get["{file}"];',
                                  'WriteString["stdout", "\\n@@", survey$object[{"messages", survey$string[ToString[$MessageList]]}, {"tree", With[{y = survey$e}, survey$tree[y]]}], "\\n"];', *asked, "Exit[]"]))
     kernel, _ = MAIN.patiently(script, 60)
-    lines = [json.loads(x[2:], strict=False) for x in kernel.stdout if x.startswith("@@{\"")]
+    lines = [json.loads(x[2:], strict=False) for x in MAIN.said(kernel) if x.startswith("@@{\"")]
     code = kernel.wait()
     first = next((d for d in lines if "tree" in d), None)
     error = f"no answer, exit {code}" if not first else first["messages"] if "::" in first["messages"] or first["tree"] == "$Failed" else None
