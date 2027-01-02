@@ -18,7 +18,8 @@ HEADS = {
     "sqrt": (1, 1), "real_cbrt": (1, 1), "exp": (1, 1), "log": (1, 1),
     **{f: (1, 1) for f in "sin cos tan sec csc cot arcsin arccos arctan sinh cosh tanh sech csch coth "
        "arsinh arcosh artanh arccot abs sign re im conjugate arg floor ceiling factorial gamma log_gamma "
-       "erf erfc erfi Ei Si Ci Shi Chi li heaviside zeta".split()},
+       "erf erfc erfi Ei Si Ci Shi Chi li zeta".split()},
+    "heaviside": (1, 2),      # heaviside(x), or heaviside(x, value at 0); without it the value at 0 is 1/2
     "lambert_w": (2, 2),      # lambert_w(branch, argument)
     "digamma": (1, 1), "polygamma": (2, 2), "polylog": (2, 2), "gamma_upper": (2, 2), "gamma_lower": (2, 2),
     "bessel_j": (2, 2), "bessel_y": (2, 2), "bessel_i": (2, 2), "bessel_k": (2, 2),  # (order, argument)
