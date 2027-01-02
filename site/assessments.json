@@ -99,7 +99,7 @@
     }
    ],
    "not_yet": "Not measured yet",
-   "measured": "By the processor time of each thread and process while the calculation runs, not by elapsed time, which other programs on the machine distort."
+   "measured": "Measured by the processor time of each thread and process while the calculation runs, not by elapsed time, which other programs on the machine distort."
   },
   {
    "topic": "speed",
@@ -285,7 +285,7 @@
      4094,
      4100
     ],
-    "measured": "Eigenvalues of a 2,500 by 2,500 matrix of decimals: four threads with 6.6, 4.9, 4.8, and 4.3 s of processor time. Expanding a 28th power of a sum: one thread."
+    "measured": "Eigenvalues of a 2,500 by 2,500 matrix of decimals: four threads share the processor time as 32, 24, 23, and 21 percent. Expanding a 28th power of a sum: one thread."
    },
    "speed": {
     "answer": null,
@@ -360,7 +360,7 @@
      4092,
      4100
     ],
-    "measured": "Simplifying a matrix after set_num_threads(4): 0.95 s on other threads, and none on them before. An integer determinant and an expansion stay on one thread."
+    "measured": "Simplifying a matrix after set_num_threads(4) runs partly on other threads; before the call, it runs on one. An integer determinant and an expansion stay on one thread."
    },
    "speed": {
     "answer": null,
@@ -446,7 +446,7 @@
      4094,
      4100
     ],
-    "measured": "Determinant of a 300 by 300 matrix of integers: 2.4 s on one thread and 0.65 s on another. Products and powers of polynomials: one thread."
+    "measured": "Determinant of a 300 by 300 matrix of integers: two threads share the processor time as 79 and 21 percent. Products and powers of polynomials: one thread."
    },
    "speed": {
     "answer": null,

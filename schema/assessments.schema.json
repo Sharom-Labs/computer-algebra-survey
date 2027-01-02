@@ -1,0 +1,139 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Answers in words for practical topics",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "about",
+  "topics",
+  "systems"
+ ],
+ "properties": {
+  "about": {
+   "type": "string",
+   "minLength": 1
+  },
+  "topics": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "topic",
+     "question",
+     "answers"
+    ],
+    "properties": {
+     "topic": {
+      "type": "string",
+      "minLength": 1
+     },
+     "question": {
+      "type": "string",
+      "minLength": 1
+     },
+     "not_yet": {
+      "type": "string",
+      "minLength": 1
+     },
+     "measured": {
+      "type": "string",
+      "minLength": 1
+     },
+     "counts": {
+      "type": "string",
+      "minLength": 1
+     },
+     "kinds": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "answers": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "key",
+        "text",
+        "rule",
+        "why"
+       ],
+       "properties": {
+        "key": {
+         "type": "string",
+         "minLength": 1
+        },
+        "text": {
+         "type": "string",
+         "minLength": 1
+        },
+        "rule": {
+         "type": "string",
+         "minLength": 1
+        },
+        "why": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "systems": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "answer",
+      "line",
+      "link",
+      "problems"
+     ],
+     "properties": {
+      "answer": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "line": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "pattern": "^(\\S+\\s+){0,11}\\S+$",
+       "description": "at most 12 words"
+      },
+      "link": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "pattern": "^https://"
+      },
+      "measured": {
+       "type": "string",
+       "minLength": 1
+      },
+      "problems": {
+       "type": "array",
+       "items": {
+        "type": "integer"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -13,10 +13,12 @@ Not frozen; anything may still change.
 - "Wrong" stands only after someone has repeated the call by hand, for every system; until then the result says "not confirmed yet" and isn't counted. The progress page says how many there are.
 - Every number in the tables is out of all problems of its row, for every system, and each problem counts once. What the survey hasn't run or can't judge yet stands in parentheses, and is the purple part of the bar, for "unknown".
 - Topics, titles, and texts use the usual words of mathematics, such as symbol, parameter, and integer. 1.7 is now "Matrices" and has products, powers, inverses, determinants, ranks, and functions of matrices; 1.5 has linear systems, eigenvalues, decompositions, and null spaces.
+- Topics 0.5 to 0.12 have an answer in words for each system, from a fixed list with written rules, instead of a score. Their problems are the evidence.
 - "Loses accuracy" is a label of its own, right in part, for numeric functions and generated code that compute the right formula and lose digits by rounding.
 - A refusal is never wrong: a system that declines a question which has an answer "says it can't".
 - Notes on results that are left out begin with "missing:", so that nobody takes them for the answer.
 - Two corrections to the checker, both in favor of a system: a case that a system leaves unsolved was read as "no solution", and a condition on very small numbers, such as a coefficient of 10^-14 that isn't 0, was taken for one on 0.
+- Mathematica has now run the practical features, except what the table says.
 - Mathematica has now run all problems of differential equations, mechanics, and geometry.
 - Verin has now run all 238 problems drawn at random.
 - A family of solutions with free parameters that is allowed only for some of their values, and doesn't say so, is a dropped condition, no longer wrong.

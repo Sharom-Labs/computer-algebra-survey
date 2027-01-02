@@ -146,6 +146,23 @@ ONCE_MISSED = [
 ]
 
 
+def unfounded_assessments(sections, everything):
+    """Every answer in words is one of the list, and rests on documentation and on problems of its own topic."""
+    data, topic_of = json.loads((ROOT / "site/assessments.json").read_text()), {p["id"]: p["topic"] for p in everything}
+    faults = [f"assessments.json: {e.json_path}: {e.message[:150]}" for e in jsonschema.Draft202012Validator(json.loads((ROOT / "schema/assessments.schema.json").read_text())).iter_errors(data)]
+    answers = {t["topic"]: {x["key"] for x in t["answers"]} for t in data["topics"]}
+    faults += [f"assessments.json: no topic {t}" for t in answers if t not in sections["topics"]]
+    for system, entries in data["systems"].items():
+        for topic, a in entries.items():
+            where = f"assessments.json: {system}, {topic}"
+            if topic not in answers or a["answer"] is not None and a["answer"] not in answers[topic]:
+                faults.append(f"{where}: no such answer")
+            if a["answer"] is not None and not (a["link"] and a["problems"]):
+                faults.append(f"{where}: an answer without evidence")
+            faults += [f"{where}: {i} isn't a problem of this topic" for i in a["problems"] if topic_of.get(i) != topic]
+    return faults
+
+
 def uneven_rows(everything):
     """In the written pages, the states of each system have to add up to the number of problems of the row, and each number is out of it."""
     page, faults, seen = (ROOT / "site/index.html").read_text(), [], 0
@@ -160,7 +177,8 @@ def uneven_rows(everything):
             widths = sum(int(n) for n in re.findall(r"flex:(\d+)", cell))
             if {sum(states.values()), widths, int(shown[2].replace(",", ""))} != {total} or int(shown[1].replace(",", "")) != states.get("right", 0):
                 faults.append(f"{name}: {states} and a bar of {widths} for {total} problems")
-    if seen < len({p["topic"] for p in everything}):
+    in_words = {t["topic"] for t in json.loads((ROOT / "site/assessments.json").read_text())["topics"]}
+    if seen < len({p["topic"] for p in everything} - in_words):
         faults.append(f"only {seen} rows found on the page")
     data = json.loads(re.search(r'id="data">(.*?)</script>', (ROOT / "site/results.html").read_text(), re.S)[1])
     known = {"right", "partly", "wrong", "none", "wait", "gap", "check"}
@@ -249,7 +267,7 @@ def main():
     cases = [{"condition": parse("a != 0"), "solutions": [], "complete": False}, {"condition": parse("a = 0"), "solutions": [], "complete": True}]
     if (got := report(one, {"name": "direct"}, {"steps": [{"name": "s1", "kind": "solutions", "cases": cases}]})["summary"]) != "partly answered":
         faults.append(f"a case left unsolved is judged: {got}")
-    faults += uneven_rows(everything)
+    faults += uneven_rows(everything) + unfounded_assessments(sections, everything)
     known = {"x + 1": 2, "-x": 1, "1/2": 1, "sqrt(x)": 2, "exp(-x^2)": 3, "2*sin(x)/3": 4, "1/x": 2}
     faults += [f"size of {k} is {size(tree(k))}, not {n}" for k, n in known.items() if size(tree(k)) != n]
     print(f"{len(everything)} problems, {sum(len(p['ways']) for p in everything)} ways, hash {edition_hash()}")

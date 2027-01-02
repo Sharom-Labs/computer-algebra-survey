@@ -123,6 +123,13 @@ derivative, an integral, a residue, or an expected value that does not exist. Wh
 
 Before we publish that a system we didn't make is wrong, we read the answer ourselves and look for a mistake in our adapter.
 
+### Answers in words
+
+Some practical topics have no score, because one look at the answer says more: proofs, interrupting, several cores, speed, size, saving,
+steps, and units. Each has one question and a fixed list of answers, with a rule for each, in `site/assessments.json`. The highest answer
+whose rule is met applies, for every system. An answer rests on the documentation and on our problems of the topic, which run and are
+judged like all others, and aren't counted in the subtotal. Speed stays open until all systems are timed on a machine that does nothing else.
+
 ### Where the right answers come from
 
 Each record says so in `reference`:
