@@ -14,7 +14,8 @@ TABLES, STEPS, _ = area_files.load(Path(__file__).parent / "areas", ("HEADS", "R
 NAMES = {"arcsin": "asin", "arccos": "acos", "arctan": "atan", "arccot": "acot", "arsinh": "asinh", "arcosh": "acosh",
          "artanh": "atanh", "abs": "Abs", "heaviside": "Heaviside", "log_gamma": "loggamma", "real_cbrt": "real_root",
          "gamma_upper": "uppergamma", "gamma_lower": "lowergamma", "fresnel_s": "fresnels", "fresnel_c": "fresnelc",
-         "min": "Min", "max": "Max", "bessel_j": "besselj", "bessel_y": "bessely", "bessel_i": "besseli", "bessel_k": "besselk"}
+         "min": "Min", "max": "Max", "bessel_j": "besselj", "bessel_y": "bessely", "bessel_i": "besseli", "bessel_k": "besselk",
+         "airy_ai": "airyai", "airy_bi": "airybi"}
 BACK = {v: k for k, v in NAMES.items()}
 CONST = {"pi": S.pi, "e": S.E, "i": S.I, "oo": S.oo, "zoo": S.zoo, "true": S.true, "false": S.false, "euler_gamma": S.EulerGamma}
 RELATION = {"eq": S.Eq, "ne": S.Ne, "lt": S.Lt, "le": S.Le, "gt": S.Gt, "ge": S.Ge}
@@ -142,7 +143,7 @@ class SymPyInterface:
             return ["at", r(a[0]), r(a[1][0]), r(a[2][0])]
         name = BACK.get(name, name)
         from expressions import HEADS
-        return [name, *map(r, a)] if name in HEADS else ["opaque", name, *map(r, a)]
+        return [name, *map(r, a)] if name in HEADS or name in NAMES else ["opaque", name, *map(r, a)]
 
     def value(self, x):
         return x, {"kind": "value", "value": self.read(x)}

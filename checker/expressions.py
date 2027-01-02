@@ -38,12 +38,13 @@ HEADS = {
 }
 RELATIONS = {"=": "eq", "!=": "ne", "<": "lt", "<=": "le", ">": "gt", ">=": "ge", "≠": "ne", "≤": "le", "≥": "ge"}
 SUPER = dict(zip("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-"))
+SUBSCRIPT = dict(zip("₀₁₂₃₄₅₆₇₈₉", "0123456789"))
 VERIN = {"real_part": "re", "imaginary_part": "im", "gamma_function": "gamma", "error_function": "erf",
          "complementary_error_function": "erfc", "imaginary_error_function": "erfi", "phase": "arg",
          "exponential_integral": "Ei", "sine_integral": "Si", "cosine_integral": "Ci",
          "logarithmic_integral": "li", "hyperbolic_sine_integral": "Shi", "hyperbolic_cosine_integral": "Chi",
          "zeta_function": "zeta", "fresnel_sine": "fresnel_s", "fresnel_cosine": "fresnel_c"}
-TOKEN = re.compile(r"\s*(?:(\d+\.\d+…?|\d+)|(@\w+)|([A-Za-zα-ωΑ-Ω_][A-Za-z0-9_]*)|([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)|([′″‴⁗]+)"
+TOKEN = re.compile(r"\s*(?:(\d+\.\d+…?|\d+)|(@\w+)|([A-Za-zα-ωΑ-Ω_][A-Za-z0-9_]*)|([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)|([′″‴⁗]+)|((?:∂[₀-₉]+)+)"
                    r"|(!=|<=|>=|\*\*|[-+*/^()\[\],=<>|·≠≤≥√∛∜ⅈℯ∞π∧∨¬∈ℝℂℤℕℚ↦±]))")
 
 
@@ -59,7 +60,7 @@ class Reader:
             m = TOKEN.match(text, at)
             if not m:
                 raise Unreadable(f"at {text[at:at + 20]!r}")
-            kind = ("number", "ref", "name", "super", "prime", "op")[m.lastindex - 1]
+            kind = ("number", "ref", "name", "super", "prime", "partial", "op")[m.lastindex - 1]
             self.tokens.append((kind, m.group(m.lastindex), m.start(m.lastindex), m.end()))
             at = m.end()
         self.at = 0
@@ -200,6 +201,12 @@ class Reader:
             inner = self.arguments()
             # a function value in Verin's text: (t ↦ body)
             return inner[0] if len(inner) == 1 and self.tokens[self.at - 2][1] != "," else ["list", *inner]
+        if kind == "partial":  # ∂₂∂₁f(x, y): by the second and the first argument
+            places = [int("".join(SUBSCRIPT[c] for c in p)) for p in self.take()[1:].split("∂")]
+            name = self.take()
+            self.take("(")
+            args = self.arguments()
+            return ["partial", name, ["list", *(places.count(k + 1) for k in range(len(args)))], *args]
         if kind != "name":
             raise Unreadable(f"unexpected {text!r}")
         self.take()
@@ -232,8 +239,10 @@ class Reader:
         args = self.arguments()
         if self.verin:
             name = VERIN.get(name, name)
-            if name == "lambert_w":
+            if name in ("lambert_w", "polylog", "polygamma", "gamma_upper", "gamma_lower"):  # the order comes last in Verin's text
                 args = args[::-1]
+            if name == "zeta" and len(args) == 2:
+                return ["hurwitz_zeta", *args]
             if name in ("integral", "sum", "product") and len(args) == 3 and value_is(args[2], "list"):
                 args = [*args[:2], *args[2][1:]]
             if name in ("integral", "sum", "product") and len(args) == 3 and value_is(args[0], "opaque") and args[0][1] == "function":
