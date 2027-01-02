@@ -354,6 +354,22 @@ def chosen(cases, env):
     return None
 
 
+def outside(x, d):
+    """Why a number isn't among the values that the problem allows for an unknown; empty if it is."""
+    near, whole, sign = mp.mpf(10) ** -20 * (1 + abs(x)), d.get("domain") in ("integer", "natural"), d.get("sign")
+    if d.get("domain", "complex") != "complex" and isinstance(x, mp.mpc):
+        return "not real"
+    if whole and abs(x - mp.nint(x)) > near:
+        return "not a whole number"
+    if sign == "nonzero":
+        return "0, which the problem excludes" if abs(x) <= near else ""
+    if d.get("domain") == "natural" and not sign:
+        sign = "nonnegative"
+    if sign and (isinstance(x, mp.mpc) or not {"positive": x > 0, "negative": x < 0, "nonnegative": x >= -near}[sign]):
+        return f"not {sign}, as the problem says"
+    return ""
+
+
 def search(problem, goal, env):
     """Solutions that the checker finds by itself at one parameter point: (list, are these all?)."""
     unknowns, equations = goal["unknowns"][1:], goal["equations"][1:]
@@ -362,7 +378,7 @@ def search(problem, goal, env):
     u = unknowns[0]
     d = problem["symbols"].get(u, {"domain": "complex"})
     f = lambda t: value(equations[0][1], {**env, u: t}) - value(equations[0][2], {**env, u: t})
-    allowed = lambda t: not (d["domain"] != "complex" and isinstance(real(t), mp.mpc)) and not (d.get("sign") == "positive" and mp.re(t) <= 0) and not (d.get("sign") == "negative" and mp.re(t) >= 0)
+    allowed = lambda t: not outside(real(t), d)
     with mp.workdps(30):
         if polynomial(equations[0], u):
             try:
@@ -446,10 +462,8 @@ def solutions(problem, check, goal, answer, points, tolerance):
                 d, x = problem["symbols"].get(u, {}), s[u]
                 if check.get("extra_allowed"):
                     continue
-                if d.get("domain") == "real" and isinstance(x, mp.mpc):
-                    return f"{u} = {mp.nstr(x, 6)} is not real{where}", "", False
-                if d.get("sign") in ("positive", "negative") and not isinstance(x, mp.mpc) and (x <= 0 if d["sign"] == "positive" else x >= 0):
-                    return f"{u} = {mp.nstr(x, 6)} is not {d['sign']}, as the problem says{where}", "", False
+                if isinstance(x, (mp.mpf, mp.mpc)) and outside(x, d):
+                    return f"{u} = {mp.nstr(x, 6)} is {outside(x, d)}{where}", "", False
         whole = known is not None
         if known is not None:
             want = [{u: value(tree(k[u]), env) for u in unknowns} for k in known]

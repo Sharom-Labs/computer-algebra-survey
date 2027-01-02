@@ -118,6 +118,9 @@ ONCE_MISSED = [
     ("the last of 20 digits", question("compute", {"method": "equals", "value": "100000000000000000039"}, of="10^20 + 39"), {"kind": "value", "value": 100000000000000000038}, "correct", "no"),
     ("the last of 20 digits of a sum", question("sum", {"method": "computed"}, variable="k", of="10^20 + k", **{"from": "1", "to": "2"}), {"kind": "value", "value": parse("2*10^20 + 4")}, "correct", "no"),
     ("the right 20 digits", question("compute", {"method": "equals", "value": "100000000000000000039"}, of="10^20 + 39"), {"kind": "value", "value": parse("10^20 + 39")}, "correct", "yes"),
+    *((f"a solution that isn't {sign or domain}", question("solve", {"method": "solutions", "known": [{"x": "2"}]}, {"x": {"domain": domain, **({"sign": sign} if sign else {})}}, equations=f"[{e} = 0]", unknowns="[x]"), roots("2", other), "correct", "no")
+      for domain, sign, e, other in (("real", "nonnegative", "x^2 - x - 2", "-1"), ("natural", None, "x^2 - x - 2", "-1"), ("integer", None, "2*x^2 - 5*x + 2", "1/2"), ("complex", "nonzero", "x^2 - 2*x", "0"))),
+    ("0 where nonnegative is asked", question("solve", {"method": "solutions", "known": [{"x": "2"}, {"x": "0"}]}, {"x": {"domain": "real", "sign": "nonnegative"}}, equations="[x^2 - 2*x = 0]", unknowns="[x]"), roots("2", "0"), "correct", "yes"),
 ]
 
 
