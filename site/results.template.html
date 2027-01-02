@@ -19,7 +19,7 @@ thead th { color: var(--soft); font-weight: 600; font-size: 14px; } tbody th { f
 button { font: inherit; color: inherit; background: none; border: 1px solid transparent; border-radius: 6px; padding: 1px 7px; cursor: pointer; text-align: left; }
 button:hover { border-color: var(--line); background: var(--panel); } button[aria-pressed=true] { border-color: var(--link); background: var(--panel); }
 button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
-.right { color: var(--right); } .partly { color: var(--partly); } .wrong { color: var(--wrong); } .none { color: var(--none); }
+.right { color: var(--right); } .partly { color: var(--partly); } .wrong { color: var(--wrong); } .none { color: var(--none); } .check { color: var(--wrong); font-style: italic; }
 .filters { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 10px 0 14px; }
 .filters button { border-color: var(--line); }
 select { font: inherit; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
@@ -57,7 +57,7 @@ dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margi
 <script>
 const D = JSON.parse(document.getElementById('data').textContent), $ = id => document.getElementById(id);
 const number = n => n.toLocaleString('en-US');
-const GROUPS = [['right', 'right'], ['partly', 'in part'], ['wrong', 'wrong'], ['none', 'no answer'], ['gap', 'not supported yet']];
+const GROUPS = [['right', 'right'], ['partly', 'in part'], ['wrong', 'wrong'], ['none', 'no answer'], ['check', 'perhaps wrong, not confirmed yet'], ['gap', 'not supported yet']];
 const group = a => a ? a.group : null;
 const wayOf = (p, name) => p.ways.find(w => w.name === name) || {answers: {}};
 const plain = (p, s) => { const other = wayOf(p, 'documented'); return s && group(other.answers[s]) === 'right' ? other : p.approach ? wayOf(p, 'better') : p.ways[0]; };  // a second way from the documentation counts if it is right

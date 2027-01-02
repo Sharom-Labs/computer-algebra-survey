@@ -90,12 +90,13 @@ The summary on the pages is the first line that fits:
 | right | none of the above |
 
 The pages show "right" as right; "as asked", "partly answered", "results missing", "condition dropped", and "not simplified" as
-right in part; "wrong" as wrong; and the rest as no answer, except these. Four states have no verdict, and we keep them apart:
+right in part; "wrong" as wrong; and the rest as no answer, except these. We keep these five states apart:
 
 | State | Whose it is | Counted |
 |---|---|---|
 | not run yet | ours: the problem is in the survey, and the system comes later | no |
-| not supported by the survey yet | ours: no call in our adapter, an answer that we can't read, a check that doesn't exist or can't decide, or a "wrong" that nobody has repeated by hand yet; the page lists them with the reason | no |
+| not supported by the survey yet | ours: no call in our adapter, an answer that we can't read, or a check that doesn't exist or can't decide; the page lists them with the reason | no |
+| perhaps wrong, not confirmed yet | ours: our checker calls the answer wrong, and nobody has repeated it by hand yet; the page says how many there are | no |
 | not offered | the system's: it has no such ability, and the result says where we read that | yes |
 | no answer | the system's: it has the ability, and gave none | yes |
 

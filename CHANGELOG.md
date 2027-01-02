@@ -10,7 +10,7 @@ Not frozen; anything may still change.
 - 184 problems of algebra, whole numbers, counting, recurrences, logic, and optimization (1000 to 1183); 160 of differential equations, mechanics, and geometry (from 3000); 287 of calculus and probability (2000 to 2286); and 92 of practical features (4000 to 4091).
 - Correction: Mathematica's answer to 3.2.61 was listed as wrong for a short time. The mistake was ours: our adapter set assumptions about the variables for the whole session. Asked as its documentation says, Mathematica is right.
 - An answer that isn't right is asked for again in other documented ways, and the results show each call to Mathematica.
-- "Wrong" stands only after someone has repeated the call by hand, for every system; until then the result says "not confirmed yet" and isn't counted.
+- "Wrong" stands only after someone has repeated the call by hand, for every system; until then the result says "not confirmed yet" and isn't counted. The progress page says how many there are.
 - A family of solutions with free letters that is allowed only for some of the letters, and doesn't say so, is a dropped condition, no longer wrong.
 - Problems go in before every system has run them. "Not run yet", "not supported by the survey yet", "not offered", and "no answer" are kept apart; only the last two count, and the progress page lists the gaps of the survey.
 - Further practical features: parallelism, speed (empty until a dedicated timing run), size of expressions, saving and loading, showing steps, and units. Further topics in the other areas.
