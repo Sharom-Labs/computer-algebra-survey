@@ -104,6 +104,23 @@ def spoil_form(a):
     return a
 
 
+def question(operation, check, symbols=None, **fields):
+    step = {"operation": operation, **{k: parse(v) if isinstance(v, str) and k != "variable" else v for k, v in fields.items()}}
+    return {"symbols": symbols or {}, "functions": [], "assume": [], "options": {}, "problem": step, "ways": [], "check": check}
+
+
+def roots(*values):
+    return {"kind": "solutions", "cases": [{"solutions": [{"x": parse(v)} for v in values], "complete": True}]}
+
+
+# mistakes that the checker once let through: (what, question, answer, a field of the findings, what it has to be)
+ONCE_MISSED = [
+    ("the last of 20 digits", question("compute", {"method": "equals", "value": "100000000000000000039"}, of="10^20 + 39"), {"kind": "value", "value": 100000000000000000038}, "correct", "no"),
+    ("the last of 20 digits of a sum", question("sum", {"method": "computed"}, variable="k", of="10^20 + k", **{"from": "1", "to": "2"}), {"kind": "value", "value": parse("2*10^20 + 4")}, "correct", "no"),
+    ("the right 20 digits", question("compute", {"method": "equals", "value": "100000000000000000039"}, of="10^20 + 39"), {"kind": "value", "value": parse("10^20 + 39")}, "correct", "yes"),
+]
+
+
 def main():
     schema = jsonschema.Draft202012Validator(json.loads((ROOT / "schema/problem.schema.json").read_text()))
     sections = json.loads((ROOT / "schema/sections.json").read_text())
@@ -168,6 +185,10 @@ def main():
                 tried["a padded form"] += 1
                 if size(padded["value"]) <= 2 * size(answer()["value"]) or findings(p, way, padded)["correct"] == "no":
                     faults.append(f"{where}: a padded form isn't noticed, or is taken for wrong")
+    for what, p, a, field, wanted in ONCE_MISSED:
+        f = findings(p, {}, a)
+        if f[field] != wanted:
+            faults.append(f"{what}: {field} is {f[field]}, not {wanted}")
     known = {"x + 1": 2, "-x": 1, "1/2": 1, "sqrt(x)": 2, "exp(-x^2)": 3, "2*sin(x)/3": 4, "1/x": 2}
     faults += [f"size of {k} is {size(tree(k))}, not {n}" for k, n in known.items() if size(tree(k)) != n]
     print(f"{len(everything)} problems, {sum(len(p['ways']) for p in everything)} ways, hash {edition_hash()}")

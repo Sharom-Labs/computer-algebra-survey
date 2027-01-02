@@ -8,6 +8,7 @@ import random
 import mpmath as mp
 
 from evaluate import Undefined, Unknown, binder, real, same, symbols, value
+from exact import exact
 from expressions import parse, show, walk
 
 UNEVALUATED = {"limit", "derivative", "integral", "sum", "product"}
@@ -16,6 +17,7 @@ EXCLUDED = ("outside the condition", "no branch")
 
 
 BASIC = ("computed", "equals", "antiderivative", "solutions", "region", "ode", "inverse", "eigenvalues", "truth", "no_limit", "no_closed_form")
+SAME_VALUE = ("simplify", "expand", "factor", "trigsimp", "compute")  # the answer is another form of `of`
 METHODS = {}  # further kinds of checks, see extend.py
 
 
@@ -244,6 +246,19 @@ def truth(goal, env):
     return value(goal["of"], env)  # another form of the same value
 
 
+def exactly(v, known, goal):
+    """Numbers without letters, such as a whole number of 20 digits: every digit counts. None if one of them isn't such a number."""
+    if known is None:
+        known = ["sum", goal["of"], goal["variable"], goal["from"], goal["to"]] if goal["operation"] == "sum" else goal["of"] if goal["operation"] in SAME_VALUE else None
+    try:
+        mine, right = exact(v), exact(known) if known is not None else None
+    except Unknown:
+        return None
+    if right is None or isinstance(mine, list) != isinstance(right, list):
+        return None
+    return found("yes", conditions="none needed") if mine == right else found("no", conditions="none stated", correct_why=f"{str(mine)[:120]}, but {str(right)[:120]} is right")
+
+
 # ---------------------------------------------------------------- judging by kind of problem
 
 def findings(problem, way, answer):
@@ -277,6 +292,9 @@ def _findings(problem, way, answer):
         return found("yes") if v == ["const", "zoo"] or "no_limit" in show(v) else found("no", conditions="none stated", correct_why=f"said {show(v)}, but the one-sided limits differ")
     if method in ("equals", "computed"):
         known = tree(check["value"]) if method == "equals" else None
+        f = exactly(v, known, goal)
+        if f:
+            return f
         names = symbols(v) | (symbols(known) if known is not None else set().union(*(symbols(goal[k]) for k in ("of", "from", "to", "at") if k in goal)) - ({goal["variable"]} if goal["operation"] in ("integrate", "sum", "limit") else set()))
         names |= {x for _, new in goal.get("replace", []) for x in symbols(new)} if known is None else set()
         left = symbols(v) & set(check.get("free_of", []))
