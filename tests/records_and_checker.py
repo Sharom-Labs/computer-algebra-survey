@@ -45,7 +45,7 @@ def spoil_value(problem, a):
         for c in a["cases"]:
             for row in c.get("solutions", []) + [f["element"] for f in c.get("families", [])]:
                 name = next(iter(row))
-                row[name] = bump(row[name], steep)
+                row[name] = ["not", row[name]] if problem["symbols"].get(name, {}).get("domain") == "boolean" else bump(row[name], steep)
     else:
         return None
     return a
