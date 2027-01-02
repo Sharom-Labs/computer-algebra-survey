@@ -280,6 +280,18 @@ def _plot(problem, check, goal, answer, points):
             here = clip(drawn[k])
             if max(0, min(around) - here, here - max(around)) > 0.01 * (top - bottom) or _misses_peak(true, drawn, k, clip, (top - bottom) * 0.01):
                 off = [t, 1] if off is None else [off[0], off[1] + 1]
+        # a gap may be short, but it may not hide a peak: poles are named in `special`, so nothing else has to be left out
+        k = 0
+        while gap is None and k < GRID:
+            end = k
+            while end < GRID and drawn[end] is None and true[end] is not None:
+                end += 1
+            if end > k and not any(grid[k] - 0.0025 * width < p < grid[end - 1] + 0.0025 * width for p in special):
+                beside = [clip(true[j]) for j in (k - 1, end) if 0 <= j < GRID and drawn[j] is not None and true[j] is not None]
+                hidden = [clip(v) for v in true[k:end]]
+                if len(beside) == 2 and max(max(hidden) - max(beside), min(beside) - min(hidden)) > 0.01 * (top - bottom):
+                    gap = grid[k]
+            k = end + 1
         if gap is not None:
             missing.append(f"a gap near x = {gap:.4g}, where the function has values")
         if off and off[1] > GRID // 5:

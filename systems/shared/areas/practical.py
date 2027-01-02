@@ -105,7 +105,9 @@ def plot(system, step, results):
     import matplotlib
     matplotlib.use("Agg")
     x, a, b = system.symbols[step["variable"]], system.build(step["from"], results), system.build(step["to"], results)
-    p = S.plot(system.build(step["of"], results), (x, a, b), show=False)
+    of, more = system.build(step["of"], results), {"detect_poles": True} if getattr(system, "style", None) == "poles" else {}
+    p = S.plot(of, (x, a, b), show=False, **more)
+    call = f"plot({of.subs(x, S.Symbol('x'))}, (x, {a}, {b}){', detect_poles=True' if more else ''})"
     lines, line = [], []
     for u, v in zip(*p[0].get_data()[:2]):
         u, v = complex(u), complex(v) if v is not None else complex(math.nan)
@@ -114,7 +116,7 @@ def plot(system, step, results):
         elif line:
             lines.append(line)
             line = []
-    return p, {"kind": "plot", "lines": [*lines, *([line] if line else [])], "points": []}
+    return p, {"kind": "plot", "lines": [*lines, *([line] if line else [])], "points": [], "call": call}
 
 
 def prove(system, step, results):
