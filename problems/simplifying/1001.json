@@ -204,7 +204,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "Worked out by hand."
+  "how": "Worked out by hand: with s = sqrt(r^2 + 4), the numerator squared is r^2 times the square of the denominator."
  },
  "notes": "With s = r + sqrt(4 + r^2), the square of the whole is r^2.",
  "source": {

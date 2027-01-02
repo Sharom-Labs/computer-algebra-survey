@@ -152,7 +152,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "Mathematica's formula 2 n^2, as the author reports it, gives 8 at n = 2, but the recurrence gives 4 + 2 sqrt(2)."
+  "how": "Mathematica 15.0.0 gives 2 n^2, which is 8 at n = 2, but the recurrence gives 4 + 2 sqrt(2). It does so with and without assumptions. No formula is known to us."
  },
  "notes": "The sequence begins 0, 2, 4 + 2 sqrt(2).",
  "source": {

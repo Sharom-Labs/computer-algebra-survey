@@ -103,8 +103,8 @@
   "value": "25"
  },
  "reference": {
-  "kind": "derived",
-  "how": "Worked out by hand."
+  "kind": "Mathematica",
+  "how": "Worked out by hand; Mathematica 15.0.0 gives the same."
  },
  "notes": "An earlier version of Mathematica gave 8.19 at x = 9; that was the question.",
  "source": {

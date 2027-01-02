@@ -130,7 +130,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "Worked out by hand."
+  "how": "Worked out by hand, by repeated division of polynomials; the checker puts it together again."
  },
  "notes": "",
  "source": {

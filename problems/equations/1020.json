@@ -191,7 +191,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "Worked out by hand."
+  "how": "Worked out by hand: with t = sqrt(x - 1), the roots are |t - 2| and |t - 3|, which add up to 1 for t from 2 to 3."
  },
  "notes": "The roots are |sqrt(x - 1) - 2| and |sqrt(x - 1) - 3|.",
  "source": {

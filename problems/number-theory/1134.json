@@ -64,8 +64,8 @@
   "value": "100000000000000000039"
  },
  "reference": {
-  "kind": "derived",
-  "how": "Worked out by hand."
+  "kind": "Mathematica",
+  "how": "Worked out by hand; Mathematica 15.0.0 gives the same."
  },
  "notes": "Checkers that compare with 12 digits wouldn't notice a wrong last digit here.",
  "source": {

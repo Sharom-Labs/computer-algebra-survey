@@ -125,8 +125,8 @@
   "value": "(1)*x^20 + (0)*x^15 + (2500)*x^10 + (0)*x^5 + (50000)"
  },
  "reference": {
-  "kind": "derived",
-  "how": "Worked out by hand."
+  "kind": "Mathematica",
+  "how": "Worked out by hand; Mathematica 15.0.0 gives the same."
  },
  "notes": "x^5/2 is (1 - z)^5 for a fifth root of unity z; the product over the four values of z has whole coefficients.",
  "source": {

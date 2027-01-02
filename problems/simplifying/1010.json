@@ -99,8 +99,8 @@
   ]
  },
  "reference": {
-  "kind": "derived",
-  "how": "Worked out by hand."
+  "kind": "Mathematica",
+  "how": "Worked out by hand; Mathematica 15.0.0 gives the same."
  },
  "notes": "At z = -1, sqrt(-1) - 1/sqrt(-1) = i + i = 2i.",
  "source": {

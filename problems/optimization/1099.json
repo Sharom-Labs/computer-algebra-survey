@@ -169,8 +169,8 @@
   "value": "1 + sqrt(2)"
  },
  "reference": {
-  "kind": "derived",
-  "how": "Worked out by hand."
+  "kind": "Mathematica",
+  "how": "Worked out by hand; Mathematica 15.0.0 gives the same."
  },
  "notes": "With y = z = sqrt(2) sin(u) and x = sqrt(2) cos(u) it is 1 + sin(2u) - cos(2u).",
  "source": {

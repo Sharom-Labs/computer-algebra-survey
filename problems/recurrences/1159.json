@@ -169,8 +169,8 @@
   "from": 0
  },
  "reference": {
-  "kind": "direct",
-  "how": "The checker puts the formula into the recurrence and the start values."
+  "kind": "derived",
+  "how": "Worked out by hand with the generating function. The formula of Mathematica 15.0.0 begins with -a, although u(0) = a is part of the question: its sign is turned around, with and without assumptions."
  },
  "notes": "The generating function satisfies U = a - x U^2. The author's version of Mathematica gave a formula with the value -a at n = 0.",
  "source": {

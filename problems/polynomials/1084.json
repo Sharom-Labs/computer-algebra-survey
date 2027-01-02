@@ -148,8 +148,8 @@
   ]
  },
  "reference": {
-  "kind": "derived",
-  "how": "Worked out by hand."
+  "kind": "Mathematica",
+  "how": "Worked out by hand; Mathematica 15.0.0 gives the same."
  },
  "notes": "Modulo every prime it splits into factors of degree 1 or 2, so methods that work modulo a prime get many false candidates.",
  "source": {

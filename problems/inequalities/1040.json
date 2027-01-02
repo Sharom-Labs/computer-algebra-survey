@@ -86,7 +86,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "Worked out by hand."
+  "how": "Worked out by hand: 2^n > n for every positive n."
  },
  "notes": "",
  "source": {
