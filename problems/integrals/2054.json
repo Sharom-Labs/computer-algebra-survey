@@ -1,0 +1,123 @@
+{
+ "id": 2054,
+ "name": "x-sine-over-one-plus-cosine-squared",
+ "title": "Integral of x sin(x)/(1 + cos(x)^2) from 0 to pi",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "definite integrals",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "Symmetry about pi/2 makes it easy.",
+ "text": "integrate x*sin(x)/(1 + cos(x)^2) by x from 0 to pi",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "divide",
+   [
+    "multiply",
+    "x",
+    [
+     "sin",
+     "x"
+    ]
+   ],
+   [
+    "add",
+    1,
+    [
+     "power",
+     [
+      "cos",
+      "x"
+     ],
+     2
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": 0,
+  "to": [
+   "const",
+   "pi"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       "x",
+       [
+        "sin",
+        "x"
+       ]
+      ],
+      [
+       "add",
+       1,
+       [
+        "power",
+        [
+         "cos",
+         "x"
+        ],
+        2
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": [
+      "const",
+      "pi"
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate x*sin(x)/(1 + cos(x)^2) by x from 0 to pi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "pi^2/4"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

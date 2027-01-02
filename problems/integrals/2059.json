@@ -1,0 +1,109 @@
+{
+ "id": 2059,
+ "name": "oscillating-integral-that-does-not-settle",
+ "title": "Integral of sin(sqrt(x))/sqrt(x) from 1 to oo",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "divergent integrals",
+ "difficulties": [
+  "no answer exists",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The system gave 2 cos(1), although the integral does not converge.",
+ "text": "integrate sin(sqrt(x))/sqrt(x) by x from 1 to oo",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "divide",
+   [
+    "sin",
+    [
+     "sqrt",
+     "x"
+    ]
+   ],
+   [
+    "sqrt",
+    "x"
+   ]
+  ],
+  "variable": "x",
+  "from": 1,
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "divide",
+      [
+       "sin",
+       [
+        "sqrt",
+        "x"
+       ]
+      ],
+      [
+       "sqrt",
+       "x"
+      ]
+     ],
+     "variable": "x",
+     "from": 1,
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate sin(sqrt(x))/sqrt(x) by x from 1 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "no_limit"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The antiderivative -2 cos(sqrt(x)) oscillates for x -> oo."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/106162",
+  "license": "CC BY-SA 3.0",
+  "sha256": "f715d96cb8d81bd32fa063d19f5d0f1af7c02f0418ea6faec42678237c25c7a2"
+ },
+ "converted": "by hand"
+}

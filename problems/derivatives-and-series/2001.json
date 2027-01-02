@@ -1,0 +1,94 @@
+{
+ "id": 2001,
+ "name": "bell-numbers-from-a-double-exponential",
+ "title": "Series of exp(exp(x) - 1) to order 10",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "Taylor series",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "wanted": "The Bell numbers as coefficients.",
+ "text": "series of exp(exp(x) - 1) in x at 0, terms below order 11",
+ "problem": {
+  "operation": "series",
+  "of": [
+   "exp",
+   [
+    "subtract",
+    [
+     "exp",
+     "x"
+    ],
+    1
+   ]
+  ],
+  "variable": "x",
+  "at": 0,
+  "order": 11
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "series",
+     "of": [
+      "exp",
+      [
+       "subtract",
+       [
+        "exp",
+        "x"
+       ],
+       1
+      ]
+     ],
+     "variable": "x",
+     "at": 0,
+     "order": 11
+    }
+   ],
+   "text": [
+    "s1: series of exp(exp(x) - 1) in x at 0, terms below order 11"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1*x^0/factorial(0) + 1*x^1/factorial(1) + 2*x^2/factorial(2) + 5*x^3/factorial(3) + 15*x^4/factorial(4) + 52*x^5/factorial(5) + 203*x^6/factorial(6) + 877*x^7/factorial(7) + 4140*x^8/factorial(8) + 21147*x^9/factorial(9) + 115975*x^10/factorial(10)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "tests": "A longer composed series with exact coefficients; an answer with fewer terms is wrong.",
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

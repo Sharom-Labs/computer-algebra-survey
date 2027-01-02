@@ -1,0 +1,200 @@
+{
+ "id": 2273,
+ "name": "mixed-fourth-moment-of-a-random-direction",
+ "title": "E(X^2 Y^2/(X^2 + Y^2 + Z^2)^2) for normal variables",
+ "since": "2027.1",
+ "topic": "expectations",
+ "secondary_topics": [],
+ "subtopic": "functions of several variables",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A moment of a random point on the sphere.",
+ "text": "expected value of X^2*Y^2/(X^2 + Y^2 + Z^2)^2 for X ~ normal(0, 1), Y ~ normal(0, 1), Z ~ normal(0, 1)",
+ "problem": {
+  "operation": "expectation",
+  "of": [
+   "divide",
+   [
+    "multiply",
+    [
+     "power",
+     "X",
+     2
+    ],
+    [
+     "power",
+     "Y",
+     2
+    ]
+   ],
+   [
+    "power",
+    [
+     "add",
+     [
+      "power",
+      "X",
+      2
+     ],
+     [
+      "power",
+      "Y",
+      2
+     ],
+     [
+      "power",
+      "Z",
+      2
+     ]
+    ],
+    2
+   ]
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "normal",
+     0,
+     1
+    ]
+   ],
+   [
+    "Y",
+    [
+     "normal",
+     0,
+     1
+    ]
+   ],
+   [
+    "Z",
+    [
+     "normal",
+     0,
+     1
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "real"
+  },
+  "Y": {
+   "domain": "real"
+  },
+  "Z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "expectation",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       [
+        "power",
+        "X",
+        2
+       ],
+       [
+        "power",
+        "Y",
+        2
+       ]
+      ],
+      [
+       "power",
+       [
+        "add",
+        [
+         "power",
+         "X",
+         2
+        ],
+        [
+         "power",
+         "Y",
+         2
+        ],
+        [
+         "power",
+         "Z",
+         2
+        ]
+       ],
+       2
+      ]
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "normal",
+        0,
+        1
+       ]
+      ],
+      [
+       "Y",
+       [
+        "normal",
+        0,
+        1
+       ]
+      ],
+      [
+       "Z",
+       [
+        "normal",
+        0,
+        1
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: expected value of X^2*Y^2/(X^2 + Y^2 + Z^2)^2 for X ~ normal(0, 1), Y ~ normal(0, 1), Z ~ normal(0, 1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1/15"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "In d dimensions it is 1/(d (d + 2))."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/272672",
+  "license": "CC BY-SA 4.0",
+  "sha256": "e4e4adef724fb342af40bca6aece01ccbf3fc77ebb941132ded680a66796d860"
+ },
+ "converted": "by hand"
+}

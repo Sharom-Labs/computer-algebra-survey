@@ -1,0 +1,136 @@
+{
+ "id": 2198,
+ "name": "minimum-with-a-square-root",
+ "title": "Minimum of -x - sqrt(1 - x)/2 on (0, 1)",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "extreme values",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The value at 15/16.",
+ "text": "minimum of -x - sqrt(1 - x)/2 over x with 0 < x and x < 1",
+ "problem": {
+  "operation": "minimum",
+  "of": [
+   "subtract",
+   [
+    "negate",
+    "x"
+   ],
+   [
+    "divide",
+    [
+     "sqrt",
+     [
+      "subtract",
+      1,
+      "x"
+     ]
+    ],
+    2
+   ]
+  ],
+  "variables": [
+   "list",
+   "x"
+  ],
+  "subject_to": [
+   [
+    "lt",
+    0,
+    "x"
+   ],
+   [
+    "lt",
+    "x",
+    1
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "minimum",
+     "of": [
+      "subtract",
+      [
+       "negate",
+       "x"
+      ],
+      [
+       "divide",
+       [
+        "sqrt",
+        [
+         "subtract",
+         1,
+         "x"
+        ]
+       ],
+       2
+      ]
+     ],
+     "variables": [
+      "list",
+      "x"
+     ],
+     "subject_to": [
+      [
+       "lt",
+       0,
+       "x"
+      ],
+      [
+       "lt",
+       "x",
+       1
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: minimum of -x - sqrt(1 - x)/2 over x with 0 < x and x < 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "-17/16"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/255736",
+  "license": "CC BY-SA 4.0",
+  "sha256": "05cf6a7bb2cdcaf90d55e3ed724f3b621aafdfabe2a77e622e192f4c8d04adea"
+ },
+ "converted": "by hand"
+}

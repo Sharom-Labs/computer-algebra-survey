@@ -1,0 +1,135 @@
+{
+ "id": 2071,
+ "name": "alternating-binomial-sum-with-one-exception",
+ "title": "Sum of (-1)^k (n-k)^2 C(2n, k) up to n",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "binomial sums",
+ "difficulties": [
+  "conditions",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "It is 0 except for n = 1.",
+ "text": "sum of (-1)^k*(n - k)^2*binomial(2*n, k) for k from 0 to n",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "multiply",
+   [
+    "power",
+    -1,
+    "k"
+   ],
+   [
+    "power",
+    [
+     "subtract",
+     "n",
+     "k"
+    ],
+    2
+   ],
+   [
+    "binomial",
+    [
+     "multiply",
+     2,
+     "n"
+    ],
+    "k"
+   ]
+  ],
+  "variable": "k",
+  "from": 0,
+  "to": "n"
+ },
+ "symbols": {
+  "k": {
+   "domain": "natural"
+  },
+  "n": {
+   "domain": "natural"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "multiply",
+      [
+       "power",
+       -1,
+       "k"
+      ],
+      [
+       "power",
+       [
+        "subtract",
+        "n",
+        "k"
+       ],
+       2
+      ],
+      [
+       "binomial",
+       [
+        "multiply",
+        2,
+        "n"
+       ],
+       "k"
+      ]
+     ],
+     "variable": "k",
+     "from": 0,
+     "to": "n"
+    }
+   ],
+   "text": [
+    "s1: sum of (-1)^k*(n - k)^2*binomial(2*n, k) for k from 0 to n"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "piecewise([1, n = 1], [0, true])",
+  "special": [
+   {
+    "n": "1"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "By symmetry it is half the sum over k from 0 to 2n, a difference of order 2n of a polynomial of degree 2; that is 0 for n > 1, and for n = 1 the sum is 1."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/48541",
+  "license": "CC BY-SA 3.0",
+  "sha256": "6e20e3ba2aa0fa41f400cf7bf3cee329819662c274c6aba88943dffcad01a0be"
+ },
+ "converted": "by hand"
+}

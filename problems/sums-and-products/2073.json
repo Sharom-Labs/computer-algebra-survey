@@ -1,0 +1,151 @@
+{
+ "id": 2073,
+ "name": "polylogarithm-at-a-root-of-unity",
+ "title": "Sum of exp(2 pi i k/3)/k^(1/3)",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "conditionally convergent series",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The series converges; written in this way, the system said that it does not.",
+ "text": "sum of exp(2*pi*i/3)^k/k^(1/3) for k from 1 to oo",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "divide",
+   [
+    "power",
+    [
+     "exp",
+     [
+      "divide",
+      [
+       "multiply",
+       2,
+       [
+        "const",
+        "pi"
+       ],
+       [
+        "const",
+        "i"
+       ]
+      ],
+      3
+     ]
+    ],
+    "k"
+   ],
+   [
+    "power",
+    "k",
+    [
+     "divide",
+     1,
+     3
+    ]
+   ]
+  ],
+  "variable": "k",
+  "from": 1,
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "divide",
+      [
+       "power",
+       [
+        "exp",
+        [
+         "divide",
+         [
+          "multiply",
+          2,
+          [
+           "const",
+           "pi"
+          ],
+          [
+           "const",
+           "i"
+          ]
+         ],
+         3
+        ]
+       ],
+       "k"
+      ],
+      [
+       "power",
+       "k",
+       [
+        "divide",
+        1,
+        3
+       ]
+      ]
+     ],
+     "variable": "k",
+     "from": 1,
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: sum of exp(2*pi*i/3)^k/k^(1/3) for k from 1 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "polylog(1/3, exp(2*pi*i/3))"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/308125",
+  "license": "CC BY-SA 4.0",
+  "sha256": "ccf42b685e891b9efb64d3f938409b0d79342d2faf1951be6db1fa322f9884fc"
+ },
+ "converted": "by hand"
+}

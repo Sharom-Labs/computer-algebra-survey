@@ -1,0 +1,110 @@
+{
+ "id": 2150,
+ "name": "central-factorial-quotient",
+ "title": "(2n)!/n! for large n",
+ "since": "2027.1",
+ "topic": "asymptotics",
+ "secondary_topics": [],
+ "subtopic": "factorials",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The leading term; the system gave 1.",
+ "text": "leading term of factorial(2*n)/factorial(n) as n -> oo",
+ "problem": {
+  "operation": "asymptotic_expansion",
+  "of": [
+   "divide",
+   [
+    "factorial",
+    [
+     "multiply",
+     2,
+     "n"
+    ]
+   ],
+   [
+    "factorial",
+    "n"
+   ]
+  ],
+  "variable": "n",
+  "at": [
+   "const",
+   "oo"
+  ],
+  "terms": 1
+ },
+ "symbols": {
+  "n": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "asymptotic_expansion",
+     "of": [
+      "divide",
+      [
+       "factorial",
+       [
+        "multiply",
+        2,
+        "n"
+       ]
+      ],
+      [
+       "factorial",
+       "n"
+      ]
+     ],
+     "variable": "n",
+     "at": [
+      "const",
+      "oo"
+     ],
+     "terms": 1
+    }
+   ],
+   "text": [
+    "s1: leading term of factorial(2*n)/factorial(n) as n -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expansion",
+  "value": "sqrt(2)*(4*n/e)^n",
+  "last": "(4*n/e)^n"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/113441",
+  "license": "CC BY-SA 4.0",
+  "sha256": "ef2d840c7f3807baf88b576e06a6d6cc6b1f0be4f03ecd544629926c1defe885"
+ },
+ "converted": "by hand"
+}

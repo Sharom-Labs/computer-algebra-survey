@@ -1,0 +1,134 @@
+{
+ "id": 2173,
+ "name": "integral-with-a-fractional-power",
+ "title": "Integral of x^(a-1)/(1 + x^2) for 0 < a < 2",
+ "since": "2027.1",
+ "topic": "complex-analysis",
+ "secondary_topics": [
+  "integrals"
+ ],
+ "subtopic": "integrals by residues",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "A keyhole contour around the branch cut.",
+ "text": "integrate x^(a - 1)/(1 + x^2) by x from 0 to oo, for a < 2",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "divide",
+   [
+    "power",
+    "x",
+    [
+     "subtract",
+     "a",
+     1
+    ]
+   ],
+   [
+    "add",
+    1,
+    [
+     "power",
+     "x",
+     2
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": 0,
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "lt",
+   "a",
+   2
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "divide",
+      [
+       "power",
+       "x",
+       [
+        "subtract",
+        "a",
+        1
+       ]
+      ],
+      [
+       "add",
+       1,
+       [
+        "power",
+        "x",
+        2
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate x^(a - 1)/(1 + x^2) by x from 0 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "pi/(2*sin(pi*a/2))"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

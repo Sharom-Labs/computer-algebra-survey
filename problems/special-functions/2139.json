@@ -1,0 +1,154 @@
+{
+ "id": 2139,
+ "name": "derivative-rule-for-laguerre-polynomials",
+ "title": "x L_n'(x) - n L_n(x) + n L_(n-1)(x)",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [],
+ "subtopic": "orthogonal polynomials",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Confirm a recurrence with a symbolic degree.",
+ "text": "simplify x*derivative(laguerre_l(n, x), x, 1) - n*laguerre_l(n, x) + n*laguerre_l(n - 1, x)",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "add",
+   [
+    "subtract",
+    [
+     "multiply",
+     "x",
+     [
+      "derivative",
+      [
+       "laguerre_l",
+       "n",
+       "x"
+      ],
+      "x",
+      1
+     ]
+    ],
+    [
+     "multiply",
+     "n",
+     [
+      "laguerre_l",
+      "n",
+      "x"
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    "n",
+    [
+     "laguerre_l",
+     [
+      "subtract",
+      "n",
+      1
+     ],
+     "x"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "n": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "add",
+      [
+       "subtract",
+       [
+        "multiply",
+        "x",
+        [
+         "derivative",
+         [
+          "laguerre_l",
+          "n",
+          "x"
+         ],
+         "x",
+         1
+        ]
+       ],
+       [
+        "multiply",
+        "n",
+        [
+         "laguerre_l",
+         "n",
+         "x"
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       "n",
+       [
+        "laguerre_l",
+        [
+         "subtract",
+         "n",
+         1
+        ],
+        "x"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify x*derivative(laguerre_l(n, x), x, 1) - n*laguerre_l(n, x) + n*laguerre_l(n - 1, x)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "0"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/489133",
+  "license": "CC BY-SA 3.0",
+  "sha256": "fb9c85de20ac8f16cbdf7b9f6ed74d5873125b1548f10bd0d22aeb454bf00018"
+ },
+ "converted": "by hand"
+}

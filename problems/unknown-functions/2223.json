@@ -1,0 +1,173 @@
+{
+ "id": 2223,
+ "name": "mixed-derivatives-commute",
+ "title": "Difference of the two mixed derivatives of f(x y, x + y)",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "chain rule",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "wanted": "It is 0 for a smooth function.",
+ "text": "simplify derivative(derivative(f(x*y, x + y), x, 1), y, 1) - derivative(derivative(f(x*y, x + y), y, 1), x, 1)",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "subtract",
+   [
+    "derivative",
+    [
+     "derivative",
+     [
+      "call",
+      "f",
+      [
+       "multiply",
+       "x",
+       "y"
+      ],
+      [
+       "add",
+       "x",
+       "y"
+      ]
+     ],
+     "x",
+     1
+    ],
+    "y",
+    1
+   ],
+   [
+    "derivative",
+    [
+     "derivative",
+     [
+      "call",
+      "f",
+      [
+       "multiply",
+       "x",
+       "y"
+      ],
+      [
+       "add",
+       "x",
+       "y"
+      ]
+     ],
+     "y",
+     1
+    ],
+    "x",
+    1
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "f"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "subtract",
+      [
+       "derivative",
+       [
+        "derivative",
+        [
+         "call",
+         "f",
+         [
+          "multiply",
+          "x",
+          "y"
+         ],
+         [
+          "add",
+          "x",
+          "y"
+         ]
+        ],
+        "x",
+        1
+       ],
+       "y",
+       1
+      ],
+      [
+       "derivative",
+       [
+        "derivative",
+        [
+         "call",
+         "f",
+         [
+          "multiply",
+          "x",
+          "y"
+         ],
+         [
+          "add",
+          "x",
+          "y"
+         ]
+        ],
+        "y",
+        1
+       ],
+       "x",
+       1
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify derivative(derivative(f(x*y, x + y), x, 1), y, 1) - derivative(derivative(f(x*y, x + y), y, 1), x, 1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals_functions",
+  "value": "0"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "tests": "Whether nested partial derivatives are brought to one order.",
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

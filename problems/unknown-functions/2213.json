@@ -1,0 +1,151 @@
+{
+ "id": 2213,
+ "name": "euler-equation-of-a-bent-beam",
+ "title": "Euler-Lagrange equation with a second derivative",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "Euler-Lagrange equations",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The equation of a beam with the load q.",
+ "text": "Euler-Lagrange equations of the integral of E1*derivative(w(x), x, 2)^2/2 - q*w(x) by x",
+ "problem": {
+  "operation": "euler_lagrange",
+  "of": [
+   "subtract",
+   [
+    "divide",
+    [
+     "multiply",
+     "E1",
+     [
+      "power",
+      [
+       "derivative",
+       [
+        "call",
+        "w",
+        "x"
+       ],
+       "x",
+       2
+      ],
+      2
+     ]
+    ],
+    2
+   ],
+   [
+    "multiply",
+    "q",
+    [
+     "call",
+     "w",
+     "x"
+    ]
+   ]
+  ],
+  "functions": [
+   "w"
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "E1": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "q": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "w"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "euler_lagrange",
+     "of": [
+      "subtract",
+      [
+       "divide",
+       [
+        "multiply",
+        "E1",
+        [
+         "power",
+         [
+          "derivative",
+          [
+           "call",
+           "w",
+           "x"
+          ],
+          "x",
+          2
+         ],
+         2
+        ]
+       ],
+       2
+      ],
+      [
+       "multiply",
+       "q",
+       [
+        "call",
+        "w",
+        "x"
+       ]
+      ]
+     ],
+     "functions": [
+      "w"
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: Euler-Lagrange equations of the integral of E1*derivative(w(x), x, 2)^2/2 - q*w(x) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "same_equations",
+  "value": "E1*partial(w, [4], x) = q",
+  "order": 4
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

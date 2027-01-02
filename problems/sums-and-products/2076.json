@@ -1,0 +1,255 @@
+{
+ "id": 2076,
+ "name": "double-series-from-cosines",
+ "title": "Double series whose value one system got wrong",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "double sums",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The value 0.460368; the system gave sin(1)/4.",
+ "text": "sum of sum((-1)^(j + k)*2^(-1 - 2*j - 2*k)/((1 + 2*j + 2*k)*gamma(1 + 2*j)*gamma(1 + 2*k)), k, 0, oo) for j from 0 to oo",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "sum",
+   [
+    "divide",
+    [
+     "multiply",
+     [
+      "power",
+      -1,
+      [
+       "add",
+       "j",
+       "k"
+      ]
+     ],
+     [
+      "power",
+      2,
+      [
+       "subtract",
+       [
+        "subtract",
+        -1,
+        [
+         "multiply",
+         2,
+         "j"
+        ]
+       ],
+       [
+        "multiply",
+        2,
+        "k"
+       ]
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     [
+      "add",
+      1,
+      [
+       "multiply",
+       2,
+       "j"
+      ],
+      [
+       "multiply",
+       2,
+       "k"
+      ]
+     ],
+     [
+      "gamma",
+      [
+       "add",
+       1,
+       [
+        "multiply",
+        2,
+        "j"
+       ]
+      ]
+     ],
+     [
+      "gamma",
+      [
+       "add",
+       1,
+       [
+        "multiply",
+        2,
+        "k"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "k",
+   0,
+   [
+    "const",
+    "oo"
+   ]
+  ],
+  "variable": "j",
+  "from": 0,
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "j": {
+   "domain": "natural"
+  },
+  "k": {
+   "domain": "natural"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "sum",
+      [
+       "divide",
+       [
+        "multiply",
+        [
+         "power",
+         -1,
+         [
+          "add",
+          "j",
+          "k"
+         ]
+        ],
+        [
+         "power",
+         2,
+         [
+          "subtract",
+          [
+           "subtract",
+           -1,
+           [
+            "multiply",
+            2,
+            "j"
+           ]
+          ],
+          [
+           "multiply",
+           2,
+           "k"
+          ]
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "add",
+         1,
+         [
+          "multiply",
+          2,
+          "j"
+         ],
+         [
+          "multiply",
+          2,
+          "k"
+         ]
+        ],
+        [
+         "gamma",
+         [
+          "add",
+          1,
+          [
+           "multiply",
+           2,
+           "j"
+          ]
+         ]
+        ],
+        [
+         "gamma",
+         [
+          "add",
+          1,
+          [
+           "multiply",
+           2,
+           "k"
+          ]
+         ]
+        ]
+       ]
+      ],
+      "k",
+      0,
+      [
+       "const",
+       "oo"
+      ]
+     ],
+     "variable": "j",
+     "from": 0,
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: sum of sum((-1)^(j + k)*2^(-1 - 2*j - 2*k)/((1 + 2*j + 2*k)*gamma(1 + 2*j)*gamma(1 + 2*k)), k, 0, oo) for j from 0 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "(1 + sin(1))/4"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "It is half the integral of cos(t/2)^2 from 0 to 1."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/303511",
+  "license": "CC BY-SA 4.0",
+  "sha256": "f750366754da05f37e3699e118fe3d8aff5e57d813bb83b5afd31b6ab9dc3181"
+ },
+ "converted": "by hand"
+}

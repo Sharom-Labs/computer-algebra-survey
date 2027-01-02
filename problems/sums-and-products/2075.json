@@ -1,0 +1,113 @@
+{
+ "id": 2075,
+ "name": "convergence-with-a-logarithm-in-the-power",
+ "title": "Does the sum of (1 - log(n)/n)^(2n) converge?",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "convergence",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Two tests of the system gave opposite answers.",
+ "text": "does the sum of (1 - log(n)/n)^(2*n) for n from 1 to oo converge?",
+ "problem": {
+  "operation": "converges",
+  "of": [
+   "power",
+   [
+    "subtract",
+    1,
+    [
+     "divide",
+     [
+      "log",
+      "n"
+     ],
+     "n"
+    ]
+   ],
+   [
+    "multiply",
+    2,
+    "n"
+   ]
+  ],
+  "variable": "n",
+  "from": 1
+ },
+ "symbols": {
+  "n": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "converges",
+     "of": [
+      "power",
+      [
+       "subtract",
+       1,
+       [
+        "divide",
+        [
+         "log",
+         "n"
+        ],
+        "n"
+       ]
+      ],
+      [
+       "multiply",
+       2,
+       "n"
+      ]
+     ],
+     "variable": "n",
+     "from": 1
+    }
+   ],
+   "text": [
+    "s1: does the sum of (1 - log(n)/n)^(2*n) for n from 1 to oo converge?"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "truth",
+  "value": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The term is n^(-2) exp(-log(n)^2/n + ...), so it is about 1/n^2."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/257602",
+  "license": "CC BY-SA 4.0",
+  "sha256": "466ea09a6181d7e4453e14bc5bb1908551a1521febe32a80edccaf4ae6644d93"
+ },
+ "converted": "by hand"
+}

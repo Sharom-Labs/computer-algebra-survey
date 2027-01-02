@@ -1,0 +1,111 @@
+{
+ "id": 2055,
+ "name": "integral-of-log-of-x-squared-plus-a-squared",
+ "title": "Integral of log(x^2 + a^2) from 0 to y",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "definite integrals with letters",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A closed form that is found by parts.",
+ "text": "integrate log(x^2 + a^2) by x from 0 to y",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "log",
+   [
+    "add",
+    [
+     "power",
+     "x",
+     2
+    ],
+    [
+     "power",
+     "a",
+     2
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": 0,
+  "to": "y"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "nonzero"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "log",
+      [
+       "add",
+       [
+        "power",
+        "x",
+        2
+       ],
+       [
+        "power",
+        "a",
+        2
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": "y"
+    }
+   ],
+   "text": [
+    "s1: integrate log(x^2 + a^2) by x from 0 to y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "y*log(a^2 + y^2) - 2*y + 2*a*arctan(y/a)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/241082",
+  "license": "CC BY-SA 4.0",
+  "sha256": "6a655a180dd1db87c7f594b53fd54a8c917c8fc9ba97445f2d39a36b12216c59"
+ },
+ "converted": "by hand"
+}

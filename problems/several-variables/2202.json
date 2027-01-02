@@ -1,0 +1,141 @@
+{
+ "id": 2202,
+ "name": "limit-that-needs-a-parabola",
+ "title": "x^2 y/(x^4 + y^2) at the origin",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "limits in several variables",
+ "difficulties": [
+  "no answer exists",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Every straight line gives 0, a parabola does not.",
+ "text": "limit of x^2*y/(x^4 + y^2) as (x, y) -> [0, 0]",
+ "problem": {
+  "operation": "limit_several",
+  "of": [
+   "divide",
+   [
+    "multiply",
+    [
+     "power",
+     "x",
+     2
+    ],
+    "y"
+   ],
+   [
+    "add",
+    [
+     "power",
+     "x",
+     4
+    ],
+    [
+     "power",
+     "y",
+     2
+    ]
+   ]
+  ],
+  "variables": [
+   "list",
+   "x",
+   "y"
+  ],
+  "to": [
+   "list",
+   0,
+   0
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit_several",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       [
+        "power",
+        "x",
+        2
+       ],
+       "y"
+      ],
+      [
+       "add",
+       [
+        "power",
+        "x",
+        4
+       ],
+       [
+        "power",
+        "y",
+        2
+       ]
+      ]
+     ],
+     "variables": [
+      "list",
+      "x",
+      "y"
+     ],
+     "to": [
+      "list",
+      0,
+      0
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of x^2*y/(x^4 + y^2) as (x, y) -> [0, 0]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "no_limit"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Along y = x^2 the value is 1/2, and along the axes it is 0."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/78367097",
+  "license": "CC BY-SA 4.0",
+  "sha256": "6cd9e7bf5dda5a4caadbf6ebb15744a09e205bcf46d19a477bebf310f8cf6c98"
+ },
+ "converted": "by hand"
+}

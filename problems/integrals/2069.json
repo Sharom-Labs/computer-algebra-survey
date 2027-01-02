@@ -1,0 +1,117 @@
+{
+ "id": 2069,
+ "name": "antiderivative-with-square-root-of-cosine",
+ "title": "Antiderivative of sqrt(cos(x)) (1 + cos(x)) sin(x)",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "trigonometric functions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "A substitution u = cos(x); the program had stopped with an error.",
+ "text": "integrate sqrt(cos(x))*(1 + cos(x))*sin(x) by x",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "multiply",
+   [
+    "sqrt",
+    [
+     "cos",
+     "x"
+    ]
+   ],
+   [
+    "add",
+    1,
+    [
+     "cos",
+     "x"
+    ]
+   ],
+   [
+    "sin",
+    "x"
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "multiply",
+      [
+       "sqrt",
+       [
+        "cos",
+        "x"
+       ]
+      ],
+      [
+       "add",
+       1,
+       [
+        "cos",
+        "x"
+       ]
+      ],
+      [
+       "sin",
+       "x"
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate sqrt(cos(x))*(1 + cos(x))*sin(x) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "antiderivative",
+  "range": {
+   "x": [
+    -1.5,
+    1.5
+   ]
+  }
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker differentiates the answer."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://sourceforge.net/p/maxima/mailman/message/59408067/",
+  "license": null,
+  "sha256": "eaa8706f4d0f830175dbfe3c50ba9c8737b0f9d25e8b266948bfba7c93206858"
+ },
+ "converted": "by hand"
+}

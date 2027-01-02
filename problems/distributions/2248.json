@@ -1,0 +1,178 @@
+{
+ "id": 2248,
+ "name": "normal-point-inside-a-cone",
+ "title": "P(Z > 1.325 sqrt(X^2 + Y^2)) for standard normal variables",
+ "since": "2027.1",
+ "topic": "distributions",
+ "secondary_topics": [],
+ "subtopic": "probabilities with several variables",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The share of a cone in the whole solid angle.",
+ "text": "probability of Z > 1.325*sqrt(X^2 + Y^2) for X ~ normal(0, 1), Y ~ normal(0, 1), Z ~ normal(0, 1)",
+ "problem": {
+  "operation": "probability",
+  "of": [
+   "gt",
+   "Z",
+   [
+    "multiply",
+    [
+     "decimal",
+     "1.325"
+    ],
+    [
+     "sqrt",
+     [
+      "add",
+      [
+       "power",
+       "X",
+       2
+      ],
+      [
+       "power",
+       "Y",
+       2
+      ]
+     ]
+    ]
+   ]
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "normal",
+     0,
+     1
+    ]
+   ],
+   [
+    "Y",
+    [
+     "normal",
+     0,
+     1
+    ]
+   ],
+   [
+    "Z",
+    [
+     "normal",
+     0,
+     1
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "real"
+  },
+  "Y": {
+   "domain": "real"
+  },
+  "Z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "probability",
+     "of": [
+      "gt",
+      "Z",
+      [
+       "multiply",
+       [
+        "decimal",
+        "1.325"
+       ],
+       [
+        "sqrt",
+        [
+         "add",
+         [
+          "power",
+          "X",
+          2
+         ],
+         [
+          "power",
+          "Y",
+          2
+         ]
+        ]
+       ]
+      ]
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "normal",
+        0,
+        1
+       ]
+      ],
+      [
+       "Y",
+       [
+        "normal",
+        0,
+        1
+       ]
+      ],
+      [
+       "Z",
+       [
+        "normal",
+        0,
+        1
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: probability of Z > 1.325*sqrt(X^2 + Y^2) for X ~ normal(0, 1), Y ~ normal(0, 1), Z ~ normal(0, 1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "(1 - 1.325/sqrt(1 + 1.325^2))/2"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The direction is uniform on the sphere, and a cone with the half angle t has the share (1 - cos(t))/2; here cot(t) = 1.325."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/66989",
+  "license": "CC BY-SA 3.0",
+  "sha256": "ffd11d15b95c1005562bf7da19c6410e4baca5ce8faa8ea78703e5fa3d38e3d4"
+ },
+ "converted": "by hand"
+}

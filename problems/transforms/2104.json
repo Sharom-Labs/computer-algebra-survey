@@ -1,0 +1,95 @@
+{
+ "id": 2104,
+ "name": "laplace-transform-of-hyperbolic-sine",
+ "title": "Laplace transform of sinh(t)",
+ "since": "2027.1",
+ "topic": "transforms",
+ "secondary_topics": [],
+ "subtopic": "Laplace transforms",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A table entry that the system left undone.",
+ "text": "Laplace transform of sinh(t) from t to s, for s > 1",
+ "problem": {
+  "operation": "laplace_transform",
+  "of": [
+   "sinh",
+   "t"
+  ],
+  "variable": "t",
+  "result": "s"
+ },
+ "symbols": {
+  "t": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "s": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "gt",
+   "s",
+   1
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "laplace_transform",
+     "of": [
+      "sinh",
+      "t"
+     ],
+     "variable": "t",
+     "result": "s"
+    }
+   ],
+   "text": [
+    "s1: Laplace transform of sinh(t) from t to s"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1/(s^2 - 1)",
+  "range": {
+   "s": [
+    1.5,
+    6
+   ]
+  }
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/26698270",
+  "license": "CC BY-SA 3.0",
+  "sha256": "7e2838cf72071c40fbe0fd06aa8601b4b62e4d8372d8cc524bf9123808e07388"
+ },
+ "converted": "by hand"
+}

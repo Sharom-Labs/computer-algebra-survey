@@ -1,0 +1,93 @@
+{
+ "id": 2144,
+ "name": "derivative-of-zeta-at-0",
+ "title": "zeta'(0)",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [],
+ "subtopic": "zeta function",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "A known value.",
+ "text": "compute at(derivative(zeta(s), s, 1), s, 0)",
+ "problem": {
+  "operation": "compute",
+  "of": [
+   "at",
+   [
+    "derivative",
+    [
+     "zeta",
+     "s"
+    ],
+    "s",
+    1
+   ],
+   "s",
+   0
+  ]
+ },
+ "symbols": {
+  "s": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "compute",
+     "of": [
+      "at",
+      [
+       "derivative",
+       [
+        "zeta",
+        "s"
+       ],
+       "s",
+       1
+      ],
+      "s",
+      0
+     ]
+    }
+   ],
+   "text": [
+    "s1: compute at(derivative(zeta(s), s, 1), s, 0)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "-log(2*pi)/2"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,196 @@
+{
+ "id": 2204,
+ "name": "ball-cut-by-a-cylinder",
+ "title": "Volume cut from a ball by a cylinder through its center",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "multiple integrals",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Viviani's body. Where cos(t) is negative, r runs backwards, and (sin(t)^2)^(3/2) is |sin(t)|^3.",
+ "text": "integrate integral(integral(r, z, -sqrt(a^2 - r^2), sqrt(a^2 - r^2)), r, 0, a*cos(t)) by t from 0 to pi",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "integral",
+   [
+    "integral",
+    "r",
+    "z",
+    [
+     "negate",
+     [
+      "sqrt",
+      [
+       "subtract",
+       [
+        "power",
+        "a",
+        2
+       ],
+       [
+        "power",
+        "r",
+        2
+       ]
+      ]
+     ]
+    ],
+    [
+     "sqrt",
+     [
+      "subtract",
+      [
+       "power",
+       "a",
+       2
+      ],
+      [
+       "power",
+       "r",
+       2
+      ]
+     ]
+    ]
+   ],
+   "r",
+   0,
+   [
+    "multiply",
+    "a",
+    [
+     "cos",
+     "t"
+    ]
+   ]
+  ],
+  "variable": "t",
+  "from": 0,
+  "to": [
+   "const",
+   "pi"
+  ]
+ },
+ "symbols": {
+  "r": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  },
+  "t": {
+   "domain": "real"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "integral",
+      [
+       "integral",
+       "r",
+       "z",
+       [
+        "negate",
+        [
+         "sqrt",
+         [
+          "subtract",
+          [
+           "power",
+           "a",
+           2
+          ],
+          [
+           "power",
+           "r",
+           2
+          ]
+         ]
+        ]
+       ],
+       [
+        "sqrt",
+        [
+         "subtract",
+         [
+          "power",
+          "a",
+          2
+         ],
+         [
+          "power",
+          "r",
+          2
+         ]
+        ]
+       ]
+      ],
+      "r",
+      0,
+      [
+       "multiply",
+       "a",
+       [
+        "cos",
+        "t"
+       ]
+      ]
+     ],
+     "variable": "t",
+     "from": 0,
+     "to": [
+      "const",
+      "pi"
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate integral(integral(r, z, -sqrt(a^2 - r^2), sqrt(a^2 - r^2)), r, 0, a*cos(t)) by t from 0 to pi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "2*a^3*(pi - 4/3)/3"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "MATLAB",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/26795246",
+  "license": "CC BY-SA 3.0",
+  "sha256": "b9813da441fba09d7c4c36e4b078cdec6f7a8e7819fc84309eff2c9fa5c407e3"
+ },
+ "converted": "by hand"
+}

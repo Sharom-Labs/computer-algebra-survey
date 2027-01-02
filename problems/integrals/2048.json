@@ -1,0 +1,119 @@
+{
+ "id": 2048,
+ "name": "arcsine-over-a-shifted-root",
+ "title": "Integral of arcsin(x)/sqrt(2x - x^2) from 0 to 1",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "definite integrals",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "An integral where an older version gave a wrong closed form.",
+ "text": "integrate arcsin(x)/sqrt(2*x - x^2) by x from 0 to 1",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "divide",
+   [
+    "arcsin",
+    "x"
+   ],
+   [
+    "sqrt",
+    [
+     "subtract",
+     [
+      "multiply",
+      2,
+      "x"
+     ],
+     [
+      "power",
+      "x",
+      2
+     ]
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": 0,
+  "to": 1
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "divide",
+      [
+       "arcsin",
+       "x"
+      ],
+      [
+       "sqrt",
+       [
+        "subtract",
+        [
+         "multiply",
+         2,
+         "x"
+        ],
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": 1
+    }
+   ],
+   "text": [
+    "s1: integrate arcsin(x)/sqrt(2*x - x^2) by x from 0 to 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1/8*pi^2 + -2/9*pi^(-1/2)*(9*gamma(3/4)^2*hyper([1/4, 1/4, 3/4, 3/4], [1/2, 5/4, 5/4], 1/4) + gamma(5/4)^2*hyper([3/4, 3/4, 5/4, 5/4], [3/2, 7/4, 7/4], 1/4)) + 1/12*pi*(2*(2 + sqrt(3))^(-3/4)*hyper([3/4, 3/4], [7/4], 1/4*(2 + -1*sqrt(3))) + -3*log(1 + -1*sqrt(2)*(7 + -4*sqrt(3))^(1/4) + sqrt(7 + -4*sqrt(3))) + 3*log(1 + sqrt(2)*(7 + -4*sqrt(3))^(1/4) + sqrt(7 + -4*sqrt(3))))"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/154122",
+  "license": "CC BY-SA 3.0",
+  "sha256": "74f3d9a72d1f5684ff1971e13e5fb4b5cd673f5b9a60d555677ed612e823774e"
+ },
+ "converted": "by hand"
+}

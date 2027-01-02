@@ -1,0 +1,117 @@
+{
+ "id": 2243,
+ "name": "density-of-u-minus-log-u",
+ "title": "Density of U - log(U) for U uniform on (1, 2)",
+ "since": "2027.1",
+ "topic": "distributions",
+ "secondary_topics": [],
+ "subtopic": "functions of a random variable",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The density with its support.",
+ "text": "density at w of U - log(U) for U ~ uniform(1, 2)",
+ "problem": {
+  "operation": "density",
+  "of": [
+   "subtract",
+   "U",
+   [
+    "log",
+    "U"
+   ]
+  ],
+  "random": [
+   [
+    "U",
+    [
+     "uniform",
+     1,
+     2
+    ]
+   ]
+  ],
+  "variable": "w"
+ },
+ "symbols": {
+  "U": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "w": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "density",
+     "of": [
+      "subtract",
+      "U",
+      [
+       "log",
+       "U"
+      ]
+     ],
+     "random": [
+      [
+       "U",
+       [
+        "uniform",
+        1,
+        2
+       ]
+      ]
+     ],
+     "variable": "w"
+    }
+   ],
+   "text": [
+    "s1: density at w of U - log(U) for U ~ uniform(1, 2)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "piecewise([lambert_w(-1, -exp(-w))/(1 + lambert_w(-1, -exp(-w))), 1 < w and w < 2 - log(2)], [0, true])",
+  "range": {
+   "w": [
+    0.9,
+    1.5
+   ]
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The inverse function on (1, 2) is u = -W_(-1)(-exp(-w)), and the density is 1/(1 - 1/u)."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/219592",
+  "license": "CC BY-SA 4.0",
+  "sha256": "2a02023bdcc2bbfca46522cf08cb961c5d4d8f87c3365fb5703e607084429aaf"
+ },
+ "converted": "by hand"
+}

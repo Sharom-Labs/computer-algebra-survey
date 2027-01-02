@@ -1,0 +1,122 @@
+{
+ "id": 2064,
+ "name": "strongly-oscillating-gaussian",
+ "title": "Integral of exp(-x^2) cos(20x) from 0 to oo",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "improper integrals",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "wanted": "A value near 3e-44.",
+ "text": "integrate exp(-x^2)*cos(20*x) by x from 0 to oo",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "multiply",
+   [
+    "exp",
+    [
+     "negate",
+     [
+      "power",
+      "x",
+      2
+     ]
+    ]
+   ],
+   [
+    "cos",
+    [
+     "multiply",
+     20,
+     "x"
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": 0,
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "multiply",
+      [
+       "exp",
+       [
+        "negate",
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ],
+      [
+       "cos",
+       [
+        "multiply",
+        20,
+        "x"
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate exp(-x^2)*cos(20*x) by x from 0 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "same_digits",
+  "value": "sqrt(pi)*exp(-100)/2"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "tests": "Whether a tiny value is kept exactly and not taken for 0.",
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

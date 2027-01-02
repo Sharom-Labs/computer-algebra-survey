@@ -1,0 +1,99 @@
+{
+ "id": 2225,
+ "name": "total-derivative-along-a-path",
+ "title": "Derivative of f(x(t), y(t))",
+ "since": "2027.1",
+ "topic": "unknown-functions",
+ "secondary_topics": [],
+ "subtopic": "chain rule",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The chain rule in two variables.",
+ "text": "differentiate f(x(t), y(t)) by t",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "call",
+   "f",
+   [
+    "call",
+    "x",
+    "t"
+   ],
+   [
+    "call",
+    "y",
+    "t"
+   ]
+  ],
+  "variable": "t"
+ },
+ "symbols": {
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "f",
+  "x",
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "call",
+      "f",
+      [
+       "call",
+       "x",
+       "t"
+      ],
+      [
+       "call",
+       "y",
+       "t"
+      ]
+     ],
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: differentiate f(x(t), y(t)) by t"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals_functions",
+  "value": "partial(f, [1, 0], x(t), y(t))*partial(x, [1], t) + partial(f, [0, 1], x(t), y(t))*partial(y, [1], t)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

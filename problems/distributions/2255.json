@@ -1,0 +1,130 @@
+{
+ "id": 2255,
+ "name": "density-of-a-product-of-uniform-numbers",
+ "title": "Density of X Y for X uniform on (0, 1), Y on (1, 2)",
+ "since": "2027.1",
+ "topic": "distributions",
+ "secondary_topics": [],
+ "subtopic": "products of random variables",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The density of a product.",
+ "text": "density at z of X*Y for X ~ uniform(0, 1), Y ~ uniform(1, 2)",
+ "problem": {
+  "operation": "density",
+  "of": [
+   "multiply",
+   "X",
+   "Y"
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "uniform",
+     0,
+     1
+    ]
+   ],
+   [
+    "Y",
+    [
+     "uniform",
+     1,
+     2
+    ]
+   ]
+  ],
+  "variable": "z"
+ },
+ "symbols": {
+  "X": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "Y": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "density",
+     "of": [
+      "multiply",
+      "X",
+      "Y"
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "uniform",
+        0,
+        1
+       ]
+      ],
+      [
+       "Y",
+       [
+        "uniform",
+        1,
+        2
+       ]
+      ]
+     ],
+     "variable": "z"
+    }
+   ],
+   "text": [
+    "s1: density at z of X*Y for X ~ uniform(0, 1), Y ~ uniform(1, 2)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "piecewise([log(2), 0 < z and z <= 1], [log(2/z), 1 < z and z < 2], [0, true])",
+  "range": {
+   "z": [
+    -0.5,
+    2.5
+   ]
+  }
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/58766086",
+  "license": "CC BY-SA 4.0",
+  "sha256": "020fbc27305d6ef4ba20b7019ba3320018affd030bff0734e4eaee62ccb70855"
+ },
+ "converted": "by hand"
+}

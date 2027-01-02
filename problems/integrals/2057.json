@@ -1,0 +1,92 @@
+{
+ "id": 2057,
+ "name": "integral-across-a-double-pole",
+ "title": "Integral of 1/x^2 from -1 to 1",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "divergent integrals",
+ "difficulties": [
+  "trap",
+  "no answer exists"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The antiderivative -1/x gives -2, which is wrong.",
+ "text": "integrate 1/x^2 by x from -1 to 1",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "divide",
+   1,
+   [
+    "power",
+    "x",
+    2
+   ]
+  ],
+  "variable": "x",
+  "from": -1,
+  "to": 1
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "divide",
+      1,
+      [
+       "power",
+       "x",
+       2
+      ]
+     ],
+     "variable": "x",
+     "from": -1,
+     "to": 1
+    }
+   ],
+   "text": [
+    "s1: integrate 1/x^2 by x from -1 to 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "oo"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "That the integral diverges is right, too.",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

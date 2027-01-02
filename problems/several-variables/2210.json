@@ -1,0 +1,122 @@
+{
+ "id": 2210,
+ "name": "power-of-a-distance-over-the-unit-square",
+ "title": "Integral of |x - y|^n over the unit square",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "multiple integrals",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The value for n > -1; an article gives the wrong condition n > -2.",
+ "text": "integrate integral(abs(x - y)^n, y, 0, 1) by x from 0 to 1, for n > -1",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "integral",
+   [
+    "power",
+    [
+     "abs",
+     [
+      "subtract",
+      "x",
+      "y"
+     ]
+    ],
+    "n"
+   ],
+   "y",
+   0,
+   1
+  ],
+  "variable": "x",
+  "from": 0,
+  "to": 1
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "n": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "gt",
+   "n",
+   -1
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "integral",
+      [
+       "power",
+       [
+        "abs",
+        [
+         "subtract",
+         "x",
+         "y"
+        ]
+       ],
+       "n"
+      ],
+      "y",
+      0,
+      1
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": 1
+    }
+   ],
+   "text": [
+    "s1: integrate integral(abs(x - y)^n, y, 0, 1) by x from 0 to 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "2/((n + 1)*(n + 2))"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/243711",
+  "license": "CC BY-SA 4.0",
+  "sha256": "af9737aa887d621fe579d7b77f7919dd6b3971eb99554bb4a1ec4f7ffa98c543"
+ },
+ "converted": "by hand"
+}

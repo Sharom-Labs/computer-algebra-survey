@@ -1,0 +1,126 @@
+{
+ "id": 2246,
+ "name": "normal-variable-within-a-distance",
+ "title": "P(-l <= X <= l) for a centered normal variable",
+ "since": "2027.1",
+ "topic": "distributions",
+ "secondary_topics": [],
+ "subtopic": "normal distribution",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The probability of a collision.",
+ "text": "probability of -l <= X and X <= l for X ~ normal(0, s)",
+ "problem": {
+  "operation": "probability",
+  "of": [
+   "and",
+   [
+    "le",
+    [
+     "negate",
+     "l"
+    ],
+    "X"
+   ],
+   [
+    "le",
+    "X",
+    "l"
+   ]
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "normal",
+     0,
+     "s"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "real"
+  },
+  "l": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "s": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "probability",
+     "of": [
+      "and",
+      [
+       "le",
+       [
+        "negate",
+        "l"
+       ],
+       "X"
+      ],
+      [
+       "le",
+       "X",
+       "l"
+      ]
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "normal",
+        0,
+        "s"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: probability of -l <= X and X <= l for X ~ normal(0, s)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "erf(l/(sqrt(2)*s))"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/90085",
+  "license": "CC BY-SA 3.0",
+  "sha256": "9107ad2a27a10ccbf008f85f04465f7df87ed39028ae5ad50ef57b4d5c7408b4"
+ },
+ "converted": "by hand"
+}

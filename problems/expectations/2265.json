@@ -1,0 +1,101 @@
+{
+ "id": 2265,
+ "name": "variance-of-a-truncated-exponential-variable",
+ "title": "Variance of a standard exponential variable given X <= b",
+ "since": "2027.1",
+ "topic": "expectations",
+ "secondary_topics": [],
+ "subtopic": "conditional expectations",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A function of the cut.",
+ "text": "variance of X for X ~ exponential(1) given X <= b",
+ "problem": {
+  "operation": "variance",
+  "of": "X",
+  "random": [
+   [
+    "X",
+    [
+     "exponential",
+     1
+    ]
+   ]
+  ],
+  "given": [
+   "le",
+   "X",
+   "b"
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "b": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "variance",
+     "of": "X",
+     "random": [
+      [
+       "X",
+       [
+        "exponential",
+        1
+       ]
+      ]
+     ],
+     "given": [
+      "le",
+      "X",
+      "b"
+     ]
+    }
+   ],
+   "text": [
+    "s1: variance of X for X ~ exponential(1) given X <= b"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1 - b^2*exp(-b)/(1 - exp(-b))^2"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/283638",
+  "license": "CC BY-SA 4.0",
+  "sha256": "315531844577ba5918de994b8530b82b1bb00884f9b79f8588ee9470c444bb69"
+ },
+ "converted": "by hand"
+}

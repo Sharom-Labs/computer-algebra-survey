@@ -1,0 +1,110 @@
+{
+ "id": 2092,
+ "name": "tail-of-the-exponential-series",
+ "title": "Sum of x^k/k! from n on",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "infinite series",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "wanted": "The remainder of a series in closed form.",
+ "text": "sum of x^k/factorial(k) for k from n to oo",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "divide",
+   [
+    "power",
+    "x",
+    "k"
+   ],
+   [
+    "factorial",
+    "k"
+   ]
+  ],
+  "variable": "k",
+  "from": "n",
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "k": {
+   "domain": "natural"
+  },
+  "n": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "divide",
+      [
+       "power",
+       "x",
+       "k"
+      ],
+      [
+       "factorial",
+       "k"
+      ]
+     ],
+     "variable": "k",
+     "from": "n",
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: sum of x^k/factorial(k) for k from n to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "exp(x)*gamma_lower(n, x)/gamma(n)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "tests": "A symbolic lower limit that leads to an incomplete gamma function.",
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,294 @@
+{
+ "id": 2192,
+ "name": "largest-tangent-in-a-triangle",
+ "title": "Largest tan(a) in a triangle with sin(a) + 3 sin(b) cos(c) = 0",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "constrained extreme values",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The system ran without an answer.",
+ "text": "maximum of tan(a) over a, b, c with a + b + c = pi and sin(a) + 3*sin(b)*cos(c) = 0 and pi/2 < c and c < pi and 0 < a and a < pi/2 and 0 < b and b < pi/2",
+ "problem": {
+  "operation": "maximum",
+  "of": [
+   "tan",
+   "a"
+  ],
+  "variables": [
+   "list",
+   "a",
+   "b",
+   "c"
+  ],
+  "subject_to": [
+   [
+    "eq",
+    [
+     "add",
+     "a",
+     "b",
+     "c"
+    ],
+    [
+     "const",
+     "pi"
+    ]
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "sin",
+      "a"
+     ],
+     [
+      "multiply",
+      3,
+      [
+       "sin",
+       "b"
+      ],
+      [
+       "cos",
+       "c"
+      ]
+     ]
+    ],
+    0
+   ],
+   [
+    "and",
+    [
+     "lt",
+     [
+      "divide",
+      [
+       "const",
+       "pi"
+      ],
+      2
+     ],
+     "c"
+    ],
+    [
+     "lt",
+     "c",
+     [
+      "const",
+      "pi"
+     ]
+    ]
+   ],
+   [
+    "and",
+    [
+     "lt",
+     0,
+     "a"
+    ],
+    [
+     "lt",
+     "a",
+     [
+      "divide",
+      [
+       "const",
+       "pi"
+      ],
+      2
+     ]
+    ]
+   ],
+   [
+    "and",
+    [
+     "lt",
+     0,
+     "b"
+    ],
+    [
+     "lt",
+     "b",
+     [
+      "divide",
+      [
+       "const",
+       "pi"
+      ],
+      2
+     ]
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "real"
+  },
+  "b": {
+   "domain": "real"
+  },
+  "c": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "maximum",
+     "of": [
+      "tan",
+      "a"
+     ],
+     "variables": [
+      "list",
+      "a",
+      "b",
+      "c"
+     ],
+     "subject_to": [
+      [
+       "eq",
+       [
+        "add",
+        "a",
+        "b",
+        "c"
+       ],
+       [
+        "const",
+        "pi"
+       ]
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "sin",
+         "a"
+        ],
+        [
+         "multiply",
+         3,
+         [
+          "sin",
+          "b"
+         ],
+         [
+          "cos",
+          "c"
+         ]
+        ]
+       ],
+       0
+      ],
+      [
+       "and",
+       [
+        "lt",
+        [
+         "divide",
+         [
+          "const",
+          "pi"
+         ],
+         2
+        ],
+        "c"
+       ],
+       [
+        "lt",
+        "c",
+        [
+         "const",
+         "pi"
+        ]
+       ]
+      ],
+      [
+       "and",
+       [
+        "lt",
+        0,
+        "a"
+       ],
+       [
+        "lt",
+        "a",
+        [
+         "divide",
+         [
+          "const",
+          "pi"
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       "and",
+       [
+        "lt",
+        0,
+        "b"
+       ],
+       [
+        "lt",
+        "b",
+        [
+         "divide",
+         [
+          "const",
+          "pi"
+         ],
+         2
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: maximum of tan(a) over a, b, c with a + b + c = pi and sin(a) + 3*sin(b)*cos(c) = 0 and pi/2 < c and c < pi and 0 < a and a < pi/2 and 0 < b and b < pi/2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "3/4"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The condition gives tan(c) = -4 tan(b), and with t = tan(b) then tan(a) = 3t/(1 + 4t^2), whose maximum is 3/4 at t = 1/2."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/285832",
+  "license": "CC BY-SA 4.0",
+  "sha256": "f4ab000a27b68ad7c3b8177ebefa6617f4f5763f38686927cd68eb0f4d9d6712"
+ },
+ "converted": "by hand"
+}

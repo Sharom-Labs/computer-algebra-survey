@@ -223,7 +223,13 @@ def truth(goal, env):
             raise Undefined("empty or long sum")
         if mp.isinf(high):
             with mp.workdps(30):
-                total, error = mp.nsum(lambda k: f(mp.mpf(int(k))), [int(low), mp.inf], error=True)
+                settled = mp.nsum(lambda k: f(mp.mpf(int(k))), [int(low), mp.inf], error=True)
+            # with one of its methods, nsum returns the sum alone although the error was asked for
+            total, error = settled if isinstance(settled, tuple) else (settled, None)
+            if error is None:
+                with mp.workdps(45):
+                    again = mp.nsum(lambda k: f(mp.mpf(int(k))), [int(low), mp.inf])
+                error = abs(again - total)
             if error > 1e-12 * (1 + abs(total)):
                 raise Undefined("the sum doesn't settle")
             return total
@@ -310,7 +316,7 @@ def _findings(problem, way, answer):
         flat = [x for c in answer.get("cases", []) for x in c.get("solutions", [])]
         return found("yes") if not flat or all(u in symbols(x[u]) for x in flat) else found("undecided", correct_why="gives a formula where we know of none; look at it")
     if method == "no_limit":
-        return found("yes") if v == ["const", "zoo"] or "no_limit" in show(v) else found("no", conditions="none stated", correct_why=f"said {show(v)}, but the one-sided limits differ")
+        return found("yes") if v == ["const", "zoo"] or "no_limit" in show(v) else found("no", conditions="none stated", correct_why=f"said {show(v)}, but no such value exists")
     if method in ("equals", "computed"):
         known = tree(check["value"]) if method == "equals" else None
         f = exactly(v, known, goal)

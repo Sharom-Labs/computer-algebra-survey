@@ -1,0 +1,175 @@
+{
+ "id": 2019,
+ "name": "area-of-a-circular-segment-for-small-height",
+ "title": "Area of a low circular segment as a series in its height",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "series with fractional powers",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "An approximation of the area for small h; it has half-integer powers.",
+ "text": "series of r^2*arccos((r - h)/r) - (r - h)*sqrt(2*r*h - h^2) in h at 0, terms below order 3",
+ "problem": {
+  "operation": "series",
+  "of": [
+   "subtract",
+   [
+    "multiply",
+    [
+     "power",
+     "r",
+     2
+    ],
+    [
+     "arccos",
+     [
+      "divide",
+      [
+       "subtract",
+       "r",
+       "h"
+      ],
+      "r"
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "subtract",
+     "r",
+     "h"
+    ],
+    [
+     "sqrt",
+     [
+      "subtract",
+      [
+       "multiply",
+       2,
+       "r",
+       "h"
+      ],
+      [
+       "power",
+       "h",
+       2
+      ]
+     ]
+    ]
+   ]
+  ],
+  "variable": "h",
+  "at": 0,
+  "order": 3
+ },
+ "symbols": {
+  "r": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "h": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "series",
+     "of": [
+      "subtract",
+      [
+       "multiply",
+       [
+        "power",
+        "r",
+        2
+       ],
+       [
+        "arccos",
+        [
+         "divide",
+         [
+          "subtract",
+          "r",
+          "h"
+         ],
+         "r"
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "subtract",
+        "r",
+        "h"
+       ],
+       [
+        "sqrt",
+        [
+         "subtract",
+         [
+          "multiply",
+          2,
+          "r",
+          "h"
+         ],
+         [
+          "power",
+          "h",
+          2
+         ]
+        ]
+       ]
+      ]
+     ],
+     "variable": "h",
+     "at": 0,
+     "order": 3
+    }
+   ],
+   "text": [
+    "s1: series of r^2*arccos((r - h)/r) - (r - h)*sqrt(2*r*h - h^2) in h at 0, terms below order 3"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "4*sqrt(2)*sqrt(r)*h^(3/2)/3 - sqrt(2)*h^(5/2)/(5*sqrt(r))"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The expansion of arccos and of the root in powers of sqrt(h); the numbers agree for small h."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Sage",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1051126",
+  "license": "CC BY-SA 3.0",
+  "sha256": "95f92c1451c1ee1965fe8d317b0f84944c3ee09c70d9e1999d01da610fd9f8bb"
+ },
+ "converted": "by hand"
+}

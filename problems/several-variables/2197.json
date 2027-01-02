@@ -1,0 +1,174 @@
+{
+ "id": 2197,
+ "name": "minimum-with-a-length-scale",
+ "title": "Minimum of sqrt((l^4 + x^4)^2/(l^4 x^2))/2 for x > 0",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "extreme values",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The least value, which depends on l.",
+ "text": "minimum of sqrt((l^4 + x^4)^2/(l^4*x^2))/2 over x with x > 0",
+ "problem": {
+  "operation": "minimum",
+  "of": [
+   "divide",
+   [
+    "sqrt",
+    [
+     "divide",
+     [
+      "power",
+      [
+       "add",
+       [
+        "power",
+        "l",
+        4
+       ],
+       [
+        "power",
+        "x",
+        4
+       ]
+      ],
+      2
+     ],
+     [
+      "multiply",
+      [
+       "power",
+       "l",
+       4
+      ],
+      [
+       "power",
+       "x",
+       2
+      ]
+     ]
+    ]
+   ],
+   2
+  ],
+  "variables": [
+   "list",
+   "x"
+  ],
+  "subject_to": [
+   [
+    "gt",
+    "x",
+    0
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "l": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "minimum",
+     "of": [
+      "divide",
+      [
+       "sqrt",
+       [
+        "divide",
+        [
+         "power",
+         [
+          "add",
+          [
+           "power",
+           "l",
+           4
+          ],
+          [
+           "power",
+           "x",
+           4
+          ]
+         ],
+         2
+        ],
+        [
+         "multiply",
+         [
+          "power",
+          "l",
+          4
+         ],
+         [
+          "power",
+          "x",
+          2
+         ]
+        ]
+       ]
+      ],
+      2
+     ],
+     "variables": [
+      "list",
+      "x"
+     ],
+     "subject_to": [
+      [
+       "gt",
+       "x",
+       0
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: minimum of sqrt((l^4 + x^4)^2/(l^4*x^2))/2 over x with x > 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "2*l/3^(3/4)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "It is at x = l/3^(1/4)."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/69345",
+  "license": "CC BY-SA 3.0",
+  "sha256": "683e0ac3fd98da934a205beb05b99a1e4099ddddecb019254718b3c69761e005"
+ },
+ "converted": "by hand"
+}

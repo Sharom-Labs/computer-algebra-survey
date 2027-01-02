@@ -1,0 +1,108 @@
+{
+ "id": 2125,
+ "name": "order-derivative-of-bessel-k-at-one-half",
+ "title": "Derivative of K_n(x) by the order at n = 1/2",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [],
+ "subtopic": "Bessel functions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Confirm a formula of the DLMF (10.38.7).",
+ "text": "compute at(derivative(bessel_k(n, x), n, 1), n, 1/2)",
+ "problem": {
+  "operation": "compute",
+  "of": [
+   "at",
+   [
+    "derivative",
+    [
+     "bessel_k",
+     "n",
+     "x"
+    ],
+    "n",
+    1
+   ],
+   "n",
+   [
+    "divide",
+    1,
+    2
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "n": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "compute",
+     "of": [
+      "at",
+      [
+       "derivative",
+       [
+        "bessel_k",
+        "n",
+        "x"
+       ],
+       "n",
+       1
+      ],
+      "n",
+      [
+       "divide",
+       1,
+       2
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: compute at(derivative(bessel_k(n, x), n, 1), n, 1/2)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "-sqrt(pi/(2*x))*exp(x)*Ei(-2*x)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/110641",
+  "license": "CC BY-SA 3.0",
+  "sha256": "cbb8865d19632f33e5d973d6cd98d0695b4c12e3e47133d49056607a45730407"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,95 @@
+{
+ "id": 2161,
+ "name": "modified-bessel-function-for-large-argument",
+ "title": "I_n(z) for large z, three terms",
+ "since": "2027.1",
+ "topic": "asymptotics",
+ "secondary_topics": [],
+ "subtopic": "special functions",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The expansion without the terms of the order exp(-z).",
+ "text": "asymptotic expansion of bessel_i(n, z) as z -> oo, first 3 terms",
+ "problem": {
+  "operation": "asymptotic_expansion",
+  "of": [
+   "bessel_i",
+   "n",
+   "z"
+  ],
+  "variable": "z",
+  "at": [
+   "const",
+   "oo"
+  ],
+  "terms": 3
+ },
+ "symbols": {
+  "n": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "asymptotic_expansion",
+     "of": [
+      "bessel_i",
+      "n",
+      "z"
+     ],
+     "variable": "z",
+     "at": [
+      "const",
+      "oo"
+     ],
+     "terms": 3
+    }
+   ],
+   "text": [
+    "s1: asymptotic expansion of bessel_i(n, z) as z -> oo, first 3 terms"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expansion",
+  "value": "exp(z)/sqrt(2*pi*z)*(1 - (4*n^2 - 1)/(8*z) + (4*n^2 - 1)*(4*n^2 - 9)/(128*z^2))",
+  "last": "exp(z)/z^(5/2)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/110281",
+  "license": "CC BY-SA 3.0",
+  "sha256": "1afe606caf3b58f56f76aa7ff4094c533d8c2565ba361d4bf2355bacc6e61dcf"
+ },
+ "converted": "by hand"
+}

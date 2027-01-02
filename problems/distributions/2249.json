@@ -1,0 +1,144 @@
+{
+ "id": 2249,
+ "name": "three-uniform-numbers-below-1",
+ "title": "P(X + Y + Z < 1) for three uniform numbers",
+ "since": "2027.1",
+ "topic": "distributions",
+ "secondary_topics": [],
+ "subtopic": "probabilities with several variables",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "wanted": "The volume of a corner of the cube.",
+ "text": "probability of X + Y + Z < 1 for X ~ uniform(0, 1), Y ~ uniform(0, 1), Z ~ uniform(0, 1)",
+ "problem": {
+  "operation": "probability",
+  "of": [
+   "lt",
+   [
+    "add",
+    "X",
+    "Y",
+    "Z"
+   ],
+   1
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "uniform",
+     0,
+     1
+    ]
+   ],
+   [
+    "Y",
+    [
+     "uniform",
+     0,
+     1
+    ]
+   ],
+   [
+    "Z",
+    [
+     "uniform",
+     0,
+     1
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "real"
+  },
+  "Y": {
+   "domain": "real"
+  },
+  "Z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "probability",
+     "of": [
+      "lt",
+      [
+       "add",
+       "X",
+       "Y",
+       "Z"
+      ],
+      1
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "uniform",
+        0,
+        1
+       ]
+      ],
+      [
+       "Y",
+       [
+        "uniform",
+        0,
+        1
+       ]
+      ],
+      [
+       "Z",
+       [
+        "uniform",
+        0,
+        1
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: probability of X + Y + Z < 1 for X ~ uniform(0, 1), Y ~ uniform(0, 1), Z ~ uniform(0, 1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1/6"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "tests": "A region in three dimensions that has to be cut correctly.",
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

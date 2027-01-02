@@ -1,0 +1,98 @@
+{
+ "id": 2263,
+ "name": "mean-of-a-half-normal-variable",
+ "title": "E(X | X > 0) for a standard normal variable",
+ "since": "2027.1",
+ "topic": "expectations",
+ "secondary_topics": [],
+ "subtopic": "conditional expectations",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The mean of a truncated distribution.",
+ "text": "expected value of X for X ~ normal(0, 1) given X > 0",
+ "problem": {
+  "operation": "expectation",
+  "of": "X",
+  "random": [
+   [
+    "X",
+    [
+     "normal",
+     0,
+     1
+    ]
+   ]
+  ],
+  "given": [
+   "gt",
+   "X",
+   0
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "expectation",
+     "of": "X",
+     "random": [
+      [
+       "X",
+       [
+        "normal",
+        0,
+        1
+       ]
+      ]
+     ],
+     "given": [
+      "gt",
+      "X",
+      0
+     ]
+    }
+   ],
+   "text": [
+    "s1: expected value of X for X ~ normal(0, 1) given X > 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "sqrt(2/pi)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/9865",
+  "license": "CC BY-SA 3.0",
+  "sha256": "fc53f25e5682c2511b30629878d9006365545d887a05fb529be326edd18c0f11"
+ },
+ "converted": "by hand"
+}

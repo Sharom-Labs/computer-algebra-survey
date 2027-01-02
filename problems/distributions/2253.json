@@ -1,0 +1,163 @@
+{
+ "id": 2253,
+ "name": "sum-of-two-random-cosines-is-negative",
+ "title": "P(cos(X) + cos(Y) <= 0) for two uniform angles",
+ "since": "2027.1",
+ "topic": "distributions",
+ "secondary_topics": [],
+ "subtopic": "probabilities with two variables",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A probability that follows from symmetry.",
+ "text": "probability of cos(X) + cos(Y) <= 0 for X ~ uniform(0, 2*pi), Y ~ uniform(0, 2*pi)",
+ "problem": {
+  "operation": "probability",
+  "of": [
+   "le",
+   [
+    "add",
+    [
+     "cos",
+     "X"
+    ],
+    [
+     "cos",
+     "Y"
+    ]
+   ],
+   0
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "uniform",
+     0,
+     [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    ]
+   ],
+   [
+    "Y",
+    [
+     "uniform",
+     0,
+     [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "real"
+  },
+  "Y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "probability",
+     "of": [
+      "le",
+      [
+       "add",
+       [
+        "cos",
+        "X"
+       ],
+       [
+        "cos",
+        "Y"
+       ]
+      ],
+      0
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "uniform",
+        0,
+        [
+         "multiply",
+         2,
+         [
+          "const",
+          "pi"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Y",
+       [
+        "uniform",
+        0,
+        [
+         "multiply",
+         2,
+         [
+          "const",
+          "pi"
+         ]
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: probability of cos(X) + cos(Y) <= 0 for X ~ uniform(0, 2*pi), Y ~ uniform(0, 2*pi)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1/2"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/131122",
+  "license": "CC BY-SA 4.0",
+  "sha256": "bc5fa6a6f492d01f31df4cb6e7c6e6ebb88e4cda7a3ce1ccebd129e9a250e0e7"
+ },
+ "converted": "by hand"
+}

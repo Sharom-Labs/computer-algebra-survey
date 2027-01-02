@@ -1,0 +1,107 @@
+{
+ "id": 2131,
+ "name": "shifted-harmonic-sum",
+ "title": "Sum of 1/(k + j - 1) for a real k",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [],
+ "subtopic": "digamma function",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The identity with harmonic numbers of a real argument.",
+ "text": "sum of 1/(k + j - 1) for j from 1 to m",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "divide",
+   1,
+   [
+    "subtract",
+    [
+     "add",
+     "k",
+     "j"
+    ],
+    1
+   ]
+  ],
+  "variable": "j",
+  "from": 1,
+  "to": "m"
+ },
+ "symbols": {
+  "k": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "j": {
+   "domain": "integer",
+   "sign": "positive"
+  },
+  "m": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "divide",
+      1,
+      [
+       "subtract",
+       [
+        "add",
+        "k",
+        "j"
+       ],
+       1
+      ]
+     ],
+     "variable": "j",
+     "from": 1,
+     "to": "m"
+    }
+   ],
+   "text": [
+    "s1: sum of 1/(k + j - 1) for j from 1 to m"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "digamma(k + m) - digamma(k)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/43857",
+  "license": "CC BY-SA 3.0",
+  "sha256": "6c05365866eae8d32e874218bddcd2b4f265b29ffc2da5ca0b4ac0bfda111674"
+ },
+ "converted": "by hand"
+}

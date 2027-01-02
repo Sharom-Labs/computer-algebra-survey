@@ -1,0 +1,107 @@
+{
+ "id": 2099,
+ "name": "fourier-transform-of-sine-over-x",
+ "title": "Fourier transform of sin(a x)/x",
+ "since": "2027.1",
+ "topic": "transforms",
+ "secondary_topics": [],
+ "subtopic": "Fourier transforms",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A rectangle.",
+ "text": "Fourier transform: integral of 1*(sin(a*x)/x)*exp(-i*p*x) by x from -oo to oo",
+ "problem": {
+  "operation": "fourier_transform",
+  "of": [
+   "divide",
+   [
+    "sin",
+    [
+     "multiply",
+     "a",
+     "x"
+    ]
+   ],
+   "x"
+  ],
+  "variable": "x",
+  "result": "p",
+  "factor": "1",
+  "kernel": "-i*p*x"
+ },
+ "symbols": {
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "x": {
+   "domain": "real"
+  },
+  "p": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "fourier_transform",
+     "of": [
+      "divide",
+      [
+       "sin",
+       [
+        "multiply",
+        "a",
+        "x"
+       ]
+      ],
+      "x"
+     ],
+     "variable": "x",
+     "result": "p",
+     "factor": "1",
+     "kernel": "-i*p*x"
+    }
+   ],
+   "text": [
+    "s1: Fourier transform: integral of 1*(sin(a*x)/x)*exp(-i*p*x) by x from -oo to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "pi*(sign(a - p) + sign(a + p))/2"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/287754",
+  "license": "CC BY-SA 4.0",
+  "sha256": "e8932acd33fe617be42980bf910a7494344e7aa39229b9b1e908102420583fc2"
+ },
+ "converted": "by hand"
+}

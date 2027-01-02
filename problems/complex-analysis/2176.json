@@ -1,0 +1,88 @@
+{
+ "id": 2176,
+ "name": "no-residue-at-a-branch-point",
+ "title": "Residue of 1/sqrt(z) at 0",
+ "since": "2027.1",
+ "topic": "complex-analysis",
+ "secondary_topics": [],
+ "subtopic": "residues",
+ "difficulties": [
+  "no answer exists",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The singularity is a branch point, so there is no residue.",
+ "text": "residue of 1/sqrt(z) at z = 0",
+ "problem": {
+  "operation": "residue",
+  "of": [
+   "divide",
+   1,
+   [
+    "sqrt",
+    "z"
+   ]
+  ],
+  "variable": "z",
+  "at": 0
+ },
+ "symbols": {
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "residue",
+     "of": [
+      "divide",
+      1,
+      [
+       "sqrt",
+       "z"
+      ]
+     ],
+     "variable": "z",
+     "at": 0
+    }
+   ],
+   "text": [
+    "s1: residue of 1/sqrt(z) at z = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "no_limit"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "1/sqrt(z) has no Laurent series around 0, because 0 is not an isolated singularity."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/169386",
+  "license": "CC BY-SA 3.0",
+  "sha256": "29cdf2fbea112e60dd39ea34c4a90d907ad027d27e087c0292da29f23243d365"
+ },
+ "converted": "by hand"
+}

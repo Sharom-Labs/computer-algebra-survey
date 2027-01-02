@@ -1,0 +1,103 @@
+{
+ "id": 2244,
+ "name": "square-of-a-normal-variable",
+ "title": "Density of X^2 for a standard normal variable",
+ "since": "2027.1",
+ "topic": "distributions",
+ "secondary_topics": [],
+ "subtopic": "functions of a random variable",
+ "difficulties": [
+  "conditions",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "Both signs of X count.",
+ "text": "density at y of X^2 for X ~ normal(0, 1)",
+ "problem": {
+  "operation": "density",
+  "of": [
+   "power",
+   "X",
+   2
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "normal",
+     0,
+     1
+    ]
+   ]
+  ],
+  "variable": "y"
+ },
+ "symbols": {
+  "X": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "density",
+     "of": [
+      "power",
+      "X",
+      2
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "normal",
+        0,
+        1
+       ]
+      ]
+     ],
+     "variable": "y"
+    }
+   ],
+   "text": [
+    "s1: density at y of X^2 for X ~ normal(0, 1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "piecewise([exp(-y/2)/sqrt(2*pi*y), y > 0], [0, true])"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

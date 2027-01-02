@@ -1,0 +1,99 @@
+{
+ "id": 2103,
+ "name": "laplace-transform-of-bessel-i3",
+ "title": "Laplace transform of I_3(t) for s > 1",
+ "since": "2027.1",
+ "topic": "transforms",
+ "secondary_topics": [],
+ "subtopic": "Laplace transforms",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The transform exists only for s > 1; the system also gave a value for s < 1.",
+ "text": "Laplace transform of bessel_i(3, t) from t to s, for s > 1",
+ "problem": {
+  "operation": "laplace_transform",
+  "of": [
+   "bessel_i",
+   3,
+   "t"
+  ],
+  "variable": "t",
+  "result": "s"
+ },
+ "symbols": {
+  "t": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "s": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "gt",
+   "s",
+   1
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "laplace_transform",
+     "of": [
+      "bessel_i",
+      3,
+      "t"
+     ],
+     "variable": "t",
+     "result": "s"
+    }
+   ],
+   "text": [
+    "s1: Laplace transform of bessel_i(3, t) from t to s"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "(s - sqrt(s^2 - 1))^3/sqrt(s^2 - 1)",
+  "range": {
+   "s": [
+    1.2,
+    4
+   ]
+  }
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/246225",
+  "license": "CC BY-SA 4.0",
+  "sha256": "9d54bad17b7660a76e8f144fc0073a3d940e389046b8af0ece397d63f16172d2"
+ },
+ "converted": "by hand"
+}

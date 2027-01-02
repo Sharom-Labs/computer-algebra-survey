@@ -62,6 +62,8 @@ class Verin:
                 raise NotImplementedError("letters for true or false")
             return self.symbols[e]
         head, *a = e
+        if head == "const" and a[0] in ("zoo", "euler_gamma"):
+            raise NotImplementedError(f"the constant {a[0]}")
         if head == "const":
             return {"pi": V.pi, "e": V.E, "i": V.I, "oo": V.infinity, "true": V.Condition.true, "false": V.Condition.false}[a[0]]
         if head == "decimal":

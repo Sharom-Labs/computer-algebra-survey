@@ -1,0 +1,98 @@
+{
+ "id": 2148,
+ "name": "x-to-the-power-1-over-x",
+ "title": "x^(1/x) for large x, three terms",
+ "since": "2027.1",
+ "topic": "asymptotics",
+ "secondary_topics": [],
+ "subtopic": "elementary functions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "wanted": "An expansion with logarithms in its coefficients.",
+ "text": "asymptotic expansion of x^(1/x) as x -> oo, first 3 terms",
+ "problem": {
+  "operation": "asymptotic_expansion",
+  "of": [
+   "power",
+   "x",
+   [
+    "divide",
+    1,
+    "x"
+   ]
+  ],
+  "variable": "x",
+  "at": [
+   "const",
+   "oo"
+  ],
+  "terms": 3
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "asymptotic_expansion",
+     "of": [
+      "power",
+      "x",
+      [
+       "divide",
+       1,
+       "x"
+      ]
+     ],
+     "variable": "x",
+     "at": [
+      "const",
+      "oo"
+     ],
+     "terms": 3
+    }
+   ],
+   "text": [
+    "s1: asymptotic expansion of x^(1/x) as x -> oo, first 3 terms"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expansion",
+  "value": "1 + log(x)/x + log(x)^2/(2*x^2)",
+  "last": "log(x)^2/x^2"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "tests": "Whether an expansion in powers of 1/x is assumed.",
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

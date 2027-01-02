@@ -1,0 +1,145 @@
+{
+ "id": 2123,
+ "name": "gaussian-integral-of-bessel-i1",
+ "title": "Integral of I_1(x) exp(-x^2/(4L) - L)",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [],
+ "subtopic": "Bessel functions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A closed form that one system left undone.",
+ "text": "integrate bessel_i(1, x)*exp(-x^2/(4*L) - L) by x from 0 to oo",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "multiply",
+   [
+    "bessel_i",
+    1,
+    "x"
+   ],
+   [
+    "exp",
+    [
+     "subtract",
+     [
+      "divide",
+      [
+       "negate",
+       [
+        "power",
+        "x",
+        2
+       ]
+      ],
+      [
+       "multiply",
+       4,
+       "L"
+      ]
+     ],
+     "L"
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": 0,
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "L": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "multiply",
+      [
+       "bessel_i",
+       1,
+       "x"
+      ],
+      [
+       "exp",
+       [
+        "subtract",
+        [
+         "divide",
+         [
+          "negate",
+          [
+           "power",
+           "x",
+           2
+          ]
+         ],
+         [
+          "multiply",
+          4,
+          "L"
+         ]
+        ],
+        "L"
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate bessel_i(1, x)*exp(-x^2/(4*L) - L) by x from 0 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1 - exp(-L)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/16905103",
+  "license": "CC BY-SA 3.0",
+  "sha256": "e47016cd104fbbc15f97996b899e0873ab46b9bb6c557911ecf72b1015a7807c"
+ },
+ "converted": "by hand"
+}

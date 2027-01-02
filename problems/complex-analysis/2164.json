@@ -1,0 +1,100 @@
+{
+ "id": 2164,
+ "name": "laurent-series-of-coth-at-i-pi",
+ "title": "Laurent series of coth(z) at i pi",
+ "since": "2027.1",
+ "topic": "complex-analysis",
+ "secondary_topics": [],
+ "subtopic": "Laurent series",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "The singular part at a pole that is not 0.",
+ "text": "series of coth(z) in z at i*pi, terms below order 2",
+ "problem": {
+  "operation": "series",
+  "of": [
+   "coth",
+   "z"
+  ],
+  "variable": "z",
+  "at": [
+   "multiply",
+   [
+    "const",
+    "i"
+   ],
+   [
+    "const",
+    "pi"
+   ]
+  ],
+  "order": 2
+ },
+ "symbols": {
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "series",
+     "of": [
+      "coth",
+      "z"
+     ],
+     "variable": "z",
+     "at": [
+      "multiply",
+      [
+       "const",
+       "i"
+      ],
+      [
+       "const",
+       "pi"
+      ]
+     ],
+     "order": 2
+    }
+   ],
+   "text": [
+    "s1: series of coth(z) in z at i*pi, terms below order 2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1/(z - i*pi) + (z - i*pi)/3"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://github.com/Observatorio-de-Matematica/Maxima-References/blob/37a92d63e621a4cd189b67ac1161030055d0a250/mailing_list_2000-2016/2007.txt",
+  "license": null,
+  "sha256": "8ab4aed1627f31dcc726dfe5020e44680d79abaeec3c2ddf9429d1735f244640"
+ },
+ "converted": "by hand"
+}

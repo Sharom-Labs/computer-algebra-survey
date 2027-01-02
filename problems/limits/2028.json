@@ -1,0 +1,154 @@
+{
+ "id": 2028,
+ "name": "piecewise-function-at-its-jump",
+ "title": "A piecewise function at its jump",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "jumps",
+ "difficulties": [
+  "no answer exists",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "One-sided limits differ, so the two-sided one does not exist.",
+ "text": "limit of piecewise([x^3, x < 3], [2, x = 3], [-x^2, x > 3]) as x -> 3",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "piecewise",
+   [
+    "list",
+    [
+     "power",
+     "x",
+     3
+    ],
+    [
+     "lt",
+     "x",
+     3
+    ]
+   ],
+   [
+    "list",
+    2,
+    [
+     "eq",
+     "x",
+     3
+    ]
+   ],
+   [
+    "list",
+    [
+     "negate",
+     [
+      "power",
+      "x",
+      2
+     ]
+    ],
+    [
+     "gt",
+     "x",
+     3
+    ]
+   ]
+  ],
+  "variable": "x",
+  "to": 3
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "piecewise",
+      [
+       "list",
+       [
+        "power",
+        "x",
+        3
+       ],
+       [
+        "lt",
+        "x",
+        3
+       ]
+      ],
+      [
+       "list",
+       2,
+       [
+        "eq",
+        "x",
+        3
+       ]
+      ],
+      [
+       "list",
+       [
+        "negate",
+        [
+         "power",
+         "x",
+         2
+        ]
+       ],
+       [
+        "gt",
+        "x",
+        3
+       ]
+      ]
+     ],
+     "variable": "x",
+     "to": 3
+    }
+   ],
+   "text": [
+    "s1: limit of piecewise([x^3, x < 3], [2, x = 3], [-x^2, x > 3]) as x -> 3"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "no_limit"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The left limit is 27, and the right one is -9. Mathematica 15.0 agrees."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/73129603",
+  "license": "CC BY-SA 4.0",
+  "sha256": "cb7082668ff3fbf2459dadf37b1d68e0e56f4d5f59e559cf25844f903b667070"
+ },
+ "converted": "by hand"
+}

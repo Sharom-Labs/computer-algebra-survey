@@ -1,0 +1,120 @@
+{
+ "id": 2182,
+ "name": "residue-of-the-logistic-function",
+ "title": "Residue of 1/(1 + exp(-z)) at i pi",
+ "since": "2027.1",
+ "topic": "complex-analysis",
+ "secondary_topics": [],
+ "subtopic": "residues",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A simple pole; the system gave 0.",
+ "text": "residue of 1/(1 + exp(-z)) at z = i*pi",
+ "problem": {
+  "operation": "residue",
+  "of": [
+   "divide",
+   1,
+   [
+    "add",
+    1,
+    [
+     "exp",
+     [
+      "negate",
+      "z"
+     ]
+    ]
+   ]
+  ],
+  "variable": "z",
+  "at": [
+   "multiply",
+   [
+    "const",
+    "i"
+   ],
+   [
+    "const",
+    "pi"
+   ]
+  ]
+ },
+ "symbols": {
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "residue",
+     "of": [
+      "divide",
+      1,
+      [
+       "add",
+       1,
+       [
+        "exp",
+        [
+         "negate",
+         "z"
+        ]
+       ]
+      ]
+     ],
+     "variable": "z",
+     "at": [
+      "multiply",
+      [
+       "const",
+       "i"
+      ],
+      [
+       "const",
+       "pi"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: residue of 1/(1 + exp(-z)) at z = i*pi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/84010",
+  "license": "CC BY-SA 3.0",
+  "sha256": "e4fd8724f31cea2031c3f2a6786f8121380537fc01f0afc690f9edbe7e7e4208"
+ },
+ "converted": "by hand"
+}

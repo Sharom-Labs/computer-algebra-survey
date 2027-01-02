@@ -1,0 +1,122 @@
+{
+ "id": 2018,
+ "name": "expansion-that-ignores-an-exponentially-small-term",
+ "title": "Series of 1/(1 + k x + exp(-1/x)) for small positive x",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "one-sided series",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The first-order expansion, with the exponentially small term left out.",
+ "text": "series of 1/(1 + k*x + exp(-1/x)) in x at 0, terms below order 2, from the right",
+ "problem": {
+  "operation": "series",
+  "of": [
+   "divide",
+   1,
+   [
+    "add",
+    1,
+    [
+     "multiply",
+     "k",
+     "x"
+    ],
+    [
+     "exp",
+     [
+      "divide",
+      -1,
+      "x"
+     ]
+    ]
+   ]
+  ],
+  "variable": "x",
+  "at": 0,
+  "order": 2,
+  "side": "right"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "k": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "series",
+     "of": [
+      "divide",
+      1,
+      [
+       "add",
+       1,
+       [
+        "multiply",
+        "k",
+        "x"
+       ],
+       [
+        "exp",
+        [
+         "divide",
+         -1,
+         "x"
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "at": 0,
+     "order": 2,
+     "side": "right"
+    }
+   ],
+   "text": [
+    "s1: series of 1/(1 + k*x + exp(-1/x)) in x at 0, terms below order 2, from the right"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1 - k*x"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "exp(-1/x) is smaller than every power of x for x -> 0 from the right, so the expansion is that of 1/(1 + k x)."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/130215",
+  "license": "CC BY-SA 3.0",
+  "sha256": "808a985060dd62362ffa308744c3616c43e4bb2ab19ba4844537c50c7c1301c5"
+ },
+ "converted": "by hand"
+}

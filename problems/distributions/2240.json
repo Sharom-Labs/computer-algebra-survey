@@ -1,0 +1,152 @@
+{
+ "id": 2240,
+ "name": "probability-from-a-table",
+ "title": "P(X <= 2.1) for a table of three values",
+ "since": "2027.1",
+ "topic": "distributions",
+ "secondary_topics": [],
+ "subtopic": "discrete distributions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A discrete variable given by its probabilities.",
+ "text": "probability of X <= 2.1 for X ~ discrete([1, 1/8], [2, 2/8], [3, 5/8])",
+ "problem": {
+  "operation": "probability",
+  "of": [
+   "le",
+   "X",
+   [
+    "decimal",
+    "2.1"
+   ]
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "discrete",
+     [
+      "list",
+      1,
+      [
+       "divide",
+       1,
+       8
+      ]
+     ],
+     [
+      "list",
+      2,
+      [
+       "divide",
+       2,
+       8
+      ]
+     ],
+     [
+      "list",
+      3,
+      [
+       "divide",
+       5,
+       8
+      ]
+     ]
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "probability",
+     "of": [
+      "le",
+      "X",
+      [
+       "decimal",
+       "2.1"
+      ]
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "discrete",
+        [
+         "list",
+         1,
+         [
+          "divide",
+          1,
+          8
+         ]
+        ],
+        [
+         "list",
+         2,
+         [
+          "divide",
+          2,
+          8
+         ]
+        ],
+        [
+         "list",
+         3,
+         [
+          "divide",
+          5,
+          8
+         ]
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: probability of X <= 2.1 for X ~ discrete([1, 1/8], [2, 2/8], [3, 5/8])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "3/8"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/133824",
+  "license": "CC BY-SA 3.0",
+  "sha256": "02f3474a57dad4013bc6024801bcbc6509b95389c23c27fb4e909f578b62889e"
+ },
+ "converted": "by hand"
+}

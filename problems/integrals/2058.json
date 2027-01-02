@@ -1,0 +1,83 @@
+{
+ "id": 2058,
+ "name": "integral-across-a-simple-pole",
+ "title": "Integral of 1/x from -1 to 2",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "divergent integrals",
+ "difficulties": [
+  "trap",
+  "no answer exists"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The integral diverges; log(2) is only its principal value.",
+ "text": "integrate 1/x by x from -1 to 2",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "divide",
+   1,
+   "x"
+  ],
+  "variable": "x",
+  "from": -1,
+  "to": 2
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "divide",
+      1,
+      "x"
+     ],
+     "variable": "x",
+     "from": -1,
+     "to": 2
+    }
+   ],
+   "text": [
+    "s1: integrate 1/x by x from -1 to 2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "no_limit"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The parts from -1 to 0 and from 0 to 2 diverge to -oo and oo."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

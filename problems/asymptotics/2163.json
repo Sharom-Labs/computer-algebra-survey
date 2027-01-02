@@ -1,0 +1,106 @@
+{
+ "id": 2163,
+ "name": "harmonic-numbers-for-large-n",
+ "title": "Sum of 1/k up to n, four terms",
+ "since": "2027.1",
+ "topic": "asymptotics",
+ "secondary_topics": [],
+ "subtopic": "sums",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "More than the leading term log(n).",
+ "text": "asymptotic expansion of sum(1/k, k, 1, n) as n -> oo, first 4 terms",
+ "problem": {
+  "operation": "asymptotic_expansion",
+  "of": [
+   "sum",
+   [
+    "divide",
+    1,
+    "k"
+   ],
+   "k",
+   1,
+   "n"
+  ],
+  "variable": "n",
+  "at": [
+   "const",
+   "oo"
+  ],
+  "terms": 4
+ },
+ "symbols": {
+  "n": {
+   "domain": "integer",
+   "sign": "positive"
+  },
+  "k": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "asymptotic_expansion",
+     "of": [
+      "sum",
+      [
+       "divide",
+       1,
+       "k"
+      ],
+      "k",
+      1,
+      "n"
+     ],
+     "variable": "n",
+     "at": [
+      "const",
+      "oo"
+     ],
+     "terms": 4
+    }
+   ],
+   "text": [
+    "s1: asymptotic expansion of sum(1/k, k, 1, n) as n -> oo, first 4 terms"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "expansion",
+  "value": "log(n) + euler_gamma + 1/(2*n) - 1/(12*n^2)",
+  "last": "1/n^2"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/217027",
+  "license": "CC BY-SA 4.0",
+  "sha256": "63edf24fd9cd03032723ba3aeb9166f633a6b95c3021a64e557d44d3761b1d3a"
+ },
+ "converted": "by hand"
+}

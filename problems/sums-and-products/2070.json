@@ -1,0 +1,149 @@
+{
+ "id": 2070,
+ "name": "sine-series-with-rational-factor",
+ "title": "Sum of k sin(k pi/3)/(4k^2 - 1)",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "Fourier series",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "A conditionally convergent series; the system gave 2.56.",
+ "text": "sum of k*sin(k*pi/3)/(4*k^2 - 1) for k from 1 to oo",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "divide",
+   [
+    "multiply",
+    "k",
+    [
+     "sin",
+     [
+      "divide",
+      [
+       "multiply",
+       "k",
+       [
+        "const",
+        "pi"
+       ]
+      ],
+      3
+     ]
+    ]
+   ],
+   [
+    "subtract",
+    [
+     "multiply",
+     4,
+     [
+      "power",
+      "k",
+      2
+     ]
+    ],
+    1
+   ]
+  ],
+  "variable": "k",
+  "from": 1,
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       "k",
+       [
+        "sin",
+        [
+         "divide",
+         [
+          "multiply",
+          "k",
+          [
+           "const",
+           "pi"
+          ]
+         ],
+         3
+        ]
+       ]
+      ],
+      [
+       "subtract",
+       [
+        "multiply",
+        4,
+        [
+         "power",
+         "k",
+         2
+        ]
+       ],
+       1
+      ]
+     ],
+     "variable": "k",
+     "from": 1,
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: sum of k*sin(k*pi/3)/(4*k^2 - 1) for k from 1 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "sqrt(3)*pi/16"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://sourceforge.net/p/maxima/mailman/message/36974535/",
+  "license": null,
+  "sha256": "3a2d58fff38687ac322a98de0d99d9a39710c95eb72aa6fac9b06e7f30e1df74"
+ },
+ "converted": "by hand"
+}

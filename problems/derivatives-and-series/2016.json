@@ -1,0 +1,104 @@
+{
+ "id": 2016,
+ "name": "nth-derivative-of-x-squared-times-exponential",
+ "title": "The n-th derivative of x^2 exp(3x)",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "derivatives of symbolic order",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The Leibniz rule for a product, with a symbolic order.",
+ "text": "differentiate x^2*exp(3*x) by x, n times",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "multiply",
+   [
+    "power",
+    "x",
+    2
+   ],
+   [
+    "exp",
+    [
+     "multiply",
+     3,
+     "x"
+    ]
+   ]
+  ],
+  "variable": "x",
+  "order": "n"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "n": {
+   "domain": "natural"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "multiply",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "exp",
+       [
+        "multiply",
+        3,
+        "x"
+       ]
+      ]
+     ],
+     "variable": "x",
+     "order": "n"
+    }
+   ],
+   "text": [
+    "s1: differentiate x^2*exp(3*x) by x, n times"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "3^n*exp(3*x)*(x^2 + 2*n*x/3 + n*(n - 1)/9)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The Leibniz rule: only the derivatives of x^2 up to the second count."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

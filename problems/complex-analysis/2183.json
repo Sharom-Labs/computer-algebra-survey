@@ -1,0 +1,96 @@
+{
+ "id": 2183,
+ "name": "residue-of-z-times-exp-of-1-over-z",
+ "title": "Residue of z exp(1/z) at 0",
+ "since": "2027.1",
+ "topic": "complex-analysis",
+ "secondary_topics": [],
+ "subtopic": "residues",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "An essential singularity; the system gave 0.",
+ "text": "residue of z*exp(1/z) at z = 0",
+ "problem": {
+  "operation": "residue",
+  "of": [
+   "multiply",
+   "z",
+   [
+    "exp",
+    [
+     "divide",
+     1,
+     "z"
+    ]
+   ]
+  ],
+  "variable": "z",
+  "at": 0
+ },
+ "symbols": {
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "residue",
+     "of": [
+      "multiply",
+      "z",
+      [
+       "exp",
+       [
+        "divide",
+        1,
+        "z"
+       ]
+      ]
+     ],
+     "variable": "z",
+     "at": 0
+    }
+   ],
+   "text": [
+    "s1: residue of z*exp(1/z) at z = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1/2"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://github.com/Observatorio-de-Matematica/Maxima-References/blob/37a92d63e621a4cd189b67ac1161030055d0a250/mailing_list_2000-2016/2011.txt",
+  "license": null,
+  "sha256": "4d4c98857c8080b9d5cca9a9c6d90f0f1417c088a3f4a4aea63d63c60f45ab35"
+ },
+ "converted": "by hand"
+}

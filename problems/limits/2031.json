@@ -1,0 +1,207 @@
+{
+ "id": 2031,
+ "name": "integral-with-logarithm-over-cosine-difference",
+ "title": "Integral of t log(1 + t sin(t)) over 1 - cos(x^2)",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "limits of integrals",
+ "difficulties": [
+  "clumsy"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A 0/0 limit with an integral that has no closed form.",
+ "text": "limit of integral(t*log(1 + t*sin(t)), t, 0, x)/(1 - cos(x^2)) as x -> 0",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "divide",
+   [
+    "integral",
+    [
+     "multiply",
+     "t",
+     [
+      "log",
+      [
+       "add",
+       1,
+       [
+        "multiply",
+        "t",
+        [
+         "sin",
+         "t"
+        ]
+       ]
+      ]
+     ]
+    ],
+    "t",
+    0,
+    "x"
+   ],
+   [
+    "subtract",
+    1,
+    [
+     "cos",
+     [
+      "power",
+      "x",
+      2
+     ]
+    ]
+   ]
+  ],
+  "variable": "x",
+  "to": 0
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "author",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "divide",
+      [
+       "integral",
+       [
+        "multiply",
+        "t",
+        [
+         "log",
+         [
+          "add",
+          1,
+          [
+           "multiply",
+           "t",
+           [
+            "sin",
+            "t"
+           ]
+          ]
+         ]
+        ]
+       ],
+       "t",
+       0,
+       "x"
+      ],
+      [
+       "subtract",
+       1,
+       [
+        "cos",
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "to": 0
+    }
+   ],
+   "text": [
+    "s1: limit of integral(t*log(1 + t*sin(t)), t, 0, x)/(1 - cos(x^2)) as x -> 0"
+   ]
+  },
+  {
+   "name": "better",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       "x",
+       [
+        "log",
+        [
+         "add",
+         1,
+         [
+          "multiply",
+          "x",
+          [
+           "sin",
+           "x"
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       2,
+       "x",
+       [
+        "sin",
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "to": 0
+    }
+   ],
+   "text": [
+    "s1: limit of x*log(1 + x*sin(x))/(2*x*sin(x^2)) as x -> 0"
+   ]
+  }
+ ],
+ "approach": {
+  "author": "Integrates symbolically first, although the integral has no useful closed form.",
+  "better": "Differentiate the numerator and the denominator once (the rule of L'Hopital); then no integral is left."
+ },
+ "check": {
+  "method": "equals",
+  "value": "1/2"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/228212",
+  "license": "CC BY-SA 4.0",
+  "sha256": "b2baf6c43e07263708cd3c107ae9eb674afdfe17cd78f846b6c75a1973e1b7e5"
+ },
+ "converted": "by hand"
+}

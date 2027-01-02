@@ -1,0 +1,104 @@
+{
+ "id": 2013,
+ "name": "slope-of-x-times-absolute-value-at-0",
+ "title": "Slope of x |x| at 0",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "derivatives",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "wanted": "A function that looks as if it had a corner, but has none.",
+ "text": "compute at(derivative(x*abs(x), x, 1), x, 0)",
+ "problem": {
+  "operation": "compute",
+  "of": [
+   "at",
+   [
+    "derivative",
+    [
+     "multiply",
+     "x",
+     [
+      "abs",
+      "x"
+     ]
+    ],
+    "x",
+    1
+   ],
+   "x",
+   0
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "compute",
+     "of": [
+      "at",
+      [
+       "derivative",
+       [
+        "multiply",
+        "x",
+        [
+         "abs",
+         "x"
+        ]
+       ],
+       "x",
+       1
+      ],
+      "x",
+      0
+     ]
+    }
+   ],
+   "text": [
+    "s1: compute at(derivative(x*abs(x), x, 1), x, 0)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "0"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "tests": "Whether the product rule, which gives sign(0), is used where it says nothing.",
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

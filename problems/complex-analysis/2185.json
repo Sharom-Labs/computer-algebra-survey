@@ -1,0 +1,136 @@
+{
+ "id": 2185,
+ "name": "residue-at-a-root-of-minus-1",
+ "title": "Residue of 1/(z^n + 1) at exp(i pi/n)",
+ "since": "2027.1",
+ "topic": "complex-analysis",
+ "secondary_topics": [],
+ "subtopic": "residues with letters",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "A formula for every n; for larger n the system gave something else.",
+ "text": "residue of 1/(z^n + 1) at z = exp(i*pi/n)",
+ "problem": {
+  "operation": "residue",
+  "of": [
+   "divide",
+   1,
+   [
+    "add",
+    [
+     "power",
+     "z",
+     "n"
+    ],
+    1
+   ]
+  ],
+  "variable": "z",
+  "at": [
+   "exp",
+   [
+    "divide",
+    [
+     "multiply",
+     [
+      "const",
+      "i"
+     ],
+     [
+      "const",
+      "pi"
+     ]
+    ],
+    "n"
+   ]
+  ]
+ },
+ "symbols": {
+  "z": {
+   "domain": "complex"
+  },
+  "n": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "residue",
+     "of": [
+      "divide",
+      1,
+      [
+       "add",
+       [
+        "power",
+        "z",
+        "n"
+       ],
+       1
+      ]
+     ],
+     "variable": "z",
+     "at": [
+      "exp",
+      [
+       "divide",
+       [
+        "multiply",
+        [
+         "const",
+         "i"
+        ],
+        [
+         "const",
+         "pi"
+        ]
+       ],
+       "n"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: residue of 1/(z^n + 1) at z = exp(i*pi/n)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "-exp(i*pi/n)/n"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "At a simple pole p it is 1/(n p^(n-1)) = -p/n."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://sourceforge.net/p/maxima/mailman/message/37243345/",
+  "license": null,
+  "sha256": "a3f2db1849800693c7a7f3a668d91dfb5e34d0662d8e2f62d4f99578384c851a"
+ },
+ "converted": "by hand"
+}

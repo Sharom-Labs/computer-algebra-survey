@@ -1,0 +1,143 @@
+{
+ "id": 2068,
+ "name": "resistance-of-a-cone-with-two-radii",
+ "title": "Integral of 1/r(x)^2 for a radius that changes linearly",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "rational functions",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "chosen",
+ "wanted": "The integral along a cone, also where both radii are equal.",
+ "text": "integrate 1/(x*(r2 - r1)/h + r1)^2 by x from 0 to h",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "divide",
+   1,
+   [
+    "power",
+    [
+     "add",
+     [
+      "divide",
+      [
+       "multiply",
+       "x",
+       [
+        "subtract",
+        "r2",
+        "r1"
+       ]
+      ],
+      "h"
+     ],
+     "r1"
+    ],
+    2
+   ]
+  ],
+  "variable": "x",
+  "from": 0,
+  "to": "h"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "h": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "r1": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "r2": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "divide",
+      1,
+      [
+       "power",
+       [
+        "add",
+        [
+         "divide",
+         [
+          "multiply",
+          "x",
+          [
+           "subtract",
+           "r2",
+           "r1"
+          ]
+         ],
+         "h"
+        ],
+        "r1"
+       ],
+       2
+      ]
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": "h"
+    }
+   ],
+   "text": [
+    "s1: integrate 1/(x*(r2 - r1)/h + r1)^2 by x from 0 to h"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "h/(r1*r2)",
+  "special": [
+   {
+    "r1": "2",
+    "r2": "2"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://sourceforge.net/p/maxima/mailman/message/36082442/",
+  "license": null,
+  "sha256": "44ab5a23075659dc0e8913df30d13e85bf3992972409d57de775c25f8df73175"
+ },
+ "converted": "by hand"
+}

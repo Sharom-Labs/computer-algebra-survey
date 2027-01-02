@@ -1,0 +1,133 @@
+{
+ "id": 2203,
+ "name": "two-variable-limit-that-depends-on-the-path",
+ "title": "(2x + y)/(x + 3y) at the origin",
+ "since": "2027.1",
+ "topic": "several-variables",
+ "secondary_topics": [],
+ "subtopic": "limits in several variables",
+ "difficulties": [
+  "no answer exists",
+  "trap"
+ ],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Decide whether the limit exists.",
+ "text": "limit of (2*x + y)/(x + 3*y) as (x, y) -> [0, 0]",
+ "problem": {
+  "operation": "limit_several",
+  "of": [
+   "divide",
+   [
+    "add",
+    [
+     "multiply",
+     2,
+     "x"
+    ],
+    "y"
+   ],
+   [
+    "add",
+    "x",
+    [
+     "multiply",
+     3,
+     "y"
+    ]
+   ]
+  ],
+  "variables": [
+   "list",
+   "x",
+   "y"
+  ],
+  "to": [
+   "list",
+   0,
+   0
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit_several",
+     "of": [
+      "divide",
+      [
+       "add",
+       [
+        "multiply",
+        2,
+        "x"
+       ],
+       "y"
+      ],
+      [
+       "add",
+       "x",
+       [
+        "multiply",
+        3,
+        "y"
+       ]
+      ]
+     ],
+     "variables": [
+      "list",
+      "x",
+      "y"
+     ],
+     "to": [
+      "list",
+      0,
+      0
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of (2*x + y)/(x + 3*y) as (x, y) -> [0, 0]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "no_limit"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "It is 2 along the x axis and 1/3 along the y axis."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/128872",
+  "license": "CC BY-SA 3.0",
+  "sha256": "d81e8de7f9f82d6fd43a5735836b83dd5962c12801ae03151b7caf6e08992f4c"
+ },
+ "converted": "by hand"
+}

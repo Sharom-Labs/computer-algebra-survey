@@ -1,0 +1,134 @@
+{
+ "id": 2261,
+ "name": "sum-of-two-equal-binomial-variables",
+ "title": "Probabilities of the sum of two binomial variables",
+ "since": "2027.1",
+ "topic": "distributions",
+ "secondary_topics": [],
+ "subtopic": "sums of random variables",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Recognize a binomial distribution again.",
+ "text": "probability that X + Y = y for X ~ binomial_distribution(n, p), Y ~ binomial_distribution(n, p), for p < 1",
+ "problem": {
+  "operation": "mass",
+  "of": [
+   "add",
+   "X",
+   "Y"
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "binomial_distribution",
+     "n",
+     "p"
+    ]
+   ],
+   [
+    "Y",
+    [
+     "binomial_distribution",
+     "n",
+     "p"
+    ]
+   ]
+  ],
+  "variable": "y"
+ },
+ "symbols": {
+  "X": {
+   "domain": "natural"
+  },
+  "Y": {
+   "domain": "natural"
+  },
+  "n": {
+   "domain": "integer",
+   "sign": "positive"
+  },
+  "p": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "y": {
+   "domain": "natural"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "lt",
+   "p",
+   1
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "mass",
+     "of": [
+      "add",
+      "X",
+      "Y"
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "binomial_distribution",
+        "n",
+        "p"
+       ]
+      ],
+      [
+       "Y",
+       [
+        "binomial_distribution",
+        "n",
+        "p"
+       ]
+      ]
+     ],
+     "variable": "y"
+    }
+   ],
+   "text": [
+    "s1: probability that X + Y = y for X ~ binomial_distribution(n, p), Y ~ binomial_distribution(n, p)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "binomial(2*n, y)*p^y*(1 - p)^(2*n - y)"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/178389",
+  "license": "CC BY-SA 4.0",
+  "sha256": "2f42134f077ea4ae978af9fc5888257ae79936c189748c8ffb00a9b83fa3ccd5"
+ },
+ "converted": "by hand"
+}

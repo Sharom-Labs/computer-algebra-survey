@@ -1,0 +1,101 @@
+{
+ "id": 2283,
+ "name": "moments-of-an-exponential-variable",
+ "title": "E(X^n) for an exponential variable",
+ "since": "2027.1",
+ "topic": "expectations",
+ "secondary_topics": [],
+ "subtopic": "moments",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "All moments in one formula.",
+ "text": "expected value of X^n for X ~ exponential(a)",
+ "problem": {
+  "operation": "expectation",
+  "of": [
+   "power",
+   "X",
+   "n"
+  ],
+  "random": [
+   [
+    "X",
+    [
+     "exponential",
+     "a"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "X": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "n": {
+   "domain": "natural"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "expectation",
+     "of": [
+      "power",
+      "X",
+      "n"
+     ],
+     "random": [
+      [
+       "X",
+       [
+        "exponential",
+        "a"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: expected value of X^n for X ~ exponential(a)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "factorial(n)/a^n"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "To be run; the expected value is our own."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

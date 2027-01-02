@@ -1,0 +1,179 @@
+{
+ "id": 2110,
+ "name": "damped-second-order-step-with-letters",
+ "title": "Inverse of k (T0 s + 1)/(T^2 s^2 + 2 T z s + 1), damped",
+ "since": "2027.1",
+ "topic": "transforms",
+ "secondary_topics": [],
+ "subtopic": "inverse Laplace transforms",
+ "difficulties": [
+  "conditions",
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The impulse response of a second-order system.",
+ "text": "inverse Laplace transform of k*(T0*s + 1)/(T^2*s^2 + 2*T*z*s + 1) from s to t, for z < 1",
+ "problem": {
+  "operation": "inverse_laplace_transform",
+  "of": [
+   "divide",
+   [
+    "multiply",
+    "k",
+    [
+     "add",
+     [
+      "multiply",
+      "T0",
+      "s"
+     ],
+     1
+    ]
+   ],
+   [
+    "add",
+    [
+     "multiply",
+     [
+      "power",
+      "T",
+      2
+     ],
+     [
+      "power",
+      "s",
+      2
+     ]
+    ],
+    [
+     "multiply",
+     2,
+     "T",
+     "z",
+     "s"
+    ],
+    1
+   ]
+  ],
+  "variable": "s",
+  "result": "t"
+ },
+ "symbols": {
+  "s": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "k": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "T0": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "T": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "z": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "lt",
+   "z",
+   1
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "inverse_laplace_transform",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       "k",
+       [
+        "add",
+        [
+         "multiply",
+         "T0",
+         "s"
+        ],
+        1
+       ]
+      ],
+      [
+       "add",
+       [
+        "multiply",
+        [
+         "power",
+         "T",
+         2
+        ],
+        [
+         "power",
+         "s",
+         2
+        ]
+       ],
+       [
+        "multiply",
+        2,
+        "T",
+        "z",
+        "s"
+       ],
+       1
+      ]
+     ],
+     "variable": "s",
+     "result": "t"
+    }
+   ],
+   "text": [
+    "s1: inverse Laplace transform of k*(T0*s + 1)/(T^2*s^2 + 2*T*z*s + 1) from s to t"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "k*exp(-z*t/T)*(T0/T^2*cos(sqrt(1 - z^2)*t/T) + (T - z*T0)/(T^2*sqrt(1 - z^2))*sin(sqrt(1 - z^2)*t/T))"
+ },
+ "reference": {
+  "kind": "Mathematica",
+  "how": "Mathematica 15.0 gives the same value."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/61819780",
+  "license": "CC BY-SA 4.0",
+  "sha256": "2c9c184fb11fd6b382a800937dcc727af2e2e527bb071da229cca84a4128d9d7"
+ },
+ "converted": "by hand"
+}
