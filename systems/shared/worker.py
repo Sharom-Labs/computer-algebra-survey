@@ -12,7 +12,9 @@ import resource
 import subprocess
 import sys
 import time
+import traceback
 import warnings
+from pathlib import Path
 
 
 def run(system, job, out, progress):
@@ -30,7 +32,9 @@ def run(system, job, out, progress):
                 raw, answer = engine.run(step, results)
                 results[step["name"]] = raw
             except NotImplementedError as error:
-                answer = {"kind": "none", "why": f"not offered: {error}"[:300]}
+                # raised by an adapter: there is no command for it; raised inside the system: the command exists, but gives up
+                ours = Path(__file__).resolve().parent.parent in Path(traceback.extract_tb(error.__traceback__)[-1].filename).resolve().parents
+                answer = {"kind": "none", "why": (f"not offered: {error}" if ours else f"can't decide: NotImplementedError: {error}")[:300]}
             except (KeyboardInterrupt, SystemExit):
                 raise
             except BaseException as error:  # a Rust panic is a BaseException
