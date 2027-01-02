@@ -27,6 +27,9 @@ import venv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "systems/shared"))
+from processes import group_usage
+
 ENVIRONMENTS = ROOT / ".environments"
 IN_PART = ("right", "as asked", "partly answered", "results missing", "condition dropped", "not simplified")
 CPU_SECONDS, WALL_SECONDS, MEMORY_KB = 60, 1500, 3_500_000
@@ -122,10 +125,9 @@ def run_job(system, python, args, home, job):
     while child.poll() is None:
         before = time.monotonic()
         time.sleep(0.1)
-        table = [x.split() for x in subprocess.run(["ps", "-Ao", "pgid=,rss=,state="], capture_output=True, text=True).stdout.splitlines()]
-        ours = [x for x in table if x[:1] == [str(child.pid)]]
-        peak = max(peak, sum(int(x[1]) for x in ours))
-        if any(x[2].startswith("T") for x in ours):  # paused from outside: that time doesn't count
+        _, memory, paused = group_usage(child.pid)
+        peak = max(peak, memory)
+        if paused:  # paused from outside: that time doesn't count
             started += time.monotonic() - before
         if peak > MEMORY_KB or time.monotonic() - started > WALL_SECONDS:
             stopped = "too much memory" if peak > MEMORY_KB else "too slow (wall time)"
@@ -168,15 +170,7 @@ class Series:
 
     def used(self):
         """(processor seconds, KB, whether it is paused from outside) of the group now"""
-        seconds = memory = 0
-        paused = False
-        for x in subprocess.run(["ps", "-Ao", "pgid=,rss=,time=,state="], capture_output=True, text=True).stdout.splitlines():
-            group, kb, clock, state = x.split()
-            if group == str(self.child.pid):
-                parts = [float(v) for v in clock.replace("-", ":").split(":")]
-                seconds, memory = seconds + sum(v * 60**k for k, v in enumerate(parts[::-1])), memory + int(kb)
-                paused |= state.startswith("T")
-        return seconds, memory, paused
+        return group_usage(self.child.pid)
 
     def read(self, wall, processor):
         """The next complete answer, or the reason why there is none."""
