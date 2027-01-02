@@ -33,7 +33,7 @@ def spoil_value(problem, a):
         if isinstance(a["value"], list) and a["value"][0] == "matrix":
             a["value"][1][1] = bump(a["value"][1][1])
         else:
-            a["value"] = bump(a["value"], problem["problem"].get("variable") if problem["check"]["method"] == "antiderivative" else None)
+            a["value"] = ["multiply", a["value"], ["divide", 101, 100]] if problem["check"]["method"] == "expansion" else bump(a["value"], problem["problem"].get("variable") if problem["check"]["method"] == "antiderivative" else None)
     elif a["kind"] == "values":
         a["values"][0] = bump(a["values"][0])
     elif a["kind"] == "truth":
@@ -89,17 +89,20 @@ def spoil_conditions(a):
         if isinstance(e, list) and e[:2] == ["opaque", "guard"]:
             return e[2]
         return [e[0], *map(strip, e[1:])] if isinstance(e, list) and e[0] not in ("const", "decimal") else e
-    if a["kind"] != "value" or "piecewise" not in heads(a["value"]) or {"integral", "sum", "limit"} & heads(strip(a["value"])):
+    if a["kind"] != "value" or "piecewise" not in heads(a["value"]) or {"integral", "sum", "limit"} & heads(a["value"]):
         return None
     a["value"] = strip(a["value"])
     return a
 
 
-def spoil_form(a):
-    """e -> e + (e + 1)^2 - (e^2 + 2 e + 1): the same value, longer."""
-    if a["kind"] != "value" or isinstance(a["value"], list) and a["value"][0] in ("matrix", "list", "const"):
+def spoil_form(problem, a):
+    """e -> e + (e + 1)^2 - (e^2 + 2 e + 1): the same value, longer; e + e - e where tiny or huge values would lose their digits."""
+    if a["kind"] != "value" or isinstance(a["value"], list) and a["value"][0] in ("matrix", "list", "const", "eq", "and"):
         return None
     e = a["value"]
+    if problem["check"]["method"] in ("same_digits", "expansion"):
+        a["value"] = ["subtract", ["add", e, e], e]
+        return a
     a["value"] = ["subtract", ["add", e, ["power", ["add", e, 1], 2]], ["add", ["power", e, 2], ["multiply", 2, e], 1]]
     return a
 
@@ -163,7 +166,7 @@ def main():
                 expect("a missing result", spoil_completeness(p, answer()), lambda f: f["complete"] == "some missing" or f["correct"] == "no")
             if new["conditions"] == "all stated":
                 expect("a dropped condition", spoil_conditions(answer()), lambda f: f["conditions"] in ("dropped", "none stated") or f["correct"] == "no")
-            padded = spoil_form(answer())
+            padded = spoil_form(p, answer())
             if padded and new["form"] and not new["form"]["unevaluated"]:
                 tried["a padded form"] += 1
                 if size(padded["value"]) <= 2 * size(answer()["value"]) or findings(p, way, padded)["correct"] == "no":

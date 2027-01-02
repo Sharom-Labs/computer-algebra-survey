@@ -138,7 +138,10 @@ class Verin:
         return x
 
     def named(self, x):
-        return set(re.findall(r"[^\W\d_]\w+", str(x))) & set(self.back)
+        """The letters of the problem in x, without those that a sum or an integral runs over."""
+        free = getattr(x, "free_symbols", None)
+        free = free() if callable(free) else free
+        return {str(s) for s in free} & set(self.back) if free is not None else set(re.findall(r"[^\W\d_]\w+", str(x))) & set(self.back)
 
     def value(self, x):
         x = self.finish(x)
