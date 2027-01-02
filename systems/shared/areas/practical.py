@@ -91,7 +91,14 @@ def generate_code(system, step, results):
         code = S.jscode(e)
     else:
         raise NotImplementedError(language)
-    return code, {"kind": "code", "language": language, "code": code, "ran": run_code(language, code, step["variables"], step["points"], "expression", prelude)}
+    ran = run_code(language, code, step["variables"], step["points"], "expression", prelude)
+    if not ran["compiled"] and language in ("Fortran", "Rust"):  # the other form in the documentation: an assignment, with if instead of merge
+        name = "f" if language == "Fortran" else "result"
+        other = S.fcode(e, assign_to=name, standard=2008, source_format="free", human=False)[2] if language == "Fortran" else S.rust_code(e, assign_to=name)
+        again = run_code(language, other, step["variables"], step["points"], "statements", prelude)
+        if again["compiled"]:
+            code, ran = other, again
+    return code, {"kind": "code", "language": language, "code": code, "ran": ran}
 
 
 def plot(system, step, results):
