@@ -1,0 +1,264 @@
+{
+ "id": 69,
+ "name": "laplace-in-a-disk",
+ "title": "Laplace's equation in the unit disk",
+ "since": "2027.1",
+ "topic": "pdes",
+ "secondary_topics": [],
+ "subtopic": "Laplace's equation",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "wanted": "The solution that is smooth at the center and equals cos(p)^2 on the circle r = 1.",
+ "text": "solve derivative(u(r, p), r, 2) + derivative(u(r, p), r, 1)/r + derivative(u(r, p), p, 2)/r^2 = 0 for u, with u(1, p) = cos(p)^2, u(0, p) = 1/2",
+ "problem": {
+  "operation": "solve_pde",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "call",
+       "u",
+       "r",
+       "p"
+      ],
+      "r",
+      2
+     ],
+     [
+      "divide",
+      [
+       "derivative",
+       [
+        "call",
+        "u",
+        "r",
+        "p"
+       ],
+       "r",
+       1
+      ],
+      "r"
+     ],
+     [
+      "divide",
+      [
+       "derivative",
+       [
+        "call",
+        "u",
+        "r",
+        "p"
+       ],
+       "p",
+       2
+      ],
+      [
+       "power",
+       "r",
+       2
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "variables": [
+   "r",
+   "p"
+  ],
+  "conditions": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "u",
+     1,
+     "p"
+    ],
+    [
+     "power",
+     [
+      "cos",
+      "p"
+     ],
+     2
+    ]
+   ],
+   [
+    "eq",
+    [
+     "call",
+     "u",
+     0,
+     "p"
+    ],
+    [
+     "divide",
+     1,
+     2
+    ]
+   ]
+  ],
+  "functions": [
+   "u"
+  ]
+ },
+ "symbols": {
+  "r": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "p": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_pde",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "r",
+          "p"
+         ],
+         "r",
+         2
+        ],
+        [
+         "divide",
+         [
+          "derivative",
+          [
+           "call",
+           "u",
+           "r",
+           "p"
+          ],
+          "r",
+          1
+         ],
+         "r"
+        ],
+        [
+         "divide",
+         [
+          "derivative",
+          [
+           "call",
+           "u",
+           "r",
+           "p"
+          ],
+          "p",
+          2
+         ],
+         [
+          "power",
+          "r",
+          2
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "variables": [
+      "r",
+      "p"
+     ],
+     "conditions": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "u",
+        1,
+        "p"
+       ],
+       [
+        "power",
+        [
+         "cos",
+         "p"
+        ],
+        2
+       ]
+      ],
+      [
+       "eq",
+       [
+        "call",
+        "u",
+        0,
+        "p"
+       ],
+       [
+        "divide",
+        1,
+        2
+       ]
+      ]
+     ],
+     "functions": [
+      "u"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(u(r, p), r, 2) + derivative(u(r, p), r, 1)/r + derivative(u(r, p), p, 2)/r^2 = 0 for u, with u(1, p) = cos(p)^2, u(0, p) = 1/2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand",
+ "drawn": "chosen",
+ "notes": "The value 1/2 at the center is the mean over the circle; it excludes the solutions with log(r) and r^(-2)."
+}

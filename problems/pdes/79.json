@@ -1,0 +1,190 @@
+{
+ "id": 79,
+ "name": "two-equations-one-function",
+ "title": "u_a = 2 and u_a + u_b = -2",
+ "since": "2027.1",
+ "topic": "pdes",
+ "secondary_topics": [],
+ "subtopic": "overdetermined system",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "wanted": "The function that satisfies both equations.",
+ "text": "solve derivative(u(a, b), a, 1) - 2 = 0, derivative(u(a, b), a, 1) + derivative(u(a, b), b, 1) + 2 = 0 for u",
+ "problem": {
+  "operation": "solve_pde",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "derivative",
+      [
+       "call",
+       "u",
+       "a",
+       "b"
+      ],
+      "a",
+      1
+     ],
+     2
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "call",
+       "u",
+       "a",
+       "b"
+      ],
+      "a",
+      1
+     ],
+     [
+      "derivative",
+      [
+       "call",
+       "u",
+       "a",
+       "b"
+      ],
+      "b",
+      1
+     ],
+     2
+    ],
+    0
+   ]
+  ],
+  "variables": [
+   "a",
+   "b"
+  ],
+  "functions": [
+   "u"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "real"
+  },
+  "b": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_pde",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "a",
+          "b"
+         ],
+         "a",
+         1
+        ],
+        2
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "a",
+          "b"
+         ],
+         "a",
+         1
+        ],
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "a",
+          "b"
+         ],
+         "b",
+         1
+        ],
+        2
+       ],
+       0
+      ]
+     ],
+     "variables": [
+      "a",
+      "b"
+     ],
+     "functions": [
+      "u"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(u(a, b), a, 1) - 2 = 0, derivative(u(a, b), a, 1) + derivative(u(a, b), b, 1) + 2 = 0 for u"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 1
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/47995177",
+  "license": "CC BY-SA 3.0",
+  "sha256": "73f8eddc1f181c3a76085b1f954d9d0bb4b433b7bb0994050009c20ead6951aa"
+ },
+ "converted": "by hand",
+ "drawn": "chosen"
+}

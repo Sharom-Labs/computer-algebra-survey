@@ -1,0 +1,189 @@
+{
+ "id": 78,
+ "name": "transport-with-growth",
+ "title": "x u_x - 2 u_y = 2u",
+ "since": "2027.1",
+ "topic": "pdes",
+ "secondary_topics": [],
+ "subtopic": "first order, linear",
+ "difficulties": [
+  "completeness",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "wanted": "The general solution, for x > 0.",
+ "text": "solve x*derivative(u(x, y), x, 1) - 2*derivative(u(x, y), y, 1) = 2*u(x, y) for u",
+ "problem": {
+  "operation": "solve_pde",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      "x",
+      [
+       "derivative",
+       [
+        "call",
+        "u",
+        "x",
+        "y"
+       ],
+       "x",
+       1
+      ]
+     ],
+     [
+      "multiply",
+      2,
+      [
+       "derivative",
+       [
+        "call",
+        "u",
+        "x",
+        "y"
+       ],
+       "y",
+       1
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     2,
+     [
+      "call",
+      "u",
+      "x",
+      "y"
+     ]
+    ]
+   ]
+  ],
+  "variables": [
+   "x",
+   "y"
+  ],
+  "functions": [
+   "u"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_pde",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         "x",
+         [
+          "derivative",
+          [
+           "call",
+           "u",
+           "x",
+           "y"
+          ],
+          "x",
+          1
+         ]
+        ],
+        [
+         "multiply",
+         2,
+         [
+          "derivative",
+          [
+           "call",
+           "u",
+           "x",
+           "y"
+          ],
+          "y",
+          1
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        2,
+        [
+         "call",
+         "u",
+         "x",
+         "y"
+        ]
+       ]
+      ]
+     ],
+     "variables": [
+      "x",
+      "y"
+     ],
+     "functions": [
+      "u"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x*derivative(u(x, y), x, 1) - 2*derivative(u(x, y), y, 1) = 2*u(x, y) for u"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "general": {
+   "u": "x^2*F(y + 2*log(x))"
+  }
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/2779697",
+  "license": "CC BY-SA 4.0",
+  "sha256": "69d0f7eb3495b07bd8d61af152872b45dbfdb1651af5ba23f382497dfcd80570"
+ },
+ "converted": "by hand",
+ "drawn": "chosen",
+ "notes": "The author's attempt exp(2x) f(y + 2 log x) treats u_x + ... as du/dx and is wrong; it is one of the wrong answers that the check refuses."
+}

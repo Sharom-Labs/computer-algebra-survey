@@ -1,0 +1,256 @@
+{
+ "id": 58,
+ "name": "first-order-with-polynomial-source",
+ "title": "u_x + 2u_y + (2x - y)u = 2x^2 + 3xy - 2y^2",
+ "since": "2027.1",
+ "topic": "pdes",
+ "secondary_topics": [],
+ "subtopic": "first order, linear",
+ "difficulties": [
+  "completeness",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "wanted": "The general solution.",
+ "text": "solve derivative(u(x, y), x, 1) + 2*derivative(u(x, y), y, 1) + (2*x - y)*u(x, y) = 2*x^2 + 3*x*y - 2*y^2 for u",
+ "problem": {
+  "operation": "solve_pde",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "call",
+       "u",
+       "x",
+       "y"
+      ],
+      "x",
+      1
+     ],
+     [
+      "multiply",
+      2,
+      [
+       "derivative",
+       [
+        "call",
+        "u",
+        "x",
+        "y"
+       ],
+       "y",
+       1
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "subtract",
+       [
+        "multiply",
+        2,
+        "x"
+       ],
+       "y"
+      ],
+      [
+       "call",
+       "u",
+       "x",
+       "y"
+      ]
+     ]
+    ],
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "multiply",
+       2,
+       [
+        "power",
+        "x",
+        2
+       ]
+      ],
+      [
+       "multiply",
+       3,
+       "x",
+       "y"
+      ]
+     ],
+     [
+      "multiply",
+      2,
+      [
+       "power",
+       "y",
+       2
+      ]
+     ]
+    ]
+   ]
+  ],
+  "variables": [
+   "x",
+   "y"
+  ],
+  "functions": [
+   "u"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_pde",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "x",
+          "y"
+         ],
+         "x",
+         1
+        ],
+        [
+         "multiply",
+         2,
+         [
+          "derivative",
+          [
+           "call",
+           "u",
+           "x",
+           "y"
+          ],
+          "y",
+          1
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "subtract",
+          [
+           "multiply",
+           2,
+           "x"
+          ],
+          "y"
+         ],
+         [
+          "call",
+          "u",
+          "x",
+          "y"
+         ]
+        ]
+       ],
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "multiply",
+          2,
+          [
+           "power",
+           "x",
+           2
+          ]
+         ],
+         [
+          "multiply",
+          3,
+          "x",
+          "y"
+         ]
+        ],
+        [
+         "multiply",
+         2,
+         [
+          "power",
+          "y",
+          2
+         ]
+        ]
+       ]
+      ]
+     ],
+     "variables": [
+      "x",
+      "y"
+     ],
+     "functions": [
+      "u"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(u(x, y), x, 1) + 2*derivative(u(x, y), y, 1) + (2*x - y)*u(x, y) = 2*x^2 + 3*x*y - 2*y^2 for u"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "general": {
+   "u": "x + 2*y - 5/(2*x - y) + exp(-x*(2*x - y))*F(2*x - y)"
+  }
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4255849",
+  "license": "CC BY-SA 4.0",
+  "sha256": "ac8a2497bccc4c24fb9595862636dffafdb796a95329d267848c42dd7ff0dd05"
+ },
+ "converted": "by hand",
+ "drawn": "chosen",
+ "notes": "The author's own result adds a plain constant; the free part is exp(-x(2x - y)) F(2x - y)."
+}

@@ -11,6 +11,18 @@
 - `adapter.py`: reads a job as JSON from standard input, and writes one line of JSON. In Python, `systems/shared/worker.py` does
   that part, and the adapter only translates expressions and operations. An operation that the system doesn't have raises `NotImplementedError`.
 
+**More operations or functions**: one file per area of mathematics in each of these folders, with the same name, so that several
+people can add areas at the same time:
+
+- `schema/operations/`: what may be asked, and what it means;
+- `checker/kinds/`: functions with their values, and ways to check an answer (see `checker/extend.py`);
+- `systems/mathematica/areas/`, `systems/shared/areas/` (everything with SymPy's interface), and `systems/verin/areas/`: the calls.
+  The comment at the top of each adapter says what such a file may define. Each operation uses the call that the system's
+  documentation recommends, and is the same for every problem;
+- `tests/areas/`: a function `faults()` that returns a list of texts.
+
+Topics are in `schema/sections.json`. Results are stored with one file per topic. After a merge, run `judge`, `check`, and `page`.
+
 **A problem**: it has to come from something a person really wrote, with a link. Use your own words, not the author's text,
 and leave out people's names. Add how an answer can be checked. New problems go into the next edition.
 

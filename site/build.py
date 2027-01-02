@@ -6,7 +6,7 @@ import json
 from collections import Counter
 from html import escape
 
-from survey import EDITION, ROOT, SURVEY, edition_hash, number as full_number, problems, result_files
+from survey import EDITION, ROOT, SURVEY, edition_hash, load, number as full_number, problems, stored_runs
 
 LABELS = [("right", "Right"), ("partly", "Right in part"), ("wrong", "Wrong"), ("none", "No answer")]
 GROUPS = {"right": "right", "wrong": "wrong", **dict.fromkeys(("as asked", "results missing", "condition dropped", "not simplified", "partly answered"), "partly")}
@@ -26,8 +26,8 @@ def fill(template, out, /, **parts):
 
 def build():
     sections, records, stored = json.loads((ROOT / "schema/sections.json").read_text()), problems(), []
-    for path in result_files():
-        d = json.loads(path.read_text())
+    for path in stored_runs():
+        d = load(path)
         if d["edition_hash"] != edition_hash():
             raise SystemExit(f"{path.name} belongs to other problems, rules, or checker: run it again, or judge it again")
         stored.append(d)
@@ -75,9 +75,12 @@ def progress_page(sections, records, stored):
             topics += ("</tbody>" if topics else "") + f'<tbody class="sec"><tr class="area"><th scope="rowgroup"><button aria-expanded="true">{t["number"].split(".")[0]} {area}</button></th><td></td>' + "".join(f'<th>{escape(d["name"])}</th>' for d in stored) + "</tr>"
             topics += f'<tr class="sub"><th scope="row">Subtotal</th>{number}' + "".join(cell(g, inside) for g in groups) + "</tr>"
             if t["number"].startswith("0."):
-                topics += "".join(f'<tr class="topic"><th scope="row"><a href="#{k}">{text}</a></th><td class="empty">table</td>' + '<td class="empty">–</td>' * len(stored) + "</tr>" for k, text in (("facts", "Facts about each system"), ("functions", "How many functions there are to choose from")))
+                topics += "".join(f'<tr class="topic"><th scope="row"><a href="#{k}">{text}</a></th><td class="empty">table</td>' + '<td></td>' * len(stored) + "</tr>" for k, text in (("facts", "Facts about each system"), ("functions", "How many functions there are to choose from")))
         ids = [p["id"] for p in records if p["topic"] == key]
         number = f"<td>{len(ids):,}</td>" if ids else '<td class="empty">none yet</td>'
+        if key == "speed" and not ids:
+            topics += f'<tr class="topic"><th scope="row" title="{escape(t["meaning"])}">{t["number"]} {t["title"]}</th><td colspan="{1 + len(stored)}" class="empty">empty until every system is timed on a machine that does nothing else</td></tr>'
+            continue
         name = f'<button aria-expanded="false" aria-controls="t-{key}">{t["number"]} {t["title"]}</button>' if ids else f'{t["number"]} {t["title"]}'
         topics += f'<tr class="topic"><th scope="row" title="{escape(t["meaning"])}">{name}</th>{number}' + "".join(cell(g, ids) for g in groups) + "</tr>"
         if ids:

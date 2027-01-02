@@ -1,0 +1,172 @@
+{
+ "id": 80,
+ "name": "wave-equation-general",
+ "title": "Wave equation with speed v",
+ "since": "2027.1",
+ "topic": "pdes",
+ "secondary_topics": [],
+ "subtopic": "wave equation",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "wanted": "The general solution, once the boundary conditions are left out.",
+ "text": "solve derivative(u(x, t), x, 2) = 1/(v*v)*derivative(u(x, t), t, 2) for u",
+ "problem": {
+  "operation": "solve_pde",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "u",
+      "x",
+      "t"
+     ],
+     "x",
+     2
+    ],
+    [
+     "multiply",
+     [
+      "divide",
+      1,
+      [
+       "multiply",
+       "v",
+       "v"
+      ]
+     ],
+     [
+      "derivative",
+      [
+       "call",
+       "u",
+       "x",
+       "t"
+      ],
+      "t",
+      2
+     ]
+    ]
+   ]
+  ],
+  "variables": [
+   "x",
+   "t"
+  ],
+  "functions": [
+   "u"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "t": {
+   "domain": "real"
+  },
+  "v": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_pde",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "u",
+         "x",
+         "t"
+        ],
+        "x",
+        2
+       ],
+       [
+        "multiply",
+        [
+         "divide",
+         1,
+         [
+          "multiply",
+          "v",
+          "v"
+         ]
+        ],
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "x",
+          "t"
+         ],
+         "t",
+         2
+        ]
+       ]
+      ]
+     ],
+     "variables": [
+      "x",
+      "t"
+     ],
+     "functions": [
+      "u"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(u(x, t), x, 2) = 1/(v*v)*derivative(u(x, t), t, 2) for u"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "general": {
+   "u": "F(x - v*t) + G(x + v*t)"
+  }
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/7507564",
+  "license": "CC BY-SA 3.0",
+  "sha256": "adfff8e3f8482231c1f23012259f6f06f3ae1e80ddfd850af73564851c6fb1ac"
+ },
+ "converted": "by hand",
+ "drawn": "chosen"
+}

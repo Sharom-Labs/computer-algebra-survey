@@ -17,7 +17,17 @@ import tempfile
 import time
 from pathlib import Path
 
+import area_files
+import convert
 from convert import Names, Reader, write
+
+# A file in areas/ may define HEADS {head: Wolfram head}, WRITE and READ (see convert.py), HELP (text in the Wolfram Language),
+# CALLS {operation: function(job, step) -> call, or None}, and ANSWERS {operation: function(job, step, out) -> answer, or None}.
+TABLES, STEPS, MODULES = area_files.load(Path(__file__).parent / "areas", ("HEADS", "WRITE", "READ"), ("CALLS", "ANSWERS"))
+convert.HEADS.update(TABLES["HEADS"])
+convert.BACK.update({v: k for k, v in TABLES["HEADS"].items()})
+convert.WRITE.update(TABLES["WRITE"])
+convert.READ.update(TABLES["READ"])
 
 START_SECONDS = 2  # processor time of an empty kernel, rounded up; not counted as solving time
 HEADER = r"""
@@ -47,7 +57,7 @@ survey$solve[all_, unknowns_, domain___] := Module[{first, second, lost = False}
   If[Head[first] === List && ! lost, first,
     second = Solve[all, unknowns, domain, Method -> Reduce];
     If[Head[second] === List, second, first]]];
-"""
+""" + "\n".join(getattr(m, "HELP", "") for m in MODULES)
 
 
 def program(given):
@@ -72,6 +82,8 @@ class Job:
 
     def fact(self, name, d):
         v, parts, sign = self.names.there[name], [], d.get("sign")
+        if d["domain"] == "boolean":
+            return ""
         if d["domain"] in ("integer", "natural"):
             parts.append(f"Element[{v}, Integers]")
         elif d["domain"] == "real" and sign not in ("positive", "negative", "nonnegative"):
@@ -92,6 +104,8 @@ class Job:
     def call(self, s):
         """The call that the documentation recommends for this operation."""
         op = s["operation"]
+        if call := area_files.first(STEPS["CALLS"].get(op, []), self, s):
+            return call
         g = {k: self.w(v) for k, v in s.items() if k in ("of", "from", "to", "at", "claim")}
         x = self.names.there.get(s.get("variable"))
         if op == "integrate":
@@ -141,6 +155,8 @@ class Job:
         tree, op, r = out["tree"], s["operation"], self.reader.read
         shown = self.names.restore(out["text"])[:2000]
         kind = tree[0] if isinstance(tree, list) else None
+        if given := area_files.first(STEPS["ANSWERS"].get(op, []), self, s, out):
+            return {"shown": shown, **given}
         unsolved = {"kind": "none", "why": f"unsolved: {shown[:200]}", "shown": shown}
         if op == "solve" and inequality(s):
             return unsolved if kind == "Reduce" else {"kind": "solutions", "cases": [{"region": r(tree), "solutions": [], "complete": True}], "shown": shown}

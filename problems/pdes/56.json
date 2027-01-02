@@ -1,0 +1,299 @@
+{
+ "id": 56,
+ "name": "black-scholes-call",
+ "title": "Price of a call option",
+ "since": "2027.1",
+ "topic": "pdes",
+ "secondary_topics": [],
+ "subtopic": "parabolic, variable coefficients",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "wanted": "The bounded-growth solution in the time to expiry t, with payoff max(S - K, 0).",
+ "text": "solve derivative(u(S, t), t, 1) = v^2*S^2/2*derivative(u(S, t), S, 2) + r*S*derivative(u(S, t), S, 1) - r*u(S, t) for u, with u(S, 0) = max(S - K, 0)",
+ "problem": {
+  "operation": "solve_pde",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "u",
+      "S",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "multiply",
+       [
+        "divide",
+        [
+         "multiply",
+         [
+          "power",
+          "v",
+          2
+         ],
+         [
+          "power",
+          "S",
+          2
+         ]
+        ],
+        2
+       ],
+       [
+        "derivative",
+        [
+         "call",
+         "u",
+         "S",
+         "t"
+        ],
+        "S",
+        2
+       ]
+      ],
+      [
+       "multiply",
+       "r",
+       "S",
+       [
+        "derivative",
+        [
+         "call",
+         "u",
+         "S",
+         "t"
+        ],
+        "S",
+        1
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      "r",
+      [
+       "call",
+       "u",
+       "S",
+       "t"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "variables": [
+   "S",
+   "t"
+  ],
+  "conditions": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "u",
+     "S",
+     0
+    ],
+    [
+     "max",
+     [
+      "subtract",
+      "S",
+      "K"
+     ],
+     0
+    ]
+   ]
+  ],
+  "functions": [
+   "u"
+  ]
+ },
+ "symbols": {
+  "S": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "t": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "K": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "r": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "v": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_pde",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "u",
+         "S",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "multiply",
+          [
+           "divide",
+           [
+            "multiply",
+            [
+             "power",
+             "v",
+             2
+            ],
+            [
+             "power",
+             "S",
+             2
+            ]
+           ],
+           2
+          ],
+          [
+           "derivative",
+           [
+            "call",
+            "u",
+            "S",
+            "t"
+           ],
+           "S",
+           2
+          ]
+         ],
+         [
+          "multiply",
+          "r",
+          "S",
+          [
+           "derivative",
+           [
+            "call",
+            "u",
+            "S",
+            "t"
+           ],
+           "S",
+           1
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         "r",
+         [
+          "call",
+          "u",
+          "S",
+          "t"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "variables": [
+      "S",
+      "t"
+     ],
+     "conditions": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "u",
+        "S",
+        0
+       ],
+       [
+        "max",
+        [
+         "subtract",
+         "S",
+         "K"
+        ],
+        0
+       ]
+      ]
+     ],
+     "functions": [
+      "u"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(u(S, t), t, 1) = v^2*S^2/2*derivative(u(S, t), S, 2) + r*S*derivative(u(S, t), S, 1) - r*u(S, t) for u, with u(S, 0) = max(S - K, 0)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The well-known formula; the checker puts it into the equation and the payoff."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand",
+ "drawn": "chosen",
+ "notes": "The value at t = 0 is meant as the limit for t -> 0+."
+}

@@ -5,10 +5,14 @@
 Not frozen; anything may still change.
 
 - 55 problems, 1 to 55, picked and converted by hand from programs written for SymPy, Maxima, REDUCE, FriCAS, Mathematica, Maple, and Sage.
+- 26 partial differential equations, 56 to 81, chosen for their topic.
+- Further practical features: parallelism, speed (empty until a dedicated timing run), size of expressions, saving and loading, showing steps, and units. Further topics in the other areas.
+- Mathematica runs up to 25 problems in one kernel, which is cleared between them; whatever isn't right is repeated in a fresh kernel.
+- Adapters, kinds of checks, and operations can be added with one file per area, and results are stored with one file per topic.
 - The checker, and adapters for sympy-Bela, Mathematica, Verin, and SymPy.
 - Numbers by area, topic, and problem, such as 2.2.3, instead of P0003.
 - Area 0 is for practical features. It has tables with facts about each system, and with counted facts about its functions; neither gives points.
 - Topics and origins are two independent directions, in one table (`schema/sections.json`).
 - Separate fields for each answer (outcome, correct, complete, conditions, form, claims) instead of one verdict, and no times.
 - Two pages: the progress and every answer.
-- Trial results for sympy-Bela 0.1.8, Mathematica 15.0.0, and Verin at commit b5702186f.
+- Trial results on the first 55 for sympy-Bela 0.1.8, Mathematica 15.0.0, and Verin at commit b5702186f.

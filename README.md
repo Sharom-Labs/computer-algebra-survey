@@ -4,7 +4,7 @@ How well do computer algebra systems handle the problems that people really brin
 from forum questions, mailing lists, and test files, writes them in one form, runs each system on them, and checks the
 answers by mathematics rather than by comparing text.
 
-**This is 2027.1-draft.** It holds 55 problems that were picked by hand to try out the form and the checker, and results for
+**This is 2027.1-draft.** It holds 81 problems that were picked by hand to try out the form and the checker, and results for
 three systems. They are a trial, not success rates, and they say nothing about how systems compare. A larger collection, drawn
 at random, comes next.
 
@@ -17,7 +17,7 @@ You need Python 3.11 or later, on macOS or Linux. The first run installs the sys
 
 ```sh
 python3 survey.py run bela               # every problem
-python3 survey.py run bela --only 7      # one problem, or one topic
+python3 survey.py run bela --only 7      # problems or topics, with commas between them
 python3 survey.py page                   # writes both pages in site/; installs nothing
 python3 survey.py check                  # checks the records, the checker, and the stored results
 ```
@@ -37,7 +37,7 @@ python3 survey.py check                  # checks the records, the checker, and 
 | `schema/` | the form of a record, and what topics, origins, and difficulties mean |
 | `checker/` | the expression trees, their numeric values, and the judgment of answers |
 | `systems/` | one adapter per system, with its exact version |
-| `results/` | one file per edition, system, and version: every answer, with what we found and why |
+| `results/` | one folder per edition, system, and version, with one file per topic: every answer, with what we found and why |
 | `site/` | two pages: `index.html` shows the progress, `results.html` every answer. They are also [on the web](https://sharom-labs.github.io/Computer-Algebra-Survey/) |
 | `tests/` | what `survey.py check` does; for example, it spoils right answers, and the checker has to refuse them |
 

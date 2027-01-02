@@ -1,0 +1,214 @@
+{
+ "id": 65,
+ "name": "hyperbolic-with-two-slopes",
+ "title": "2 u_xx - 5 u_xy + 2 u_yy = 0",
+ "since": "2027.1",
+ "topic": "pdes",
+ "secondary_topics": [],
+ "subtopic": "second order, constant coefficients",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "wanted": "The general solution.",
+ "text": "solve 2*derivative(u(x, y), x, 2) - 5*derivative(derivative(u(x, y), x, 1), y, 1) + 2*derivative(u(x, y), y, 2) = 0 for u",
+ "problem": {
+  "operation": "solve_pde",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "multiply",
+       2,
+       [
+        "derivative",
+        [
+         "call",
+         "u",
+         "x",
+         "y"
+        ],
+        "x",
+        2
+       ]
+      ],
+      [
+       "multiply",
+       5,
+       [
+        "derivative",
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "x",
+          "y"
+         ],
+         "x",
+         1
+        ],
+        "y",
+        1
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      2,
+      [
+       "derivative",
+       [
+        "call",
+        "u",
+        "x",
+        "y"
+       ],
+       "y",
+       2
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "variables": [
+   "x",
+   "y"
+  ],
+  "functions": [
+   "u"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_pde",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "multiply",
+          2,
+          [
+           "derivative",
+           [
+            "call",
+            "u",
+            "x",
+            "y"
+           ],
+           "x",
+           2
+          ]
+         ],
+         [
+          "multiply",
+          5,
+          [
+           "derivative",
+           [
+            "derivative",
+            [
+             "call",
+             "u",
+             "x",
+             "y"
+            ],
+            "x",
+            1
+           ],
+           "y",
+           1
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         2,
+         [
+          "derivative",
+          [
+           "call",
+           "u",
+           "x",
+           "y"
+          ],
+          "y",
+          2
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "variables": [
+      "x",
+      "y"
+     ],
+     "functions": [
+      "u"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 2*derivative(u(x, y), x, 2) - 5*derivative(derivative(u(x, y), x, 1), y, 1) + 2*derivative(u(x, y), y, 2) = 0 for u"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "general": {
+   "u": "F(x + 2*y) + G(2*x + y)"
+  }
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4384912",
+  "license": "CC BY-SA 4.0",
+  "sha256": "9d3420bda5044e31869a6ab2bcd50c699d0440696d8b2621a0a15697166d7216"
+ },
+ "converted": "by hand",
+ "drawn": "chosen"
+}

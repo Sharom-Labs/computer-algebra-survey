@@ -1,12 +1,17 @@
 """Runs a job with Verin's Python package. Answers are read from Verin's one-line text form."""
 import re
+from pathlib import Path
 
+import area_files
 import verin as V
 from expressions import heads, parse, walk
 from verin import Expression, special
 
 from worker import main
 
+# A file in areas/ may define HEADS {head: function(values) -> object}, READ {name in Verin's text: function(arguments) -> tree},
+# and OPERATIONS {operation: function(system, step, results) -> (object, answer), or None}.
+TABLES, STEPS, _ = area_files.load(Path(__file__).parent / "areas", ("HEADS", "READ"), ("OPERATIONS",))
 ALPHABET = "abcdfghjklmnopqrstuvwxyz"
 SPECIAL = {"gamma": "gamma_function", "erf": "error_function", "erfc": "complementary_error_function", "erfi": "imaginary_error_function",
            "Ei": "exponential_integral", "Si": "sine_integral", "Ci": "cosine_integral", "li": "logarithmic_integral",
@@ -31,8 +36,11 @@ class Verin:
         # Plain two-letter names, so that printing never turns part of a name into a subscript.
         for k, (name, d) in enumerate(declared.items()):
             alias = self.letter + ALPHABET[k % 24] + "q" * (k // 24)
-            self.symbols[name] = V.Symbol(alias, domain=domain(d))
             self.back[alias] = name
+            if d["domain"] == "boolean":  # Verin has no symbols for truth values
+                self.symbols[name] = None
+                continue
+            self.symbols[name] = V.Symbol(alias, domain=domain(d))
             sign = d.get("sign")
             if sign == "nonzero":
                 self.facts.append(self.symbols[name].not_equal_to(0))
@@ -50,6 +58,8 @@ class Verin:
         if isinstance(e, int):
             return V.Integer(e)
         if isinstance(e, str):
+            if self.symbols[e] is None:
+                raise NotImplementedError("letters for true or false")
             return self.symbols[e]
         head, *a = e
         if head == "const":
@@ -87,6 +97,8 @@ class Verin:
                  "not": lambda: ~v[0], "abs": lambda: abs(v[0]), "re": lambda: v[0].real_part(), "im": lambda: v[0].imaginary_part(),
                  "conjugate": lambda: v[0].conjugate(), "arg": lambda: v[0].phase(), "sign": lambda: v[0].sign(),
                  "lambert_w": lambda: V.lambert_w(v[1], v[0])}
+        if head in TABLES["HEADS"]:
+            return TABLES["HEADS"][head](*v)
         if head in plain:
             return plain[head]()
         if head in SPECIAL:
@@ -105,6 +117,8 @@ class Verin:
                 return self.back.get(e, e)
             if isinstance(e, int) or e[0] in ("const", "decimal"):
                 return e
+            if e[0] == "opaque" and e[1] in TABLES["READ"]:
+                return TABLES["READ"][e[1]](list(map(rename, e[2:])))
             if e[0] in ("call", "opaque") and isinstance(e[1], str):
                 return [e[0], self.back.get(e[1], e[1]), *map(rename, e[2:])]
             return [e[0], *map(rename, e[1:])]
@@ -131,6 +145,8 @@ class Verin:
 
     def run(self, step, results):
         op = step["operation"]
+        if done := area_files.first(STEPS["OPERATIONS"].get(op, []), self, step, results):
+            return done
         g = lambda key: self.build(step[key], results) if key in step else None
         if op == "integrate":
             return self.value(g("of").integrate(g("variable"), **({"over": (g("from"), g("to"))} if "from" in step else {})))
@@ -210,7 +226,7 @@ class Verin:
         for c in s.cases:
             case = {"condition": self.read(c.condition), "solutions": [], "families": [], "complete": True, "text": str(c.solution_set)}
             domains = {str(p): re.search(r"Domain: (.*)", p.describe()).group(1) for p in c.introduced_symbols} if "ImageSet" in case["text"] else {}
-            self.parts(self.read(c.solution_set), case, unknowns, variable, domains)
+            self.parts(["opaque", "solve"] if "∂" in case["text"] and case["text"].startswith("solve(") else self.read(c.solution_set), case, unknowns, variable, domains)
             cases.append(case)
         if all(not c["solutions"] and not c["families"] and not c["complete"] for c in cases):
             return s, {"kind": "none", "why": "unsolved: " + cases[0]["text"][:200]}

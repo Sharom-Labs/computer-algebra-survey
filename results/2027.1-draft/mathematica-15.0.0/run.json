@@ -1,0 +1,15 @@
+{
+ "survey": "Computer Algebra Survey",
+ "edition": "2027.1-draft",
+ "edition_hash": "b1c5e71859cb5c02eabdb82c2fbc623420fb50e36ddac879d96a1201833d8ba3",
+ "trial": true,
+ "system": "mathematica",
+ "name": "Mathematica",
+ "version": "15.0.0",
+ "build": "release",
+ "machine": "Darwin arm64",
+ "limits": {
+  "processor_seconds": 60,
+  "megabytes": 3500
+ }
+}

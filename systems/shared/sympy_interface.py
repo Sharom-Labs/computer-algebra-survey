@@ -1,8 +1,15 @@
 """The adapter for every package with SymPy's interface. An adapter.py imports what it needs first, then this file."""
+from pathlib import Path
+
 import sympy as S
 from sympy.core.function import AppliedUndef
 
+import area_files
 from expressions import parse
+
+# A file in areas/ may define HEADS {head: function(values) -> object}, READ {class name: function(system, object) -> tree}, and
+# OPERATIONS {operation: function(system, step, results) -> (object, answer), or None}. `system.build` and `system.value` do the rest.
+TABLES, STEPS, _ = area_files.load(Path(__file__).parent / "areas", ("HEADS", "READ"), ("OPERATIONS",))
 
 NAMES = {"arcsin": "asin", "arccos": "acos", "arctan": "atan", "arccot": "acot", "arsinh": "asinh", "arcosh": "acosh",
          "artanh": "atanh", "abs": "Abs", "heaviside": "Heaviside", "log_gamma": "loggamma", "real_cbrt": "real_root",
@@ -68,6 +75,8 @@ class SymPyInterface:
             for x in v[1:]:
                 r = r * x
             return r
+        if head in TABLES["HEADS"]:
+            return TABLES["HEADS"][head](*v)
         plain = {"subtract": lambda: v[0] - v[1], "negate": lambda: -v[0], "divide": lambda: v[0] / v[1], "power": lambda: v[0] ** v[1],
                  "and": lambda: S.And(*v), "or": lambda: S.Or(*v), "not": lambda: S.Not(v[0]),
                  "real_cbrt": lambda: S.real_root(v[0], 3), "lambert_w": lambda: S.LambertW(v[1], v[0])}
@@ -99,6 +108,8 @@ class SymPyInterface:
         if x.is_Symbol:
             return x.name
         name, a = x.func.__name__, x.args
+        if name in TABLES["READ"]:
+            return TABLES["READ"][name](self, x)
         if name in ("Add", "Mul"):
             return ["add" if name == "Add" else "multiply", *map(r, a)]
         if name == "Pow":
@@ -143,6 +154,8 @@ class SymPyInterface:
 
     def run(self, step, results):
         op = step["operation"]
+        if done := area_files.first(STEPS["OPERATIONS"].get(op, []), self, step, results):
+            return done
         g = lambda key, default=None: self.build(step[key], results) if key in step else default
         if op == "integrate":
             x = g("variable")

@@ -11,7 +11,7 @@ import jsonschema
 
 from check import tree
 from expressions import heads, parse, show
-from records_and_checker import FORMULAS
+from records_and_checker import formulas
 from report import report
 
 
@@ -39,8 +39,8 @@ def main(root, paths, folders):
         faults += [f"{'/'.join(map(str, e.path))}: {e.message[:200]}" for e in schema.iter_errors({"id": 1, **p})]
         if not faults:
             for step in [p["problem"], *(s for w in p["ways"] for s in w["steps"])]:
-                for key in FORMULAS:
-                    if key in step and (parse(show(step[key]), p["functions"]) != step[key] or "opaque" in heads(step[key])):
+                for key, e in formulas(step).items():
+                    if parse(show(e), p["functions"]) != e or "opaque" in heads(e):
                         faults.append(f"{key} can't be written and read back")
             tests = file.with_name(file.stem + ".answers.json")
             tests = json.loads(tests.read_text()) if tests.exists() else {}

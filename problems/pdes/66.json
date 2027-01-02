@@ -1,0 +1,158 @@
+{
+ "id": 66,
+ "name": "inconsistent-gradient",
+ "title": "u_x = y and u_y = -x",
+ "since": "2027.1",
+ "topic": "pdes",
+ "secondary_topics": [],
+ "subtopic": "overdetermined system",
+ "difficulties": [
+  "no answer exists"
+ ],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "wanted": "The statement that there is no solution.",
+ "text": "solve derivative(u(x, y), x, 1) = y, derivative(u(x, y), y, 1) = -x for u",
+ "problem": {
+  "operation": "solve_pde",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "u",
+      "x",
+      "y"
+     ],
+     "x",
+     1
+    ],
+    "y"
+   ],
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "u",
+      "x",
+      "y"
+     ],
+     "y",
+     1
+    ],
+    [
+     "negate",
+     "x"
+    ]
+   ]
+  ],
+  "variables": [
+   "x",
+   "y"
+  ],
+  "functions": [
+   "u"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_pde",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "u",
+         "x",
+         "y"
+        ],
+        "x",
+        1
+       ],
+       "y"
+      ],
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "u",
+         "x",
+         "y"
+        ],
+        "y",
+        1
+       ],
+       [
+        "negate",
+        "x"
+       ]
+      ]
+     ],
+     "variables": [
+      "x",
+      "y"
+     ],
+     "functions": [
+      "u"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(u(x, y), x, 1) = y, derivative(u(x, y), y, 1) = -x for u"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "none": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The mixed derivatives would be 1 and -1."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand",
+ "drawn": "chosen",
+ "tests": "Whether a system notices that u_xy would be 1 and -1, or solves only one of the two equations."
+}

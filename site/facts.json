@@ -7,7 +7,9 @@
   "Runs on",
   "Used from",
   "Without internet",
-  "In a browser"
+  "In a browser",
+  "Uses several cores",
+  "Larger than memory"
  ],
  "systems": {
   "Mathematica": [
@@ -33,7 +35,12 @@
    {
     "text": "yes, in Wolfram's cloud",
     "link": "https://www.wolfram.com/mathematica/pricing/home-hobby/"
-   }
+   },
+   {
+    "text": "yes, when asked to",
+    "link": "https://reference.wolfram.com/language/guide/ParallelComputing.html"
+   },
+   null
   ],
   "sympy-Bela": [
    {
@@ -58,6 +65,8 @@
    {
     "text": "yes"
    },
+   null,
+   null,
    null
   ],
   "Verin": [
@@ -81,6 +90,8 @@
    {
     "text": "yes"
    },
+   null,
+   null,
    null
   ],
   "SymPy": [
@@ -110,7 +121,9 @@
    {
     "text": "yes",
     "link": "https://live.sympy.org/"
-   }
+   },
+   null,
+   null
   ],
   "Maple": [
    {
@@ -132,6 +145,11 @@
     "link": "https://www.maplesoft.com/support/help/Maple/view.aspx?path=OpenMaple"
    },
    null,
+   null,
+   {
+    "text": "yes, but most of its library isn't safe for it",
+    "link": "https://www.maplesoft.com/support/help/Maple/view.aspx?path=multithreaded"
+   },
    null
   ],
   "MATLAB with Symbolic Math Toolbox": [
@@ -156,7 +174,9 @@
    {
     "text": "MATLAB yes; the toolbox wasn't checked",
     "link": "https://www.mathworks.com/products/matlab-online.html"
-   }
+   },
+   null,
+   null
   ],
   "Maxima": [
    {
@@ -182,7 +202,9 @@
    {
     "text": "yes",
     "link": "https://maxima-on-wasm.pages.dev/"
-   }
+   },
+   null,
+   null
   ],
   "SageMath": [
    {
@@ -209,7 +231,9 @@
    {
     "text": "yes, on a server",
     "link": "https://sagecell.sagemath.org/"
-   }
+   },
+   null,
+   null
   ],
   "FriCAS": [
    {
@@ -233,6 +257,8 @@
     "link": "https://fricas.github.io/features.html"
    },
    null,
+   null,
+   null,
    null
   ],
   "REDUCE": [
@@ -255,6 +281,8 @@
    {
     "text": "its own language"
    },
+   null,
+   null,
    null,
    null
   ],
@@ -283,7 +311,9 @@
    {
     "text": "yes",
     "link": "https://www-fourier.univ-grenoble-alpes.fr/~parisse/giac.html"
-   }
+   },
+   null,
+   null
   ],
   "Symbolics.jl": [
    {
@@ -306,7 +336,77 @@
     "link": "https://symbolics.juliasymbolics.org/stable/"
    },
    null,
+   null,
+   {
+    "text": "yes, in the functions it generates",
+    "link": "https://symbolics.juliasymbolics.org/stable/"
+   },
    null
+  ],
+  "FORM": [
+   {
+    "text": "GPL 3",
+    "link": "https://github.com/form-dev/form/blob/master/COPYING"
+   },
+   {
+    "text": "free"
+   },
+   {
+    "text": "open",
+    "link": "https://github.com/form-dev/form"
+   },
+   {
+    "text": "Windows x86-64, macOS, Linux x86-64 and ARM",
+    "link": "https://github.com/form-dev/form/releases"
+   },
+   {
+    "text": "its own language"
+   },
+   null,
+   null,
+   {
+    "text": "yes, in its version TFORM",
+    "link": "https://form-dev.github.io/form-docs/stable/manual/"
+   },
+   {
+    "text": "yes, limited by the disk",
+    "link": "https://github.com/form-dev/form"
+   }
+  ],
+  "Symbolica": [
+   {
+    "text": "its own; restricts copying and distribution",
+    "link": "https://symbolica.io/license/"
+   },
+   {
+    "text": "free on one core for non-commercial work; from EUR 1,500 a year for a research group, from EUR 3,000 for a company",
+    "link": "https://symbolica.io/license/"
+   },
+   {
+    "text": "can be read, but isn't open source",
+    "link": "https://symbolica.io/license/"
+   },
+   {
+    "text": "Windows x86-64, macOS, Linux x86-64",
+    "link": "https://pypi.org/project/symbolica/"
+   },
+   {
+    "text": "Python, Rust",
+    "link": "https://symbolica.io/"
+   },
+   null,
+   {
+    "text": "yes",
+    "link": "https://github.com/symbolica-dev/symbolica"
+   },
+   {
+    "text": "yes; one core without a key",
+    "link": "https://symbolica.io/license/"
+   },
+   {
+    "text": "yes, piece by piece",
+    "link": "https://symbolica.io/"
+   }
   ]
  },
  "api": {

@@ -1,0 +1,198 @@
+{
+ "id": 74,
+ "name": "rotation-field-with-integer-n",
+ "title": "(x^2 + y^2) u_x + 3xy u_y = 0",
+ "since": "2027.1",
+ "topic": "pdes",
+ "secondary_topics": [],
+ "subtopic": "first order, linear",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "wanted": "The general solution for n = 3 of the equation with n x y.",
+ "text": "solve (x^2 + y^2)*derivative(u(x, y), x, 1) + 3*x*y*derivative(u(x, y), y, 1) = 0 for u",
+ "problem": {
+  "operation": "solve_pde",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      [
+       "add",
+       [
+        "power",
+        "x",
+        2
+       ],
+       [
+        "power",
+        "y",
+        2
+       ]
+      ],
+      [
+       "derivative",
+       [
+        "call",
+        "u",
+        "x",
+        "y"
+       ],
+       "x",
+       1
+      ]
+     ],
+     [
+      "multiply",
+      3,
+      "x",
+      "y",
+      [
+       "derivative",
+       [
+        "call",
+        "u",
+        "x",
+        "y"
+       ],
+       "y",
+       1
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "variables": [
+   "x",
+   "y"
+  ],
+  "functions": [
+   "u"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "y": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_pde",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "add",
+          [
+           "power",
+           "x",
+           2
+          ],
+          [
+           "power",
+           "y",
+           2
+          ]
+         ],
+         [
+          "derivative",
+          [
+           "call",
+           "u",
+           "x",
+           "y"
+          ],
+          "x",
+          1
+         ]
+        ],
+        [
+         "multiply",
+         3,
+         "x",
+         "y",
+         [
+          "derivative",
+          [
+           "call",
+           "u",
+           "x",
+           "y"
+          ],
+          "y",
+          1
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "variables": [
+      "x",
+      "y"
+     ],
+     "functions": [
+      "u"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve (x^2 + y^2)*derivative(u(x, y), x, 1) + 3*x*y*derivative(u(x, y), y, 1) = 0 for u"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "general": {
+   "u": "F((2*x^2 - y^2)/y^(2/3))"
+  }
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/77176",
+  "license": "CC BY-SA 3.0",
+  "sha256": "bf91bf2e180a41c2b215b3b515a9e8393e26a0a4ce970ebc6d0063ce896bd988"
+ },
+ "converted": "by hand",
+ "drawn": "chosen"
+}

@@ -36,6 +36,42 @@
    "title": "Stopping a calculation",
    "meaning": "Stop a long computation, and keep the session usable."
   },
+  "parallelism": {
+   "number": "0.7",
+   "group": "Practical features",
+   "title": "Parallelism",
+   "meaning": "Use several cores for one calculation, or for several at once, and give the same answers."
+  },
+  "speed": {
+   "number": "0.8",
+   "group": "Practical features",
+   "title": "Speed",
+   "meaning": "How long a calculation takes. Stays empty until all systems were timed on a machine that does nothing else."
+  },
+  "expression-size": {
+   "number": "0.9",
+   "group": "Practical features",
+   "title": "Size of expressions",
+   "meaning": "Work with very large expressions: in memory only, or of any size, through the disk or piece by piece."
+  },
+  "saving-and-loading": {
+   "number": "0.10",
+   "group": "Practical features",
+   "title": "Saving and loading",
+   "meaning": "Write expressions and results to a file, and read them back unchanged in another session."
+  },
+  "showing-steps": {
+   "number": "0.11",
+   "group": "Practical features",
+   "title": "Showing steps",
+   "meaning": "Show how a result was found, in steps that a person can follow and check."
+  },
+  "units": {
+   "number": "0.12",
+   "group": "Practical features",
+   "title": "Units",
+   "meaning": "Calculate with physical quantities, convert units, and refuse what doesn't fit together."
+  },
   "simplifying": {
    "number": "1.1",
    "group": "Algebra",
@@ -65,6 +101,18 @@
    "group": "Algebra",
    "title": "Linear algebra",
    "meaning": "Compute with matrices: inverses, determinants, eigenvalues, and linear systems."
+  },
+  "polynomials": {
+   "number": "1.6",
+   "group": "Algebra",
+   "title": "Polynomials",
+   "meaning": "Factor and divide polynomials, and take fractions apart."
+  },
+  "symbolic-matrices": {
+   "number": "1.7",
+   "group": "Algebra",
+   "title": "Matrices with letters",
+   "meaning": "Functions of matrices, and matrices whose entries or exponents are letters."
   },
   "derivatives-and-series": {
    "number": "2.1",
@@ -102,6 +150,36 @@
    "title": "Special functions",
    "meaning": "The question is about a function beyond the elementary ones, such as Bessel or gamma."
   },
+  "optimization": {
+   "number": "2.7",
+   "group": "Calculus",
+   "title": "Optimization",
+   "meaning": "Find the smallest or largest value, also under conditions, and where it is reached."
+  },
+  "asymptotics": {
+   "number": "2.8",
+   "group": "Calculus",
+   "title": "Asymptotics",
+   "meaning": "How an expression behaves near a point or far out."
+  },
+  "complex-analysis": {
+   "number": "2.9",
+   "group": "Calculus",
+   "title": "Complex analysis",
+   "meaning": "Residues, poles, branches, and integrals along paths in the complex plane."
+  },
+  "several-variables": {
+   "number": "2.10",
+   "group": "Calculus",
+   "title": "Several variables",
+   "meaning": "Partial derivatives, repeated integrals, and critical points."
+  },
+  "unknown-functions": {
+   "number": "2.11",
+   "group": "Calculus",
+   "title": "Unknown functions",
+   "meaning": "Calculate with functions of which only the name is known."
+  },
   "odes": {
    "number": "3.1",
    "group": "Differential equations",
@@ -113,6 +191,24 @@
    "group": "Differential equations",
    "title": "PDEs",
    "meaning": "Find functions of several variables that satisfy equations with their derivatives."
+  },
+  "boundary-and-eigenvalue-problems": {
+   "number": "3.3",
+   "group": "Differential equations",
+   "title": "Boundary and eigenvalue problems",
+   "meaning": "The solution is fixed at two places, or exists only for certain values of a letter."
+  },
+  "systems-of-odes": {
+   "number": "3.4",
+   "group": "Differential equations",
+   "title": "Systems of ODEs",
+   "meaning": "Find several functions that depend on each other's derivatives."
+  },
+  "mechanics": {
+   "number": "3.5",
+   "group": "Differential equations",
+   "title": "Mechanics",
+   "meaning": "Equations of motion, conserved quantities, and brackets."
   },
   "tensors-and-curvature": {
    "number": "4.1",
@@ -132,6 +228,12 @@
    "title": "Curves and surfaces",
    "meaning": "Lengths, areas, tangents, intersections, and equations of geometric objects."
   },
+  "geometry-proofs": {
+   "number": "4.4",
+   "group": "Geometry",
+   "title": "Geometric theorems",
+   "meaning": "Decide whether a statement about points, lines, and circles is true."
+  },
   "number-theory": {
    "number": "5.1",
    "group": "Discrete mathematics",
@@ -149,6 +251,12 @@
    "group": "Discrete mathematics",
    "title": "Recurrences",
    "meaning": "Find a formula for a sequence that is given by earlier terms."
+  },
+  "sets-and-logic": {
+   "number": "5.4",
+   "group": "Discrete mathematics",
+   "title": "Sets and logic",
+   "meaning": "Simplify and decide statements made with and, or, and not."
   },
   "distributions": {
    "number": "6.1",

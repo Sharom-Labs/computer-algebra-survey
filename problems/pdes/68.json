@@ -1,0 +1,191 @@
+{
+ "id": 68,
+ "name": "inviscid-burgers-linear-start",
+ "title": "Burgers' equation without viscosity",
+ "since": "2027.1",
+ "topic": "pdes",
+ "secondary_topics": [],
+ "subtopic": "nonlinear, first order",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "wanted": "The solution with u(x, 0) = x, for t > 0.",
+ "text": "solve derivative(u(x, t), t, 1) + u(x, t)*derivative(u(x, t), x, 1) = 0 for u, with u(x, 0) = x",
+ "problem": {
+  "operation": "solve_pde",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "call",
+       "u",
+       "x",
+       "t"
+      ],
+      "t",
+      1
+     ],
+     [
+      "multiply",
+      [
+       "call",
+       "u",
+       "x",
+       "t"
+      ],
+      [
+       "derivative",
+       [
+        "call",
+        "u",
+        "x",
+        "t"
+       ],
+       "x",
+       1
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "variables": [
+   "x",
+   "t"
+  ],
+  "conditions": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "u",
+     "x",
+     0
+    ],
+    "x"
+   ]
+  ],
+  "functions": [
+   "u"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "t": {
+   "domain": "real",
+   "sign": "nonnegative"
+  }
+ },
+ "functions": [
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_pde",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "x",
+          "t"
+         ],
+         "t",
+         1
+        ],
+        [
+         "multiply",
+         [
+          "call",
+          "u",
+          "x",
+          "t"
+         ],
+         [
+          "derivative",
+          [
+           "call",
+           "u",
+           "x",
+           "t"
+          ],
+          "x",
+          1
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "variables": [
+      "x",
+      "t"
+     ],
+     "conditions": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "u",
+        "x",
+        0
+       ],
+       "x"
+      ]
+     ],
+     "functions": [
+      "u"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(u(x, t), t, 1) + u(x, t)*derivative(u(x, t), x, 1) = 0 for u, with u(x, 0) = x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand",
+ "drawn": "chosen"
+}

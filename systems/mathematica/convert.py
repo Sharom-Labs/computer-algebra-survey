@@ -17,6 +17,7 @@ HEADS = {
 }
 BACK = {v: k for k, v in HEADS.items() if k not in ("digamma", "gamma_upper", "subtract", "divide", "negate", "exp", "real_cbrt")}
 RELATIONS = ("Equal", "Unequal", "Less", "LessEqual", "Greater", "GreaterEqual")
+WRITE, READ = {}, {}  # filled by the areas: {head: function(w, arguments)} and {Wolfram head: function(r, arguments)}
 ONE_ARGUMENT = ("Erf", "Erfc", "Zeta", "EllipticK", "LogGamma", "Factorial", "PolyGamma")
 
 
@@ -52,6 +53,8 @@ def write(e, names, exact=True):
         return f"{names.there[a[0]]}[{', '.join(map(w, a[1:]))}]"
     if head in ("list", "matrix"):
         return "{" + ", ".join(map(w, a)) + "}"
+    if head in WRITE:
+        return WRITE[head](w, a)
     if head == "piecewise":
         last = a[-1][2] == ["const", "true"]
         pairs = ", ".join("{" + w(p[1]) + ", " + w(p[2]) + "}" for p in (a[:-1] if last else a))
@@ -103,6 +106,8 @@ class Reader:
             return ["opaque", "applied", *map(r, a)]
         if head in self.names.back:
             return ["call", self.names.back[head], *map(r, a)]
+        if head in READ:
+            return READ[head](r, a)
         if head == "SurveySymbol":
             return a[0]
         if head == "Rational":

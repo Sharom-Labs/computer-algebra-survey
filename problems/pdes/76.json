@@ -1,0 +1,229 @@
+{
+ "id": 76,
+ "name": "transport-in-three-dimensions-with-loss",
+ "title": "u_x + u_y + u_z = A u + B",
+ "since": "2027.1",
+ "topic": "pdes",
+ "secondary_topics": [],
+ "subtopic": "first order, linear",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "wanted": "The general solution without boundary conditions; it contains a function of two arguments.",
+ "text": "solve derivative(u(x, y, z), x, 1) + derivative(u(x, y, z), y, 1) + derivative(u(x, y, z), z, 1) - A*u(x, y, z) - B = 0 for u",
+ "problem": {
+  "operation": "solve_pde",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "subtract",
+      [
+       "add",
+       [
+        "derivative",
+        [
+         "call",
+         "u",
+         "x",
+         "y",
+         "z"
+        ],
+        "x",
+        1
+       ],
+       [
+        "derivative",
+        [
+         "call",
+         "u",
+         "x",
+         "y",
+         "z"
+        ],
+        "y",
+        1
+       ],
+       [
+        "derivative",
+        [
+         "call",
+         "u",
+         "x",
+         "y",
+         "z"
+        ],
+        "z",
+        1
+       ]
+      ],
+      [
+       "multiply",
+       "A",
+       [
+        "call",
+        "u",
+        "x",
+        "y",
+        "z"
+       ]
+      ]
+     ],
+     "B"
+    ],
+    0
+   ]
+  ],
+  "variables": [
+   "x",
+   "y",
+   "z"
+  ],
+  "functions": [
+   "u"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  },
+  "A": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "B": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_pde",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "add",
+          [
+           "derivative",
+           [
+            "call",
+            "u",
+            "x",
+            "y",
+            "z"
+           ],
+           "x",
+           1
+          ],
+          [
+           "derivative",
+           [
+            "call",
+            "u",
+            "x",
+            "y",
+            "z"
+           ],
+           "y",
+           1
+          ],
+          [
+           "derivative",
+           [
+            "call",
+            "u",
+            "x",
+            "y",
+            "z"
+           ],
+           "z",
+           1
+          ]
+         ],
+         [
+          "multiply",
+          "A",
+          [
+           "call",
+           "u",
+           "x",
+           "y",
+           "z"
+          ]
+         ]
+        ],
+        "B"
+       ],
+       0
+      ]
+     ],
+     "variables": [
+      "x",
+      "y",
+      "z"
+     ],
+     "functions": [
+      "u"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(u(x, y, z), x, 1) + derivative(u(x, y, z), y, 1) + derivative(u(x, y, z), z, 1) - A*u(x, y, z) - B = 0 for u"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "general": {
+   "u": "-B/A + exp(A*x)*F(y - x, z - x)"
+  },
+  "order": 2
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/43602",
+  "license": "CC BY-SA 3.0",
+  "sha256": "322ba96fdad45d5845654159bb675d29460526c083dffc032cd5a5675be077a6"
+ },
+ "converted": "by hand",
+ "drawn": "chosen"
+}

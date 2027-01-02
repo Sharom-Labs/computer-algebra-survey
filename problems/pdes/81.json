@@ -1,0 +1,238 @@
+{
+ "id": 81,
+ "name": "wave-with-exponential-start",
+ "title": "Wave equation with u(x, 0) = e^x and u_t(x, 0) = sin(x)",
+ "since": "2027.1",
+ "topic": "pdes",
+ "secondary_topics": [],
+ "subtopic": "wave equation",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "wanted": "The solution of the initial value problem on the whole line.",
+ "text": "solve derivative(u(x, t), t, 2) = c^2*derivative(u(x, t), x, 2) for u, with u(x, 0) = exp(x), at(derivative(u(x, t), t, 1), t, 0) = sin(x)",
+ "problem": {
+  "operation": "solve_pde",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "u",
+      "x",
+      "t"
+     ],
+     "t",
+     2
+    ],
+    [
+     "multiply",
+     [
+      "power",
+      "c",
+      2
+     ],
+     [
+      "derivative",
+      [
+       "call",
+       "u",
+       "x",
+       "t"
+      ],
+      "x",
+      2
+     ]
+    ]
+   ]
+  ],
+  "variables": [
+   "x",
+   "t"
+  ],
+  "conditions": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "u",
+     "x",
+     0
+    ],
+    [
+     "exp",
+     "x"
+    ]
+   ],
+   [
+    "eq",
+    [
+     "at",
+     [
+      "derivative",
+      [
+       "call",
+       "u",
+       "x",
+       "t"
+      ],
+      "t",
+      1
+     ],
+     "t",
+     0
+    ],
+    [
+     "sin",
+     "x"
+    ]
+   ]
+  ],
+  "functions": [
+   "u"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "t": {
+   "domain": "real"
+  },
+  "c": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_pde",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "u",
+         "x",
+         "t"
+        ],
+        "t",
+        2
+       ],
+       [
+        "multiply",
+        [
+         "power",
+         "c",
+         2
+        ],
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "x",
+          "t"
+         ],
+         "x",
+         2
+        ]
+       ]
+      ]
+     ],
+     "variables": [
+      "x",
+      "t"
+     ],
+     "conditions": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "u",
+        "x",
+        0
+       ],
+       [
+        "exp",
+        "x"
+       ]
+      ],
+      [
+       "eq",
+       [
+        "at",
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "x",
+          "t"
+         ],
+         "t",
+         1
+        ],
+        "t",
+        0
+       ],
+       [
+        "sin",
+        "x"
+       ]
+      ]
+     ],
+     "functions": [
+      "u"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(u(x, t), t, 2) = c^2*derivative(u(x, t), x, 2) for u, with u(x, 0) = exp(x), at(derivative(u(x, t), t, 1), t, 0) = sin(x)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/18083",
+  "license": "CC BY-SA 3.0",
+  "sha256": "397d6bc5d7e9679c42658b41ece6aa4fbfb1d4b27db835246eb36932253cff05"
+ },
+ "converted": "by hand",
+ "drawn": "chosen",
+ "notes": "d'Alembert's formula."
+}

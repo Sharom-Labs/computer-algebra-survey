@@ -1,0 +1,182 @@
+{
+ "id": 63,
+ "name": "heat-polynomial-data",
+ "title": "u_x = 2 u_yy with u(2, y) = y^2",
+ "since": "2027.1",
+ "topic": "pdes",
+ "secondary_topics": [],
+ "subtopic": "heat equation",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "wanted": "The solution that starts from y^2 at x = 2.",
+ "text": "solve derivative(u(x, y), x, 1) = 2*derivative(u(x, y), y, 2) for u, with u(2, y) = y^2",
+ "problem": {
+  "operation": "solve_pde",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "u",
+      "x",
+      "y"
+     ],
+     "x",
+     1
+    ],
+    [
+     "multiply",
+     2,
+     [
+      "derivative",
+      [
+       "call",
+       "u",
+       "x",
+       "y"
+      ],
+      "y",
+      2
+     ]
+    ]
+   ]
+  ],
+  "variables": [
+   "x",
+   "y"
+  ],
+  "conditions": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "u",
+     2,
+     "y"
+    ],
+    [
+     "power",
+     "y",
+     2
+    ]
+   ]
+  ],
+  "functions": [
+   "u"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_pde",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "u",
+         "x",
+         "y"
+        ],
+        "x",
+        1
+       ],
+       [
+        "multiply",
+        2,
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "x",
+          "y"
+         ],
+         "y",
+         2
+        ]
+       ]
+      ]
+     ],
+     "variables": [
+      "x",
+      "y"
+     ],
+     "conditions": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "u",
+        2,
+        "y"
+       ],
+       [
+        "power",
+        "y",
+        2
+       ]
+      ]
+     ],
+     "functions": [
+      "u"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(u(x, y), x, 1) = 2*derivative(u(x, y), y, 2) for u, with u(2, y) = y^2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the function into the equation and the condition."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/3872218",
+  "license": "CC BY-SA 4.0",
+  "sha256": "5cbadf0d05127b780e48f4096941a8cc419e9ef01c427f027b663039b30098ae"
+ },
+ "converted": "by hand",
+ "drawn": "chosen",
+ "notes": "Unique among solutions that grow slower than exp(y^2)."
+}

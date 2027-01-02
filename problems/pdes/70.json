@@ -1,0 +1,628 @@
+{
+ "id": 70,
+ "name": "lax-pair-of-a-breather",
+ "title": "Four linear equations for two functions",
+ "since": "2027.1",
+ "topic": "pdes",
+ "secondary_topics": [],
+ "subtopic": "overdetermined system",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "wanted": "All solutions; there are two free constants.",
+ "text": "solve derivative(p(x, t), x, 1) = -h*p(x, t) + i*exp(-i*t)*q(x, t), derivative(q(x, t), x, 1) = h*q(x, t) + i*exp(i*t)*p(x, t), derivative(p(x, t), t, 1) = (-i*h^2 - i/2)*p(x, t) - h*exp(-i*t)*q(x, t), derivative(q(x, t), t, 1) = (i*h^2 + i/2)*q(x, t) - h*exp(i*t)*p(x, t) for p, q",
+ "problem": {
+  "operation": "solve_pde",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "p",
+      "x",
+      "t"
+     ],
+     "x",
+     1
+    ],
+    [
+     "add",
+     [
+      "multiply",
+      [
+       "negate",
+       "h"
+      ],
+      [
+       "call",
+       "p",
+       "x",
+       "t"
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "const",
+       "i"
+      ],
+      [
+       "exp",
+       [
+        "multiply",
+        [
+         "negate",
+         [
+          "const",
+          "i"
+         ]
+        ],
+        "t"
+       ]
+      ],
+      [
+       "call",
+       "q",
+       "x",
+       "t"
+      ]
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "q",
+      "x",
+      "t"
+     ],
+     "x",
+     1
+    ],
+    [
+     "add",
+     [
+      "multiply",
+      "h",
+      [
+       "call",
+       "q",
+       "x",
+       "t"
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "const",
+       "i"
+      ],
+      [
+       "exp",
+       [
+        "multiply",
+        [
+         "const",
+         "i"
+        ],
+        "t"
+       ]
+      ],
+      [
+       "call",
+       "p",
+       "x",
+       "t"
+      ]
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "p",
+      "x",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "subtract",
+     [
+      "multiply",
+      [
+       "subtract",
+       [
+        "multiply",
+        [
+         "negate",
+         [
+          "const",
+          "i"
+         ]
+        ],
+        [
+         "power",
+         "h",
+         2
+        ]
+       ],
+       [
+        "divide",
+        [
+         "const",
+         "i"
+        ],
+        2
+       ]
+      ],
+      [
+       "call",
+       "p",
+       "x",
+       "t"
+      ]
+     ],
+     [
+      "multiply",
+      "h",
+      [
+       "exp",
+       [
+        "multiply",
+        [
+         "negate",
+         [
+          "const",
+          "i"
+         ]
+        ],
+        "t"
+       ]
+      ],
+      [
+       "call",
+       "q",
+       "x",
+       "t"
+      ]
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "q",
+      "x",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "subtract",
+     [
+      "multiply",
+      [
+       "add",
+       [
+        "multiply",
+        [
+         "const",
+         "i"
+        ],
+        [
+         "power",
+         "h",
+         2
+        ]
+       ],
+       [
+        "divide",
+        [
+         "const",
+         "i"
+        ],
+        2
+       ]
+      ],
+      [
+       "call",
+       "q",
+       "x",
+       "t"
+      ]
+     ],
+     [
+      "multiply",
+      "h",
+      [
+       "exp",
+       [
+        "multiply",
+        [
+         "const",
+         "i"
+        ],
+        "t"
+       ]
+      ],
+      [
+       "call",
+       "p",
+       "x",
+       "t"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "variables": [
+   "x",
+   "t"
+  ],
+  "functions": [
+   "p",
+   "q"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "t": {
+   "domain": "real"
+  },
+  "h": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [
+  "p",
+  "q"
+ ],
+ "assume": [
+  [
+   "gt",
+   "h",
+   1
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_pde",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "p",
+         "x",
+         "t"
+        ],
+        "x",
+        1
+       ],
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "negate",
+          "h"
+         ],
+         [
+          "call",
+          "p",
+          "x",
+          "t"
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "const",
+          "i"
+         ],
+         [
+          "exp",
+          [
+           "multiply",
+           [
+            "negate",
+            [
+             "const",
+             "i"
+            ]
+           ],
+           "t"
+          ]
+         ],
+         [
+          "call",
+          "q",
+          "x",
+          "t"
+         ]
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "q",
+         "x",
+         "t"
+        ],
+        "x",
+        1
+       ],
+       [
+        "add",
+        [
+         "multiply",
+         "h",
+         [
+          "call",
+          "q",
+          "x",
+          "t"
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "const",
+          "i"
+         ],
+         [
+          "exp",
+          [
+           "multiply",
+           [
+            "const",
+            "i"
+           ],
+           "t"
+          ]
+         ],
+         [
+          "call",
+          "p",
+          "x",
+          "t"
+         ]
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "p",
+         "x",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "subtract",
+        [
+         "multiply",
+         [
+          "subtract",
+          [
+           "multiply",
+           [
+            "negate",
+            [
+             "const",
+             "i"
+            ]
+           ],
+           [
+            "power",
+            "h",
+            2
+           ]
+          ],
+          [
+           "divide",
+           [
+            "const",
+            "i"
+           ],
+           2
+          ]
+         ],
+         [
+          "call",
+          "p",
+          "x",
+          "t"
+         ]
+        ],
+        [
+         "multiply",
+         "h",
+         [
+          "exp",
+          [
+           "multiply",
+           [
+            "negate",
+            [
+             "const",
+             "i"
+            ]
+           ],
+           "t"
+          ]
+         ],
+         [
+          "call",
+          "q",
+          "x",
+          "t"
+         ]
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "q",
+         "x",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "subtract",
+        [
+         "multiply",
+         [
+          "add",
+          [
+           "multiply",
+           [
+            "const",
+            "i"
+           ],
+           [
+            "power",
+            "h",
+            2
+           ]
+          ],
+          [
+           "divide",
+           [
+            "const",
+            "i"
+           ],
+           2
+          ]
+         ],
+         [
+          "call",
+          "q",
+          "x",
+          "t"
+         ]
+        ],
+        [
+         "multiply",
+         "h",
+         [
+          "exp",
+          [
+           "multiply",
+           [
+            "const",
+            "i"
+           ],
+           "t"
+          ]
+         ],
+         [
+          "call",
+          "p",
+          "x",
+          "t"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "variables": [
+      "x",
+      "t"
+     ],
+     "functions": [
+      "p",
+      "q"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(p(x, t), x, 1) = -h*p(x, t) + i*exp(-i*t)*q(x, t), derivative(q(x, t), x, 1) = h*q(x, t) + i*exp(i*t)*p(x, t), derivative(p(x, t), t, 1) = (-i*h^2 - i/2)*p(x, t) - h*exp(-i*t)*q(x, t), derivative(q(x, t), t, 1) = (i*h^2 + i/2)*q(x, t) - h*exp(i*t)*p(x, t) for p, q"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 2,
+  "range": {
+   "h": [
+    1.2,
+    2.5
+   ],
+   "x": [
+    -1,
+    1
+   ],
+   "t": [
+    -1,
+    1
+   ]
+  }
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/2917705",
+  "license": "CC BY-SA 4.0",
+  "sha256": "87089eac3ad0212508b872f499f26d2c9d5ce951c0ffe09a5703043bdda927b1"
+ },
+ "converted": "by hand",
+ "drawn": "chosen",
+ "notes": "The question prints h for i h^2 in the equations with the derivative by t; with i h^2, they agree with the solution that the question gives. The printed form is the problem inconsistent-pair-of-systems."
+}

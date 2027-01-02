@@ -1,0 +1,145 @@
+{
+ "id": 72,
+ "name": "no-change-in-time",
+ "title": "u_t = 0 with u(x, 0) = x",
+ "since": "2027.1",
+ "topic": "pdes",
+ "secondary_topics": [],
+ "subtopic": "first order, linear",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "wanted": "The solution, which is x.",
+ "text": "solve derivative(u(x, t), t, 1) = 0 for u, with u(x, 0) = x",
+ "problem": {
+  "operation": "solve_pde",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "u",
+      "x",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    0
+   ]
+  ],
+  "variables": [
+   "x",
+   "t"
+  ],
+  "conditions": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "u",
+     "x",
+     0
+    ],
+    "x"
+   ]
+  ],
+  "functions": [
+   "u"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_pde",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "u",
+         "x",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       0
+      ]
+     ],
+     "variables": [
+      "x",
+      "t"
+     ],
+     "conditions": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "u",
+        "x",
+        0
+       ],
+       "x"
+      ]
+     ],
+     "functions": [
+      "u"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(u(x, t), t, 1) = 0 for u, with u(x, 0) = x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/77361957",
+  "license": "CC BY-SA 4.0",
+  "sha256": "5155830fe5b2a6cd51c1fc7264e6c7c3a1c2169dc700e8be164c3eb975d3099b"
+ },
+ "converted": "by hand",
+ "drawn": "chosen"
+}

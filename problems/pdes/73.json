@@ -1,0 +1,178 @@
+{
+ "id": 73,
+ "name": "ode-in-disguise",
+ "title": "y^3 u_xx - y u_x = 0",
+ "since": "2027.1",
+ "topic": "pdes",
+ "secondary_topics": [],
+ "subtopic": "second order, linear",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "wanted": "The general solution; y is only a parameter in this equation.",
+ "text": "solve y^3*derivative(u(x, y), x, 2) - y*derivative(u(x, y), x, 1) = 0 for u",
+ "problem": {
+  "operation": "solve_pde",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      [
+       "power",
+       "y",
+       3
+      ],
+      [
+       "derivative",
+       [
+        "call",
+        "u",
+        "x",
+        "y"
+       ],
+       "x",
+       2
+      ]
+     ],
+     [
+      "multiply",
+      "y",
+      [
+       "derivative",
+       [
+        "call",
+        "u",
+        "x",
+        "y"
+       ],
+       "x",
+       1
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "variables": [
+   "x",
+   "y"
+  ],
+  "functions": [
+   "u"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_pde",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         [
+          "power",
+          "y",
+          3
+         ],
+         [
+          "derivative",
+          [
+           "call",
+           "u",
+           "x",
+           "y"
+          ],
+          "x",
+          2
+         ]
+        ],
+        [
+         "multiply",
+         "y",
+         [
+          "derivative",
+          [
+           "call",
+           "u",
+           "x",
+           "y"
+          ],
+          "x",
+          1
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "variables": [
+      "x",
+      "y"
+     ],
+     "functions": [
+      "u"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve y^3*derivative(u(x, y), x, 2) - y*derivative(u(x, y), x, 1) = 0 for u"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "general": {
+   "u": "F(y) + G(y)*exp(x/y^2)"
+  }
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/3329502",
+  "license": "CC BY-SA 4.0",
+  "sha256": "b16b98abd93a2603332697ef414a2add77ebedcd655c44afa8d1bd7e16a3f8db"
+ },
+ "converted": "by hand",
+ "drawn": "chosen",
+ "notes": "The constants of the ordinary equation in x become functions of y."
+}

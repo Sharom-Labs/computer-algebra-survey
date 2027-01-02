@@ -1,0 +1,366 @@
+{
+ "id": 64,
+ "name": "hyperbolic-with-two-slopes-and-data",
+ "title": "2 u_xx - 5 u_xy + 2 u_yy = 0 with data on two lines",
+ "since": "2027.1",
+ "topic": "pdes",
+ "secondary_topics": [],
+ "subtopic": "second order, constant coefficients",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "wanted": "The solution with the given values on y = 1 and on x = 0.",
+ "text": "solve 2*derivative(u(x, y), x, 2) - 5*derivative(derivative(u(x, y), x, 1), y, 1) + 2*derivative(u(x, y), y, 2) = 0 for u, with u(x, 1) = x^2 + 4*x + 4 + sin(x + 1/2), u(0, y) = 4*y^2 + sin(y/2), u(0, 0) = 0",
+ "problem": {
+  "operation": "solve_pde",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "multiply",
+       2,
+       [
+        "derivative",
+        [
+         "call",
+         "u",
+         "x",
+         "y"
+        ],
+        "x",
+        2
+       ]
+      ],
+      [
+       "multiply",
+       5,
+       [
+        "derivative",
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "x",
+          "y"
+         ],
+         "x",
+         1
+        ],
+        "y",
+        1
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      2,
+      [
+       "derivative",
+       [
+        "call",
+        "u",
+        "x",
+        "y"
+       ],
+       "y",
+       2
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "variables": [
+   "x",
+   "y"
+  ],
+  "conditions": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "u",
+     "x",
+     1
+    ],
+    [
+     "add",
+     [
+      "power",
+      "x",
+      2
+     ],
+     [
+      "multiply",
+      4,
+      "x"
+     ],
+     4,
+     [
+      "sin",
+      [
+       "add",
+       "x",
+       [
+        "divide",
+        1,
+        2
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "call",
+     "u",
+     0,
+     "y"
+    ],
+    [
+     "add",
+     [
+      "multiply",
+      4,
+      [
+       "power",
+       "y",
+       2
+      ]
+     ],
+     [
+      "sin",
+      [
+       "divide",
+       "y",
+       2
+      ]
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "call",
+     "u",
+     0,
+     0
+    ],
+    0
+   ]
+  ],
+  "functions": [
+   "u"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_pde",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "multiply",
+          2,
+          [
+           "derivative",
+           [
+            "call",
+            "u",
+            "x",
+            "y"
+           ],
+           "x",
+           2
+          ]
+         ],
+         [
+          "multiply",
+          5,
+          [
+           "derivative",
+           [
+            "derivative",
+            [
+             "call",
+             "u",
+             "x",
+             "y"
+            ],
+            "x",
+            1
+           ],
+           "y",
+           1
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         2,
+         [
+          "derivative",
+          [
+           "call",
+           "u",
+           "x",
+           "y"
+          ],
+          "y",
+          2
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "variables": [
+      "x",
+      "y"
+     ],
+     "conditions": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "u",
+        "x",
+        1
+       ],
+       [
+        "add",
+        [
+         "power",
+         "x",
+         2
+        ],
+        [
+         "multiply",
+         4,
+         "x"
+        ],
+        4,
+        [
+         "sin",
+         [
+          "add",
+          "x",
+          [
+           "divide",
+           1,
+           2
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "call",
+        "u",
+        0,
+        "y"
+       ],
+       [
+        "add",
+        [
+         "multiply",
+         4,
+         [
+          "power",
+          "y",
+          2
+         ]
+        ],
+        [
+         "sin",
+         [
+          "divide",
+          "y",
+          2
+         ]
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "call",
+        "u",
+        0,
+        0
+       ],
+       0
+      ]
+     ],
+     "functions": [
+      "u"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 2*derivative(u(x, y), x, 2) - 5*derivative(derivative(u(x, y), x, 1), y, 1) + 2*derivative(u(x, y), y, 2) = 0 for u, with u(x, 1) = x^2 + 4*x + 4 + sin(x + 1/2), u(0, y) = 4*y^2 + sin(y/2), u(0, 0) = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4384912",
+  "license": "CC BY-SA 4.0",
+  "sha256": "a0cfc637b97676050c2674c991dc61fc2eb31f3c94fffad79594c45aed5561cb"
+ },
+ "converted": "by hand",
+ "drawn": "chosen",
+ "notes": "The data give F(x + 2) + G(x + 1/2) and F(2y) + G(y/2); the sum of (x + 2y)^2 and sin(x + y/2) fulfils both."
+}

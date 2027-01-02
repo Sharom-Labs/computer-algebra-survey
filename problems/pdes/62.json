@@ -1,0 +1,266 @@
+{
+ "id": 62,
+ "name": "heat-insulated-rod-single-mode",
+ "title": "Heat equation on an insulated rod",
+ "since": "2027.1",
+ "topic": "pdes",
+ "secondary_topics": [],
+ "subtopic": "heat equation",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "wanted": "The temperature that starts as cos(2x), with no flow through the ends 0 and pi.",
+ "text": "solve derivative(u(x, t), x, 2) = derivative(u(x, t), t, 1) for u, with u(x, 0) = cos(2*x), at(derivative(u(x, t), x, 1), x, 0) = 0, at(derivative(u(x, t), x, 1), x, pi) = 0",
+ "problem": {
+  "operation": "solve_pde",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "u",
+      "x",
+      "t"
+     ],
+     "x",
+     2
+    ],
+    [
+     "derivative",
+     [
+      "call",
+      "u",
+      "x",
+      "t"
+     ],
+     "t",
+     1
+    ]
+   ]
+  ],
+  "variables": [
+   "x",
+   "t"
+  ],
+  "conditions": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "u",
+     "x",
+     0
+    ],
+    [
+     "cos",
+     [
+      "multiply",
+      2,
+      "x"
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "at",
+     [
+      "derivative",
+      [
+       "call",
+       "u",
+       "x",
+       "t"
+      ],
+      "x",
+      1
+     ],
+     "x",
+     0
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "at",
+     [
+      "derivative",
+      [
+       "call",
+       "u",
+       "x",
+       "t"
+      ],
+      "x",
+      1
+     ],
+     "x",
+     [
+      "const",
+      "pi"
+     ]
+    ],
+    0
+   ]
+  ],
+  "functions": [
+   "u"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "t": {
+   "domain": "real",
+   "sign": "nonnegative"
+  }
+ },
+ "functions": [
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_pde",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "u",
+         "x",
+         "t"
+        ],
+        "x",
+        2
+       ],
+       [
+        "derivative",
+        [
+         "call",
+         "u",
+         "x",
+         "t"
+        ],
+        "t",
+        1
+       ]
+      ]
+     ],
+     "variables": [
+      "x",
+      "t"
+     ],
+     "conditions": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "u",
+        "x",
+        0
+       ],
+       [
+        "cos",
+        [
+         "multiply",
+         2,
+         "x"
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "at",
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "x",
+          "t"
+         ],
+         "x",
+         1
+        ],
+        "x",
+        0
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "at",
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "x",
+          "t"
+         ],
+         "x",
+         1
+        ],
+        "x",
+        [
+         "const",
+         "pi"
+        ]
+       ],
+       0
+      ]
+     ],
+     "functions": [
+      "u"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(u(x, t), x, 2) = derivative(u(x, t), t, 1) for u, with u(x, 0) = cos(2*x), at(derivative(u(x, t), x, 1), x, 0) = 0, at(derivative(u(x, t), x, 1), x, pi) = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/8788728",
+  "license": "CC BY-SA 3.0",
+  "sha256": "46156b17e3b51c614900a87c6e96fb2c78894aa8bd6339023db0e3682e3de6a6"
+ },
+ "converted": "by hand",
+ "drawn": "chosen"
+}

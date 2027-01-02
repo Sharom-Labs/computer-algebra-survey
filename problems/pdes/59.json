@@ -1,0 +1,281 @@
+{
+ "id": 59,
+ "name": "forced-wave-in-resonance",
+ "title": "String driven at its own frequency",
+ "since": "2027.1",
+ "topic": "pdes",
+ "secondary_topics": [],
+ "subtopic": "wave equation",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "wanted": "The motion from rest, with fixed ends at 0 and pi; its amplitude grows with t.",
+ "text": "solve derivative(u(x, t), t, 2) = derivative(u(x, t), x, 2) + sin(x)*sin(t) for u, with u(x, 0) = 0, at(derivative(u(x, t), t, 1), t, 0) = 0, u(0, t) = 0, u(pi, t) = 0",
+ "problem": {
+  "operation": "solve_pde",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "u",
+      "x",
+      "t"
+     ],
+     "t",
+     2
+    ],
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "call",
+       "u",
+       "x",
+       "t"
+      ],
+      "x",
+      2
+     ],
+     [
+      "multiply",
+      [
+       "sin",
+       "x"
+      ],
+      [
+       "sin",
+       "t"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "variables": [
+   "x",
+   "t"
+  ],
+  "conditions": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "u",
+     "x",
+     0
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "at",
+     [
+      "derivative",
+      [
+       "call",
+       "u",
+       "x",
+       "t"
+      ],
+      "t",
+      1
+     ],
+     "t",
+     0
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "call",
+     "u",
+     0,
+     "t"
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "call",
+     "u",
+     [
+      "const",
+      "pi"
+     ],
+     "t"
+    ],
+    0
+   ]
+  ],
+  "functions": [
+   "u"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_pde",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "u",
+         "x",
+         "t"
+        ],
+        "t",
+        2
+       ],
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "x",
+          "t"
+         ],
+         "x",
+         2
+        ],
+        [
+         "multiply",
+         [
+          "sin",
+          "x"
+         ],
+         [
+          "sin",
+          "t"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "variables": [
+      "x",
+      "t"
+     ],
+     "conditions": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "u",
+        "x",
+        0
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "at",
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "x",
+          "t"
+         ],
+         "t",
+         1
+        ],
+        "t",
+        0
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "call",
+        "u",
+        0,
+        "t"
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "call",
+        "u",
+        [
+         "const",
+         "pi"
+        ],
+        "t"
+       ],
+       0
+      ]
+     ],
+     "functions": [
+      "u"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(u(x, t), t, 2) = derivative(u(x, t), x, 2) + sin(x)*sin(t) for u, with u(x, 0) = 0, at(derivative(u(x, t), t, 1), t, 0) = 0, u(0, t) = 0, u(pi, t) = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand",
+ "drawn": "chosen",
+ "tests": "The usual formula with 1/(n^2 - 1) divides by zero for the mode that is driven."
+}

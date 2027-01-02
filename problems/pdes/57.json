@@ -1,0 +1,198 @@
+{
+ "id": 57,
+ "name": "eikonal-two-solutions",
+ "title": "u_x^2 + u_y^2 = 1 with u = 0 on a line",
+ "since": "2027.1",
+ "topic": "pdes",
+ "secondary_topics": [],
+ "subtopic": "nonlinear, first order",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "wanted": "Both smooth solutions: the distance from the line x = 0 with either sign.",
+ "text": "solve derivative(u(x, y), x, 1)^2 + derivative(u(x, y), y, 1)^2 = 1 for u, with u(0, y) = 0",
+ "problem": {
+  "operation": "solve_pde",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      [
+       "derivative",
+       [
+        "call",
+        "u",
+        "x",
+        "y"
+       ],
+       "x",
+       1
+      ],
+      2
+     ],
+     [
+      "power",
+      [
+       "derivative",
+       [
+        "call",
+        "u",
+        "x",
+        "y"
+       ],
+       "y",
+       1
+      ],
+      2
+     ]
+    ],
+    1
+   ]
+  ],
+  "variables": [
+   "x",
+   "y"
+  ],
+  "conditions": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "u",
+     0,
+     "y"
+    ],
+    0
+   ]
+  ],
+  "functions": [
+   "u"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_pde",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         [
+          "derivative",
+          [
+           "call",
+           "u",
+           "x",
+           "y"
+          ],
+          "x",
+          1
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "derivative",
+          [
+           "call",
+           "u",
+           "x",
+           "y"
+          ],
+          "y",
+          1
+         ],
+         2
+        ]
+       ],
+       1
+      ]
+     ],
+     "variables": [
+      "x",
+      "y"
+     ],
+     "conditions": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "u",
+        0,
+        "y"
+       ],
+       0
+      ]
+     ],
+     "functions": [
+      "u"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(u(x, y), x, 1)^2 + derivative(u(x, y), y, 1)^2 = 1 for u, with u(0, y) = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "also": [
+   {
+    "u": "x"
+   },
+   {
+    "u": "-x"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand",
+ "drawn": "chosen"
+}

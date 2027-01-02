@@ -1,5 +1,6 @@
 """`survey.py check`: the records fit the schema, the checker notices spoiled answers, and stored reports can be repeated."""
 import copy
+import importlib.util
 import json
 from collections import Counter
 
@@ -8,12 +9,16 @@ import jsonschema
 import extend  # noqa: F401  (more kinds of checks)
 from check import BASIC, METHODS, findings, put, tree
 from evaluate import symbols
-from expressions import heads, parse, show
+from expressions import HEADS, heads, parse, show
 from mathematica_conversion import offline
 from report import report, size
-from survey import ROOT, edition_hash, job_for, job_hash, problems, result_files
+from survey import ROOT, edition_hash, job_for, job_hash, load, operations, problems, stored_runs
 
-FORMULAS = ("of", "from", "to", "at", "claim", "equations", "unknowns", "start")
+
+
+def formulas(step):
+    """The fields of a step that hold an expression."""
+    return {k: v for k, v in step.items() if isinstance(v, list) and v and isinstance(v[0], str) and v[0] in HEADS}
 
 
 def bump(e, x=None):
@@ -34,10 +39,13 @@ def spoil_value(problem, a):
     elif a["kind"] == "truth":
         a["value"] = not a["value"]
     elif a["kind"] == "solutions" and any(c.get("solutions") or c.get("families") for c in a["cases"]):
+        # a constant added to the solution of a differential equation may be another solution
+        steep = ["exp", ["add", 0, *(["power", v, 2] for v in problem["problem"]["variables"])]] if problem["problem"]["operation"] == "solve_pde" else None
+        steep = steep and ["divide", 1, steep]
         for c in a["cases"]:
             for row in c.get("solutions", []) + [f["element"] for f in c.get("families", [])]:
                 name = next(iter(row))
-                row[name] = bump(row[name])
+                row[name] = bump(row[name], steep)
     else:
         return None
     return a
@@ -99,13 +107,19 @@ def spoil_form(a):
 def main():
     schema = jsonschema.Draft202012Validator(json.loads((ROOT / "schema/problem.schema.json").read_text()))
     sections = json.loads((ROOT / "schema/sections.json").read_text())
-    operations = json.loads((ROOT / "schema/operations.json").read_text())
-    everything, faults = problems(), offline()
+    known_operations, everything, faults = operations(), problems(), offline()
+    for path in sorted((ROOT / "tests/areas").glob("*.py")):  # each has faults() -> [text, ...]
+        spec = importlib.util.spec_from_file_location(f"test_{path.stem}", path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        faults += [f"{path.name}: {f}" for f in module.faults()]
     for p in everything:
         faults += [f"{p['id']}: {e.message[:200]}" for e in schema.iter_errors(p)]
         if not (ROOT / "problems" / p["topic"] / f"{p['id']}.json").exists():
             faults.append(f"{p['id']}: wrong folder or file name")
         kinds = sections["origins"][p["origin"]]["kinds"]
+        if not {p["topic"], *p["secondary_topics"]} <= set(sections["topics"]):
+            faults.append(f"{p['id']}: no such topic")
         if (p.get("origin_kind") in kinds) != bool(kinds) or p["topic"] in p["secondary_topics"]:
             faults.append(f"{p['id']}: origin or topics don't fit together")
         if ("clumsy" in p["difficulties"]) != bool(p["approach"]):
@@ -113,17 +127,17 @@ def main():
         if p["check"]["method"] not in (*BASIC, *METHODS):
             faults.append(f"{p['id']}: no check {p['check']['method']}")
         for step in [p["problem"], *(s for w in p["ways"] for s in w["steps"])]:
-            if step["operation"] not in operations:
+            if step["operation"] not in known_operations:
                 faults.append(f"{p['id']}: no operation {step['operation']}")
-            for key in FORMULAS:
-                if key in step and (parse(show(step[key]), p["functions"]) != step[key] or "opaque" in heads(step[key])):
+            for key, e in formulas(step).items():
+                if parse(show(e), p["functions"]) != e or "opaque" in heads(e):
                     faults.append(f"{p['id']}: {key} can't be written and read back")
     for key in ("id", "name"):
         faults += [f"{key} used twice: {k}" for k, n in Counter(p[key] for p in everything).items() if n > 1]
 
     current, tried = {(p["id"], w["name"]): (p, w) for p in everything for w in p["ways"]}, Counter()
-    for path in result_files():
-        d = json.loads(path.read_text())
+    for path in stored_runs():
+        d = load(path)
         if d["edition_hash"] != edition_hash():
             faults.append(f"{path.name}: belongs to other problems, rules, or checker")
         for r in d["results"]:

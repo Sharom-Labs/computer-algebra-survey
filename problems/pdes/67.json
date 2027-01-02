@@ -1,0 +1,584 @@
+{
+ "id": 67,
+ "name": "inconsistent-pair-of-systems",
+ "title": "Four linear equations with a slip",
+ "since": "2027.1",
+ "topic": "pdes",
+ "secondary_topics": [],
+ "subtopic": "overdetermined system",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "wanted": "The solutions of the equations as they are printed. Only zero satisfies all four.",
+ "text": "solve derivative(p(x, t), x, 1) = -h*p(x, t) + i*exp(-i*t)*q(x, t), derivative(q(x, t), x, 1) = h*q(x, t) + i*exp(i*t)*p(x, t), derivative(p(x, t), t, 1) = (-h - i/2)*p(x, t) - h*exp(-i*t)*q(x, t), derivative(q(x, t), t, 1) = (h + i/2)*q(x, t) - h*exp(i*t)*p(x, t) for p, q",
+ "problem": {
+  "operation": "solve_pde",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "p",
+      "x",
+      "t"
+     ],
+     "x",
+     1
+    ],
+    [
+     "add",
+     [
+      "multiply",
+      [
+       "negate",
+       "h"
+      ],
+      [
+       "call",
+       "p",
+       "x",
+       "t"
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "const",
+       "i"
+      ],
+      [
+       "exp",
+       [
+        "multiply",
+        [
+         "negate",
+         [
+          "const",
+          "i"
+         ]
+        ],
+        "t"
+       ]
+      ],
+      [
+       "call",
+       "q",
+       "x",
+       "t"
+      ]
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "q",
+      "x",
+      "t"
+     ],
+     "x",
+     1
+    ],
+    [
+     "add",
+     [
+      "multiply",
+      "h",
+      [
+       "call",
+       "q",
+       "x",
+       "t"
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "const",
+       "i"
+      ],
+      [
+       "exp",
+       [
+        "multiply",
+        [
+         "const",
+         "i"
+        ],
+        "t"
+       ]
+      ],
+      [
+       "call",
+       "p",
+       "x",
+       "t"
+      ]
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "p",
+      "x",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "subtract",
+     [
+      "multiply",
+      [
+       "subtract",
+       [
+        "negate",
+        "h"
+       ],
+       [
+        "divide",
+        [
+         "const",
+         "i"
+        ],
+        2
+       ]
+      ],
+      [
+       "call",
+       "p",
+       "x",
+       "t"
+      ]
+     ],
+     [
+      "multiply",
+      "h",
+      [
+       "exp",
+       [
+        "multiply",
+        [
+         "negate",
+         [
+          "const",
+          "i"
+         ]
+        ],
+        "t"
+       ]
+      ],
+      [
+       "call",
+       "q",
+       "x",
+       "t"
+      ]
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "q",
+      "x",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "subtract",
+     [
+      "multiply",
+      [
+       "add",
+       "h",
+       [
+        "divide",
+        [
+         "const",
+         "i"
+        ],
+        2
+       ]
+      ],
+      [
+       "call",
+       "q",
+       "x",
+       "t"
+      ]
+     ],
+     [
+      "multiply",
+      "h",
+      [
+       "exp",
+       [
+        "multiply",
+        [
+         "const",
+         "i"
+        ],
+        "t"
+       ]
+      ],
+      [
+       "call",
+       "p",
+       "x",
+       "t"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "variables": [
+   "x",
+   "t"
+  ],
+  "functions": [
+   "p",
+   "q"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "t": {
+   "domain": "real"
+  },
+  "h": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [
+  "p",
+  "q"
+ ],
+ "assume": [
+  [
+   "gt",
+   "h",
+   1
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_pde",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "p",
+         "x",
+         "t"
+        ],
+        "x",
+        1
+       ],
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "negate",
+          "h"
+         ],
+         [
+          "call",
+          "p",
+          "x",
+          "t"
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "const",
+          "i"
+         ],
+         [
+          "exp",
+          [
+           "multiply",
+           [
+            "negate",
+            [
+             "const",
+             "i"
+            ]
+           ],
+           "t"
+          ]
+         ],
+         [
+          "call",
+          "q",
+          "x",
+          "t"
+         ]
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "q",
+         "x",
+         "t"
+        ],
+        "x",
+        1
+       ],
+       [
+        "add",
+        [
+         "multiply",
+         "h",
+         [
+          "call",
+          "q",
+          "x",
+          "t"
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "const",
+          "i"
+         ],
+         [
+          "exp",
+          [
+           "multiply",
+           [
+            "const",
+            "i"
+           ],
+           "t"
+          ]
+         ],
+         [
+          "call",
+          "p",
+          "x",
+          "t"
+         ]
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "p",
+         "x",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "subtract",
+        [
+         "multiply",
+         [
+          "subtract",
+          [
+           "negate",
+           "h"
+          ],
+          [
+           "divide",
+           [
+            "const",
+            "i"
+           ],
+           2
+          ]
+         ],
+         [
+          "call",
+          "p",
+          "x",
+          "t"
+         ]
+        ],
+        [
+         "multiply",
+         "h",
+         [
+          "exp",
+          [
+           "multiply",
+           [
+            "negate",
+            [
+             "const",
+             "i"
+            ]
+           ],
+           "t"
+          ]
+         ],
+         [
+          "call",
+          "q",
+          "x",
+          "t"
+         ]
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "q",
+         "x",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "subtract",
+        [
+         "multiply",
+         [
+          "add",
+          "h",
+          [
+           "divide",
+           [
+            "const",
+            "i"
+           ],
+           2
+          ]
+         ],
+         [
+          "call",
+          "q",
+          "x",
+          "t"
+         ]
+        ],
+        [
+         "multiply",
+         "h",
+         [
+          "exp",
+          [
+           "multiply",
+           [
+            "const",
+            "i"
+           ],
+           "t"
+          ]
+         ],
+         [
+          "call",
+          "p",
+          "x",
+          "t"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "variables": [
+      "x",
+      "t"
+     ],
+     "functions": [
+      "p",
+      "q"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(p(x, t), x, 1) = -h*p(x, t) + i*exp(-i*t)*q(x, t), derivative(q(x, t), x, 1) = h*q(x, t) + i*exp(i*t)*p(x, t), derivative(p(x, t), t, 1) = (-h - i/2)*p(x, t) - h*exp(-i*t)*q(x, t), derivative(q(x, t), t, 1) = (h + i/2)*q(x, t) - h*exp(i*t)*p(x, t) for p, q"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "constants": 0,
+  "range": {
+   "h": [
+    1.2,
+    2.5
+   ],
+   "x": [
+    -1,
+    1
+   ],
+   "t": [
+    -1,
+    1
+   ]
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The two derivatives of the system have to commute, and that leaves only zero."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/2917705",
+  "license": "CC BY-SA 4.0",
+  "sha256": "db51d6ffdc69229457220dffcfeb37dd86a0456f2b32f5ea576df31852245617"
+ },
+ "converted": "by hand",
+ "drawn": "chosen",
+ "notes": "With p = P exp(-it/2), q = Q exp(it/2) the equations are v_x = A v, v_t = B v with constant matrices. v_xt = v_tx needs (AB - BA) v = 0, and AB - BA = [[0, 2h(h + i)], [-2h(h + i), 0]] is invertible."
+}

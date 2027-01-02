@@ -1,0 +1,246 @@
+{
+ "id": 61,
+ "name": "heat-constant-flux-half-line",
+ "title": "Heating a half-space with a constant flow",
+ "since": "2027.1",
+ "topic": "pdes",
+ "secondary_topics": [],
+ "subtopic": "heat equation",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "student",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "wanted": "The temperature for x > 0: T0 at the start, and the flow phi = -L T_x at x = 0.",
+ "text": "solve derivative(u(x, t), t, 1) = a*derivative(u(x, t), x, 2) for u, with u(x, 0) = T0, -L*at(derivative(u(x, t), x, 1), x, 0) = phi",
+ "problem": {
+  "operation": "solve_pde",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "u",
+      "x",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "multiply",
+     "a",
+     [
+      "derivative",
+      [
+       "call",
+       "u",
+       "x",
+       "t"
+      ],
+      "x",
+      2
+     ]
+    ]
+   ]
+  ],
+  "variables": [
+   "x",
+   "t"
+  ],
+  "conditions": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "u",
+     "x",
+     0
+    ],
+    "T0"
+   ],
+   [
+    "eq",
+    [
+     "multiply",
+     [
+      "negate",
+      "L"
+     ],
+     [
+      "at",
+      [
+       "derivative",
+       [
+        "call",
+        "u",
+        "x",
+        "t"
+       ],
+       "x",
+       1
+      ],
+      "x",
+      0
+     ]
+    ],
+    "phi"
+   ]
+  ],
+  "functions": [
+   "u"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "t": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "L": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "phi": {
+   "domain": "real"
+  },
+  "T0": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_pde",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "u",
+         "x",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "multiply",
+        "a",
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "x",
+          "t"
+         ],
+         "x",
+         2
+        ]
+       ]
+      ]
+     ],
+     "variables": [
+      "x",
+      "t"
+     ],
+     "conditions": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "u",
+        "x",
+        0
+       ],
+       "T0"
+      ],
+      [
+       "eq",
+       [
+        "multiply",
+        [
+         "negate",
+         "L"
+        ],
+        [
+         "at",
+         [
+          "derivative",
+          [
+           "call",
+           "u",
+           "x",
+           "t"
+          ],
+          "x",
+          1
+         ],
+         "x",
+         0
+        ]
+       ],
+       "phi"
+      ]
+     ],
+     "functions": [
+      "u"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(u(x, t), t, 1) = a*derivative(u(x, t), x, 2) for u, with u(x, 0) = T0, -L*at(derivative(u(x, t), x, 1), x, 0) = phi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1339495",
+  "license": "CC BY-SA 3.0",
+  "sha256": "9fe02a91167017fce2f2ff911c50013e441032400c6acf88ad617b958460f467"
+ },
+ "converted": "by hand",
+ "drawn": "chosen",
+ "notes": "The author first read sqrt(4at)/pi for sqrt(4at/pi); that is a wrong answer here. Bounded for large x."
+}

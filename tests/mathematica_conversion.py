@@ -12,7 +12,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path[:0] = [str(ROOT / "checker"), str(ROOT / "systems/mathematica")]
+sys.path[:0] = [str(ROOT / "checker"), str(ROOT / "systems/mathematica"), str(ROOT / "systems/shared")]
 
 import mpmath as mp  # noqa: E402
 

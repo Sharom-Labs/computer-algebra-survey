@@ -1,0 +1,387 @@
+{
+ "id": 75,
+ "name": "solution-of-three-equations",
+ "title": "Three first-order equations for f(a, b, c, d)",
+ "since": "2027.1",
+ "topic": "pdes",
+ "secondary_topics": [],
+ "subtopic": "overdetermined system",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "wanted": "All functions that satisfy the three equations: any function of one combination.",
+ "text": "solve derivative(u(a, b, c, d), d, 1) + (1 - a)*derivative(u(a, b, c, d), a, 1)/d = 0, derivative(u(a, b, c, d), c, 1) + (b - (a - 1)*d)*derivative(u(a, b, c, d), a, 1)/(c*d) = 0, derivative(u(a, b, c, d), b, 1) + derivative(u(a, b, c, d), a, 1)/d = 0 for u",
+ "problem": {
+  "operation": "solve_pde",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "call",
+       "u",
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      "d",
+      1
+     ],
+     [
+      "divide",
+      [
+       "multiply",
+       [
+        "subtract",
+        1,
+        "a"
+       ],
+       [
+        "derivative",
+        [
+         "call",
+         "u",
+         "a",
+         "b",
+         "c",
+         "d"
+        ],
+        "a",
+        1
+       ]
+      ],
+      "d"
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "call",
+       "u",
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      "c",
+      1
+     ],
+     [
+      "divide",
+      [
+       "multiply",
+       [
+        "subtract",
+        "b",
+        [
+         "multiply",
+         [
+          "subtract",
+          "a",
+          1
+         ],
+         "d"
+        ]
+       ],
+       [
+        "derivative",
+        [
+         "call",
+         "u",
+         "a",
+         "b",
+         "c",
+         "d"
+        ],
+        "a",
+        1
+       ]
+      ],
+      [
+       "multiply",
+       "c",
+       "d"
+      ]
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "call",
+       "u",
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      "b",
+      1
+     ],
+     [
+      "divide",
+      [
+       "derivative",
+       [
+        "call",
+        "u",
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "a",
+       1
+      ],
+      "d"
+     ]
+    ],
+    0
+   ]
+  ],
+  "variables": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "functions": [
+   "u"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "real"
+  },
+  "b": {
+   "domain": "real"
+  },
+  "c": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "d": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_pde",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "a",
+          "b",
+          "c",
+          "d"
+         ],
+         "d",
+         1
+        ],
+        [
+         "divide",
+         [
+          "multiply",
+          [
+           "subtract",
+           1,
+           "a"
+          ],
+          [
+           "derivative",
+           [
+            "call",
+            "u",
+            "a",
+            "b",
+            "c",
+            "d"
+           ],
+           "a",
+           1
+          ]
+         ],
+         "d"
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "a",
+          "b",
+          "c",
+          "d"
+         ],
+         "c",
+         1
+        ],
+        [
+         "divide",
+         [
+          "multiply",
+          [
+           "subtract",
+           "b",
+           [
+            "multiply",
+            [
+             "subtract",
+             "a",
+             1
+            ],
+            "d"
+           ]
+          ],
+          [
+           "derivative",
+           [
+            "call",
+            "u",
+            "a",
+            "b",
+            "c",
+            "d"
+           ],
+           "a",
+           1
+          ]
+         ],
+         [
+          "multiply",
+          "c",
+          "d"
+         ]
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "a",
+          "b",
+          "c",
+          "d"
+         ],
+         "b",
+         1
+        ],
+        [
+         "divide",
+         [
+          "derivative",
+          [
+           "call",
+           "u",
+           "a",
+           "b",
+           "c",
+           "d"
+          ],
+          "a",
+          1
+         ],
+         "d"
+        ]
+       ],
+       0
+      ]
+     ],
+     "variables": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ],
+     "functions": [
+      "u"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(u(a, b, c, d), d, 1) + (1 - a)*derivative(u(a, b, c, d), a, 1)/d = 0, derivative(u(a, b, c, d), c, 1) + (b - (a - 1)*d)*derivative(u(a, b, c, d), a, 1)/(c*d) = 0, derivative(u(a, b, c, d), b, 1) + derivative(u(a, b, c, d), a, 1)/d = 0 for u"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential",
+  "general": {
+   "u": "F(c*(b + d - a*d))"
+  },
+  "order": 2,
+  "points": 3
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/47212",
+  "license": "CC BY-SA 3.0",
+  "sha256": "90c8315f2a900ad2dd3e36de3be33079657fbda6b8cb2ea454fa54a9197a1bd7"
+ },
+ "converted": "by hand",
+ "drawn": "chosen",
+ "notes": "c(b + d - ad) has derivative zero along all three directions."
+}

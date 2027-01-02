@@ -1,0 +1,181 @@
+{
+ "id": 77,
+ "name": "transport-with-data-on-a-line",
+ "title": "u_x - u_y = 1 with u(x, 0) = x^2",
+ "since": "2027.1",
+ "topic": "pdes",
+ "secondary_topics": [],
+ "subtopic": "first order, linear",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "wanted": "The solution of the Cauchy problem.",
+ "text": "solve derivative(u(x, y), x, 1) - derivative(u(x, y), y, 1) = 1 for u, with u(x, 0) = x^2",
+ "problem": {
+  "operation": "solve_pde",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "derivative",
+      [
+       "call",
+       "u",
+       "x",
+       "y"
+      ],
+      "x",
+      1
+     ],
+     [
+      "derivative",
+      [
+       "call",
+       "u",
+       "x",
+       "y"
+      ],
+      "y",
+      1
+     ]
+    ],
+    1
+   ]
+  ],
+  "variables": [
+   "x",
+   "y"
+  ],
+  "conditions": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "u",
+     "x",
+     0
+    ],
+    [
+     "power",
+     "x",
+     2
+    ]
+   ]
+  ],
+  "functions": [
+   "u"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_pde",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "x",
+          "y"
+         ],
+         "x",
+         1
+        ],
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "x",
+          "y"
+         ],
+         "y",
+         1
+        ]
+       ],
+       1
+      ]
+     ],
+     "variables": [
+      "x",
+      "y"
+     ],
+     "conditions": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "u",
+        "x",
+        0
+       ],
+       [
+        "power",
+        "x",
+        2
+       ]
+      ]
+     ],
+     "functions": [
+      "u"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(u(x, y), x, 1) - derivative(u(x, y), y, 1) = 1 for u, with u(x, 0) = x^2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://sourceforge.net/p/maxima/mailman/message/37121564/",
+  "license": null,
+  "sha256": "3b0d54028581b43b1c2d274ab6e8e858caf80e82607bcdc6c89a09fdaa14bbf9"
+ },
+ "converted": "by hand",
+ "drawn": "chosen"
+}

@@ -1,0 +1,258 @@
+{
+ "id": 71,
+ "name": "mixed-derivative-with-data-on-two-lines",
+ "title": "u_xy = sin(x) cos(y)",
+ "since": "2027.1",
+ "topic": "pdes",
+ "secondary_topics": [],
+ "subtopic": "second order, linear",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "wanted": "The solution with u_x = 2x on y = pi/2 and u = 2 sin(y) on x = pi.",
+ "text": "solve derivative(derivative(u(x, y), x, 1), y, 1) = sin(x)*cos(y) for u, with at(derivative(u(x, y), x, 1), y, pi/2) = 2*x, u(pi, y) = 2*sin(y)",
+ "problem": {
+  "operation": "solve_pde",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "derivative",
+      [
+       "call",
+       "u",
+       "x",
+       "y"
+      ],
+      "x",
+      1
+     ],
+     "y",
+     1
+    ],
+    [
+     "multiply",
+     [
+      "sin",
+      "x"
+     ],
+     [
+      "cos",
+      "y"
+     ]
+    ]
+   ]
+  ],
+  "variables": [
+   "x",
+   "y"
+  ],
+  "conditions": [
+   "list",
+   [
+    "eq",
+    [
+     "at",
+     [
+      "derivative",
+      [
+       "call",
+       "u",
+       "x",
+       "y"
+      ],
+      "x",
+      1
+     ],
+     "y",
+     [
+      "divide",
+      [
+       "const",
+       "pi"
+      ],
+      2
+     ]
+    ],
+    [
+     "multiply",
+     2,
+     "x"
+    ]
+   ],
+   [
+    "eq",
+    [
+     "call",
+     "u",
+     [
+      "const",
+      "pi"
+     ],
+     "y"
+    ],
+    [
+     "multiply",
+     2,
+     [
+      "sin",
+      "y"
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "u"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "u"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_pde",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "x",
+          "y"
+         ],
+         "x",
+         1
+        ],
+        "y",
+        1
+       ],
+       [
+        "multiply",
+        [
+         "sin",
+         "x"
+        ],
+        [
+         "cos",
+         "y"
+        ]
+       ]
+      ]
+     ],
+     "variables": [
+      "x",
+      "y"
+     ],
+     "conditions": [
+      "list",
+      [
+       "eq",
+       [
+        "at",
+        [
+         "derivative",
+         [
+          "call",
+          "u",
+          "x",
+          "y"
+         ],
+         "x",
+         1
+        ],
+        "y",
+        [
+         "divide",
+         [
+          "const",
+          "pi"
+         ],
+         2
+        ]
+       ],
+       [
+        "multiply",
+        2,
+        "x"
+       ]
+      ],
+      [
+       "eq",
+       [
+        "call",
+        "u",
+        [
+         "const",
+         "pi"
+        ],
+        "y"
+       ],
+       [
+        "multiply",
+        2,
+        [
+         "sin",
+         "y"
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "u"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(derivative(u(x, y), x, 1), y, 1) = sin(x)*cos(y) for u, with at(derivative(u(x, y), x, 1), y, pi/2) = 2*x, u(pi, y) = 2*sin(y)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "differential"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tests an answer with the problem itself."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1190716",
+  "license": "CC BY-SA 3.0",
+  "sha256": "b8fc8aba4a2d877505517505a7644e4f04c1fdc8a590d6be8892a5e3dea7e3b4"
+ },
+ "converted": "by hand",
+ "drawn": "chosen",
+ "notes": "Integrate twice: u = -cos(x) sin(y) + g(x) + h(y); the two conditions give g and h."
+}

@@ -56,7 +56,7 @@ def files_hash(paths):
 
 
 def edition_hash():
-    return files_hash([ROOT / "RULES.md", *ROOT.glob("problems/**/*.json"), *ROOT.glob("schema/*.json"), *ROOT.glob("checker/**/*.py"), ROOT / "checker/requirements.txt"])
+    return files_hash([ROOT / "RULES.md", *ROOT.glob("problems/**/*.json"), *ROOT.glob("schema/**/*.json"), *ROOT.glob("checker/**/*.py"), ROOT / "checker/requirements.txt"])
 
 
 def job_for(problem, way):
@@ -82,8 +82,24 @@ def problems():
     return sorted((json.loads(p.read_text()) for p in ROOT.glob("problems/*/*.json")), key=lambda p: p["id"])
 
 
-def result_files():
-    return sorted(RESULTS.glob("*.json"))
+def stored_runs():
+    """One folder per system and version: run.json says what ran, and there is one file of results per topic."""
+    return sorted(p.parent for p in RESULTS.glob("*/run.json"))
+
+
+def load(folder):
+    return {**json.loads((folder / "run.json").read_text()), "results": sorted((r for p in folder.glob("*.json") if p.name != "run.json" for r in json.loads(p.read_text())), key=lambda r: (r["id"], r["way"]))}
+
+
+def operations():
+    """What may be asked, from one file per area."""
+    table = {}
+    for p in sorted(ROOT.glob("schema/operations/*.json")):
+        for name, meaning in json.loads(p.read_text()).items():
+            if name in table:
+                sys.exit(f"{p.name}: the operation {name} exists already")
+            table[name] = meaning
+    return table
 
 
 # ---------------------------------------------------------------- running
@@ -135,7 +151,7 @@ class Series:
 
     def start(self):
         self.end()
-        env = {"PATH": "/usr/bin:/bin", "HOME": self.home, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONIOENCODING": "utf-8", "PYTHONPATH": str(ROOT / "checker"), **({"SURVEY_PROGRAM": self.args.program} if self.args.program else {})}
+        env = {"PATH": "/usr/bin:/bin", "HOME": self.home, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONIOENCODING": "utf-8", "PYTHONPATH": f"{ROOT / 'checker'}:{ROOT / 'systems/shared'}", **({"SURVEY_PROGRAM": self.args.program} if self.args.program else {})}
         self.child = subprocess.Popen(["nice", "-n", "10", sys.executable, str(ROOT / "systems" / self.system / "adapter.py"), "series"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, env=env, start_new_session=True)
         self.left = self.size
         self.read(1800, None)  # ready
@@ -220,12 +236,16 @@ def shown(raw):
     return " | ".join(parts)
 
 
-def write(path, document):
-    """One result per line, so that changes are easy to read."""
-    head = {k: v for k, v in document.items() if k != "results"}
-    text = json.dumps(head, indent=1, ensure_ascii=False)[:-2] + ',\n "results": [\n  ' + ",\n  ".join(json.dumps(r, ensure_ascii=False) for r in document["results"]) + "\n ]\n}\n"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text)
+def write(folder, head, rows, topics, only=None):
+    """One result per line, so that changes are easy to read and to merge. `topics`: {id: topic}"""
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "run.json").write_text(json.dumps({k: v for k, v in head.items() if k != "results"}, indent=1, ensure_ascii=False) + "\n")
+    files = {p.stem: [] for p in folder.glob("*.json") if p.name != "run.json"}
+    for r in sorted(rows, key=lambda r: (r["id"], r["way"])):
+        files.setdefault(topics[r["id"]], []).append(json.dumps(r, ensure_ascii=False))
+    for topic, lines in files.items():
+        if only in (None, topic):
+            (folder / f"{topic}.json").write_text("[\n " + ",\n ".join(lines) + "\n]\n")
 
 
 def line(problem, way, row):
@@ -244,19 +264,22 @@ def run(args):
     else:
         sys.exit(f"{info['name']} can't be installed by itself. {info['how']}")
     machine = f"{platform.system()} {platform.machine()}"
-    path = RESULTS / f"{args.system}-{info['version']}.json"
-    adapter = files_hash([*ROOT.glob("systems/shared/*.py"), *(p for p in (ROOT / "systems" / args.system).glob("*") if p.is_file())])[:16]
+    folder_of_run = RESULTS / f"{args.system}-{info['version']}"
+    adapter = files_hash([*(p for part in ("shared", args.system) for p in (ROOT / "systems" / part).rglob("*") if p.is_file() and "__pycache__" not in p.parts)])[:16]
     head = {"survey": SURVEY["name"], "edition": EDITION, "edition_hash": edition_hash(), "trial": SURVEY["trial"], "system": args.system, "name": info["name"], "version": info["version"], "build": info["build"],
             "machine": machine, "limits": {"processor_seconds": CPU_SECONDS, "megabytes": MEMORY_KB // 1000}}
     rows = {}
-    if path.exists() and not args.again:
-        old = json.loads(path.read_text())
+    if (folder_of_run / "run.json").exists():
+        old = load(folder_of_run)
         if old["machine"] == machine:
-            rows = {(r["id"], r["way"]): r for r in old["results"] if not args.changed or r["adapter"] == adapter}
+            rows = {(r["id"], r["way"]): r for r in old["results"]}
         elif args.only:
             sys.exit("The machine changed since the stored run: run every problem, without --only.")
+    wanted = [x.split(".")[-1] for x in args.only.split(",")] if args.only else None
     current = {(p["id"], w["name"]): (p, w, job_for(p, w)) for p in problems() for w in p["ways"]}
     rows = {k: r for k, r in rows.items() if k in current and r["job"] == job_hash(current[k][2])}
+    topics = {p["id"]: p["topic"] for p, _, _ in current.values()}
+    write(folder_of_run, head, rows.values(), topics)
     (ROOT / ".log").mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as folder, open(ROOT / ".log" / f"{args.system}.jsonl", "a") as log:
         home = str(Path.home()) if "program" in info else folder  # a licensed program looks for its license at home
@@ -264,7 +287,8 @@ def run(args):
         if series:
             atexit.register(series.end)
         for key, (p, w, job) in sorted(current.items()):
-            if key in rows and not (args.only and args.again) or args.only and args.only.split(".")[-1] not in (str(p["id"]), p["name"], p["topic"]):
+            stands = key in rows and not args.again and not (args.changed and rows[key]["adapter"] != adapter)
+            if stands or wanted and not {str(p["id"]), p["name"], p["topic"]} & set(wanted):
                 continue
             raw, private = series.run(job) if series else run_job(args.system, python, args, home, job)
             log.write(json.dumps({"id": key[0], "way": key[1], **private}) + "\n")
@@ -279,15 +303,15 @@ def run(args):
             v = report(p, w, raw)
             rows[key] = {"id": key[0], "number": number(p), "way": key[1], **v, "answer": shown(raw), "date": datetime.date.today().isoformat(), "job": job_hash(job), "adapter": adapter, "raw": raw}
             print(line(p, w, rows[key]), flush=True)
-            write(path, {**head, "results": [rows[k] for k in sorted(rows)]})
+            write(folder_of_run, head, rows.values(), topics, p["topic"])
 
 
 def judge_again():
     """The stored answers under the present checker. Answers themselves don't change."""
     from report import report
     current, changed = {(p["id"], w["name"]): (p, w) for p in problems() for w in p["ways"]}, 0
-    for path in result_files():
-        d = json.loads(path.read_text())
+    for path in stored_runs():
+        d = load(path)
         d["results"] = [r for r in d["results"] if (r["id"], r["way"]) in current and job_hash(job_for(*current[r["id"], r["way"]])) == r["job"]]
         for r in d["results"]:
             p, w = current[r["id"], r["way"]]
@@ -297,7 +321,7 @@ def judge_again():
                 changed += 1
                 print(f"{d['name']}: {old} -> {line(p, w, r)}")
         d["edition_hash"] = edition_hash()
-        write(path, d)
+        write(path, d, d["results"], {p["id"]: p["topic"] for p, _ in current.values()})
     print(f"{changed} summaries changed")
 
 
@@ -306,7 +330,7 @@ def main():
     commands = args.add_subparsers(dest="command", required=True)
     r = commands.add_parser("run", help="run one system")
     r.add_argument("system", choices=sorted(p.parent.name for p in ROOT.glob("systems/*/system.json")))
-    r.add_argument("--only", help="one problem (its number, the last part of it, or its name) or one topic")
+    r.add_argument("--only", help="problems (number, last part of it, or name) or topics, with commas between them")
     r.add_argument("--python", help="an interpreter that already has the system")
     r.add_argument("--program", help="a program to use instead of the one that is found")
     r.add_argument("--again", action="store_true", help="also repeat what is stored; otherwise only new and changed problems run")

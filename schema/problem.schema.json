@@ -58,69 +58,13 @@
   },
   "topic": {
    "description": "One main topic; the table is in sections.json.",
-   "enum": [
-    "simplifying",
-    "equations",
-    "polynomial-systems",
-    "inequalities",
-    "linear-algebra",
-    "derivatives-and-series",
-    "limits",
-    "integrals",
-    "sums-and-products",
-    "transforms",
-    "special-functions",
-    "odes",
-    "pdes",
-    "tensors-and-curvature",
-    "vector-calculus",
-    "curves-and-surfaces",
-    "number-theory",
-    "combinatorics",
-    "recurrences",
-    "distributions",
-    "expectations",
-    "numeric-evaluation",
-    "fast-numeric-functions",
-    "code-generation",
-    "plotting",
-    "formal-proofs",
-    "cancelling"
-   ]
+   "type": "string"
   },
   "secondary_topics": {
    "type": "array",
    "uniqueItems": true,
    "items": {
-    "enum": [
-     "simplifying",
-     "equations",
-     "polynomial-systems",
-     "inequalities",
-     "linear-algebra",
-     "derivatives-and-series",
-     "limits",
-     "integrals",
-     "sums-and-products",
-     "transforms",
-     "special-functions",
-     "odes",
-     "pdes",
-     "tensors-and-curvature",
-     "vector-calculus",
-     "curves-and-surfaces",
-     "number-theory",
-     "combinatorics",
-     "recurrences",
-     "distributions",
-     "expectations",
-     "numeric-evaluation",
-     "fast-numeric-functions",
-     "code-generation",
-     "plotting",
-     "formal-proofs",
-     "cancelling"
-    ]
+    "type": "string"
    }
   },
   "subtopic": {
@@ -403,7 +347,8 @@
        "complex",
        "real",
        "integer",
-       "natural"
+       "natural",
+       "boolean"
       ]
      },
      "sign": {
@@ -427,7 +372,7 @@
      "type": "string"
     },
     "operation": {
-     "description": "One of schema/operations.json.",
+     "description": "One of schema/operations/.",
      "type": "string",
      "pattern": "^[a-z_]+$"
     }
