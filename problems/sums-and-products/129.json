@@ -137,11 +137,27 @@
  ],
  "approach": null,
  "check": {
-  "method": "computed"
+  "method": "computed",
+  "where": [
+   [
+    "eq",
+    [
+     "power",
+     -1,
+     "n"
+    ],
+    -1
+   ],
+   [
+    "gt",
+    "n",
+    0
+   ]
+  ]
  },
  "reference": {
   "kind": "direct",
-  "how": "The checker calculates the value from the definition."
+  "how": "The checker calculates the value from the definition, for odd n only: for even n the sum would start at a fraction."
  },
  "source": {
   "written_for": "Mathematica",

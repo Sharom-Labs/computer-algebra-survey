@@ -1147,11 +1147,12 @@
  ],
  "approach": null,
  "check": {
-  "method": "solutions"
+  "method": "solutions",
+  "none": "for general values of the parameters"
  },
  "reference": {
-  "kind": "direct",
-  "how": "The checker puts the solutions into the equations, and looks for others."
+  "kind": "derived",
+  "how": "The last two equations contain no unknown, and hold only for special points. Mathematica and sympy-Bela say so too."
  },
  "source": {
   "written_for": "Maple",

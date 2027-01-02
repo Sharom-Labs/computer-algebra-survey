@@ -477,11 +477,12 @@
  ],
  "approach": null,
  "check": {
-  "method": "solutions"
+  "method": "solutions",
+  "none": "for general values of the parameters"
  },
  "reference": {
-  "kind": "direct",
-  "how": "The checker puts the solutions into the equations, and looks for others."
+  "kind": "derived",
+  "how": "Six equations between 12 quantities, and a is the only unknown: five of them have to hold between the others already. Mathematica and sympy-Bela say so too."
  },
  "source": {
   "written_for": "Maxima",

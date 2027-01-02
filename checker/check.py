@@ -8,7 +8,7 @@ import signal
 
 import mpmath as mp
 
-from evaluate import Undefined, Unknown, binder, real, same, symbols, value
+from evaluate import Undefined, Unknown, binder, real, same, symbols, terms, value
 from exact import exact
 from expressions import parse, show, walk
 
@@ -52,7 +52,7 @@ def samples(problem, declared, wanted=12, ranges=None, seed=1):
                     x = mp.mpc(x, rng.uniform(-3, 3))
             env[name] = x
         try:
-            if all(value(a, env) for a in problem.get("assume", [])):
+            if all(value(a, env) for a in [*problem.get("assume", []), *problem.get("check", {}).get("where", [])]):
                 out.append(env)
         except Undefined:
             pass
@@ -453,20 +453,32 @@ def polynomial(e, u):
     return e[0] in ("add", "subtract", "negate", "multiply", "eq") and all(polynomial(x, u) for x in e[1:])
 
 
+def entries(eq):
+    """One equation for each entry of an equation between two written matrices."""
+    if eq[0] != "eq" or any(not isinstance(x, list) or x[0] != "matrix" for x in eq[1:]):
+        return [eq]
+    left, right = ([y for row in x[1:] for y in row[1:]] for x in eq[1:])
+    return [["eq", x, y] for x, y in zip(left, right)] if [len(x) for x in eq[1][1:]] == [len(x) for x in eq[2][1:]] else [eq]
+
+
 def solutions(problem, check, goal, answer, points, tolerance):
-    unknowns, equations = goal["unknowns"][1:], goal["equations"][1:]
+    unknowns, equations = goal["unknowns"][1:], [x for e in goal["equations"][1:] for x in entries(e)]
     params = set().union(*(symbols(e) for e in equations)) - set(unknowns)
     points = points if params else points[:1] or [{}]
     states = any(c.get("condition") not in (None, ["const", "true"]) for c in answer["cases"]) or any(conditional(x) for c in answer["cases"] for s in c.get("solutions", []) for x in s.values())
     says_all = all(c.get("complete", True) for c in answer["cases"])
     unstated, allowed = [], []  # families with letters that solve the equations, and give values that the problem doesn't allow for some of the letters
 
+    kind = {u: problem["symbols"].get(u, {}) for u in unknowns}
+
+    def tries(free):
+        """Values for the unknowns that an answer leaves free."""
+        rng = random.Random(5)
+        return [{u: value(tree(w[u]), {}) for u in free} for w in check.get("members", [])] + [{u: mp.mpf(rng.randint(-12, 12)) if kind[u].get("domain") in ("integer", "natural") else mp.mpf(rng.uniform(-6, 6)) for u in free} for _ in range(300)]
+
     def has_member(row, free, env):
         """Does the family give allowed values for all unknowns anywhere?"""
-        rng, kind = random.Random(5), {u: problem["symbols"].get(u, {}) for u in unknowns}
-        tries = [{u: value(tree(w[u]), {}) for u in free} for w in check.get("members", [])]
-        tries += [{u: mp.mpf(rng.randint(-12, 12)) if kind[u].get("domain") in ("integer", "natural") else mp.mpf(rng.uniform(-6, 6)) for u in free} for _ in range(300)]
-        for t in tries:
+        for t in tries(free):
             try:
                 if not any(outside(value(row[u], {**env, **t}), kind[u]) for u in unknowns):
                     return True
@@ -499,7 +511,10 @@ def solutions(problem, check, goal, answer, points, tolerance):
             # an unknown that is missing, or equal to itself, may have any value: take the one of this point
             free = [u for u in unknowns if s.get(u, u) == u]
             if len(free) < len(unknowns) and not any(u in symbols(s[u]) for u in unknowns if u not in free):
-                add({**s, **{u: u for u in free}}, {**env, **{u: here[u] for u in free}}, show(["list", *(s.get(u, u) for u in unknowns)]), free)
+                before = len(got)
+                for t in [{u: here[u] for u in free}, *tries(free)]:  # the first values that the answer's own condition allows
+                    if len(got) == before:
+                        add({**s, **{u: u for u in free}}, {**env, **t}, show(["list", *(s.get(u, u) for u in unknowns)]), free)
                 loose.extend(free)
         for family in case.get("families", []):
             for n in range(-4, 5):
@@ -513,7 +528,8 @@ def solutions(problem, check, goal, answer, points, tolerance):
                 except Undefined as error:
                     return f"{text[:120]} makes the equation undefined{where}: {error}", "", False
                 # relative to the size of the terms, because numbers such as exp(x) can be large
-                if not same(left, right, max(tolerance, mp.mpf(10) ** -12) * 100):
+                close = same(left, right, max(tolerance, mp.mpf(10) ** -12) * 100)
+                if not close and (mp.isinf(left) or mp.isinf(right) or abs(left - right) > 1e-25 * max(terms(x, {**env, **s}) for x in eq[1:])):
                     return f"{text[:120]} is not a solution{where}", "", False
             for u in unknowns:
                 d, x = problem["symbols"].get(u, {}), s[u]
@@ -532,6 +548,8 @@ def solutions(problem, check, goal, answer, points, tolerance):
             roots, whole = search(problem, goal, env)
             want = [{unknowns[0]: r} for r in roots]
         missing = [] if loose else [w for w in want if not any(all(same(s[u], w[u], max(tolerance, 1e-10)) for u in unknowns) for s, *_ in got)]
+        if loose and not got:
+            raise Undefined("found no values that the answer's own conditions allow")
         if loose:
             return "", "", False
         if missing and lost:
@@ -542,11 +560,15 @@ def solutions(problem, check, goal, answer, points, tolerance):
         if missing:
             return "", f"{text_of(missing[0], unknowns)}{where}", whole
         distinct = []
-        for s, *_ in got:
+        if len(got) > 500:  # too many to compare each with each
+            distinct = list({tuple(mp.nstr(s[u], 9) for u in unknowns): s for s, *_ in got}.values())
+        for s, *_ in got if not distinct else ():
             if not any(all(same(s[u], d[u], 1e-10) for u in unknowns) for d in distinct):
                 distinct.append(s)
         if "count" in check and len(distinct) < check["count"]:
             return "", f"only {len(distinct)} of {check['count']} solutions{where}", True
+        if not got and "none" in check:
+            return "", "", True
         if not got and not whole:
             raise Undefined("says that there is no solution, which we can't confirm")
         return "", "", whole or "count" in check
@@ -643,7 +665,7 @@ def in_interval(domain, t):
 def independent(row, names, variable, constants, env):
     """In how many independent directions the constants change the functions: the rank of the derivatives by the constants, at several
     places. C1*exp(x) + C2*exp(x) has two letters, but only one direction."""
-    places, h, table, rank = [env[variable] * (1 + mp.mpf(k) / 11) for k in range(3 * len(constants) + 2)], mp.mpf(10) ** -12, [], 0
+    places, h, table = [env[variable] * (1 + mp.mpf(k) / 11) for k in range(3 * len(constants) + 2)], mp.mpf(10) ** -12, []
     for c in constants:
         line = []
         for f in names:
@@ -655,6 +677,36 @@ def independent(row, names, variable, constants, env):
                 else:
                     line.append((up - down) / (2 * h))
         table.append(line)
+    return rank_of(table)
+
+
+def parts(row, names, variable, constants, env):
+    """The same rank for an answer that is a sum of one part for each constant. Each part is taken alone, because beside C1*10^300*f(x),
+    nothing is seen of C2*10^-300*g(x). 0 if the answer isn't such a sum."""
+    places, table, off = [env[variable] * (1 + mp.mpf(k) / 11) for k in range(3 * len(constants) + 2)], [[] for _ in constants], dict.fromkeys(constants, mp.mpf(0))
+    noise = []
+    for f in names:
+        for s in places:
+            try:
+                at = lambda **some: value(row[f], {**env, variable: s, **off, **some})
+                alone, rest = [at(**{c: env[c]}) for c in constants], at()
+                whole = value(row[f], {**env, variable: s})
+                if abs(whole - rest - sum(a - rest for a in alone)) > 1e-25 * max([abs(rest), *map(abs, alone)]):
+                    return 0
+            except Undefined:
+                continue
+            with mp.workdps(33):  # what is left of a part that is 0 is rounding, and comes out differently
+                again = [at(**{c: env[c]}) for c in constants]
+            noise += [k for k, (a, b) in enumerate(zip(alone, again)) if abs(a - b) > 1e-3 * abs(a - rest)]
+            for line, a in zip(table, alone):
+                line.append(a - rest)
+    largest = [max(map(abs, line), default=0) for line in table]
+    return rank_of([[x / m for x in line] for k, (line, m) in enumerate(zip(table, largest)) if m and k not in noise])
+
+
+def rank_of(table):
+    """The rank of a table with one line for each constant."""
+    rank = 0
     table = [list(column) for column in zip(*table) if None not in column]  # one row for each place, one column for each constant
     table = [[x / size for x in r] for r in table for size in [max((abs(x) for x in r), default=0)] if size > 1e-20]
     while table:  # elimination with the largest pivot
@@ -664,6 +716,18 @@ def independent(row, names, variable, constants, env):
         pivot, rank = table[i], rank + 1
         table = [[x - r[j] / pivot[j] * y for x, y in zip(r, pivot)] for k, r in enumerate(table) if k != i]
     return rank
+
+
+def follows(eq, env):
+    """Does the equation hold, as far as rounding can tell? With long polynomials, 40 digits can cancel completely."""
+    def holds():
+        left, right = (value(side, env) for side in eq[1:])
+        size = max(terms(side, env) for side in eq[1:])
+        return abs(left - right) <= 1e-15 * size or same(left, right, 1e-9) and size > 1e-9
+    if holds():
+        return True
+    with mp.workdps(150):
+        return holds()
 
 
 def ode(problem, check, goal, answer, points):
@@ -677,19 +741,29 @@ def ode(problem, check, goal, answer, points):
         declared = set(problem["symbols"]) | {t}
         constants = sorted(set().union(*(symbols(row[f]) for f in names)) - declared)
         states, rank = states or any(conditional(row[f]) for f in names), 0
-        for p in points:
+        for p in points[:3] if sum(1 for f in names for _ in walk(row[f])) > 1000 else points:  # a formula of several pages takes too long at every point
             env = {**p, **{c: mp.mpf(rng.uniform(0.2, 2)) for c in constants}}
             funcs = {f: (lambda s, f=f: value(row[f], {**env, t: s})) for f in names}
             try:
                 for eq in goal["equations"][1:]:
-                    left, right = (value(side, {**env, **funcs}) for side in eq[1:])
-                    if not same(left, right, 1e-9):
+                    if not follows(eq, {**env, **funcs}):
                         return found("no", "not known", correct_why=f"{names[0]} = {show(row[names[0]])[:120]} does not satisfy the equation at {t} = {mp.nstr(p[t], 5)}")
                 good += 1
             except Undefined:
                 continue
             if rank < len(constants):
                 rank = max(rank, independent(row, names, t, constants, env))
+            if check.get("linear") and p is points[0]:  # a mistake in one part may be invisible beside the others
+                for c in constants:
+                    alone = {**env, **dict.fromkeys(constants, mp.mpf(0)), c: env[c]}
+                    funcs = {f: (lambda s, f=f, alone=alone: value(row[f], {**alone, t: s})) for f in names}
+                    try:
+                        if not all(follows(eq, {**alone, **funcs}) for eq in goal["equations"][1:]):
+                            return found("no", "not known", correct_why=f"{names[0]} = {show(row[names[0]])[:120]} does not satisfy the equation at {t} = {mp.nstr(p[t], 5)} when only {c} isn't 0")
+                    except (Undefined, ZeroDivisionError):
+                        pass
+            if rank < len(constants) and check.get("linear"):
+                rank = max(rank, parts(row, names, t, constants, env))
         most = max(most, rank)
         for f, order, at, want in goal.get("initial", []):
             p = points[0]

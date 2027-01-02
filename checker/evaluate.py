@@ -38,7 +38,7 @@ F = {
     "polylog": mp.polylog, "gamma_upper": lambda s, x: gamma_upper(s, x), "gamma_lower": lambda s, x: mp.gammainc(s, 0, x),
     "bessel_j": mp.besselj, "bessel_y": mp.bessely, "bessel_i": mp.besseli, "bessel_k": mp.besselk,
     "min": min, "max": max, "fresnel_s": mp.fresnels, "fresnel_c": mp.fresnelc,
-    "elliptic_k": mp.ellipk, "elliptic_e": mp.ellipe, "elliptic_f": mp.ellipf, "elliptic_e_incomplete": mp.ellipe,
+    "elliptic_k": mp.ellipk, "elliptic_e": mp.ellipe, "elliptic_f": mp.ellipf, "elliptic_e_incomplete": mp.ellipe, "jacobi_am": lambda u, m: amplitude(u, m),
     "hyper": lambda a, b, z: mp.hyper(a, b, z),
     "real_cbrt": lambda x: mp.sign(x) * mp.cbrt(abs(x)),
 }
@@ -51,6 +51,15 @@ def real(x):
         if x.imag == 0 or abs(x.imag) <= mp.mpf(10) ** (-mp.mp.dps + 12) * (1 + abs(x.real)):
             return x.real
     return x
+
+
+def amplitude(u, m):
+    """The Jacobi amplitude am(u|m), the inverse of elliptic_f. For real u and m < 1 it grows without jumps."""
+    sn, cn = mp.ellipfun("sn", u, m=m), mp.ellipfun("cn", u, m=m)
+    if mp.im(u) or mp.im(m):
+        return -mp.j * mp.log(cn + mp.j * sn)
+    angle = mp.atan2(mp.re(sn), mp.re(cn))
+    return angle + 2 * mp.pi * mp.floor((u + 2 * mp.ellipk(m)) / (4 * mp.ellipk(m))) if m < 1 else angle
 
 
 def gamma_upper(s, x):

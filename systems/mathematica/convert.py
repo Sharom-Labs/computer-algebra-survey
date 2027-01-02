@@ -18,6 +18,7 @@ HEADS = {
 BACK = {v: k for k, v in HEADS.items() if k not in ("digamma", "gamma_upper", "subtract", "divide", "negate", "exp", "real_cbrt")}
 RELATIONS = ("Equal", "Unequal", "Less", "LessEqual", "Greater", "GreaterEqual")
 WRITE, READ = {}, {}  # filled by the areas: {head: function(w, arguments)} and {Wolfram head: function(r, arguments)}
+RECIPROCAL = {"ArcSec": "arccos", "ArcCsc": "arcsin", "ArcSech": "arcosh", "ArcCsch": "arsinh", "ArcCoth": "artanh"}  # the same function of 1/x
 ONE_ARGUMENT = ("Erf", "Erfc", "Zeta", "EllipticK", "LogGamma", "Factorial", "PolyGamma")
 
 
@@ -105,6 +106,8 @@ class Reader:
                 return r([head[1], *a])
             if head[0] in ("C", "K") and len(head) == 2:  # C[1][x - t]: an arbitrary function
                 return ["call", f"F{head[1]}", *map(r, a)]
+            if head[0] == ["Derivative", 1] and head[1] == "Abs" and len(a) == 1:  # Abs'[u]: the derivative left undone
+                return ["at", ["derivative", ["abs", "t"], "t", 1], "t", r(a[0])]
             return ["opaque", "applied", *map(r, a)]
         if head in self.names.back:
             return ["call", self.names.back[head], *map(r, a)]
@@ -161,6 +164,10 @@ class Reader:
             return ["digamma", r(a[0])]
         if head == "ProductLog":
             return ["lambert_w", *([0] if len(a) == 1 else []), *map(r, a)]
+        if head in RECIPROCAL and len(a) == 1:
+            return [RECIPROCAL[head], ["divide", 1, r(a[0])]]
+        if head == "JacobiAmplitude" and len(a) == 2:
+            return ["jacobi_am", r(a[0]), r(a[1])]
         if head == "Log" and len(a) == 2:
             return ["divide", ["log", r(a[1])], ["log", r(a[0])]]
         if head == "ArcTan" and len(a) == 2:
@@ -177,6 +184,9 @@ class Reader:
             return ["hyper", ["list"], ["list", r(a[0])], r(a[1])]
         if head == "HypergeometricPFQ":
             return ["hyper", ["list", *map(r, a[0][1:])], ["list", *map(r, a[1][1:])], r(a[2])]
+        if head.startswith("Hypergeometric") and head.endswith("Regularized"):  # divided by the gamma functions of the lower parameters
+            plain = r([head.removesuffix("Regularized"), *a])
+            return plain if plain[0] == "opaque" else ["divide", plain, ["multiply", 1, *(["gamma", b] for b in plain[2][1:])]]
         if head == "ExpIntegralE":
             return ["multiply", ["power", r(a[1]), ["subtract", r(a[0]), 1]], ["gamma_upper", ["subtract", 1, r(a[0])], r(a[1])]]
         if head == "CubeRoot" or head == "Surd" and a[1] == 3:

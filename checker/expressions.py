@@ -24,7 +24,7 @@ HEADS = {
     "digamma": (1, 1), "polygamma": (2, 2), "polylog": (2, 2), "gamma_upper": (2, 2), "gamma_lower": (2, 2),
     "bessel_j": (2, 2), "bessel_y": (2, 2), "bessel_i": (2, 2), "bessel_k": (2, 2),  # (order, argument)
     "binomial": (2, 2), "min": (1, None), "max": (1, None), "hyper": (3, 3),  # hyper([a1, ...], [b1, ...], z)
-    "elliptic_k": (1, 1), "elliptic_e": (1, 1), "elliptic_f": (2, 2), "elliptic_e_incomplete": (2, 2),  # parameter m, not modulus k
+    "elliptic_k": (1, 1), "elliptic_e": (1, 1), "elliptic_f": (2, 2), "elliptic_e_incomplete": (2, 2), "jacobi_am": (2, 2),  # parameter m, not modulus k
     "fresnel_s": (1, 1), "fresnel_c": (1, 1),
     "call": (2, None),        # call(f, x): an unknown function; text y(t)
     "derivative": (3, 3),     # derivative(body, variable, order)

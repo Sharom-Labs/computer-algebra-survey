@@ -21,7 +21,7 @@ import re
 
 import mpmath as mp
 from check import conditional, found, same, special_points, tree
-from evaluate import Undefined, Unknown, symbols, value
+from evaluate import Undefined, Unknown, symbols, terms, value
 from expressions import HEADS as KNOWN
 from expressions import heads, show, walk
 
@@ -151,7 +151,7 @@ def _differs(goal, member, env):
     where = ", ".join(f"{v} = {mp.nstr(env[v], 5)}" for v in member.variables)
     for eq in goal["equations"][1:]:
         left, right = value(eq[1], full), value(eq[2], full)
-        if not same(left, right, 1e-9):
+        if not same(left, right, 1e-9) and abs(left - right) > 1e-15 * max(terms(x, full) for x in eq[1:]):  # terms of 10^300 leave more than 0
             return f"does not satisfy {show(eq)[:100]} at {where}"
     for eq in goal.get("conditions", ["list"])[1:]:
         if "at" in heads(eq) and _holds_at_the_edge(eq, member.signs, full):

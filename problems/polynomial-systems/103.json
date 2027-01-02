@@ -264,11 +264,12 @@
  ],
  "approach": null,
  "check": {
-  "method": "solutions"
+  "method": "solutions",
+  "none": "for general values of the parameters"
  },
  "reference": {
-  "kind": "direct",
-  "how": "The checker puts the solutions into the equations, and looks for others."
+  "kind": "derived",
+  "how": "Three points have one circle through them, and its radius is a only for special points. Mathematica and sympy-Bela say so too."
  },
  "source": {
   "written_for": "Maxima",

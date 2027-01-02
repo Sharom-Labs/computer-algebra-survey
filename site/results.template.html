@@ -14,7 +14,7 @@ a { color: var(--link); } .soft { color: var(--soft); } .small { font-size: 14px
 .notice { border: 1px solid var(--partly); border-radius: 8px; padding: 10px 14px; margin: 16px 0; }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
-.systems { table-layout: fixed; min-width: 760px; } .systems thead th:first-child { width: 27%; } .systems thead th:nth-child(2) { width: 90px; }
+.systems { table-layout: fixed; min-width: max(760px, calc(310px + var(--n) * 108px)); } .many .systems thead th:first-child { width: 220px; } .many .scroll:has(.systems) { width: min(1400px, 96vw); margin-left: 50%; transform: translateX(-50%); } .choose { display: flex; flex-wrap: wrap; gap: 6px 16px; border: 0; padding: 0; margin: 10px 0 14px; } .choose legend { float: left; margin-right: 16px; padding: 0; color: var(--soft); } .choose input { accent-color: var(--link); margin: 0 4px 0 0; } .systems thead th:first-child { width: 27%; } .systems thead th:nth-child(2) { width: 90px; }
 th, td { border-bottom: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
 thead th { color: var(--soft); font-weight: 600; font-size: 14px; } tbody th { font-weight: 500; }
 button { font: inherit; color: inherit; background: none; border: 1px solid transparent; border-radius: 6px; padding: 1px 7px; cursor: pointer; text-align: left; }
@@ -30,18 +30,20 @@ code { font: 14px/1.5 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
 dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 8px 0; } dt { color: var(--soft); } dd { margin: 0; }
 .area { background: #1d2b3d; border-left: 4px solid var(--link); font-size: 18px; }
 #topics td .open button, #clumsy td .open button { padding: 0 1px; }
-.open { font-size: 12.5px; color: var(--soft); padding-left: 7px; }
-@media (max-width: 600px) { .systems { min-width: 640px; } .systems tr > :first-child { position: sticky; left: 0; z-index: 1; } .systems th[scope=row], .systems thead th:first-child { background: var(--page); } dl { grid-template-columns: 1fr; } dd { margin-bottom: 6px; } }
+.many .systems td { padding-inline: 3px; } .many .systems td button { font-size: 14px; padding: 0 3px; white-space: nowrap; } .open { font-size: 12.5px; color: var(--soft); padding-left: 7px; }
+.many .systems td .open { padding-left: 3px; font-size: 12px; } .many .systems td .open button { font-size: 12px; padding: 0; }
+@media (max-width: 600px) { .systems { min-width: calc(280px + var(--n) * 120px); } .many .scroll:has(.systems) { width: auto; margin: 0; transform: none; } .many .systems thead th:first-child { width: 170px; } .systems tr > :first-child { position: sticky; left: 0; z-index: 1; } .systems th[scope=row], .systems thead th:first-child { background: var(--page); } dl { grid-template-columns: 1fr; } dd { margin-bottom: 6px; } }
 </style>
 </head>
 <body>
 <main>
 <h1>{{name}}</h1>
 <p class="soft" id="edition"></p>
-<p><a href="index.html">Progress of the survey</a></p>
+<p><a id="progress" href="index.html">Progress of the survey</a></p>
 <div class="notice" id="trial" hidden>This is a draft, and the counts are <strong>not success rates</strong>: most problems were picked by hand, and those can't show which system is better.</div>
 <p>We make sympy-Bela and Verin, and use this survey to improve them.</p>
 <h2>Topics</h2>
+<fieldset class="choose" id="choose"><legend>Systems in the tables</legend></fieldset>
 <div class="filters"><label>Origin <select id="from"></select></label></div>
 <p>Each problem counts once for each system, and every number is out of all problems of its row. If the author's way was clumsy, the better way counts here. Choose a number to see the problems.</p>
 <div class="scroll"><table id="topics" class="systems"></table></div>
@@ -74,6 +76,27 @@ function el(tag, attributes = {}, ...children) {
   e.append(...children.filter(c => c !== null && c !== undefined));
   return e;
 }
+const wantedSystems = (new URLSearchParams(location.search).get('systems') || '').split(',').filter(id => D.systems.some(s => s.system === id));
+let chosen = wantedSystems.length ? wantedSystems : D.shown;
+const columns = () => D.systems.filter(s => chosen.includes(s.system));
+function choose() {
+  const ids = columns().map(s => s.system), query = ids.join() === D.shown.join() ? '' : '?systems=' + ids.join();
+  document.body.style.setProperty('--n', ids.length); document.body.classList.toggle('many', ids.length > 4);
+  $('progress').setAttribute('href', 'index.html' + query);
+  $('choose').replaceChildren(el('legend', {}, 'Systems in the tables'), ...D.systems.map(s => {
+    const box = el('input', {type: 'checkbox', value: s.system, click: () => {
+      chosen = box.checked ? [...chosen, s.system] : chosen.filter(id => id !== s.system);
+      unpick();
+      const query = choose();
+      try { history.replaceState(null, '', location.pathname + query + location.hash); } catch (e) { /* a page opened from a file */ }
+      grids(); tables(); list();
+      $('choose').querySelector(`[value=${s.system}]`).focus();
+    }});
+    box.checked = ids.includes(s.system); box.disabled = box.checked && ids.length === 1;
+    return el('label', {}, box, ' ' + s.name);
+  }));
+  return query;
+}
 let picked = null;
 function unpick() { if (picked) picked.button.setAttribute('aria-pressed', 'false'); picked = null; }
 function cell(rows, system, stateOf, label) {
@@ -96,26 +119,26 @@ function cell(rows, system, stateOf, label) {
   if (open.length) td.append(el('div', {class: 'open'}, ...open, ')'));
   return td;
 }
-const head = first => el('thead', {}, el('tr', {}, ...first.map(t => el('th', {scope: 'col'}, t)), ...D.systems.map(s => el('th', {scope: 'col'}, `${s.name} ${s.version}`))));
+const head = first => el('thead', {}, el('tr', {}, ...first.map(t => el('th', {scope: 'col'}, t)), ...columns().map(s => el('th', {scope: 'col'}, `${s.name} ${s.version}`))));
 function grids() {
   const body = el('tbody'), from = $('from').value;
   let area = null;
   for (const [key, topic] of Object.entries(D.sections.topics)) {
     const rows = D.problems.filter(p => p.topic === key && (!from || p.origin === from));
-    if (topic.group !== area) body.append(el('tr', {}, el('th', {scope: 'colgroup', colspan: 2 + D.systems.length, class: 'area'}, `${topic.number.split('.')[0]} ${area = topic.group}`)));
+    if (topic.group !== area) body.append(el('tr', {}, el('th', {scope: 'colgroup', colspan: 2 + columns().length, class: 'area'}, `${topic.number.split('.')[0]} ${area = topic.group}`)));
     body.append(el('tr', {}, el('th', {scope: 'row', title: topic.meaning}, `${topic.number} ${topic.title}`), el('td', {class: 'soft'}, number(rows.length)),
-      ...D.systems.map(s => rows.length ? cell(rows, s, stands, topic.title) : el('td', {class: 'soft'}, 'none yet'))));
+      ...columns().map(s => rows.length ? cell(rows, s, stands, topic.title) : el('td', {class: 'soft'}, 'none yet'))));
   }
   $('topics').replaceChildren(head(['Topic', 'Problems']), body);
 }
 function tables() {
   const rows = D.problems.filter(p => p.approach), two = el('tbody');
   for (const [name, label] of [['author', "The author's way"], ['better', 'A better way']])
-    two.append(el('tr', {}, el('th', {scope: 'row'}, label), el('td', {class: 'soft'}, number(rows.length)), ...D.systems.map(s => cell(rows, s, byWay(name), label.toLowerCase()))));
-  $('clumsy').append(head(['Asked', 'Problems']), two);
+    two.append(el('tr', {}, el('th', {scope: 'row'}, label), el('td', {class: 'soft'}, number(rows.length)), ...columns().map(s => cell(rows, s, byWay(name), label.toLowerCase()))));
+  $('clumsy').replaceChildren(head(['Asked', 'Problems']), two);
   const facts = el('tbody');
   for (const s of D.systems) facts.append(el('tr', {}, el('th', {scope: 'row'}, s.name), ...[s.version, s.build === 'release' ? 'release' : 'debug', s.machine, s.dates.join(', ')].map(t => el('td', {}, t))));
-  $('systems').append(el('thead', {}, el('tr', {}, ...['System', 'Version', 'Build', 'Machine', 'Date'].map(t => el('th', {scope: 'col'}, t)))), facts);
+  $('systems').replaceChildren(el('thead', {}, el('tr', {}, ...['System', 'Version', 'Build', 'Machine', 'Date'].map(t => el('th', {scope: 'col'}, t)))), facts);
 }
 function all(a) {
   const facts = el('dl'), n = a.notes || {};
@@ -163,7 +186,7 @@ choices('difficulty', Object.keys(D.sections.difficulties).map(k => [k, k]));
 for (const id of ['origin', 'from']) choices(id, Object.entries(D.sections.origins).filter(([k]) => D.problems.some(p => p.origin === k)).map(([k, v]) => [k, v.title]));
 $('from').addEventListener('change', grids);
 $('reset').addEventListener('click', () => { unpick(); for (const k of FILTERS) $(k).value = ''; list(); });
-grids(); tables(); list();
+choose(); grids(); tables(); list();
 // #2.2.3, #3, and the older #P0003 all find problem 3
 const asked = location.hash && Number(location.hash.slice(1).replace(/^P/, '').split('.').pop());
 const wantedProblem = asked && D.problems.find(p => p.id === asked), target = wantedProblem && $(wantedProblem.number);

@@ -109,11 +109,11 @@
  ],
  "approach": null,
  "check": {
-  "method": "computed"
+  "method": "no_limit"
  },
  "reference": {
-  "kind": "direct",
-  "how": "The checker calculates the value from the definition."
+  "kind": "derived",
+  "how": "For real n the argument grows without bound and continuously, so the sine takes every value from -1 to 1 again and again. (For integers n alone it would be sqrt(2)/2.) Mathematica and sympy-Bela say so too."
  },
  "source": {
   "written_for": "Mathematica",

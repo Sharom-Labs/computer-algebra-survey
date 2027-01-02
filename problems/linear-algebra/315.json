@@ -98,11 +98,12 @@
  ],
  "approach": null,
  "check": {
-  "method": "solutions"
+  "method": "solutions",
+  "none": "for general values of the parameters"
  },
  "reference": {
-  "kind": "direct",
-  "how": "The checker puts the solutions into the equations, and looks for others."
+  "kind": "derived",
+  "how": "The equations say y = 3 and y = 1."
  },
  "source": {
   "written_for": "Maxima",

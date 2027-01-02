@@ -181,11 +181,12 @@
  ],
  "approach": null,
  "check": {
-  "method": "solutions"
+  "method": "solutions",
+  "none": "for general values of the parameters"
  },
  "reference": {
-  "kind": "direct",
-  "how": "The checker puts the solutions into the equations, and looks for others."
+  "kind": "derived",
+  "how": "The second equation doesn't contain the unknown, and holds only for N = m*g/cos(phi)."
  },
  "source": {
   "written_for": "SymPy",

@@ -87,6 +87,10 @@
   "4173 direct": {
    "call": "UnitConvert[Quantity[100, \"Watts\"]/Quantity[5, \"Radians\"/\"Seconds\"], \"Newtons\"*\"Meters\"]",
    "numbers": "Gives $Failed and UnitConvert::compat. Without the radian it gives 20 N m, which is right, because the radian is 1 in the SI."
+  },
+  "306 direct": {
+   "call": "Solve[(3 (4157/500) 200/30)^5 30^7 - pk^5 Va2^7 == 0 && (5 (4157/500) 300/40)^5 40^7 - pk^5 Vb2^7 == 0 && pk Va2 - 3 (4157/500) Ta2 == 0 && pk Vb2 - 5 (4157/500) Tb2 == 0 && Va2 + Vb2 - 70 == 0, {Ta2, Tb2, pk, Va2, Vb2}]",
+   "numbers": "The first of 35 solutions has pk = -199.24 - 144.76 i, Va2 = 22.661, and Ta2 = 1.27*10^8 + 1.27*10^8 i, the same with machine numbers, 20, and 60 digits. The third equation needs Ta2 = pk*Va2/24.942 = -181.02 - 131.52 i. The other 34 solutions are right."
   }
  },
  "bela": {

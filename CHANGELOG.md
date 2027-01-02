@@ -18,6 +18,10 @@ Not frozen; anything may still change.
 - A refusal is never wrong: a system that declines a question which has an answer "says it can't".
 - Notes on results that are left out begin with "missing:", so that nobody takes them for the answer.
 - Two corrections to the checker, both in favor of a system: a case that a system leaves unsolved was read as "no solution", and a condition on very small numbers, such as a coefficient of 10^-14 that isn't 0, was taken for one on 0.
+- Both pages let a reader choose which systems their tables show. The choice is part of the address.
+- "No solution" counts as right where the problem has none for general values of its parameters (eight random problems say so now).
+- Mathematica has now run the 238 problems drawn at random.
+- The checker judges each part of a general solution alone as well, tests families at values that their own conditions allow, and measures rounding against the size of the terms.
 - Mathematica has now run the practical features, except what the table says.
 - Mathematica has now run all problems of differential equations, mechanics, and geometry.
 - Verin has now run all 238 problems drawn at random.

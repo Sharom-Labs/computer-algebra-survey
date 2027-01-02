@@ -14,6 +14,7 @@ GROUPS = {"right": "right", "wrong": "wrong", **dict.fromkeys(("as asked", "lose
 GAP, UNCONFIRMED = "not supported yet", "not confirmed yet"  # by the survey: neither right nor wrong
 OPEN = [("wait", "not run yet"), ("gap", GAP), ("check", "perhaps wrong")]  # ours, not the system's: the part of the bar for what is unknown
 SHORT = {"wait": "not run", "gap": "unsupported", "check": "perhaps wrong"}
+SHOWN = ("mathematica", "bela", "verin")  # the systems that both pages show at first; a reader can choose others
 STATES = {"done": "Done", "now": "In work", "next": "Later"}
 FIELDS = [("are correct", lambda r: r["correct"] == "yes"), ("are not correct", lambda r: r["correct"] == "no"), ("are not correct, and come without any warning or condition", lambda r: r["correct"] == "no" and not r["claims"]),
           ("lose accuracy by rounding", lambda r: bool(r["notes"].get("accuracy_why"))), ("leave out results", lambda r: r["complete"] == "some missing"), ("drop a condition", lambda r: r["conditions"] == "dropped"), ("state conditions that are too narrow", lambda r: r["conditions"] == "needlessly narrow"),
@@ -35,10 +36,15 @@ def build():
         if d["edition_hash"] != edition_hash():
             raise SystemExit(f"{path.name} belongs to other problems, rules, or checker: run it again, or judge it again")
         stored.append(d)
-    stored.sort(key=lambda d: (json.loads((ROOT / "systems" / d["system"] / "system.json").read_text())["made_by_us"], d["name"].lower()))
+    stored.sort(key=lambda d: (json.loads((ROOT / "systems" / d["system"] / "system.json").read_text())["made_by_us"], d["system"] != "mathematica", d["name"].lower()))
     results_page(sections, records, stored)
     progress_page(sections, records, stored)
     print(f"2 pages: {len(records)} problems, {len(stored)} systems")
+
+
+def shown(stored):
+    """What both pages start with: the systems of SHOWN that have results, or all if there are none of them."""
+    return [d["system"] for d in stored if d["system"] in SHOWN] or [d["system"] for d in stored]
 
 
 def state(r):
@@ -73,7 +79,7 @@ def results_page(sections, records, stored):
     kept = ("id", "name", "title", "topic", "secondary_topics", "subtopic", "difficulties", "origin", "origin_kind", "wanted", "text", "approach")
     rows = [{**{k: p[k] for k in kept if k in p}, "number": full_number(p), **({"notes": n} if (n := re.sub(r" *Level: \w+\.", "", p.get("notes", "")).strip()) else {}), "reference": p["reference"], "stands": {s: x[p["id"]][0] for s, x in stands.items()}, "ways": [{"name": w["name"], "text": w["text"], "answers": answers.get(p["id"], {}).get(w["name"], {})} for w in p["ways"]],
              "for": p["source"]["written_for"], "site": p["source"]["site"], "url": p["source"]["url"], "license": p["source"]["license"]} for p in records]
-    data = {"edition": EDITION, "trial": SURVEY["trial"], "hash": edition_hash(), "systems": systems, "problems": rows, "sections": sections}
+    data = {"edition": EDITION, "trial": SURVEY["trial"], "hash": edition_hash(), "systems": systems, "shown": shown(stored), "problems": rows, "sections": sections}
     fill("results.template.html", "results.html", name=SURVEY["name"], data=json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"))
 
 
@@ -98,17 +104,21 @@ def progress_page(sections, records, stored):
     points = [p for p in records if p["topic"] not in questions]  # the problems of the others are the evidence for the answers in words
     total, titles, names = len(records), {p["id"]: p["title"] for p in records}, dict(LABELS + OPEN)
 
+    def each(make, tag="td"):
+        """One cell for each system, marked with it, so that the page can show some systems and hide others."""
+        return "".join(f'<{tag} data-s="{d["system"]}"' + make(d, s) + f"</{tag}>" for d, s in zip(stored, stands))
+
     def cell(stand, ids):
         """Every system's number is out of all problems of the row, so that the numbers of a row can be compared."""
         if not ids:
-            return '<td class="empty">–</td>'
+            return ' class="empty">–'
         c = Counter(stand[i][0] for i in ids)
         title = ", ".join(f"{label.lower()}: {c[k]}" for k, label in LABELS + OPEN if c[k])
         bar = "".join(f'<i class="{k}" style="flex:{c[k]}"></i>' for k, _ in LABELS if c[k])
         unknown = sum(c[k] for k, _ in OPEN)
         bar += f'<i class="unknown" style="flex:{unknown}"></i>' if unknown else ""
         rest = ", ".join(f"{c[k]:,} {SHORT[k]}" for k, _ in OPEN if c[k])
-        return f'<td><span class="n">{c["right"]:,} of {len(ids):,} right</span><span class="bar" title="{title}">{bar}</span>{f'<small class="dim">({rest})</small>' if rest else ""}</td>'
+        return f'><span class="n">{c["right"]:,} of {len(ids):,} right</span><span class="bar" title="{title}">{bar}</span>{f'<small class="dim">({rest})</small>' if rest else ""}'
 
     def assessed(key, system):
         """(the answer in words, or None; the entry)"""
@@ -119,20 +129,20 @@ def progress_page(sections, records, stored):
         x, a = assessed(key, system)
         text = x["text"] if x else questions[key].get("not_yet", "Not assessed yet")
         line = a.get("line") or ""
-        return f'<td class="{"say" if x else "say empty"}"><span>{escape(text)}</span>' + (f'<small class="dim">{escape(line)}</small>' if line.rstrip(".") != text else "") + "</td>"
+        return f' class="{"say" if x else "say empty"}"><span>{escape(text)}</span>' + (f'<small class="dim">{escape(line)}</small>' if line.rstrip(".") != text else "")
 
     def behind(key):
         """The question, the possible answers with their rules, and what each answer rests on."""
         q = questions[key]
-        given = {x["key"]: [d["name"] for d in stored if (assessed(key, d["system"])[0] or {}).get("key") == x["key"]] for x in q["answers"]}
-        rules = "".join(f'<li class="rule"><span><strong>{escape(x["text"])}</strong>{f' <span class="dim">({escape(", ".join(given[x["key"]]))})</span>' if given[x["key"]] else ""}</span><span>{escape(x["rule"])} <span class="dim">{escape(x["why"])}</span></span></li>' for x in q["answers"])
+        given = {x["key"]: [d for d in stored if (assessed(key, d["system"])[0] or {}).get("key") == x["key"]] for x in q["answers"]}
+        rules = "".join(f'<li class="rule"><span><strong>{escape(x["text"])}</strong>{"".join(f' <span class="dim" data-s="{d["system"]}">({escape(d["name"])})</span>' for d in given[x["key"]])}</span><span>{escape(x["rule"])} <span class="dim">{escape(x["why"])}</span></span></li>' for x in q["answers"])
         out = f'<p class="ask">{escape(q["question"])}</p><p class="dim">The answer comes from this list, by these rules. The highest one whose rule is met applies.' + (f' {escape(q["measured"])}' if "measured" in q else "") + (f' {escape(q["counts"])}' if "counts" in q else "") + (f' The kinds: {escape(", ".join(q["kinds"]))}.' if "kinds" in q else "") + f"</p><ul>{rules}</ul>"
         for d in stored:
             x, a = assessed(key, d["system"])
             if not a.get("link") and not a.get("problems") and not a.get("measured"):
                 continue
             seen = ", ".join(f'<a href="results.html#{numbers[i]}">{numbers[i]}</a>' for i in a.get("problems", []))
-            out += f'<p><strong>{escape(d["name"])}</strong>: ' + (f'{escape(a["measured"])} ' if a.get("measured") else "") + (f'<a href="{escape(a["link"])}">Documentation</a>' if a.get("link") else "") + (f'{"; problems" if a.get("link") else "Problems"} {seen}' if seen else "") + ".</p>"
+            out += f'<p data-s="{d["system"]}"><strong>{escape(d["name"])}</strong>: ' + (f'{escape(a["measured"])} ' if a.get("measured") else "") + (f'<a href="{escape(a["link"])}">Documentation</a>' if a.get("link") else "") + (f'{"; problems" if a.get("link") else "Problems"} {seen}' if seen else "") + ".</p>"
         return out
 
     topics, area = "", None
@@ -142,23 +152,23 @@ def progress_page(sections, records, stored):
             inside = [p["id"] for p in points if sections["topics"][p["topic"]]["group"] == area]
             apart = [v["number"] for k, v in sections["topics"].items() if v["group"] == area and k in questions]
             number = f"<td>{len(inside):,}</td>" if inside else '<td class="empty">none yet</td>'
-            topics += ("</tbody>" if topics else "") + f'<tbody class="sec"><tr class="area"><th scope="rowgroup"><button aria-expanded="true">{t["number"].split(".")[0]} {area}</button></th><td></td>' + "".join(f'<th>{escape(d["name"])}</th>' for d in stored) + "</tr>"
-            topics += f'<tr class="sub"><th scope="row">Subtotal{f'<small class="dim">without {apart[0]} to {apart[-1]}, which are assessed in words</small>' if apart else ""}</th>{number}' + "".join(cell(s, inside) for s in stands) + "</tr>"
+            topics += ("</tbody>" if topics else "") + f'<tbody class="sec"><tr class="area"><th scope="rowgroup"><button aria-expanded="true">{t["number"].split(".")[0]} {area}</button></th><td></td>' + each(lambda d, s: f'>{escape(d["name"])}', "th") + "</tr>"
+            topics += f'<tr class="sub"><th scope="row">Subtotal{f'<small class="dim">without {apart[0]} to {apart[-1]}, which are assessed in words</small>' if apart else ""}</th>{number}' + each(lambda d, s: cell(s, inside)) + "</tr>"
             if t["number"].startswith("0."):
-                topics += "".join(f'<tr class="topic"><th scope="row"><a href="#{k}">{text}</a></th><td class="empty">table</td>' + '<td></td>' * len(stored) + "</tr>" for k, text in (("facts", "Facts about each system"), ("functions", "How many functions there are to choose from")))
+                topics += "".join(f'<tr class="topic"><th scope="row"><a href="#{k}">{text}</a></th><td class="empty">table</td>' + each(lambda d, s: ">") + "</tr>" for k, text in (("facts", "Facts about each system"), ("functions", "How many functions there are to choose from")))
         ids = [p["id"] for p in records if p["topic"] == key]
         number = f"<td>{len(ids):,}</td>" if ids else '<td class="empty">none yet</td>'
         name = f'<button aria-expanded="false" aria-controls="t-{key}">{t["number"]} {t["title"]}</button>' if ids else f'{t["number"]} {t["title"]}'
         if key in questions:
             number = '<td class="empty">in words</td>'
-        topics += f'<tr class="topic"><th scope="row" title="{escape(t["meaning"])}">{name}</th>{number}' + "".join(words(key, d["system"]) if key in questions else cell(s, ids) for d, s in zip(stored, stands)) + "</tr>"
+        topics += f'<tr class="topic"><th scope="row" title="{escape(t["meaning"])}">{name}</th>{number}' + each(lambda d, s: words(key, d["system"]) if key in questions else cell(s, ids)) + "</tr>"
         if ids:
-            rows = "".join(f'<li><span class="what"><span class="dim">{numbers[i]}</span> <a href="results.html#{numbers[i]}">{escape(titles[i])}</a></span><span>' + "".join(f'<span class="v"><i class="{s[i][0]}"></i>{escape(d["name"])}: {names[s[i][0]].lower()}</span>' for d, s in zip(stored, stands)) + "</span></li>" for i in ids)
-            topics += f'<tr id="t-{key}" class="open" hidden><td colspan="{2 + len(stored)}">{behind(key) + "<p>The problems behind it:</p>" if key in questions else ""}<ul>{rows}</ul></td></tr>'
-    topics += f'</tbody><tbody><tr class="total"><th scope="row">All{f'<small class="dim">without the topics in words</small>' if questions else ""}</th><td>{len(points):,}</td>' + "".join(cell(s, [p["id"] for p in points]) for s in stands) + "</tr></tbody>"
-    judged = [[s[p["id"]][1] for p in points if s[p["id"]][0] in dict(LABELS)] for s in stands]
-    fields = "".join(f'<tr><th scope="row">{text}</th>' + "".join(f"<td>{sum(map(test, rows)):,} of {len(points):,}</td>" for rows in judged) + "</tr>" for text, test in FIELDS)
-    fields += '<tr><th scope="row" class="dim">(unknown: not run yet, or the survey can\'t test them yet)</th>' + "".join(f'<td class="dim">({len(points) - len(rows):,} of {len(points):,})</td>' for rows in judged) + "</tr>"
+            rows = "".join(f'<li><span class="what"><span class="dim">{numbers[i]}</span> <a href="results.html#{numbers[i]}">{escape(titles[i])}</a></span><span>' + each(lambda d, s: f' class="v"><i class="{s[i][0]}"></i>{escape(d["name"])}: {names[s[i][0]].lower()}', "span") + "</span></li>" for i in ids)
+            topics += f'<tr id="t-{key}" class="open" hidden><td colspan="{2 + len(shown(stored))}">{behind(key) + "<p>The problems behind it:</p>" if key in questions else ""}<ul>{rows}</ul></td></tr>'
+    topics += f'</tbody><tbody><tr class="total"><th scope="row">All{f'<small class="dim">without the topics in words</small>' if questions else ""}</th><td>{len(points):,}</td>' + each(lambda d, s: cell(s, [p["id"] for p in points])) + "</tr></tbody>"
+    judged = {d["system"]: [s[p["id"]][1] for p in points if s[p["id"]][0] in dict(LABELS)] for d, s in zip(stored, stands)}
+    fields = "".join(f'<tr><th scope="row">{text}</th>' + each(lambda d, s: f">{sum(map(test, judged[d["system"]])):,} of {len(points):,}") + "</tr>" for text, test in FIELDS)
+    fields += '<tr><th scope="row" class="dim">(unknown: not run yet, or the survey can\'t test them yet)</th>' + each(lambda d, s: f' class="dim">({len(points) - len(judged[d["system"]]):,} of {len(points):,})') + "</tr>"
     origins = ""
     for key, o in sections["origins"].items():
         here = Counter(p.get("origin_kind") for p in records if p["origin"] == key)
@@ -174,9 +184,9 @@ def progress_page(sections, records, stored):
     for d in stored:
         for r in d["results"]:
             if r["summary"] == GAP:
-                reasons.setdefault((d["name"], gap_of(r)), []).append(numbers[r["id"]])
-    gap_rows = "".join(f'<tr><th scope="row">{escape(name)}</th><td>{escape(why)}</td><td>{len(set(ids)):,}</td><td>' + ", ".join(f'<a href="results.html#{i}">{i}</a>' for i in sorted(set(ids))[:6]) + (" and more" if len(set(ids)) > 6 else "") + "</td></tr>"
-                       for (name, why), ids in sorted(reasons.items(), key=lambda x: (-len(set(x[1])), x[0])))
+                reasons.setdefault((d["system"], d["name"], gap_of(r)), []).append(numbers[r["id"]])
+    gap_rows = "".join(f'<tr data-s="{system}"><th scope="row">{escape(name)}</th><td>{escape(why)}</td><td>{len(set(ids)):,}</td><td>' + ", ".join(f'<a href="results.html#{i}">{i}</a>' for i in sorted(set(ids))[:6]) + (" and more" if len(set(ids)) > 6 else "") + "</td></tr>"
+                       for (system, name, why), ids in sorted(reasons.items(), key=lambda x: (-len(set(x[1])), x[0])))
     facts = json.loads((ROOT / "site/facts.json").read_text())
 
     for d in stored:  # said once: where a topic has an answer in words, the table of facts points to it
@@ -198,6 +208,7 @@ def progress_page(sections, records, stored):
     figures = [(f"{total:,}", "problems so far"), (f"{dozen} of {topics_all}", f"topics with at least a dozen problems; {len(filled)} have one or more"), (f"{real:,}", "from questions, messages, notebooks, and scripts"), (f"{total - real:,}", "from tests and textbooks")]
     fill("index.template.html", "index.html", chosen=f"{by_hand:,} problems were picked by hand to try out the method" + (f", and {total - by_hand:,} were drawn at random from collected programs" if total > by_hand else ""),
          figures="".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in figures), goal_text=f"{dozen} of {topics_all} topics have at least a dozen problems", goal_width=f"{100 * dozen / topics_all:.1f}",
-         legend="".join(f'<span><i class="{k}"></i>{label}</span>' for k, label in [*LABELS, ("unknown", "Unknown: not run yet, or the survey can't test it yet")]), systems="".join(f'<th scope="col">{escape(d["name"])} <span class="dim">{escape(d["version"])}</span></th>' for d in stored),
+         legend="".join(f'<span><i class="{k}"></i>{label}</span>' for k, label in [*LABELS, ("unknown", "Unknown: not run yet, or the survey can't test it yet")]), systems=each(lambda d, s: f' scope="col">{escape(d["name"])} <span class="dim">{escape(d["version"])}</span>', "th"),
+         choose="".join(f'<label><input type="checkbox" value="{d["system"]}"{" checked" if d["system"] in shown(stored) else ""}> {escape(d["name"])}</label>' for d in stored), columns=str(len(shown(stored))), hide=",".join(f'[data-s="{d["system"]}"]' for d in stored if d["system"] not in shown(stored)) or "[data-s='']",
          topics=topics, unconfirmed=unconfirmed, fields=fields, gaps=gap_rows or '<tr><td colspan="4">none</td></tr>', facts=table, facts_read=facts["read"], api=api, api_note=facts["api"]["note"], references=references, origins=origins, milestones="".join(f'<li><span class="s-{s}">{STATES[s]}</span><span>{escape(a)}<small>{escape(b)}</small></span></li>' for s, a, b in plan["milestones"]),
          collections="".join(f'<li style="grid-template-columns:1fr"><span>{escape(a)}<small>{escape(b)}</small></span></li>' for a, b in plan["collections"]), updated=plan["updated"])

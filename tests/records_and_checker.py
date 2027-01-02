@@ -67,7 +67,7 @@ def spoil_completeness(problem, a):
     if a["kind"] == "values":
         a["values"].pop()
         return a
-    if a["kind"] != "solutions":
+    if a["kind"] != "solutions" or "none" in problem["check"]:
         return None
     if problem["problem"]["operation"] == "solve_ode":
         row = next((s for c in a["cases"] for s in c.get("solutions", [])), None)
@@ -88,7 +88,7 @@ def spoil_completeness(problem, a):
             if f["complete"] == "some missing" or f["correct"] == "no":
                 return a
             c["solutions"].insert(k, taken)
-    c["solutions"].pop()
+    next(c for c in a["cases"] if len(c.get("solutions", [])) > 1)["solutions"].pop()
     return a
 
 
@@ -230,6 +230,8 @@ def main():
                 faults.append(f"{where}: the problem changed since the run")
             new = judged(d["system"], p, way, r["raw"])
             faults += [f"{where}: {k} is stored as {r[k]}, but is now {v}" for k, v in new.items() if r[k] != v]
+            if "none" in p["check"]:  # an answer for a special case can't be tested at ordinary points
+                continue
             if new["correct"] != "yes" or r["raw"]["steps"][-1]["kind"] == "none":
                 continue
             answer = lambda: copy.deepcopy(r["raw"]["steps"][-1])
@@ -267,6 +269,23 @@ def main():
     cases = [{"condition": parse("a != 0"), "solutions": [], "complete": False}, {"condition": parse("a = 0"), "solutions": [], "complete": True}]
     if (got := report(one, {"name": "direct"}, {"steps": [{"name": "s1", "kind": "solutions", "cases": cases}]})["summary"]) != "partly answered":
         faults.append(f"a case left unsolved is judged: {got}")
+    none = {"steps": [{"name": "s1", "kind": "solutions", "cases": [{"solutions": [], "complete": True}]}]}
+    for why, wanted in ((None, "not supported yet"), ("for general values of the parameters", "right")):
+        two = question("solve", {"method": "solutions", **({"none": why} if why else {})}, {k: {"domain": "complex"} for k in "xa"}, equations="[x = a, x = 1]", unknowns="[x]")
+        if (got := report(two, {"name": "direct"}, none)["summary"]) != wanted:
+            faults.append(f"no solution, and the record says {why}: {got}, not {wanted}")
+    for factor, wanted in ((1, "right"), (2, "wrong")):  # terms of 10^300 that cancel
+        steep = question("solve_ode", {"method": "ode", "constants": 1, "linear": True}, {"x": {"domain": "real"}}, equations=parse("[derivative(y(x), x, 1) = y(x)]", ["y"]), functions=["y"], variable="x")
+        steep["functions"] = ["y"]
+        answer_ = {"steps": [{"name": "s1", "kind": "solutions", "cases": [{"solutions": [{"y": parse(f"C1*10^300*exp({factor}*x)")}], "complete": True}]}]}
+        if (got := report(steep, {"name": "direct"}, answer_)["summary"]) not in (wanted, "not confirmed yet"):
+            faults.append(f"10^300*exp({factor}*x) for y' = y is judged: {got}, not {wanted}")
+    flat = question("solve_ode", {"method": "ode", "constants": 2, "linear": True}, {"x": {"domain": "real"}}, equations=parse("[derivative(y(x), x, 2) = y(x)]", ["y"]), functions=["y"], variable="x")
+    flat["functions"] = ["y"]
+    for text, wanted in (("C1*10^300*exp(x) + C2*10^-300*exp(-x)", "right"), ("C1*10^300*exp(x) + C2*10^-300*exp(x)", "results missing"), ("C1*exp(x) + C2*(sin(x)^2 + cos(x)^2 - 1)", "results missing")):
+        answer_ = {"steps": [{"name": "s1", "kind": "solutions", "cases": [{"solutions": [{"y": parse(text)}], "complete": True}]}]}
+        if (got := report(flat, {"name": "direct"}, answer_)["summary"]) != wanted:
+            faults.append(f"{text} for y'' = y is judged: {got}, not {wanted}")
     faults += uneven_rows(everything) + unfounded_assessments(sections, everything)
     known = {"x + 1": 2, "-x": 1, "1/2": 1, "sqrt(x)": 2, "exp(-x^2)": 3, "2*sin(x)/3": 4, "1/x": 2}
     faults += [f"size of {k} is {size(tree(k))}, not {n}" for k, n in known.items() if size(tree(k)) != n]

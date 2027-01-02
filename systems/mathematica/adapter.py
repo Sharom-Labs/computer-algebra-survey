@@ -58,7 +58,8 @@ survey$step[name_, body_] := Module[{start, answer, seconds, numbers, messages, 
   answer = body;
   seconds = TimeUsed[] - start;
   messages = Union[ToString[#, InputForm] & /@ Drop[$MessageList, said]];
-  numbers = answer /. q_Root /; NumericQ[q] :> With[{n = N[q, 45]}, n /; True];
+  numbers = answer /. q_Root /; NumericQ[q] :> With[{n = N[q, 300]}, n /; True];  (* long formulas in a root can cancel most of its digits *)
+  numbers = numbers /. x : (_Real | _Complex) /; 60 < Precision[x] < Infinity :> With[{n = N[x, 45]}, n /; True];
   WriteString["stdout", "\n@@{\"name\":\"" <> name <> "\",\"used\":\"" <> survey$used <> "\",\"milliseconds\":" <> ToString[Round[1000 seconds]] <> ",\"text\":\"" <> survey$text[answer] <> "\",\"messages\":[" <> StringRiffle[("\"" <> # <> "\"") & /@ messages, ","] <> "],\"tree\":" <> With[{n = numbers}, survey$tree[n]] <> "}\n"];
   answer];
 survey$used = "";
@@ -310,7 +311,7 @@ NOT_STARTED = 75  # survey.py stores nothing then: the problem stays "not run ye
 def patiently(path, limit=None):
     """Starts a kernel and returns it with its first line of ours. The license allows only a few kernels at a time: one that ends
     before its first line never started, which says nothing about a problem, so we wait and try again."""
-    for _ in range(60):
+    for _ in range(600):  # often, because another run takes a free license at once
         kernel = start(path, limit)
         if not path:
             try:
@@ -324,7 +325,7 @@ def patiently(path, limit=None):
                 return kernel, line
         kernel.wait()
         print("@@waiting", file=sys.stderr, flush=True)  # survey.py doesn't count this time
-        time.sleep(20)
+        time.sleep(2)
     sys.exit(NOT_STARTED)
 
 

@@ -34,7 +34,7 @@
  },
  "symbols": {
   "v_pi": {
-   "domain": "complex"
+   "domain": "real"
   },
   "y": {
    "domain": "real"

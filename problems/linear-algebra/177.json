@@ -153,11 +153,12 @@
  "approach": null,
  "check": {
   "method": "solutions",
-  "tolerance": 1e-09
+  "tolerance": 1e-09,
+  "none": "for general values of the parameters"
  },
  "reference": {
-  "kind": "direct",
-  "how": "The checker puts the solutions into the equations, and looks for others."
+  "kind": "derived",
+  "how": "a*x^2 = 0 gives a = 0 unless x = 0, and the last equation gives a = 1/2. Mathematica and sympy-Bela say so too."
  },
  "source": {
   "written_for": "Sage",

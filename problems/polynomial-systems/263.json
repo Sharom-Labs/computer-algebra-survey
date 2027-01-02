@@ -213,11 +213,22 @@
  "approach": null,
  "check": {
   "method": "solutions",
-  "members": [{"b": "20", "g": "30", "f": "46", "t": "2", "go": "1", "sa": "8", "result": "57"}]
+  "members": [
+   {
+    "b": "20",
+    "g": "30",
+    "f": "46",
+    "t": "2",
+    "go": "1",
+    "sa": "8",
+    "result": "57"
+   }
+  ],
+  "count": 10813
  },
  "reference": {
-  "kind": "direct",
-  "how": "The checker puts the solutions into the equations, and looks for others."
+  "kind": "derived",
+  "how": "The checker puts the solutions into the equations, and counts them. Going through all positive integers for b, go, and f gives 10,813 solutions; g, sa, t, and result follow from them."
  },
  "source": {
   "written_for": "SymPy",

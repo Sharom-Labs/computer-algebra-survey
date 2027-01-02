@@ -31,7 +31,7 @@
  },
  "symbols": {
   "x": {
-   "domain": "complex"
+   "domain": "real"
   }
  },
  "functions": [],
