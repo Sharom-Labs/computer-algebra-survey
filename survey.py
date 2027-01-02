@@ -128,7 +128,8 @@ def not_started():
 def run_job(system, python, args, home, job):
     path = [ROOT / "checker", ROOT / "systems/shared", *([Path(args.library).resolve()] if args.library else [])]
     env = {"PATH": "/usr/bin:/bin", "HOME": home, "RAYON_NUM_THREADS": "1", "PYTHONHASHSEED": "0", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONIOENCODING": "utf-8", "PYTHONPATH": ":".join(map(str, path)),
-           **({"SURVEY_PROGRAM": args.program} if args.program else {})}
+           **({"SURVEY_PROGRAM": args.program} if args.program else {}),
+           **{k: os.environ[k] for k in json.loads((ROOT / "systems" / system / "system.json").read_text()).get("environment", []) if k in os.environ}}
     # start_new_session: only this process group, which we started, is ever stopped
     # files for the output, because a pipe takes only 64 KB until someone reads it, and a longer answer would wait forever
     output, errors = tempfile.TemporaryFile("w+", encoding="utf-8", errors="replace"), tempfile.TemporaryFile("w+", encoding="utf-8", errors="replace")

@@ -5,5 +5,6 @@
   "build": "debug",
   "install": null,
   "made_by_us": true,
-  "how": "No package is published yet. Build the Python package from the commit above, then give its interpreter: python3 survey.py run verin --python PATH"
+  "how": "No package is published yet. Build the Python package from the commit above, then give its interpreter: python3 survey.py run verin --python PATH. For proofs, install Lean with elan, build the folder lean-check/lean, and name it in VERIN_LEAN_PROJECT",
+  "environment": ["VERIN_LEAN_PROJECT"]
 }

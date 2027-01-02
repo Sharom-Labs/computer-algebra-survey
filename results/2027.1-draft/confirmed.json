@@ -1,5 +1,13 @@
 {
  "mathematica": {
+  "56 direct": {
+   "call": "DSolve[{D[u[S, t], t] == v^2 S^2/2 D[u[S, t], {S, 2}] + r S D[u[S, t], S] - r u[S, t], u[S, 0] == Max[S - K, 0]}, u[S, t], {S, t}]",
+   "numbers": "At S = 1.1, K = 1, t = 0.7, r = 0.2, v = 0.3, the formula gives -0.6333. The Black-Scholes formula gives 0.2535."
+  },
+  "62 direct": {
+   "call": "DSolve[{D[u[x, t], t] == D[u[x, t], {x, 2}], u[x, 0] == Cos[2 x], Derivative[1, 0][u][0, t] == 0, Derivative[1, 0][u][Pi, t] == 0}, u[x, t], {x, t}]",
+   "numbers": "The answer is a sum of zeros. At x = 1.1, t = 0.7, exp(-4 t) cos(2 x) is -0.0358. The same for the region form of DSolve and for DSolveValue."
+  },
   "1157 direct": {
    "call": "RSolve[{k[n + 1] == (1 - a) k[n]^a, k[0] == k0}, k[n], n]",
    "numbers": "At a = 2/5, k0 = 3/2, n = 2, the formula gives -0.4222 + 0.3068 i. Step by step it is 0.5219."
@@ -11,14 +19,6 @@
   "1159 direct": {
    "call": "RSolve[{u[n + 1] == -Sum[u[j] u[n - j], {j, 0, n}], u[0] == a}, u[n], n]",
    "numbers": "The formula gives u(0) = -a, but u(0) = a was given."
-  },
-  "56 direct": {
-   "call": "DSolve[{D[u[S, t], t] == v^2 S^2/2 D[u[S, t], {S, 2}] + r S D[u[S, t], S] - r u[S, t], u[S, 0] == Max[S - K, 0]}, u[S, t], {S, t}]",
-   "numbers": "At S = 1.1, K = 1, t = 0.7, r = 0.2, v = 0.3, the formula gives -0.6333. The Black-Scholes formula gives 0.2535."
-  },
-  "62 direct": {
-   "call": "DSolve[{D[u[x, t], t] == D[u[x, t], {x, 2}], u[x, 0] == Cos[2 x], Derivative[1, 0][u][0, t] == 0, Derivative[1, 0][u][Pi, t] == 0}, u[x, t], {x, t}]",
-   "numbers": "The answer is a sum of zeros. At x = 1.1, t = 0.7, exp(-4 t) cos(2 x) is -0.0358. The same for the region form of DSolve and for DSolveValue."
   },
   "4019 direct": {
    "call": "Compile[{a, x}, Evaluate[D[ArcSin[a^x], x]]][0.999999, 0.001]",
@@ -59,6 +59,18 @@
   "4040 fortran": {
    "call": "FortranForm[Surd[x, 3]]",
    "numbers": "Gives Surd(x,3). gfortran: function 'surd' has no type. Fortran has no such function."
+  },
+  "4047 fortran": {
+   "call": "FortranForm[x/15511210043330985984000000 + x^2/2954312706550833698643]",
+   "numbers": "Gives x/1.5511210043330986e25 + x**2/2.9543127065508336e21, without d0, which Fortran reads with 7 digits. At x = 3 the code gives 3.0465872857e-21; with d0 it is 3.0465872381e-21."
+  },
+  "4141 direct": {
+   "call": "Put[1 + x + x^3/7 + Log[2 + x] + Sin[x]^5, file], and Get of the first 18 characters",
+   "numbers": "The file is \"1 + x + x^3/7 + Lo\", and Get gives 1 + Lo + x + x^3/7 without a message."
+  },
+  "4173 direct": {
+   "call": "UnitConvert[Quantity[100, \"Watts\"]/Quantity[5, \"Radians\"/\"Seconds\"], \"Newtons\"*\"Meters\"]",
+   "numbers": "Gives $Failed and UnitConvert::compat. Without the radian it gives 20 N m, which is right, because the radian is 1 in the SI."
   }
  },
  "bela": {
@@ -70,13 +82,17 @@
    "call": "solve([4*u - 3*v + 4*w + 3*z - 1, -3*u - 4*v + 3*w - 4*z], [u, v, w, z], dict=True), with integer symbols",
    "numbers": "With w = z = 0, the answer gives u = 4/25."
   },
+  "2188 direct": {
+   "call": "residue(gamma(z), z, -n), with a nonnegative integer n",
+   "numbers": "Gives 0. With n = 0, the same function gives 1."
+  },
   "2254 direct": {
    "call": "P(Abs(X - Y) > Rational(1, 2)), with X and Y uniform from 0 to 1",
    "numbers": "Gives 0. The two triangles where |X - Y| > 1/2 have the area 1/8 each, so it is 1/4."
   },
-  "2188 direct": {
-   "call": "residue(gamma(z), z, -n), with a nonnegative integer n",
-   "numbers": "Gives 0. With n = 0, the same function gives 1."
+  "3128 direct": {
+   "call": "ImplicitRegion((x, y, z), x**2 + y**2 - x**2*z + y**2*z + z**2 - 1).rational_parametrization(('t', 's'))",
+   "numbers": "For t = s = 1 it gives (-1.0606602, 0.35355339, -2.0606602). There, the left side of the equation is 6.557, not 0."
   },
   "4017 direct": {
    "call": "lambdify(r, elliptic_k(r/2))(0)",
@@ -126,10 +142,6 @@
    "call": "fcode(real_root(x, 3), standard=2008, source_format='free'), with a real x",
    "numbers": "Gives merge(cmplx(0d0, 0d0), x/abs(x), ...). gfortran: the first two arguments of merge must have the same type. The same with assign_to."
   },
-  "4045 fortran": {
-   "call": "fcode(Piecewise(..., (1/(sign(y) - y), abs(y) < 1), ...), assign_to='result', standard=2008, source_format='free')",
-   "numbers": "Gives merge(cmplx(0d0, 0d0), y/abs(y), ...) for sign(y). gfortran: the first two arguments of merge must have the same type."
-  },
   "4042 c": {
    "call": "ccode(51*(sqrt(1 + Rational(408, 103)*x**3 + 4*x**6/10609) - 1)/x**3)",
    "numbers": "Compiled and run at x = 1e-4, the code gives 101.01253. With 60 digits it is 101.00971."
@@ -146,13 +158,13 @@
    "call": "rust_code(51*(sqrt(1 + Rational(408, 103)*x**3 + 4*x**6/10609) - 1)/x**3)",
    "numbers": "Gives (...).sqrt() - 1. rustc: cannot subtract a whole number from f64."
   },
+  "4045 fortran": {
+   "call": "fcode(Piecewise(..., (1/(sign(y) - y), abs(y) < 1), ...), assign_to='result', standard=2008, source_format='free')",
+   "numbers": "Gives merge(cmplx(0d0, 0d0), y/abs(y), ...) for sign(y). gfortran: the first two arguments of merge must have the same type."
+  },
   "4088 direct": {
    "call": "simplify(Add(*[cos(k*x)/sin((k + 1)*x)**2/(2 + cos(k*x)) for k in range(1, 13)])), and Ctrl-C after 7 s",
    "numbers": "Still running after 32 more seconds of processor time. Ctrl-C in the first 5 s stops it at once."
-  },
-  "3128 direct": {
-   "call": "ImplicitRegion((x, y, z), x**2 + y**2 - x**2*z + y**2*z + z**2 - 1).rational_parametrization(('t', 's'))",
-   "numbers": "For t = s = 1 it gives (-1.0606602, 0.35355339, -2.0606602). There, the left side of the equation is 6.557, not 0."
   }
  }
 }

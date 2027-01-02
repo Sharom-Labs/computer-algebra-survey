@@ -191,7 +191,7 @@ def calculate_units(system, step, results):
 
 
 def show_steps(system, step, results):
-    raise NotOffered("steps of a derivation", "no such name in the package at this commit")
+    raise NotOffered("steps of a derivation", "`recording.trace` lists the engine's calls, with one step from the question to the answer")
 
 
 OPERATIONS = {"parallel": lambda *a: (None, described(parallel(*a)[1])), "grow": grow, "save": save, "open_saved": open_saved, "calculate_units": calculate_units, "show_steps": show_steps}

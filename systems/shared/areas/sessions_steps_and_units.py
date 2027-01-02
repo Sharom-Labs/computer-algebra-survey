@@ -1,6 +1,6 @@
 """Several questions at once, large expressions, saved files, derivations, and units with SymPy's interface.
 
-Several at once: threads and processes as Python's own library offers them. Sizes: each in a process of its own (session.py). Saving: pickle.
+Several at once: threads and processes as Python's own library offers them. Sizes: each in a process of its own (session.py). Saving: the package's own file format, or pickle.
 Steps: integral_steps, for antiderivatives only. Units: sympy.physics.units with convert_to.
 """
 import json
@@ -111,12 +111,20 @@ def grow(system, step, results):
     return None, session.grow(system, step, TOGETHER)
 
 
+def file_format():
+    """The package's own file format, where it has one. Otherwise pickle, which the documentation of Python calls unsafe for files from others."""
+    package = sys.modules[type(S.Integer(1)).__module__.split(".")[0]]
+    if hasattr(package, "to_bytes"):
+        return "to_bytes", package.to_bytes, package.from_bytes
+    return "pickle", pickle.dumps, pickle.loads
+
+
 def save(system, step, results):
-    """Saved with pickle, which the documentation of Python calls unsafe for files from others."""
     e = system.run(step["first"], {})[0] if "first" in step else make(system, step["grow"]["build"], step["grow"]["size"]) if "grow" in step else system.build(step["of"], {})
     with tempfile.TemporaryDirectory() as folder:
         file, mark = Path(folder) / "saved", Path(folder) / "mark"
-        data = pickle.dumps(e)
+        name, dumps, _ = file_format()
+        data = dumps(e)
         if step.get("damaged") == "cut":
             data = data[:len(data) // 2]
         elif step.get("damaged") == "changed":
@@ -128,12 +136,12 @@ def save(system, step, results):
         line = session.reader(child).get()
         session.stop(child)
         got = line["opened"] if line else {"error": f"the new process ended with exit {child.returncode}", "after": None, "then": []}
-        return None, {"kind": "saved", "format": "pickle", "before": system.read(e) if not isinstance(e, (list, tuple)) else ["list", *map(system.read, e)], "ran_code": mark.exists() if step.get("runs_code") else None, "says_safe": False, **got}
+        return None, {"kind": "saved", "format": name, "before": system.read(e) if not isinstance(e, (list, tuple)) else ["list", *map(system.read, e)], "ran_code": mark.exists() if step.get("runs_code") else None, "says_safe": False, **got}
 
 
 def opened(system, job):
     try:
-        e = pickle.loads(Path(job["open"]).read_bytes())
+        e = file_format()[2](Path(job["open"]).read_bytes())
         after = ["list", *map(system.read, e)] if isinstance(e, (list, tuple)) else system.read(e)
     except Exception as error:
         return {"error": f"{type(error).__name__}: {error}"[:200], "after": None, "then": []}

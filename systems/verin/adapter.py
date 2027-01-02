@@ -32,7 +32,7 @@ class Verin:
 
     def __init__(self, declared, functions, assume, options):
         self.options = options
-        self.symbols, self.back, self.facts, self.letter = {}, {}, [], next(Verin.letters)
+        self.declared, self.symbols, self.back, self.facts, self.letter = declared, {}, {}, [], next(Verin.letters)
         # Plain two-letter names, so that printing never turns part of a name into a subscript.
         for k, (name, d) in enumerate(declared.items()):
             alias = self.letter + ALPHABET[k % 24] + "q" * (k // 24)

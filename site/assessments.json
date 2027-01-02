@@ -1,5 +1,5 @@
 {
- "about": "Quick assessments of the practical topics 0.5 to 0.12. Each topic has one question and a fixed list of answers, from worst to best. The highest answer whose rule is met applies. The questions, the answers, and the rules are the same for every system. `why` gives the reason for a limit: what a user notices. `systems` stays empty until the questions are approved.",
+ "about": "Quick assessments of the practical topics 0.5 to 0.12. Each topic has one question and a fixed list of answers, from worst to best. The highest answer whose rule is met applies. The questions, the answers, and the rules are the same for every system. `why` gives the reason for a limit: what a user notices. `systems` has the answer of each system, or null if it isn't known yet, one line, a link to the documentation, and the ids of the problems that show it.",
  "topics": [
   {
    "topic": "formal-proofs",
@@ -139,7 +139,7 @@
     {
      "key": "medium",
      "text": "What a program generates",
-     "rule": "At least half of our problems work at their middle size, mostly about 10,000 terms, letters, digits, or levels.",
+     "rule": "At least half of our problems work at their middle size, mostly about 10,000 terms, symbols, digits, or nesting levels.",
      "why": "Generated expressions of ordinary projects have this size."
     },
     {
@@ -163,7 +163,7 @@
     {
      "key": "no",
      "text": "No, or not exactly",
-     "rule": "No documented way brings our results back exactly the same. Text that loses something, such as digits or the facts about a letter, is here.",
+     "rule": "No documented way brings our results back exactly the same. Text that loses something, such as digits or the assumptions about a symbol, is here.",
      "why": "You have to calculate again, or check what was lost."
     },
     {
@@ -185,7 +185,7 @@
      "why": "You never go on with a wrong value without knowing it."
     }
    ],
-   "counts": "Any documented way counts, also the system's own text form, if the results come back exactly the same: same value, same form, same facts about the letters."
+   "counts": "Any documented way counts, also the system's own text form, if the results come back exactly the same: same value, same form, same assumptions about the symbols."
   },
   {
    "topic": "showing-steps",
@@ -256,5 +256,247 @@
    ]
   }
  ],
- "systems": {}
+ "systems": {
+  "mathematica": {
+   "formal-proofs": {
+    "answer": "none",
+    "line": "It proves equations from axioms, but only in its own proof format.",
+    "link": "https://reference.wolfram.com/language/ref/FindEquationalProof.html",
+    "problems": [
+     4063,
+     4074
+    ]
+   },
+   "cancelling": {
+    "answer": "late",
+    "line": "Everything tested stops; one long numerical evaluation takes seconds.",
+    "link": "https://reference.wolfram.com/language/tutorial/InterruptingCalculations.html",
+    "problems": [
+     4085,
+     4079,
+     4088
+    ]
+   },
+   "parallelism": {
+    "answer": "some",
+    "line": "Numerical matrices use four threads; expanding a polynomial uses one.",
+    "link": "https://reference.wolfram.com/language/guide/ParallelComputing.html",
+    "problems": [
+     4094,
+     4100
+    ],
+    "measured": "Eigenvalues of a 2,500 by 2,500 matrix of decimals: four threads with 6.6, 4.9, 4.8, and 4.3 s of processor time. Expanding a 28th power of a sum: one thread."
+   },
+   "speed": {
+    "answer": null,
+    "line": "Not timed yet.",
+    "link": null,
+    "problems": []
+   },
+   "expression-size": {
+    "answer": "large",
+    "line": "Usually a million terms or symbols; very deep nesting crashes it.",
+    "link": "https://reference.wolfram.com/language/tutorial/MemoryManagement.html",
+    "problems": [
+     4118,
+     4126,
+     4130,
+     4124
+    ]
+   },
+   "saving-and-loading": {
+    "answer": "trusted",
+    "line": "Results come back exactly, but opening a file runs its code.",
+    "link": "https://reference.wolfram.com/language/ref/DumpSave.html",
+    "problems": [
+     4131,
+     4140,
+     4141
+    ]
+   },
+   "showing-steps": {
+    "answer": null,
+    "line": "Steps come from Wolfram|Alpha over the internet; not tested yet.",
+    "link": "https://reference.wolfram.com/language/ref/WolframAlpha.html",
+    "problems": []
+   },
+   "units": {
+    "answer": "complete",
+    "line": "Broad set of units; refuses meters plus seconds; converts temperatures.",
+    "link": "https://reference.wolfram.com/language/guide/Units.html",
+    "problems": [
+     4159,
+     4166,
+     4171,
+     4173
+    ]
+   }
+  },
+  "bela": {
+   "formal-proofs": {
+    "answer": "none",
+    "line": "It gives no proofs.",
+    "link": "https://github.com/Sharom-Labs/Bela",
+    "problems": [
+     4063,
+     4074
+    ]
+   },
+   "cancelling": {
+    "answer": "sometimes",
+    "line": "Nearly everything stops, but a long simplification ran on.",
+    "link": "https://github.com/Sharom-Labs/Bela/blob/main/docs/user/independent-calls.md",
+    "problems": [
+     4088,
+     4079,
+     4084
+    ]
+   },
+   "parallelism": {
+    "answer": "asked",
+    "line": "One thread, unless you call set_num_threads or the _many functions.",
+    "link": "https://github.com/Sharom-Labs/Bela/blob/main/docs/user/independent-calls.md",
+    "problems": [
+     4092,
+     4100
+    ],
+    "measured": "Simplifying a matrix after set_num_threads(4): 0.95 s on other threads, and none on them before. An integer determinant and an expansion stay on one thread."
+   },
+   "speed": {
+    "answer": null,
+    "line": "Not timed yet.",
+    "link": null,
+    "problems": []
+   },
+   "expression-size": {
+    "answer": "medium",
+    "line": "Sums of a million terms work; nesting 10,000 deep doesn't.",
+    "link": "https://docs.sympy.org/latest/modules/core.html",
+    "problems": [
+     4118,
+     4121,
+     4122,
+     4130
+    ]
+   },
+   "saving-and-loading": {
+    "answer": "checked",
+    "line": "Its own file format keeps assumptions and detects damage.",
+    "link": "https://github.com/Sharom-Labs/Bela/blob/main/docs/user/saving.md",
+    "problems": [
+     4131,
+     4134,
+     4140,
+     4141
+    ]
+   },
+   "showing-steps": {
+    "answer": "one",
+    "line": "Antiderivatives only, by integral_steps.",
+    "link": "https://docs.sympy.org/latest/modules/integrals/integrals.html",
+    "problems": [
+     4149,
+     4150,
+     4156
+    ]
+   },
+   "units": {
+    "answer": "convert",
+    "line": "Converts well, but lets meters plus seconds stand; no °C or °F.",
+    "link": "https://docs.sympy.org/latest/modules/physics/units/index.html",
+    "problems": [
+     4161,
+     4166,
+     4167,
+     4159
+    ]
+   }
+  },
+  "verin": {
+   "formal-proofs": {
+    "answer": "several",
+    "line": "Lean checks its identities, equations, and limits; not sums or integrals.",
+    "link": "https://github.com/Sharom-Labs/Verin/blob/main/docs/design/certification.md",
+    "problems": [
+     4066,
+     4068,
+     4069,
+     4072,
+     4074,
+     4075
+    ]
+   },
+   "cancelling": {
+    "answer": "at-once",
+    "line": "Every calculation tested stopped within a second.",
+    "link": "https://github.com/Sharom-Labs/Verin/blob/main/docs/design/settings-workspaces-cache.md",
+    "problems": [
+     4079,
+     4084,
+     4087,
+     4088,
+     4089
+    ]
+   },
+   "parallelism": {
+    "answer": "some",
+    "line": "Two threads for integer determinants and inverses; one for the rest.",
+    "link": "https://github.com/Sharom-Labs/Verin/blob/main/docs/design/parallelism.md",
+    "problems": [
+     4094,
+     4100
+    ],
+    "measured": "Determinant of a 300 by 300 matrix of integers: 2.4 s on one thread and 0.65 s on another. Products and powers of polynomials: one thread."
+   },
+   "speed": {
+    "answer": null,
+    "line": "Not timed yet.",
+    "link": null,
+    "problems": []
+   },
+   "expression-size": {
+    "answer": "medium",
+    "line": "Sums of a million terms work; nesting stops at 20,480 levels.",
+    "link": "https://github.com/Sharom-Labs/Verin/blob/main/docs/design/expression-depth.md",
+    "problems": [
+     4118,
+     4126,
+     4122,
+     4124
+    ]
+   },
+   "saving-and-loading": {
+    "answer": "checked",
+    "line": "Files never run code, and damaged files are refused.",
+    "link": "https://github.com/Sharom-Labs/Verin/blob/main/docs/design/formats.md",
+    "problems": [
+     4131,
+     4134,
+     4140,
+     4141
+    ]
+   },
+   "showing-steps": {
+    "answer": "none",
+    "line": "It records its calls, but not the rules between them.",
+    "link": "https://github.com/Sharom-Labs/Verin/blob/main/docs/design/certification.md",
+    "problems": [
+     4146,
+     4150
+    ]
+   },
+   "units": {
+    "answer": "checked",
+    "line": "Refuses wrong units; knows °C and °F, but no miles or bars.",
+    "link": "https://github.com/Sharom-Labs/Verin/blob/main/docs/design/units.md",
+    "problems": [
+     4159,
+     4166,
+     4167,
+     4170,
+     4171
+    ]
+   }
+  }
+ }
 }
