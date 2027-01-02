@@ -1,0 +1,360 @@
+{
+ "id": 4095,
+ "name": "parallel-equation-with-many-numbers",
+ "title": "One equation for many numbers",
+ "since": "2027.1",
+ "topic": "parallelism",
+ "secondary_topics": [],
+ "subtopic": "several at once",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Solve the same equation for 1,000 to 10,000 sets of numbers, with several workers. Ours has 40.",
+ "text": "One equation for many numbers: 40 questions",
+ "problem": {
+  "operation": "parallel",
+  "jobs": [
+   {
+    "operation": "solve",
+    "equations": [
+     "list",
+     [
+      "eq",
+      [
+       "divide",
+       "n",
+       [
+        "add",
+        "x",
+        2
+       ]
+      ],
+      [
+       "divide",
+       1,
+       "n"
+      ]
+     ]
+    ],
+    "unknowns": [
+     "list",
+     "x"
+    ],
+    "for": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41
+    ]
+   }
+  ],
+  "workers": 4,
+  "rounds": 1,
+  "how": "threads"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "threads",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "parallel",
+     "jobs": [
+      {
+       "operation": "solve",
+       "equations": [
+        "list",
+        [
+         "eq",
+         [
+          "divide",
+          "n",
+          [
+           "add",
+           "x",
+           2
+          ]
+         ],
+         [
+          "divide",
+          1,
+          "n"
+         ]
+        ]
+       ],
+       "unknowns": [
+        "list",
+        "x"
+       ],
+       "for": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+       ]
+      }
+     ],
+     "workers": 4,
+     "rounds": 1,
+     "how": "threads"
+    }
+   ],
+   "text": [
+    "s1: One equation for many numbers: 40 questions, by threads"
+   ]
+  },
+  {
+   "name": "processes",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "parallel",
+     "jobs": [
+      {
+       "operation": "solve",
+       "equations": [
+        "list",
+        [
+         "eq",
+         [
+          "divide",
+          "n",
+          [
+           "add",
+           "x",
+           2
+          ]
+         ],
+         [
+          "divide",
+          1,
+          "n"
+         ]
+        ]
+       ],
+       "unknowns": [
+        "list",
+        "x"
+       ],
+       "for": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+       ]
+      }
+     ],
+     "workers": 4,
+     "rounds": 1,
+     "how": "processes"
+    }
+   ],
+   "text": [
+    "s1: One equation for many numbers: 40 questions, by processes"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "parallel",
+  "jobs": [
+   {
+    "method": "solutions",
+    "known": [
+     {
+      "x": [
+       "subtract",
+       [
+        "power",
+        "n",
+        2
+       ],
+       2
+      ]
+     }
+    ],
+    "for": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41
+    ]
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "x + 2 = n^2."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/33844085",
+  "license": "CC BY-SA 3.0",
+  "sha256": "288a3a2b503b7ebf1f119eaf7dd24c17c74992c0a74a759484ff905fcb3eda64"
+ },
+ "converted": "by hand"
+}

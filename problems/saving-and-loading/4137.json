@@ -1,0 +1,200 @@
+{
+ "id": 4137,
+ "name": "save-a-solution-of-a-linear-system",
+ "title": "The solution of a linear system with letters",
+ "since": "2027.1",
+ "topic": "saving-and-loading",
+ "secondary_topics": [],
+ "subtopic": "same value again",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "One unknown of a linear system with letters, kept for other calculations. Ours has three equations.",
+ "text": "save a*b*c/(a*b + a*c + b*c), and open it in a new session",
+ "problem": {
+  "operation": "save",
+  "of": [
+   "divide",
+   [
+    "multiply",
+    "a",
+    "b",
+    "c"
+   ],
+   [
+    "add",
+    [
+     "multiply",
+     "a",
+     "b"
+    ],
+    [
+     "multiply",
+     "a",
+     "c"
+    ],
+    [
+     "multiply",
+     "b",
+     "c"
+    ]
+   ]
+  ],
+  "then": [
+   {
+    "operation": "substitute",
+    "of": [
+     "ref",
+     "saved"
+    ],
+    "replace": [
+     [
+      "a",
+      2
+     ],
+     [
+      "b",
+      3
+     ],
+     [
+      "c",
+      6
+     ]
+    ]
+   },
+   {
+    "operation": "differentiate",
+    "of": [
+     "ref",
+     "saved"
+    ],
+    "variable": "a"
+   }
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "b": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "c": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "save",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "add",
+       [
+        "multiply",
+        "a",
+        "b"
+       ],
+       [
+        "multiply",
+        "a",
+        "c"
+       ],
+       [
+        "multiply",
+        "b",
+        "c"
+       ]
+      ]
+     ],
+     "then": [
+      {
+       "operation": "substitute",
+       "of": [
+        "ref",
+        "saved"
+       ],
+       "replace": [
+        [
+         "a",
+         2
+        ],
+        [
+         "b",
+         3
+        ],
+        [
+         "c",
+         6
+        ]
+       ]
+      },
+      {
+       "operation": "differentiate",
+       "of": [
+        "ref",
+        "saved"
+       ],
+       "variable": "a"
+      }
+     ]
+    }
+   ],
+   "text": [
+    "s1: save a*b*c/(a*b + a*c + b*c), and open it in a new session"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "saved",
+  "then": [
+   {
+    "method": "equals",
+    "value": "1"
+   },
+   {
+    "method": "equals",
+    "value": "b^2*c^2/(a*b + a*c + b*c)^2"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Quotient rule, by hand."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/185073",
+  "license": "CC BY-SA 4.0",
+  "sha256": "5f8dcde6503fafa10156acb1cc9cc91a3bb2162a1967b8231da75a14d0a42c10"
+ },
+ "converted": "by hand"
+}

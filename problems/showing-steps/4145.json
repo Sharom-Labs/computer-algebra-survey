@@ -1,0 +1,84 @@
+{
+ "id": 4145,
+ "name": "steps-definite-integral-of-x",
+ "title": "The integral of x from 0 to 1",
+ "since": "2027.1",
+ "topic": "showing-steps",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The antiderivative first, then its values at both ends.",
+ "text": "the steps of: integrate x",
+ "problem": {
+  "operation": "show_steps",
+  "task": {
+   "operation": "integrate",
+   "of": "x",
+   "variable": "x",
+   "from": 0,
+   "to": 1
+  }
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "show_steps",
+     "task": {
+      "operation": "integrate",
+      "of": "x",
+      "variable": "x",
+      "from": 0,
+      "to": 1
+     }
+    }
+   ],
+   "text": [
+    "s1: the steps of: integrate x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "steps",
+  "answer": {
+   "method": "equals",
+   "value": "1/2"
+  },
+  "least": 2
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "By hand."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/30459",
+  "license": "CC BY-SA 3.0",
+  "sha256": "ca3192c9b3d50d4a9b1a4617e5d9488825b181c9e7ef28f5359564819a857a90"
+ },
+ "converted": "by hand"
+}

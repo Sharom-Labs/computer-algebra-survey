@@ -1,0 +1,173 @@
+{
+ "id": 4138,
+ "name": "save-an-exact-exponent",
+ "title": "An exponent 3/7 stays a fraction",
+ "since": "2027.1",
+ "topic": "saving-and-loading",
+ "secondary_topics": [],
+ "subtopic": "same value again",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "(x^3 - 7)^(3/7) saved and opened without the exponent becoming a decimal number.",
+ "text": "save (x^3 - 7)^(3/7), and open it in a new session",
+ "problem": {
+  "operation": "save",
+  "of": [
+   "power",
+   [
+    "subtract",
+    [
+     "power",
+     "x",
+     3
+    ],
+    7
+   ],
+   [
+    "divide",
+    3,
+    7
+   ]
+  ],
+  "then": [
+   {
+    "operation": "simplify",
+    "of": [
+     "divide",
+     [
+      "power",
+      [
+       "ref",
+       "saved"
+      ],
+      [
+       "divide",
+       7,
+       3
+      ]
+     ],
+     [
+      "subtract",
+      [
+       "power",
+       "x",
+       3
+      ],
+      7
+     ]
+    ]
+   }
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "save",
+     "of": [
+      "power",
+      [
+       "subtract",
+       [
+        "power",
+        "x",
+        3
+       ],
+       7
+      ],
+      [
+       "divide",
+       3,
+       7
+      ]
+     ],
+     "then": [
+      {
+       "operation": "simplify",
+       "of": [
+        "divide",
+        [
+         "power",
+         [
+          "ref",
+          "saved"
+         ],
+         [
+          "divide",
+          7,
+          3
+         ]
+        ],
+        [
+         "subtract",
+         [
+          "power",
+          "x",
+          3
+         ],
+         7
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "text": [
+    "s1: save (x^3 - 7)^(3/7), and open it in a new session"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "saved",
+  "then": [
+   {
+    "method": "equals",
+    "value": "1",
+    "tolerance": 1e-30,
+    "range": {
+     "x": [
+      2,
+      5
+     ]
+    }
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "By hand."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/73692757",
+  "license": "CC BY-SA 4.0",
+  "sha256": "c1b856fe1a935c070460e87ee87ef701c329b936c8a2a852740a9c72b514e54c"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,75 @@
+{
+ "id": 4171,
+ "name": "units-temperature-difference",
+ "title": "A difference of 10 °F in kelvins",
+ "since": "2027.1",
+ "topic": "units",
+ "secondary_topics": [],
+ "subtopic": "units that fit",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A difference of 10 °F in kelvins; the zero of the scale doesn't count here.",
+ "text": "quantity(10, degree_fahrenheit_difference) in kelvin",
+ "problem": {
+  "operation": "calculate_units",
+  "of": [
+   "quantity",
+   10,
+   "degree_fahrenheit_difference"
+  ],
+  "in": "kelvin"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "calculate_units",
+     "of": [
+      "quantity",
+      10,
+      "degree_fahrenheit_difference"
+     ],
+     "in": "kelvin"
+    }
+   ],
+   "text": [
+    "s1: quantity(10, degree_fahrenheit_difference) in kelvin"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "quantity"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand from the definitions of the units; the checker does it a second time."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/287389",
+  "license": "CC BY-SA 4.0",
+  "sha256": "082c95f23603ed1c0c4f50ffb4d982767a2a5b7b7fc5b9906ee9bd89f64add4c"
+ },
+ "converted": "by hand"
+}

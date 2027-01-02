@@ -1,0 +1,207 @@
+{
+ "id": 4153,
+ "name": "steps-linear-equation-with-letters",
+ "title": "A linear equation with letters",
+ "since": "2027.1",
+ "topic": "showing-steps",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "(x + b) a/(c d) + (x - b) h/(f g) = 0 for x, with every step.",
+ "text": "the steps of: solve [(x + b)*a/(c*d) + (x - b)*h/(f*g) = 0]",
+ "problem": {
+  "operation": "show_steps",
+  "task": {
+   "operation": "solve",
+   "equations": [
+    "list",
+    [
+     "eq",
+     [
+      "add",
+      [
+       "divide",
+       [
+        "multiply",
+        [
+         "add",
+         "x",
+         "b"
+        ],
+        "a"
+       ],
+       [
+        "multiply",
+        "c",
+        "d"
+       ]
+      ],
+      [
+       "divide",
+       [
+        "multiply",
+        [
+         "subtract",
+         "x",
+         "b"
+        ],
+        "h"
+       ],
+       [
+        "multiply",
+        "f",
+        "g"
+       ]
+      ]
+     ],
+     0
+    ]
+   ],
+   "unknowns": [
+    "list",
+    "x"
+   ]
+  }
+ },
+ "symbols": {
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "b": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "c": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "d": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "f": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "g": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "h": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "show_steps",
+     "task": {
+      "operation": "solve",
+      "equations": [
+       "list",
+       [
+        "eq",
+        [
+         "add",
+         [
+          "divide",
+          [
+           "multiply",
+           [
+            "add",
+            "x",
+            "b"
+           ],
+           "a"
+          ],
+          [
+           "multiply",
+           "c",
+           "d"
+          ]
+         ],
+         [
+          "divide",
+          [
+           "multiply",
+           [
+            "subtract",
+            "x",
+            "b"
+           ],
+           "h"
+          ],
+          [
+           "multiply",
+           "f",
+           "g"
+          ]
+         ]
+        ],
+        0
+       ]
+      ],
+      "unknowns": [
+       "list",
+       "x"
+      ]
+     }
+    }
+   ],
+   "text": [
+    "s1: the steps of: solve [(x + b)*a/(c*d) + (x - b)*h/(f*g) = 0]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "steps",
+  "answer": {
+   "method": "solutions",
+   "known": [
+    {
+     "x": "b*(c*d*h - a*f*g)/(a*f*g + c*d*h)"
+    }
+   ]
+  },
+  "least": 2,
+  "known": [
+   "b*(c*d*h - a*f*g)/(a*f*g + c*d*h)"
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Solved by hand."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/79880223",
+  "license": "CC BY-SA 4.0",
+  "sha256": "29a1f3c876858ba1578e5c94cf7603b7dbbcb249f7f7b81adca01718ff8fe598"
+ },
+ "converted": "by hand"
+}

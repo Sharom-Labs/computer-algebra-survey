@@ -1,0 +1,110 @@
+{
+ "id": 4146,
+ "name": "steps-derivative-of-a-product",
+ "title": "Derivative of a product, with steps",
+ "since": "2027.1",
+ "topic": "showing-steps",
+ "secondary_topics": [],
+ "subtopic": "differentiate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A derivative with the steps that lead to it. The function is ours: x^2 sin(3x).",
+ "text": "the steps of: differentiate x^2*sin(3*x)",
+ "problem": {
+  "operation": "show_steps",
+  "task": {
+   "operation": "differentiate",
+   "of": [
+    "multiply",
+    [
+     "power",
+     "x",
+     2
+    ],
+    [
+     "sin",
+     [
+      "multiply",
+      3,
+      "x"
+     ]
+    ]
+   ],
+   "variable": "x"
+  }
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "show_steps",
+     "task": {
+      "operation": "differentiate",
+      "of": [
+       "multiply",
+       [
+        "power",
+        "x",
+        2
+       ],
+       [
+        "sin",
+        [
+         "multiply",
+         3,
+         "x"
+        ]
+       ]
+      ],
+      "variable": "x"
+     }
+    }
+   ],
+   "text": [
+    "s1: the steps of: differentiate x^2*sin(3*x)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "steps",
+  "answer": {
+   "method": "equals",
+   "value": "2*x*sin(3*x) + 3*x^2*cos(3*x)"
+  },
+  "least": 2
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Product and chain rule."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/64943719",
+  "license": "CC BY-SA 4.0",
+  "sha256": "63e640508b2f30f895c0089399c62210139bcf4a9103723fe76513fb36e6ce3e"
+ },
+ "converted": "by hand"
+}

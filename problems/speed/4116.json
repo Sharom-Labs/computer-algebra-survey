@@ -1,0 +1,94 @@
+{
+ "id": 4116,
+ "name": "speed-small-integral",
+ "title": "Everyday: an integral by parts",
+ "since": "2027.1",
+ "topic": "speed",
+ "secondary_topics": [],
+ "subtopic": "everyday",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The integral of x e^x from 0 to 1.",
+ "text": "An integral by parts",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "multiply",
+   "x",
+   [
+    "exp",
+    "x"
+   ]
+  ],
+  "variable": "x",
+  "from": 0,
+  "to": 1
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "multiply",
+      "x",
+      [
+       "exp",
+       "x"
+      ]
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": 1
+    }
+   ],
+   "text": [
+    "s1: An integral by parts"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1",
+  "timing": {
+   "class": "everyday",
+   "runs": 30,
+   "repeat_within_a_run": 1000,
+   "processor_seconds": 60,
+   "megabytes": 3500
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "(x - 1) e^x is an antiderivative."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": null,
+  "site": "calculus",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

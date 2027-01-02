@@ -1,0 +1,104 @@
+{
+ "id": 4115,
+ "name": "speed-small-derivative",
+ "title": "Everyday: a derivative by the chain rule",
+ "since": "2027.1",
+ "topic": "speed",
+ "secondary_topics": [],
+ "subtopic": "everyday",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The derivative of sin(x^2) e^x.",
+ "text": "A derivative by the chain rule",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "multiply",
+   [
+    "sin",
+    [
+     "power",
+     "x",
+     2
+    ]
+   ],
+   [
+    "exp",
+    "x"
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "multiply",
+      [
+       "sin",
+       [
+        "power",
+        "x",
+        2
+       ]
+      ],
+      [
+       "exp",
+       "x"
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: A derivative by the chain rule"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "(2*x*cos(x^2) + sin(x^2))*exp(x)",
+  "timing": {
+   "class": "everyday",
+   "runs": 30,
+   "repeat_within_a_run": 1000,
+   "processor_seconds": 60,
+   "megabytes": 3500
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Product and chain rule."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": null,
+  "site": "calculus",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

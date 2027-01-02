@@ -1,0 +1,118 @@
+{
+ "id": 4149,
+ "name": "steps-exponential-fraction",
+ "title": "Integral of e^x/(1 + e^(2x))",
+ "since": "2027.1",
+ "topic": "showing-steps",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The steps of an integral that needs the substitution u = e^x.",
+ "text": "the steps of: integrate exp(x)/(1 + exp(2*x))",
+ "problem": {
+  "operation": "show_steps",
+  "task": {
+   "operation": "integrate",
+   "of": [
+    "divide",
+    [
+     "exp",
+     "x"
+    ],
+    [
+     "add",
+     1,
+     [
+      "exp",
+      [
+       "multiply",
+       2,
+       "x"
+      ]
+     ]
+    ]
+   ],
+   "variable": "x"
+  }
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "u": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "show_steps",
+     "task": {
+      "operation": "integrate",
+      "of": [
+       "divide",
+       [
+        "exp",
+        "x"
+       ],
+       [
+        "add",
+        1,
+        [
+         "exp",
+         [
+          "multiply",
+          2,
+          "x"
+         ]
+        ]
+       ]
+      ],
+      "variable": "x"
+     }
+    }
+   ],
+   "text": [
+    "s1: the steps of: integrate exp(x)/(1 + exp(2*x))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "steps",
+  "answer": {
+   "method": "antiderivative"
+  },
+  "least": 2
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Differentiated by hand."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/48997931",
+  "license": "CC BY-SA 3.0",
+  "sha256": "eda11ce524492d5504bff6c62ea28fea31b3d3dac5198078f14910a62311e0ba"
+ },
+ "converted": "by hand"
+}

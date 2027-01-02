@@ -1,0 +1,1 @@
+{"right":[{"kind":"sizes","results":[{"size":20000,"answer":"1881751977"}]},{"kind":"sizes","results":[{"size":20000,"answer":"1881751977"}]}],"wrong":[{"kind":"sizes","results":[{"size":20000,"answer":"1881751978"}]},{"kind":"sizes","results":[{"size":20000,"ended":"memory"}]}]}

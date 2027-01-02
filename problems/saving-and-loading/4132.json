@@ -1,0 +1,113 @@
+{
+ "id": 4132,
+ "name": "save-32-digits",
+ "title": "A number with 32 digits",
+ "since": "2027.1",
+ "topic": "saving-and-loading",
+ "secondary_topics": [],
+ "subtopic": "same value again",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Numbers with 32 digits still have them after saving. In the question they came back with about 16.",
+ "text": "save a number with 32 digits, and open it in a new session",
+ "problem": {
+  "operation": "save",
+  "first": {
+   "operation": "evaluate",
+   "of": [
+    "const",
+    "pi"
+   ],
+   "digits": [
+    32
+   ]
+  },
+  "then": [
+   {
+    "operation": "evaluate",
+    "of": [
+     "ref",
+     "saved"
+    ],
+    "digits": [
+     32
+    ]
+   }
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "save",
+     "first": {
+      "operation": "evaluate",
+      "of": [
+       "const",
+       "pi"
+      ],
+      "digits": [
+       32
+      ]
+     },
+     "then": [
+      {
+       "operation": "evaluate",
+       "of": [
+        "ref",
+        "saved"
+       ],
+       "digits": [
+        32
+       ]
+      }
+     ]
+    }
+   ],
+   "text": [
+    "s1: save a number with 32 digits, and open it in a new session"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "saved",
+  "then": [
+   {
+    "method": "digits",
+    "value": "pi"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The checker works pi out itself."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/194410",
+  "license": "CC BY-SA 4.0",
+  "sha256": "3c888d67e865980c7a17755ada884b737caa97d18a3ea8d51378e5c466d24471"
+ },
+ "converted": "by hand"
+}

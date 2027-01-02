@@ -1,0 +1,124 @@
+{
+ "id": 4144,
+ "name": "steps-cosine-over-a-root",
+ "title": "An integral with a substitution",
+ "since": "2027.1",
+ "topic": "showing-steps",
+ "secondary_topics": [],
+ "subtopic": "integrate",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Each step of the integral of cos(x)/sqrt(2 + cos(2x)). The author lost a minus sign at the substitution u = sin(x).",
+ "text": "the steps of: integrate cos(x)/sqrt(2 + cos(2*x))",
+ "problem": {
+  "operation": "show_steps",
+  "task": {
+   "operation": "integrate",
+   "of": [
+    "divide",
+    [
+     "cos",
+     "x"
+    ],
+    [
+     "sqrt",
+     [
+      "add",
+      2,
+      [
+       "cos",
+       [
+        "multiply",
+        2,
+        "x"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "variable": "x"
+  }
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "u": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "show_steps",
+     "task": {
+      "operation": "integrate",
+      "of": [
+       "divide",
+       [
+        "cos",
+        "x"
+       ],
+       [
+        "sqrt",
+        [
+         "add",
+         2,
+         [
+          "cos",
+          [
+           "multiply",
+           2,
+           "x"
+          ]
+         ]
+        ]
+       ]
+      ],
+      "variable": "x"
+     }
+    }
+   ],
+   "text": [
+    "s1: the steps of: integrate cos(x)/sqrt(2 + cos(2*x))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "steps",
+  "answer": {
+   "method": "antiderivative"
+  },
+  "least": 2
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "2 + cos(2x) = 3 - 2 sin(x)^2, then u = sin(x)."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/331780",
+  "license": "CC BY-SA 3.0",
+  "sha256": "e80666d502b24682feab7ca574fc6f71eb5f37f5924d1072e487cfb5e201dc5d"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,1 @@
+{"right":[{"kind":"value","value":["subtract",["power","x",60],1]},{"kind":"value","value":["add",["subtract",["power","x",60],1],["subtract",2,2]]}],"wrong":[{"kind":"value","value":["add",["subtract",["power","x",60],1],1]},{"kind":"value","value":0}]}

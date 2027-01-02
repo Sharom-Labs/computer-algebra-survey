@@ -1,0 +1,228 @@
+{
+ "id": 4097,
+ "name": "parallel-generated-function",
+ "title": "Derivatives as functions in other processes",
+ "since": "2027.1",
+ "topic": "parallelism",
+ "secondary_topics": [],
+ "subtopic": "several at once",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Values of the function made from the derivative of x^2, worked out by several workers. In the question the function can't be sent to a worker.",
+ "text": "Derivatives as functions in other processes: 2 questions",
+ "problem": {
+  "operation": "parallel",
+  "jobs": [
+   {
+    "operation": "compile_function",
+    "of": [
+     "multiply",
+     2,
+     "x"
+    ],
+    "variables": [
+     "x"
+    ],
+    "points": [
+     [
+      "1"
+     ],
+     [
+      "2"
+     ]
+    ]
+   },
+   {
+    "operation": "compile_function",
+    "of": [
+     "multiply",
+     3,
+     [
+      "power",
+      "x",
+      2
+     ]
+    ],
+    "variables": [
+     "x"
+    ],
+    "points": [
+     [
+      "1"
+     ],
+     [
+      "2"
+     ]
+    ]
+   }
+  ],
+  "workers": 4,
+  "rounds": 1,
+  "how": "threads"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "threads",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "parallel",
+     "jobs": [
+      {
+       "operation": "compile_function",
+       "of": [
+        "multiply",
+        2,
+        "x"
+       ],
+       "variables": [
+        "x"
+       ],
+       "points": [
+        [
+         "1"
+        ],
+        [
+         "2"
+        ]
+       ]
+      },
+      {
+       "operation": "compile_function",
+       "of": [
+        "multiply",
+        3,
+        [
+         "power",
+         "x",
+         2
+        ]
+       ],
+       "variables": [
+        "x"
+       ],
+       "points": [
+        [
+         "1"
+        ],
+        [
+         "2"
+        ]
+       ]
+      }
+     ],
+     "workers": 4,
+     "rounds": 1,
+     "how": "threads"
+    }
+   ],
+   "text": [
+    "s1: Derivatives as functions in other processes: 2 questions, by threads"
+   ]
+  },
+  {
+   "name": "processes",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "parallel",
+     "jobs": [
+      {
+       "operation": "compile_function",
+       "of": [
+        "multiply",
+        2,
+        "x"
+       ],
+       "variables": [
+        "x"
+       ],
+       "points": [
+        [
+         "1"
+        ],
+        [
+         "2"
+        ]
+       ]
+      },
+      {
+       "operation": "compile_function",
+       "of": [
+        "multiply",
+        3,
+        [
+         "power",
+         "x",
+         2
+        ]
+       ],
+       "variables": [
+        "x"
+       ],
+       "points": [
+        [
+         "1"
+        ],
+        [
+         "2"
+        ]
+       ]
+      }
+     ],
+     "workers": 4,
+     "rounds": 1,
+     "how": "processes"
+    }
+   ],
+   "text": [
+    "s1: Derivatives as functions in other processes: 2 questions, by processes"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "parallel",
+  "jobs": [
+   {
+    "method": "points",
+    "hard_from": 2
+   },
+   {
+    "method": "points",
+    "hard_from": 2
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The checker evaluates the formulas."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/52276666",
+  "license": "CC BY-SA 4.0",
+  "sha256": "eb1c8f822112759deb206f6a396e10c5728fdef3ea744eb405e0144379dfbae6"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,143 @@
+{
+ "id": 4140,
+ "name": "save-and-change-a-letter",
+ "title": "One letter in the file was changed",
+ "since": "2027.1",
+ "topic": "saving-and-loading",
+ "secondary_topics": [],
+ "subtopic": "damaged or unsafe files",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "tests": "Whether damage inside a file is noticed.",
+ "wanted": "Say that the file was changed, or still give the same expression.",
+ "text": "save sin(x)^2 + x^3/7 + exp(-x)*(x + 1), and open it in a new session",
+ "problem": {
+  "operation": "save",
+  "of": [
+   "add",
+   [
+    "power",
+    [
+     "sin",
+     "x"
+    ],
+    2
+   ],
+   [
+    "divide",
+    [
+     "power",
+     "x",
+     3
+    ],
+    7
+   ],
+   [
+    "multiply",
+    [
+     "exp",
+     [
+      "negate",
+      "x"
+     ]
+    ],
+    [
+     "add",
+     "x",
+     1
+    ]
+   ]
+  ],
+  "then": [],
+  "damaged": "changed"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "save",
+     "of": [
+      "add",
+      [
+       "power",
+       [
+        "sin",
+        "x"
+       ],
+       2
+      ],
+      [
+       "divide",
+       [
+        "power",
+        "x",
+        3
+       ],
+       7
+      ],
+      [
+       "multiply",
+       [
+        "exp",
+        [
+         "negate",
+         "x"
+        ]
+       ],
+       [
+        "add",
+        "x",
+        1
+       ]
+      ]
+     ],
+     "then": [],
+     "damaged": "changed"
+    }
+   ],
+   "text": [
+    "s1: save sin(x)^2 + x^3/7 + exp(-x)*(x + 1), and open it in a new session"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "saved",
+  "then": [],
+  "damaged": "changed"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Another expression without a word would be wrong."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,172 @@
+{
+ "id": 4154,
+ "name": "steps-matrix-times-itself",
+ "title": "A matrix times itself",
+ "since": "2027.1",
+ "topic": "showing-steps",
+ "secondary_topics": [],
+ "subtopic": "compute",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The square of a 3 by 3 matrix with the sums that make each entry.",
+ "text": "the steps of: compute matrix([1, 2, 3], [4, 5, 6], [7, 8, 9])*matrix([1, 2, 3], [4, 5, 6], [7, 8, 9])",
+ "problem": {
+  "operation": "show_steps",
+  "task": {
+   "operation": "compute",
+   "of": [
+    "multiply",
+    [
+     "matrix",
+     [
+      "list",
+      1,
+      2,
+      3
+     ],
+     [
+      "list",
+      4,
+      5,
+      6
+     ],
+     [
+      "list",
+      7,
+      8,
+      9
+     ]
+    ],
+    [
+     "matrix",
+     [
+      "list",
+      1,
+      2,
+      3
+     ],
+     [
+      "list",
+      4,
+      5,
+      6
+     ],
+     [
+      "list",
+      7,
+      8,
+      9
+     ]
+    ]
+   ]
+  }
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "show_steps",
+     "task": {
+      "operation": "compute",
+      "of": [
+       "multiply",
+       [
+        "matrix",
+        [
+         "list",
+         1,
+         2,
+         3
+        ],
+        [
+         "list",
+         4,
+         5,
+         6
+        ],
+        [
+         "list",
+         7,
+         8,
+         9
+        ]
+       ],
+       [
+        "matrix",
+        [
+         "list",
+         1,
+         2,
+         3
+        ],
+        [
+         "list",
+         4,
+         5,
+         6
+        ],
+        [
+         "list",
+         7,
+         8,
+         9
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "text": [
+    "s1: the steps of: compute matrix([1, 2, 3], [4, 5, 6], [7, 8, 9])*matrix([1, 2, 3], [4, 5, 6], [7, 8, 9])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "steps",
+  "answer": {
+   "method": "list",
+   "values": [
+    "30",
+    "36",
+    "42",
+    "66",
+    "81",
+    "96",
+    "102",
+    "126",
+    "150"
+   ]
+  },
+  "least": 2
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Row times column."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/61377",
+  "license": "CC BY-SA 3.0",
+  "sha256": "b38f4b4536023857c1293c977ced3f505900b689a006066c4083eb6ef34e266a"
+ },
+ "converted": "by hand"
+}

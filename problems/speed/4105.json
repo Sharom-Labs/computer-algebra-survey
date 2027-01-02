@@ -1,0 +1,381 @@
+{
+ "id": 4105,
+ "name": "speed-chemical-equilibrium",
+ "title": "Medium: a system for a chemical equilibrium",
+ "since": "2027.1",
+ "topic": "speed",
+ "secondary_topics": [],
+ "subtopic": "medium",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Five equations for five unknowns, solved about 2,000 times with other constants; one numeric solution near a start is enough. The constants are ours.",
+ "text": "A system for a chemical equilibrium",
+ "problem": {
+  "operation": "solve_numerically",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     "a",
+     "b"
+    ],
+    [
+     "divide",
+     13,
+     5
+    ]
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      2,
+      "a"
+     ],
+     "b",
+     "d",
+     [
+      "multiply",
+      2,
+      "f"
+     ]
+    ],
+    7
+   ],
+   [
+    "eq",
+    [
+     "add",
+     "d",
+     "g"
+    ],
+    2
+   ],
+   [
+    "eq",
+    [
+     "multiply",
+     "a",
+     "g"
+    ],
+    [
+     "multiply",
+     [
+      "divide",
+      8,
+      5
+     ],
+     "b",
+     "d"
+    ]
+   ],
+   [
+    "eq",
+    [
+     "multiply",
+     [
+      "divide",
+      [
+       "multiply",
+       "b",
+       [
+        "sqrt",
+        "f"
+       ]
+      ],
+      "a"
+     ],
+     [
+      "power",
+      [
+       "add",
+       "a",
+       "b",
+       "d",
+       "g",
+       "f",
+       [
+        "divide",
+        329,
+        25
+       ]
+      ],
+      [
+       "divide",
+       -1,
+       2
+      ]
+     ]
+    ],
+    [
+     "sqrt",
+     [
+      "divide",
+      1125,
+      59712
+     ]
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "a",
+   "b",
+   "d",
+   "g",
+   "f"
+  ],
+  "start": [
+   "list",
+   [
+    "divide",
+    3,
+    2
+   ],
+   [
+    "divide",
+    11,
+    10
+   ],
+   [
+    "divide",
+    11,
+    10
+   ],
+   [
+    "divide",
+    9,
+    10
+   ],
+   1
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "b": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "d": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "g": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "f": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_numerically",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        "a",
+        "b"
+       ],
+       [
+        "divide",
+        13,
+        5
+       ]
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         2,
+         "a"
+        ],
+        "b",
+        "d",
+        [
+         "multiply",
+         2,
+         "f"
+        ]
+       ],
+       7
+      ],
+      [
+       "eq",
+       [
+        "add",
+        "d",
+        "g"
+       ],
+       2
+      ],
+      [
+       "eq",
+       [
+        "multiply",
+        "a",
+        "g"
+       ],
+       [
+        "multiply",
+        [
+         "divide",
+         8,
+         5
+        ],
+        "b",
+        "d"
+       ]
+      ],
+      [
+       "eq",
+       [
+        "multiply",
+        [
+         "divide",
+         [
+          "multiply",
+          "b",
+          [
+           "sqrt",
+           "f"
+          ]
+         ],
+         "a"
+        ],
+        [
+         "power",
+         [
+          "add",
+          "a",
+          "b",
+          "d",
+          "g",
+          "f",
+          [
+           "divide",
+           329,
+           25
+          ]
+         ],
+         [
+          "divide",
+          -1,
+          2
+         ]
+        ]
+       ],
+       [
+        "sqrt",
+        [
+         "divide",
+         1125,
+         59712
+        ]
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "a",
+      "b",
+      "d",
+      "g",
+      "f"
+     ],
+     "start": [
+      "list",
+      [
+       "divide",
+       3,
+       2
+      ],
+      [
+       "divide",
+       11,
+       10
+      ],
+      [
+       "divide",
+       11,
+       10
+      ],
+      [
+       "divide",
+       9,
+       10
+      ],
+      1
+     ]
+    }
+   ],
+   "text": [
+    "s1: A system for a chemical equilibrium"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "known": [
+   {
+    "a": "8/5",
+    "b": "1",
+    "d": "1",
+    "g": "1",
+    "f": "9/10"
+   }
+  ],
+  "extra_allowed": true,
+  "timing": {
+   "class": "medium",
+   "runs": 10,
+   "repeat_within_a_run": 1,
+   "processor_seconds": 60,
+   "megabytes": 3500
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The constants were chosen so that a = 1.6, b = d = g = 1, and f = 0.9."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/29608198",
+  "license": "CC BY-SA 3.0",
+  "sha256": "dadc6ed3c80df0be3c4191a09665a7251d3ec72b0384fda4f922f50ca2cad5ca"
+ },
+ "converted": "by hand"
+}

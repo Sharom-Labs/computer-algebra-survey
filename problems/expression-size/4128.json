@@ -1,0 +1,121 @@
+{
+ "id": 4128,
+ "name": "size-power-of-one-plus-x",
+ "title": "The row of Pascal's triangle with 30,001 numbers",
+ "since": "2027.1",
+ "topic": "expression-size",
+ "secondary_topics": [],
+ "subtopic": "one growing expression",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "(1 + x)^n multiplied out.",
+ "text": "The row of Pascal's triangle with 30,001 numbers, sizes 1,000, 10,000, 30,000",
+ "problem": {
+  "operation": "grow",
+  "build": {
+   "of": [
+    "power",
+    [
+     "add",
+     1,
+     "x"
+    ],
+    "n"
+   ]
+  },
+  "then": {
+   "operation": "expand"
+  },
+  "probe": {
+   "kind": "value",
+   "at": {
+    "x": 1
+   },
+   "modulo": 2147483647
+  },
+  "sizes": [
+   1000,
+   10000,
+   30000
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "grow",
+     "build": {
+      "of": [
+       "power",
+       [
+        "add",
+        1,
+        "x"
+       ],
+       "n"
+      ]
+     },
+     "then": {
+      "operation": "expand"
+     },
+     "probe": {
+      "kind": "value",
+      "at": {
+       "x": 1
+      },
+      "modulo": 2147483647
+     },
+     "sizes": [
+      1000,
+      10000,
+      30000
+     ]
+    }
+   ],
+   "text": [
+    "s1: The row of Pascal's triangle with 30,001 numbers, sizes 1,000, 10,000, 30,000"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "sizes",
+  "expected": {
+   "1000": "256",
+   "10000": "262144",
+   "30000": "8388608"
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The coefficients add up to 2^n."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": null,
+  "site": "algebra",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

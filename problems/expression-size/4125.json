@@ -1,0 +1,132 @@
+{
+ "id": 4125,
+ "name": "size-integral-of-a-long-sum",
+ "title": "Integral of a sum with many terms",
+ "since": "2027.1",
+ "topic": "expression-size",
+ "secondary_topics": [],
+ "subtopic": "one growing expression",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The integral of a sum with many terms.",
+ "text": "Integral of a sum with many terms, sizes 1,000, 10,000, 100,000",
+ "problem": {
+  "operation": "grow",
+  "build": {
+   "sum": [
+    "multiply",
+    "k",
+    [
+     "power",
+     "x",
+     [
+      "subtract",
+      "k",
+      1
+     ]
+    ]
+   ],
+   "index": "k"
+  },
+  "then": {
+   "operation": "integrate",
+   "variable": "x",
+   "from": 0,
+   "to": 1
+  },
+  "probe": {
+   "kind": "value",
+   "modulo": 2147483647
+  },
+  "sizes": [
+   1000,
+   10000,
+   100000
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "grow",
+     "build": {
+      "sum": [
+       "multiply",
+       "k",
+       [
+        "power",
+        "x",
+        [
+         "subtract",
+         "k",
+         1
+        ]
+       ]
+      ],
+      "index": "k"
+     },
+     "then": {
+      "operation": "integrate",
+      "variable": "x",
+      "from": 0,
+      "to": 1
+     },
+     "probe": {
+      "kind": "value",
+      "modulo": 2147483647
+     },
+     "sizes": [
+      1000,
+      10000,
+      100000
+     ]
+    }
+   ],
+   "text": [
+    "s1: Integral of a sum with many terms, sizes 1,000, 10,000, 100,000"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "sizes",
+  "expected": {
+   "1000": "1000",
+   "10000": "10000",
+   "100000": "100000"
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Every term gives 1."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/79108",
+  "license": "CC BY-SA 3.0",
+  "sha256": "1b59280205fbe9f4789e9342167a1482cb0ff9d70fa2884edd6060c332936ac5"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,122 @@
+{
+ "id": 4123,
+ "name": "size-determinant-with-a-letter",
+ "title": "Determinants of larger and larger matrices",
+ "since": "2027.1",
+ "topic": "expression-size",
+ "secondary_topics": [],
+ "subtopic": "one growing expression",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Determinants of big matrices with letters. Ours has the entries x min(p, q).",
+ "text": "Determinants of larger and larger matrices, sizes 10, 50, 200",
+ "problem": {
+  "operation": "grow",
+  "build": {
+   "matrix": [
+    "multiply",
+    "x",
+    [
+     "min",
+     "p",
+     "q"
+    ]
+   ]
+  },
+  "then": {
+   "operation": "determinant"
+  },
+  "probe": {
+   "kind": "value",
+   "at": {
+    "x": 2
+   },
+   "modulo": 2147483647
+  },
+  "sizes": [
+   10,
+   50,
+   200
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "grow",
+     "build": {
+      "matrix": [
+       "multiply",
+       "x",
+       [
+        "min",
+        "p",
+        "q"
+       ]
+      ]
+     },
+     "then": {
+      "operation": "determinant"
+     },
+     "probe": {
+      "kind": "value",
+      "at": {
+       "x": 2
+      },
+      "modulo": 2147483647
+     },
+     "sizes": [
+      10,
+      50,
+      200
+     ]
+    }
+   ],
+   "text": [
+    "s1: Determinants of larger and larger matrices, sizes 10, 50, 200"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "sizes",
+  "expected": {
+   "10": "1024",
+   "50": "524288",
+   "200": "16384"
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The matrix min(p, q) is the product of a triangular matrix of ones and its transpose, so the determinant is x^n."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/129465",
+  "license": "CC BY-SA 3.0",
+  "sha256": "45fa27385cd12f63002f54c2ca88428a8b75401d8309c0ff11140960c9e5fb65"
+ },
+ "converted": "by hand"
+}
