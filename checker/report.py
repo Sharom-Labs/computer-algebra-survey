@@ -107,7 +107,7 @@ def outcome(raw, problem):
             return "answered", why
         if why.startswith("not offered") and "[" in why:  # with the place where we read it
             return "not offered", why
-        if why.startswith(("not supported yet", "not offered")):
+        if why.startswith(("not supported yet", "not offered", "Unreadable")):
             return "not supported yet", why
         if why.startswith("unsolved: could not solve") or why.startswith("can't decide") or why == "Unknown":
             return "says it can't", why

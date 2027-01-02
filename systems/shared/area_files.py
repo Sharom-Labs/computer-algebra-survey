@@ -27,6 +27,8 @@ def why_none(error):
         code = last.tb_frame.f_code.co_filename
         ours = "/systems/" in code and "site-packages" not in code and "raise" in linecache.getline(code, last.tb_lineno)
         return (f"not supported yet: {error}" if ours else f"can't decide: {error}")[:300]
+    if type(error).__name__ == "Unreadable":  # our reader's own error
+        return f"not supported yet: can't read the answer: {error}"[:300]
     return f"{type(error).__name__}: {error}"[:300]
 
 

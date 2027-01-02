@@ -56,6 +56,8 @@ def gap_of(r):
     """What we would have to build, without the details of the one problem."""
     why = r["notes"].get("outcome_why", "") if r["outcome"] == GAP else r["notes"].get("correct_why", "")
     why = why.removeprefix("not supported yet: ").removeprefix("not offered: ")
+    if "can't read the answer" in why or why.startswith("Unreadable"):
+        return "An answer that we can't read: its text"
     if r["outcome"] == GAP:
         return ("No call in our adapter: " if not why.startswith("can't read") else "An answer that we can't read: ") + why.removeprefix("can't read ")
     why = why.split(": ")[0] + ": " + why.split(": ")[1].split("(")[0] if why.startswith(("checker: ", "can't evaluate")) and ": " in why else re.sub(r" at \w+ = .*| at .*=.*", "", why)
