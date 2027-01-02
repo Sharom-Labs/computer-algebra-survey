@@ -1,5 +1,7 @@
 """Geometry, vector calculus, and mechanics. Grad, Div, Curl, Laplacian, ArcLength, ArcCurvature, FrenetSerretSystem, ArgMax,
 GroebnerBasis, and DSolve are commands of Mathematica; the rest is written out from the definition."""
+import area_files
+
 HELP = r"""
 survey$first[g_, x_] := Module[{n = Length[x]}, Table[(D[g[[k, i]], x[[j]]] + D[g[[k, j]], x[[i]]] - D[g[[i, j]], x[[k]]])/2, {k, n}, {i, n}, {j, n}]];
 survey$second[g_, x_] := Simplify[Simplify[Inverse[g]] . survey$first[g, x]];
@@ -62,7 +64,16 @@ def parameter(job, s):
     return next(job.names.there[x] for x in job.symbols if x not in s["coordinates"])
 
 
+def absent(what, where):
+    """An operation that Mathematica doesn't have: no name in its list of commands fits either."""
+    def refuse(job, s):
+        raise area_files.NotOffered(what, where)
+    return refuse
+
+
 CALLS = {
+    "vector_potential": absent("the vector potential of a field", "https://reference.wolfram.com/language/guide/VectorAnalysis.html"),
+    "parametrize": absent("rational parametrizations of curves and surfaces", "https://reference.wolfram.com/language/guide/AlgebraicTransformations.html"),
     "curvature": lambda job, s: f"Simplify[survey${CURVATURES.get(s['quantity'], s['quantity'])}[{given(job, s, 'metric', 'coordinates')}]]",
     "gradient": operator, "divergence": operator, "curl": operator, "laplacian": operator,
     "induced_metric": lambda job, s: f"Simplify[Transpose[D[{job.w(s['surface'])}, {{{job.w(s['coordinates'])}}}]] . {job.w(s['metric'])} . D[{job.w(s['surface'])}, {{{job.w(s['coordinates'])}}}]]",
