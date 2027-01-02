@@ -1,7 +1,7 @@
 {
  "survey": "Computer Algebra Survey",
  "edition": "2027.1-draft",
- "edition_hash": "3ff112abd61b622f11467380c5c7fe15d9740694c9a30a5c21db9b7203f3a523",
+ "edition_hash": "327862b5e9b1835ed5aa2703508f2c146c0fedcb4af6a19d675ad69ff94d0ba0",
  "trial": true,
  "system": "bela",
  "name": "sympy-Bela",

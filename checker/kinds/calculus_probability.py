@@ -73,8 +73,8 @@ def _expansion(problem, check, goal, answer, points):
         gaps = []
         with mp.workdps(120):
             for t in places:
-                env = {**p, x: t}
-                gaps.append(abs(value(answer["value"], env) - value(known, env)) / abs(value(last, env)))
+                near = [t] if small else [t, t + 1]  # a cosine may be nearly 0 at one of them, and hide a wrong factor
+                gaps.append(max(abs(value(answer["value"], env) - value(known, env)) / abs(value(last, env)) for env in ({**p, x: y} for y in near)))
         if not (gaps[1] < 1e-3 and gaps[1] <= gaps[0] + mp.mpf(10) ** -60):
             return found("no", correct_why=f"at {x} = {mp.nstr(places[1], 3)} it differs by {mp.nstr(gaps[1], 4)} times the last term")
     return found("yes")

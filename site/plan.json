@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "milestones": [
   [
    "done",
@@ -27,9 +27,19 @@
    "every topic has at least a dozen"
   ],
   [
+   "done",
+   "Three systems on every problem",
+   "Mathematica, sympy-Bela, and Verin"
+  ],
+  [
    "now",
-   "Every system on every problem",
-   "and every difference settled"
+   "Three more systems",
+   "SymPy, Maxima, and FriCAS"
+  ],
+  [
+   "now",
+   "Every difference settled",
+   "who is right, and why"
   ],
   [
    "next",
@@ -37,7 +47,7 @@
    "each with its own rules"
   ],
   [
-   "now",
+   "done",
    "Practical abilities",
    "numerics, code generation, plotting, proofs, and stopping"
   ],

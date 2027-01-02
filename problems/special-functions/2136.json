@@ -163,7 +163,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "In each term (u)_k/(2u)_k tends to 1/2 for k > 0, so the limit is 1 + ((1 - 1/3)^(-11/10) - 1)/2."
+  "how": "In each term (u)_k/(2u)_k tends to 1/2 for k > 0, so the limit is 1 + ((1 - 1/3)^(-11/10) - 1)/2. Mathematica 15.0.0 gives 1, the value of the function with 0 put in for both parameters."
  },
  "notes": "",
  "source": {

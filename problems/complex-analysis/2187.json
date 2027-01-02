@@ -91,8 +91,8 @@
   "value": "1/factorial(n)"
  },
  "reference": {
-  "kind": "Mathematica",
-  "how": "To be run; the expected value is our own."
+  "kind": "derived",
+  "how": "Worked out by hand."
  },
  "notes": "",
  "source": {

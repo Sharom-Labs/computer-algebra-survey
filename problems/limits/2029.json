@@ -80,7 +80,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "sin(x)/x is below 1 and above 0 near 0, so its whole part is 0 there."
+  "how": "sin(x)/x is below 1 and above 0 near 0, so its floor is 0 there."
  },
  "notes": "",
  "source": {

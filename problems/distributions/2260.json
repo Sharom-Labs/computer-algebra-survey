@@ -119,8 +119,8 @@
   ]
  },
  "reference": {
-  "kind": "Mathematica",
-  "how": "To be run; the expected value is our own."
+  "kind": "derived",
+  "how": "Worked out by hand. The formula of Mathematica 15.0.0 has no value for a = b."
  },
  "notes": "",
  "source": {

@@ -104,10 +104,12 @@ class Reader:
                 return ["derivative", ["call", self.names.back[head[1]], r(a[0])], r(a[0]), head[0][1]]
             if head[0] == "Inactive" and len(head) == 2 and head[1] in ("Sum", "Integrate", "Product"):
                 return r([head[1], *a])
-            if head[0] in ("C", "K") and len(head) == 2:  # C[1][x - t]: an arbitrary function
-                return ["call", f"F{head[1]}", *map(r, a)]
             if head[0] == ["Derivative", 1] and head[1] == "Abs" and len(a) == 1:  # Abs'[u]: the derivative left undone
                 return ["at", ["derivative", ["abs", "t"], "t", 1], "t", r(a[0])]
+            if isinstance(head[0], list) and head[0][0] == "Derivative" and isinstance(head[1], str) and head[1] not in self.names.back:
+                return ["opaque", "derivative_of", head[1], *head[0][1:], *map(r, a)]  # of a function of the system, left undone
+            if head[0] in ("C", "K") and len(head) == 2:  # C[1][x - t]: an arbitrary function
+                return ["call", f"F{head[1]}", *map(r, a)]
             return ["opaque", "applied", *map(r, a)]
         if head in self.names.back:
             return ["call", self.names.back[head], *map(r, a)]

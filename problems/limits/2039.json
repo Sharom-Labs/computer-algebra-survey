@@ -123,7 +123,7 @@
   "kind": "derived",
   "how": "The larger exponential decides; the other one only adds a bounded logarithm."
  },
- "tests": "Whether the answer covers both orders of two letters.",
+ "tests": "Whether the answer covers both orders of two parameters.",
  "notes": "",
  "source": {
   "written_for": null,

@@ -103,8 +103,8 @@
   ]
  },
  "reference": {
-  "kind": "direct",
-  "how": "The checker differentiates the answer."
+  "kind": "derived",
+  "how": "The checker differentiates the answer. Mathematica 15.0.0 gives -cos(x^n)/n, which has no value for n = 0, where sin(1) log(x) is right."
  },
  "notes": "",
  "source": {

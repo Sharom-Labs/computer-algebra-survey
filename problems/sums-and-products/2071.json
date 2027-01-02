@@ -121,7 +121,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "By symmetry it is half the sum over k from 0 to 2n, a difference of order 2n of a polynomial of degree 2; that is 0 for n > 1, and for n = 1 the sum is 1."
+  "how": "By symmetry it is half the sum over k from 0 to 2n, a difference of order 2n of a polynomial of degree 2; that is 0 for n > 1, and for n = 1 the sum is 1. The formula of Mathematica 15.0.0 gives 2 for n = 1; asked for conditions, it says that n > 1 is needed."
  },
  "notes": "",
  "source": {

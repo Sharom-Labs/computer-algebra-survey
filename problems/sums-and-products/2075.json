@@ -99,7 +99,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "The term is n^(-2) exp(-log(n)^2/n + ...), so it is about 1/n^2."
+  "how": "The term is n^(-2) exp(-log(n)^2/n + ...), so it is about 1/n^2. Mathematica 15.0.0 says that it diverges, and with Method -> \"RaabeTest\" that it converges."
  },
  "notes": "",
  "source": {

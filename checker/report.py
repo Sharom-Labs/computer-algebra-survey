@@ -11,7 +11,8 @@ ELEMENTARY = set(ARITHMETIC) | set("exp log sin cos tan sec csc cot arcsin arcco
                                    "min max real_cbrt piecewise eq ne lt le gt ge and or not const decimal factorial binomial call derivative integral sum product limit at opaque root_of".split())
 # names that the systems themselves give to what they left undone; any other name that we don't know is a gap in our reader
 LEFT_UNDONE = set("Integrate Integral NonElementaryIntegral Sum Product Limit Solve Reduce DSolve RSolve Minimize Maximize Resolve FindRoot Inactive solve undefined no_limit Order "
-                  "FourierTransform LaplaceTransform InverseLaplaceTransform MellinTransform ConditionSet partial_derivative derivative_of".split())
+                  "FourierTransform LaplaceTransform InverseLaplaceTransform MellinTransform InverseMellinTransform ZTransform InverseZTransform BilateralZTransform InverseBilateralZTransform "
+                  "Residue MaxValue MinValue AsymptoticSolve Expectation Probability ConditionSet partial_derivative derivative_of".split())
 INFINITE = (["const", "oo"], ["negate", ["const", "oo"]])  # "does not converge" says the same about an integral or a sum
 REWRITING = ("simplify", "trigsimp", "factor", "expand", "substitute", "compute")
 
@@ -122,7 +123,8 @@ def outcome(raw, problem):
     points = samples(problem, problem["symbols"])
     used = [reached(x, points) for x in trees(a)]
     parts = [x for e in used for x in unevaluated(e)]
-    unread = sorted({x[1] for x in parts if x[0] == "opaque" and isinstance(x[1], str) and x[1] not in LEFT_UNDONE})
+    inside = {id(y) for x in parts if x[0] == "opaque" and x[1] in LEFT_UNDONE for y in walk(x) if y is not x}  # options and the like
+    unread = sorted({x[1] for x in parts if x[0] == "opaque" and isinstance(x[1], str) and x[1] not in LEFT_UNDONE and id(x) not in inside})
     if unread:
         return "not supported yet", "can't read " + ", ".join(unread)
     if parts:

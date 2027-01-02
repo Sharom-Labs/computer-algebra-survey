@@ -99,12 +99,21 @@ def spoil_conditions(a):
         if isinstance(e, list) and e[0] == "piecewise" and len(e) > 2:
             return strip(e[1][1])
         if isinstance(e, list) and e[:2] == ["opaque", "guard"]:
-            return e[2]
+            return strip(e[2])
         return [e[0], *map(strip, e[1:])] if isinstance(e, list) and e[0] not in ("const", "decimal") else e
     if a["kind"] != "value" or "piecewise" not in heads(a["value"]) or {"integral", "sum", "limit"} & heads(a["value"]):
         return None
     a["value"] = strip(a["value"])
     return a
+
+
+# the first formula of these answers is right in the other cases too, so that nothing is lost without the condition
+CONDITION_NOT_NEEDED = {
+    ("mathematica", 2016): "at n = 1 both formulas are x (2 + 3x) exp(3x)",
+    ("mathematica", 2084): "at n = 0 both are 0",
+    ("mathematica", 2169): "the condition is 0 < 1, written with a - Re(a) - i Im(a)",
+    ("mathematica", 2261): "for y > 2n the binomial coefficient is 0",
+}
 
 
 def spoil_form(a):
@@ -223,6 +232,7 @@ def main():
         d = load(path)
         if d["edition_hash"] != edition_hash():
             faults.append(f"{path.name}: belongs to other problems, rules, or checker")
+        faults += [f"{path.name}: {id} [{name}] is stored {n} times" for (id, name), n in Counter((r["id"], r["way"]) for r in d["results"]).items() if n > 1]
         for r in d["results"]:
             p, way = current[r["id"], r["way"]]
             where = f"{path.name}: {r['id']} [{r['way']}]"
@@ -246,7 +256,7 @@ def main():
             expect("a changed value", spoil_value(p, answer()), lambda f: f["correct"] != "yes" or f["conditions"] == "dropped" or "tolerance" in p["check"] and f["complete"] == "some missing")
             if new["complete"] == "every result" or p["check"].get("constants"):
                 expect("a missing result", spoil_completeness(p, answer()), lambda f: f["complete"] == "some missing" or f["correct"] == "no")
-            if new["conditions"] == "all stated":
+            if new["conditions"] == "all stated" and (d["system"], r["id"]) not in CONDITION_NOT_NEEDED:
                 expect("a dropped condition", spoil_conditions(answer()), lambda f: f["conditions"] in ("dropped", "none stated") or f["correct"] == "no")
             padded = spoil_form(answer())
             if padded and new["form"] and not new["form"]["unevaluated"]:

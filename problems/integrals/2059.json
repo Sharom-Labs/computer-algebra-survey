@@ -95,7 +95,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "The antiderivative -2 cos(sqrt(x)) oscillates for x -> oo."
+  "how": "The antiderivative -2 cos(sqrt(x)) oscillates for x -> oo. Mathematica 15.0.0 gives 2 cos(1), a value that the integral passes again and again, but never settles at."
  },
  "notes": "",
  "source": {

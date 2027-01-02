@@ -145,7 +145,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "Two saddle points at (k/4)^(1/3) exp(i pi/6) and (k/4)^(1/3) exp(5 i pi/6) contribute conjugate terms."
+  "how": "Two saddle points at (k/4)^(1/3) exp(i pi/6) and (k/4)^(1/3) exp(5 i pi/6) contribute conjugate terms. The two terms that Mathematica 15.0.0 gives cancel each other."
  },
  "notes": "",
  "source": {

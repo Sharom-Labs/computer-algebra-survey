@@ -3,6 +3,8 @@
 Random variables are written as Distributed[x, distribution]. A function of them is a TransformedDistribution, whose density and
 quantiles the kernel is asked for. If the parameter of one distribution is another random variable, expected values are nested.
 """
+import re
+
 from convert import Reader
 from expressions import parse, walk
 
@@ -64,7 +66,16 @@ def _differentiate(job, s):
     """RealAbs is the absolute value with a derivative; Abs is for complex numbers and has none."""
     if any(x[0] == "abs" for x in walk(s["of"]) if isinstance(x, list)) and all(d["domain"] != "complex" for d in job.symbols.values()):
         return f"D[ReplaceAll[{job.w(s['of'])}, Abs -> RealAbs], {{{_x(job, s)}, {job.w(s.get('order', 1))}}}]"
-    return f"D[{job.w(s['of'])}, {{{_x(job, s)}, {job.w(s['order'])}}}]" if isinstance(s.get("order"), (str, list)) else None
+    return f"FullSimplify[D[{job.w(s['of'])}, {{{_x(job, s)}, {job.w(s['order'])}}}]]" if isinstance(s.get("order"), (str, list)) else None
+
+
+def _compute(job, s):
+    """The same for a derivative inside an expression. FunctionExpand writes derivatives of special functions by their order with known functions."""
+    heads = {x[0] for x in walk(s["of"]) if isinstance(x, list)}
+    if {"abs", "derivative"} <= heads and all(d["domain"] != "complex" for d in job.symbols.values()):
+        return re.sub(r"\bAbs\[", "RealAbs[", job.w(s["of"]))
+    if "derivative" in heads and not _unknown(job):
+        return f"FunctionExpand[{job.w(s['of'])}]"
 
 
 def _series_several(job, s):
@@ -81,7 +92,10 @@ def _inverse_laplace(job, s):
 
 def _inverse_z(job, s):
     if "region" in s:
-        return f"InverseBilateralZTransform[ConditionalExpression[{job.w(s['of'])}, {job.w(s['region'])}], {_x(job, s)}, {_x(job, s, 'result')}]"
+        region, parts = job.w(s["region"]), s["region"][1:]
+        if s["region"][0] == "and" and [p[0] for p in parts] == ["lt", "lt"] and parts[0][2] == parts[1][1]:  # the ring as the documentation writes it
+            region = f"Less[{job.w(parts[0][1])}, {job.w(parts[0][2])}, {job.w(parts[1][2])}]"
+        return f"InverseBilateralZTransform[ConditionalExpression[{job.w(s['of'])}, {region}], {_x(job, s)}, {_x(job, s, 'result')}]"
     return f"InverseZTransform[{job.w(s['of'])}, {_x(job, s)}, {_x(job, s, 'result')}]"
 
 
@@ -160,7 +174,8 @@ def _mean(job, s, text):
         text = f"Conditioned[{text}, {job.w(s['given'])}]"
     for group in reversed(groups):
         text = f"Expectation[{text}, {_list(job, group)}]"
-    return text
+    alone = re.fullmatch(r"Expectation\[(\w+), \{Distributed\[\1, (.*)\]\}\]", text)
+    return f"Mean[{alone[2]}]" if alone else text  # of the distribution itself
 
 
 def _probability(job, s):
@@ -195,17 +210,36 @@ def _of_distribution(name):
     return call
 
 
+def _unknown(job):
+    return any(name.startswith("f") for name in job.names.back)
+
+
 def _limit(job, s):
     """Without this direction, Limit takes a finite point along the real numbers only."""
     if job.symbols[s["variable"]]["domain"] == "complex" and s.get("side", "both") == "both" and s["to"] not in (["const", "oo"], ["negate", ["const", "oo"]]):
         return f"Limit[{job.w(s['of'])}, {_x(job, s)} -> {job.w(s['to'])}, Direction -> Complexes]"
+    if _unknown(job) and s.get("side", "both") == "both":
+        return f"Limit[{job.w(s['of'])}, {_x(job, s)} -> {job.w(s['to'])}, Analytic -> True]"
+
+
+def _integrate(job, s):
+    """Conditions can't be found for an unknown function, and then a definite integral stays as it is."""
+    if _unknown(job) and "from" in s:
+        return f"Integrate[{job.w(s['of'])}, {{{_x(job, s)}, {job.w(s['from'])}, {job.w(s['to'])}}}, GenerateConditions -> False]"
+
+
+def _sum(job, s):
+    """Sum says for which values of the parameters its formula holds only if it is asked to."""
+    if job.style == "option":
+        return f"Sum[{job.w(s['of'])}, {{{_x(job, s)}, {job.w(s['from'])}, {job.w(s['to'])}}}, GenerateConditions -> True]"
 
 
 CALLS = {
-    "limit": _limit,
+    "limit": _limit, "integrate": _integrate, "sum": _sum,
     "product": lambda job, s: f"Product[{job.w(s['of'])}, {{{_x(job, s)}, {job.w(s['from'])}, {job.w(s['to'])}}}]",
-    "converges": lambda job, s: f"SumConvergence[{job.w(s['of'])}, {_x(job, s)}]",
-    "differentiate": _differentiate,
+    # asked again, it is asked for a single test: the documentation lists them as settings of Method
+    "converges": lambda job, s: f"SumConvergence[{job.w(s['of'])}, {_x(job, s)}" + (', Method -> "RaabeTest"]' if job.style == "plain" else "]"),
+    "differentiate": _differentiate, "compute": _compute,
     "limit_several": lambda job, s: f"Limit[{job.w(s['of'])}, {{{', '.join(_all(job, s))}}} -> {job.w(s['to'])}]",
     "series": _series, "series_several": _series_several,
     "inverse_series": lambda job, s: f"Normal[InverseSeries[Series[{job.w(s['of'])}, {{{_x(job, s)}, 0, {s['order'] - 1}}}], {_x(job, s, 'result')}]]",
@@ -213,7 +247,7 @@ CALLS = {
     "mellin_transform": _plain("MellinTransform"), "z_transform": _z, "inverse_z_transform": _inverse_z,
     "residue": lambda job, s: f"Residue[{job.w(s['of'])}, {{{_x(job, s)}, {job.w(s['at'])}}}]", "contour_integral": _contour,
     "minimum": _extreme("MinValue"), "infimum": _extreme("MinValue"), "maximum": _extreme("MaxValue"), "euler_lagrange": _euler_lagrange,
-    "asymptotic_expansion": lambda job, s: f"Asymptotic[{job.w(s['of'])}, {_x(job, s)} -> {job.w(s['at'])}, SeriesTermGoal -> {s['terms']}]",
+    "asymptotic_expansion": lambda job, s: f"Asymptotic[{job.w(s['of'])}, {_x(job, s)} -> {job.w(s['at'])}, SeriesTermGoal -> {s['terms'] + 1}]",  # one more, because a constant beside a growing exponential counts as a term
     "asymptotic_inverse": lambda job, s: f"AsymptoticSolve[{job.w(s['of'])} == {_x(job, s, 'result')}, {_x(job, s)}, {_x(job, s, 'result')} -> {job.w(s['at'])}, SeriesTermGoal -> {s['terms']}]",
     "probability": _probability, "expectation": lambda job, s: _mean(job, s, job.w(s["of"])), "variance": _variance, "covariance": _covariance,
     "density": _of_distribution("PDF"), "mass": _of_distribution("PDF"), "distribution_function": _of_distribution("CDF"), "quantile": _of_distribution("Quantile"),

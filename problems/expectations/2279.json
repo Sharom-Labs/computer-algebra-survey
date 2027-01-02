@@ -92,7 +92,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "The integrand exp(-y)/y is larger than 1/(3y) near 0, so the integral diverges to infinity. A value below 1 is impossible, since 1 + 1/Y > 1."
+  "how": "The integrand exp(-y)/y is larger than 1/(3y) near 0, so the integral diverges to infinity. A value below 1 is impossible, since 1 + 1/Y > 1. Mathematica 15.0.0 gives 1 - gamma, which is below 1."
  },
  "notes": "That the expected value does not exist as a number is right, too.",
  "source": {

@@ -76,7 +76,7 @@
  },
  "reference": {
   "kind": "Mathematica",
-  "how": "To be run; the expected value is our own."
+  "how": "Worked out by hand; Mathematica 15.0.0 gives the same."
  },
  "notes": "The systems may add the constant -i, which is exponentially small beside these terms and is not part of the first two terms.",
  "source": {

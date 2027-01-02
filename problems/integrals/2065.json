@@ -127,7 +127,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "Orthogonality of the sines; for n = 3 and n = -3 the integrand is sin(3x)^2 and its negative."
+  "how": "Orthogonality of the sines; for n = 3 and n = -3 the integrand is sin(3x)^2 and its negative. Mathematica 15.0.0 gives 0 for every integer n, also where the integral is pi or -pi."
  },
  "notes": "",
  "source": {

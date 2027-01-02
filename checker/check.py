@@ -336,7 +336,8 @@ def _findings(problem, way, answer):
                 distinct.append(p)
         right = (lambda p: value(known, p)) if known is not None else (lambda p: truth(goal, p))
         line = lambda p: (point_text(p, names), lambda: value(v, p), lambda: right(p))
-        ordinary = [p for p in distinct if not degenerate(p, {k: d for k, d in declared.items() if k in names})]
+        listed = [{k: value(tree(t), {}) for k, t in s.items() if k != "known"} for s in check.get("special", [])]
+        ordinary = [p for p in distinct if not degenerate(p, {k: d for k, d in declared.items() if k in names}) and not any(all(k in p and p[k] == x for k, x in s.items()) for s in listed)]
         special = [p for p in distinct if p not in ordinary] + [p for p, _ in special_points(check, points)]
         return compare(map(line, ordinary or distinct), map(line, special), tolerance if known is not None else max(tolerance, 1e-9), conditional(reached(v, points)))
     if method == "antiderivative":

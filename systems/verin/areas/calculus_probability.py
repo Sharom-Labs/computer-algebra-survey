@@ -118,7 +118,7 @@ def _series(system, step, results):
 
 
 def _series_several(system, step, results):
-    """Total degree: the series in one letter that scales all steps from the point."""
+    """Total degree: the series in one symbol that scales all steps from the point."""
     g, t = lambda key: system.build(step[key], results), V.Symbol("tq", domain=V.Reals)
     steps = {x: a + t * (x - a) for x, a in zip(g("variables"), g("at"))}
     return system.value(g("of").substitute(steps).series_expansion(t, at=V.Integer(0), up_to=step["order"] - 1).without_big_o().substitute({t: V.Integer(1)}))

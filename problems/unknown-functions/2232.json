@@ -100,7 +100,7 @@
  },
  "reference": {
   "kind": "Mathematica",
-  "how": "To be run; the expected value is our own."
+  "how": "Worked out by hand; Mathematica 15.0.0 gives the same."
  },
  "notes": "Every unknown function here is smooth.",
  "source": {
