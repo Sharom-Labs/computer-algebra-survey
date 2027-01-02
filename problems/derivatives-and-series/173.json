@@ -1,0 +1,282 @@
+{
+ "id": 173,
+ "name": "fricas-differentiate-a2c62b",
+ "title": "Derivative of an expression without functions",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate x10 + x101*(x21 - x12 - x13) + x102*(x22 - x11 - x13) + x103*(x23 - x11 - x12) + x104*(x30 - x11^3 - x12^3 - x13^3) + x105*(x21*x22*x23 - x10*x30) by x30",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "add",
+   "x10",
+   [
+    "multiply",
+    "x101",
+    [
+     "subtract",
+     [
+      "subtract",
+      "x21",
+      "x12"
+     ],
+     "x13"
+    ]
+   ],
+   [
+    "multiply",
+    "x102",
+    [
+     "subtract",
+     [
+      "subtract",
+      "x22",
+      "x11"
+     ],
+     "x13"
+    ]
+   ],
+   [
+    "multiply",
+    "x103",
+    [
+     "subtract",
+     [
+      "subtract",
+      "x23",
+      "x11"
+     ],
+     "x12"
+    ]
+   ],
+   [
+    "multiply",
+    "x104",
+    [
+     "subtract",
+     [
+      "subtract",
+      [
+       "subtract",
+       "x30",
+       [
+        "power",
+        "x11",
+        3
+       ]
+      ],
+      [
+       "power",
+       "x12",
+       3
+      ]
+     ],
+     [
+      "power",
+      "x13",
+      3
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    "x105",
+    [
+     "subtract",
+     [
+      "multiply",
+      "x21",
+      "x22",
+      "x23"
+     ],
+     [
+      "multiply",
+      "x10",
+      "x30"
+     ]
+    ]
+   ]
+  ],
+  "variable": "x30"
+ },
+ "symbols": {
+  "x10": {
+   "domain": "complex"
+  },
+  "x101": {
+   "domain": "complex"
+  },
+  "x102": {
+   "domain": "complex"
+  },
+  "x103": {
+   "domain": "complex"
+  },
+  "x104": {
+   "domain": "complex"
+  },
+  "x105": {
+   "domain": "complex"
+  },
+  "x11": {
+   "domain": "complex"
+  },
+  "x12": {
+   "domain": "complex"
+  },
+  "x13": {
+   "domain": "complex"
+  },
+  "x21": {
+   "domain": "complex"
+  },
+  "x22": {
+   "domain": "complex"
+  },
+  "x23": {
+   "domain": "complex"
+  },
+  "x30": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "add",
+      "x10",
+      [
+       "multiply",
+       "x101",
+       [
+        "subtract",
+        [
+         "subtract",
+         "x21",
+         "x12"
+        ],
+        "x13"
+       ]
+      ],
+      [
+       "multiply",
+       "x102",
+       [
+        "subtract",
+        [
+         "subtract",
+         "x22",
+         "x11"
+        ],
+        "x13"
+       ]
+      ],
+      [
+       "multiply",
+       "x103",
+       [
+        "subtract",
+        [
+         "subtract",
+         "x23",
+         "x11"
+        ],
+        "x12"
+       ]
+      ],
+      [
+       "multiply",
+       "x104",
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "subtract",
+          "x30",
+          [
+           "power",
+           "x11",
+           3
+          ]
+         ],
+         [
+          "power",
+          "x12",
+          3
+         ]
+        ],
+        [
+         "power",
+         "x13",
+         3
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       "x105",
+       [
+        "subtract",
+        [
+         "multiply",
+         "x21",
+         "x22",
+         "x23"
+        ],
+        [
+         "multiply",
+         "x10",
+         "x30"
+        ]
+       ]
+      ]
+     ],
+     "variable": "x30"
+    }
+   ],
+   "text": [
+    "s1: differentiate x10 + x101*(x21 - x12 - x13) + x102*(x22 - x11 - x13) + x103*(x23 - x11 - x12) + x104*(x30 - x11^3 - x12^3 - x13^3) + x105*(x21*x22*x23 - x10*x30) by x30"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "FriCAS",
+  "site": "FriCAS test files",
+  "url": "https://github.com/fricas/fricas/blob/f6c146ab9517fd88a3ebe49c1e996616aee61c61/src/input/marcbench.input",
+  "license": "BSD-3-Clause",
+  "sha256": "f7fad9d051ce405adfa83e765d8f5b61d097fe711416f32e54e3a47f87f514cf"
+ },
+ "converted": "by program"
+}

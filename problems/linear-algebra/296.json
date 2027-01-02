@@ -1,0 +1,214 @@
+{
+ "id": 296,
+ "name": "maxima-solve-2e7dc6",
+ "title": "Solve A*W + B*Y = I; 2*a*x - y = 2*a^2; y - 2*z = 2",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for x, y, z.",
+ "text": "solve A*W + B*Y = I, 2*a*x - y = 2*a^2, y - 2*z = 2 for x, y, z",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      "A",
+      "W"
+     ],
+     [
+      "multiply",
+      "B",
+      "Y"
+     ]
+    ],
+    "I"
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      2,
+      "a",
+      "x"
+     ],
+     "y"
+    ],
+    [
+     "multiply",
+     2,
+     [
+      "power",
+      "a",
+      2
+     ]
+    ]
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     "y",
+     [
+      "multiply",
+      2,
+      "z"
+     ]
+    ],
+    2
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "A": {
+   "domain": "complex"
+  },
+  "B": {
+   "domain": "complex"
+  },
+  "I": {
+   "domain": "complex"
+  },
+  "W": {
+   "domain": "complex"
+  },
+  "Y": {
+   "domain": "complex"
+  },
+  "a": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  },
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         "A",
+         "W"
+        ],
+        [
+         "multiply",
+         "B",
+         "Y"
+        ]
+       ],
+       "I"
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         2,
+         "a",
+         "x"
+        ],
+        "y"
+       ],
+       [
+        "multiply",
+        2,
+        [
+         "power",
+         "a",
+         2
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        "y",
+        [
+         "multiply",
+         2,
+         "z"
+        ]
+       ],
+       2
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve A*W + B*Y = I, 2*a*x - y = 2*a^2, y - 2*z = 2 for x, y, z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/45903007",
+  "license": "CC BY-SA 3.0",
+  "sha256": "52ceec60e6ebc972b10decb0a084282ccd1f9d3b1f52d1ad1efd9ae00bf580ec"
+ },
+ "converted": "by program"
+}

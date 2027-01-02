@@ -1,0 +1,115 @@
+{
+ "id": 139,
+ "name": "sage-limit-35c8b0",
+ "title": "Limit of ((x + h)^2 - x^2)/h as h goes to 0",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of ((x + h)^2 - x^2)/h for h -> 0",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "divide",
+   [
+    "subtract",
+    [
+     "power",
+     [
+      "add",
+      "x",
+      "h"
+     ],
+     2
+    ],
+    [
+     "power",
+     "x",
+     2
+    ]
+   ],
+   "h"
+  ],
+  "variable": "h",
+  "to": 0
+ },
+ "symbols": {
+  "h": {
+   "domain": "real"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "divide",
+      [
+       "subtract",
+       [
+        "power",
+        [
+         "add",
+         "x",
+         "h"
+        ],
+        2
+       ],
+       [
+        "power",
+        "x",
+        2
+       ]
+      ],
+      "h"
+     ],
+     "variable": "h",
+     "to": 0
+    }
+   ],
+   "text": [
+    "s1: limit of ((x + h)^2 - x^2)/h for h -> 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "GitHub",
+  "url": "https://github.com/johnperry-math/cocalc-examples/blob/394479e972dc2b74211113bbb43bc1ec4ec9978c/tresham-calculus-worksheets/Calculus%201/05%20-%20Differentiation%20Assignment/Differentiation%20Notes.sagews",
+  "license": "Apache-2.0, CC-BY-4.0",
+  "sha256": "13c78efc089920ae26d061aa2e95f8c6983a6c3f7f47b6bc8121bc856cc278f4"
+ },
+ "converted": "by program"
+}

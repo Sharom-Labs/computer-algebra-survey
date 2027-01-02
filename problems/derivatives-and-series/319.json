@@ -1,0 +1,99 @@
+{
+ "id": 319,
+ "name": "sage-differentiate-25fa10",
+ "title": "Derivative of t*sin(pi*x)",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate t*sin(pi*x) by t",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "multiply",
+   "t",
+   [
+    "sin",
+    [
+     "multiply",
+     [
+      "const",
+      "pi"
+     ],
+     "x"
+    ]
+   ]
+  ],
+  "variable": "t"
+ },
+ "symbols": {
+  "t": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "multiply",
+      "t",
+      [
+       "sin",
+       [
+        "multiply",
+        [
+         "const",
+         "pi"
+        ],
+        "x"
+       ]
+      ]
+     ],
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: differentiate t*sin(pi*x) by t"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "GitHub",
+  "url": "https://github.com/mghasemi/pyProximation/blob/2d19627aac33cc024c7f81b2a3f656794c9a5141/examples/Exm03.py",
+  "license": "MIT",
+  "sha256": "3887fcd3caec38d9054de23faeec636af63290e8dadf1b8fee5fc74911359981"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,104 @@
+{
+ "id": 91,
+ "name": "mathematica-series-91cc25",
+ "title": "Series of bessel_j(0, x)",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [
+  "derivatives-and-series"
+ ],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The terms of the series up to the given order.",
+ "text": "series of bessel_j(0, x) in x at 100 + 3*i, below order 2",
+ "problem": {
+  "operation": "series",
+  "of": [
+   "bessel_j",
+   0,
+   "x"
+  ],
+  "variable": "x",
+  "at": [
+   "add",
+   100,
+   [
+    "multiply",
+    3,
+    [
+     "const",
+     "i"
+    ]
+   ]
+  ],
+  "order": 2
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "series",
+     "of": [
+      "bessel_j",
+      0,
+      "x"
+     ],
+     "variable": "x",
+     "at": [
+      "add",
+      100,
+      [
+       "multiply",
+       3,
+       [
+        "const",
+        "i"
+       ]
+      ]
+     ],
+     "order": 2
+    }
+   ],
+   "text": [
+    "s1: series of bessel_j(0, x) in x at 100 + 3*i, below order 2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/84450",
+  "license": "CC BY-SA 3.0",
+  "sha256": "43a9be37cc859a8064af96f3716ca93139c01dbd8bf5d035dbf51bdf003dd06f"
+ },
+ "converted": "by program"
+}

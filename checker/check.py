@@ -4,6 +4,7 @@
 "Correct" is strong numeric evidence at many points, not a proof; "not correct" comes with a point that shows it.
 """
 import random
+import signal
 
 import mpmath as mp
 
@@ -213,7 +214,9 @@ def truth(goal, env):
     if op == "integrate":
         return real(integral(f, real(value(goal["from"], env)), real(value(goal["to"], env))))
     if op == "sum":
-        low, high = value(goal["from"], env), value(goal["to"], env)
+        low, high = real(value(goal["from"], env)), real(value(goal["to"], env))
+        if isinstance(low, mp.mpc) or isinstance(high, mp.mpc):
+            raise Undefined("a limit of the sum isn't real")
         if not mp.isinf(high) and (high < low or high - low > 2000):
             raise Undefined("empty or long sum")
         if mp.isinf(high):
@@ -238,6 +241,8 @@ def truth(goal, env):
             c = mp.taylor(f, at, goal["order"] - 1)
         except (ZeroDivisionError, ValueError) as error:
             raise Undefined(str(error)) from None
+        if max(map(abs, c)) > mp.mpf(10) ** 20:
+            raise Undefined("no Taylor series there")
         return mp.fsum(a * (env[x] - at) ** k for k, a in enumerate(c))
     if op == "determinant":
         return real(mp.det(value(goal["of"], env)))
@@ -247,15 +252,29 @@ def truth(goal, env):
 # ---------------------------------------------------------------- judging by kind of problem
 
 def findings(problem, way, answer):
-    """correct, complete, and conditions of an answer that has a value, a truth value, values, or solutions."""
+    """correct, complete, and conditions of an answer that has a value, a truth value, values, or solutions.
+
+    An answer only counts as wrong if it is also wrong when calculated with three times as many digits: differences of large
+    numbers can lose more digits than we start with. The checker may take as long for an answer as a system may take for it."""
+    def stop(*_):
+        raise TimeoutError("more than 60 s of processor time")
+    before = signal.signal(signal.SIGVTALRM, stop)
+    signal.setitimer(signal.ITIMER_VIRTUAL, 60)
     try:
-        return _findings(problem, way, answer)
+        first = _findings(problem, way, answer)
+        if first["correct"] != "no":
+            return first
+        with mp.workdps(3 * mp.mp.dps):
+            return _findings(problem, way, answer)
     except Unknown as error:
         return found("undecided", "not known", correct_why=f"can't evaluate: {error}")
     except Undefined as error:
         return found("undecided", "not known", correct_why=f"undefined: {error}")
-    except (mp.libmp.NoConvergence, ValueError, TypeError, ArithmeticError, KeyError, IndexError) as error:
+    except (mp.libmp.NoConvergence, ValueError, TypeError, ArithmeticError, KeyError, IndexError, TimeoutError) as error:
         return found("undecided", "not known", correct_why=f"checker: {type(error).__name__}: {error}")
+    finally:
+        signal.setitimer(signal.ITIMER_VIRTUAL, 0)
+        signal.signal(signal.SIGVTALRM, before)
 
 
 def _findings(problem, way, answer):
@@ -281,7 +300,7 @@ def _findings(problem, way, answer):
         names |= {x for _, new in goal.get("replace", []) for x in symbols(new)} if known is None else set()
         left = symbols(v) & set(check.get("free_of", []))
         if left:
-            return found("undecided", correct_why=f"still contains {', '.join(left)}")
+            return found("yes", "some missing", complete_why=f"still contains {', '.join(left)}")
         seen, distinct = set(), []
         for p in points:
             key = tuple(str(p.get(n)) for n in sorted(names))
@@ -343,7 +362,10 @@ def search(problem, goal, env):
         return [], False
     u = unknowns[0]
     d = problem["symbols"].get(u, {"domain": "complex"})
-    f = lambda t: value(equations[0][1], {**env, u: t}) - value(equations[0][2], {**env, u: t})
+    def f(t):
+        if abs(t) > 10**6:
+            raise ValueError("the search runs away")  # the tangent of a gigantic number would take forever
+        return value(equations[0][1], {**env, u: t}) - value(equations[0][2], {**env, u: t})
     allowed = lambda t: not (d["domain"] != "complex" and isinstance(real(t), mp.mpc)) and not (d.get("sign") == "positive" and mp.re(t) <= 0) and not (d.get("sign") == "negative" and mp.re(t) >= 0)
     with mp.workdps(30):
         if polynomial(equations[0], u):
@@ -456,8 +478,8 @@ def solutions(problem, check, goal, answer, points, tolerance):
             raise Undefined("says that there is no solution, which we can't confirm")
         return "", "", whole or "count" in check
 
-    good, whole, missing, left_out, note = 0, True, "", "", "no parameter point"
-    for p in points if "known" in check and check["known"] is not None or "count" in check else points[:5]:
+    good, whole, missing, left_out, note, fails = 0, True, "", "", "no parameter point", ""
+    for p in points:
         try:
             wrong, lacks, all_known = at(p, check.get("known"))
         except Excluded:
@@ -467,11 +489,14 @@ def solutions(problem, check, goal, answer, points, tolerance):
             note = str(error)
             continue
         if wrong:
-            return found("no", "not known", "stated but wrong" if states else "none stated", correct_why=wrong)
+            fails = fails or wrong
+            continue
         good, whole, missing = good + 1, whole and all_known, missing or lacks
+    if fails and not good:
+        return found("no", "not known", "stated but wrong" if states else "none stated", correct_why=fails)
     if not good:
         return found("undecided", "not known", "needlessly narrow" if left_out else "not known", correct_why=left_out or note, conditions_why=left_out)
-    dropped = ""
+    dropped = fails  # solutions for a part of the values of the letters, and the answer doesn't say so
     for p, known in special_points(check, samples(problem, problem["symbols"])):
         try:
             wrong, lacks, _ = at(p, known)

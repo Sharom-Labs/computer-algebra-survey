@@ -1,0 +1,145 @@
+{
+ "id": 235,
+ "name": "maxima-limit-f2dd9f",
+ "title": "Limit of (a/x^b + (1 - a)/y^b)^(-1/b) as b goes to 0",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of (a/x^b + (1 - a)/y^b)^(-1/b) for b -> 0",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "power",
+   [
+    "add",
+    [
+     "divide",
+     "a",
+     [
+      "power",
+      "x",
+      "b"
+     ]
+    ],
+    [
+     "divide",
+     [
+      "subtract",
+      1,
+      "a"
+     ],
+     [
+      "power",
+      "y",
+      "b"
+     ]
+    ]
+   ],
+   [
+    "divide",
+    -1,
+    "b"
+   ]
+  ],
+  "variable": "b",
+  "to": 0
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "real"
+  },
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "power",
+      [
+       "add",
+       [
+        "divide",
+        "a",
+        [
+         "power",
+         "x",
+         "b"
+        ]
+       ],
+       [
+        "divide",
+        [
+         "subtract",
+         1,
+         "a"
+        ],
+        [
+         "power",
+         "y",
+         "b"
+        ]
+       ]
+      ],
+      [
+       "divide",
+       -1,
+       "b"
+      ]
+     ],
+     "variable": "b",
+     "to": 0
+    }
+   ],
+   "text": [
+    "s1: limit of (a/x^b + (1 - a)/y^b)^(-1/b) for b -> 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://github.com/Observatorio-de-Matematica/Maxima-References/blob/37a92d63e621a4cd189b67ac1161030055d0a250/mailing_list_2000-2016/2015.txt",
+  "license": null,
+  "sha256": "dcb8d920070faafe457ddaf4ed0b08b5f1faaec678b33eb9e6ba81872f0896df"
+ },
+ "converted": "by program"
+}

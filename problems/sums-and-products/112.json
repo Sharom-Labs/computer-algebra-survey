@@ -1,0 +1,109 @@
+{
+ "id": 112,
+ "name": "fricas-sum-2a65bc",
+ "title": "Sum of 4^k/binomial(2*k, k) from 1 to n",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "The value of the sum, without a sum sign.",
+ "text": "sum 4^k/binomial(2*k, k) for k from 1 to n",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "divide",
+   [
+    "power",
+    4,
+    "k"
+   ],
+   [
+    "binomial",
+    [
+     "multiply",
+     2,
+     "k"
+    ],
+    "k"
+   ]
+  ],
+  "variable": "k",
+  "from": 1,
+  "to": "n"
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer"
+  },
+  "n": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "divide",
+      [
+       "power",
+       4,
+       "k"
+      ],
+      [
+       "binomial",
+       [
+        "multiply",
+        2,
+        "k"
+       ],
+       "k"
+      ]
+     ],
+     "variable": "k",
+     "from": 1,
+     "to": "n"
+    }
+   ],
+   "text": [
+    "s1: sum 4^k/binomial(2*k, k) for k from 1 to n"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "FriCAS",
+  "site": "fricas-devel mailing list",
+  "url": "https://www.mail-archive.com/fricas-devel%40googlegroups.com/msg18863.html",
+  "license": null,
+  "sha256": "6926fd0a1814f973ed570987026ff90c7e531f6526126672846e4130ed0c06d0"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,128 @@
+{
+ "id": 92,
+ "name": "sage-sum-963f5a",
+ "title": "Sum of j - r*k from r*k to r*k + r - 1",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The value of the sum, without a sum sign.",
+ "text": "sum j - r*k for j from r*k to r*k + r - 1",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "subtract",
+   "j",
+   [
+    "multiply",
+    "r",
+    "k"
+   ]
+  ],
+  "variable": "j",
+  "from": [
+   "multiply",
+   "r",
+   "k"
+  ],
+  "to": [
+   "subtract",
+   [
+    "add",
+    [
+     "multiply",
+     "r",
+     "k"
+    ],
+    "r"
+   ],
+   1
+  ]
+ },
+ "symbols": {
+  "j": {
+   "domain": "integer"
+  },
+  "k": {
+   "domain": "integer"
+  },
+  "r": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "subtract",
+      "j",
+      [
+       "multiply",
+       "r",
+       "k"
+      ]
+     ],
+     "variable": "j",
+     "from": [
+      "multiply",
+      "r",
+      "k"
+     ],
+     "to": [
+      "subtract",
+      [
+       "add",
+       [
+        "multiply",
+        "r",
+        "k"
+       ],
+       "r"
+      ],
+      1
+     ]
+    }
+   ],
+   "text": [
+    "s1: sum j - r*k for j from r*k to r*k + r - 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "Ask Sage",
+  "url": "https://ask.sagemath.org/question/78246/problem-in-defining-a-function/",
+  "license": "CC BY-SA 3.0",
+  "sha256": "a5ebcfd306c2d2c5fda7b410e7c19b1d74514eaab321f4af487551198dc4fa55"
+ },
+ "converted": "by program"
+}

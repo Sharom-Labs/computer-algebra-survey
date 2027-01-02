@@ -1,0 +1,158 @@
+{
+ "id": 169,
+ "name": "reduce-solve-ode-816e00",
+ "title": "m*l*derivative(phi(tt), tt, 2) = -m*g*sin(phi(tt))",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The functions phi(tt).",
+ "text": "solve m*l*derivative(phi(tt), tt, 2) = -m*g*sin(phi(tt)) for phi",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "multiply",
+     "m",
+     "l",
+     [
+      "derivative",
+      [
+       "call",
+       "phi",
+       "tt"
+      ],
+      "tt",
+      2
+     ]
+    ],
+    [
+     "multiply",
+     [
+      "negate",
+      "m"
+     ],
+     "g",
+     [
+      "sin",
+      [
+       "call",
+       "phi",
+       "tt"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "phi"
+  ],
+  "variable": "tt"
+ },
+ "symbols": {
+  "g": {
+   "domain": "complex"
+  },
+  "l": {
+   "domain": "complex"
+  },
+  "m": {
+   "domain": "complex"
+  },
+  "tt": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "phi"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "multiply",
+        "m",
+        "l",
+        [
+         "derivative",
+         [
+          "call",
+          "phi",
+          "tt"
+         ],
+         "tt",
+         2
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "negate",
+         "m"
+        ],
+        "g",
+        [
+         "sin",
+         [
+          "call",
+          "phi",
+          "tt"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "phi"
+     ],
+     "variable": "tt"
+    }
+   ],
+   "text": [
+    "s1: solve m*l*derivative(phi(tt), tt, 2) = -m*g*sin(phi(tt)) for phi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "ode",
+  "constants": 2
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the function into the equation."
+ },
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE test files",
+  "url": "https://github.com/reduce-algebra/reduce-algebra/blob/c15fb7cacb44248067de01d6239beac32b4a06ab/packages/odesolve/misc.tst",
+  "license": "BSD-2-Clause",
+  "sha256": "7d744c1e79791fe9b2cdf03eb4b46b8a2ca00d900d1d266c67a3c5537fcab10f"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,113 @@
+{
+ "id": 192,
+ "name": "sympy-integrate-71b860",
+ "title": "Integral of exp(-y*(x + 1)) from 0 to oo",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The value of the integral.",
+ "text": "integrate exp(-y*(x + 1)) over y from 0 to oo",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "exp",
+   [
+    "multiply",
+    [
+     "negate",
+     "y"
+    ],
+    [
+     "add",
+     "x",
+     1
+    ]
+   ]
+  ],
+  "variable": "y",
+  "from": 0,
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "y": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "exp",
+      [
+       "multiply",
+       [
+        "negate",
+        "y"
+       ],
+       [
+        "add",
+        "x",
+        1
+       ]
+      ]
+     ],
+     "variable": "y",
+     "from": 0,
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate exp(-y*(x + 1)) over y from 0 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/58334518",
+  "license": "CC BY-SA 4.0",
+  "sha256": "996bd642cfc8fd34267d6949820c1eed9aa4fab4f9e4fdac7955e22caca79fcc"
+ },
+ "converted": "by program"
+}

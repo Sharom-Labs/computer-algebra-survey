@@ -1,0 +1,203 @@
+{
+ "id": 162,
+ "name": "maxima-solve-f26cc1",
+ "title": "Solve a*c = 8; a*d = 10; b*c = 12; b*d = 15; a + b = 5; c + d = 9",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for a, b, c, d.",
+ "text": "solve a*c = 8, a*d = 10, b*c = 12, b*d = 15, a + b = 5, c + d = 9 for a, b, c, d",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "multiply",
+     "a",
+     "c"
+    ],
+    8
+   ],
+   [
+    "eq",
+    [
+     "multiply",
+     "a",
+     "d"
+    ],
+    10
+   ],
+   [
+    "eq",
+    [
+     "multiply",
+     "b",
+     "c"
+    ],
+    12
+   ],
+   [
+    "eq",
+    [
+     "multiply",
+     "b",
+     "d"
+    ],
+    15
+   ],
+   [
+    "eq",
+    [
+     "add",
+     "a",
+     "b"
+    ],
+    5
+   ],
+   [
+    "eq",
+    [
+     "add",
+     "c",
+     "d"
+    ],
+    9
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "a",
+   "b",
+   "c",
+   "d"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  },
+  "d": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "multiply",
+        "a",
+        "c"
+       ],
+       8
+      ],
+      [
+       "eq",
+       [
+        "multiply",
+        "a",
+        "d"
+       ],
+       10
+      ],
+      [
+       "eq",
+       [
+        "multiply",
+        "b",
+        "c"
+       ],
+       12
+      ],
+      [
+       "eq",
+       [
+        "multiply",
+        "b",
+        "d"
+       ],
+       15
+      ],
+      [
+       "eq",
+       [
+        "add",
+        "a",
+        "b"
+       ],
+       5
+      ],
+      [
+       "eq",
+       [
+        "add",
+        "c",
+        "d"
+       ],
+       9
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "a",
+      "b",
+      "c",
+      "d"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve a*c = 8, a*d = 10, b*c = 12, b*d = 15, a + b = 5, c + d = 9 for a, b, c, d"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/46003329",
+  "license": "CC BY-SA 3.0",
+  "sha256": "54692508ea82265c931b0d3eca8d173681dfad79b0f9d0cab04f878b7049fb6f"
+ },
+ "converted": "by program"
+}

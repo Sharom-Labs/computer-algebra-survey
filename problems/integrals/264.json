@@ -1,0 +1,157 @@
+{
+ "id": 264,
+ "name": "reduce-integrate-cfe580",
+ "title": "Integral of (x^2 + y^2 + (14/2)^2)^(-3/2) from -(14)/2 to 14/2",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "The value of the integral.",
+ "text": "integrate (x^2 + y^2 + (14/2)^2)^(-3/2) over x from -(14)/2 to 14/2",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "power",
+   [
+    "add",
+    [
+     "power",
+     "x",
+     2
+    ],
+    [
+     "power",
+     "y",
+     2
+    ],
+    [
+     "power",
+     [
+      "divide",
+      14,
+      2
+     ],
+     2
+    ]
+   ],
+   [
+    "divide",
+    -3,
+    2
+   ]
+  ],
+  "variable": "x",
+  "from": [
+   "divide",
+   [
+    "negate",
+    14
+   ],
+   2
+  ],
+  "to": [
+   "divide",
+   14,
+   2
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "power",
+      [
+       "add",
+       [
+        "power",
+        "x",
+        2
+       ],
+       [
+        "power",
+        "y",
+        2
+       ],
+       [
+        "power",
+        [
+         "divide",
+         14,
+         2
+        ],
+        2
+       ]
+      ],
+      [
+       "divide",
+       -3,
+       2
+      ]
+     ],
+     "variable": "x",
+     "from": [
+      "divide",
+      [
+       "negate",
+       14
+      ],
+      2
+     ],
+     "to": [
+      "divide",
+      14,
+      2
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate (x^2 + y^2 + (14/2)^2)^(-3/2) over x from -(14)/2 to 14/2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE developers' mailing list",
+  "url": "https://sourceforge.net/p/reduce-algebra/mailman/message/37209615/",
+  "license": null,
+  "sha256": "e8eebd12cfee294e26a8b240467f02f9156a32f474ba727640e99ea1b8121656"
+ },
+ "converted": "by program"
+}

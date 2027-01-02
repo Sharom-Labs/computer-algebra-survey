@@ -1,0 +1,126 @@
+{
+ "id": 290,
+ "name": "mathematica-solve-ode-55e528",
+ "title": "derivative(y(x), x, 1) = 1/(2*x)",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The functions y(x).",
+ "text": "solve derivative(y(x), x, 1) = 1/(2*x) for y",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "y",
+      "x"
+     ],
+     "x",
+     1
+    ],
+    [
+     "divide",
+     1,
+     [
+      "multiply",
+      2,
+      "x"
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "y"
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "y",
+         "x"
+        ],
+        "x",
+        1
+       ],
+       [
+        "divide",
+        1,
+        [
+         "multiply",
+         2,
+         "x"
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "y"
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(x), x, 1) = 1/(2*x) for y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "ode",
+  "constants": 1,
+  "linear": true
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the function into the equation."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/87273",
+  "license": "CC BY-SA 3.0",
+  "sha256": "af50fb3f68fa82acfbf65037ce498829bb6b44ac221720f85556e5448765b223"
+ },
+ "converted": "by program"
+}

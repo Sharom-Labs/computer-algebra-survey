@@ -1,0 +1,171 @@
+{
+ "id": 292,
+ "name": "sympy-solve-065841",
+ "title": "Solve a*x_1 - x_1*x_2 = 0; b*x_1^2 - c*x_2 = 0",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions",
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "All solutions for x_1, x_2.",
+ "text": "solve a*x_1 - x_1*x_2 = 0, b*x_1^2 - c*x_2 = 0 for x_1, x_2",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      "a",
+      "x_1"
+     ],
+     [
+      "multiply",
+      "x_1",
+      "x_2"
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      "b",
+      [
+       "power",
+       "x_1",
+       2
+      ]
+     ],
+     [
+      "multiply",
+      "c",
+      "x_2"
+     ]
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x_1",
+   "x_2"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  },
+  "x_1": {
+   "domain": "complex"
+  },
+  "x_2": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         "a",
+         "x_1"
+        ],
+        [
+         "multiply",
+         "x_1",
+         "x_2"
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         "b",
+         [
+          "power",
+          "x_1",
+          2
+         ]
+        ],
+        [
+         "multiply",
+         "c",
+         "x_2"
+        ]
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x_1",
+      "x_2"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve a*x_1 - x_1*x_2 = 0, b*x_1^2 - c*x_2 = 0 for x_1, x_2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "GitHub",
+  "url": "https://github.com/elsuizo/Nonlinear_systems/blob/9636d4a450339b8c735934923810c9539ac76042/practica1_eje5.ipynb",
+  "license": "MIT",
+  "sha256": "9c6272b90a2f027b0f98bc42df54e80b5b843b37d06451daaeaf9711c5abd8bb"
+ },
+ "converted": "by program"
+}

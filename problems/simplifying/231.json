@@ -1,0 +1,170 @@
+{
+ "id": 231,
+ "name": "sage-factor-259909",
+ "title": "Factor x^5 - 15*x^4 + 85*x^3 - 225*x^2 + 274*x - 120",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "The expression as a product.",
+ "text": "factor x^5 - 15*x^4 + 85*x^3 - 225*x^2 + 274*x - 120",
+ "problem": {
+  "operation": "factor",
+  "of": [
+   "subtract",
+   [
+    "add",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "subtract",
+       [
+        "power",
+        "x",
+        5
+       ],
+       [
+        "multiply",
+        15,
+        [
+         "power",
+         "x",
+         4
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       85,
+       [
+        "power",
+        "x",
+        3
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      225,
+      [
+       "power",
+       "x",
+       2
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     274,
+     "x"
+    ]
+   ],
+   120
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "factor",
+     "of": [
+      "subtract",
+      [
+       "add",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "subtract",
+          [
+           "power",
+           "x",
+           5
+          ],
+          [
+           "multiply",
+           15,
+           [
+            "power",
+            "x",
+            4
+           ]
+          ]
+         ],
+         [
+          "multiply",
+          85,
+          [
+           "power",
+           "x",
+           3
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         225,
+         [
+          "power",
+          "x",
+          2
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        274,
+        "x"
+       ]
+      ],
+      120
+     ]
+    }
+   ],
+   "text": [
+    "s1: factor x^5 - 15*x^4 + 85*x^3 - 225*x^2 + 274*x - 120"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "GitHub",
+  "url": "https://github.com/dgarzona/AlgorithmsUN2020II/blob/ec51783dba40ef930c16040eb1f780c1e53cee97/SymPyLab/SymPyLab5.sagews",
+  "license": "MIT",
+  "sha256": "f328d6a8f1d9343ba92941a223525e8609d339ea300c8df8fa5a155e131ed9a6"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,286 @@
+{
+ "id": 126,
+ "name": "maple-solve-88e830",
+ "title": "Solve 2 equations for 2 unknowns, with cos and sin",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions",
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for xC, yC.",
+ "text": "solve (xC - AB*cos(omega0*t))^2 + (yC - AB*sin(omega0*t))^2 = BC^2, (AD - AB*cos(omega0*t))^2 + (0 - yC)^2 = CD^2 for xC, yC",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      [
+       "subtract",
+       "xC",
+       [
+        "multiply",
+        "AB",
+        [
+         "cos",
+         [
+          "multiply",
+          "omega0",
+          "t"
+         ]
+        ]
+       ]
+      ],
+      2
+     ],
+     [
+      "power",
+      [
+       "subtract",
+       "yC",
+       [
+        "multiply",
+        "AB",
+        [
+         "sin",
+         [
+          "multiply",
+          "omega0",
+          "t"
+         ]
+        ]
+       ]
+      ],
+      2
+     ]
+    ],
+    [
+     "power",
+     "BC",
+     2
+    ]
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      [
+       "subtract",
+       "AD",
+       [
+        "multiply",
+        "AB",
+        [
+         "cos",
+         [
+          "multiply",
+          "omega0",
+          "t"
+         ]
+        ]
+       ]
+      ],
+      2
+     ],
+     [
+      "power",
+      [
+       "subtract",
+       0,
+       "yC"
+      ],
+      2
+     ]
+    ],
+    [
+     "power",
+     "CD",
+     2
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "xC",
+   "yC"
+  ]
+ },
+ "symbols": {
+  "AB": {
+   "domain": "complex"
+  },
+  "AD": {
+   "domain": "complex"
+  },
+  "BC": {
+   "domain": "complex"
+  },
+  "CD": {
+   "domain": "complex"
+  },
+  "omega0": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "complex"
+  },
+  "xC": {
+   "domain": "complex"
+  },
+  "yC": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         [
+          "subtract",
+          "xC",
+          [
+           "multiply",
+           "AB",
+           [
+            "cos",
+            [
+             "multiply",
+             "omega0",
+             "t"
+            ]
+           ]
+          ]
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          "yC",
+          [
+           "multiply",
+           "AB",
+           [
+            "sin",
+            [
+             "multiply",
+             "omega0",
+             "t"
+            ]
+           ]
+          ]
+         ],
+         2
+        ]
+       ],
+       [
+        "power",
+        "BC",
+        2
+       ]
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         [
+          "subtract",
+          "AD",
+          [
+           "multiply",
+           "AB",
+           [
+            "cos",
+            [
+             "multiply",
+             "omega0",
+             "t"
+            ]
+           ]
+          ]
+         ],
+         2
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          0,
+          "yC"
+         ],
+         2
+        ]
+       ],
+       [
+        "power",
+        "CD",
+        2
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "xC",
+      "yC"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve (xC - AB*cos(omega0*t))^2 + (yC - AB*sin(omega0*t))^2 = BC^2, (AD - AB*cos(omega0*t))^2 + (0 - yC)^2 = CD^2 for xC, yC"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/2193705",
+  "license": "CC BY-SA 3.0",
+  "sha256": "f72d1bed3da4e4207a6cc182170ef1f291593a136156e83128f956878d2332cf"
+ },
+ "converted": "by program"
+}

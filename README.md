@@ -4,9 +4,9 @@ How well do computer algebra systems handle the problems that people really brin
 from forum questions, mailing lists, and test files, writes them in one form, runs each system on them, and checks the
 answers by mathematics rather than by comparing text.
 
-**This is 2027.1-draft.** It holds 81 problems that were picked by hand to try out the form and the checker, and results for
-three systems. They are a trial, not success rates, and they say nothing about how systems compare. A larger collection, drawn
-at random, comes next.
+**This is 2027.1-draft.** Problems are added before every system has run them; the [progress page](https://sharom-labs.github.io/Computer-Algebra-Survey/)
+says how many there are, and which have run. Some were picked by hand, some written for their topic, and some drawn at random from real programs. The
+results so far are a trial, not success rates, and they say nothing about how systems compare.
 
 We also write two of the systems, sympy-Bela and Verin, and we repair what this survey finds in them. Every problem is public, so any
 other system can use them in the same way. [RULES.md](RULES.md) says more about that, how answers are judged, and how to object.
@@ -50,8 +50,8 @@ python3 survey.py check                  # checks the records, the checker, and 
 ## Known weaknesses
 
 - One reader converted and labeled the problems. Some fit two topics; a definite integral that is a Laplace transform is an example.
-- Who asked is almost never stated: it is unknown for 54 of the 55 problems.
-- Only 10 of the 27 topics have a problem so far.
+- Who asked is almost never stated: it is unknown for nearly every problem.
+- Programs drawn at random fill only algebra, calculus, and ODEs; the problems of the other topics were chosen or written for them.
 - Completeness is checked only where the full set of solutions is known.
 
 ## License

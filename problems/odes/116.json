@@ -1,0 +1,148 @@
+{
+ "id": 116,
+ "name": "reduce-solve-ode-9b627a",
+ "title": "-1/2*derivative(y(x), x, 1) + y(x) = sin(x)",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The functions y(x).",
+ "text": "solve -1/2*derivative(y(x), x, 1) + y(x) = sin(x) for y",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      [
+       "divide",
+       -1,
+       2
+      ],
+      [
+       "derivative",
+       [
+        "call",
+        "y",
+        "x"
+       ],
+       "x",
+       1
+      ]
+     ],
+     [
+      "call",
+      "y",
+      "x"
+     ]
+    ],
+    [
+     "sin",
+     "x"
+    ]
+   ]
+  ],
+  "functions": [
+   "y"
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "divide",
+          -1,
+          2
+         ],
+         [
+          "derivative",
+          [
+           "call",
+           "y",
+           "x"
+          ],
+          "x",
+          1
+         ]
+        ],
+        [
+         "call",
+         "y",
+         "x"
+        ]
+       ],
+       [
+        "sin",
+        "x"
+       ]
+      ]
+     ],
+     "functions": [
+      "y"
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: solve -1/2*derivative(y(x), x, 1) + y(x) = sin(x) for y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "ode",
+  "constants": 1,
+  "linear": true
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the function into the equation."
+ },
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE test files",
+  "url": "https://github.com/reduce-algebra/reduce-algebra/blob/c15fb7cacb44248067de01d6239beac32b4a06ab/packages/odesolve/zimmerop.tst",
+  "license": "BSD-2-Clause",
+  "sha256": "ec66c2ccfb0d2b655649e75e2cbc6dc5034a32ebe47d497bbefbfed5c17e2319"
+ },
+ "converted": "by program"
+}

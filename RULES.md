@@ -56,15 +56,17 @@ An answer can be right in one respect and not in another, so each question about
 
 | Field | What it says |
 |---|---|
-| outcome | answered; partly answered (a part was left undone); says it can't; returned unchanged; error raised; crashed; time limit; memory limit; not offered. A statement that there is no solution or no limit is an answer. |
+| outcome | answered; partly answered (a part was left undone); says it can't; returned unchanged; error raised; crashed; time limit; memory limit; not offered, which is the system's, and only if its documentation confirms it; not supported yet, which is ours. A statement that there is no solution or no limit is an answer. |
 | correct | yes; no, with the point that shows it; undecided, if the checker can't tell. "Yes" is strong evidence, not a proof. |
 | complete | every result; some missing, with one that is missing; not known. |
-| conditions | all stated; dropped, with the special value where the answer fails; stated but wrong; needlessly narrow, with a point that is left out although the answer holds there; none needed. |
+| conditions | all stated; dropped, with the value where the answer fails; stated but wrong; needlessly narrow, with a point that is left out although the answer holds there; none needed. |
 | form | Only counts: the size next to the smallest right form we know, parts left undone, functions beyond the expected ones, root objects, complex numbers in a real answer, and how many of 16 digits are left when the formula is evaluated as it stands. We don't rate the form. |
 | claims | What the system itself says: warnings, conditions, or that the answer may not be all. A wrong answer without any of these is counted separately. |
 | notes | The reason for each of the above. |
 
-"Dropped" isn't the same as "not correct": the answer holds in general, but not at a special value that it doesn't mention.
+"Dropped" isn't the same as "not correct": the answer holds in general, but not at a special value that it doesn't mention; or
+a solution of an equation solves it only for a part of the values of the letters, and the answer doesn't say for which. What
+solves it nowhere is not correct.
 It is always shown. If a system says that there is no solution, and there is one for ordinary values, that is not correct.
 
 Size is the number of numbers, letters, and functions in an expression.
@@ -73,19 +75,26 @@ The summary on the pages is the first line that fits:
 
 | Summary | When |
 |---|---|
-| time limit, memory limit, crashed, error raised, not offered, says it can't | the outcome is that, and it isn't the right answer to the question |
+| time limit, memory limit, crashed, error raised, not offered, not supported yet, says it can't | the outcome is that, and it isn't the right answer to the question |
 | as asked | not right for what was wanted, but right for the question as the author put it |
 | wrong | correct is "no" |
 | returned unchanged | nothing was done, and the question isn't its own right answer |
 | partly answered | a part was left undone |
-| undecided | the checker can't tell |
+| not supported yet | the checker can't decide |
 | results missing | some results are missing |
 | condition dropped | a condition was dropped |
 | not simplified | a short form was asked for, and the size is more than 1.5 times the smallest known plus 1 |
 | right | none of the above |
 
 The pages show "right" as right; "as asked", "partly answered", "results missing", "condition dropped", and "not simplified" as
-right in part; "wrong" as wrong; and the rest as no answer.
+right in part; "wrong" as wrong; and the rest as no answer, except these. Four states have no verdict, and we keep them apart:
+
+| State | Whose it is | Counted |
+|---|---|---|
+| not run yet | ours: the problem is in the survey, and the system comes later | no |
+| not supported by the survey yet | ours: no call in our adapter, an answer that we can't read, or a check that doesn't exist or can't decide; the page lists them with the reason | no |
+| not offered | the system's: it has no such ability, and the result says where we read that | yes |
+| no answer | the system's: it has the ability, and gave none | yes |
 
 The checker is tested with spoiled answers: a changed value, a missing result, a dropped condition, and a longer form of the
 same value. It has to notice each of them.
@@ -103,6 +112,9 @@ Each record says so in `reference`:
 2. **Mathematica**: otherwise its answer is the reference, as long as no other system gives a different one.
 3. **derived**: where systems differ, we find out which one is right, and the record says why. We also worked out the answers to the
    problems that we picked by hand.
+
+Problems are added as soon as their records are checked, and the systems run later. Until Mathematica has run, a reference of
+kind 2 rests on our own expectation (`to be run`).
 
 This has a consequence: under 2, a mistake in Mathematica that no other system contradicts stays unnoticed, and counts as right for
 it. The page shows how many problems rest on each kind of reference. Anyone can object to an expected answer, and the better

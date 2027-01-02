@@ -1,0 +1,76 @@
+{
+ "id": 83,
+ "name": "mathematica-differentiate-44b969",
+ "title": "Derivative of heaviside(x)",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [
+  "derivatives-and-series"
+ ],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate heaviside(x) by x",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "heaviside",
+   "x"
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "heaviside",
+      "x"
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: differentiate heaviside(x) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/61176",
+  "license": "CC BY-SA 3.0",
+  "sha256": "a9a9d30c502369f390497099e28535c68d0f39e5f247ae47bd2f50c338ad8ae3"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,118 @@
+{
+ "id": 307,
+ "name": "maple-solve-686ac0",
+ "title": "Solve log(x) - sin(2*x) = 0",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for x.",
+ "text": "solve log(x) - sin(2*x) = 0 for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "log",
+      "x"
+     ],
+     [
+      "sin",
+      [
+       "multiply",
+       2,
+       "x"
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "log",
+         "x"
+        ],
+        [
+         "sin",
+         [
+          "multiply",
+          2,
+          "x"
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve log(x) - sin(2*x) = 0 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/2837273",
+  "license": "CC BY-SA 4.0",
+  "sha256": "35facf00868579999935a85056f468918813b708511177a697ae4eef2f339816"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,387 @@
+{
+ "id": 244,
+ "name": "sympy-solve-49c99c",
+ "title": "Solve 4 equations for 4 unknowns, without functions",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for a0, a1, a2, a3.",
+ "text": "solve a0 + a1*-a + a2*-b + a3*-a*-b - u1 = 0, a0 + a1*a + a2*-b + a3*a*-b - u2 = 0, a0 + a1*a + a2*b + a3*a*b - u3 = 0, a0 + a1*-a + a2*b + a3*-a*b - u4 = 0 for a0, a1, a2, a3",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      "a0",
+      [
+       "multiply",
+       "a1",
+       [
+        "negate",
+        "a"
+       ]
+      ],
+      [
+       "multiply",
+       "a2",
+       [
+        "negate",
+        "b"
+       ]
+      ],
+      [
+       "multiply",
+       "a3",
+       [
+        "negate",
+        "a"
+       ],
+       [
+        "negate",
+        "b"
+       ]
+      ]
+     ],
+     "u1"
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      "a0",
+      [
+       "multiply",
+       "a1",
+       "a"
+      ],
+      [
+       "multiply",
+       "a2",
+       [
+        "negate",
+        "b"
+       ]
+      ],
+      [
+       "multiply",
+       "a3",
+       "a",
+       [
+        "negate",
+        "b"
+       ]
+      ]
+     ],
+     "u2"
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      "a0",
+      [
+       "multiply",
+       "a1",
+       "a"
+      ],
+      [
+       "multiply",
+       "a2",
+       "b"
+      ],
+      [
+       "multiply",
+       "a3",
+       "a",
+       "b"
+      ]
+     ],
+     "u3"
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      "a0",
+      [
+       "multiply",
+       "a1",
+       [
+        "negate",
+        "a"
+       ]
+      ],
+      [
+       "multiply",
+       "a2",
+       "b"
+      ],
+      [
+       "multiply",
+       "a3",
+       [
+        "negate",
+        "a"
+       ],
+       "b"
+      ]
+     ],
+     "u4"
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "a0": {
+   "domain": "complex"
+  },
+  "a1": {
+   "domain": "complex"
+  },
+  "a2": {
+   "domain": "complex"
+  },
+  "a3": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "u1": {
+   "domain": "complex"
+  },
+  "u2": {
+   "domain": "complex"
+  },
+  "u3": {
+   "domain": "complex"
+  },
+  "u4": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         "a0",
+         [
+          "multiply",
+          "a1",
+          [
+           "negate",
+           "a"
+          ]
+         ],
+         [
+          "multiply",
+          "a2",
+          [
+           "negate",
+           "b"
+          ]
+         ],
+         [
+          "multiply",
+          "a3",
+          [
+           "negate",
+           "a"
+          ],
+          [
+           "negate",
+           "b"
+          ]
+         ]
+        ],
+        "u1"
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         "a0",
+         [
+          "multiply",
+          "a1",
+          "a"
+         ],
+         [
+          "multiply",
+          "a2",
+          [
+           "negate",
+           "b"
+          ]
+         ],
+         [
+          "multiply",
+          "a3",
+          "a",
+          [
+           "negate",
+           "b"
+          ]
+         ]
+        ],
+        "u2"
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         "a0",
+         [
+          "multiply",
+          "a1",
+          "a"
+         ],
+         [
+          "multiply",
+          "a2",
+          "b"
+         ],
+         [
+          "multiply",
+          "a3",
+          "a",
+          "b"
+         ]
+        ],
+        "u3"
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         "a0",
+         [
+          "multiply",
+          "a1",
+          [
+           "negate",
+           "a"
+          ]
+         ],
+         [
+          "multiply",
+          "a2",
+          "b"
+         ],
+         [
+          "multiply",
+          "a3",
+          [
+           "negate",
+           "a"
+          ],
+          "b"
+         ]
+        ],
+        "u4"
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "a0",
+      "a1",
+      "a2",
+      "a3"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve a0 + a1*-a + a2*-b + a3*-a*-b - u1 = 0, a0 + a1*a + a2*-b + a3*a*-b - u2 = 0, a0 + a1*a + a2*b + a3*a*b - u3 = 0, a0 + a1*-a + a2*b + a3*-a*b - u4 = 0 for a0, a1, a2, a3"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/76975496",
+  "license": "CC BY-SA 4.0",
+  "sha256": "0057a6ec15ba1ffa56cb9ebe7d766270ec6f477aa24e5e2c8cb135bd8566c9d1"
+ },
+ "converted": "by program"
+}

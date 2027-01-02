@@ -1,0 +1,80 @@
+{
+ "id": 98,
+ "name": "sage-sum-95a694",
+ "title": "Sum of k^2 from 0 to 10",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "The value of the sum, without a sum sign.",
+ "text": "sum k^2 for k from 0 to 10",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "power",
+   "k",
+   2
+  ],
+  "variable": "k",
+  "from": 0,
+  "to": 10
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "power",
+      "k",
+      2
+     ],
+     "variable": "k",
+     "from": 0,
+     "to": 10
+    }
+   ],
+   "text": [
+    "s1: sum k^2 for k from 0 to 10"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "GitHub",
+  "url": "https://github.com/johnperry-math/cocalc-examples/blob/394479e972dc2b74211113bbb43bc1ec4ec9978c/tresham-calculus-worksheets/Calculus%201/13%20-%20Riemann%20Sums%20Assignment/Riemann%20Sums%20Notes.sagews",
+  "license": "Apache-2.0, CC-BY-4.0",
+  "sha256": "1226922f1bc53ce9d69417f5fde4ff7fdd050dc58cd68cc9686325fa083a1985"
+ },
+ "converted": "by program"
+}

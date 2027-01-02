@@ -1,0 +1,119 @@
+{
+ "id": 302,
+ "name": "maxima-integrate-81a0b2",
+ "title": "Integral of 1/(x^2 + l^2)^(3/2)",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "An antiderivative.",
+ "text": "integrate 1/(x^2 + l^2)^(3/2) over x",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "divide",
+   1,
+   [
+    "power",
+    [
+     "add",
+     [
+      "power",
+      "x",
+      2
+     ],
+     [
+      "power",
+      "l",
+      2
+     ]
+    ],
+    [
+     "divide",
+     3,
+     2
+    ]
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "l": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "divide",
+      1,
+      [
+       "power",
+       [
+        "add",
+        [
+         "power",
+         "x",
+         2
+        ],
+        [
+         "power",
+         "l",
+         2
+        ]
+       ],
+       [
+        "divide",
+        3,
+        2
+       ]
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate 1/(x^2 + l^2)^(3/2) over x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "antiderivative"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker differentiates the answer."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "GitHub",
+  "url": "https://github.com/sdrees/jupytext/blob/3b1eaa21d3d139444bdc278a0b696c363838e085/tests/notebooks/ipynb_maxima/maxima_example.ipynb",
+  "license": "MIT",
+  "sha256": "429b4be084e59f546507b770b57e4198026195d07810c420f97828b89531107d"
+ },
+ "converted": "by program"
+}

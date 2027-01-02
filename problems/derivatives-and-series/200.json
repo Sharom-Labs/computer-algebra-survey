@@ -1,0 +1,104 @@
+{
+ "id": 200,
+ "name": "maple-differentiate-9ba917",
+ "title": "Derivative of exp(x + xy - 2*y)",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate exp(x + xy - 2*y) by x",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "exp",
+   [
+    "subtract",
+    [
+     "add",
+     "x",
+     "xy"
+    ],
+    [
+     "multiply",
+     2,
+     "y"
+    ]
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "xy": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "exp",
+      [
+       "subtract",
+       [
+        "add",
+        "x",
+        "xy"
+       ],
+       [
+        "multiply",
+        2,
+        "y"
+       ]
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: differentiate exp(x + xy - 2*y) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/84928",
+  "license": "CC BY-SA 3.0",
+  "sha256": "df086dea31c4d3c3b132a03cfe1da172b84558e716feea72eee1f80c87c3f38e"
+ },
+ "converted": "by program"
+}

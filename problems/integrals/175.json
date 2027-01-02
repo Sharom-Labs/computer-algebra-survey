@@ -1,0 +1,215 @@
+{
+ "id": 175,
+ "name": "maxima-integrate-1b32da",
+ "title": "Integral of an expression with roots from -1 to 1",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [
+  "derivatives-and-series"
+ ],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "The value of the integral.",
+ "text": "integrate sqrt(1 + derivative(sqrt(4 - x^2 - y^2), x, 1)^2 + derivative(sqrt(4 - x^2 - y^2), y, 1)^2) over x from -1 to 1",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "sqrt",
+   [
+    "add",
+    1,
+    [
+     "power",
+     [
+      "derivative",
+      [
+       "sqrt",
+       [
+        "subtract",
+        [
+         "subtract",
+         4,
+         [
+          "power",
+          "x",
+          2
+         ]
+        ],
+        [
+         "power",
+         "y",
+         2
+        ]
+       ]
+      ],
+      "x",
+      1
+     ],
+     2
+    ],
+    [
+     "power",
+     [
+      "derivative",
+      [
+       "sqrt",
+       [
+        "subtract",
+        [
+         "subtract",
+         4,
+         [
+          "power",
+          "x",
+          2
+         ]
+        ],
+        [
+         "power",
+         "y",
+         2
+        ]
+       ]
+      ],
+      "y",
+      1
+     ],
+     2
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": -1,
+  "to": 1
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "sqrt",
+      [
+       "subtract",
+       [
+        "subtract",
+        4,
+        [
+         "power",
+         "x",
+         2
+        ]
+       ],
+       [
+        "power",
+        "y",
+        2
+       ]
+      ]
+     ],
+     "variable": "x"
+    },
+    {
+     "name": "s2",
+     "operation": "differentiate",
+     "of": [
+      "sqrt",
+      [
+       "subtract",
+       [
+        "subtract",
+        4,
+        [
+         "power",
+         "x",
+         2
+        ]
+       ],
+       [
+        "power",
+        "y",
+        2
+       ]
+      ]
+     ],
+     "variable": "y"
+    },
+    {
+     "name": "s3",
+     "operation": "integrate",
+     "of": [
+      "sqrt",
+      [
+       "add",
+       1,
+       [
+        "power",
+        [
+         "ref",
+         "s1"
+        ],
+        2
+       ],
+       [
+        "power",
+        [
+         "ref",
+         "s2"
+        ],
+        2
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": -1,
+     "to": 1
+    }
+   ],
+   "text": [
+    "s1: differentiate sqrt(4 - x^2 - y^2) by x",
+    "s2: differentiate sqrt(4 - x^2 - y^2) by y",
+    "s3: integrate sqrt(1 + @s1^2 + @s2^2) over x from -1 to 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://github.com/Observatorio-de-Matematica/Maxima-References/blob/37a92d63e621a4cd189b67ac1161030055d0a250/mailing_list_2000-2016/2004.txt",
+  "license": null,
+  "sha256": "0b305f07d5f7845c1de50434193c2b68b1068a54a364600018ed670602b78dee"
+ },
+ "converted": "by program"
+}

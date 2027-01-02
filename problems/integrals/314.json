@@ -1,0 +1,97 @@
+{
+ "id": 314,
+ "name": "maple-integrate-97c772",
+ "title": "Integral of cos(0*sin(y)) from 0 to v_pi",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The value of the integral.",
+ "text": "integrate cos(0*sin(y)) over y from 0 to v_pi",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "cos",
+   [
+    "multiply",
+    0,
+    [
+     "sin",
+     "y"
+    ]
+   ]
+  ],
+  "variable": "y",
+  "from": 0,
+  "to": "v_pi"
+ },
+ "symbols": {
+  "v_pi": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "cos",
+      [
+       "multiply",
+       0,
+       [
+        "sin",
+        "y"
+       ]
+      ]
+     ],
+     "variable": "y",
+     "from": 0,
+     "to": "v_pi"
+    }
+   ],
+   "text": [
+    "s1: integrate cos(0*sin(y)) over y from 0 to v_pi"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/40511800",
+  "license": "CC BY-SA 3.0",
+  "sha256": "c1533de8cf0e95f7535ed1d403617ecf2b7108ecbe11906a119b4b12792c50a2"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,249 @@
+{
+ "id": 299,
+ "name": "sympy-solve-93fc3a",
+ "title": "Solve 3 equations for 3 unknowns, without functions",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for A, B, V.",
+ "text": "solve 630.26*(V - 39.0)*V*(V + 39) - A + B = 0, B = 1.36*10^8*(V - 39), A = 5.75*10^5*V*(V + 39.0) for A, B, V",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "multiply",
+       [
+        "decimal",
+        "630.26"
+       ],
+       [
+        "subtract",
+        "V",
+        [
+         "decimal",
+         "39.0"
+        ]
+       ],
+       "V",
+       [
+        "add",
+        "V",
+        39
+       ]
+      ],
+      "A"
+     ],
+     "B"
+    ],
+    0
+   ],
+   [
+    "eq",
+    "B",
+    [
+     "multiply",
+     [
+      "decimal",
+      "1.36"
+     ],
+     [
+      "power",
+      10,
+      8
+     ],
+     [
+      "subtract",
+      "V",
+      39
+     ]
+    ]
+   ],
+   [
+    "eq",
+    "A",
+    [
+     "multiply",
+     [
+      "decimal",
+      "5.75"
+     ],
+     [
+      "power",
+      10,
+      5
+     ],
+     "V",
+     [
+      "add",
+      "V",
+      [
+       "decimal",
+       "39.0"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "A",
+   "B",
+   "V"
+  ]
+ },
+ "symbols": {
+  "A": {
+   "domain": "complex"
+  },
+  "B": {
+   "domain": "complex"
+  },
+  "V": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "multiply",
+          [
+           "decimal",
+           "630.26"
+          ],
+          [
+           "subtract",
+           "V",
+           [
+            "decimal",
+            "39.0"
+           ]
+          ],
+          "V",
+          [
+           "add",
+           "V",
+           39
+          ]
+         ],
+         "A"
+        ],
+        "B"
+       ],
+       0
+      ],
+      [
+       "eq",
+       "B",
+       [
+        "multiply",
+        [
+         "decimal",
+         "1.36"
+        ],
+        [
+         "power",
+         10,
+         8
+        ],
+        [
+         "subtract",
+         "V",
+         39
+        ]
+       ]
+      ],
+      [
+       "eq",
+       "A",
+       [
+        "multiply",
+        [
+         "decimal",
+         "5.75"
+        ],
+        [
+         "power",
+         10,
+         5
+        ],
+        "V",
+        [
+         "add",
+         "V",
+         [
+          "decimal",
+          "39.0"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "A",
+      "B",
+      "V"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 630.26*(V - 39.0)*V*(V + 39) - A + B = 0, B = 1.36*10^8*(V - 39), A = 5.75*10^5*V*(V + 39.0) for A, B, V"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/18116047",
+  "license": "CC BY-SA 3.0",
+  "sha256": "904275f515ddaa4feba8227116b76f06e9f5e1a413d7a60007c673f36e59bfde"
+ },
+ "converted": "by program"
+}

@@ -1,0 +1,146 @@
+{
+ "id": 178,
+ "name": "sympy-solve-ode-db2bc0",
+ "title": "derivative(X(x), x, 2) + mu^2*X(x) = 0",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The functions X(x).",
+ "text": "solve derivative(X(x), x, 2) + mu^2*X(x) = 0 for X",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "derivative",
+      [
+       "call",
+       "X",
+       "x"
+      ],
+      "x",
+      2
+     ],
+     [
+      "multiply",
+      [
+       "power",
+       "mu",
+       2
+      ],
+      [
+       "call",
+       "X",
+       "x"
+      ]
+     ]
+    ],
+    0
+   ]
+  ],
+  "functions": [
+   "X"
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "mu": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "X"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "derivative",
+         [
+          "call",
+          "X",
+          "x"
+         ],
+         "x",
+         2
+        ],
+        [
+         "multiply",
+         [
+          "power",
+          "mu",
+          2
+         ],
+         [
+          "call",
+          "X",
+          "x"
+         ]
+        ]
+       ],
+       0
+      ]
+     ],
+     "functions": [
+      "X"
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: solve derivative(X(x), x, 2) + mu^2*X(x) = 0 for X"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "ode",
+  "constants": 2,
+  "linear": true
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the function into the equation."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/61450848",
+  "license": "CC BY-SA 4.0",
+  "sha256": "2ad855022d640b1c80384cb740eabc34ea8cee14ff71dc82f607b87456f91f08"
+ },
+ "converted": "by program"
+}

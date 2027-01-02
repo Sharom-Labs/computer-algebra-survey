@@ -1,0 +1,229 @@
+{
+ "id": 164,
+ "name": "sage-differentiate-01fb4a",
+ "title": "Derivative of an expression without functions",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate (1 - t)^4*aY + 4*(1 - t)^3*t*bY + 6*(1 - t)^2*t^2*cY + 4*(1 - t)*t^3*dY + t^4*eY by t",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "add",
+   [
+    "multiply",
+    [
+     "power",
+     [
+      "subtract",
+      1,
+      "t"
+     ],
+     4
+    ],
+    "aY"
+   ],
+   [
+    "multiply",
+    4,
+    [
+     "power",
+     [
+      "subtract",
+      1,
+      "t"
+     ],
+     3
+    ],
+    "t",
+    "bY"
+   ],
+   [
+    "multiply",
+    6,
+    [
+     "power",
+     [
+      "subtract",
+      1,
+      "t"
+     ],
+     2
+    ],
+    [
+     "power",
+     "t",
+     2
+    ],
+    "cY"
+   ],
+   [
+    "multiply",
+    4,
+    [
+     "subtract",
+     1,
+     "t"
+    ],
+    [
+     "power",
+     "t",
+     3
+    ],
+    "dY"
+   ],
+   [
+    "multiply",
+    [
+     "power",
+     "t",
+     4
+    ],
+    "eY"
+   ]
+  ],
+  "variable": "t"
+ },
+ "symbols": {
+  "aY": {
+   "domain": "complex"
+  },
+  "bY": {
+   "domain": "complex"
+  },
+  "cY": {
+   "domain": "complex"
+  },
+  "dY": {
+   "domain": "complex"
+  },
+  "eY": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "add",
+      [
+       "multiply",
+       [
+        "power",
+        [
+         "subtract",
+         1,
+         "t"
+        ],
+        4
+       ],
+       "aY"
+      ],
+      [
+       "multiply",
+       4,
+       [
+        "power",
+        [
+         "subtract",
+         1,
+         "t"
+        ],
+        3
+       ],
+       "t",
+       "bY"
+      ],
+      [
+       "multiply",
+       6,
+       [
+        "power",
+        [
+         "subtract",
+         1,
+         "t"
+        ],
+        2
+       ],
+       [
+        "power",
+        "t",
+        2
+       ],
+       "cY"
+      ],
+      [
+       "multiply",
+       4,
+       [
+        "subtract",
+        1,
+        "t"
+       ],
+       [
+        "power",
+        "t",
+        3
+       ],
+       "dY"
+      ],
+      [
+       "multiply",
+       [
+        "power",
+        "t",
+        4
+       ],
+       "eY"
+      ]
+     ],
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: differentiate (1 - t)^4*aY + 4*(1 - t)^3*t*bY + 6*(1 - t)^2*t^2*cY + 4*(1 - t)*t^3*dY + t^4*eY by t"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "GitHub",
+  "url": "https://github.com/Shkyrockett/engine/blob/8264ec9f585b133f26efd12513352498220dd764/Documents/Sage/septic_polynomial_from_quartic_bezier_and_point_script.sage",
+  "license": "MIT",
+  "sha256": "48ddaf225764560394e7c77977fe9f4daf001b785d84d04092e79f59bac429c5"
+ },
+ "converted": "by program"
+}

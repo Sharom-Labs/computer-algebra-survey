@@ -1,0 +1,174 @@
+{
+ "id": 148,
+ "name": "maxima-integrate-58c8ef",
+ "title": "Integral of 1/(sqrt((x - b)^2 + a^2)*sqrt((x - b)^2/a^2 + 1))",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "An antiderivative.",
+ "text": "integrate 1/(sqrt((x - b)^2 + a^2)*sqrt((x - b)^2/a^2 + 1)) over x",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "divide",
+   1,
+   [
+    "multiply",
+    [
+     "sqrt",
+     [
+      "add",
+      [
+       "power",
+       [
+        "subtract",
+        "x",
+        "b"
+       ],
+       2
+      ],
+      [
+       "power",
+       "a",
+       2
+      ]
+     ]
+    ],
+    [
+     "sqrt",
+     [
+      "add",
+      [
+       "divide",
+       [
+        "power",
+        [
+         "subtract",
+         "x",
+         "b"
+        ],
+        2
+       ],
+       [
+        "power",
+        "a",
+        2
+       ]
+      ],
+      1
+     ]
+    ]
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "divide",
+      1,
+      [
+       "multiply",
+       [
+        "sqrt",
+        [
+         "add",
+         [
+          "power",
+          [
+           "subtract",
+           "x",
+           "b"
+          ],
+          2
+         ],
+         [
+          "power",
+          "a",
+          2
+         ]
+        ]
+       ],
+       [
+        "sqrt",
+        [
+         "add",
+         [
+          "divide",
+          [
+           "power",
+           [
+            "subtract",
+            "x",
+            "b"
+           ],
+           2
+          ],
+          [
+           "power",
+           "a",
+           2
+          ]
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate 1/(sqrt((x - b)^2 + a^2)*sqrt((x - b)^2/a^2 + 1)) over x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "antiderivative"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker differentiates the answer."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://github.com/Observatorio-de-Matematica/Maxima-References/blob/37a92d63e621a4cd189b67ac1161030055d0a250/mailing_list_2000-2016/2012.txt",
+  "license": null,
+  "sha256": "c3e18ced58bf4239492e4f2d7ca76f1cf969b61a36bcb4d2b42dd30ca07a4828"
+ },
+ "converted": "by program"
+}

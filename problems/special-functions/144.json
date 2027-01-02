@@ -1,0 +1,577 @@
+{
+ "id": 144,
+ "name": "sympy-solve-591957",
+ "title": "Solve 4 equations for 4 unknowns, with erf",
+ "since": "2027.1",
+ "topic": "special-functions",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for m1, s1, m2, s2.",
+ "text": "solve 1 + (erf((-(10) - m1)/(sqrt(2)*s1)) + erf((14 - m2)/(sqrt(2)*s2)))/2*100 = 66, 1 + (erf((-(14) - m1)/(sqrt(2)*s1)) + erf((14 - m2)/(sqrt(2)*s2)))/2*100 = 33, 1 + (erf((-(20) - m1)/(sqrt(2)*s1)) + erf((20 - m2)/(sqrt(2)*s2)))/2*100 = 33, 1 + (erf((-(35) - m1)/(sqrt(2)*s1)) + erf((35 - m2)/(sqrt(2)*s2)))/2*100 = 66 for m1, s1, m2, s2",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     1,
+     [
+      "multiply",
+      [
+       "divide",
+       [
+        "add",
+        [
+         "erf",
+         [
+          "divide",
+          [
+           "subtract",
+           [
+            "negate",
+            10
+           ],
+           "m1"
+          ],
+          [
+           "multiply",
+           [
+            "sqrt",
+            2
+           ],
+           "s1"
+          ]
+         ]
+        ],
+        [
+         "erf",
+         [
+          "divide",
+          [
+           "subtract",
+           14,
+           "m2"
+          ],
+          [
+           "multiply",
+           [
+            "sqrt",
+            2
+           ],
+           "s2"
+          ]
+         ]
+        ]
+       ],
+       2
+      ],
+      100
+     ]
+    ],
+    66
+   ],
+   [
+    "eq",
+    [
+     "add",
+     1,
+     [
+      "multiply",
+      [
+       "divide",
+       [
+        "add",
+        [
+         "erf",
+         [
+          "divide",
+          [
+           "subtract",
+           [
+            "negate",
+            14
+           ],
+           "m1"
+          ],
+          [
+           "multiply",
+           [
+            "sqrt",
+            2
+           ],
+           "s1"
+          ]
+         ]
+        ],
+        [
+         "erf",
+         [
+          "divide",
+          [
+           "subtract",
+           14,
+           "m2"
+          ],
+          [
+           "multiply",
+           [
+            "sqrt",
+            2
+           ],
+           "s2"
+          ]
+         ]
+        ]
+       ],
+       2
+      ],
+      100
+     ]
+    ],
+    33
+   ],
+   [
+    "eq",
+    [
+     "add",
+     1,
+     [
+      "multiply",
+      [
+       "divide",
+       [
+        "add",
+        [
+         "erf",
+         [
+          "divide",
+          [
+           "subtract",
+           [
+            "negate",
+            20
+           ],
+           "m1"
+          ],
+          [
+           "multiply",
+           [
+            "sqrt",
+            2
+           ],
+           "s1"
+          ]
+         ]
+        ],
+        [
+         "erf",
+         [
+          "divide",
+          [
+           "subtract",
+           20,
+           "m2"
+          ],
+          [
+           "multiply",
+           [
+            "sqrt",
+            2
+           ],
+           "s2"
+          ]
+         ]
+        ]
+       ],
+       2
+      ],
+      100
+     ]
+    ],
+    33
+   ],
+   [
+    "eq",
+    [
+     "add",
+     1,
+     [
+      "multiply",
+      [
+       "divide",
+       [
+        "add",
+        [
+         "erf",
+         [
+          "divide",
+          [
+           "subtract",
+           [
+            "negate",
+            35
+           ],
+           "m1"
+          ],
+          [
+           "multiply",
+           [
+            "sqrt",
+            2
+           ],
+           "s1"
+          ]
+         ]
+        ],
+        [
+         "erf",
+         [
+          "divide",
+          [
+           "subtract",
+           35,
+           "m2"
+          ],
+          [
+           "multiply",
+           [
+            "sqrt",
+            2
+           ],
+           "s2"
+          ]
+         ]
+        ]
+       ],
+       2
+      ],
+      100
+     ]
+    ],
+    66
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "m1",
+   "s1",
+   "m2",
+   "s2"
+  ]
+ },
+ "symbols": {
+  "m1": {
+   "domain": "real"
+  },
+  "m2": {
+   "domain": "real"
+  },
+  "s1": {
+   "domain": "real"
+  },
+  "s2": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        1,
+        [
+         "multiply",
+         [
+          "divide",
+          [
+           "add",
+           [
+            "erf",
+            [
+             "divide",
+             [
+              "subtract",
+              [
+               "negate",
+               10
+              ],
+              "m1"
+             ],
+             [
+              "multiply",
+              [
+               "sqrt",
+               2
+              ],
+              "s1"
+             ]
+            ]
+           ],
+           [
+            "erf",
+            [
+             "divide",
+             [
+              "subtract",
+              14,
+              "m2"
+             ],
+             [
+              "multiply",
+              [
+               "sqrt",
+               2
+              ],
+              "s2"
+             ]
+            ]
+           ]
+          ],
+          2
+         ],
+         100
+        ]
+       ],
+       66
+      ],
+      [
+       "eq",
+       [
+        "add",
+        1,
+        [
+         "multiply",
+         [
+          "divide",
+          [
+           "add",
+           [
+            "erf",
+            [
+             "divide",
+             [
+              "subtract",
+              [
+               "negate",
+               14
+              ],
+              "m1"
+             ],
+             [
+              "multiply",
+              [
+               "sqrt",
+               2
+              ],
+              "s1"
+             ]
+            ]
+           ],
+           [
+            "erf",
+            [
+             "divide",
+             [
+              "subtract",
+              14,
+              "m2"
+             ],
+             [
+              "multiply",
+              [
+               "sqrt",
+               2
+              ],
+              "s2"
+             ]
+            ]
+           ]
+          ],
+          2
+         ],
+         100
+        ]
+       ],
+       33
+      ],
+      [
+       "eq",
+       [
+        "add",
+        1,
+        [
+         "multiply",
+         [
+          "divide",
+          [
+           "add",
+           [
+            "erf",
+            [
+             "divide",
+             [
+              "subtract",
+              [
+               "negate",
+               20
+              ],
+              "m1"
+             ],
+             [
+              "multiply",
+              [
+               "sqrt",
+               2
+              ],
+              "s1"
+             ]
+            ]
+           ],
+           [
+            "erf",
+            [
+             "divide",
+             [
+              "subtract",
+              20,
+              "m2"
+             ],
+             [
+              "multiply",
+              [
+               "sqrt",
+               2
+              ],
+              "s2"
+             ]
+            ]
+           ]
+          ],
+          2
+         ],
+         100
+        ]
+       ],
+       33
+      ],
+      [
+       "eq",
+       [
+        "add",
+        1,
+        [
+         "multiply",
+         [
+          "divide",
+          [
+           "add",
+           [
+            "erf",
+            [
+             "divide",
+             [
+              "subtract",
+              [
+               "negate",
+               35
+              ],
+              "m1"
+             ],
+             [
+              "multiply",
+              [
+               "sqrt",
+               2
+              ],
+              "s1"
+             ]
+            ]
+           ],
+           [
+            "erf",
+            [
+             "divide",
+             [
+              "subtract",
+              35,
+              "m2"
+             ],
+             [
+              "multiply",
+              [
+               "sqrt",
+               2
+              ],
+              "s2"
+             ]
+            ]
+           ]
+          ],
+          2
+         ],
+         100
+        ]
+       ],
+       66
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "m1",
+      "s1",
+      "m2",
+      "s2"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 1 + (erf((-(10) - m1)/(sqrt(2)*s1)) + erf((14 - m2)/(sqrt(2)*s2)))/2*100 = 66, 1 + (erf((-(14) - m1)/(sqrt(2)*s1)) + erf((14 - m2)/(sqrt(2)*s2)))/2*100 = 33, 1 + (erf((-(20) - m1)/(sqrt(2)*s1)) + erf((20 - m2)/(sqrt(2)*s2)))/2*100 = 33, 1 + (erf((-(35) - m1)/(sqrt(2)*s1)) + erf((35 - m2)/(sqrt(2)*s2)))/2*100 = 66 for m1, s1, m2, s2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/74066197",
+  "license": "CC BY-SA 4.0",
+  "sha256": "da107294812016adf8ec1b88bc9cb34508e24d8f4cebcc65d27bf7eb62252a1b"
+ },
+ "converted": "by program"
+}

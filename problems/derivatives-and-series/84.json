@@ -1,0 +1,95 @@
+{
+ "id": 84,
+ "name": "sage-differentiate-1545f2",
+ "title": "Derivative of 5*x - 6*y",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate 5*x - 6*y by y",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "subtract",
+   [
+    "multiply",
+    5,
+    "x"
+   ],
+   [
+    "multiply",
+    6,
+    "y"
+   ]
+  ],
+  "variable": "y"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "subtract",
+      [
+       "multiply",
+       5,
+       "x"
+      ],
+      [
+       "multiply",
+       6,
+       "y"
+      ]
+     ],
+     "variable": "y"
+    }
+   ],
+   "text": [
+    "s1: differentiate 5*x - 6*y by y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "sage-support mailing list",
+  "url": "https://www.mail-archive.com/sage-support%40googlegroups.com/msg45139.html",
+  "license": null,
+  "sha256": "f2c6b1bde4b673430f3664c95d890ad445fdfefe7e463fb8ae0957ae0dca7362"
+ },
+ "converted": "by program"
+}

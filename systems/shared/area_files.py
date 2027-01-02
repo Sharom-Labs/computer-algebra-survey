@@ -4,7 +4,30 @@ Each file may define the tables that the adapter names. In a table of operations
 they are asked in turn, and one that returns None leaves the step to the next, and at last to the adapter's own code.
 """
 import importlib.util
+import linecache
 from pathlib import Path
+
+
+class NotOffered(Exception):
+    """The system has no such ability, and we made sure of it: NotOffered("what", "where we read it"). Only this counts against a system.
+    A call that is merely missing here is a gap of the survey: raise NotImplementedError("what") for that."""
+
+    def __init__(self, what, where):
+        super().__init__(f"not offered: {what} [{where}]")
+
+
+def why_none(error):
+    """What to write down for an error: our gap, a confirmed lack, or the system's own statement that it can't."""
+    if isinstance(error, NotOffered):
+        return str(error)[:300]
+    if isinstance(error, NotImplementedError):
+        last = error.__traceback__
+        while last.tb_next:
+            last = last.tb_next
+        code = last.tb_frame.f_code.co_filename
+        ours = "/systems/" in code and "site-packages" not in code and "raise" in linecache.getline(code, last.tb_lineno)
+        return (f"not supported yet: {error}" if ours else f"can't decide: {error}")[:300]
+    return f"{type(error).__name__}: {error}"[:300]
 
 
 def load(folder, tables, operations=()):

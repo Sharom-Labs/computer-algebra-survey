@@ -1,0 +1,137 @@
+{
+ "id": 219,
+ "name": "maxima-limit-2fa1be",
+ "title": "Limit of e^(-sqrt(2*s - 1)*arctan(y)) as s goes to oo",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of e^(-sqrt(2*s - 1)*arctan(y)) for s -> oo",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "power",
+   [
+    "const",
+    "e"
+   ],
+   [
+    "multiply",
+    [
+     "negate",
+     [
+      "sqrt",
+      [
+       "subtract",
+       [
+        "multiply",
+        2,
+        "s"
+       ],
+       1
+      ]
+     ]
+    ],
+    [
+     "arctan",
+     "y"
+    ]
+   ]
+  ],
+  "variable": "s",
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "s": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "power",
+      [
+       "const",
+       "e"
+      ],
+      [
+       "multiply",
+       [
+        "negate",
+        [
+         "sqrt",
+         [
+          "subtract",
+          [
+           "multiply",
+           2,
+           "s"
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        "arctan",
+        "y"
+       ]
+      ]
+     ],
+     "variable": "s",
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of e^(-sqrt(2*s - 1)*arctan(y)) for s -> oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://sourceforge.net/p/maxima/mailman/message/36089257/",
+  "license": null,
+  "sha256": "d4a11a5e7e7e53d749003c87da223cd67f0e1dd006d2811bd3e1d9e971c94dcc"
+ },
+ "converted": "by program"
+}

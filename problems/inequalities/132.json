@@ -1,0 +1,98 @@
+{
+ "id": 132,
+ "name": "sympy-solve-3667ba",
+ "title": "Solve x^3 > 0",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All values for x.",
+ "text": "solve x^3 > 0 for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "gt",
+    [
+     "power",
+     "x",
+     3
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "gt",
+       [
+        "power",
+        "x",
+        3
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x^3 > 0 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "region"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tries points inside and outside."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/60678584",
+  "license": "CC BY-SA 4.0",
+  "sha256": "b1c0c250c584a57900c09a3774dbe4665510218416d51ebafc8cbaa9e98ebdd1"
+ },
+ "converted": "by program"
+}

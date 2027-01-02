@@ -1,0 +1,130 @@
+{
+ "id": 294,
+ "name": "sage-solve-cd9629",
+ "title": "Solve (x - 1)/(2*x + 1) = 1/3",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "All solutions for x.",
+ "text": "solve (x - 1)/(2*x + 1) = 1/3 for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "divide",
+     [
+      "subtract",
+      "x",
+      1
+     ],
+     [
+      "add",
+      [
+       "multiply",
+       2,
+       "x"
+      ],
+      1
+     ]
+    ],
+    [
+     "divide",
+     1,
+     3
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "divide",
+        [
+         "subtract",
+         "x",
+         1
+        ],
+        [
+         "add",
+         [
+          "multiply",
+          2,
+          "x"
+         ],
+         1
+        ]
+       ],
+       [
+        "divide",
+        1,
+        3
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve (x - 1)/(2*x + 1) = 1/3 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "GitHub",
+  "url": "https://github.com/izayoi-ami/2021-hkage-sage-programming/blob/d986c8bdc8dc26122534fadfed07822d27fca66e/20210331/Introduction.ipynb",
+  "license": "MIT",
+  "sha256": "6259ea539415f7ad7114669c22a4bc7916fa9d3b007cc1a169e0e0640dd12783"
+ },
+ "converted": "by program"
+}

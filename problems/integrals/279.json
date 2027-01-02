@@ -1,0 +1,214 @@
+{
+ "id": 279,
+ "name": "reduce-integrate-7d67f9",
+ "title": "Integral of an expression with roots",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "An antiderivative.",
+ "text": "integrate 1/(sqrt(d - x)*sqrt(c - x)*sqrt(b - x)*sqrt(a - x)*(a*b - a*x - b*x + x^2)) over x",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "divide",
+   1,
+   [
+    "multiply",
+    [
+     "sqrt",
+     [
+      "subtract",
+      "d",
+      "x"
+     ]
+    ],
+    [
+     "sqrt",
+     [
+      "subtract",
+      "c",
+      "x"
+     ]
+    ],
+    [
+     "sqrt",
+     [
+      "subtract",
+      "b",
+      "x"
+     ]
+    ],
+    [
+     "sqrt",
+     [
+      "subtract",
+      "a",
+      "x"
+     ]
+    ],
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "subtract",
+       [
+        "multiply",
+        "a",
+        "b"
+       ],
+       [
+        "multiply",
+        "a",
+        "x"
+       ]
+      ],
+      [
+       "multiply",
+       "b",
+       "x"
+      ]
+     ],
+     [
+      "power",
+      "x",
+      2
+     ]
+    ]
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  },
+  "d": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "divide",
+      1,
+      [
+       "multiply",
+       [
+        "sqrt",
+        [
+         "subtract",
+         "d",
+         "x"
+        ]
+       ],
+       [
+        "sqrt",
+        [
+         "subtract",
+         "c",
+         "x"
+        ]
+       ],
+       [
+        "sqrt",
+        [
+         "subtract",
+         "b",
+         "x"
+        ]
+       ],
+       [
+        "sqrt",
+        [
+         "subtract",
+         "a",
+         "x"
+        ]
+       ],
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "subtract",
+          [
+           "multiply",
+           "a",
+           "b"
+          ],
+          [
+           "multiply",
+           "a",
+           "x"
+          ]
+         ],
+         [
+          "multiply",
+          "b",
+          "x"
+         ]
+        ],
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: integrate 1/(sqrt(d - x)*sqrt(c - x)*sqrt(b - x)*sqrt(a - x)*(a*b - a*x - b*x + x^2)) over x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "antiderivative"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker differentiates the answer."
+ },
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE developers' mailing list",
+  "url": "https://sourceforge.net/p/reduce-algebra/mailman/message/30111463/",
+  "license": null,
+  "sha256": "4de04d504e2acf3ce6e3d3e86c33821a585b61bf8037a69d8960d9b06e0a398f"
+ },
+ "converted": "by program"
+}

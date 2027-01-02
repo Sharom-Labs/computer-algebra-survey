@@ -1,0 +1,147 @@
+{
+ "id": 167,
+ "name": "mathematica-limit-8884e8",
+ "title": "Limit of 1/x^2 + (3 + x)/(6*(1 - exp(x) + x)) as x goes to 0.00001",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of 1/x^2 + (3 + x)/(6*(1 - exp(x) + x)) for x -> 0.00001",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "add",
+   [
+    "divide",
+    1,
+    [
+     "power",
+     "x",
+     2
+    ]
+   ],
+   [
+    "divide",
+    [
+     "add",
+     3,
+     "x"
+    ],
+    [
+     "multiply",
+     6,
+     [
+      "add",
+      [
+       "subtract",
+       1,
+       [
+        "exp",
+        "x"
+       ]
+      ],
+      "x"
+     ]
+    ]
+   ]
+  ],
+  "variable": "x",
+  "to": [
+   "decimal",
+   "0.00001"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "add",
+      [
+       "divide",
+       1,
+       [
+        "power",
+        "x",
+        2
+       ]
+      ],
+      [
+       "divide",
+       [
+        "add",
+        3,
+        "x"
+       ],
+       [
+        "multiply",
+        6,
+        [
+         "add",
+         [
+          "subtract",
+          1,
+          [
+           "exp",
+           "x"
+          ]
+         ],
+         "x"
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "to": [
+      "decimal",
+      "0.00001"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of 1/x^2 + (3 + x)/(6*(1 - exp(x) + x)) for x -> 0.00001"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/10820",
+  "license": "CC BY-SA 3.0",
+  "sha256": "3ec1c003da3804ec2a9eda060c62705c03e31ef9bff82a25ca3f01088e9bd73e"
+ },
+ "converted": "by program"
+}

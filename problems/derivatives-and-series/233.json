@@ -1,0 +1,477 @@
+{
+ "id": 233,
+ "name": "sympy-differentiate-51ea86",
+ "title": "Derivative of an expression with roots",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate sqrt(v_p_1x^2 + v_p_1y^2)^2/(2*v_mu_j) - G*(v_M_odot + m_j)*v_mu_j/sqrt(x_1^2 + y_1^2) + (sqrt(v_p_2x^2 + v_p_2y^2)^2/(2*v_mu_oplus) - G*(v_M_odot + v_m_oplus)*v_mu_oplus/sqrt(x_2^2 + y_2^2)) + (-G*m_j*v_m_oplus/sqrt((y_2 - y_1)^2 + (x_2 - x_1)^2) + (v_p_1x*v_p_2x + v_p_1y*v_p_2y)/v_M_odot) by y_2",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "add",
+   [
+    "subtract",
+    [
+     "divide",
+     [
+      "power",
+      [
+       "sqrt",
+       [
+        "add",
+        [
+         "power",
+         "v_p_1x",
+         2
+        ],
+        [
+         "power",
+         "v_p_1y",
+         2
+        ]
+       ]
+      ],
+      2
+     ],
+     [
+      "multiply",
+      2,
+      "v_mu_j"
+     ]
+    ],
+    [
+     "divide",
+     [
+      "multiply",
+      "G",
+      [
+       "add",
+       "v_M_odot",
+       "m_j"
+      ],
+      "v_mu_j"
+     ],
+     [
+      "sqrt",
+      [
+       "add",
+       [
+        "power",
+        "x_1",
+        2
+       ],
+       [
+        "power",
+        "y_1",
+        2
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "subtract",
+    [
+     "divide",
+     [
+      "power",
+      [
+       "sqrt",
+       [
+        "add",
+        [
+         "power",
+         "v_p_2x",
+         2
+        ],
+        [
+         "power",
+         "v_p_2y",
+         2
+        ]
+       ]
+      ],
+      2
+     ],
+     [
+      "multiply",
+      2,
+      "v_mu_oplus"
+     ]
+    ],
+    [
+     "divide",
+     [
+      "multiply",
+      "G",
+      [
+       "add",
+       "v_M_odot",
+       "v_m_oplus"
+      ],
+      "v_mu_oplus"
+     ],
+     [
+      "sqrt",
+      [
+       "add",
+       [
+        "power",
+        "x_2",
+        2
+       ],
+       [
+        "power",
+        "y_2",
+        2
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "add",
+    [
+     "divide",
+     [
+      "multiply",
+      [
+       "negate",
+       "G"
+      ],
+      "m_j",
+      "v_m_oplus"
+     ],
+     [
+      "sqrt",
+      [
+       "add",
+       [
+        "power",
+        [
+         "subtract",
+         "y_2",
+         "y_1"
+        ],
+        2
+       ],
+       [
+        "power",
+        [
+         "subtract",
+         "x_2",
+         "x_1"
+        ],
+        2
+       ]
+      ]
+     ]
+    ],
+    [
+     "divide",
+     [
+      "add",
+      [
+       "multiply",
+       "v_p_1x",
+       "v_p_2x"
+      ],
+      [
+       "multiply",
+       "v_p_1y",
+       "v_p_2y"
+      ]
+     ],
+     "v_M_odot"
+    ]
+   ]
+  ],
+  "variable": "y_2"
+ },
+ "symbols": {
+  "G": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "m_j": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "v_M_odot": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "v_m_oplus": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "v_mu_j": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "v_mu_oplus": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "v_p_1x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "v_p_1y": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "v_p_2x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "v_p_2y": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "x_1": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "x_2": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "y_1": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "y_2": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "add",
+      [
+       "subtract",
+       [
+        "divide",
+        [
+         "power",
+         [
+          "sqrt",
+          [
+           "add",
+           [
+            "power",
+            "v_p_1x",
+            2
+           ],
+           [
+            "power",
+            "v_p_1y",
+            2
+           ]
+          ]
+         ],
+         2
+        ],
+        [
+         "multiply",
+         2,
+         "v_mu_j"
+        ]
+       ],
+       [
+        "divide",
+        [
+         "multiply",
+         "G",
+         [
+          "add",
+          "v_M_odot",
+          "m_j"
+         ],
+         "v_mu_j"
+        ],
+        [
+         "sqrt",
+         [
+          "add",
+          [
+           "power",
+           "x_1",
+           2
+          ],
+          [
+           "power",
+           "y_1",
+           2
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "subtract",
+       [
+        "divide",
+        [
+         "power",
+         [
+          "sqrt",
+          [
+           "add",
+           [
+            "power",
+            "v_p_2x",
+            2
+           ],
+           [
+            "power",
+            "v_p_2y",
+            2
+           ]
+          ]
+         ],
+         2
+        ],
+        [
+         "multiply",
+         2,
+         "v_mu_oplus"
+        ]
+       ],
+       [
+        "divide",
+        [
+         "multiply",
+         "G",
+         [
+          "add",
+          "v_M_odot",
+          "v_m_oplus"
+         ],
+         "v_mu_oplus"
+        ],
+        [
+         "sqrt",
+         [
+          "add",
+          [
+           "power",
+           "x_2",
+           2
+          ],
+          [
+           "power",
+           "y_2",
+           2
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "add",
+       [
+        "divide",
+        [
+         "multiply",
+         [
+          "negate",
+          "G"
+         ],
+         "m_j",
+         "v_m_oplus"
+        ],
+        [
+         "sqrt",
+         [
+          "add",
+          [
+           "power",
+           [
+            "subtract",
+            "y_2",
+            "y_1"
+           ],
+           2
+          ],
+          [
+           "power",
+           [
+            "subtract",
+            "x_2",
+            "x_1"
+           ],
+           2
+          ]
+         ]
+        ]
+       ],
+       [
+        "divide",
+        [
+         "add",
+         [
+          "multiply",
+          "v_p_1x",
+          "v_p_2x"
+         ],
+         [
+          "multiply",
+          "v_p_1y",
+          "v_p_2y"
+         ]
+        ],
+        "v_M_odot"
+       ]
+      ]
+     ],
+     "variable": "y_2"
+    }
+   ],
+   "text": [
+    "s1: differentiate sqrt(v_p_1x^2 + v_p_1y^2)^2/(2*v_mu_j) - G*(v_M_odot + m_j)*v_mu_j/sqrt(x_1^2 + y_1^2) + (sqrt(v_p_2x^2 + v_p_2y^2)^2/(2*v_mu_oplus) - G*(v_M_odot + v_m_oplus)*v_mu_oplus/sqrt(x_2^2 + y_2^2)) + (-G*m_j*v_m_oplus/sqrt((y_2 - y_1)^2 + (x_2 - x_1)^2) + (v_p_1x*v_p_2x + v_p_1y*v_p_2y)/v_M_odot) by y_2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "GitHub",
+  "url": "https://github.com/UOAPythonWorkshop/WorkshopNotebooks/blob/7e22723fdc968f294111dde3f51bb83cb8ed2cc4/3rd%20Workshop%20%28Sympy%20Tutorial%29.ipynb",
+  "license": "MIT",
+  "sha256": "c080f64d4b6c9bee241c42e7a4866710eb0bf9ff3dafd6e737fa523e537af5f0"
+ },
+ "converted": "by program"
+}

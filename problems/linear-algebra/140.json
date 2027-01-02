@@ -1,0 +1,259 @@
+{
+ "id": 140,
+ "name": "maple-solve-753667",
+ "title": "Solve 3 equations for 3 unknowns, without functions",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for a, v_e, x.",
+ "text": "solve 7*a - 20*x/3.14 - v_e = 0, 40*a - 443*x/3.14 - v_e = 0, 105*a - 543*x/3.14 - v_e = 0 for a, v_e, x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "subtract",
+      [
+       "multiply",
+       7,
+       "a"
+      ],
+      [
+       "divide",
+       [
+        "multiply",
+        20,
+        "x"
+       ],
+       [
+        "decimal",
+        "3.14"
+       ]
+      ]
+     ],
+     "v_e"
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "subtract",
+      [
+       "multiply",
+       40,
+       "a"
+      ],
+      [
+       "divide",
+       [
+        "multiply",
+        443,
+        "x"
+       ],
+       [
+        "decimal",
+        "3.14"
+       ]
+      ]
+     ],
+     "v_e"
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "subtract",
+      [
+       "multiply",
+       105,
+       "a"
+      ],
+      [
+       "divide",
+       [
+        "multiply",
+        543,
+        "x"
+       ],
+       [
+        "decimal",
+        "3.14"
+       ]
+      ]
+     ],
+     "v_e"
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "a",
+   "v_e",
+   "x"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "v_e": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "multiply",
+          7,
+          "a"
+         ],
+         [
+          "divide",
+          [
+           "multiply",
+           20,
+           "x"
+          ],
+          [
+           "decimal",
+           "3.14"
+          ]
+         ]
+        ],
+        "v_e"
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "multiply",
+          40,
+          "a"
+         ],
+         [
+          "divide",
+          [
+           "multiply",
+           443,
+           "x"
+          ],
+          [
+           "decimal",
+           "3.14"
+          ]
+         ]
+        ],
+        "v_e"
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "multiply",
+          105,
+          "a"
+         ],
+         [
+          "divide",
+          [
+           "multiply",
+           543,
+           "x"
+          ],
+          [
+           "decimal",
+           "3.14"
+          ]
+         ]
+        ],
+        "v_e"
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "a",
+      "v_e",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 7*a - 20*x/3.14 - v_e = 0, 40*a - 443*x/3.14 - v_e = 0, 105*a - 543*x/3.14 - v_e = 0 for a, v_e, x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/17324996",
+  "license": "CC BY-SA 3.0",
+  "sha256": "3cb855eaaa2f014abb624498ef9bca9a4049c46b93aab43b4e09dada9c2d86e3"
+ },
+ "converted": "by program"
+}

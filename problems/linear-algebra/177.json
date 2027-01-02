@@ -1,0 +1,170 @@
+{
+ "id": 177,
+ "name": "sage-solve-9af28b",
+ "title": "Solve a*x^2 = 0; a*0^2 = 0; a*1^2 = 0.5",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [
+  "equations"
+ ],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for a.",
+ "text": "solve a*x^2 = 0, a*0^2 = 0, a*1^2 = 0.5 for a",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "multiply",
+     "a",
+     [
+      "power",
+      "x",
+      2
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "multiply",
+     "a",
+     [
+      "power",
+      0,
+      2
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "multiply",
+     "a",
+     [
+      "power",
+      1,
+      2
+     ]
+    ],
+    [
+     "decimal",
+     "0.5"
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "a"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "multiply",
+        "a",
+        [
+         "power",
+         "x",
+         2
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "multiply",
+        "a",
+        [
+         "power",
+         0,
+         2
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "multiply",
+        "a",
+        [
+         "power",
+         1,
+         2
+        ]
+       ],
+       [
+        "decimal",
+        "0.5"
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "a"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve a*x^2 = 0, a*0^2 = 0, a*1^2 = 0.5 for a"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4323930",
+  "license": "CC BY-SA 4.0",
+  "sha256": "cb3de8046cfb42337ace643825b9fceff96a6279907e13cc78f323a7ef6dc8a2"
+ },
+ "converted": "by program"
+}

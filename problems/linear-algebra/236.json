@@ -1,0 +1,130 @@
+{
+ "id": 236,
+ "name": "sage-inverse-62c887",
+ "title": "Inverse of a 3 by 3 matrix with letters",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The inverse matrix.",
+ "text": "inverse matrix([a, b, c], [d, v_e, f], [g, h, v_i])",
+ "problem": {
+  "operation": "inverse",
+  "of": [
+   "matrix",
+   [
+    "list",
+    "a",
+    "b",
+    "c"
+   ],
+   [
+    "list",
+    "d",
+    "v_e",
+    "f"
+   ],
+   [
+    "list",
+    "g",
+    "h",
+    "v_i"
+   ]
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  },
+  "d": {
+   "domain": "complex"
+  },
+  "f": {
+   "domain": "complex"
+  },
+  "g": {
+   "domain": "complex"
+  },
+  "h": {
+   "domain": "complex"
+  },
+  "v_e": {
+   "domain": "complex"
+  },
+  "v_i": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "inverse",
+     "of": [
+      "matrix",
+      [
+       "list",
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "list",
+       "d",
+       "v_e",
+       "f"
+      ],
+      [
+       "list",
+       "g",
+       "h",
+       "v_i"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: inverse matrix([a, b, c], [d, v_e, f], [g, h, v_i])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "inverse"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker multiplies the matrix with the answer."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "Ask Sage",
+  "url": "https://ask.sagemath.org/question/82695/how-to-wrap-the-output-or-magnify-it/",
+  "license": "CC BY-SA 3.0",
+  "sha256": "78ba05cb500b2adbf0ec6ec7c3cfb6adc3876a691dfc5df4416494ae48c4ae27"
+ },
+ "converted": "by program"
+}

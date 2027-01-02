@@ -1,0 +1,105 @@
+{
+ "id": 298,
+ "name": "sage-factor-15374f",
+ "title": "Factor z1*conjugate(z2) - z2*conjugate(z1)",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The expression as a product.",
+ "text": "factor z1*conjugate(z2) - z2*conjugate(z1)",
+ "problem": {
+  "operation": "factor",
+  "of": [
+   "subtract",
+   [
+    "multiply",
+    "z1",
+    [
+     "conjugate",
+     "z2"
+    ]
+   ],
+   [
+    "multiply",
+    "z2",
+    [
+     "conjugate",
+     "z1"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "z1": {
+   "domain": "complex"
+  },
+  "z2": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "factor",
+     "of": [
+      "subtract",
+      [
+       "multiply",
+       "z1",
+       [
+        "conjugate",
+        "z2"
+       ]
+      ],
+      [
+       "multiply",
+       "z2",
+       [
+        "conjugate",
+        "z1"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: factor z1*conjugate(z2) - z2*conjugate(z1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "Ask Sage",
+  "url": "https://ask.sagemath.org/question/78898/why-does-factor-assume-that-variables-are-real/",
+  "license": "CC BY-SA 3.0",
+  "sha256": "128fad3b043fd3e984d748284cb05d81f3370edfa90614b72e7c8545357401f5"
+ },
+ "converted": "by program"
+}

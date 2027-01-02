@@ -1,0 +1,104 @@
+{
+ "id": 88,
+ "name": "sage-solve-def578",
+ "title": "Solve x*exp(x) < 0",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "All values for x.",
+ "text": "solve x*exp(x) < 0 for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "lt",
+    [
+     "multiply",
+     "x",
+     [
+      "exp",
+      "x"
+     ]
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "lt",
+       [
+        "multiply",
+        "x",
+        [
+         "exp",
+         "x"
+        ]
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x*exp(x) < 0 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "region"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tries points inside and outside."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "GitHub",
+  "url": "https://github.com/asimovian-academy/precalculo-sagemath/blob/43788c1da6575a5e449e95d2ae9036679bbadc7e/CALCULO%20100%20EVALUACION%20CONTINUA%20.ipynb",
+  "license": "MIT",
+  "sha256": "ca48ccfa363564b9bf371020b1e24078c37db9f8497ce8c8c5d7a86ecede3cd1"
+ },
+ "converted": "by program"
+}

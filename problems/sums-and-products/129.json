@@ -1,0 +1,154 @@
+{
+ "id": 129,
+ "name": "mathematica-sum-99a391",
+ "title": "Sum of binomial(n, k)*p^k*(1 - p)^(n - k) from (n - 1)/2 + 1 to n",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The value of the sum, without a sum sign.",
+ "text": "sum binomial(n, k)*p^k*(1 - p)^(n - k) for k from (n - 1)/2 + 1 to n",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "multiply",
+   [
+    "binomial",
+    "n",
+    "k"
+   ],
+   [
+    "power",
+    "p",
+    "k"
+   ],
+   [
+    "power",
+    [
+     "subtract",
+     1,
+     "p"
+    ],
+    [
+     "subtract",
+     "n",
+     "k"
+    ]
+   ]
+  ],
+  "variable": "k",
+  "from": [
+   "add",
+   [
+    "divide",
+    [
+     "subtract",
+     "n",
+     1
+    ],
+    2
+   ],
+   1
+  ],
+  "to": "n"
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer"
+  },
+  "n": {
+   "domain": "integer"
+  },
+  "p": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "multiply",
+      [
+       "binomial",
+       "n",
+       "k"
+      ],
+      [
+       "power",
+       "p",
+       "k"
+      ],
+      [
+       "power",
+       [
+        "subtract",
+        1,
+        "p"
+       ],
+       [
+        "subtract",
+        "n",
+        "k"
+       ]
+      ]
+     ],
+     "variable": "k",
+     "from": [
+      "add",
+      [
+       "divide",
+       [
+        "subtract",
+        "n",
+        1
+       ],
+       2
+      ],
+      1
+     ],
+     "to": "n"
+    }
+   ],
+   "text": [
+    "s1: sum binomial(n, k)*p^k*(1 - p)^(n - k) for k from (n - 1)/2 + 1 to n"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/106224",
+  "license": "CC BY-SA 3.0",
+  "sha256": "2a7f8bad7c86a3b8ed870c74525bcafc18d85784e80e3d942d304c4194c55ed2"
+ },
+ "converted": "by program"
+}

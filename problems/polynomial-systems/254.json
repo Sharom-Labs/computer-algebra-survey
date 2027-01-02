@@ -1,0 +1,146 @@
+{
+ "id": 254,
+ "name": "sympy-solve-516d42",
+ "title": "Solve x^2 + y - 2 = 0; y^2 - 4 = 0",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "All solutions for x, y.",
+ "text": "solve x^2 + y - 2 = 0, y^2 - 4 = 0 for x, y",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "power",
+       "x",
+       2
+      ],
+      "y"
+     ],
+     2
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "power",
+      "y",
+      2
+     ],
+     4
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "power",
+          "x",
+          2
+         ],
+         "y"
+        ],
+        2
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "power",
+         "y",
+         2
+        ],
+        4
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x^2 + y - 2 = 0, y^2 - 4 = 0 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "GitHub",
+  "url": "https://github.com/ComputationalPhysiology/modelparameters/blob/aa9de20f2a1797d97c609f5720cc006180ca2bd7/modelparameters/sympy/solvers/solvers.py",
+  "license": "LGPL-3.0",
+  "sha256": "a912ea3aba11fcf65dc92972d6f4de38e7218e4b798710dd73c0a3e482d5bd32"
+ },
+ "converted": "by program"
+}

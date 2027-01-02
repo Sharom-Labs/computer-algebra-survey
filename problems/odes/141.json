@@ -1,0 +1,175 @@
+{
+ "id": 141,
+ "name": "mathematica-solve-ode-21f6a8",
+ "title": "derivative(y(x), x, 1) = 2*x*y(x)/(y(x)^2 - 1)",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The function y(x) with the given start values.",
+ "text": "solve derivative(y(x), x, 1) = 2*x*y(x)/(y(x)^2 - 1) for y, y(2) = 1",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "y",
+      "x"
+     ],
+     "x",
+     1
+    ],
+    [
+     "divide",
+     [
+      "multiply",
+      2,
+      "x",
+      [
+       "call",
+       "y",
+       "x"
+      ]
+     ],
+     [
+      "subtract",
+      [
+       "power",
+       [
+        "call",
+        "y",
+        "x"
+       ],
+       2
+      ],
+      1
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "y"
+  ],
+  "variable": "x",
+  "initial": [
+   [
+    "y",
+    0,
+    2,
+    1
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "y",
+         "x"
+        ],
+        "x",
+        1
+       ],
+       [
+        "divide",
+        [
+         "multiply",
+         2,
+         "x",
+         [
+          "call",
+          "y",
+          "x"
+         ]
+        ],
+        [
+         "subtract",
+         [
+          "power",
+          [
+           "call",
+           "y",
+           "x"
+          ],
+          2
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "y"
+     ],
+     "variable": "x",
+     "initial": [
+      [
+       "y",
+       0,
+       2,
+       1
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve derivative(y(x), x, 1) = 2*x*y(x)/(y(x)^2 - 1) for y, y(2) = 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "ode",
+  "constants": 0
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the function into the equation."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/298244",
+  "license": "CC BY-SA 4.0",
+  "sha256": "07095a9ade8d3f8313d0e3776f0eea6deca13563d80a8d0f76f70fd3370dfe9f"
+ },
+ "converted": "by program"
+}

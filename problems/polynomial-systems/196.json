@@ -1,0 +1,198 @@
+{
+ "id": 196,
+ "name": "sympy-solve-41e36e",
+ "title": "Solve -N*sin(phi) + m*v^2/r = 0; N*cos(phi) - m*g = 0",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions",
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for v.",
+ "text": "solve -N*sin(phi) + m*v^2/r = 0, N*cos(phi) - m*g = 0 for v",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      [
+       "negate",
+       "N"
+      ],
+      [
+       "sin",
+       "phi"
+      ]
+     ],
+     [
+      "divide",
+      [
+       "multiply",
+       "m",
+       [
+        "power",
+        "v",
+        2
+       ]
+      ],
+      "r"
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      "N",
+      [
+       "cos",
+       "phi"
+      ]
+     ],
+     [
+      "multiply",
+      "m",
+      "g"
+     ]
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "v"
+  ]
+ },
+ "symbols": {
+  "N": {
+   "domain": "complex"
+  },
+  "g": {
+   "domain": "complex"
+  },
+  "m": {
+   "domain": "complex"
+  },
+  "phi": {
+   "domain": "complex"
+  },
+  "r": {
+   "domain": "complex"
+  },
+  "v": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "negate",
+          "N"
+         ],
+         [
+          "sin",
+          "phi"
+         ]
+        ],
+        [
+         "divide",
+         [
+          "multiply",
+          "m",
+          [
+           "power",
+           "v",
+           2
+          ]
+         ],
+         "r"
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         "N",
+         [
+          "cos",
+          "phi"
+         ]
+        ],
+        [
+         "multiply",
+         "m",
+         "g"
+        ]
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "v"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve -N*sin(phi) + m*v^2/r = 0, N*cos(phi) - m*g = 0 for v"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4760565",
+  "license": "CC BY-SA 4.0",
+  "sha256": "25a9ff9209738476355337cf1c0a04455bd0b855ff6d51d7c9bba3fb123802d0"
+ },
+ "converted": "by program"
+}

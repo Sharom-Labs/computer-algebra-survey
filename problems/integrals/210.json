@@ -1,0 +1,120 @@
+{
+ "id": 210,
+ "name": "fricas-integrate-587efd",
+ "title": "Integral of exp(-x^2)*log(x)^2 from 0 to oo",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "collection",
+ "origin_kind": "own tests",
+ "drawn": "random",
+ "wanted": "The value of the integral.",
+ "text": "integrate exp(-x^2)*log(x)^2 over x from 0 to oo",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "multiply",
+   [
+    "exp",
+    [
+     "negate",
+     [
+      "power",
+      "x",
+      2
+     ]
+    ]
+   ],
+   [
+    "power",
+    [
+     "log",
+     "x"
+    ],
+    2
+   ]
+  ],
+  "variable": "x",
+  "from": 0,
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "multiply",
+      [
+       "exp",
+       [
+        "negate",
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ],
+      [
+       "power",
+       [
+        "log",
+        "x"
+       ],
+       2
+      ]
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate exp(-x^2)*log(x)^2 over x from 0 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "FriCAS",
+  "site": "FriCAS test files",
+  "url": "https://github.com/fricas/fricas/blob/f6c146ab9517fd88a3ebe49c1e996616aee61c61/src/input/danzwill.input",
+  "license": "BSD-3-Clause",
+  "sha256": "012643836463893cb5dcfca451a8022d812d69cb4d2554eca47f0a826d9493e3"
+ },
+ "converted": "by program"
+}

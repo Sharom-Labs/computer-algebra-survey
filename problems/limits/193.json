@@ -1,0 +1,181 @@
+{
+ "id": 193,
+ "name": "maxima-limit-2f7bb8",
+ "title": "Limit of x^5 - 6*x^4 + 14*x^3 - 20*x^2 + 24*x - 16 as x goes to 1.999993580023622",
+ "since": "2027.1",
+ "topic": "limits",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The limit.",
+ "text": "limit of x^5 - 6*x^4 + 14*x^3 - 20*x^2 + 24*x - 16 for x -> 1.999993580023622",
+ "problem": {
+  "operation": "limit",
+  "of": [
+   "subtract",
+   [
+    "add",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "subtract",
+       [
+        "power",
+        "x",
+        5
+       ],
+       [
+        "multiply",
+        6,
+        [
+         "power",
+         "x",
+         4
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       14,
+       [
+        "power",
+        "x",
+        3
+       ]
+      ]
+     ],
+     [
+      "multiply",
+      20,
+      [
+       "power",
+       "x",
+       2
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     24,
+     "x"
+    ]
+   ],
+   16
+  ],
+  "variable": "x",
+  "to": [
+   "decimal",
+   "1.999993580023622"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "limit",
+     "of": [
+      "subtract",
+      [
+       "add",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "subtract",
+          [
+           "power",
+           "x",
+           5
+          ],
+          [
+           "multiply",
+           6,
+           [
+            "power",
+            "x",
+            4
+           ]
+          ]
+         ],
+         [
+          "multiply",
+          14,
+          [
+           "power",
+           "x",
+           3
+          ]
+         ]
+        ],
+        [
+         "multiply",
+         20,
+         [
+          "power",
+          "x",
+          2
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        24,
+        "x"
+       ]
+      ],
+      16
+     ],
+     "variable": "x",
+     "to": [
+      "decimal",
+      "1.999993580023622"
+     ]
+    }
+   ],
+   "text": [
+    "s1: limit of x^5 - 6*x^4 + 14*x^3 - 20*x^2 + 24*x - 16 for x -> 1.999993580023622"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed",
+  "tolerance": 1e-09
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/27365468",
+  "license": "CC BY-SA 3.0",
+  "sha256": "61bd94556fe4d4a1a695f48ff1fe0af73252c9af9fca72c7ce3226c2f5dab6bb"
+ },
+ "converted": "by program"
+}

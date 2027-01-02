@@ -1,0 +1,123 @@
+{
+ "id": 180,
+ "name": "mathematica-simplify-90ad5d",
+ "title": "Simplify integral(sin(x)*sin(k*x), x, 0, pi)",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [
+  "integrals"
+ ],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "An equal expression in a shorter form.",
+ "text": "simplify integral(sin(x)*sin(k*x), x, 0, pi)",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "integral",
+   [
+    "multiply",
+    [
+     "sin",
+     "x"
+    ],
+    [
+     "sin",
+     [
+      "multiply",
+      "k",
+      "x"
+     ]
+    ]
+   ],
+   "x",
+   0,
+   [
+    "const",
+    "pi"
+   ]
+  ]
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "integrate",
+     "of": [
+      "multiply",
+      [
+       "sin",
+       "x"
+      ],
+      [
+       "sin",
+       [
+        "multiply",
+        "k",
+        "x"
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": [
+      "const",
+      "pi"
+     ]
+    },
+    {
+     "name": "s2",
+     "operation": "simplify",
+     "of": [
+      "ref",
+      "s1"
+     ]
+    }
+   ],
+   "text": [
+    "s1: integrate sin(x)*sin(k*x) over x from 0 to pi",
+    "s2: simplify @s1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/40771281",
+  "license": "CC BY-SA 3.0",
+  "sha256": "d654ed1a186d99e5089eaf751b2d495c451082c75657685c5db865142b5b1ec9"
+ },
+ "converted": "by program"
+}

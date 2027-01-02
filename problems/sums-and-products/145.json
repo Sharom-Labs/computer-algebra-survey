@@ -1,0 +1,107 @@
+{
+ "id": 145,
+ "name": "maple-sum-77ad1c",
+ "title": "Sum of p^((n - 1)*j) from 1 to k",
+ "since": "2027.1",
+ "topic": "sums-and-products",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "The value of the sum, without a sum sign.",
+ "text": "sum p^((n - 1)*j) for j from 1 to k",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "power",
+   "p",
+   [
+    "multiply",
+    [
+     "subtract",
+     "n",
+     1
+    ],
+    "j"
+   ]
+  ],
+  "variable": "j",
+  "from": 1,
+  "to": "k"
+ },
+ "symbols": {
+  "j": {
+   "domain": "integer"
+  },
+  "k": {
+   "domain": "integer"
+  },
+  "n": {
+   "domain": "complex"
+  },
+  "p": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "power",
+      "p",
+      [
+       "multiply",
+       [
+        "subtract",
+        "n",
+        1
+       ],
+       "j"
+      ]
+     ],
+     "variable": "j",
+     "from": 1,
+     "to": "k"
+    }
+   ],
+   "text": [
+    "s1: sum p^((n - 1)*j) for j from 1 to k"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "GitHub",
+  "url": "https://github.com/NeilStrickland/maple_lib/blob/afdc262a183c56959a7c013e38a166824f7fc3d5/lib/tanabe/old/tanabe.mpl",
+  "license": "MIT",
+  "sha256": "9761fa93e6175af454d49c0ae43537218754a7afe7bfc0f30114c9a85285b58a"
+ },
+ "converted": "by program"
+}

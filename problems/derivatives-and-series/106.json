@@ -1,0 +1,107 @@
+{
+ "id": 106,
+ "name": "reduce-differentiate-60b5df",
+ "title": "Derivative of 4*arctan(e^(s*x))",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "The derivative.",
+ "text": "differentiate 4*arctan(e^(s*x)) by x",
+ "problem": {
+  "operation": "differentiate",
+  "of": [
+   "multiply",
+   4,
+   [
+    "arctan",
+    [
+     "power",
+     [
+      "const",
+      "e"
+     ],
+     [
+      "multiply",
+      "s",
+      "x"
+     ]
+    ]
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "s": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "multiply",
+      4,
+      [
+       "arctan",
+       [
+        "power",
+        [
+         "const",
+         "e"
+        ],
+        [
+         "multiply",
+         "s",
+         "x"
+        ]
+       ]
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: differentiate 4*arctan(e^(s*x)) by x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "REDUCE",
+  "site": "REDUCE developers' mailing list",
+  "url": "https://sourceforge.net/p/reduce-algebra/mailman/message/37219434/",
+  "license": null,
+  "sha256": "e72792b7511df30fa89a0c2402ff7d35d110567e9375550a186374b0f671b93d"
+ },
+ "converted": "by program"
+}

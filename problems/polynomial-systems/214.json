@@ -1,0 +1,153 @@
+{
+ "id": 214,
+ "name": "sage-solve-0f5d2d",
+ "title": "Solve y^2 - x^3 + x - 1 = 0; y - 10 = 0",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "All solutions for x, y.",
+ "text": "solve y^2 - x^3 + x - 1 = 0, y - 10 = 0 for x, y",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "subtract",
+       [
+        "power",
+        "y",
+        2
+       ],
+       [
+        "power",
+        "x",
+        3
+       ]
+      ],
+      "x"
+     ],
+     1
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     "y",
+     10
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "subtract",
+          [
+           "power",
+           "y",
+           2
+          ],
+          [
+           "power",
+           "x",
+           3
+          ]
+         ],
+         "x"
+        ],
+        1
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        "y",
+        10
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve y^2 - x^3 + x - 1 = 0, y - 10 = 0 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the solutions into the equations, and looks for others."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/67586668",
+  "license": "CC BY-SA 4.0",
+  "sha256": "1e8bc0cdc5a84c65f05a465d2be74c3f548fea157b1be23fc1adf15a28c1217d"
+ },
+ "converted": "by program"
+}

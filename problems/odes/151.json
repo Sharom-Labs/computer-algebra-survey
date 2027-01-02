@@ -1,0 +1,129 @@
+{
+ "id": 151,
+ "name": "sympy-solve-ode-f4954e",
+ "title": "derivative(f(t), t, 1) = alpha*f(t)",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The functions f(t).",
+ "text": "solve derivative(f(t), t, 1) = alpha*f(t) for f",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "f",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "multiply",
+     "alpha",
+     [
+      "call",
+      "f",
+      "t"
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "f"
+  ],
+  "variable": "t"
+ },
+ "symbols": {
+  "alpha": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "f"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "f",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "multiply",
+        "alpha",
+        [
+         "call",
+         "f",
+         "t"
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "f"
+     ],
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: solve derivative(f(t), t, 1) = alpha*f(t) for f"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "ode",
+  "constants": 1,
+  "linear": true
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the function into the equation."
+ },
+ "source": {
+  "written_for": "SymPy",
+  "site": "GitHub",
+  "url": "https://github.com/NWeil/ModSimPy/blob/4db4ac014da4d2e5893258d4bb21e48bab30db11/code/chap09mine.ipynb",
+  "license": "MIT",
+  "sha256": "0fbb2f99e359db71ae0a88b0805993f5f32685b84f2c53f872685a7e56c4b85e"
+ },
+ "converted": "by program"
+}

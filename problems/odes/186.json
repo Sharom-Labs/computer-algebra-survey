@@ -1,0 +1,270 @@
+{
+ "id": 186,
+ "name": "mathematica-solve-ode-5526dd",
+ "title": "Differential equation of order 1, without functions",
+ "since": "2027.1",
+ "topic": "odes",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "random",
+ "wanted": "The functions x(t).",
+ "text": "solve derivative(x(t), t, 1) = A*(1 - x(t))/(t - t^2) - (B*x(t) - C*x(t)^2)/((t - t^2)*(t - x(t))) for x",
+ "problem": {
+  "operation": "solve_ode",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "derivative",
+     [
+      "call",
+      "x",
+      "t"
+     ],
+     "t",
+     1
+    ],
+    [
+     "subtract",
+     [
+      "divide",
+      [
+       "multiply",
+       "A",
+       [
+        "subtract",
+        1,
+        [
+         "call",
+         "x",
+         "t"
+        ]
+       ]
+      ],
+      [
+       "subtract",
+       "t",
+       [
+        "power",
+        "t",
+        2
+       ]
+      ]
+     ],
+     [
+      "divide",
+      [
+       "subtract",
+       [
+        "multiply",
+        "B",
+        [
+         "call",
+         "x",
+         "t"
+        ]
+       ],
+       [
+        "multiply",
+        "C",
+        [
+         "power",
+         [
+          "call",
+          "x",
+          "t"
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "subtract",
+        "t",
+        [
+         "power",
+         "t",
+         2
+        ]
+       ],
+       [
+        "subtract",
+        "t",
+        [
+         "call",
+         "x",
+         "t"
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "x"
+  ],
+  "variable": "t"
+ },
+ "symbols": {
+  "A": {
+   "domain": "complex"
+  },
+  "B": {
+   "domain": "complex"
+  },
+  "C": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "real"
+  }
+ },
+ "functions": [
+  "x"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_ode",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "derivative",
+        [
+         "call",
+         "x",
+         "t"
+        ],
+        "t",
+        1
+       ],
+       [
+        "subtract",
+        [
+         "divide",
+         [
+          "multiply",
+          "A",
+          [
+           "subtract",
+           1,
+           [
+            "call",
+            "x",
+            "t"
+           ]
+          ]
+         ],
+         [
+          "subtract",
+          "t",
+          [
+           "power",
+           "t",
+           2
+          ]
+         ]
+        ],
+        [
+         "divide",
+         [
+          "subtract",
+          [
+           "multiply",
+           "B",
+           [
+            "call",
+            "x",
+            "t"
+           ]
+          ],
+          [
+           "multiply",
+           "C",
+           [
+            "power",
+            [
+             "call",
+             "x",
+             "t"
+            ],
+            2
+           ]
+          ]
+         ],
+         [
+          "multiply",
+          [
+           "subtract",
+           "t",
+           [
+            "power",
+            "t",
+            2
+           ]
+          ],
+          [
+           "subtract",
+           "t",
+           [
+            "call",
+            "x",
+            "t"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "x"
+     ],
+     "variable": "t"
+    }
+   ],
+   "text": [
+    "s1: solve derivative(x(t), t, 1) = A*(1 - x(t))/(t - t^2) - (B*x(t) - C*x(t)^2)/((t - t^2)*(t - x(t))) for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "ode",
+  "constants": 1
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the function into the equation."
+ },
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/85587",
+  "license": "CC BY-SA 3.0",
+  "sha256": "f464f321ca0c8d29c2f8fd6a6bbb794b069af4609d713c9d81b712a9911d5e11"
+ },
+ "converted": "by program"
+}

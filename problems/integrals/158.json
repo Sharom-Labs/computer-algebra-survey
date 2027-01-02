@@ -1,0 +1,164 @@
+{
+ "id": 158,
+ "name": "sage-integrate-00cf98",
+ "title": "Integral of derivative(log(lam*exp(-lam*x)), lam, 2)*lam*exp(-lam*x) from 0 to oo",
+ "since": "2027.1",
+ "topic": "integrals",
+ "secondary_topics": [
+  "derivatives-and-series"
+ ],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "notebook",
+ "drawn": "random",
+ "wanted": "The value of the integral.",
+ "text": "integrate derivative(log(lam*exp(-lam*x)), lam, 2)*lam*exp(-lam*x) over x from 0 to oo",
+ "problem": {
+  "operation": "integrate",
+  "of": [
+   "multiply",
+   [
+    "derivative",
+    [
+     "log",
+     [
+      "multiply",
+      "lam",
+      [
+       "exp",
+       [
+        "multiply",
+        [
+         "negate",
+         "lam"
+        ],
+        "x"
+       ]
+      ]
+     ]
+    ],
+    "lam",
+    2
+   ],
+   "lam",
+   [
+    "exp",
+    [
+     "multiply",
+     [
+      "negate",
+      "lam"
+     ],
+     "x"
+    ]
+   ]
+  ],
+  "variable": "x",
+  "from": 0,
+  "to": [
+   "const",
+   "oo"
+  ]
+ },
+ "symbols": {
+  "lam": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "differentiate",
+     "of": [
+      "log",
+      [
+       "multiply",
+       "lam",
+       [
+        "exp",
+        [
+         "multiply",
+         [
+          "negate",
+          "lam"
+         ],
+         "x"
+        ]
+       ]
+      ]
+     ],
+     "variable": "lam",
+     "order": 2
+    },
+    {
+     "name": "s2",
+     "operation": "integrate",
+     "of": [
+      "multiply",
+      [
+       "ref",
+       "s1"
+      ],
+      "lam",
+      [
+       "exp",
+       [
+        "multiply",
+        [
+         "negate",
+         "lam"
+        ],
+        "x"
+       ]
+      ]
+     ],
+     "variable": "x",
+     "from": 0,
+     "to": [
+      "const",
+      "oo"
+     ]
+    }
+   ],
+   "text": [
+    "s1: differentiate log(lam*exp(-lam*x)) by lam",
+    "s2: integrate @s1*lam*exp(-lam*x) over x from 0 to oo"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Sage",
+  "site": "GitHub",
+  "url": "https://github.com/r-e-x-a-g-o-n/scalable-data-science/blob/a97451a768cf12eec9a20fbe5552bbcaf215d662/_in/2019/jp/10.ipynb",
+  "license": "Unlicense",
+  "sha256": "bb8ecef2a81bc25b07a841cf0fe24e786ac1da9a8a3fe31ae62ab01244863127"
+ },
+ "converted": "by program"
+}

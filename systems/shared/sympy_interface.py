@@ -17,6 +17,7 @@ NAMES = {"arcsin": "asin", "arccos": "acos", "arctan": "atan", "arccot": "acot",
          "min": "Min", "max": "Max", "bessel_j": "besselj", "bessel_y": "bessely", "bessel_i": "besseli", "bessel_k": "besselk"}
 BACK = {v: k for k, v in NAMES.items()}
 CONST = {"pi": S.pi, "e": S.E, "i": S.I, "oo": S.oo, "zoo": S.zoo, "true": S.true, "false": S.false, "euler_gamma": S.EulerGamma}
+PDSOLVE = "https://docs.sympy.org/latest/modules/solvers/pde.html"
 RELATION = {"eq": S.Eq, "ne": S.Ne, "lt": S.Lt, "le": S.Le, "gt": S.Gt, "ge": S.Ge}
 
 
@@ -163,7 +164,10 @@ class SymPyInterface:
         if op == "limit":
             side = {"both": "+-", "left": "-", "right": "+"}[step.get("side", "both")]
             to = g("to")
-            return self.value(S.limit(g("of"), g("variable"), to, side if to.is_finite else "+"))
+            r = S.limit(g("of"), g("variable"), to, side if to.is_finite else "+")
+            if isinstance(r, S.AccumBounds):
+                return r, {"kind": "none", "why": f"the limit does not exist ({r})"}
+            return self.value(r)
         if op == "sum":
             return self.value(S.summation(g("of"), (g("variable"), g("from"), g("to"))))
         if op in ("simplify", "expand", "factor", "trigsimp"):
@@ -205,9 +209,9 @@ class SymPyInterface:
             return self.ode(step, results, g)
         if op == "solve_pde":
             if len(step["equations"]) > 2 or len(step["functions"]) > 1:
-                raise NotImplementedError("pdsolve takes one equation for one function")
+                raise area_files.NotOffered("several equations or several unknown functions: pdsolve takes one equation for one function", PDSOLVE)
             if "conditions" in step:
-                raise NotImplementedError("pdsolve takes no conditions")
+                raise area_files.NotOffered("start or boundary conditions: pdsolve takes none", PDSOLVE)
             u = self.functions[step["functions"][0]](*(self.symbols[v] for v in step["variables"]))
             r = S.pdsolve(g("equations")[0], u)
             return r, {"kind": "solutions", "cases": [{"solutions": [{step["functions"][0]: self.read(r.rhs)}], "complete": True}]}

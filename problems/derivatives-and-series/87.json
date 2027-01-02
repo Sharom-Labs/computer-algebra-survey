@@ -1,0 +1,78 @@
+{
+ "id": 87,
+ "name": "maple-series-eeca2e",
+ "title": "Series of sin(x)",
+ "since": "2027.1",
+ "topic": "derivatives-and-series",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "script",
+ "drawn": "random",
+ "wanted": "The terms of the series up to the given order.",
+ "text": "series of sin(x) in x at 0, below order 10",
+ "problem": {
+  "operation": "series",
+  "of": [
+   "sin",
+   "x"
+  ],
+  "variable": "x",
+  "at": 0,
+  "order": 10
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "series",
+     "of": [
+      "sin",
+      "x"
+     ],
+     "variable": "x",
+     "at": 0,
+     "order": 10
+    }
+   ],
+   "text": [
+    "s1: series of sin(x) in x at 0, below order 10"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maple",
+  "site": "GitHub",
+  "url": "https://github.com/frb-yousefi/RSE-Sheffield.github.io/blob/28b03284ba6a0234ea1e304144f9df55364f3c57/assets/maple/hpc2/series_example_fixedplot.mpl",
+  "license": "CC0-1.0",
+  "sha256": "927638a9aab22e2e9de81afd862d1fab1f4cd2f06fb194652c0f747c02a074b3"
+ },
+ "converted": "by program"
+}

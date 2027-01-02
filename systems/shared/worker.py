@@ -14,6 +14,8 @@ import sys
 import time
 import warnings
 
+from area_files import why_none
+
 
 def run(system, job, out, progress):
     """Runs the steps of one job; `out` always holds what is known so far."""
@@ -29,12 +31,10 @@ def run(system, job, out, progress):
             try:
                 raw, answer = engine.run(step, results)
                 results[step["name"]] = raw
-            except NotImplementedError as error:
-                answer = {"kind": "none", "why": f"not offered: {error}"[:300]}
             except (KeyboardInterrupt, SystemExit):
                 raise
             except BaseException as error:  # a Rust panic is a BaseException
-                answer = {"kind": "none", "why": f"{type(error).__name__}: {error}"[:300]}
+                answer = {"kind": "none", "why": why_none(error)}
         said = sorted({f"warning: {str(w.message).strip().splitlines()[0][:100]}" for w in warned if str(w.message).strip() and not issubclass(w.category, (DeprecationWarning, PendingDeprecationWarning))})
         if said:
             answer["claims"] = [*answer.get("claims", []), *said]

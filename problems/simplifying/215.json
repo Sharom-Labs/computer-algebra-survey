@@ -1,0 +1,132 @@
+{
+ "id": 215,
+ "name": "maxima-simplify-6b2052",
+ "title": "Simplify (sign(x - 1) + 1)*sign(x + 1) - sign(x - 1)",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "discussion",
+ "drawn": "random",
+ "wanted": "An equal expression in a shorter form.",
+ "text": "simplify (sign(x - 1) + 1)*sign(x + 1) - sign(x - 1)",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "subtract",
+   [
+    "multiply",
+    [
+     "add",
+     [
+      "sign",
+      [
+       "subtract",
+       "x",
+       1
+      ]
+     ],
+     1
+    ],
+    [
+     "sign",
+     [
+      "add",
+      "x",
+      1
+     ]
+    ]
+   ],
+   [
+    "sign",
+    [
+     "subtract",
+     "x",
+     1
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "subtract",
+      [
+       "multiply",
+       [
+        "add",
+        [
+         "sign",
+         [
+          "subtract",
+          "x",
+          1
+         ]
+        ],
+        1
+       ],
+       [
+        "sign",
+        [
+         "add",
+         "x",
+         1
+        ]
+       ]
+      ],
+      [
+       "sign",
+       [
+        "subtract",
+        "x",
+        1
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify (sign(x - 1) + 1)*sign(x + 1) - sign(x - 1)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "computed"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker calculates the value from the definition."
+ },
+ "source": {
+  "written_for": "Maxima",
+  "site": "Maxima mailing list",
+  "url": "https://github.com/Observatorio-de-Matematica/Maxima-References/blob/37a92d63e621a4cd189b67ac1161030055d0a250/mailing_list_2000-2016/2009.txt",
+  "license": null,
+  "sha256": "cbfc4175e1a03f86b91a3f4e8e384cacf860adc75be4241648d478c6cd6d0c8b"
+ },
+ "converted": "by program"
+}

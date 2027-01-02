@@ -9,6 +9,8 @@ from expressions import walk
 ARITHMETIC = ("add", "subtract", "negate", "multiply", "divide", "power", "sqrt", "list", "matrix")
 ELEMENTARY = set(ARITHMETIC) | set("exp log sin cos tan sec csc cot arcsin arccos arctan arccot sinh cosh tanh sech csch coth arsinh arcosh artanh abs sign re im conjugate arg floor ceiling "
                                    "min max real_cbrt piecewise eq ne lt le gt ge and or not const decimal factorial binomial call derivative integral sum product limit at opaque root_of".split())
+# names that the systems themselves give to what they left undone; any other name that we don't know is a gap in our reader
+LEFT_UNDONE = set("Integrate Integral NonElementaryIntegral Sum Product Limit Solve Reduce DSolve RSolve Minimize Maximize Resolve FindRoot Inactive solve undefined no_limit Order".split())
 REWRITING = ("simplify", "trigsimp", "factor", "expand", "substitute", "compute")
 
 
@@ -102,8 +104,10 @@ def outcome(raw, problem):
         why = a["why"]
         if "does not exist" in why:
             return "answered", why
-        if why.startswith("not offered"):
+        if why.startswith("not offered") and "[" in why:  # with the place where we read it
             return "not offered", why
+        if why.startswith(("not supported yet", "not offered")):
+            return "not supported yet", why
         if why.startswith("unsolved: could not solve") or why.startswith("can't decide") or why == "Unknown":
             return "says it can't", why
         return ("returned unchanged" if why.startswith("unsolved") else "error raised"), why
@@ -114,6 +118,9 @@ def outcome(raw, problem):
     points = samples(problem, problem["symbols"])
     used = [reached(x, points) for x in trees(a)]
     parts = [x for e in used for x in unevaluated(e)]
+    unread = sorted({x[1] for x in parts if x[0] == "opaque" and isinstance(x[1], str) and x[1] not in LEFT_UNDONE})
+    if unread:
+        return "not supported yet", "can't read " + ", ".join(unread)
     if parts:
         whole = all(isinstance(e, list) and (e in parts or e[:2] == ["opaque", "guard"] and e[2] in parts) for e in used)
         return ("returned unchanged" if whole else "partly answered"), ""
@@ -162,7 +169,7 @@ def report(problem, way, raw):
 
 def summary(problem, way, r):
     """The first line that fits:"""
-    if r["outcome"] in ("time limit", "memory limit", "crashed", "error raised", "not offered", "says it can't"):
+    if r["outcome"] in ("time limit", "memory limit", "crashed", "error raised", "not offered", "not supported yet", "says it can't"):
         return "right" if r["correct"] == "yes" else r["outcome"]
     if r.get("as_asked") == "yes":
         return "as asked"
@@ -173,7 +180,7 @@ def summary(problem, way, r):
     if r["outcome"] == "partly answered":
         return "partly answered"
     if r["correct"] != "yes":
-        return "undecided"
+        return "not supported yet"  # by our checker
     if r["complete"] == "some missing":
         return "results missing"
     if r["conditions"] == "dropped":
