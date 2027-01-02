@@ -1,0 +1,169 @@
+{
+ "id": 1156,
+ "name": "mortality-that-grows-to-age-100",
+ "title": "Survivors if the risk grows by 1% a year",
+ "since": "2027.1",
+ "topic": "recurrences",
+ "secondary_topics": [],
+ "subtopic": "variable coefficients",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "y0 99!/((99 - n)! 100^n), up to n = 99.",
+ "text": "solve y(n + 1) = (1 - (n + 1)/100)*y(n) for y, y(0) = y0",
+ "problem": {
+  "operation": "solve_recurrence",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "y",
+     [
+      "add",
+      "n",
+      1
+     ]
+    ],
+    [
+     "multiply",
+     [
+      "subtract",
+      1,
+      [
+       "divide",
+       [
+        "add",
+        "n",
+        1
+       ],
+       100
+      ]
+     ],
+     [
+      "call",
+      "y",
+      "n"
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "y"
+  ],
+  "variable": "n",
+  "initial": [
+   [
+    "y",
+    0,
+    0,
+    "y0"
+   ]
+  ]
+ },
+ "symbols": {
+  "n": {
+   "domain": "natural"
+  },
+  "y0": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [
+  "y"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_recurrence",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "y",
+        [
+         "add",
+         "n",
+         1
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "subtract",
+         1,
+         [
+          "divide",
+          [
+           "add",
+           "n",
+           1
+          ],
+          100
+         ]
+        ],
+        [
+         "call",
+         "y",
+         "n"
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "y"
+     ],
+     "variable": "n",
+     "initial": [
+      [
+       "y",
+       0,
+       0,
+       "y0"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve y(n + 1) = (1 - (n + 1)/100)*y(n) for y, y(0) = y0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "recurrence",
+  "constants": 0,
+  "from": 0
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the formula into the recurrence and the start values."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/23353",
+  "license": "CC BY-SA 3.0",
+  "sha256": "a6c3e378978c3cf9d232d5fe5b1bfa8643597810ea61081946ae32f8278f5d40"
+ },
+ "converted": "by hand"
+}

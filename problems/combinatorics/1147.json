@@ -1,0 +1,185 @@
+{
+ "id": 1147,
+ "name": "catalan-convolution",
+ "title": "Sum of products of Catalan numbers",
+ "since": "2027.1",
+ "topic": "combinatorics",
+ "secondary_topics": [],
+ "subtopic": "Catalan numbers",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The next Catalan number.",
+ "text": "sum binomial(2*k, k)/(k + 1)*binomial(2*n - 2*k, n - k)/(n - k + 1) for k from 0 to n",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "divide",
+   [
+    "multiply",
+    [
+     "divide",
+     [
+      "binomial",
+      [
+       "multiply",
+       2,
+       "k"
+      ],
+      "k"
+     ],
+     [
+      "add",
+      "k",
+      1
+     ]
+    ],
+    [
+     "binomial",
+     [
+      "subtract",
+      [
+       "multiply",
+       2,
+       "n"
+      ],
+      [
+       "multiply",
+       2,
+       "k"
+      ]
+     ],
+     [
+      "subtract",
+      "n",
+      "k"
+     ]
+    ]
+   ],
+   [
+    "add",
+    [
+     "subtract",
+     "n",
+     "k"
+    ],
+    1
+   ]
+  ],
+  "variable": "k",
+  "from": 0,
+  "to": "n"
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer"
+  },
+  "n": {
+   "domain": "natural"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       [
+        "divide",
+        [
+         "binomial",
+         [
+          "multiply",
+          2,
+          "k"
+         ],
+         "k"
+        ],
+        [
+         "add",
+         "k",
+         1
+        ]
+       ],
+       [
+        "binomial",
+        [
+         "subtract",
+         [
+          "multiply",
+          2,
+          "n"
+         ],
+         [
+          "multiply",
+          2,
+          "k"
+         ]
+        ],
+        [
+         "subtract",
+         "n",
+         "k"
+        ]
+       ]
+      ],
+      [
+       "add",
+       [
+        "subtract",
+        "n",
+        "k"
+       ],
+       1
+      ]
+     ],
+     "variable": "k",
+     "from": 0,
+     "to": "n"
+    }
+   ],
+   "text": [
+    "s1: sum binomial(2*k, k)/(k + 1)*binomial(2*n - 2*k, n - k)/(n - k + 1) for k from 0 to n"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "binomial(2*n + 2, n + 1)/(n + 2)",
+  "special": [
+   {
+    "n": "0"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

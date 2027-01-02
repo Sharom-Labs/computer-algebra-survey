@@ -1,0 +1,218 @@
+{
+ "id": 1016,
+ "name": "exponential-system-two-solutions",
+ "title": "System with powers of 4 and a root",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "exponential",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Both real solutions.",
+ "text": "solve y + 2*4^(x + y - 1) = 10, 4/sqrt(2*y - 3) + 2^(2 - x - y) = 5 for x, y",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     "y",
+     [
+      "multiply",
+      2,
+      [
+       "power",
+       4,
+       [
+        "subtract",
+        [
+         "add",
+         "x",
+         "y"
+        ],
+        1
+       ]
+      ]
+     ]
+    ],
+    10
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "divide",
+      4,
+      [
+       "sqrt",
+       [
+        "subtract",
+        [
+         "multiply",
+         2,
+         "y"
+        ],
+        3
+       ]
+      ]
+     ],
+     [
+      "power",
+      2,
+      [
+       "subtract",
+       [
+        "subtract",
+        2,
+        "x"
+       ],
+       "y"
+      ]
+     ]
+    ],
+    5
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        "y",
+        [
+         "multiply",
+         2,
+         [
+          "power",
+          4,
+          [
+           "subtract",
+           [
+            "add",
+            "x",
+            "y"
+           ],
+           1
+          ]
+         ]
+        ]
+       ],
+       10
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "divide",
+         4,
+         [
+          "sqrt",
+          [
+           "subtract",
+           [
+            "multiply",
+            2,
+            "y"
+           ],
+           3
+          ]
+         ]
+        ],
+        [
+         "power",
+         2,
+         [
+          "subtract",
+          [
+           "subtract",
+           2,
+           "x"
+          ],
+          "y"
+         ]
+        ]
+       ],
+       5
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve y + 2*4^(x + y - 1) = 10, 4/sqrt(2*y - 3) + 2^(2 - x - y) = 5 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "known": [
+   {
+    "x": "0",
+    "y": "2"
+   },
+   {
+    "x": "-19/2",
+    "y": "19/2"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "An earlier version of Mathematica left out (0, 2); that was the question.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/223578",
+  "license": "CC BY-SA 4.0",
+  "sha256": "3fc631b6cd23201845e6fe8f7123b2a6b1c497433789993d5e5eca9efce5e422"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,130 @@
+{
+ "id": 1105,
+ "name": "largest-value-of-a-fraction",
+ "title": "Largest value of 3x/(x^2 - 2x + 4)",
+ "since": "2027.1",
+ "topic": "optimization",
+ "secondary_topics": [],
+ "subtopic": "no conditions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "3/2, at x = 2.",
+ "text": "maximize 3*x/(x^2 - 2*x + 4) over x",
+ "problem": {
+  "operation": "maximize",
+  "of": [
+   "divide",
+   [
+    "multiply",
+    3,
+    "x"
+   ],
+   [
+    "add",
+    [
+     "subtract",
+     [
+      "power",
+      "x",
+      2
+     ],
+     [
+      "multiply",
+      2,
+      "x"
+     ]
+    ],
+    4
+   ]
+  ],
+  "constraints": [
+   "list"
+  ],
+  "variables": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "maximize",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       3,
+       "x"
+      ],
+      [
+       "add",
+       [
+        "subtract",
+        [
+         "power",
+         "x",
+         2
+        ],
+        [
+         "multiply",
+         2,
+         "x"
+        ]
+       ],
+       4
+      ]
+     ],
+     "constraints": [
+      "list"
+     ],
+     "variables": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: maximize 3*x/(x^2 - 2*x + 4) over x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "optimum",
+  "value": "3/2"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/29706610",
+  "license": "CC BY-SA 3.0",
+  "sha256": "121f8624f49ad66bceb931336fe72ed9ff7dfb7fb423986a25ca5e603796bc3e"
+ },
+ "converted": "by hand"
+}

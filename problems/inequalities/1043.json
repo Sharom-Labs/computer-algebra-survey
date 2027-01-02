@@ -1,0 +1,253 @@
+{
+ "id": 1043,
+ "name": "ten-conditions-that-contradict",
+ "title": "Conditions on four numbers that contradict each other",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "linear",
+ "difficulties": [
+  "no answer exists"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "No: there are no such numbers.",
+ "text": "when are there real f1, f2, f3, f4 with (f1 > 0 and f2 > 0 and f3 > 0 and f4 > 0 and f1 + f3 > 8 and f2 + f4 > 6 and f2 + f3 > 6 and f1 + f4 > 7 and f1 + f2 = 5 and f3 + f4 = 11/2)",
+ "problem": {
+  "operation": "exists",
+  "claim": [
+   "and",
+   [
+    "gt",
+    "f1",
+    0
+   ],
+   [
+    "gt",
+    "f2",
+    0
+   ],
+   [
+    "gt",
+    "f3",
+    0
+   ],
+   [
+    "gt",
+    "f4",
+    0
+   ],
+   [
+    "gt",
+    [
+     "add",
+     "f1",
+     "f3"
+    ],
+    8
+   ],
+   [
+    "gt",
+    [
+     "add",
+     "f2",
+     "f4"
+    ],
+    6
+   ],
+   [
+    "gt",
+    [
+     "add",
+     "f2",
+     "f3"
+    ],
+    6
+   ],
+   [
+    "gt",
+    [
+     "add",
+     "f1",
+     "f4"
+    ],
+    7
+   ],
+   [
+    "eq",
+    [
+     "add",
+     "f1",
+     "f2"
+    ],
+    5
+   ],
+   [
+    "eq",
+    [
+     "add",
+     "f3",
+     "f4"
+    ],
+    [
+     "divide",
+     11,
+     2
+    ]
+   ]
+  ],
+  "variables": [
+   "list",
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ]
+ },
+ "symbols": {
+  "f1": {
+   "domain": "real"
+  },
+  "f2": {
+   "domain": "real"
+  },
+  "f3": {
+   "domain": "real"
+  },
+  "f4": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "exists",
+     "claim": [
+      "and",
+      [
+       "gt",
+       "f1",
+       0
+      ],
+      [
+       "gt",
+       "f2",
+       0
+      ],
+      [
+       "gt",
+       "f3",
+       0
+      ],
+      [
+       "gt",
+       "f4",
+       0
+      ],
+      [
+       "gt",
+       [
+        "add",
+        "f1",
+        "f3"
+       ],
+       8
+      ],
+      [
+       "gt",
+       [
+        "add",
+        "f2",
+        "f4"
+       ],
+       6
+      ],
+      [
+       "gt",
+       [
+        "add",
+        "f2",
+        "f3"
+       ],
+       6
+      ],
+      [
+       "gt",
+       [
+        "add",
+        "f1",
+        "f4"
+       ],
+       7
+      ],
+      [
+       "eq",
+       [
+        "add",
+        "f1",
+        "f2"
+       ],
+       5
+      ],
+      [
+       "eq",
+       [
+        "add",
+        "f3",
+        "f4"
+       ],
+       [
+        "divide",
+        11,
+        2
+       ]
+      ]
+     ],
+     "variables": [
+      "list",
+      "f1",
+      "f2",
+      "f3",
+      "f4"
+     ]
+    }
+   ],
+   "text": [
+    "s1: when are there real f1, f2, f3, f4 with (f1 > 0 and f2 > 0 and f3 > 0 and f4 > 0 and f1 + f3 > 8 and f2 + f4 > 6 and f2 + f3 > 6 and f1 + f4 > 7 and f1 + f2 = 5 and f3 + f4 = 11/2)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "condition",
+  "value": "false"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "All four add up to 10.5 by the last two conditions, but to more than 14 by two of the others.",
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/289876",
+  "license": "CC BY-SA 3.0",
+  "sha256": "efb5f21facc9bf4dd322229cdd66e62386e2c97357c13f19d1c506da2948f88a"
+ },
+ "converted": "by hand"
+}

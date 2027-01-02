@@ -1,0 +1,98 @@
+{
+ "id": 1048,
+ "name": "root-with-negative-factor",
+ "title": "sqrt(a^2 b) for negative a",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "assumptions",
+ "difficulties": [
+  "conditions",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "-a sqrt(b).",
+ "text": "simplify sqrt(a^2*b)",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "sqrt",
+   [
+    "multiply",
+    [
+     "power",
+     "a",
+     2
+    ],
+    "b"
+   ]
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "real",
+   "sign": "negative"
+  },
+  "b": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "sqrt",
+      [
+       "multiply",
+       [
+        "power",
+        "a",
+        2
+       ],
+       "b"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify sqrt(a^2*b)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "-a*sqrt(b)",
+  "short_form": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

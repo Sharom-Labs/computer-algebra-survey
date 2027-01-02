@@ -1,0 +1,237 @@
+{
+ "id": 1109,
+ "name": "logarithms-with-two-bases",
+ "title": "Least value with logarithms to the bases a and b/a",
+ "since": "2027.1",
+ "topic": "optimization",
+ "secondary_topics": [],
+ "subtopic": "logarithms",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "7, at b = 2/3 and a = (2/3)^(1/3).",
+ "text": "minimize log(4*(3*b - 1)/9)/log(a) + 8*(log(a)/log(b/a))^2 - 1 over a, b with b > 1/3, b < a, a < 1",
+ "problem": {
+  "operation": "minimize",
+  "of": [
+   "subtract",
+   [
+    "add",
+    [
+     "divide",
+     [
+      "log",
+      [
+       "divide",
+       [
+        "multiply",
+        4,
+        [
+         "subtract",
+         [
+          "multiply",
+          3,
+          "b"
+         ],
+         1
+        ]
+       ],
+       9
+      ]
+     ],
+     [
+      "log",
+      "a"
+     ]
+    ],
+    [
+     "multiply",
+     8,
+     [
+      "power",
+      [
+       "divide",
+       [
+        "log",
+        "a"
+       ],
+       [
+        "log",
+        [
+         "divide",
+         "b",
+         "a"
+        ]
+       ]
+      ],
+      2
+     ]
+    ]
+   ],
+   1
+  ],
+  "constraints": [
+   "list",
+   [
+    "gt",
+    "b",
+    [
+     "divide",
+     1,
+     3
+    ]
+   ],
+   [
+    "lt",
+    "b",
+    "a"
+   ],
+   [
+    "lt",
+    "a",
+    1
+   ]
+  ],
+  "variables": [
+   "list",
+   "a",
+   "b"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "real"
+  },
+  "b": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "minimize",
+     "of": [
+      "subtract",
+      [
+       "add",
+       [
+        "divide",
+        [
+         "log",
+         [
+          "divide",
+          [
+           "multiply",
+           4,
+           [
+            "subtract",
+            [
+             "multiply",
+             3,
+             "b"
+            ],
+            1
+           ]
+          ],
+          9
+         ]
+        ],
+        [
+         "log",
+         "a"
+        ]
+       ],
+       [
+        "multiply",
+        8,
+        [
+         "power",
+         [
+          "divide",
+          [
+           "log",
+           "a"
+          ],
+          [
+           "log",
+           [
+            "divide",
+            "b",
+            "a"
+           ]
+          ]
+         ],
+         2
+        ]
+       ]
+      ],
+      1
+     ],
+     "constraints": [
+      "list",
+      [
+       "gt",
+       "b",
+       [
+        "divide",
+        1,
+        3
+       ]
+      ],
+      [
+       "lt",
+       "b",
+       "a"
+      ],
+      [
+       "lt",
+       "a",
+       1
+      ]
+     ],
+     "variables": [
+      "list",
+      "a",
+      "b"
+     ]
+    }
+   ],
+   "text": [
+    "s1: minimize log(4*(3*b - 1)/9)/log(a) + 8*(log(a)/log(b/a))^2 - 1 over a, b with b > 1/3, b < a, a < 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "optimum",
+  "value": "7"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "4(3b - 1)/9 is at most b^2, so with u = log_a(b) - 1 the value is at least 2u + 8/u^2 + 1, which is 7 at u = 2.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/224810",
+  "license": "CC BY-SA 4.0",
+  "sha256": "4bdf2ec7cf8f1ab54f1eb84bf20b1275384144cd9480ed6172fca14a83d3264e"
+ },
+ "converted": "by hand"
+}

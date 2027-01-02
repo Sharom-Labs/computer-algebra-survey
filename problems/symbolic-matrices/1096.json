@@ -1,0 +1,105 @@
+{
+ "id": 1096,
+ "name": "characteristic-polynomial-with-letters",
+ "title": "Characteristic polynomial of a general matrix with two rows",
+ "since": "2027.1",
+ "topic": "symbolic-matrices",
+ "secondary_topics": [],
+ "subtopic": "characteristic polynomial",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "x^2 - (a + d) x + ad - bc.",
+ "text": "characteristic polynomial matrix([a, b], [c, d]), letter x",
+ "problem": {
+  "operation": "characteristic_polynomial",
+  "of": [
+   "matrix",
+   [
+    "list",
+    "a",
+    "b"
+   ],
+   [
+    "list",
+    "c",
+    "d"
+   ]
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  },
+  "d": {
+   "domain": "complex"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "characteristic_polynomial",
+     "of": [
+      "matrix",
+      [
+       "list",
+       "a",
+       "b"
+      ],
+      [
+       "list",
+       "c",
+       "d"
+      ]
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: characteristic polynomial matrix([a, b], [c, d]), letter x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "proportional",
+  "value": "x^2 - (a + d)*x + a*d - b*c"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

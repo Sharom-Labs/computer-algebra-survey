@@ -1,0 +1,108 @@
+{
+ "id": 1072,
+ "name": "partial-fractions-with-root-of-three",
+ "title": "Partial fractions of 1/(x^6 + 1) with real coefficients",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "partial fractions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Three parts, with the denominators x^2 + 1 and x^2 +- sqrt(3) x + 1.",
+ "text": "partial fractions 1/(x^6 + 1) with sqrt(3), letter x",
+ "problem": {
+  "operation": "partial_fractions",
+  "of": [
+   "divide",
+   1,
+   [
+    "add",
+    [
+     "power",
+     "x",
+     6
+    ],
+    1
+   ]
+  ],
+  "variable": "x",
+  "extension": [
+   "list",
+   [
+    "sqrt",
+    3
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "partial_fractions",
+     "of": [
+      "divide",
+      1,
+      [
+       "add",
+       [
+        "power",
+        "x",
+        6
+       ],
+       1
+      ]
+     ],
+     "variable": "x",
+     "extension": [
+      "list",
+      [
+       "sqrt",
+       3
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: partial fractions 1/(x^6 + 1) with sqrt(3), letter x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "partial_fractions",
+  "terms": 3
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker compares with the given fraction and counts the parts."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/64101194",
+  "license": "CC BY-SA 4.0",
+  "sha256": "bdbfd39186b15c1cedc68d80cede6cadaf7609478f0c471cf6f10c7e296858bd"
+ },
+ "converted": "by hand"
+}

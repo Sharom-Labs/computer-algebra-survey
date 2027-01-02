@@ -1,0 +1,157 @@
+{
+ "id": 1056,
+ "name": "two-equations-three-unknowns",
+ "title": "Two linear equations with three unknowns",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "underdetermined",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "z = 2 and y = -1 - x, with x free.",
+ "text": "solve x + y + z = 1, x + y + 2*z = 3 for x, y, z",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     "x",
+     "y",
+     "z"
+    ],
+    1
+   ],
+   [
+    "eq",
+    [
+     "add",
+     "x",
+     "y",
+     [
+      "multiply",
+      2,
+      "z"
+     ]
+    ],
+    3
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        "x",
+        "y",
+        "z"
+       ],
+       1
+      ],
+      [
+       "eq",
+       [
+        "add",
+        "x",
+        "y",
+        [
+         "multiply",
+         2,
+         "z"
+        ]
+       ],
+       3
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x + y + z = 1, x + y + 2*z = 3 for x, y, z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "condition",
+  "value": "z = 2 and x + y = -1",
+  "points": [
+   {
+    "x": "0",
+    "y": "-1",
+    "z": "2"
+   },
+   {
+    "x": "-1",
+    "y": "0",
+    "z": "2"
+   },
+   {
+    "x": "5",
+    "y": "-6",
+    "z": "2"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/31547657",
+  "license": "CC BY-SA 3.0",
+  "sha256": "01c2692a6dc044624291411a440193be8498ed7b64e03d209368988dae0d34e1"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,206 @@
+{
+ "id": 1031,
+ "name": "sum-pairs-product-of-three",
+ "title": "Three numbers with given symmetric sums",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "symmetric",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The three cube roots of 1, in all six orders.",
+ "text": "solve x + y + z = 0, x*y + y*z + z*x = 0, x*y*z = 1 for x, y, z",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     "x",
+     "y",
+     "z"
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      "x",
+      "y"
+     ],
+     [
+      "multiply",
+      "y",
+      "z"
+     ],
+     [
+      "multiply",
+      "z",
+      "x"
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "multiply",
+     "x",
+     "y",
+     "z"
+    ],
+    1
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  },
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        "x",
+        "y",
+        "z"
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         "x",
+         "y"
+        ],
+        [
+         "multiply",
+         "y",
+         "z"
+        ],
+        [
+         "multiply",
+         "z",
+         "x"
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "multiply",
+        "x",
+        "y",
+        "z"
+       ],
+       1
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x + y + z = 0, x*y + y*z + z*x = 0, x*y*z = 1 for x, y, z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "known": [
+   {
+    "x": "1",
+    "y": "(-1 + i*sqrt(3))/2",
+    "z": "(-1 - i*sqrt(3))/2"
+   },
+   {
+    "x": "1",
+    "y": "(-1 - i*sqrt(3))/2",
+    "z": "(-1 + i*sqrt(3))/2"
+   },
+   {
+    "x": "(-1 + i*sqrt(3))/2",
+    "y": "1",
+    "z": "(-1 - i*sqrt(3))/2"
+   },
+   {
+    "x": "(-1 - i*sqrt(3))/2",
+    "y": "1",
+    "z": "(-1 + i*sqrt(3))/2"
+   },
+   {
+    "x": "(-1 + i*sqrt(3))/2",
+    "y": "(-1 - i*sqrt(3))/2",
+    "z": "1"
+   },
+   {
+    "x": "(-1 - i*sqrt(3))/2",
+    "y": "(-1 + i*sqrt(3))/2",
+    "z": "1"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

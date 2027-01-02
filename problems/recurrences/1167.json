@@ -1,0 +1,158 @@
+{
+ "id": 1167,
+ "name": "doubling-the-angle",
+ "title": "a(n+1) = 2 a(n)^2 - 1",
+ "since": "2027.1",
+ "topic": "recurrences",
+ "secondary_topics": [],
+ "subtopic": "nonlinear",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "tests": "Tests a nonlinear recurrence that has a formula only because of the formula for twice an angle.",
+ "wanted": "cosh(2^n arcosh(3)).",
+ "text": "solve a(n + 1) = 2*a(n)^2 - 1 for a, a(0) = 3",
+ "problem": {
+  "operation": "solve_recurrence",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "a",
+     [
+      "add",
+      "n",
+      1
+     ]
+    ],
+    [
+     "subtract",
+     [
+      "multiply",
+      2,
+      [
+       "power",
+       [
+        "call",
+        "a",
+        "n"
+       ],
+       2
+      ]
+     ],
+     1
+    ]
+   ]
+  ],
+  "functions": [
+   "a"
+  ],
+  "variable": "n",
+  "initial": [
+   [
+    "a",
+    0,
+    0,
+    3
+   ]
+  ]
+ },
+ "symbols": {
+  "n": {
+   "domain": "natural"
+  }
+ },
+ "functions": [
+  "a"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_recurrence",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "a",
+        [
+         "add",
+         "n",
+         1
+        ]
+       ],
+       [
+        "subtract",
+        [
+         "multiply",
+         2,
+         [
+          "power",
+          [
+           "call",
+           "a",
+           "n"
+          ],
+          2
+         ]
+        ],
+        1
+       ]
+      ]
+     ],
+     "functions": [
+      "a"
+     ],
+     "variable": "n",
+     "initial": [
+      [
+       "a",
+       0,
+       0,
+       3
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve a(n + 1) = 2*a(n)^2 - 1 for a, a(0) = 3"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "recurrence",
+  "constants": 0,
+  "from": 0,
+  "terms": 5
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the formula into the recurrence and the start values."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

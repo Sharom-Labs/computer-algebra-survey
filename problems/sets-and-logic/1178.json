@@ -1,0 +1,581 @@
+{
+ "id": 1178,
+ "name": "four-pigeons-three-holes",
+ "title": "Four pigeons in three holes",
+ "since": "2027.1",
+ "topic": "sets-and-logic",
+ "secondary_topics": [],
+ "subtopic": "satisfiability",
+ "difficulties": [
+  "no answer exists",
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "tests": "Tests whether a set of 22 clauses without a solution is recognized.",
+ "wanted": "No assignment: two pigeons would share a hole.",
+ "text": "solve (p11 or p12 or p13), (p21 or p22 or p23), (p31 or p32 or p33), (p41 or p42 or p43), (not p21 or not p11), (not p31 or not p11), (not p31 or not p21), (not p41 or not p11), (not p41 or not p21), (not p41 or not p31), (not p22 or not p12), (not p32 or not p12), (not p32 or not p22), (not p42 or not p12), (not p42 or not p22), (not p42 or not p32), (not p23 or not p13), (not p33 or not p13), (not p33 or not p23), (not p43 or not p13), (not p43 or not p23), (not p43 or not p33) for p11, p12, p13, p21, p22, p23, p31, p32, p33, p41, p42, p43",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "or",
+    "p11",
+    "p12",
+    "p13"
+   ],
+   [
+    "or",
+    "p21",
+    "p22",
+    "p23"
+   ],
+   [
+    "or",
+    "p31",
+    "p32",
+    "p33"
+   ],
+   [
+    "or",
+    "p41",
+    "p42",
+    "p43"
+   ],
+   [
+    "or",
+    [
+     "not",
+     "p21"
+    ],
+    [
+     "not",
+     "p11"
+    ]
+   ],
+   [
+    "or",
+    [
+     "not",
+     "p31"
+    ],
+    [
+     "not",
+     "p11"
+    ]
+   ],
+   [
+    "or",
+    [
+     "not",
+     "p31"
+    ],
+    [
+     "not",
+     "p21"
+    ]
+   ],
+   [
+    "or",
+    [
+     "not",
+     "p41"
+    ],
+    [
+     "not",
+     "p11"
+    ]
+   ],
+   [
+    "or",
+    [
+     "not",
+     "p41"
+    ],
+    [
+     "not",
+     "p21"
+    ]
+   ],
+   [
+    "or",
+    [
+     "not",
+     "p41"
+    ],
+    [
+     "not",
+     "p31"
+    ]
+   ],
+   [
+    "or",
+    [
+     "not",
+     "p22"
+    ],
+    [
+     "not",
+     "p12"
+    ]
+   ],
+   [
+    "or",
+    [
+     "not",
+     "p32"
+    ],
+    [
+     "not",
+     "p12"
+    ]
+   ],
+   [
+    "or",
+    [
+     "not",
+     "p32"
+    ],
+    [
+     "not",
+     "p22"
+    ]
+   ],
+   [
+    "or",
+    [
+     "not",
+     "p42"
+    ],
+    [
+     "not",
+     "p12"
+    ]
+   ],
+   [
+    "or",
+    [
+     "not",
+     "p42"
+    ],
+    [
+     "not",
+     "p22"
+    ]
+   ],
+   [
+    "or",
+    [
+     "not",
+     "p42"
+    ],
+    [
+     "not",
+     "p32"
+    ]
+   ],
+   [
+    "or",
+    [
+     "not",
+     "p23"
+    ],
+    [
+     "not",
+     "p13"
+    ]
+   ],
+   [
+    "or",
+    [
+     "not",
+     "p33"
+    ],
+    [
+     "not",
+     "p13"
+    ]
+   ],
+   [
+    "or",
+    [
+     "not",
+     "p33"
+    ],
+    [
+     "not",
+     "p23"
+    ]
+   ],
+   [
+    "or",
+    [
+     "not",
+     "p43"
+    ],
+    [
+     "not",
+     "p13"
+    ]
+   ],
+   [
+    "or",
+    [
+     "not",
+     "p43"
+    ],
+    [
+     "not",
+     "p23"
+    ]
+   ],
+   [
+    "or",
+    [
+     "not",
+     "p43"
+    ],
+    [
+     "not",
+     "p33"
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "p11",
+   "p12",
+   "p13",
+   "p21",
+   "p22",
+   "p23",
+   "p31",
+   "p32",
+   "p33",
+   "p41",
+   "p42",
+   "p43"
+  ]
+ },
+ "symbols": {
+  "p11": {
+   "domain": "boolean"
+  },
+  "p12": {
+   "domain": "boolean"
+  },
+  "p13": {
+   "domain": "boolean"
+  },
+  "p21": {
+   "domain": "boolean"
+  },
+  "p22": {
+   "domain": "boolean"
+  },
+  "p23": {
+   "domain": "boolean"
+  },
+  "p31": {
+   "domain": "boolean"
+  },
+  "p32": {
+   "domain": "boolean"
+  },
+  "p33": {
+   "domain": "boolean"
+  },
+  "p41": {
+   "domain": "boolean"
+  },
+  "p42": {
+   "domain": "boolean"
+  },
+  "p43": {
+   "domain": "boolean"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "or",
+       "p11",
+       "p12",
+       "p13"
+      ],
+      [
+       "or",
+       "p21",
+       "p22",
+       "p23"
+      ],
+      [
+       "or",
+       "p31",
+       "p32",
+       "p33"
+      ],
+      [
+       "or",
+       "p41",
+       "p42",
+       "p43"
+      ],
+      [
+       "or",
+       [
+        "not",
+        "p21"
+       ],
+       [
+        "not",
+        "p11"
+       ]
+      ],
+      [
+       "or",
+       [
+        "not",
+        "p31"
+       ],
+       [
+        "not",
+        "p11"
+       ]
+      ],
+      [
+       "or",
+       [
+        "not",
+        "p31"
+       ],
+       [
+        "not",
+        "p21"
+       ]
+      ],
+      [
+       "or",
+       [
+        "not",
+        "p41"
+       ],
+       [
+        "not",
+        "p11"
+       ]
+      ],
+      [
+       "or",
+       [
+        "not",
+        "p41"
+       ],
+       [
+        "not",
+        "p21"
+       ]
+      ],
+      [
+       "or",
+       [
+        "not",
+        "p41"
+       ],
+       [
+        "not",
+        "p31"
+       ]
+      ],
+      [
+       "or",
+       [
+        "not",
+        "p22"
+       ],
+       [
+        "not",
+        "p12"
+       ]
+      ],
+      [
+       "or",
+       [
+        "not",
+        "p32"
+       ],
+       [
+        "not",
+        "p12"
+       ]
+      ],
+      [
+       "or",
+       [
+        "not",
+        "p32"
+       ],
+       [
+        "not",
+        "p22"
+       ]
+      ],
+      [
+       "or",
+       [
+        "not",
+        "p42"
+       ],
+       [
+        "not",
+        "p12"
+       ]
+      ],
+      [
+       "or",
+       [
+        "not",
+        "p42"
+       ],
+       [
+        "not",
+        "p22"
+       ]
+      ],
+      [
+       "or",
+       [
+        "not",
+        "p42"
+       ],
+       [
+        "not",
+        "p32"
+       ]
+      ],
+      [
+       "or",
+       [
+        "not",
+        "p23"
+       ],
+       [
+        "not",
+        "p13"
+       ]
+      ],
+      [
+       "or",
+       [
+        "not",
+        "p33"
+       ],
+       [
+        "not",
+        "p13"
+       ]
+      ],
+      [
+       "or",
+       [
+        "not",
+        "p33"
+       ],
+       [
+        "not",
+        "p23"
+       ]
+      ],
+      [
+       "or",
+       [
+        "not",
+        "p43"
+       ],
+       [
+        "not",
+        "p13"
+       ]
+      ],
+      [
+       "or",
+       [
+        "not",
+        "p43"
+       ],
+       [
+        "not",
+        "p23"
+       ]
+      ],
+      [
+       "or",
+       [
+        "not",
+        "p43"
+       ],
+       [
+        "not",
+        "p33"
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "p11",
+      "p12",
+      "p13",
+      "p21",
+      "p22",
+      "p23",
+      "p31",
+      "p32",
+      "p33",
+      "p41",
+      "p42",
+      "p43"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve (p11 or p12 or p13), (p21 or p22 or p23), (p31 or p32 or p33), (p41 or p42 or p43), (not p21 or not p11), (not p31 or not p11), (not p31 or not p21), (not p41 or not p11), (not p41 or not p21), (not p41 or not p31), (not p22 or not p12), (not p32 or not p12), (not p32 or not p22), (not p42 or not p12), (not p42 or not p22), (not p42 or not p32), (not p23 or not p13), (not p33 or not p13), (not p33 or not p23), (not p43 or not p13), (not p43 or not p23), (not p43 or not p33) for p11, p12, p13, p21, p22, p23, p31, p32, p33, p41, p42, p43"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "assignments"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tries all assignments."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

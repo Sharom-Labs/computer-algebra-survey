@@ -1,0 +1,80 @@
+{
+ "id": 1115,
+ "name": "mersenne-67",
+ "title": "Prime factors of 2^67 - 1",
+ "since": "2027.1",
+ "topic": "number-theory",
+ "secondary_topics": [],
+ "subtopic": "factoring",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "193707721 times 761838257287.",
+ "text": "factor integer 2^67 - 1",
+ "problem": {
+  "operation": "factor_integer",
+  "of": [
+   "subtract",
+   [
+    "power",
+    2,
+    67
+   ],
+   1
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "factor_integer",
+     "of": [
+      "subtract",
+      [
+       "power",
+       2,
+       67
+      ],
+      1
+     ]
+    }
+   ],
+   "text": [
+    "s1: factor integer 2^67 - 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "integer_factors"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker multiplies the factors and tests that each is a prime."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "Wikipedia: Mersenne prime",
+  "url": "https://en.wikipedia.org/wiki/Mersenne_prime",
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

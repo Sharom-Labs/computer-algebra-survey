@@ -1,0 +1,172 @@
+{
+ "id": 1129,
+ "name": "cubic-form-equals-one",
+ "title": "a^3 - 3 a^2 b + b^3 = 1",
+ "since": "2027.1",
+ "topic": "number-theory",
+ "secondary_topics": [],
+ "subtopic": "Thue equation",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "(-2, -3); (-1, -1); (-1, 2); (0, 1); (1, 0); (3, 1).",
+ "text": "solve a^3 - 3*a^2*b + b^3 = 1 for a, b",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "power",
+       "a",
+       3
+      ],
+      [
+       "multiply",
+       3,
+       [
+        "power",
+        "a",
+        2
+       ],
+       "b"
+      ]
+     ],
+     [
+      "power",
+      "b",
+      3
+     ]
+    ],
+    1
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "a",
+   "b"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "integer"
+  },
+  "b": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "power",
+          "a",
+          3
+         ],
+         [
+          "multiply",
+          3,
+          [
+           "power",
+           "a",
+           2
+          ],
+          "b"
+         ]
+        ],
+        [
+         "power",
+         "b",
+         3
+        ]
+       ],
+       1
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "a",
+      "b"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve a^3 - 3*a^2*b + b^3 = 1 for a, b"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "integer_solutions",
+  "known": [
+   {
+    "a": "-2",
+    "b": "-3"
+   },
+   {
+    "a": "-1",
+    "b": "-1"
+   },
+   {
+    "a": "-1",
+    "b": "2"
+   },
+   {
+    "a": "0",
+    "b": "1"
+   },
+   {
+    "a": "1",
+    "b": "0"
+   },
+   {
+    "a": "3",
+    "b": "1"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "All solutions are known by a theorem (Ljunggren); the list was also compared with a search up to 2000.",
+ "source": {
+  "written_for": "PARI/GP",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/30659",
+  "license": "CC BY-SA 3.0",
+  "sha256": "774f7462263fb6e0471e53663d063625735d58668716422adbc7387bee6a713b"
+ },
+ "converted": "by hand"
+}

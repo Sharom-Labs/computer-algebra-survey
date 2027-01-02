@@ -1,0 +1,226 @@
+{
+ "id": 1006,
+ "name": "time-difference-d-over-c",
+ "title": "Time difference that is d/c",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "assumptions",
+ "difficulties": [
+  "clumsy",
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "d/c, as all letters are positive.",
+ "text": "simplify (-R*c + sqrt(c^2*(R + d)^2))/c^2",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "divide",
+   [
+    "add",
+    [
+     "multiply",
+     [
+      "negate",
+      "R"
+     ],
+     "c"
+    ],
+    [
+     "sqrt",
+     [
+      "multiply",
+      [
+       "power",
+       "c",
+       2
+      ],
+      [
+       "power",
+       [
+        "add",
+        "R",
+        "d"
+       ],
+       2
+      ]
+     ]
+    ]
+   ],
+   [
+    "power",
+    "c",
+    2
+   ]
+  ]
+ },
+ "symbols": {
+  "R": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "c": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "d": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "better",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "divide",
+      [
+       "add",
+       [
+        "multiply",
+        [
+         "negate",
+         "R"
+        ],
+        "c"
+       ],
+       [
+        "sqrt",
+        [
+         "multiply",
+         [
+          "power",
+          "c",
+          2
+         ],
+         [
+          "power",
+          [
+           "add",
+           "R",
+           "d"
+          ],
+          2
+         ]
+        ]
+       ]
+      ],
+      [
+       "power",
+       "c",
+       2
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify (-R*c + sqrt(c^2*(R + d)^2))/c^2"
+   ]
+  },
+  {
+   "name": "author",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "divide",
+      [
+       "add",
+       [
+        "multiply",
+        [
+         "negate",
+         "R"
+        ],
+        "c"
+       ],
+       [
+        "sqrt",
+        [
+         "multiply",
+         [
+          "power",
+          "c",
+          2
+         ],
+         [
+          "power",
+          [
+           "add",
+           "R",
+           "d"
+          ],
+          2
+         ]
+        ]
+       ]
+      ],
+      [
+       "power",
+       "c",
+       2
+      ]
+     ]
+    }
+   ],
+   "symbols": {
+    "R": {
+     "domain": "complex"
+    },
+    "c": {
+     "domain": "complex"
+    },
+    "d": {
+     "domain": "complex"
+    }
+   },
+   "check": {
+    "method": "equals",
+    "value": "(-R*c + sqrt(c^2*(R + d)^2))/c^2"
+   },
+   "text": [
+    "s1: simplify (-R*c + sqrt(c^2*(R + d)^2))/c^2"
+   ]
+  }
+ ],
+ "approach": {
+  "author": "Writes the assumptions with capital letters, so the system doesn't know them, and the letters stay complex.",
+  "better": "Declare the letters as positive."
+ },
+ "check": {
+  "method": "equals",
+  "value": "d/c",
+  "short_form": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/27559172",
+  "license": "CC BY-SA 3.0",
+  "sha256": "01de1ce07dbe37e55d1935ae382800033bad54223a237c7e4a6d48b01c63096f"
+ },
+ "converted": "by hand"
+}

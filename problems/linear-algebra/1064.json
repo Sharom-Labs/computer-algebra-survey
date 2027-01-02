@@ -1,0 +1,196 @@
+{
+ "id": 1064,
+ "name": "three-linear-equations",
+ "title": "Three linear equations with one solution",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "linear system",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "x = 0, y = 0, z = 1.",
+ "text": "solve 2*x - y = 0, -x + 2*y - z = -1, -3*y + 4*z = 4 for x, y, z",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "multiply",
+      2,
+      "x"
+     ],
+     "y"
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "negate",
+       "x"
+      ],
+      [
+       "multiply",
+       2,
+       "y"
+      ]
+     ],
+     "z"
+    ],
+    -1
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      -3,
+      "y"
+     ],
+     [
+      "multiply",
+      4,
+      "z"
+     ]
+    ],
+    4
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "multiply",
+         2,
+         "x"
+        ],
+        "y"
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "negate",
+          "x"
+         ],
+         [
+          "multiply",
+          2,
+          "y"
+         ]
+        ],
+        "z"
+       ],
+       -1
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         -3,
+         "y"
+        ],
+        [
+         "multiply",
+         4,
+         "z"
+        ]
+       ],
+       4
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 2*x - y = 0, -x + 2*y - z = -1, -3*y + 4*z = 4 for x, y, z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "known": [
+   {
+    "x": "0",
+    "y": "0",
+    "z": "1"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/94184",
+  "license": "CC BY-SA 3.0",
+  "sha256": "a0476d88dff3a6a893e4d3626a1f3ff32cf68ff5967cf0ebc7e0d5d0ef1db1e9"
+ },
+ "converted": "by hand"
+}

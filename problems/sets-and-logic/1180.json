@@ -1,0 +1,170 @@
+{
+ "id": 1180,
+ "name": "intervals-with-a-gap",
+ "title": "Two intervals without a third one",
+ "since": "2027.1",
+ "topic": "sets-and-logic",
+ "secondary_topics": [
+  "inequalities"
+ ],
+ "subtopic": "intervals",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "x <= 3, or 8 <= x <= 20. The third interval is ours.",
+ "text": "solve ((x <= 5 or x >= 7 and x <= 20) and not (x > 3 and x < 8)) for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "and",
+    [
+     "or",
+     [
+      "le",
+      "x",
+      5
+     ],
+     [
+      "and",
+      [
+       "ge",
+       "x",
+       7
+      ],
+      [
+       "le",
+       "x",
+       20
+      ]
+     ]
+    ],
+    [
+     "not",
+     [
+      "and",
+      [
+       "gt",
+       "x",
+       3
+      ],
+      [
+       "lt",
+       "x",
+       8
+      ]
+     ]
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "and",
+       [
+        "or",
+        [
+         "le",
+         "x",
+         5
+        ],
+        [
+         "and",
+         [
+          "ge",
+          "x",
+          7
+         ],
+         [
+          "le",
+          "x",
+          20
+         ]
+        ]
+       ],
+       [
+        "not",
+        [
+         "and",
+         [
+          "gt",
+          "x",
+          3
+         ],
+         [
+          "lt",
+          "x",
+          8
+         ]
+        ]
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve ((x <= 5 or x >= 7 and x <= 20) and not (x > 3 and x < 8)) for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "region",
+  "points": [
+   "3",
+   "5",
+   "7",
+   "8",
+   "15",
+   "20",
+   "21"
+  ]
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tries the inequality on a grid and at the ends."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/11291565",
+  "license": "CC BY-SA 3.0",
+  "sha256": "cba774f81e07661602007dd7e50e1b5aa034a2dfc5300323cd28de40dac7ff95"
+ },
+ "converted": "by hand"
+}

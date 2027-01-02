@@ -1,0 +1,159 @@
+{
+ "id": 1023,
+ "name": "quadratic-with-letters",
+ "title": "The quadratic equation with letters",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "parameters",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The two roots if a isn't 0, and -c/b if a is 0 and b isn't.",
+ "text": "solve a*x^2 + b*x + c = 0 for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      "a",
+      [
+       "power",
+       "x",
+       2
+      ]
+     ],
+     [
+      "multiply",
+      "b",
+      "x"
+     ],
+     "c"
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "real"
+  },
+  "b": {
+   "domain": "real"
+  },
+  "c": {
+   "domain": "real"
+  },
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         "a",
+         [
+          "power",
+          "x",
+          2
+         ]
+        ],
+        [
+         "multiply",
+         "b",
+         "x"
+        ],
+        "c"
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve a*x^2 + b*x + c = 0 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "known": [
+   {
+    "x": "(-b + sqrt(b^2 - 4*a*c))/(2*a)"
+   },
+   {
+    "x": "(-b - sqrt(b^2 - 4*a*c))/(2*a)"
+   }
+  ],
+  "special": [
+   {
+    "a": "0",
+    "b": "2",
+    "c": "3",
+    "known": [
+     {
+      "x": "-3/2"
+     }
+    ]
+   },
+   {
+    "a": "0",
+    "b": "0",
+    "c": "1",
+    "known": []
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "The usual formula alone counts as an answer with a dropped condition.",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

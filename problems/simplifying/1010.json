@@ -1,0 +1,114 @@
+{
+ "id": 1010,
+ "name": "root-of-reciprocal-complex",
+ "title": "sqrt(1/z) and 1/sqrt(z)",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "branches",
+ "difficulties": [
+  "conditions",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "Not 0: on the negative real axis the two roots differ in sign. Everywhere else the difference is 0.",
+ "text": "simplify sqrt(1/z) - 1/sqrt(z)",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "subtract",
+   [
+    "sqrt",
+    [
+     "divide",
+     1,
+     "z"
+    ]
+   ],
+   [
+    "divide",
+    1,
+    [
+     "sqrt",
+     "z"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "z": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "subtract",
+      [
+       "sqrt",
+       [
+        "divide",
+        1,
+        "z"
+       ]
+      ],
+      [
+       "divide",
+       1,
+       [
+        "sqrt",
+        "z"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify sqrt(1/z) - 1/sqrt(z)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "sqrt(1/z) - 1/sqrt(z)",
+  "special": [
+   {
+    "z": "-1"
+   },
+   {
+    "z": "-4"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "At z = -1, sqrt(-1) - 1/sqrt(-1) = i + i = 2i.",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

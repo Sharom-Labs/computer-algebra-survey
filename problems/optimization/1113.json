@@ -1,0 +1,122 @@
+{
+ "id": 1113,
+ "name": "parabola-on-a-half-line",
+ "title": "Least value of x^2 - 2ax for x >= 0",
+ "since": "2027.1",
+ "topic": "optimization",
+ "secondary_topics": [],
+ "subtopic": "parameters",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "-a^2 at x = a if a is positive, otherwise 0 at x = 0.",
+ "text": "minimize x^2 - 2*a*x over x with x >= 0",
+ "problem": {
+  "operation": "minimize",
+  "of": [
+   "subtract",
+   [
+    "power",
+    "x",
+    2
+   ],
+   [
+    "multiply",
+    2,
+    "a",
+    "x"
+   ]
+  ],
+  "constraints": [
+   "list",
+   [
+    "ge",
+    "x",
+    0
+   ]
+  ],
+  "variables": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "a": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "minimize",
+     "of": [
+      "subtract",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "multiply",
+       2,
+       "a",
+       "x"
+      ]
+     ],
+     "constraints": [
+      "list",
+      [
+       "ge",
+       "x",
+       0
+      ]
+     ],
+     "variables": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: minimize x^2 - 2*a*x over x with x >= 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "optimum",
+  "value": "piecewise([-a^2, a > 0], [0, true])"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

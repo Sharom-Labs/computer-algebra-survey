@@ -1,0 +1,142 @@
+{
+ "id": 1024,
+ "name": "logarithms-to-bases-2-and-4",
+ "title": "Logarithms to the bases 2 and 4",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "logarithms",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "4.",
+ "text": "solve log(x)/log(2) + log(x)/log(4) = 3 for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "divide",
+      [
+       "log",
+       "x"
+      ],
+      [
+       "log",
+       2
+      ]
+     ],
+     [
+      "divide",
+      [
+       "log",
+       "x"
+      ],
+      [
+       "log",
+       4
+      ]
+     ]
+    ],
+    3
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "divide",
+         [
+          "log",
+          "x"
+         ],
+         [
+          "log",
+          2
+         ]
+        ],
+        [
+         "divide",
+         [
+          "log",
+          "x"
+         ],
+         [
+          "log",
+          4
+         ]
+        ]
+       ],
+       3
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve log(x)/log(2) + log(x)/log(4) = 3 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "known": [
+   {
+    "x": "4"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

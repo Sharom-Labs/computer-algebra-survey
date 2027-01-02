@@ -1,0 +1,95 @@
+{
+ "id": 1000,
+ "name": "nested-root-5-2-sqrt-6",
+ "title": "Square root of 5 - 2 sqrt(6)",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "nested roots",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The root without a root inside: sqrt(3) - sqrt(2).",
+ "text": "simplify sqrt(5 - 2*sqrt(6))",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "sqrt",
+   [
+    "subtract",
+    5,
+    [
+     "multiply",
+     2,
+     [
+      "sqrt",
+      6
+     ]
+    ]
+   ]
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "sqrt",
+      [
+       "subtract",
+       5,
+       [
+        "multiply",
+        2,
+        [
+         "sqrt",
+         6
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify sqrt(5 - 2*sqrt(6))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "sqrt(3) - sqrt(2)",
+  "short_form": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "The square of sqrt(3) - sqrt(2) is 5 - 2 sqrt(6), and it is positive.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/15920",
+  "license": "CC BY-SA 3.0",
+  "sha256": "9dfa3d7b5044edee7f4682fe3f7f12d4b574cd9a6c543cfe4434f3a5e0bb06f7"
+ },
+ "converted": "by hand"
+}

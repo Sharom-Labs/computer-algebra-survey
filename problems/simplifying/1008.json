@@ -1,0 +1,93 @@
+{
+ "id": 1008,
+ "name": "cancel-x-in-fraction",
+ "title": "Cancel x in x/(x^2 + x)",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "fractions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "1/(x + 1).",
+ "text": "simplify x/(x^2 + x)",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "divide",
+   "x",
+   [
+    "add",
+    [
+     "power",
+     "x",
+     2
+    ],
+    "x"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "divide",
+      "x",
+      [
+       "add",
+       [
+        "power",
+        "x",
+        2
+       ],
+       "x"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify x/(x^2 + x)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1/(x + 1)",
+  "short_form": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Sage",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1109136",
+  "license": "CC BY-SA 4.0",
+  "sha256": "67310cd24fca75e8fbc3fe371aeb535e1a2c5dd6d9f9adc5a8cb499e42134c9c"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,177 @@
+{
+ "id": 1165,
+ "name": "double-root-with-resonance",
+ "title": "A double root that is also in the right side",
+ "since": "2027.1",
+ "topic": "recurrences",
+ "secondary_topics": [],
+ "subtopic": "constant coefficients",
+ "difficulties": [
+  "completeness",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "2^n (C + D n + n^2/8).",
+ "text": "solve a(n + 2) = 4*a(n + 1) - 4*a(n) + 2^n for a",
+ "problem": {
+  "operation": "solve_recurrence",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "a",
+     [
+      "add",
+      "n",
+      2
+     ]
+    ],
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "multiply",
+       4,
+       [
+        "call",
+        "a",
+        [
+         "add",
+         "n",
+         1
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       4,
+       [
+        "call",
+        "a",
+        "n"
+       ]
+      ]
+     ],
+     [
+      "power",
+      2,
+      "n"
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "a"
+  ],
+  "variable": "n",
+  "initial": []
+ },
+ "symbols": {
+  "n": {
+   "domain": "natural"
+  }
+ },
+ "functions": [
+  "a"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_recurrence",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "a",
+        [
+         "add",
+         "n",
+         2
+        ]
+       ],
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "multiply",
+          4,
+          [
+           "call",
+           "a",
+           [
+            "add",
+            "n",
+            1
+           ]
+          ]
+         ],
+         [
+          "multiply",
+          4,
+          [
+           "call",
+           "a",
+           "n"
+          ]
+         ]
+        ],
+        [
+         "power",
+         2,
+         "n"
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "a"
+     ],
+     "variable": "n",
+     "initial": []
+    }
+   ],
+   "text": [
+    "s1: solve a(n + 2) = 4*a(n + 1) - 4*a(n) + 2^n for a"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "recurrence",
+  "constants": 2,
+  "from": 0
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the formula into the recurrence and the start values."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

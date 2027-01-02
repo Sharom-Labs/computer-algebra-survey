@@ -1,0 +1,304 @@
+{
+ "id": 1026,
+ "name": "optimality-conditions-with-multipliers",
+ "title": "Optimality conditions with multipliers that aren't negative",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "systems with signs",
+ "difficulties": [
+  "completeness",
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "All real solutions whose multipliers w0, w1, w2 aren't negative.",
+ "text": "solve -w0 + w1 - 8*x1 + 20 = 0, -2*w0 + w2 - 8*x2 + 4 = 0, w0*(2 - x1 - 2*x2) = 0, w1*x1 = 0, w2*x2 = 0 for x1, x2, w0, w1, w2",
+ "problem": {
+  "operation": "solve",
+  "unknowns": [
+   "list",
+   "x1",
+   "x2",
+   "w0",
+   "w1",
+   "w2"
+  ],
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "add",
+       [
+        "negate",
+        "w0"
+       ],
+       "w1"
+      ],
+      [
+       "multiply",
+       8,
+       "x1"
+      ]
+     ],
+     20
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "add",
+       [
+        "multiply",
+        -2,
+        "w0"
+       ],
+       "w2"
+      ],
+      [
+       "multiply",
+       8,
+       "x2"
+      ]
+     ],
+     4
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "multiply",
+     "w0",
+     [
+      "subtract",
+      [
+       "subtract",
+       2,
+       "x1"
+      ],
+      [
+       "multiply",
+       2,
+       "x2"
+      ]
+     ]
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "multiply",
+     "w1",
+     "x1"
+    ],
+    0
+   ],
+   [
+    "eq",
+    [
+     "multiply",
+     "w2",
+     "x2"
+    ],
+    0
+   ]
+  ]
+ },
+ "symbols": {
+  "x1": {
+   "domain": "real"
+  },
+  "x2": {
+   "domain": "real"
+  },
+  "w0": {
+   "domain": "real",
+   "sign": "nonnegative"
+  },
+  "w1": {
+   "domain": "real",
+   "sign": "nonnegative"
+  },
+  "w2": {
+   "domain": "real",
+   "sign": "nonnegative"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "unknowns": [
+      "list",
+      "x1",
+      "x2",
+      "w0",
+      "w1",
+      "w2"
+     ],
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "add",
+          [
+           "negate",
+           "w0"
+          ],
+          "w1"
+         ],
+         [
+          "multiply",
+          8,
+          "x1"
+         ]
+        ],
+        20
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "add",
+          [
+           "multiply",
+           -2,
+           "w0"
+          ],
+          "w2"
+         ],
+         [
+          "multiply",
+          8,
+          "x2"
+         ]
+        ],
+        4
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "multiply",
+        "w0",
+        [
+         "subtract",
+         [
+          "subtract",
+          2,
+          "x1"
+         ],
+         [
+          "multiply",
+          2,
+          "x2"
+         ]
+        ]
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "multiply",
+        "w1",
+        "x1"
+       ],
+       0
+      ],
+      [
+       "eq",
+       [
+        "multiply",
+        "w2",
+        "x2"
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve -w0 + w1 - 8*x1 + 20 = 0, -2*w0 + w2 - 8*x2 + 4 = 0, w0*(2 - x1 - 2*x2) = 0, w1*x1 = 0, w2*x2 = 0 for x1, x2, w0, w1, w2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "known": [
+   {
+    "x1": "5/2",
+    "x2": "1/2",
+    "w0": "0",
+    "w1": "0",
+    "w2": "0"
+   },
+   {
+    "x1": "2",
+    "x2": "0",
+    "w0": "4",
+    "w1": "0",
+    "w2": "4"
+   },
+   {
+    "x1": "11/5",
+    "x2": "-1/10",
+    "w0": "12/5",
+    "w1": "0",
+    "w2": "0"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/50269881",
+  "license": "CC BY-SA 4.0",
+  "sha256": "800e38fa0b7f5920f4b21e677326de0d1d27fdd4948018e52059eea9ff4bead0"
+ },
+ "converted": "by hand"
+}

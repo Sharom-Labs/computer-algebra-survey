@@ -1,0 +1,168 @@
+{
+ "id": 1003,
+ "name": "exp-of-quotient-of-logs",
+ "title": "Exponential of a quotient of logarithms",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "logarithms",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "x, for positive x.",
+ "text": "simplify exp((log(1 + x)^2 - log(x)^2)/log(1 + 1/x)) - x^2",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "subtract",
+   [
+    "exp",
+    [
+     "divide",
+     [
+      "subtract",
+      [
+       "power",
+       [
+        "log",
+        [
+         "add",
+         1,
+         "x"
+        ]
+       ],
+       2
+      ],
+      [
+       "power",
+       [
+        "log",
+        "x"
+       ],
+       2
+      ]
+     ],
+     [
+      "log",
+      [
+       "add",
+       1,
+       [
+        "divide",
+        1,
+        "x"
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "power",
+    "x",
+    2
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "subtract",
+      [
+       "exp",
+       [
+        "divide",
+        [
+         "subtract",
+         [
+          "power",
+          [
+           "log",
+           [
+            "add",
+            1,
+            "x"
+           ]
+          ],
+          2
+         ],
+         [
+          "power",
+          [
+           "log",
+           "x"
+          ],
+          2
+         ]
+        ],
+        [
+         "log",
+         [
+          "add",
+          1,
+          [
+           "divide",
+           1,
+           "x"
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "power",
+       "x",
+       2
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify exp((log(1 + x)^2 - log(x)^2)/log(1 + 1/x)) - x^2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "x",
+  "short_form": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "The quotient is log(1 + x) + log(x), because log(1 + 1/x) is the difference of these logarithms.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/237547",
+  "license": "CC BY-SA 4.0",
+  "sha256": "1d0c71640a2f6972eb574a3212b57c47082bdbe322f235d295b2d2abd911332f"
+ },
+ "converted": "by hand"
+}

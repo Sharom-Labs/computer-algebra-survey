@@ -1,0 +1,196 @@
+{
+ "id": 1013,
+ "name": "sine-identity-with-seven-terms",
+ "title": "A fraction of trigonometric sums",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "trigonometry",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "tan(4x).",
+ "text": "simplify (sin(x) + sin(3*x) + sin(5*x) + sin(7*x))/(cos(x) + cos(3*x) + cos(5*x) + cos(7*x))",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "divide",
+   [
+    "add",
+    [
+     "sin",
+     "x"
+    ],
+    [
+     "sin",
+     [
+      "multiply",
+      3,
+      "x"
+     ]
+    ],
+    [
+     "sin",
+     [
+      "multiply",
+      5,
+      "x"
+     ]
+    ],
+    [
+     "sin",
+     [
+      "multiply",
+      7,
+      "x"
+     ]
+    ]
+   ],
+   [
+    "add",
+    [
+     "cos",
+     "x"
+    ],
+    [
+     "cos",
+     [
+      "multiply",
+      3,
+      "x"
+     ]
+    ],
+    [
+     "cos",
+     [
+      "multiply",
+      5,
+      "x"
+     ]
+    ],
+    [
+     "cos",
+     [
+      "multiply",
+      7,
+      "x"
+     ]
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "divide",
+      [
+       "add",
+       [
+        "sin",
+        "x"
+       ],
+       [
+        "sin",
+        [
+         "multiply",
+         3,
+         "x"
+        ]
+       ],
+       [
+        "sin",
+        [
+         "multiply",
+         5,
+         "x"
+        ]
+       ],
+       [
+        "sin",
+        [
+         "multiply",
+         7,
+         "x"
+        ]
+       ]
+      ],
+      [
+       "add",
+       [
+        "cos",
+        "x"
+       ],
+       [
+        "cos",
+        [
+         "multiply",
+         3,
+         "x"
+        ]
+       ],
+       [
+        "cos",
+        [
+         "multiply",
+         5,
+         "x"
+        ]
+       ],
+       [
+        "cos",
+        [
+         "multiply",
+         7,
+         "x"
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify (sin(x) + sin(3*x) + sin(5*x) + sin(7*x))/(cos(x) + cos(3*x) + cos(5*x) + cos(7*x))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "tan(4*x)",
+  "short_form": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,370 @@
+{
+ "id": 1032,
+ "name": "katsura-system-of-four",
+ "title": "The system \"Katsura\" with four unknowns",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "benchmark",
+ "difficulties": [
+  "completeness",
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "tests": "Tests the size of the numbers and root objects in a small system with eight solutions.",
+ "wanted": "All eight solutions.",
+ "text": "solve a + 2*b + 2*c + 2*d = 1, a^2 + 2*b^2 + 2*c^2 + 2*d^2 = a, 2*a*b + 2*b*c + 2*c*d = b, b^2 + 2*a*c + 2*b*d = c for a, b, c, d",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     "a",
+     [
+      "multiply",
+      2,
+      "b"
+     ],
+     [
+      "multiply",
+      2,
+      "c"
+     ],
+     [
+      "multiply",
+      2,
+      "d"
+     ]
+    ],
+    1
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      "a",
+      2
+     ],
+     [
+      "multiply",
+      2,
+      [
+       "power",
+       "b",
+       2
+      ]
+     ],
+     [
+      "multiply",
+      2,
+      [
+       "power",
+       "c",
+       2
+      ]
+     ],
+     [
+      "multiply",
+      2,
+      [
+       "power",
+       "d",
+       2
+      ]
+     ]
+    ],
+    "a"
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      2,
+      "a",
+      "b"
+     ],
+     [
+      "multiply",
+      2,
+      "b",
+      "c"
+     ],
+     [
+      "multiply",
+      2,
+      "c",
+      "d"
+     ]
+    ],
+    "b"
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      "b",
+      2
+     ],
+     [
+      "multiply",
+      2,
+      "a",
+      "c"
+     ],
+     [
+      "multiply",
+      2,
+      "b",
+      "d"
+     ]
+    ],
+    "c"
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "a",
+   "b",
+   "c",
+   "d"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  },
+  "d": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        "a",
+        [
+         "multiply",
+         2,
+         "b"
+        ],
+        [
+         "multiply",
+         2,
+         "c"
+        ],
+        [
+         "multiply",
+         2,
+         "d"
+        ]
+       ],
+       1
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         "a",
+         2
+        ],
+        [
+         "multiply",
+         2,
+         [
+          "power",
+          "b",
+          2
+         ]
+        ],
+        [
+         "multiply",
+         2,
+         [
+          "power",
+          "c",
+          2
+         ]
+        ],
+        [
+         "multiply",
+         2,
+         [
+          "power",
+          "d",
+          2
+         ]
+        ]
+       ],
+       "a"
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         2,
+         "a",
+         "b"
+        ],
+        [
+         "multiply",
+         2,
+         "b",
+         "c"
+        ],
+        [
+         "multiply",
+         2,
+         "c",
+         "d"
+        ]
+       ],
+       "b"
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         "b",
+         2
+        ],
+        [
+         "multiply",
+         2,
+         "a",
+         "c"
+        ],
+        [
+         "multiply",
+         2,
+         "b",
+         "d"
+        ]
+       ],
+       "c"
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "a",
+      "b",
+      "c",
+      "d"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve a + 2*b + 2*c + 2*d = 1, a^2 + 2*b^2 + 2*c^2 + 2*d^2 = a, 2*a*b + 2*b*c + 2*c*d = b, b^2 + 2*a*c + 2*b*d = c for a, b, c, d"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "known": [
+   {
+    "a": "0.18759332179975262291207948728871",
+    "b": "0.078353753160509341735494389215805",
+    "c": "0.073594710568601466698756791894171",
+    "d": "0.25425487537101288010970907524567"
+   },
+   {
+    "a": "0.44000748349157701470397418718066",
+    "b": "0.3071590479923566783938518653972",
+    "c": "0.10576025679693855309197236343784",
+    "d": "-0.13292304653508373883781132242536"
+   },
+   {
+    "a": "0.74627803105467501725340940235058",
+    "b": "0.23347449640628748411411187664166",
+    "c": "-0.18460794555459977548981329137032",
+    "d": "0.077994433620974782748996713553373"
+   },
+   {
+    "a": "0.51920048068679796565485770039423 + (-0.088574804145523098729268008364858)*i",
+    "b": "-0.21525926009365798601204910555327 + (0.03843267607534145588566318081168)*i",
+    "c": "0.26446709287799162923862426325417 + (0.10923144791214220562088518388825)*i",
+    "d": "0.19119192687226737394599599210198 + (-0.1033767219147221121419143605175)*i"
+   },
+   {
+    "a": "0.56607518063537776879917650074659",
+    "b": "0.14919356029050013011830241751421",
+    "c": "0.25553957165385571800105638875075",
+    "d": "-0.18777072226204473251894705663825"
+   },
+   {
+    "a": "0.33333333333333333333333333333333",
+    "b": "0",
+    "c": "0",
+    "d": "0.33333333333333333333333333333333"
+   },
+   {
+    "a": "0.51920048068679796565485770039423 + (0.088574804145523098729268008364858)*i",
+    "b": "-0.21525926009365798601204910555327 + (-0.03843267607534145588566318081168)*i",
+    "c": "0.26446709287799162923862426325417 + (-0.10923144791214220562088518388825)*i",
+    "d": "0.19119192687226737394599599210198 + (0.1033767219147221121419143605175)*i"
+   },
+   {
+    "a": "1.0",
+    "b": "0",
+    "c": "0",
+    "d": "0"
+   }
+  ],
+  "tolerance": 1e-12
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "A system of this family with n + 1 unknowns has 2^n solutions.",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

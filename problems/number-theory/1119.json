@@ -1,0 +1,130 @@
+{
+ "id": 1119,
+ "name": "totient-is-24",
+ "title": "All n whose totient is 24",
+ "since": "2027.1",
+ "topic": "number-theory",
+ "secondary_topics": [],
+ "subtopic": "totient",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "35, 39, 45, 52, 56, 70, 72, 78, 84, 90. The question is general; the number 24 is ours.",
+ "text": "solve totient(n) = 24 for n",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "totient",
+     "n"
+    ],
+    24
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "n"
+  ]
+ },
+ "symbols": {
+  "n": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "totient",
+        "n"
+       ],
+       24
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "n"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve totient(n) = 24 for n"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "integer_solutions",
+  "known": [
+   {
+    "n": "35"
+   },
+   {
+    "n": "39"
+   },
+   {
+    "n": "45"
+   },
+   {
+    "n": "52"
+   },
+   {
+    "n": "56"
+   },
+   {
+    "n": "70"
+   },
+   {
+    "n": "72"
+   },
+   {
+    "n": "78"
+   },
+   {
+    "n": "84"
+   },
+   {
+    "n": "90"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/160949",
+  "license": "CC BY-SA 3.0",
+  "sha256": "df308a416839aa98a8ca1ad648ec336156ee7ec8e34c7dbddcdd6aa5ce9d0043"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,154 @@
+{
+ "id": 1005,
+ "name": "root-of-square-of-sum-with-root",
+ "title": "Root of the square of y + sqrt(x^2 + y^2)",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "nested roots",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "y + sqrt(x^2 + y^2), which is never negative.",
+ "text": "simplify sqrt(x^2 + 2*y^2 + 2*y*sqrt(x^2 + y^2))",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "sqrt",
+   [
+    "add",
+    [
+     "power",
+     "x",
+     2
+    ],
+    [
+     "multiply",
+     2,
+     [
+      "power",
+      "y",
+      2
+     ]
+    ],
+    [
+     "multiply",
+     2,
+     "y",
+     [
+      "sqrt",
+      [
+       "add",
+       [
+        "power",
+        "x",
+        2
+       ],
+       [
+        "power",
+        "y",
+        2
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "sqrt",
+      [
+       "add",
+       [
+        "power",
+        "x",
+        2
+       ],
+       [
+        "multiply",
+        2,
+        [
+         "power",
+         "y",
+         2
+        ]
+       ],
+       [
+        "multiply",
+        2,
+        "y",
+        [
+         "sqrt",
+         [
+          "add",
+          [
+           "power",
+           "x",
+           2
+          ],
+          [
+           "power",
+           "y",
+           2
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify sqrt(x^2 + 2*y^2 + 2*y*sqrt(x^2 + y^2))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "y + sqrt(x^2 + y^2)",
+  "short_form": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/13556",
+  "license": "CC BY-SA 3.0",
+  "sha256": "38fb1d896c813f6a05301b498a59e460c204526ffcd318986da84ad952c62d4d"
+ },
+ "converted": "by hand"
+}

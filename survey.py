@@ -109,8 +109,10 @@ def run_job(system, python, args, home, job):
     env = {"PATH": "/usr/bin:/bin", "HOME": home, "RAYON_NUM_THREADS": "1", "PYTHONHASHSEED": "0", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONIOENCODING": "utf-8", "PYTHONPATH": ":".join(map(str, path)),
            **({"SURVEY_PROGRAM": args.program} if args.program else {})}
     # start_new_session: only this process group, which we started, is ever stopped
-    child = subprocess.Popen(["nice", "-n", "10", python, str(ROOT / "systems" / system / "adapter.py")], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                             stderr=subprocess.PIPE, text=True, env=env, cwd=home, start_new_session=True)
+    # files for the output, because a pipe takes only 64 KB until someone reads it, and a longer answer would wait forever
+    output, errors = tempfile.TemporaryFile("w+", encoding="utf-8", errors="replace"), tempfile.TemporaryFile("w+", encoding="utf-8", errors="replace")
+    child = subprocess.Popen(["nice", "-n", "10", python, str(ROOT / "systems" / system / "adapter.py")], stdin=subprocess.PIPE, stdout=output,
+                             stderr=errors, text=True, env=env, cwd=home, start_new_session=True)
     try:
         child.stdin.write(json.dumps(job))
         child.stdin.close()
@@ -129,8 +131,10 @@ def run_job(system, python, args, home, job):
             stopped = "too much memory" if peak > MEMORY_KB else "too slow (wall time)"
             os.killpg(child.pid, signal.SIGKILL)
             break
-    out, err = child.stdout.read(), child.stderr.read()
     code = child.wait()
+    output.seek(0), errors.seek(0)
+    out, err = output.read(), errors.read()
+    output.close(), errors.close()
     lines = [x for x in out.splitlines() if x.startswith("{")]
     last = json.loads(lines[-1]) if lines else {"steps": []}
     if "at_step" in last or not lines:

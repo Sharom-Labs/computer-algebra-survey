@@ -33,7 +33,7 @@ def size(e):
     if head in ("const", "decimal"):
         return 1
     if e[:2] == ["opaque", "guard"]:
-        return size(e[2]) + size(e[3])
+        return size(e[2])  # where the formula holds is useful to know, and no clumsiness
     if head == "divide" and all(isinstance(x, int) for x in a):
         return 1
     if head == "multiply":

@@ -1,0 +1,101 @@
+{
+ "id": 1123,
+ "name": "three-solutions-modulo-9",
+ "title": "6 x = 3 modulo 9",
+ "since": "2027.1",
+ "topic": "number-theory",
+ "secondary_topics": [],
+ "subtopic": "congruences",
+ "difficulties": [
+  "completeness",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "2, 5, and 8.",
+ "text": "solve 6*x = 3 for x modulo 9",
+ "problem": {
+  "operation": "solve_mod",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "multiply",
+     6,
+     "x"
+    ],
+    3
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ],
+  "modulus": 9
+ },
+ "symbols": {
+  "x": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_mod",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "multiply",
+        6,
+        "x"
+       ],
+       3
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ],
+     "modulus": 9
+    }
+   ],
+   "text": [
+    "s1: solve 6*x = 3 for x modulo 9"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "residues"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tries all residues."
+ },
+ "notes": "Dividing by 6, or by 3 without changing the modulus, loses solutions.",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

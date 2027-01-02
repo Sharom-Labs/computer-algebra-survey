@@ -1,0 +1,204 @@
+{
+ "id": 1097,
+ "name": "hidden-singular-matrix",
+ "title": "Kernel of a singular matrix with letters",
+ "since": "2027.1",
+ "topic": "symbolic-matrices",
+ "secondary_topics": [],
+ "subtopic": "kernel",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "One vector: the matrix is singular for all values, because its columns add up to 0.",
+ "text": "nullspace matrix([-3*nu, 1, 0, 0], [3*nu, -2*nu - 1, 2, 0], [0, 2*nu, -nu - lam - 2, 3], [0, 0, nu + lam, -3])",
+ "problem": {
+  "operation": "nullspace",
+  "of": [
+   "matrix",
+   [
+    "list",
+    [
+     "multiply",
+     -3,
+     "nu"
+    ],
+    1,
+    0,
+    0
+   ],
+   [
+    "list",
+    [
+     "multiply",
+     3,
+     "nu"
+    ],
+    [
+     "subtract",
+     [
+      "multiply",
+      -2,
+      "nu"
+     ],
+     1
+    ],
+    2,
+    0
+   ],
+   [
+    "list",
+    0,
+    [
+     "multiply",
+     2,
+     "nu"
+    ],
+    [
+     "subtract",
+     [
+      "subtract",
+      [
+       "negate",
+       "nu"
+      ],
+      "lam"
+     ],
+     2
+    ],
+    3
+   ],
+   [
+    "list",
+    0,
+    0,
+    [
+     "add",
+     "nu",
+     "lam"
+    ],
+    -3
+   ]
+  ]
+ },
+ "symbols": {
+  "nu": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "lam": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "nullspace",
+     "of": [
+      "matrix",
+      [
+       "list",
+       [
+        "multiply",
+        -3,
+        "nu"
+       ],
+       1,
+       0,
+       0
+      ],
+      [
+       "list",
+       [
+        "multiply",
+        3,
+        "nu"
+       ],
+       [
+        "subtract",
+        [
+         "multiply",
+         -2,
+         "nu"
+        ],
+        1
+       ],
+       2,
+       0
+      ],
+      [
+       "list",
+       0,
+       [
+        "multiply",
+        2,
+        "nu"
+       ],
+       [
+        "subtract",
+        [
+         "subtract",
+         [
+          "negate",
+          "nu"
+         ],
+         "lam"
+        ],
+        2
+       ],
+       3
+      ],
+      [
+       "list",
+       0,
+       0,
+       [
+        "add",
+        "nu",
+        "lam"
+       ],
+       -3
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: nullspace matrix([-3*nu, 1, 0, 0], [3*nu, -2*nu - 1, 2, 0], [0, 2*nu, -nu - lam - 2, 3], [0, 0, nu + lam, -3])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "kernel"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker multiplies with the matrix and compares the number of vectors with the rank."
+ },
+ "notes": "A row reduction that doesn't notice that an entry is 0 gives the identity matrix; that was the question.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/19072700",
+  "license": "CC BY-SA 3.0",
+  "sha256": "0a0ceb2249292e5156cdfa885239164c75720b212d8f764fb72c09fe003a36de"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,103 @@
+{
+ "id": 1060,
+ "name": "qr-with-whole-numbers",
+ "title": "QR decomposition of a matrix with three rows",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "QR",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "Q with orthonormal columns and R upper triangular.",
+ "text": "qr decomposition matrix([12, -51, 4], [6, 167, -68], [-4, 24, -41])",
+ "problem": {
+  "operation": "qr_decomposition",
+  "of": [
+   "matrix",
+   [
+    "list",
+    12,
+    -51,
+    4
+   ],
+   [
+    "list",
+    6,
+    167,
+    -68
+   ],
+   [
+    "list",
+    -4,
+    24,
+    -41
+   ]
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "qr_decomposition",
+     "of": [
+      "matrix",
+      [
+       "list",
+       12,
+       -51,
+       4
+      ],
+      [
+       "list",
+       6,
+       167,
+       -68
+      ],
+      [
+       "list",
+       -4,
+       24,
+       -41
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: qr decomposition matrix([12, -51, 4], [6, 167, -68], [-4, 24, -41])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "decomposition",
+  "form": "qr"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker multiplies the matrices and looks at their shape."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "Wikipedia: QR decomposition",
+  "url": "https://en.wikipedia.org/wiki/QR_decomposition",
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

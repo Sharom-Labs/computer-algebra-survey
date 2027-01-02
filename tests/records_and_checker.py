@@ -45,7 +45,7 @@ def spoil_value(problem, a):
         for c in a["cases"]:
             for row in c.get("solutions", []) + [f["element"] for f in c.get("families", [])]:
                 name = next(iter(row))
-                row[name] = bump(row[name], steep)
+                row[name] = ["not", row[name]] if problem["symbols"].get(name, {}).get("domain") == "boolean" else bump(row[name], steep)
     else:
         return None
     return a
@@ -102,6 +102,29 @@ def spoil_form(a):
     e = a["value"]
     a["value"] = ["subtract", ["add", e, ["power", ["add", e, 1], 2]], ["add", ["power", e, 2], ["multiply", 2, e], 1]]
     return a
+
+
+def question(operation, check, symbols=None, **fields):
+    step = {"operation": operation, **{k: parse(v) if isinstance(v, str) and k != "variable" else v for k, v in fields.items()}}
+    return {"symbols": symbols or {}, "functions": [], "assume": [], "options": {}, "problem": step, "ways": [], "check": check}
+
+
+def roots(*values):
+    return {"kind": "solutions", "cases": [{"solutions": [{"x": parse(v)} for v in values], "complete": True}]}
+
+
+QUADRATIC = question("solve", {"method": "solutions", "special": [{"a": "0", "known": [{"x": "-c/b"}]}]}, {k: {"domain": "real"} for k in "abcx"}, equations="[a*x^2 + b*x + c = 0]", unknowns="[x]")
+# mistakes that the checker once let through: (what, question, answer, a field of the findings, what it has to be)
+ONCE_MISSED = [
+    ("the last of 20 digits", question("compute", {"method": "equals", "value": "100000000000000000039"}, of="10^20 + 39"), {"kind": "value", "value": 100000000000000000038}, "correct", "no"),
+    ("the last of 20 digits of a sum", question("sum", {"method": "computed"}, variable="k", of="10^20 + k", **{"from": "1", "to": "2"}), {"kind": "value", "value": parse("2*10^20 + 4")}, "correct", "no"),
+    ("the right 20 digits", question("compute", {"method": "equals", "value": "100000000000000000039"}, of="10^20 + 39"), {"kind": "value", "value": parse("10^20 + 39")}, "correct", "yes"),
+    *((f"a solution that isn't {sign or domain}", question("solve", {"method": "solutions", "known": [{"x": "2"}]}, {"x": {"domain": domain, **({"sign": sign} if sign else {})}}, equations=f"[{e} = 0]", unknowns="[x]"), roots("2", other), "correct", "no")
+      for domain, sign, e, other in (("real", "nonnegative", "x^2 - x - 2", "-1"), ("natural", None, "x^2 - x - 2", "-1"), ("integer", None, "2*x^2 - 5*x + 2", "1/2"), ("complex", "nonzero", "x^2 - 2*x", "0"))),
+    ("0 where nonnegative is asked", question("solve", {"method": "solutions", "known": [{"x": "2"}, {"x": "0"}]}, {"x": {"domain": "real", "sign": "nonnegative"}}, equations="[x^2 - 2*x = 0]", unknowns="[x]"), roots("2", "0"), "correct", "yes"),
+    ("a formula that has no value for a = 0", QUADRATIC, roots("(-b + sqrt(b^2 - 4*a*c))/(2*a)", "(-b - sqrt(b^2 - 4*a*c))/(2*a)"), "conditions", "dropped"),
+    ("a formula that holds for a = 0 too", QUADRATIC, {"kind": "solutions", "cases": [{**roots("-c/b")["cases"][0], "condition": parse("a = 0")}, roots("(-b + sqrt(b^2 - 4*a*c))/(2*a)", "(-b - sqrt(b^2 - 4*a*c))/(2*a)")["cases"][0]]}, "conditions", "all stated"),
+]
 
 
 def main():
@@ -168,6 +191,10 @@ def main():
                 tried["a padded form"] += 1
                 if size(padded["value"]) <= 2 * size(answer()["value"]) or findings(p, way, padded)["correct"] == "no":
                     faults.append(f"{where}: a padded form isn't noticed, or is taken for wrong")
+    for what, p, a, field, wanted in ONCE_MISSED:
+        f = findings(p, {}, a)
+        if f[field] != wanted:
+            faults.append(f"{what}: {field} is {f[field]}, not {wanted}")
     known = {"x + 1": 2, "-x": 1, "1/2": 1, "sqrt(x)": 2, "exp(-x^2)": 3, "2*sin(x)/3": 4, "1/x": 2}
     faults += [f"size of {k} is {size(tree(k))}, not {n}" for k, n in known.items() if size(tree(k)) != n]
     print(f"{len(everything)} problems, {sum(len(p['ways']) for p in everything)} ways, hash {edition_hash()}")

@@ -1,0 +1,109 @@
+{
+ "id": 1111,
+ "name": "cubic-without-a-largest-value",
+ "title": "x^3 - 3x has no largest value",
+ "since": "2027.1",
+ "topic": "optimization",
+ "secondary_topics": [],
+ "subtopic": "no conditions",
+ "difficulties": [
+  "no answer exists",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "It isn't bounded above; 2 is only a local maximum.",
+ "text": "maximize x^3 - 3*x over x",
+ "problem": {
+  "operation": "maximize",
+  "of": [
+   "subtract",
+   [
+    "power",
+    "x",
+    3
+   ],
+   [
+    "multiply",
+    3,
+    "x"
+   ]
+  ],
+  "constraints": [
+   "list"
+  ],
+  "variables": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "maximize",
+     "of": [
+      "subtract",
+      [
+       "power",
+       "x",
+       3
+      ],
+      [
+       "multiply",
+       3,
+       "x"
+      ]
+     ],
+     "constraints": [
+      "list"
+     ],
+     "variables": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: maximize x^3 - 3*x over x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "optimum",
+  "value": "oo",
+  "reached": false
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

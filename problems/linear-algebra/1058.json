@@ -1,0 +1,123 @@
+{
+ "id": 1058,
+ "name": "jordan-form-with-a-chain",
+ "title": "Jordan form with a block of size 2",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "Jordan form",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "P and J with A P = P J; the eigenvalue 4 has one block of size 2.",
+ "text": "jordan form matrix([5, 4, 2, 1], [0, 1, -1, -1], [-1, -1, 3, 0], [1, 1, -1, 2])",
+ "problem": {
+  "operation": "jordan_form",
+  "of": [
+   "matrix",
+   [
+    "list",
+    5,
+    4,
+    2,
+    1
+   ],
+   [
+    "list",
+    0,
+    1,
+    -1,
+    -1
+   ],
+   [
+    "list",
+    -1,
+    -1,
+    3,
+    0
+   ],
+   [
+    "list",
+    1,
+    1,
+    -1,
+    2
+   ]
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "jordan_form",
+     "of": [
+      "matrix",
+      [
+       "list",
+       5,
+       4,
+       2,
+       1
+      ],
+      [
+       "list",
+       0,
+       1,
+       -1,
+       -1
+      ],
+      [
+       "list",
+       -1,
+       -1,
+       3,
+       0
+      ],
+      [
+       "list",
+       1,
+       1,
+       -1,
+       2
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: jordan form matrix([5, 4, 2, 1], [0, 1, -1, -1], [-1, -1, 3, 0], [1, 1, -1, 2])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "decomposition",
+  "form": "jordan"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker multiplies the matrices and looks at their shape."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "Wikipedia: Jordan normal form",
+  "url": "https://en.wikipedia.org/wiki/Jordan_normal_form",
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

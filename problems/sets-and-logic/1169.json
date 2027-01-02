@@ -1,0 +1,175 @@
+{
+ "id": 1169,
+ "name": "which-plants-to-buy",
+ "title": "Which plants can be bought?",
+ "since": "2027.1",
+ "topic": "sets-and-logic",
+ "secondary_topics": [],
+ "subtopic": "puzzles",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "All 4 choices; g green radish, p podocarpus, s spider plant, r rubber tree, v sansevieria. \"Either ... or\" is read as exactly one.",
+ "text": "solve xor(g, p), (s or g or r), (p and r or p and v or r and v), implies(p, (not s)) for g, p, s, r, v",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "xor",
+    "g",
+    "p"
+   ],
+   [
+    "or",
+    "s",
+    "g",
+    "r"
+   ],
+   [
+    "or",
+    [
+     "and",
+     "p",
+     "r"
+    ],
+    [
+     "and",
+     "p",
+     "v"
+    ],
+    [
+     "and",
+     "r",
+     "v"
+    ]
+   ],
+   [
+    "implies",
+    "p",
+    [
+     "not",
+     "s"
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "g",
+   "p",
+   "s",
+   "r",
+   "v"
+  ]
+ },
+ "symbols": {
+  "g": {
+   "domain": "boolean"
+  },
+  "p": {
+   "domain": "boolean"
+  },
+  "s": {
+   "domain": "boolean"
+  },
+  "r": {
+   "domain": "boolean"
+  },
+  "v": {
+   "domain": "boolean"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "xor",
+       "g",
+       "p"
+      ],
+      [
+       "or",
+       "s",
+       "g",
+       "r"
+      ],
+      [
+       "or",
+       [
+        "and",
+        "p",
+        "r"
+       ],
+       [
+        "and",
+        "p",
+        "v"
+       ],
+       [
+        "and",
+        "r",
+        "v"
+       ]
+      ],
+      [
+       "implies",
+       "p",
+       [
+        "not",
+        "s"
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "g",
+      "p",
+      "s",
+      "r",
+      "v"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve xor(g, p), (s or g or r), (p and r or p and v or r and v), implies(p, (not s)) for g, p, s, r, v"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "assignments"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tries all assignments."
+ },
+ "notes": "In every one of them the rubber tree is bought.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/297708",
+  "license": "CC BY-SA 4.0",
+  "sha256": "24ca522e1b75d9165aeaf7ed0d9cb66691f243798a1060bf3b3ff951e6082c0a"
+ },
+ "converted": "by hand"
+}

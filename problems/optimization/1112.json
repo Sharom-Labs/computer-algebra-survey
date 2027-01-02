@@ -1,0 +1,271 @@
+{
+ "id": 1112,
+ "name": "linear-program-with-three-letters",
+ "title": "A linear program with three unknowns",
+ "since": "2027.1",
+ "topic": "optimization",
+ "secondary_topics": [],
+ "subtopic": "linear",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "13, at x = 2, y = 0, z = 1.",
+ "text": "maximize 5*x + 4*y + 3*z over x, y, z with 2*x + 3*y + z <= 5, 4*x + y + 2*z <= 11, 3*x + 4*y + 2*z <= 8, x >= 0, y >= 0, z >= 0",
+ "problem": {
+  "operation": "maximize",
+  "of": [
+   "add",
+   [
+    "multiply",
+    5,
+    "x"
+   ],
+   [
+    "multiply",
+    4,
+    "y"
+   ],
+   [
+    "multiply",
+    3,
+    "z"
+   ]
+  ],
+  "constraints": [
+   "list",
+   [
+    "le",
+    [
+     "add",
+     [
+      "multiply",
+      2,
+      "x"
+     ],
+     [
+      "multiply",
+      3,
+      "y"
+     ],
+     "z"
+    ],
+    5
+   ],
+   [
+    "le",
+    [
+     "add",
+     [
+      "multiply",
+      4,
+      "x"
+     ],
+     "y",
+     [
+      "multiply",
+      2,
+      "z"
+     ]
+    ],
+    11
+   ],
+   [
+    "le",
+    [
+     "add",
+     [
+      "multiply",
+      3,
+      "x"
+     ],
+     [
+      "multiply",
+      4,
+      "y"
+     ],
+     [
+      "multiply",
+      2,
+      "z"
+     ]
+    ],
+    8
+   ],
+   [
+    "ge",
+    "x",
+    0
+   ],
+   [
+    "ge",
+    "y",
+    0
+   ],
+   [
+    "ge",
+    "z",
+    0
+   ]
+  ],
+  "variables": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "maximize",
+     "of": [
+      "add",
+      [
+       "multiply",
+       5,
+       "x"
+      ],
+      [
+       "multiply",
+       4,
+       "y"
+      ],
+      [
+       "multiply",
+       3,
+       "z"
+      ]
+     ],
+     "constraints": [
+      "list",
+      [
+       "le",
+       [
+        "add",
+        [
+         "multiply",
+         2,
+         "x"
+        ],
+        [
+         "multiply",
+         3,
+         "y"
+        ],
+        "z"
+       ],
+       5
+      ],
+      [
+       "le",
+       [
+        "add",
+        [
+         "multiply",
+         4,
+         "x"
+        ],
+        "y",
+        [
+         "multiply",
+         2,
+         "z"
+        ]
+       ],
+       11
+      ],
+      [
+       "le",
+       [
+        "add",
+        [
+         "multiply",
+         3,
+         "x"
+        ],
+        [
+         "multiply",
+         4,
+         "y"
+        ],
+        [
+         "multiply",
+         2,
+         "z"
+        ]
+       ],
+       8
+      ],
+      [
+       "ge",
+       "x",
+       0
+      ],
+      [
+       "ge",
+       "y",
+       0
+      ],
+      [
+       "ge",
+       "z",
+       0
+      ]
+     ],
+     "variables": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: maximize 5*x + 4*y + 3*z over x, y, z with 2*x + 3*y + z <= 5, 4*x + y + 2*z <= 11, 3*x + 4*y + 2*z <= 8, x >= 0, y >= 0, z >= 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "optimum",
+  "value": "13"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

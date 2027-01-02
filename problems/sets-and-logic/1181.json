@@ -1,0 +1,104 @@
+{
+ "id": 1181,
+ "name": "square-at-most-one-as-set",
+ "title": "The numbers whose square is at most 1",
+ "since": "2027.1",
+ "topic": "sets-and-logic",
+ "secondary_topics": [
+  "inequalities"
+ ],
+ "subtopic": "intervals",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "From -1 to 1, with both ends.",
+ "text": "solve x^2 <= 1 for x",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "le",
+    [
+     "power",
+     "x",
+     2
+    ],
+    1
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "le",
+       [
+        "power",
+        "x",
+        2
+       ],
+       1
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x^2 <= 1 for x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "region",
+  "points": [
+   "-1",
+   "1",
+   "0"
+  ]
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tries the inequality on a grid and at the ends."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/43353595",
+  "license": "CC BY-SA 3.0",
+  "sha256": "6acea63cc2f00442d3e5ce9f65aad5a2b4da639e4cdee721bddd9a1e194e399f"
+ },
+ "converted": "by hand"
+}
