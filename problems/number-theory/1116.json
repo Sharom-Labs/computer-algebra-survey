@@ -120,7 +120,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "Worked out by hand."
+  "how": "Worked out by hand: from x = 8 on, the residues modulo 256, 17, and 641 leave no solution."
  },
  "notes": "",
  "source": {

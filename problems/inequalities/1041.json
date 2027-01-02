@@ -137,8 +137,8 @@
   "value": true
  },
  "reference": {
-  "kind": "derived",
-  "how": "Worked out by hand."
+  "kind": "Mathematica",
+  "how": "Worked out by hand; Mathematica 15.0.0 gives the same."
  },
  "notes": "The absolute value is convex, and x + h and x + s lie between x and x + h + s with the same sum.",
  "source": {

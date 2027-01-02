@@ -118,7 +118,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "Worked out by hand."
+  "how": "Worked out by hand. Mathematica 15.0.0 and sympy-Bela give only the formula with a - d below, which has no value for a = d; the limit b t e^(a t) is right there."
  },
  "notes": "",
  "source": {

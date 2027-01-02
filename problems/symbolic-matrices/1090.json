@@ -103,7 +103,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "Worked out by hand."
+  "how": "Worked out by hand: the determinant is -(a - 1)^2 (a + 2). Mathematica 15.0.0 and sympy-Bela say 3, which is wrong for a = 1 and a = -2. Verin distinguishes the cases."
  },
  "notes": "The determinant is -(a - 1)^2 (a + 2).",
  "source": {

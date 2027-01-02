@@ -60,7 +60,7 @@ const number = n => n.toLocaleString('en-US');
 const GROUPS = [['right', 'right'], ['partly', 'in part'], ['wrong', 'wrong'], ['none', 'no answer'], ['gap', 'not supported yet']];
 const group = a => a ? a.group : null;
 const wayOf = (p, name) => p.ways.find(w => w.name === name) || {answers: {}};
-const plain = p => p.approach ? wayOf(p, 'better') : p.ways[0];
+const plain = (p, s) => { const other = wayOf(p, 'documented'); return s && group(other.answers[s]) === 'right' ? other : p.approach ? wayOf(p, 'better') : p.ways[0]; };  // a second way from the documentation counts if it is right
 const FILTERS = ['topic', 'difficulty', 'origin'];
 const MARK = {size: 'size', smallest_known: 'smallest known', unevaluated: 'parts left undone', functions_not_needed: 'functions that aren\'t needed', special_functions: 'special functions', root_objects: 'root objects', complex_numbers_in_a_real_answer: 'complex numbers in a real answer', digits_kept_of_16: 'digits kept of 16'};
 function el(tag, attributes = {}, ...children) {
@@ -73,14 +73,14 @@ let picked = null;
 function unpick() { if (picked) picked.button.setAttribute('aria-pressed', 'false'); picked = null; }
 function cell(rows, system, way, label) {
   const counts = {}, td = el('td');
-  for (const p of rows) { const g = group(way(p).answers[system.system]); if (g) counts[g] = (counts[g] || 0) + 1; }
+  for (const p of rows) { const g = group(way(p, system.system).answers[system.system]); if (g) counts[g] = (counts[g] || 0) + 1; }
   for (const [g, name] of GROUPS) if (counts[g]) {
     const b = el('button', {class: g, 'aria-pressed': 'false', click: () => {
       const again = picked && picked.button === b;
       unpick();
       for (const k of FILTERS) $(k).value = '';
       if (!again) {
-        picked = {button: b, rows: new Set(rows.filter(p => group(way(p).answers[system.system]) === g)), text: `${system.name}, ${name}, ${label}`};
+        picked = {button: b, rows: new Set(rows.filter(p => group(way(p, system.system).answers[system.system]) === g)), text: `${system.name}, ${name}, ${label}`};
         b.setAttribute('aria-pressed', 'true');
       }
       list();
@@ -134,10 +134,10 @@ function problem(p) {
     const body = el('tbody');
     for (const s of D.systems) {
       const a = w.answers[s.system];
-      if (a) body.append(el('tr', {}, el('th', {scope: 'row'}, s.name), el('td', {class: group(a)}, a.summary), el('td', {}, el('code', {}, a.answer), all(a))));
+      if (a) body.append(el('tr', {}, el('th', {scope: 'row'}, s.name), el('td', {class: group(a)}, a.summary), el('td', {}, el('code', {}, a.answer), a.call ? el('div', {class: 'small soft'}, a.also && a.summary === 'right' ? 'Right in another documented way, not in the first: ' : 'Asked: ', el('code', {}, a.call)) : null, ...(a.also || []).map(o => el('div', {class: 'small soft'}, `${a.summary === 'right' ? 'Asked first' : 'Also asked'}, ${o.summary}: `, el('code', {}, o.call), ' gave ', el('code', {}, o.answer))), all(a))));
       else body.append(el('tr', {}, el('th', {scope: 'row'}, s.name), el('td', {class: 'soft'}, 'not run yet'), el('td')));
     }
-    box.append(el('div', {class: 'small soft'}, p.approach ? (w.name === 'author' ? "The author's way: " : 'The better way: ') : 'Run as: ', el('code', {}, w.text.join('; '))), el('div', {class: 'scroll'}, el('table', {}, body)));
+    box.append(el('div', {class: 'small soft'}, p.approach ? (w.name === 'author' ? "The author's way: " : 'The better way: ') : w.name === 'documented' ? 'A second way, as in the documentation of a system: ' : 'Run as: ', el('code', {}, w.text.join('; '))), el('div', {class: 'scroll'}, el('table', {}, body)));
   }
   return el('details', {id: p.number}, el('summary', {}, el('span', {class: 'soft'}, p.number + ' '), p.title), box);
 }

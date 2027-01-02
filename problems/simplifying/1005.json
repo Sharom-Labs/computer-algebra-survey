@@ -140,7 +140,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "Worked out by hand."
+  "how": "Worked out by hand: the square of y + sqrt(x^2 + y^2), which is never negative."
  },
  "notes": "",
  "source": {

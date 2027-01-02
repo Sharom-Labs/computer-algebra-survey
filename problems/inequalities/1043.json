@@ -238,8 +238,8 @@
   "value": "false"
  },
  "reference": {
-  "kind": "derived",
-  "how": "Worked out by hand."
+  "kind": "Mathematica",
+  "how": "Worked out by hand; Mathematica 15.0.0 gives the same."
  },
  "notes": "All four add up to 10.5 by the last two conditions, but to more than 14 by two of the others.",
  "source": {

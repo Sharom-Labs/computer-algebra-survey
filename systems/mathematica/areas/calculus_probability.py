@@ -23,6 +23,7 @@ def _zeta(r, a):
 
 
 READ = {
+    "RealAbs": lambda r, a: ["abs", r(a[0])], "RealSign": lambda r, a: ["sign", r(a[0])],
     "Sinc": _else_opaque("Sinc", 1, lambda x: ["piecewise", ["list", 1, ["eq", x, 0]], ["list", ["divide", ["sin", x], x], ["const", "true"]]]),
     "FactorialPower": _else_opaque("FactorialPower", 2, lambda x, n: ["falling_factorial", x, n]),
     "HarmonicNumber": _else_opaque("HarmonicNumber", 1, lambda n: ["harmonic", n]),
@@ -35,7 +36,10 @@ READ = {
 HELP = r"""
 survey$variance[distribution_, formula_] := Module[{v = Variance[distribution]}, If[FreeQ[v, Variance | Expectation | TransformedDistribution], v, formula]];
 SetAttributes[survey$variance, HoldRest];
-survey$below[s_, x_, at_, order_] := Normal[If[Head[s] === SeriesData, s + O[x, at]^order, s]];
+survey$below[f_, s_, x_, at_, order_] := Module[{whole = s /. part_SeriesData :> Normal[part], cut},
+  If[whole === f && ! PolynomialQ[f, x], survey$unchanged[f],
+    cut = If[Head[s] === SeriesData, s, whole] + O[x, at]^order;
+    If[Head[cut] === SeriesData, Normal[cut], whole]]];
 """
 
 # ---------------------------------------------------------------- calculus
@@ -53,7 +57,14 @@ def _series(job, s):
     """One power more than asked for, and then cut: otherwise powers such as 5/2 are lost below 3."""
     x, at = _x(job, s), job.w(s["at"])
     side = {"right": f", Assumptions -> {x} > {at}", "left": f", Assumptions -> {x} < {at}"}.get(s.get("side"), "")
-    return f"survey$below[Series[{job.w(s['of'])}, {{{x}, {at}, {s['order']}}}{side}], {x}, {at}, {s['order']}]"
+    return f"survey$below[{job.w(s['of'])}, Series[{job.w(s['of'])}, {{{x}, {at}, {s['order']}}}{side}], {x}, {at}, {s['order']}]"
+
+
+def _differentiate(job, s):
+    """RealAbs is the absolute value with a derivative; Abs is for complex numbers and has none."""
+    if any(x[0] == "abs" for x in walk(s["of"]) if isinstance(x, list)) and all(d["domain"] != "complex" for d in job.symbols.values()):
+        return f"D[ReplaceAll[{job.w(s['of'])}, Abs -> RealAbs], {{{_x(job, s)}, {job.w(s.get('order', 1))}}}]"
+    return f"D[{job.w(s['of'])}, {{{_x(job, s)}, {job.w(s['order'])}}}]" if isinstance(s.get("order"), (str, list)) else None
 
 
 def _series_several(job, s):
@@ -184,10 +195,17 @@ def _of_distribution(name):
     return call
 
 
+def _limit(job, s):
+    """Without this direction, Limit takes a finite point along the real numbers only."""
+    if job.symbols[s["variable"]]["domain"] == "complex" and s.get("side", "both") == "both" and s["to"] not in (["const", "oo"], ["negate", ["const", "oo"]]):
+        return f"Limit[{job.w(s['of'])}, {_x(job, s)} -> {job.w(s['to'])}, Direction -> Complexes]"
+
+
 CALLS = {
+    "limit": _limit,
     "product": lambda job, s: f"Product[{job.w(s['of'])}, {{{_x(job, s)}, {job.w(s['from'])}, {job.w(s['to'])}}}]",
     "converges": lambda job, s: f"SumConvergence[{job.w(s['of'])}, {_x(job, s)}]",
-    "differentiate": lambda job, s: f"D[{job.w(s['of'])}, {{{_x(job, s)}, {job.w(s['order'])}}}]" if isinstance(s.get("order"), (str, list)) else None,
+    "differentiate": _differentiate,
     "limit_several": lambda job, s: f"Limit[{job.w(s['of'])}, {{{', '.join(_all(job, s))}}} -> {job.w(s['to'])}]",
     "series": _series, "series_several": _series_several,
     "inverse_series": lambda job, s: f"Normal[InverseSeries[Series[{job.w(s['of'])}, {{{_x(job, s)}, 0, {s['order'] - 1}}}], {_x(job, s, 'result')}]]",
@@ -218,6 +236,8 @@ class _WithFunctions(Reader):
 def _none(job, s, out):
     """Says the kernel that there is no value? It does so with Indeterminate, or with a message that the integral or sum diverges."""
     tree, head = out["tree"], out["tree"][0] if isinstance(out["tree"], list) else None
+    if head == "survey$unchanged":
+        return {"kind": "none", "why": f"unsolved: {job.names.restore(out['text'])}"[:300]}
     if tree == "Indeterminate":
         return {"kind": "none", "why": "the value does not exist (Indeterminate)"}
     if any(name in m for m in out["messages"] for name in DIVERGES) and (head in ("Integrate", "Sum", "Product", "Expectation") or tree in ("Undefined", "ComplexInfinity")):

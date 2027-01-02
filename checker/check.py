@@ -153,8 +153,9 @@ def reached(e, points):
 
 
 def unevaluated(e):
-    """The parts that the system left undone or that we can't read."""
-    return [x for x in walk(e) if isinstance(x, list) and (x[0] in UNEVALUATED or x[0] == "opaque" and x[1] not in HARMLESS)]
+    """The parts that the system left undone or that we can't read. A root of a polynomial is a number, and its polynomial is part of it."""
+    polynomials = [x[2] for x in walk(e) if isinstance(x, list) and x[:2] == ["opaque", "root"]]
+    return [x for x in walk(e) if isinstance(x, list) and (x[0] in UNEVALUATED or x[0] == "opaque" and x[1] not in HARMLESS) and x not in polynomials]
 
 
 # ---------------------------------------------------------------- right values from the problem itself

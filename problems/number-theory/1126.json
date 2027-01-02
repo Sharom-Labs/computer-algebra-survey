@@ -56,8 +56,8 @@
   "value": false
  },
  "reference": {
-  "kind": "derived",
-  "how": "Worked out by hand."
+  "kind": "Mathematica",
+  "how": "Worked out by hand; Mathematica 15.0.0 gives the same."
  },
  "notes": "It passes the usual probable-prime test for the bases 2, 3, 5, and 7.",
  "source": {

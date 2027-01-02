@@ -145,7 +145,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "Worked out by hand."
+  "how": "Worked out by hand. The formula with 2a below, which sympy-Bela gives, and Mathematica 15.0.0 too unless it is asked for extra conditions, has no value at a = 0, where x = -c/b is right."
  },
  "notes": "The usual formula alone counts as an answer with a dropped condition.",
  "source": {

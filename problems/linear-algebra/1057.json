@@ -85,8 +85,8 @@
   "value": "matrix([1/70, 1/35, 3/70], [1/35, 2/35, 3/35])"
  },
  "reference": {
-  "kind": "derived",
-  "how": "Worked out by hand."
+  "kind": "Mathematica",
+  "how": "Worked out by hand; Mathematica 15.0.0 gives the same."
  },
  "notes": "The formula with the inverse of A^T A fails, because that matrix is singular.",
  "source": {

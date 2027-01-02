@@ -59,7 +59,7 @@ class Verin:
             return V.Integer(e)
         if isinstance(e, str):
             if self.symbols[e] is None:
-                raise NotImplementedError("letters for true or false")
+                raise area_files.NotOffered("letters for true or false", "no such domain in the package at this commit")
             return self.symbols[e]
         head, *a = e
         if head == "const" and a[0] in ("zoo", "euler_gamma"):
@@ -109,7 +109,7 @@ class Verin:
             return getattr(V, head)(*v)
         if head == "factorial":
             return special.gamma_function(v[0] + 1)
-        if head in ("max", "min"):
+        if head in ("max", "min", "floor", "ceiling"):
             raise area_files.NotOffered(f"the function {head}", "no such name in the package at this commit")
         raise NotImplementedError(f"no function {head}")
 
@@ -140,7 +140,10 @@ class Verin:
         return x
 
     def named(self, x):
-        return set(re.findall(r"[^\W\d_]\w+", str(x))) & set(self.back)
+        """The letters of the problem in x, without those that a sum or an integral runs over."""
+        free = getattr(x, "free_symbols", None)
+        free = free() if callable(free) else free
+        return {str(s) for s in free} & set(self.back) if free is not None else set(re.findall(r"[^\W\d_]\w+", str(x))) & set(self.back)
 
     def value(self, x):
         x = self.finish(x)
@@ -161,7 +164,8 @@ class Verin:
         if op in ("simplify", "expand", "factor", "trigsimp"):
             x = g("of")
             for fact in self.facts:
-                x = x.assume(fact, refine=True)
+                if self.named(fact) <= self.named(x):
+                    x = x.assume(fact, refine=True)
             return self.value(getattr(x, "simplify" if op == "trigsimp" else op)())
         if op == "differentiate":
             return self.value(g("of").derivative(g("variable"), step.get("order", 1)))
@@ -255,7 +259,11 @@ class Verin:
             case["solutions"] += [row(v) for v in e[2:]]
         elif name == "ImageSet":
             params = {p: domains.get(p, "unknown itself") for p in e[3:] if isinstance(p, str)}
-            case["families"].append({"element": row(e[2]), "parameters": params})
+            element = row(e[2])
+            if params and all(element.get(p) == p for p in params):  # some unknowns may have any value, and the others follow
+                case["solutions"].append(element)
+            else:
+                case["families"].append({"element": element, "parameters": params})
         elif name == "union":
             for x in e[2:]:
                 self.parts(x, case, unknowns, variable, domains)

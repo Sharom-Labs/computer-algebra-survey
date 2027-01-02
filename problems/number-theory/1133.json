@@ -129,8 +129,8 @@
   "known": []
  },
  "reference": {
-  "kind": "derived",
-  "how": "Worked out by hand."
+  "kind": "Mathematica",
+  "how": "Worked out by hand; Mathematica 15.0.0 gives the same."
  },
  "notes": "Modulo 3, x and y have to be multiples of 3, then z too, and so on without end.",
  "source": {

@@ -88,8 +88,8 @@
   "value": "-4*p^3 - 27*q^2"
  },
  "reference": {
-  "kind": "derived",
-  "how": "Worked out by hand."
+  "kind": "Mathematica",
+  "how": "Worked out by hand; Mathematica 15.0.0 gives the same."
  },
  "notes": "For three real roots it has to be positive, for example p = -1 and q = 0.",
  "source": {

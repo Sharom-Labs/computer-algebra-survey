@@ -1,6 +1,10 @@
 """Mathematica or the Wolfram Engine. One kernel per job.
 
 The assumptions of a problem are given once, as $Assumptions, which Integrate, Sum, Limit, FullSimplify, Refine, and Solve use.
+DSolve is asked without any, because its Assumptions are meant for parameters, and $Assumptions about the variables can spoil its answer.
+An answer that isn't right is asked for again in two other styles: "plain", without assumptions, and "option", with the
+assumptions as the option of the function. survey.py keeps the first that is right, and lists the others with it.
+Every answer carries its call, with the names of the problem, so that a reader can repeat it.
 If Solve returns unevaluated, or says that inverse functions may have lost solutions, it is asked again with Method -> Reduce,
 as its message recommends.
 """
@@ -29,6 +33,9 @@ convert.BACK.update({v: k for k, v in TABLES["HEADS"].items()})
 convert.WRITE.update(TABLES["WRITE"])
 convert.READ.update(TABLES["READ"])
 
+OWN_OPTION = ("Integrate", "Sum", "Product", "Limit", "Series", "FullSimplify", "Simplify", "Refine", "DSolve", "DSolveValue", "Asymptotic", "AsymptoticIntegrate", "AsymptoticSum",
+              "FourierTransform", "InverseFourierTransform", "LaplaceTransform", "InverseLaplaceTransform", "ZTransform", "MellinTransform", "InverseMellinTransform", "Residue")  # functions with an option Assumptions
+TAKEN = set("C D E I K N O".split())  # one-letter names that mean something in the language
 START_SECONDS = 2  # processor time of an empty kernel, rounded up; not counted as solving time
 HEADER = r"""
 $AllowInternet = False;
@@ -51,13 +58,16 @@ survey$step[name_, body_] := Module[{start, answer, seconds, numbers, messages, 
   seconds = TimeUsed[] - start;
   messages = Union[ToString[#, InputForm] & /@ Drop[$MessageList, said]];
   numbers = answer /. q_Root /; NumericQ[q] :> With[{n = N[q, 45]}, n /; True];
-  WriteString["stdout", "\n@@{\"name\":\"" <> name <> "\",\"milliseconds\":" <> ToString[Round[1000 seconds]] <> ",\"text\":\"" <> survey$text[answer] <> "\",\"messages\":[" <> StringRiffle[("\"" <> # <> "\"") & /@ messages, ","] <> "],\"tree\":" <> With[{n = numbers}, survey$tree[n]] <> "}\n"];
+  WriteString["stdout", "\n@@{\"name\":\"" <> name <> "\",\"used\":\"" <> survey$used <> "\",\"milliseconds\":" <> ToString[Round[1000 seconds]] <> ",\"text\":\"" <> survey$text[answer] <> "\",\"messages\":[" <> StringRiffle[("\"" <> # <> "\"") & /@ messages, ","] <> "],\"tree\":" <> With[{n = numbers}, survey$tree[n]] <> "}\n"];
   answer];
+survey$used = "";
 survey$solve[all_, unknowns_, domain___] := Module[{first, second, lost = False},
+  survey$used = "";
   Check[first = Solve[all, unknowns, domain], lost = True, {Solve::ifun, Solve::nsmet, Solve::inex}];
+  If[first === {{}}, survey$used = "Reduce"; Return[Reduce[all, unknowns, domain]]];  (* Solve's sign for a solution set with an interior *)
   If[Head[first] === List && ! lost, first,
     second = Solve[all, unknowns, domain, Method -> Reduce];
-    If[Head[second] === List, second, first]]];
+    If[Head[second] === List, survey$used = ", Method -> Reduce"; second, first]]];
 """ + "\n".join(getattr(m, "HELP", "") for m in MODULES)
 
 
@@ -77,6 +87,9 @@ class Job:
         self.reader = Reader(self.names)
         self.assume = [self.w(x) for x in p.get("assume", [])]
         self.facts = {s: f for s, d in self.symbols.items() for f in [self.fact(s, d)] if f}
+        self.style, self.asked = job.get("style", "usual"), {}
+        if self.style != "usual" and not self.other_style():
+            self.steps = []
 
     def w(self, e):
         return write(e, self.names, self.options.get("decimals") != "float")
@@ -95,11 +108,56 @@ class Job:
             parts.append(v + {"positive": " > 0", "negative": " < 0", "nonnegative": " >= 0", "nonzero": " != 0"}[sign])
         return " && ".join(parts)
 
+    def other_style(self):
+        """Would this style ask anything else than the usual one?"""
+        dsolve = [s["operation"] in ("solve_ode", "solve_pde") for s in self.steps]
+        if self.style == "plain":
+            return bool(self.facts or self.assume) and not all(dsolve)
+        return any(self.with_option(s, self.call(s)) != self.call(s) for s in self.steps)
+
+    def with_option(self, s, call):
+        """The same call with the assumptions as its option. DSolve's are about parameters, so the variables are left out."""
+        outer = call.split("[")[0]
+        if outer not in OWN_OPTION or not call.endswith("]") or "Assumptions ->" in call:
+            return call
+        depth = 0
+        for k, c in enumerate(call):
+            depth += (c == "[") - (c == "]")
+            if c == "]" and not depth and k < len(call) - 1:
+                return call  # more than this one function
+        about = {*(s.get("variables") or [s.get("variable")])} if outer.startswith("DSolve") else {}
+        facts = " && ".join([*(f for v, f in self.facts.items() if v not in about), *self.assume])
+        return f"{call[:-1]}, Assumptions -> {facts}]" if facts else call
+
+    def readable(self, text):
+        """Our safe names back to the ones of the problem, as far as the language allows them."""
+        given = {}
+        for safe, name in self.names.back.items():
+            new = "".join(c for c in name if c.isascii() and c.isalnum()) or "x"
+            if new in TAKEN or new[0].isupper() and len(new) > 1 and not new[1:].isdigit():
+                new = new[0].lower() + new[1:]
+            new = new if new[0].isalpha() else "x" + new
+            while new in given.values():
+                new += "1"
+            given[safe] = new
+        return re.sub(r"\b[vf]\d\d+\b", lambda m: given.get(m[0], m[0]), text)
+
+    def call_of(self, name, used=""):
+        """What was asked, for the reader."""
+        call = re.sub(r"survey\$solve\[(.*)\]$", lambda m: f"Reduce[{m[1]}]" if used == "Reduce" else f"Solve[{m[1]}{used}]", self.asked[name], flags=re.S)
+        if "survey$" in call:
+            return None
+        facts = [] if self.style != "usual" or call.startswith("DSolve") else [*self.facts.values(), *self.assume]
+        return self.readable((f"$Assumptions = {' && '.join(facts)}; " if facts else "") + call)
+
     def script(self, last="Exit[]"):
-        lines = [HEADER, f"$Assumptions = {' && '.join([*self.facts.values(), *self.assume]) or 'True'};",
+        facts = [*self.facts.values(), *self.assume] if self.style == "usual" else []
+        lines = [HEADER, f"$Assumptions = {' && '.join(facts) or 'True'};",
                  'WriteString["stdout", "@@{\\"version\\":\\"" <> ToString[NumberForm[$VersionNumber, {5, 1}]] <> "." <> ToString[$ReleaseNumber] <> "\\"}\\n"];']
         for s in self.steps:
-            lines.append(f"result{s['name']} = survey$step[\"{s['name']}\", {self.call(s)}];")
+            call = self.call(s)
+            self.asked[s["name"]] = call = self.with_option(s, call) if self.style == "option" else call
+            lines.append(f"result{s['name']} = survey$step[\"{s['name']}\", " + (f"Block[{{$Assumptions = True}}, {call}]" if s["operation"] in ("solve_ode", "solve_pde") else call) + "];")
         return "\n".join([*lines, last])
 
     def call(self, s):
@@ -137,7 +195,11 @@ class Job:
             for f, order, point, v in s.get("initial", []):
                 name = self.names.there[f]
                 equations.append(f"Equal[{f'Derivative[{order}][{name}]' if order else name}[{self.w(point)}], {self.w(v)}]")
-            return f"DSolve[{{{', '.join(equations)}}}, {{{', '.join(f'{self.names.there[f]}[{x}]' for f in s['functions'])}}}, {x if op == 'solve_ode' else f'{{{x}}}'}]"
+            call = f"DSolve[{{{', '.join(equations)}}}, {{{', '.join(f'{self.names.there[f]}[{x}]' for f in s['functions'])}}}, {x if op == 'solve_ode' else f'{{{x}}}'}]"
+            if "then_replace" in s:  # in the formulas that were found
+                new = ", ".join(f"{self.w(a)} -> {self.w(b)}" for a, b in s["then_replace"])
+                call += f" /. HoldPattern[u_ -> e_] :> (u -> (e /. {{{new}}}))"
+            return call
         unknowns = s["unknowns"][1:]
         names = [self.names.there[u] for u in unknowns]
         if op == "solve_numerically":
@@ -154,12 +216,12 @@ class Job:
 
     def answer(self, s, out):
         tree, op, r = out["tree"], s["operation"], self.reader.read
-        shown = self.names.restore(out["text"])[:2000]
+        shown = self.readable(out["text"])[:2000]
         kind = tree[0] if isinstance(tree, list) else None
         if given := area_files.first(STEPS["ANSWERS"].get(op, []), self, s, out):
             return {"shown": shown, **given}
         unsolved = {"kind": "none", "why": f"unsolved: {shown[:200]}", "shown": shown}
-        if op == "solve" and inequality(s):
+        if op == "solve" and (inequality(s) or kind in ("Inequality", "And", "Or", "Less", "LessEqual", "Greater", "GreaterEqual")):
             return unsolved if kind == "Reduce" else {"kind": "solutions", "cases": [{"region": r(tree), "solutions": [], "complete": True}], "shown": shown}
         if op in ("solve", "solve_numerically"):
             if kind != "List":
@@ -229,7 +291,8 @@ def record(out, work, steps, d):
         out["at_step"] = d["start"]
     else:
         claims = {"claims": [f"warning: {m.removeprefix('HoldForm[').removesuffix(']')}" for m in d["messages"]]} if d["messages"] else {}
-        out["steps"].append({"name": d["name"], **work.answer(steps[d["name"]], d), **claims, "seconds": d["milliseconds"] / 1000})
+        call = work.call_of(d["name"], d["used"])
+        out["steps"].append({"name": d["name"], **work.answer(steps[d["name"]], d), **claims, **({"call": call[:4000]} if call else {}), "seconds": d["milliseconds"] / 1000})
 
 
 def start(path, limit=None):
@@ -264,11 +327,12 @@ def series():
             out = {"steps": []}
             work = Job(json.loads(line))
             try:
-                path.write_text(work.script(last='WriteString["stdout", "\\n@@ready\\n"];'))
+                script = work.script(last='WriteString["stdout", "\\n@@ready\\n"];')
             except (NotImplementedError, area_files.NotOffered) as error:
                 out["steps"].append({"name": work.steps[-1]["name"], "kind": "none", "why": area_files.why_none(error), "seconds": 0})
                 print(json.dumps(out), flush=True)
                 continue
+            path.write_text(script)
             say('Quiet[Unprotect["Global`*"]; ClearAll["Global`*"]; Remove["Global`*"]]; ClearSystemCache[]; $Assumptions = True;')
             say(f'Get["{path}"];')
             steps = {s["name"]: s for s in work.steps}
@@ -297,6 +361,8 @@ def main():
         script = work.script()
     except (NotImplementedError, area_files.NotOffered) as error:
         out["steps"].append({"name": work.steps[-1]["name"], "kind": "none", "why": area_files.why_none(error), "seconds": 0})
+        return show()
+    if not work.steps:  # nothing else to ask in this style
         return show()
     steps = {s["name"]: s for s in work.steps}
     with tempfile.TemporaryDirectory() as folder:
