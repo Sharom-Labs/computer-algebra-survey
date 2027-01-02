@@ -108,4 +108,9 @@ def potential(job, s, out):
     return {"kind": "none", "why": f"unsolved: {out['text'][:200]}"}
 
 
-ANSWERS = {"potential": potential}
+def argmax(job, s, out):
+    """ArgMax given back is no answer. None: read it as usual."""
+    return {"kind": "none", "why": f"unsolved: {out['text'][:200]}"} if out["tree"][:1] == ["ArgMax"] else None
+
+
+ANSWERS = {"potential": potential, "argmax": argmax}

@@ -118,6 +118,8 @@ class Job:
 
     def with_option(self, s, call):
         """The same call with the assumptions as its option. DSolve's are about parameters, so the variables are left out."""
+        if s["operation"] == "decide" and s["claim"][0] == "eq" and not s.get("structural"):  # a claim about a formula can be refuted with numbers
+            return f"If[PossibleZeroQ[{self.w(['subtract', *s['claim'][1:]])}], {call}, False]"
         outer = call.split("[")[0]
         if outer not in OWN_OPTION or not call.endswith("]") or "Assumptions ->" in call:
             return call

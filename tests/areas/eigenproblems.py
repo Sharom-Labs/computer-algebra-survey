@@ -24,4 +24,8 @@ def faults():
         got = area.eigenfamilies(Job, step, {"tree": tree, "text": ""})
         if got != {"kind": "solutions", "cases": [{"solutions": [], "families": [{"element": {"k": "square", "y": "value"}, "parameters": {"n": kind}}], "complete": True}]}:
             out.append(f"{answer} is read as {got}")
+    shifted = ["List", ["List", ["Rule", ["y", "sx"], ["ConditionalExpression", "value", ["And", ["Element", "n", "Integers"], ["Equal", ["Plus", 3, "sk"], "square"]]]]]]
+    got = area.eigenfamilies(Job, step, {"tree": shifted, "text": ""})["cases"][0]["families"][0]["element"]["k"]
+    if got != ["Plus", "square", ["Times", -1, 3]]:
+        out.append(f"3 + k = square gives k = {got}")
     return out
