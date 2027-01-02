@@ -1,0 +1,118 @@
+{
+ "id": 4130,
+ "name": "size-read-a-long-line",
+ "title": "Read an expression that is one very long line",
+ "since": "2027.1",
+ "topic": "expression-size",
+ "secondary_topics": [],
+ "subtopic": "one growing expression",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Read very long expressions from a file. Ours is 1*x^1 + 2*x^2 + ... as one line of text.",
+ "text": "Read an expression that is one very long line, sizes 10,000, 100,000, 1,000,000",
+ "problem": {
+  "operation": "grow",
+  "build": {
+   "text": [
+    "multiply",
+    "k",
+    [
+     "power",
+     "x",
+     "k"
+    ]
+   ],
+   "index": "k"
+  },
+  "probe": {
+   "kind": "value",
+   "at": {
+    "x": 1
+   },
+   "modulo": 2147483647
+  },
+  "sizes": [
+   10000,
+   100000,
+   1000000
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "grow",
+     "build": {
+      "text": [
+       "multiply",
+       "k",
+       [
+        "power",
+        "x",
+        "k"
+       ]
+      ],
+      "index": "k"
+     },
+     "probe": {
+      "kind": "value",
+      "at": {
+       "x": 1
+      },
+      "modulo": 2147483647
+     },
+     "sizes": [
+      10000,
+      100000,
+      1000000
+     ]
+    }
+   ],
+   "text": [
+    "s1: Read an expression that is one very long line, sizes 10,000, 100,000, 1,000,000"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "sizes",
+  "expected": {
+   "10000": "50005000",
+   "100000": "705082706",
+   "1000000": "1784293896"
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "At x = 1 it is 1 + 2 + ... + n."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/55914584",
+  "license": "CC BY-SA 4.0",
+  "sha256": "380c4ced9ae86de9e749979a53929cf7fb70991c3ba387cc18edfacdb24fbe65"
+ },
+ "converted": "by hand"
+}

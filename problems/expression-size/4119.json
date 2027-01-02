@@ -1,0 +1,370 @@
+{
+ "id": 4119,
+ "name": "size-coefficient-of-a-symmetric-polynomial",
+ "title": "One coefficient of a polynomial of degree 8,192",
+ "since": "2027.1",
+ "topic": "expression-size",
+ "secondary_topics": [],
+ "subtopic": "one growing expression",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The coefficient of b^12 c^8 d^6 in a product of eight sums, each to the power 1,024. The author's system ran out of memory.",
+ "text": "One coefficient of a polynomial of degree 8,192, sizes 4, 32, 1,024",
+ "problem": {
+  "operation": "grow",
+  "build": {
+   "of": [
+    "multiply",
+    [
+     "power",
+     [
+      "subtract",
+      [
+       "subtract",
+       [
+        "subtract",
+        1,
+        "b"
+       ],
+       "c"
+      ],
+      "d"
+     ],
+     "n"
+    ],
+    [
+     "power",
+     [
+      "subtract",
+      [
+       "subtract",
+       [
+        "add",
+        1,
+        "b"
+       ],
+       "c"
+      ],
+      "d"
+     ],
+     "n"
+    ],
+    [
+     "power",
+     [
+      "subtract",
+      [
+       "add",
+       [
+        "subtract",
+        1,
+        "b"
+       ],
+       "c"
+      ],
+      "d"
+     ],
+     "n"
+    ],
+    [
+     "power",
+     [
+      "subtract",
+      [
+       "add",
+       1,
+       "b",
+       "c"
+      ],
+      "d"
+     ],
+     "n"
+    ],
+    [
+     "power",
+     [
+      "add",
+      [
+       "subtract",
+       [
+        "subtract",
+        1,
+        "b"
+       ],
+       "c"
+      ],
+      "d"
+     ],
+     "n"
+    ],
+    [
+     "power",
+     [
+      "add",
+      [
+       "subtract",
+       [
+        "add",
+        1,
+        "b"
+       ],
+       "c"
+      ],
+      "d"
+     ],
+     "n"
+    ],
+    [
+     "power",
+     [
+      "add",
+      [
+       "subtract",
+       1,
+       "b"
+      ],
+      "c",
+      "d"
+     ],
+     "n"
+    ],
+    [
+     "power",
+     [
+      "add",
+      1,
+      "b",
+      "c",
+      "d"
+     ],
+     "n"
+    ]
+   ]
+  },
+  "then": {
+   "operation": "coefficient",
+   "powers": {
+    "b": 12,
+    "c": 8,
+    "d": 6
+   }
+  },
+  "probe": {
+   "kind": "value",
+   "modulo": 2147483647
+  },
+  "sizes": [
+   4,
+   32,
+   1024
+  ]
+ },
+ "symbols": {
+  "b": {
+   "domain": "real"
+  },
+  "c": {
+   "domain": "real"
+  },
+  "d": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "grow",
+     "build": {
+      "of": [
+       "multiply",
+       [
+        "power",
+        [
+         "subtract",
+         [
+          "subtract",
+          [
+           "subtract",
+           1,
+           "b"
+          ],
+          "c"
+         ],
+         "d"
+        ],
+        "n"
+       ],
+       [
+        "power",
+        [
+         "subtract",
+         [
+          "subtract",
+          [
+           "add",
+           1,
+           "b"
+          ],
+          "c"
+         ],
+         "d"
+        ],
+        "n"
+       ],
+       [
+        "power",
+        [
+         "subtract",
+         [
+          "add",
+          [
+           "subtract",
+           1,
+           "b"
+          ],
+          "c"
+         ],
+         "d"
+        ],
+        "n"
+       ],
+       [
+        "power",
+        [
+         "subtract",
+         [
+          "add",
+          1,
+          "b",
+          "c"
+         ],
+         "d"
+        ],
+        "n"
+       ],
+       [
+        "power",
+        [
+         "add",
+         [
+          "subtract",
+          [
+           "subtract",
+           1,
+           "b"
+          ],
+          "c"
+         ],
+         "d"
+        ],
+        "n"
+       ],
+       [
+        "power",
+        [
+         "add",
+         [
+          "subtract",
+          [
+           "add",
+           1,
+           "b"
+          ],
+          "c"
+         ],
+         "d"
+        ],
+        "n"
+       ],
+       [
+        "power",
+        [
+         "add",
+         [
+          "subtract",
+          1,
+          "b"
+         ],
+         "c",
+         "d"
+        ],
+        "n"
+       ],
+       [
+        "power",
+        [
+         "add",
+         1,
+         "b",
+         "c",
+         "d"
+        ],
+        "n"
+       ]
+      ]
+     },
+     "then": {
+      "operation": "coefficient",
+      "powers": {
+       "b": 12,
+       "c": 8,
+       "d": 6
+      }
+     },
+     "probe": {
+      "kind": "value",
+      "modulo": 2147483647
+     },
+     "sizes": [
+      4,
+      32,
+      1024
+     ]
+    }
+   ],
+   "text": [
+    "s1: One coefficient of a polynomial of degree 8,192, sizes 4, 32, 1,024"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "sizes",
+  "expected": {
+   "4": "1553856",
+   "32": "292926949",
+   "1024": "735779609"
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Multiplied out with every power above b^12, c^8, or d^6 thrown away, with whole numbers."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/263153",
+  "license": "CC BY-SA 4.0",
+  "sha256": "e2d36bbe15e67fbb54a7328c57470a6063d20ff845b39ce1dee711a9cb75a7e9"
+ },
+ "converted": "by hand"
+}

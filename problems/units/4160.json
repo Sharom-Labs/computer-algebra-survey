@@ -1,0 +1,121 @@
+{
+ "id": 4160,
+ "name": "units-charge-in-a-field",
+ "title": "A number without a unit",
+ "since": "2027.1",
+ "topic": "units",
+ "secondary_topics": [],
+ "subtopic": "units that fit",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "q V/(k T) for one electron charge, 5 V, and 300 K; every unit cancels.",
+ "text": "quantity(1, elementary_charge)*quantity(5, volt)/(quantity(1, boltzmann_constant)*quantity(300, kelvin)) in one",
+ "problem": {
+  "operation": "calculate_units",
+  "of": [
+   "divide",
+   [
+    "multiply",
+    [
+     "quantity",
+     1,
+     "elementary_charge"
+    ],
+    [
+     "quantity",
+     5,
+     "volt"
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "quantity",
+     1,
+     "boltzmann_constant"
+    ],
+    [
+     "quantity",
+     300,
+     "kelvin"
+    ]
+   ]
+  ],
+  "in": "one"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "calculate_units",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       [
+        "quantity",
+        1,
+        "elementary_charge"
+       ],
+       [
+        "quantity",
+        5,
+        "volt"
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "quantity",
+        1,
+        "boltzmann_constant"
+       ],
+       [
+        "quantity",
+        300,
+        "kelvin"
+       ]
+      ]
+     ],
+     "in": "one"
+    }
+   ],
+   "text": [
+    "s1: quantity(1, elementary_charge)*quantity(5, volt)/(quantity(1, boltzmann_constant)*quantity(300, kelvin)) in one"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "quantity"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand from the definitions of the units; the checker does it a second time."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/20788",
+  "license": "CC BY-SA 3.0",
+  "sha256": "8f97ccb5972e90f7794dfd67c312cd58d4f1df4550ac95a48848f3e492a05712"
+ },
+ "converted": "by hand"
+}

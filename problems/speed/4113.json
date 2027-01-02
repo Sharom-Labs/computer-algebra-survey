@@ -1,0 +1,143 @@
+{
+ "id": 4113,
+ "name": "speed-matrix-of-roots",
+ "title": "Heavy: multiply matrices of square roots",
+ "since": "2027.1",
+ "topic": "speed",
+ "secondary_topics": [],
+ "subtopic": "heavy",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A 30 by 30 matrix with square roots, times another one.",
+ "text": "Multiply matrices of square roots",
+ "problem": {
+  "operation": "grow",
+  "build": {
+   "matrix": [
+    "add",
+    "p",
+    [
+     "divide",
+     [
+      "sqrt",
+      "q"
+     ],
+     [
+      "add",
+      1,
+      [
+       "sqrt",
+       "q"
+      ]
+     ]
+    ]
+   ]
+  },
+  "then": {
+   "operation": "matrix_power",
+   "power": 2
+  },
+  "sizes": [
+   30
+  ],
+  "probe": {
+   "kind": "digits",
+   "entry": [
+    1,
+    2
+   ],
+   "digits": 30
+  }
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "grow",
+     "build": {
+      "matrix": [
+       "add",
+       "p",
+       [
+        "divide",
+        [
+         "sqrt",
+         "q"
+        ],
+        [
+         "add",
+         1,
+         [
+          "sqrt",
+          "q"
+         ]
+        ]
+       ]
+      ]
+     },
+     "then": {
+      "operation": "matrix_power",
+      "power": 2
+     },
+     "sizes": [
+      30
+     ],
+     "probe": {
+      "kind": "digits",
+      "entry": [
+       1,
+       2
+      ],
+      "digits": 30
+     }
+    }
+   ],
+   "text": [
+    "s1: Multiply matrices of square roots"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "sizes",
+  "expected": {
+   "30": "872.056892866360432617013720082"
+  },
+  "timing": {
+   "class": "heavy",
+   "runs": 3,
+   "repeat_within_a_run": 1,
+   "processor_seconds": 600,
+   "megabytes": 3500
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "One entry of the product was added up with 60 digits."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/87857",
+  "license": "CC BY-SA 3.0",
+  "sha256": "ff090df2977a131c43804d65a3fd22ecbd151a41ada501366d7adcd78c67828c"
+ },
+ "converted": "by hand"
+}

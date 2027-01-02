@@ -1,0 +1,243 @@
+{
+ "id": 4162,
+ "name": "units-diffusion",
+ "title": "A diffusion coefficient in square meters per second",
+ "since": "2027.1",
+ "topic": "units",
+ "secondary_topics": [],
+ "subtopic": "units that fit",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "k T/(3 pi eta L) in m^2/s; the author's system answered in volts per tesla.",
+ "text": "quantity(1380650*10^(-29), meter^2*kilogram/(second^2*kelvin))*quantity(29315/100, kelvin)/(3*pi*quantity(89/100000, pascal*second)*quantity(2*10^(-7), meter)) in meter^2/second",
+ "problem": {
+  "operation": "calculate_units",
+  "of": [
+   "divide",
+   [
+    "multiply",
+    [
+     "quantity",
+     [
+      "multiply",
+      1380650,
+      [
+       "power",
+       10,
+       -29
+      ]
+     ],
+     [
+      "divide",
+      [
+       "multiply",
+       [
+        "power",
+        "meter",
+        2
+       ],
+       "kilogram"
+      ],
+      [
+       "multiply",
+       [
+        "power",
+        "second",
+        2
+       ],
+       "kelvin"
+      ]
+     ]
+    ],
+    [
+     "quantity",
+     [
+      "divide",
+      29315,
+      100
+     ],
+     "kelvin"
+    ]
+   ],
+   [
+    "multiply",
+    3,
+    [
+     "const",
+     "pi"
+    ],
+    [
+     "quantity",
+     [
+      "divide",
+      89,
+      100000
+     ],
+     [
+      "multiply",
+      "pascal",
+      "second"
+     ]
+    ],
+    [
+     "quantity",
+     [
+      "multiply",
+      2,
+      [
+       "power",
+       10,
+       -7
+      ]
+     ],
+     "meter"
+    ]
+   ]
+  ],
+  "in": [
+   "divide",
+   [
+    "power",
+    "meter",
+    2
+   ],
+   "second"
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "calculate_units",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       [
+        "quantity",
+        [
+         "multiply",
+         1380650,
+         [
+          "power",
+          10,
+          -29
+         ]
+        ],
+        [
+         "divide",
+         [
+          "multiply",
+          [
+           "power",
+           "meter",
+           2
+          ],
+          "kilogram"
+         ],
+         [
+          "multiply",
+          [
+           "power",
+           "second",
+           2
+          ],
+          "kelvin"
+         ]
+        ]
+       ],
+       [
+        "quantity",
+        [
+         "divide",
+         29315,
+         100
+        ],
+        "kelvin"
+       ]
+      ],
+      [
+       "multiply",
+       3,
+       [
+        "const",
+        "pi"
+       ],
+       [
+        "quantity",
+        [
+         "divide",
+         89,
+         100000
+        ],
+        [
+         "multiply",
+         "pascal",
+         "second"
+        ]
+       ],
+       [
+        "quantity",
+        [
+         "multiply",
+         2,
+         [
+          "power",
+          10,
+          -7
+         ]
+        ],
+        "meter"
+       ]
+      ]
+     ],
+     "in": [
+      "divide",
+      [
+       "power",
+       "meter",
+       2
+      ],
+      "second"
+     ]
+    }
+   ],
+   "text": [
+    "s1: quantity(1380650*10^(-29), meter^2*kilogram/(second^2*kelvin))*quantity(29315/100, kelvin)/(3*pi*quantity(89/100000, pascal*second)*quantity(2*10^(-7), meter)) in meter^2/second"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "quantity"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand from the definitions of the units; the checker does it a second time."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/45051",
+  "license": "CC BY-SA 3.0",
+  "sha256": "fd987f7d6ac813e2f934b8242c2a777d22e15598323a4c9bd547b5dd5d45792a"
+ },
+ "converted": "by hand"
+}

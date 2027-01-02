@@ -1,0 +1,119 @@
+{
+ "id": 4124,
+ "name": "size-function-applied-many-times",
+ "title": "A function applied again and again",
+ "since": "2027.1",
+ "topic": "expression-size",
+ "secondary_topics": [],
+ "subtopic": "one growing expression",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "f(f(f(...x))) written out. Ours is f(x) = 1/(1 + x), nested deeply.",
+ "text": "A function applied again and again, sizes 100, 10,000, 100,000",
+ "problem": {
+  "operation": "grow",
+  "build": {
+   "nest": [
+    "divide",
+    1,
+    [
+     "add",
+     1,
+     "z"
+    ]
+   ],
+   "start": "x"
+  },
+  "probe": {
+   "kind": "value",
+   "at": {
+    "x": 1
+   },
+   "modulo": 2147483647
+  },
+  "sizes": [
+   100,
+   10000,
+   100000
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "grow",
+     "build": {
+      "nest": [
+       "divide",
+       1,
+       [
+        "add",
+        1,
+        "z"
+       ]
+      ],
+      "start": "x"
+     },
+     "probe": {
+      "kind": "value",
+      "at": {
+       "x": 1
+      },
+      "modulo": 2147483647
+     },
+     "sizes": [
+      100,
+      10000,
+      100000
+     ]
+    }
+   ],
+   "text": [
+    "s1: A function applied again and again, sizes 100, 10,000, 100,000"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "sizes",
+  "expected": {
+   "100": "497149000",
+   "10000": "1322899142",
+   "100000": "60458250"
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out from the inside with whole numbers modulo a prime."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": "Maxima",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/68726208",
+  "license": "CC BY-SA 4.0",
+  "sha256": "304bb33adabf4397ca8e4bd432f845245f0a65565c98a562068afd9f652c65ed"
+ },
+ "converted": "by hand"
+}

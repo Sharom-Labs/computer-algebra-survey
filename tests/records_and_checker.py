@@ -21,8 +21,8 @@ def formulas(step):
     return {k: v for k, v in step.items() if isinstance(v, list) and v and isinstance(v[0], str) and v[0] in HEADS}
 
 
-def bump(e, x=None):
-    return ["add", e, ["divide", x or 1, 1000]]
+def bump(e, x=None, parts=1000):
+    return ["add", e, ["divide", x or 1, parts]]
 
 
 def spoil_value(problem, a):
@@ -33,7 +33,7 @@ def spoil_value(problem, a):
         if isinstance(a["value"], list) and a["value"][0] == "matrix":
             a["value"][1][1] = bump(a["value"][1][1])
         else:
-            a["value"] = ["multiply", a["value"], ["divide", 101, 100]] if problem["check"]["method"] == "expansion" else bump(a["value"], problem["problem"].get("variable") if problem["check"]["method"] == "antiderivative" else None)
+            a["value"] = ["multiply", a["value"], ["divide", 101, 100]] if problem["check"]["method"] == "expansion" else bump(a["value"], problem["problem"].get("variable") if problem["check"]["method"] == "antiderivative" else None, 1 if "tolerance" in problem["check"] else 1000)
     elif a["kind"] == "values":
         a["values"][0] = bump(a["values"][0])
     elif a["kind"] == "truth":
@@ -116,7 +116,7 @@ def roots(*values):
     return {"kind": "solutions", "cases": [{"solutions": [{"x": parse(v)} for v in values], "complete": True}]}
 
 
-QUADRATIC = question("solve", {"method": "solutions", "special": [{"a": "0", "known": [{"x": "-c/b"}]}]}, {k: {"domain": "real"} for k in "abcx"}, equations="[a*x^2 + b*x + c = 0]", unknowns="[x]")
+QUADRATIC = question("solve", {"method": "solutions", "special": [{"a": "0", "known": [{"x": "-c/b"}]}]}, {**{k: {"domain": "real"} for k in "abc"}, "x": {"domain": "complex"}}, equations="[a*x^2 + b*x + c = 0]", unknowns="[x]")
 # mistakes that the checker once let through: (what, question, answer, a field of the findings, what it has to be)
 ONCE_MISSED = [
     ("the last of 20 digits", question("compute", {"method": "equals", "value": "100000000000000000039"}, of="10^20 + 39"), {"kind": "value", "value": 100000000000000000038}, "correct", "no"),

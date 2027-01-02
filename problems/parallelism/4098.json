@@ -1,0 +1,223 @@
+{
+ "id": 4098,
+ "name": "parallel-integral-of-a-long-sum",
+ "title": "Integrate the terms of a sum at once",
+ "since": "2027.1",
+ "topic": "parallelism",
+ "secondary_topics": [],
+ "subtopic": "several at once",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "An integral of a sum with many terms, by integrating the terms at the same time.",
+ "text": "Integrate the terms of a sum at once: 12 questions",
+ "problem": {
+  "operation": "parallel",
+  "jobs": [
+   {
+    "operation": "integrate",
+    "of": [
+     "divide",
+     [
+      "power",
+      "z",
+      "n"
+     ],
+     [
+      "add",
+      "n",
+      1
+     ]
+    ],
+    "variable": "z",
+    "from": 0,
+    "to": 1,
+    "for": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  ],
+  "workers": 4,
+  "rounds": 1,
+  "how": "threads"
+ },
+ "symbols": {
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "threads",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "parallel",
+     "jobs": [
+      {
+       "operation": "integrate",
+       "of": [
+        "divide",
+        [
+         "power",
+         "z",
+         "n"
+        ],
+        [
+         "add",
+         "n",
+         1
+        ]
+       ],
+       "variable": "z",
+       "from": 0,
+       "to": 1,
+       "for": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      }
+     ],
+     "workers": 4,
+     "rounds": 1,
+     "how": "threads"
+    }
+   ],
+   "text": [
+    "s1: Integrate the terms of a sum at once: 12 questions, by threads"
+   ]
+  },
+  {
+   "name": "processes",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "parallel",
+     "jobs": [
+      {
+       "operation": "integrate",
+       "of": [
+        "divide",
+        [
+         "power",
+         "z",
+         "n"
+        ],
+        [
+         "add",
+         "n",
+         1
+        ]
+       ],
+       "variable": "z",
+       "from": 0,
+       "to": 1,
+       "for": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      }
+     ],
+     "workers": 4,
+     "rounds": 1,
+     "how": "processes"
+    }
+   ],
+   "text": [
+    "s1: Integrate the terms of a sum at once: 12 questions, by processes"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "parallel",
+  "jobs": [
+   {
+    "method": "equals",
+    "value": [
+     "divide",
+     1,
+     [
+      "power",
+      [
+       "add",
+       "n",
+       1
+      ],
+      2
+     ]
+    ],
+    "for": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The integral of z^n from 0 to 1 is 1/(n + 1)."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/79108",
+  "license": "CC BY-SA 3.0",
+  "sha256": "1b59280205fbe9f4789e9342167a1482cb0ff9d70fa2884edd6060c332936ac5"
+ },
+ "converted": "by hand"
+}

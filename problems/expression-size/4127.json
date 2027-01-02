@@ -1,0 +1,137 @@
+{
+ "id": 4127,
+ "name": "size-power-of-a-sum-of-six-letters",
+ "title": "A polynomial with a million terms",
+ "since": "2027.1",
+ "topic": "expression-size",
+ "secondary_topics": [],
+ "subtopic": "one growing expression",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "(x + y + z + a + b + c)^24 multiplied out, and smaller and larger powers: 10^4, 10^5, and 10^6 terms.",
+ "text": "A polynomial with a million terms, sizes 14, 24, 40",
+ "problem": {
+  "operation": "grow",
+  "build": {
+   "of": [
+    "power",
+    [
+     "add",
+     "x",
+     "y",
+     "z",
+     "a",
+     "b",
+     "c"
+    ],
+    "n"
+   ]
+  },
+  "then": {
+   "operation": "expand"
+  },
+  "probe": {
+   "kind": "terms"
+  },
+  "sizes": [
+   14,
+   24,
+   40
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  },
+  "a": {
+   "domain": "real"
+  },
+  "b": {
+   "domain": "real"
+  },
+  "c": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "grow",
+     "build": {
+      "of": [
+       "power",
+       [
+        "add",
+        "x",
+        "y",
+        "z",
+        "a",
+        "b",
+        "c"
+       ],
+       "n"
+      ]
+     },
+     "then": {
+      "operation": "expand"
+     },
+     "probe": {
+      "kind": "terms"
+     },
+     "sizes": [
+      14,
+      24,
+      40
+     ]
+    }
+   ],
+   "text": [
+    "s1: A polynomial with a million terms, sizes 14, 24, 40"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "sizes",
+  "expected": {
+   "14": "11628",
+   "24": "118755",
+   "40": "1221759"
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The n-th power of a sum of six letters has C(n + 5, 5) terms."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/55755754",
+  "license": "CC BY-SA 4.0",
+  "sha256": "2dade6e72b24274102c1b4983320096277d67c18deac3286f35516298de41a5f"
+ },
+ "converted": "by hand"
+}

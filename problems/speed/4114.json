@@ -1,0 +1,111 @@
+{
+ "id": 4114,
+ "name": "speed-sine-and-cosine-squared",
+ "title": "Everyday: a trigonometric identity",
+ "since": "2027.1",
+ "topic": "speed",
+ "secondary_topics": [],
+ "subtopic": "everyday",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "sin(x)^2 + cos(x)^2 made short.",
+ "text": "A trigonometric identity",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "add",
+   [
+    "power",
+    [
+     "sin",
+     "x"
+    ],
+    2
+   ],
+   [
+    "power",
+    [
+     "cos",
+     "x"
+    ],
+    2
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "add",
+      [
+       "power",
+       [
+        "sin",
+        "x"
+       ],
+       2
+      ],
+      [
+       "power",
+       [
+        "cos",
+        "x"
+       ],
+       2
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: A trigonometric identity"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "1",
+  "short_form": true,
+  "timing": {
+   "class": "everyday",
+   "runs": 30,
+   "repeat_within_a_run": 1000,
+   "processor_seconds": 60,
+   "megabytes": 3500
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Pythagoras."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": null,
+  "site": "trigonometry",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

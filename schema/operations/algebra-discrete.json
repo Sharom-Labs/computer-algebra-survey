@@ -27,6 +27,7 @@
  "minimal_polynomial": "Minimal polynomial of a number in the `variable`",
  "polynomial_gcd": "Greatest common divisor of polynomials",
  "polynomial_division": "Quotient and remainder of a division `by` another polynomial",
+ "continued_fraction": "The partial quotients of a number or of a rational function in the `variable`, as a list",
  "discriminant": "Discriminant of a polynomial in the `variable`",
  "simplify_logic": "An equivalent formula of logic that is as short as possible",
  "conjunctive_form": "An equivalent conjunction of clauses"

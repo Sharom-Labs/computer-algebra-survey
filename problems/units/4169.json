@@ -1,0 +1,119 @@
+{
+ "id": 4169,
+ "name": "units-pressure-and-half-powers",
+ "title": "Half powers of liters and picometers",
+ "since": "2027.1",
+ "topic": "units",
+ "secondary_topics": [],
+ "subtopic": "units that fit",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "30 GPa pm^(3/2) sqrt(40 L) in joules.",
+ "text": "quantity(30, gigapascal*picometer^(3/2))*sqrt(quantity(40, liter)) in joule",
+ "problem": {
+  "operation": "calculate_units",
+  "of": [
+   "multiply",
+   [
+    "quantity",
+    30,
+    [
+     "multiply",
+     "gigapascal",
+     [
+      "power",
+      "picometer",
+      [
+       "divide",
+       3,
+       2
+      ]
+     ]
+    ]
+   ],
+   [
+    "sqrt",
+    [
+     "quantity",
+     40,
+     "liter"
+    ]
+   ]
+  ],
+  "in": "joule"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "calculate_units",
+     "of": [
+      "multiply",
+      [
+       "quantity",
+       30,
+       [
+        "multiply",
+        "gigapascal",
+        [
+         "power",
+         "picometer",
+         [
+          "divide",
+          3,
+          2
+         ]
+        ]
+       ]
+      ],
+      [
+       "sqrt",
+       [
+        "quantity",
+        40,
+        "liter"
+       ]
+      ]
+     ],
+     "in": "joule"
+    }
+   ],
+   "text": [
+    "s1: quantity(30, gigapascal*picometer^(3/2))*sqrt(quantity(40, liter)) in joule"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "quantity"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand from the definitions of the units; the checker does it a second time."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/224621",
+  "license": "CC BY-SA 4.0",
+  "sha256": "94a73901f49fc63aee2091e179f1b511a3e8674a9989f23b5437e14b6f88c113"
+ },
+ "converted": "by hand"
+}
