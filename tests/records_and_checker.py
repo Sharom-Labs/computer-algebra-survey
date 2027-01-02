@@ -38,7 +38,7 @@ def spoil_value(problem, a):
         if isinstance(a["value"], list) and a["value"][0] == "matrix":
             a["value"][1][1] = bump(a["value"][1][1])
         else:
-            a["value"] = ["multiply", a["value"], ["divide", 101, 100]] if problem["check"]["method"] == "expansion" else bump(a["value"], problem["problem"].get("variable") if problem["check"]["method"] == "antiderivative" else None, 1 if "tolerance" in problem["check"] else 1000)
+            a["value"] = ["multiply", a["value"], ["divide", 101, 100]] if problem["check"]["method"] == "expansion" else bump(a["value"], problem["problem"].get("variable") if problem["check"]["method"] == "antiderivative" else problem["problem"]["coordinates"][1] if problem["check"]["method"] == "potential" else None, 1 if "tolerance" in problem["check"] else 1000)
     elif a["kind"] == "values":
         a["values"][0] = bump(a["values"][0])
     elif a["kind"] == "truth":
