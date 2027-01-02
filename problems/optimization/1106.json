@@ -1,0 +1,170 @@
+{
+ "id": 1106,
+ "name": "least-value-at-the-ends",
+ "title": "Least value of a cubic on an interval",
+ "since": "2027.1",
+ "topic": "optimization",
+ "secondary_topics": [],
+ "subtopic": "interval",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "1, at x = 0 and at x = 3.",
+ "text": "minimize x^3/3 - 2*x^2 + 3*x + 1 over x with x >= 0, x <= 7/2",
+ "problem": {
+  "operation": "minimize",
+  "of": [
+   "add",
+   [
+    "subtract",
+    [
+     "divide",
+     [
+      "power",
+      "x",
+      3
+     ],
+     3
+    ],
+    [
+     "multiply",
+     2,
+     [
+      "power",
+      "x",
+      2
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    3,
+    "x"
+   ],
+   1
+  ],
+  "constraints": [
+   "list",
+   [
+    "ge",
+    "x",
+    0
+   ],
+   [
+    "le",
+    "x",
+    [
+     "divide",
+     7,
+     2
+    ]
+   ]
+  ],
+  "variables": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "minimize",
+     "of": [
+      "add",
+      [
+       "subtract",
+       [
+        "divide",
+        [
+         "power",
+         "x",
+         3
+        ],
+        3
+       ],
+       [
+        "multiply",
+        2,
+        [
+         "power",
+         "x",
+         2
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       3,
+       "x"
+      ],
+      1
+     ],
+     "constraints": [
+      "list",
+      [
+       "ge",
+       "x",
+       0
+      ],
+      [
+       "le",
+       "x",
+       [
+        "divide",
+        7,
+        2
+       ]
+      ]
+     ],
+     "variables": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: minimize x^3/3 - 2*x^2 + 3*x + 1 over x with x >= 0, x <= 7/2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "optimum",
+  "value": "1"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "One of the two places is an end of the interval.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/39192643",
+  "license": "CC BY-SA 4.0",
+  "sha256": "3df22b48e6d3245b4edbb793d7c15ad485393e4e15926ad8eb94431d23d8d8f6"
+ },
+ "converted": "by hand"
+}

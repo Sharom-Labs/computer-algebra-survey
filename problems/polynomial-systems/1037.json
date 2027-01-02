@@ -1,0 +1,201 @@
+{
+ "id": 1037,
+ "name": "double-point-counted-once",
+ "title": "Three quadrics with a common double point",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "multiplicity",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "Five points; three of them count twice.",
+ "text": "solve x^2 + y + z = 1, x + y^2 + z = 1, x + y + z^2 = 1 for x, y, z",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      "x",
+      2
+     ],
+     "y",
+     "z"
+    ],
+    1
+   ],
+   [
+    "eq",
+    [
+     "add",
+     "x",
+     [
+      "power",
+      "y",
+      2
+     ],
+     "z"
+    ],
+    1
+   ],
+   [
+    "eq",
+    [
+     "add",
+     "x",
+     "y",
+     [
+      "power",
+      "z",
+      2
+     ]
+    ],
+    1
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         "x",
+         2
+        ],
+        "y",
+        "z"
+       ],
+       1
+      ],
+      [
+       "eq",
+       [
+        "add",
+        "x",
+        [
+         "power",
+         "y",
+         2
+        ],
+        "z"
+       ],
+       1
+      ],
+      [
+       "eq",
+       [
+        "add",
+        "x",
+        "y",
+        [
+         "power",
+         "z",
+         2
+        ]
+       ],
+       1
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x^2 + y + z = 1, x + y^2 + z = 1, x + y + z^2 = 1 for x, y, z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "known": [
+   {
+    "x": "1",
+    "y": "0",
+    "z": "0"
+   },
+   {
+    "x": "0",
+    "y": "1",
+    "z": "0"
+   },
+   {
+    "x": "0",
+    "y": "0",
+    "z": "1"
+   },
+   {
+    "x": "-1 + sqrt(2)",
+    "y": "-1 + sqrt(2)",
+    "z": "-1 + sqrt(2)"
+   },
+   {
+    "x": "-1 - sqrt(2)",
+    "y": "-1 - sqrt(2)",
+    "z": "-1 - sqrt(2)"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

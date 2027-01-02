@@ -1,0 +1,103 @@
+{
+ "id": 1082,
+ "name": "discriminant-of-cubic",
+ "title": "Discriminant of x^3 + p x + q",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "discriminant",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "-4p^3 - 27q^2.",
+ "text": "discriminant x^3 + p*x + q, letter x",
+ "problem": {
+  "operation": "discriminant",
+  "of": [
+   "add",
+   [
+    "power",
+    "x",
+    3
+   ],
+   [
+    "multiply",
+    "p",
+    "x"
+   ],
+   "q"
+  ],
+  "variable": "x"
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "p": {
+   "domain": "complex"
+  },
+  "q": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "discriminant",
+     "of": [
+      "add",
+      [
+       "power",
+       "x",
+       3
+      ],
+      [
+       "multiply",
+       "p",
+       "x"
+      ],
+      "q"
+     ],
+     "variable": "x"
+    }
+   ],
+   "text": [
+    "s1: discriminant x^3 + p*x + q, letter x"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "-4*p^3 - 27*q^2"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "For three real roots it has to be positive, for example p = -1 and q = 0.",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

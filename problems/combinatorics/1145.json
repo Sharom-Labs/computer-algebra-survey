@@ -1,0 +1,131 @@
+{
+ "id": 1145,
+ "name": "count-solutions-with-sum-100",
+ "title": "How many solutions has 2 x + 3 y + z = 100?",
+ "since": "2027.1",
+ "topic": "combinatorics",
+ "secondary_topics": [
+  "number-theory"
+ ],
+ "subtopic": "counting",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "784 solutions in positive whole numbers.",
+ "text": "count the solutions of 2*x + 3*y + z = 100 for x, y, z",
+ "problem": {
+  "operation": "count_solutions",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      2,
+      "x"
+     ],
+     [
+      "multiply",
+      3,
+      "y"
+     ],
+     "z"
+    ],
+    100
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "integer",
+   "sign": "positive"
+  },
+  "y": {
+   "domain": "integer",
+   "sign": "positive"
+  },
+  "z": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "count_solutions",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         2,
+         "x"
+        ],
+        [
+         "multiply",
+         3,
+         "y"
+        ],
+        "z"
+       ],
+       100
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: count the solutions of 2*x + 3*y + z = 100 for x, y, z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "exact",
+  "value": "784"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/10562",
+  "license": "CC BY-SA 3.0",
+  "sha256": "18caf2628d3796f24fada6cbb6d24866dece674ac897d611065df21b4a10d8fd"
+ },
+ "converted": "by hand"
+}

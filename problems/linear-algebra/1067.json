@@ -1,0 +1,110 @@
+{
+ "id": 1067,
+ "name": "rows-with-common-relation",
+ "title": "Kernel of a matrix with two free columns",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "kernel",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "Two independent vectors.",
+ "text": "nullspace matrix([1, 2, 2, 2], [2, 4, 6, 8], [3, 6, 8, 10])",
+ "problem": {
+  "operation": "nullspace",
+  "of": [
+   "matrix",
+   [
+    "list",
+    1,
+    2,
+    2,
+    2
+   ],
+   [
+    "list",
+    2,
+    4,
+    6,
+    8
+   ],
+   [
+    "list",
+    3,
+    6,
+    8,
+    10
+   ]
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "nullspace",
+     "of": [
+      "matrix",
+      [
+       "list",
+       1,
+       2,
+       2,
+       2
+      ],
+      [
+       "list",
+       2,
+       4,
+       6,
+       8
+      ],
+      [
+       "list",
+       3,
+       6,
+       8,
+       10
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: nullspace matrix([1, 2, 2, 2], [2, 4, 6, 8], [3, 6, 8, 10])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "kernel"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker multiplies with the matrix and compares the number of vectors with the rank."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

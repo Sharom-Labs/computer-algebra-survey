@@ -1,0 +1,103 @@
+{
+ "id": 1171,
+ "name": "absorption-is-not-a-disjunction",
+ "title": "Are x or (x and y) and x or y the same?",
+ "since": "2027.1",
+ "topic": "sets-and-logic",
+ "secondary_topics": [],
+ "subtopic": "equivalence",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "No: they differ if x is false and y is true.",
+ "text": "is it true: iff((x or x and y), (x or y))",
+ "problem": {
+  "operation": "decide",
+  "claim": [
+   "iff",
+   [
+    "or",
+    "x",
+    [
+     "and",
+     "x",
+     "y"
+    ]
+   ],
+   [
+    "or",
+    "x",
+    "y"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "boolean"
+  },
+  "y": {
+   "domain": "boolean"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "decide",
+     "claim": [
+      "iff",
+      [
+       "or",
+       "x",
+       [
+        "and",
+        "x",
+        "y"
+       ]
+      ],
+      [
+       "or",
+       "x",
+       "y"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: is it true: iff((x or x and y), (x or y))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "truth",
+  "value": false
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/47850357",
+  "license": "CC BY-SA 3.0",
+  "sha256": "2e5ca2b46503ed3c39b7fdd138d0bd0ca37329affce87dc5f2fed09684948d9d"
+ },
+ "converted": "by hand"
+}

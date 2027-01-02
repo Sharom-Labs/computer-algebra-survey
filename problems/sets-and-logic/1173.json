@@ -1,0 +1,116 @@
+{
+ "id": 1173,
+ "name": "three-terms-to-one-disjunction",
+ "title": "Simplify three terms with two letters",
+ "since": "2027.1",
+ "topic": "sets-and-logic",
+ "secondary_topics": [],
+ "subtopic": "simplifying formulas",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "x or y.",
+ "text": "simplify logic (x and y or x and not y or not x and y)",
+ "problem": {
+  "operation": "simplify_logic",
+  "of": [
+   "or",
+   [
+    "and",
+    "x",
+    "y"
+   ],
+   [
+    "and",
+    "x",
+    [
+     "not",
+     "y"
+    ]
+   ],
+   [
+    "and",
+    [
+     "not",
+     "x"
+    ],
+    "y"
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "boolean"
+  },
+  "y": {
+   "domain": "boolean"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify_logic",
+     "of": [
+      "or",
+      [
+       "and",
+       "x",
+       "y"
+      ],
+      [
+       "and",
+       "x",
+       [
+        "not",
+        "y"
+       ]
+      ],
+      [
+       "and",
+       [
+        "not",
+        "x"
+       ],
+       "y"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify logic (x and y or x and not y or not x and y)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "logic",
+  "letters": 2
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

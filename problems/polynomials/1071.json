@@ -1,0 +1,139 @@
+{
+ "id": 1071,
+ "name": "irreducible-of-degree-nine",
+ "title": "A polynomial of degree 9 that can't be factored",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [],
+ "subtopic": "factoring",
+ "difficulties": [
+  "no answer exists"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "It stays as it is.",
+ "text": "factor x^9 - 6*x^6 + 282*x^3 - 8",
+ "problem": {
+  "operation": "factor",
+  "of": [
+   "subtract",
+   [
+    "add",
+    [
+     "subtract",
+     [
+      "power",
+      "x",
+      9
+     ],
+     [
+      "multiply",
+      6,
+      [
+       "power",
+       "x",
+       6
+      ]
+     ]
+    ],
+    [
+     "multiply",
+     282,
+     [
+      "power",
+      "x",
+      3
+     ]
+    ]
+   ],
+   8
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "factor",
+     "of": [
+      "subtract",
+      [
+       "add",
+       [
+        "subtract",
+        [
+         "power",
+         "x",
+         9
+        ],
+        [
+         "multiply",
+         6,
+         [
+          "power",
+          "x",
+          6
+         ]
+        ]
+       ],
+       [
+        "multiply",
+        282,
+        [
+         "power",
+         "x",
+         3
+        ]
+       ]
+      ],
+      8
+     ]
+    }
+   ],
+   "text": [
+    "s1: factor x^9 - 6*x^6 + 282*x^3 - 8"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "factored",
+  "factors": [
+   [
+    "x^9 - 6*x^6 + 282*x^3 - 8",
+    1
+   ]
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "PARI/GP",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/4214793",
+  "license": "CC BY-SA 4.0",
+  "sha256": "518e3b2faaae718032924fbd866d279981a7c79ce07bbc55eb2cead7213f61cf"
+ },
+ "converted": "by hand"
+}

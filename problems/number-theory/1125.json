@@ -1,0 +1,141 @@
+{
+ "id": 1125,
+ "name": "pell-61",
+ "title": "Smallest solution of x^2 - 61 y^2 = 1",
+ "since": "2027.1",
+ "topic": "number-theory",
+ "secondary_topics": [],
+ "subtopic": "Pell's equation",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "x = 1766319049 and y = 226153980, the only positive solution with x below 10^10.",
+ "text": "solve x^2 - 61*y^2 = 1 for x, y",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "power",
+      "x",
+      2
+     ],
+     [
+      "multiply",
+      61,
+      [
+       "power",
+       "y",
+       2
+      ]
+     ]
+    ],
+    1
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "integer",
+   "sign": "positive"
+  },
+  "y": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "lt",
+   "x",
+   10000000000
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "power",
+         "x",
+         2
+        ],
+        [
+         "multiply",
+         61,
+         [
+          "power",
+          "y",
+          2
+         ]
+        ]
+       ],
+       1
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x^2 - 61*y^2 = 1 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "integer_solutions",
+  "known": [
+   {
+    "x": "1766319049",
+    "y": "226153980"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "Wikipedia: Pell's equation",
+  "url": "https://en.wikipedia.org/wiki/Pell%27s_equation",
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

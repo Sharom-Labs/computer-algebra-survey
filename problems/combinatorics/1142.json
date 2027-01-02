@@ -1,0 +1,134 @@
+{
+ "id": 1142,
+ "name": "involutions-of-twenty",
+ "title": "Permutations of twenty that are their own inverse",
+ "since": "2027.1",
+ "topic": "combinatorics",
+ "secondary_topics": [],
+ "subtopic": "permutations",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "23758664096. The question is about listing them; the number 20 and the sum are ours.",
+ "text": "sum factorial(20)/(2^k*factorial(k)*factorial(20 - 2*k)) for k from 0 to 10",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "divide",
+   [
+    "factorial",
+    20
+   ],
+   [
+    "multiply",
+    [
+     "power",
+     2,
+     "k"
+    ],
+    [
+     "factorial",
+     "k"
+    ],
+    [
+     "factorial",
+     [
+      "subtract",
+      20,
+      [
+       "multiply",
+       2,
+       "k"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "variable": "k",
+  "from": 0,
+  "to": 10
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "divide",
+      [
+       "factorial",
+       20
+      ],
+      [
+       "multiply",
+       [
+        "power",
+        2,
+        "k"
+       ],
+       [
+        "factorial",
+        "k"
+       ],
+       [
+        "factorial",
+        [
+         "subtract",
+         20,
+         [
+          "multiply",
+          2,
+          "k"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "variable": "k",
+     "from": 0,
+     "to": 10
+    }
+   ],
+   "text": [
+    "s1: sum factorial(20)/(2^k*factorial(k)*factorial(20 - 2*k)) for k from 0 to 10"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "exact",
+  "value": "23758664096"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/173039",
+  "license": "CC BY-SA 4.0",
+  "sha256": "403a62039275e3129b8131e18fb54ec7765337adf9a74d114d1efdffdbe23b93"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,152 @@
+{
+ "id": 1041,
+ "name": "four-absolute-values",
+ "title": "An inequality with four absolute values",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "absolute values",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "True.",
+ "text": "is it true: abs(x) + abs(x + h + s) >= abs(x + s) + abs(x + h)",
+ "problem": {
+  "operation": "decide",
+  "claim": [
+   "ge",
+   [
+    "add",
+    [
+     "abs",
+     "x"
+    ],
+    [
+     "abs",
+     [
+      "add",
+      "x",
+      "h",
+      "s"
+     ]
+    ]
+   ],
+   [
+    "add",
+    [
+     "abs",
+     [
+      "add",
+      "x",
+      "s"
+     ]
+    ],
+    [
+     "abs",
+     [
+      "add",
+      "x",
+      "h"
+     ]
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "h": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "s": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "decide",
+     "claim": [
+      "ge",
+      [
+       "add",
+       [
+        "abs",
+        "x"
+       ],
+       [
+        "abs",
+        [
+         "add",
+         "x",
+         "h",
+         "s"
+        ]
+       ]
+      ],
+      [
+       "add",
+       [
+        "abs",
+        [
+         "add",
+         "x",
+         "s"
+        ]
+       ],
+       [
+        "abs",
+        [
+         "add",
+         "x",
+         "h"
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: is it true: abs(x) + abs(x + h + s) >= abs(x + s) + abs(x + h)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "truth",
+  "value": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "The absolute value is convex, and x + h and x + s lie between x and x + h + s with the same sum.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/311624",
+  "license": "CC BY-SA 3.0",
+  "sha256": "707825f55077245868d9159ea56c6acdfed0c830eec0066eb07b97861aba2234"
+ },
+ "converted": "by hand"
+}

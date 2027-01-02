@@ -1,0 +1,134 @@
+{
+ "id": 1015,
+ "name": "cosh-half-over-x",
+ "title": "Where cosh(x/2)/x is sqrt(2)",
+ "since": "2027.1",
+ "topic": "equations",
+ "secondary_topics": [],
+ "subtopic": "no formula",
+ "difficulties": [
+  "no answer exists"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The smaller of the two solutions, near 0.77, as a number.",
+ "text": "solve cosh(x/2)/x = sqrt(2) for x numerically from 1",
+ "problem": {
+  "operation": "solve_numerically",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "divide",
+     [
+      "cosh",
+      [
+       "divide",
+       "x",
+       2
+      ]
+     ],
+     "x"
+    ],
+    [
+     "sqrt",
+     2
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ],
+  "start": [
+   "list",
+   1
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_numerically",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "divide",
+        [
+         "cosh",
+         [
+          "divide",
+          "x",
+          2
+         ]
+        ],
+        "x"
+       ],
+       [
+        "sqrt",
+        2
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ],
+     "start": [
+      "list",
+      1
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve cosh(x/2)/x = sqrt(2) for x numerically from 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "known": [
+   {
+    "x": "0.75858229952537718426092221064808"
+   }
+  ],
+  "tolerance": 1e-12
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "There is no formula. cosh(x/2) is convex, so a line through 0 meets it at most twice.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/4694",
+  "license": "CC BY-SA 3.0",
+  "sha256": "f36951b57a70249bb2922d274cac8c0899d3771adcd92afa1ea318222a86e874"
+ },
+ "converted": "by hand"
+}

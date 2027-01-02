@@ -1,0 +1,173 @@
+{
+ "id": 1157,
+ "name": "savings-rate-growth-model",
+ "title": "k(t+1) = (1 - a) k(t)^a",
+ "since": "2027.1",
+ "topic": "recurrences",
+ "secondary_topics": [],
+ "subtopic": "nonlinear",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "(1 - a)^((1 - a^n)/(1 - a)) k0^(a^n).",
+ "text": "solve k(n + 1) = (1 - a)*k(n)^a for k, k(0) = k0",
+ "problem": {
+  "operation": "solve_recurrence",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "k",
+     [
+      "add",
+      "n",
+      1
+     ]
+    ],
+    [
+     "multiply",
+     [
+      "subtract",
+      1,
+      "a"
+     ],
+     [
+      "power",
+      [
+       "call",
+       "k",
+       "n"
+      ],
+      "a"
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "k"
+  ],
+  "variable": "n",
+  "initial": [
+   [
+    "k",
+    0,
+    0,
+    "k0"
+   ]
+  ]
+ },
+ "symbols": {
+  "n": {
+   "domain": "natural"
+  },
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "k0": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [
+  "k"
+ ],
+ "assume": [
+  [
+   "lt",
+   "a",
+   1
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_recurrence",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "k",
+        [
+         "add",
+         "n",
+         1
+        ]
+       ],
+       [
+        "multiply",
+        [
+         "subtract",
+         1,
+         "a"
+        ],
+        [
+         "power",
+         [
+          "call",
+          "k",
+          "n"
+         ],
+         "a"
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "k"
+     ],
+     "variable": "n",
+     "initial": [
+      [
+       "k",
+       0,
+       0,
+       "k0"
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve k(n + 1) = (1 - a)*k(n)^a for k, k(0) = k0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "recurrence",
+  "constants": 0,
+  "from": 0
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the formula into the recurrence and the start values."
+ },
+ "notes": "The logarithm turns it into a linear recurrence.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/39245",
+  "license": "CC BY-SA 4.0",
+  "sha256": "a5159132efdea6aabf1915dde36dbeeec910d0a64c3626bb2179a4ec54a46be6"
+ },
+ "converted": "by hand"
+}

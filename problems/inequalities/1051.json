@@ -1,0 +1,181 @@
+{
+ "id": 1051,
+ "name": "almost-motzkin-polynomial",
+ "title": "A polynomial that is negative only in a small region",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "polynomial",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "tests": "Tests whether a small region with negative values is found.",
+ "wanted": "False: at x = y = 1 the value is -1/100.",
+ "text": "is it true: x^4*y^2 + x^2*y^4 + 1 - 301*x^2*y^2/100 >= 0",
+ "problem": {
+  "operation": "decide",
+  "claim": [
+   "ge",
+   [
+    "subtract",
+    [
+     "add",
+     [
+      "multiply",
+      [
+       "power",
+       "x",
+       4
+      ],
+      [
+       "power",
+       "y",
+       2
+      ]
+     ],
+     [
+      "multiply",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "power",
+       "y",
+       4
+      ]
+     ],
+     1
+    ],
+    [
+     "divide",
+     [
+      "multiply",
+      301,
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "power",
+       "y",
+       2
+      ]
+     ],
+     100
+    ]
+   ],
+   0
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "decide",
+     "claim": [
+      "ge",
+      [
+       "subtract",
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "power",
+          "x",
+          4
+         ],
+         [
+          "power",
+          "y",
+          2
+         ]
+        ],
+        [
+         "multiply",
+         [
+          "power",
+          "x",
+          2
+         ],
+         [
+          "power",
+          "y",
+          4
+         ]
+        ],
+        1
+       ],
+       [
+        "divide",
+        [
+         "multiply",
+         301,
+         [
+          "power",
+          "x",
+          2
+         ],
+         [
+          "power",
+          "y",
+          2
+         ]
+        ],
+        100
+       ]
+      ],
+      0
+     ]
+    }
+   ],
+   "text": [
+    "s1: is it true: x^4*y^2 + x^2*y^4 + 1 - 301*x^2*y^2/100 >= 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "truth",
+  "value": false
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

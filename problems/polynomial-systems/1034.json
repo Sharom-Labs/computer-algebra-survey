@@ -1,0 +1,163 @@
+{
+ "id": 1034,
+ "name": "circle-and-parabola",
+ "title": "A circle and a parabola",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [],
+ "subtopic": "real solutions",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "Four points.",
+ "text": "solve x^2 + y^2 = 5, y = x^2 - 3 for x, y",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "power",
+      "x",
+      2
+     ],
+     [
+      "power",
+      "y",
+      2
+     ]
+    ],
+    5
+   ],
+   [
+    "eq",
+    "y",
+    [
+     "subtract",
+     [
+      "power",
+      "x",
+      2
+     ],
+     3
+    ]
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x",
+   "y"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "power",
+         "x",
+         2
+        ],
+        [
+         "power",
+         "y",
+         2
+        ]
+       ],
+       5
+      ],
+      [
+       "eq",
+       "y",
+       [
+        "subtract",
+        [
+         "power",
+         "x",
+         2
+        ],
+        3
+       ]
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x^2 + y^2 = 5, y = x^2 - 3 for x, y"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "known": [
+   {
+    "x": "1",
+    "y": "-2"
+   },
+   {
+    "x": "-1",
+    "y": "-2"
+   },
+   {
+    "x": "2",
+    "y": "1"
+   },
+   {
+    "x": "-2",
+    "y": "1"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

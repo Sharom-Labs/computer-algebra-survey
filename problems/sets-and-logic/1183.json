@@ -1,0 +1,133 @@
+{
+ "id": 1183,
+ "name": "when-is-there-a-real-root",
+ "title": "When does a quadratic have a real root?",
+ "since": "2027.1",
+ "topic": "sets-and-logic",
+ "secondary_topics": [
+  "inequalities"
+ ],
+ "subtopic": "quantifiers",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "b^2 >= 4c.",
+ "text": "when are there real x with x^2 + b*x + c = 0",
+ "problem": {
+  "operation": "exists",
+  "claim": [
+   "eq",
+   [
+    "add",
+    [
+     "power",
+     "x",
+     2
+    ],
+    [
+     "multiply",
+     "b",
+     "x"
+    ],
+    "c"
+   ],
+   0
+  ],
+  "variables": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "b": {
+   "domain": "real"
+  },
+  "c": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "exists",
+     "claim": [
+      "eq",
+      [
+       "add",
+       [
+        "power",
+        "x",
+        2
+       ],
+       [
+        "multiply",
+        "b",
+        "x"
+       ],
+       "c"
+      ],
+      0
+     ],
+     "variables": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: when are there real x with x^2 + b*x + c = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "condition",
+  "value": "b^2 >= 4*c",
+  "points": [
+   {
+    "b": "2",
+    "c": "1"
+   },
+   {
+    "b": "0",
+    "c": "0"
+   },
+   {
+    "b": "-2",
+    "c": "1"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

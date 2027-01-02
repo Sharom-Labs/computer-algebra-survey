@@ -1,0 +1,145 @@
+{
+ "id": 1117,
+ "name": "riddle-with-three-prices",
+ "title": "411 x + 295 y + 161 z = 3200 in positive whole numbers",
+ "since": "2027.1",
+ "topic": "number-theory",
+ "secondary_topics": [],
+ "subtopic": "linear",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "x = 4, y = 2, z = 6.",
+ "text": "solve 411*x + 295*y + 161*z = 3200 for x, y, z",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      411,
+      "x"
+     ],
+     [
+      "multiply",
+      295,
+      "y"
+     ],
+     [
+      "multiply",
+      161,
+      "z"
+     ]
+    ],
+    3200
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "integer",
+   "sign": "positive"
+  },
+  "y": {
+   "domain": "integer",
+   "sign": "positive"
+  },
+  "z": {
+   "domain": "integer",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         411,
+         "x"
+        ],
+        [
+         "multiply",
+         295,
+         "y"
+        ],
+        [
+         "multiply",
+         161,
+         "z"
+        ]
+       ],
+       3200
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 411*x + 295*y + 161*z = 3200 for x, y, z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "integer_solutions",
+  "known": [
+   {
+    "x": "4",
+    "y": "2",
+    "z": "6"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/46013884",
+  "license": "CC BY-SA 3.0",
+  "sha256": "603a21882fba224fac656393df6d7c8d8fc561465eee00ac74537442cdeccd19"
+ },
+ "converted": "by hand"
+}

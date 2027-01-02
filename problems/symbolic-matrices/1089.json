@@ -1,0 +1,95 @@
+{
+ "id": 1089,
+ "name": "powers-of-a-jordan-block",
+ "title": "nth power of a matrix that can't be diagonalized",
+ "since": "2027.1",
+ "topic": "symbolic-matrices",
+ "secondary_topics": [],
+ "subtopic": "powers",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "2^n on the diagonal, and n 2^(n - 1) in the corner.",
+ "text": "power n of matrix([2, 1], [0, 2])",
+ "problem": {
+  "operation": "matrix_power",
+  "of": [
+   "matrix",
+   [
+    "list",
+    2,
+    1
+   ],
+   [
+    "list",
+    0,
+    2
+   ]
+  ],
+  "exponent": "n"
+ },
+ "symbols": {
+  "n": {
+   "domain": "natural"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "matrix_power",
+     "of": [
+      "matrix",
+      [
+       "list",
+       2,
+       1
+      ],
+      [
+       "list",
+       0,
+       2
+      ]
+     ],
+     "exponent": "n"
+    }
+   ],
+   "text": [
+    "s1: power n of matrix([2, 1], [0, 2])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "matrix",
+  "value": "matrix([2^n, n*2^(n - 1)], [0, 2^n])"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

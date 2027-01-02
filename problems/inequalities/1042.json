@@ -1,0 +1,206 @@
+{
+ "id": 1042,
+ "name": "three-numbers-above-golden-ratio",
+ "title": "Three numbers above the golden ratio",
+ "since": "2027.1",
+ "topic": "inequalities",
+ "secondary_topics": [],
+ "subtopic": "polynomial",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "True.",
+ "text": "is it true: a*b*c*(a + b + c) > 3*a*b*c + a*b + b*c + c*a",
+ "problem": {
+  "operation": "decide",
+  "claim": [
+   "gt",
+   [
+    "multiply",
+    "a",
+    "b",
+    "c",
+    [
+     "add",
+     "a",
+     "b",
+     "c"
+    ]
+   ],
+   [
+    "add",
+    [
+     "multiply",
+     3,
+     "a",
+     "b",
+     "c"
+    ],
+    [
+     "multiply",
+     "a",
+     "b"
+    ],
+    [
+     "multiply",
+     "b",
+     "c"
+    ],
+    [
+     "multiply",
+     "c",
+     "a"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "b": {
+   "domain": "real",
+   "sign": "positive"
+  },
+  "c": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [
+  [
+   "gt",
+   "a",
+   [
+    "divide",
+    [
+     "add",
+     1,
+     [
+      "sqrt",
+      5
+     ]
+    ],
+    2
+   ]
+  ],
+  [
+   "gt",
+   "b",
+   [
+    "divide",
+    [
+     "add",
+     1,
+     [
+      "sqrt",
+      5
+     ]
+    ],
+    2
+   ]
+  ],
+  [
+   "gt",
+   "c",
+   [
+    "divide",
+    [
+     "add",
+     1,
+     [
+      "sqrt",
+      5
+     ]
+    ],
+    2
+   ]
+  ]
+ ],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "decide",
+     "claim": [
+      "gt",
+      [
+       "multiply",
+       "a",
+       "b",
+       "c",
+       [
+        "add",
+        "a",
+        "b",
+        "c"
+       ]
+      ],
+      [
+       "add",
+       [
+        "multiply",
+        3,
+        "a",
+        "b",
+        "c"
+       ],
+       [
+        "multiply",
+        "a",
+        "b"
+       ],
+       [
+        "multiply",
+        "b",
+        "c"
+       ],
+       [
+        "multiply",
+        "c",
+        "a"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: is it true: a*b*c*(a + b + c) > 3*a*b*c + a*b + b*c + c*a"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "truth",
+  "value": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "For each of the numbers a^2 > a + 1; multiply by the other two and add.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/56304",
+  "license": "CC BY-SA 3.0",
+  "sha256": "1fc12bee1f4247e76544a8d9b66b0a64b5abfc85d2fd21788c57f7c400a0405f"
+ },
+ "converted": "by hand"
+}

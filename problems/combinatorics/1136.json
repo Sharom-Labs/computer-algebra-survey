@@ -1,0 +1,210 @@
+{
+ "id": 1136,
+ "name": "words-with-even-and-odd-runs",
+ "title": "Words of 55 letters with runs of a given parity",
+ "since": "2027.1",
+ "topic": "combinatorics",
+ "secondary_topics": [],
+ "subtopic": "generating functions",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The coefficient of x^55: 2174457329, the number of words of a and b in which every run of a has even and every run of b odd length.",
+ "text": "coefficient of x^55 in (1 + x^2/(1 - x^2))*(1 + x/(1 - x^2))/(1 - x^3/(1 - x^2)^2)",
+ "problem": {
+  "operation": "coefficient",
+  "of": [
+   "divide",
+   [
+    "multiply",
+    [
+     "add",
+     1,
+     [
+      "divide",
+      [
+       "power",
+       "x",
+       2
+      ],
+      [
+       "subtract",
+       1,
+       [
+        "power",
+        "x",
+        2
+       ]
+      ]
+     ]
+    ],
+    [
+     "add",
+     1,
+     [
+      "divide",
+      "x",
+      [
+       "subtract",
+       1,
+       [
+        "power",
+        "x",
+        2
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "subtract",
+    1,
+    [
+     "divide",
+     [
+      "power",
+      "x",
+      3
+     ],
+     [
+      "power",
+      [
+       "subtract",
+       1,
+       [
+        "power",
+        "x",
+        2
+       ]
+      ],
+      2
+     ]
+    ]
+   ]
+  ],
+  "variable": "x",
+  "power": 55
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "coefficient",
+     "of": [
+      "divide",
+      [
+       "multiply",
+       [
+        "add",
+        1,
+        [
+         "divide",
+         [
+          "power",
+          "x",
+          2
+         ],
+         [
+          "subtract",
+          1,
+          [
+           "power",
+           "x",
+           2
+          ]
+         ]
+        ]
+       ],
+       [
+        "add",
+        1,
+        [
+         "divide",
+         "x",
+         [
+          "subtract",
+          1,
+          [
+           "power",
+           "x",
+           2
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "subtract",
+       1,
+       [
+        "divide",
+        [
+         "power",
+         "x",
+         3
+        ],
+        [
+         "power",
+         [
+          "subtract",
+          1,
+          [
+           "power",
+           "x",
+           2
+          ]
+         ],
+         2
+        ]
+       ]
+      ]
+     ],
+     "variable": "x",
+     "power": 55
+    }
+   ],
+   "text": [
+    "s1: coefficient of x^55 in (1 + x^2/(1 - x^2))*(1 + x/(1 - x^2))/(1 - x^3/(1 - x^2)^2)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "exact",
+  "value": "2174457329"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Maple",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/244688",
+  "license": "CC BY-SA 3.0",
+  "sha256": "ceb1fe5a36eebb9529af5b051e5346c3f5ed68ac54e8fe2d2c3f67788c1a2689"
+ },
+ "converted": "by hand"
+}

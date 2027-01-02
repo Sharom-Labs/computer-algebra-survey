@@ -284,6 +284,8 @@ def _findings(problem, way, answer):
 
     if method == "truth":
         return found("yes") if v is check["value"] else found("no", correct_why=f"said {str(v).lower()}")
+    if method == "no_closed_form" and goal["operation"] == "solve_recurrence":
+        return METHODS["recurrence"](problem, check, goal, answer, points)  # a formula can be put in
     if method == "no_closed_form":
         u = goal["unknowns"][1]
         flat = [x for c in answer.get("cases", []) for x in c.get("solutions", [])]

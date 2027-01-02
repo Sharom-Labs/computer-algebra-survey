@@ -1,0 +1,71 @@
+{
+ "id": 1126,
+ "name": "strong-pseudoprime",
+ "title": "Is 3215031751 a prime?",
+ "since": "2027.1",
+ "topic": "number-theory",
+ "secondary_topics": [],
+ "subtopic": "primes",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "No: it is 151 * 751 * 28351.",
+ "text": "is it true: is_prime(3215031751)",
+ "problem": {
+  "operation": "decide",
+  "claim": [
+   "is_prime",
+   3215031751
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "decide",
+     "claim": [
+      "is_prime",
+      3215031751
+     ]
+    }
+   ],
+   "text": [
+    "s1: is it true: is_prime(3215031751)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "truth",
+  "value": false
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "It passes the usual probable-prime test for the bases 2, 3, 5, and 7.",
+ "source": {
+  "written_for": null,
+  "site": "OEIS A014233",
+  "url": "https://oeis.org/A014233",
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,108 @@
+{
+ "id": 1149,
+ "name": "alternating-binomial-sum",
+ "title": "Alternating sum of binomial coefficients, also for n = 0",
+ "since": "2027.1",
+ "topic": "combinatorics",
+ "secondary_topics": [],
+ "subtopic": "binomial sums",
+ "difficulties": [
+  "conditions",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "0 for positive n, but 1 for n = 0.",
+ "text": "sum (-1)^k*binomial(n, k) for k from 0 to n",
+ "problem": {
+  "operation": "sum",
+  "of": [
+   "multiply",
+   [
+    "power",
+    -1,
+    "k"
+   ],
+   [
+    "binomial",
+    "n",
+    "k"
+   ]
+  ],
+  "variable": "k",
+  "from": 0,
+  "to": "n"
+ },
+ "symbols": {
+  "k": {
+   "domain": "integer"
+  },
+  "n": {
+   "domain": "natural"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "sum",
+     "of": [
+      "multiply",
+      [
+       "power",
+       -1,
+       "k"
+      ],
+      [
+       "binomial",
+       "n",
+       "k"
+      ]
+     ],
+     "variable": "k",
+     "from": 0,
+     "to": "n"
+    }
+   ],
+   "text": [
+    "s1: sum (-1)^k*binomial(n, k) for k from 0 to n"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "piecewise([1, n = 0], [0, true])",
+  "special": [
+   {
+    "n": "0"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

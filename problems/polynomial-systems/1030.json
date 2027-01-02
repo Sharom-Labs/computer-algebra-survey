@@ -1,0 +1,139 @@
+{
+ "id": 1030,
+ "name": "equation-of-nodal-cubic",
+ "title": "Equation of a curve that is given by a parameter",
+ "since": "2027.1",
+ "topic": "polynomial-systems",
+ "secondary_topics": [
+  "curves-and-surfaces"
+ ],
+ "subtopic": "elimination",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "y^2 = x^2 (x + 1).",
+ "text": "eliminate t from x = t^2 - 1, y = t^3 - t",
+ "problem": {
+  "operation": "eliminate",
+  "equations": [
+   "list",
+   [
+    "eq",
+    "x",
+    [
+     "subtract",
+     [
+      "power",
+      "t",
+      2
+     ],
+     1
+    ]
+   ],
+   [
+    "eq",
+    "y",
+    [
+     "subtract",
+     [
+      "power",
+      "t",
+      3
+     ],
+     "t"
+    ]
+   ]
+  ],
+  "variables": [
+   "list",
+   "t"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  },
+  "y": {
+   "domain": "complex"
+  },
+  "t": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "eliminate",
+     "equations": [
+      "list",
+      [
+       "eq",
+       "x",
+       [
+        "subtract",
+        [
+         "power",
+         "t",
+         2
+        ],
+        1
+       ]
+      ],
+      [
+       "eq",
+       "y",
+       [
+        "subtract",
+        [
+         "power",
+         "t",
+         3
+        ],
+        "t"
+       ]
+      ]
+     ],
+     "variables": [
+      "list",
+      "t"
+     ]
+    }
+   ],
+   "text": [
+    "s1: eliminate t from x = t^2 - 1, y = t^3 - t"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "proportional",
+  "value": "y^2 - x^3 - x^2"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

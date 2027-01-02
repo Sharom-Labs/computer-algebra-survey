@@ -1,0 +1,121 @@
+{
+ "id": 1103,
+ "name": "power-of-a-logarithm",
+ "title": "Largest value of log(n)^(1/log(n))",
+ "since": "2027.1",
+ "topic": "optimization",
+ "secondary_topics": [],
+ "subtopic": "no conditions",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "e^(1/e), at x = e^e.",
+ "text": "maximize log(x)^(1/log(x)) over x with x > 1",
+ "problem": {
+  "operation": "maximize",
+  "of": [
+   "power",
+   [
+    "log",
+    "x"
+   ],
+   [
+    "divide",
+    1,
+    [
+     "log",
+     "x"
+    ]
+   ]
+  ],
+  "constraints": [
+   "list",
+   [
+    "gt",
+    "x",
+    1
+   ]
+  ],
+  "variables": [
+   "list",
+   "x"
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "maximize",
+     "of": [
+      "power",
+      [
+       "log",
+       "x"
+      ],
+      [
+       "divide",
+       1,
+       [
+        "log",
+        "x"
+       ]
+      ]
+     ],
+     "constraints": [
+      "list",
+      [
+       "gt",
+       "x",
+       1
+      ]
+     ],
+     "variables": [
+      "list",
+      "x"
+     ]
+    }
+   ],
+   "text": [
+    "s1: maximize log(x)^(1/log(x)) over x with x > 1"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "optimum",
+  "value": "exp(1/e)"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/35632",
+  "license": "CC BY-SA 3.0",
+  "sha256": "2f3ce43be1ab3ce7eedc4e1eb4fb4dbce97844690a73f6ae286f7545b6625f18"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,103 @@
+{
+ "id": 1059,
+ "name": "cholesky-with-whole-numbers",
+ "title": "Cholesky factor with whole numbers",
+ "since": "2027.1",
+ "topic": "linear-algebra",
+ "secondary_topics": [],
+ "subtopic": "Cholesky",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The lower triangular matrix with rows (2, 0, 0), (6, 1, 0), (-8, 5, 3).",
+ "text": "cholesky matrix([4, 12, -16], [12, 37, -43], [-16, -43, 98])",
+ "problem": {
+  "operation": "cholesky",
+  "of": [
+   "matrix",
+   [
+    "list",
+    4,
+    12,
+    -16
+   ],
+   [
+    "list",
+    12,
+    37,
+    -43
+   ],
+   [
+    "list",
+    -16,
+    -43,
+    98
+   ]
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "cholesky",
+     "of": [
+      "matrix",
+      [
+       "list",
+       4,
+       12,
+       -16
+      ],
+      [
+       "list",
+       12,
+       37,
+       -43
+      ],
+      [
+       "list",
+       -16,
+       -43,
+       98
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: cholesky matrix([4, 12, -16], [12, 37, -43], [-16, -43, 98])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "decomposition",
+  "form": "cholesky"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker multiplies the matrices and looks at their shape."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "Wikipedia: Cholesky decomposition",
+  "url": "https://en.wikipedia.org/wiki/Cholesky_decomposition",
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

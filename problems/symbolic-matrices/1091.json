@@ -1,0 +1,192 @@
+{
+ "id": 1091,
+ "name": "symmetric-system-with-a-letter",
+ "title": "Three equations that lose their solution for one value",
+ "since": "2027.1",
+ "topic": "symbolic-matrices",
+ "secondary_topics": [
+  "linear-algebra"
+ ],
+ "subtopic": "linear systems",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "All three are 1/(a + 2); no solution for a = -2, and a whole plane for a = 1.",
+ "text": "solve x + y + a*z = 1, x + a*y + z = 1, a*x + y + z = 1 for x, y, z",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     "x",
+     "y",
+     [
+      "multiply",
+      "a",
+      "z"
+     ]
+    ],
+    1
+   ],
+   [
+    "eq",
+    [
+     "add",
+     "x",
+     [
+      "multiply",
+      "a",
+      "y"
+     ],
+     "z"
+    ],
+    1
+   ],
+   [
+    "eq",
+    [
+     "add",
+     [
+      "multiply",
+      "a",
+      "x"
+     ],
+     "y",
+     "z"
+    ],
+    1
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "real"
+  },
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        "x",
+        "y",
+        [
+         "multiply",
+         "a",
+         "z"
+        ]
+       ],
+       1
+      ],
+      [
+       "eq",
+       [
+        "add",
+        "x",
+        [
+         "multiply",
+         "a",
+         "y"
+        ],
+        "z"
+       ],
+       1
+      ],
+      [
+       "eq",
+       [
+        "add",
+        [
+         "multiply",
+         "a",
+         "x"
+        ],
+        "y",
+        "z"
+       ],
+       1
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve x + y + a*z = 1, x + a*y + z = 1, a*x + y + z = 1 for x, y, z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "solutions",
+  "known": [
+   {
+    "x": "1/(a + 2)",
+    "y": "1/(a + 2)",
+    "z": "1/(a + 2)"
+   }
+  ],
+  "special": [
+   {
+    "a": "-2",
+    "known": []
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "The checker doesn't judge what is said about a = 1.",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

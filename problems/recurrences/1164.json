@@ -1,0 +1,170 @@
+{
+ "id": 1164,
+ "name": "factorials-that-pile-up",
+ "title": "a(n+1) = (n + 1) a(n) + (n + 1)!",
+ "since": "2027.1",
+ "topic": "recurrences",
+ "secondary_topics": [],
+ "subtopic": "variable coefficients",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "n n!.",
+ "text": "solve a(n + 1) = (n + 1)*a(n) + factorial(n + 1) for a, a(0) = 0",
+ "problem": {
+  "operation": "solve_recurrence",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "call",
+     "a",
+     [
+      "add",
+      "n",
+      1
+     ]
+    ],
+    [
+     "add",
+     [
+      "multiply",
+      [
+       "add",
+       "n",
+       1
+      ],
+      [
+       "call",
+       "a",
+       "n"
+      ]
+     ],
+     [
+      "factorial",
+      [
+       "add",
+       "n",
+       1
+      ]
+     ]
+    ]
+   ]
+  ],
+  "functions": [
+   "a"
+  ],
+  "variable": "n",
+  "initial": [
+   [
+    "a",
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "symbols": {
+  "n": {
+   "domain": "natural"
+  }
+ },
+ "functions": [
+  "a"
+ ],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_recurrence",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "call",
+        "a",
+        [
+         "add",
+         "n",
+         1
+        ]
+       ],
+       [
+        "add",
+        [
+         "multiply",
+         [
+          "add",
+          "n",
+          1
+         ],
+         [
+          "call",
+          "a",
+          "n"
+         ]
+        ],
+        [
+         "factorial",
+         [
+          "add",
+          "n",
+          1
+         ]
+        ]
+       ]
+      ]
+     ],
+     "functions": [
+      "a"
+     ],
+     "variable": "n",
+     "initial": [
+      [
+       "a",
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve a(n + 1) = (n + 1)*a(n) + factorial(n + 1) for a, a(0) = 0"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "recurrence",
+  "constants": 0,
+  "from": 0
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker puts the formula into the recurrence and the start values."
+ },
+ "notes": "Divide by (n + 1)!.",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

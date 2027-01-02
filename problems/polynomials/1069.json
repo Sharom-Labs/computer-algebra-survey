@@ -1,0 +1,97 @@
+{
+ "id": 1069,
+ "name": "quadratic-modulo-five",
+ "title": "Factors of x^2 + 4 modulo 5",
+ "since": "2027.1",
+ "topic": "polynomials",
+ "secondary_topics": [
+  "number-theory"
+ ],
+ "subtopic": "finite fields",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "(x + 1)(x - 1).",
+ "text": "factor x^2 + 4 modulo 5",
+ "problem": {
+  "operation": "factor",
+  "of": [
+   "add",
+   [
+    "power",
+    "x",
+    2
+   ],
+   4
+  ],
+  "modulus": 5
+ },
+ "symbols": {
+  "x": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "factor",
+     "of": [
+      "add",
+      [
+       "power",
+       "x",
+       2
+      ],
+      4
+     ],
+     "modulus": 5
+    }
+   ],
+   "text": [
+    "s1: factor x^2 + 4 modulo 5"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "factored",
+  "factors": [
+   [
+    "x + 1",
+    1
+   ],
+   [
+    "x + 4",
+    1
+   ]
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/4362",
+  "license": "CC BY-SA 3.0",
+  "sha256": "33cf39403e93744991c2d0c1f5f5964b0392e9e837b7f0c33f1a007d7fa4be53"
+ },
+ "converted": "by hand"
+}

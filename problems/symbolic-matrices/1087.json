@@ -1,0 +1,113 @@
+{
+ "id": 1087,
+ "name": "exponential-of-nilpotent",
+ "title": "Exponential of a strictly triangular matrix",
+ "since": "2027.1",
+ "topic": "symbolic-matrices",
+ "secondary_topics": [],
+ "subtopic": "exponential",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "The series ends after the square.",
+ "text": "matrix exponential matrix([0, a, b], [0, 0, c], [0, 0, 0])",
+ "problem": {
+  "operation": "matrix_exponential",
+  "of": [
+   "matrix",
+   [
+    "list",
+    0,
+    "a",
+    "b"
+   ],
+   [
+    "list",
+    0,
+    0,
+    "c"
+   ],
+   [
+    "list",
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "symbols": {
+  "a": {
+   "domain": "complex"
+  },
+  "b": {
+   "domain": "complex"
+  },
+  "c": {
+   "domain": "complex"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "matrix_exponential",
+     "of": [
+      "matrix",
+      [
+       "list",
+       0,
+       "a",
+       "b"
+      ],
+      [
+       "list",
+       0,
+       0,
+       "c"
+      ],
+      [
+       "list",
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: matrix exponential matrix([0, a, b], [0, 0, c], [0, 0, 0])"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "matrix",
+  "value": "matrix([1, a, b + a*c/2], [0, 1, c], [0, 0, 1])"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "Wikipedia: Heisenberg group",
+  "url": "https://en.wikipedia.org/wiki/Heisenberg_group",
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

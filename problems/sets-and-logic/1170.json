@@ -1,0 +1,113 @@
+{
+ "id": 1170,
+ "name": "de-morgan-with-two-letters",
+ "title": "Are not x and not y the same as not (x or y)?",
+ "since": "2027.1",
+ "topic": "sets-and-logic",
+ "secondary_topics": [],
+ "subtopic": "equivalence",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Yes.",
+ "text": "is it true: iff((not x and not y), (not (x or y)))",
+ "problem": {
+  "operation": "decide",
+  "claim": [
+   "iff",
+   [
+    "and",
+    [
+     "not",
+     "x"
+    ],
+    [
+     "not",
+     "y"
+    ]
+   ],
+   [
+    "not",
+    [
+     "or",
+     "x",
+     "y"
+    ]
+   ]
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "boolean"
+  },
+  "y": {
+   "domain": "boolean"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "decide",
+     "claim": [
+      "iff",
+      [
+       "and",
+       [
+        "not",
+        "x"
+       ],
+       [
+        "not",
+        "y"
+       ]
+      ],
+      [
+       "not",
+       [
+        "or",
+        "x",
+        "y"
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: is it true: iff((not x and not y), (not (x or y)))"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "truth",
+  "value": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/47850357",
+  "license": "CC BY-SA 3.0",
+  "sha256": "b52024b4fa3aca68dce4a12d264dd3b57276e5ce33fe417475182ba9f196160a"
+ },
+ "converted": "by hand"
+}

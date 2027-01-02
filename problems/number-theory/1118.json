@@ -1,0 +1,297 @@
+{
+ "id": 1118,
+ "name": "two-equations-four-whole-numbers",
+ "title": "Two linear equations for four whole numbers",
+ "since": "2027.1",
+ "topic": "number-theory",
+ "secondary_topics": [],
+ "subtopic": "linear",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A family with two whole-number parameters.",
+ "text": "solve 4*u - 3*v + 4*w + 3*z = 1, -3*u - 4*v + 3*w - 4*z = 0 for u, v, w, z",
+ "problem": {
+  "operation": "solve",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "add",
+     [
+      "subtract",
+      [
+       "multiply",
+       4,
+       "u"
+      ],
+      [
+       "multiply",
+       3,
+       "v"
+      ]
+     ],
+     [
+      "multiply",
+      4,
+      "w"
+     ],
+     [
+      "multiply",
+      3,
+      "z"
+     ]
+    ],
+    1
+   ],
+   [
+    "eq",
+    [
+     "subtract",
+     [
+      "add",
+      [
+       "subtract",
+       [
+        "multiply",
+        -3,
+        "u"
+       ],
+       [
+        "multiply",
+        4,
+        "v"
+       ]
+      ],
+      [
+       "multiply",
+       3,
+       "w"
+      ]
+     ],
+     [
+      "multiply",
+      4,
+      "z"
+     ]
+    ],
+    0
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "u",
+   "v",
+   "w",
+   "z"
+  ]
+ },
+ "symbols": {
+  "u": {
+   "domain": "integer"
+  },
+  "v": {
+   "domain": "integer"
+  },
+  "w": {
+   "domain": "integer"
+  },
+  "z": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "add",
+        [
+         "subtract",
+         [
+          "multiply",
+          4,
+          "u"
+         ],
+         [
+          "multiply",
+          3,
+          "v"
+         ]
+        ],
+        [
+         "multiply",
+         4,
+         "w"
+        ],
+        [
+         "multiply",
+         3,
+         "z"
+        ]
+       ],
+       1
+      ],
+      [
+       "eq",
+       [
+        "subtract",
+        [
+         "add",
+         [
+          "subtract",
+          [
+           "multiply",
+           -3,
+           "u"
+          ],
+          [
+           "multiply",
+           4,
+           "v"
+          ]
+         ],
+         [
+          "multiply",
+          3,
+          "w"
+         ]
+        ],
+        [
+         "multiply",
+         4,
+         "z"
+        ]
+       ],
+       0
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "u",
+      "v",
+      "w",
+      "z"
+     ]
+    }
+   ],
+   "text": [
+    "s1: solve 4*u - 3*v + 4*w + 3*z = 1, -3*u - 4*v + 3*w - 4*z = 0 for u, v, w, z"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "integer_solutions",
+  "known": [
+   {
+    "u": "-7",
+    "v": "3",
+    "w": "5",
+    "z": "6"
+   },
+   {
+    "u": "-6",
+    "v": "-4",
+    "w": "-2",
+    "z": "7"
+   },
+   {
+    "u": "-4",
+    "v": "7",
+    "w": "8",
+    "z": "2"
+   },
+   {
+    "u": "-3",
+    "v": "0",
+    "w": "1",
+    "z": "3"
+   },
+   {
+    "u": "-2",
+    "v": "-7",
+    "w": "-6",
+    "z": "4"
+   },
+   {
+    "u": "0",
+    "v": "4",
+    "w": "4",
+    "z": "-1"
+   },
+   {
+    "u": "1",
+    "v": "-3",
+    "w": "-3",
+    "z": "0"
+   },
+   {
+    "u": "3",
+    "v": "8",
+    "w": "7",
+    "z": "-5"
+   },
+   {
+    "u": "4",
+    "v": "1",
+    "w": "0",
+    "z": "-4"
+   },
+   {
+    "u": "5",
+    "v": "-6",
+    "w": "-7",
+    "z": "-3"
+   },
+   {
+    "u": "7",
+    "v": "5",
+    "w": "3",
+    "z": "-8"
+   },
+   {
+    "u": "8",
+    "v": "-2",
+    "w": "-4",
+    "z": "-7"
+   }
+  ],
+  "infinite": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematics Stack Exchange",
+  "url": "https://math.stackexchange.com/q/1248668",
+  "license": "CC BY-SA 3.0",
+  "sha256": "9071146a036b69e474115012acb8adaed6b7d45c24542b4984d7b7bf38effa14"
+ },
+ "converted": "by hand"
+}

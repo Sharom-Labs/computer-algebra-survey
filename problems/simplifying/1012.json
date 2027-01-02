@@ -1,0 +1,150 @@
+{
+ "id": 1012,
+ "name": "product-of-three-cosines",
+ "title": "cos(pi/7) cos(2 pi/7) cos(4 pi/7)",
+ "since": "2027.1",
+ "topic": "simplifying",
+ "secondary_topics": [],
+ "subtopic": "trigonometry",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "-1/8.",
+ "text": "simplify cos(pi/7)*cos(2*pi/7)*cos(4*pi/7)",
+ "problem": {
+  "operation": "simplify",
+  "of": [
+   "multiply",
+   [
+    "cos",
+    [
+     "divide",
+     [
+      "const",
+      "pi"
+     ],
+     7
+    ]
+   ],
+   [
+    "cos",
+    [
+     "divide",
+     [
+      "multiply",
+      2,
+      [
+       "const",
+       "pi"
+      ]
+     ],
+     7
+    ]
+   ],
+   [
+    "cos",
+    [
+     "divide",
+     [
+      "multiply",
+      4,
+      [
+       "const",
+       "pi"
+      ]
+     ],
+     7
+    ]
+   ]
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "simplify",
+     "of": [
+      "multiply",
+      [
+       "cos",
+       [
+        "divide",
+        [
+         "const",
+         "pi"
+        ],
+        7
+       ]
+      ],
+      [
+       "cos",
+       [
+        "divide",
+        [
+         "multiply",
+         2,
+         [
+          "const",
+          "pi"
+         ]
+        ],
+        7
+       ]
+      ],
+      [
+       "cos",
+       [
+        "divide",
+        [
+         "multiply",
+         4,
+         [
+          "const",
+          "pi"
+         ]
+        ],
+        7
+       ]
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: simplify cos(pi/7)*cos(2*pi/7)*cos(4*pi/7)"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "equals",
+  "value": "-1/8",
+  "short_form": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand."
+ },
+ "notes": "Multiply by sin(pi/7) and use the formula for twice the angle three times: sin(8 pi/7)/8 = -sin(pi/7)/8.",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

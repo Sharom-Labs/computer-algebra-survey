@@ -1,0 +1,100 @@
+{
+ "id": 1124,
+ "name": "eight-square-roots-of-one",
+ "title": "Square roots of 1 modulo 105",
+ "since": "2027.1",
+ "topic": "number-theory",
+ "secondary_topics": [],
+ "subtopic": "congruences",
+ "difficulties": [
+  "completeness"
+ ],
+ "asked_by": "unknown",
+ "origin": "textbook",
+ "drawn": "chosen",
+ "wanted": "Eight residues: two for each of the primes 3, 5, and 7.",
+ "text": "solve x^2 = 1 for x modulo 105",
+ "problem": {
+  "operation": "solve_mod",
+  "equations": [
+   "list",
+   [
+    "eq",
+    [
+     "power",
+     "x",
+     2
+    ],
+    1
+   ]
+  ],
+  "unknowns": [
+   "list",
+   "x"
+  ],
+  "modulus": 105
+ },
+ "symbols": {
+  "x": {
+   "domain": "integer"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "solve_mod",
+     "equations": [
+      "list",
+      [
+       "eq",
+       [
+        "power",
+        "x",
+        2
+       ],
+       1
+      ]
+     ],
+     "unknowns": [
+      "list",
+      "x"
+     ],
+     "modulus": 105
+    }
+   ],
+   "text": [
+    "s1: solve x^2 = 1 for x modulo 105"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "residues"
+ },
+ "reference": {
+  "kind": "direct",
+  "how": "The checker tries all residues."
+ },
+ "notes": "",
+ "source": {
+  "written_for": null,
+  "site": "standard exercise",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}
