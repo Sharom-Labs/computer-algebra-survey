@@ -125,7 +125,8 @@ class Reader:
         if head == "Power":
             return ["exp", r(a[1])] if a[0] == "E" else ["sqrt", r(a[0])] if a[1] == ["Rational", 1, 2] else ["power", r(a[0]), r(a[1])]
         if head == "List":
-            return ["matrix", *map(r, a)] if a and all(isinstance(x, list) and x[0] == "List" for x in a) else ["list", *map(r, a)]
+            rows = a and all(isinstance(x, list) and x[0] == "List" for x in a) and not any(isinstance(y, list) and y[0] == "List" for x in a for y in x[1:])
+            return ["matrix" if rows else "list", *map(r, a)]  # three levels of lists are no matrix
         if head == "Piecewise":
             pairs = [["list", r(p[1]), r(p[2])] for p in a[0][1:]]
             default = a[1] if len(a) > 1 else 0

@@ -27,6 +27,7 @@ READ = [  # full form as nested lists, and what it has to become
     (["Plus", 1, ["Times", -1, X]], "1 + (-1)*x"), (["Power", "E", X], "exp(x)"), (["Power", X, ["Rational", 1, 2]], "sqrt(x)"), (["Real", "-1.5*^-7"], ["negate", ["decimal", "1.5e-7"]]),
     (["Complex", 0, 1], "0 + 1*i"), (["DirectedInfinity", -1], "-oo"), (["ProductLog", -1, X], "lambert_w(-1, x)"), (["ProductLog", X], "lambert_w(0, x)"), (["Log", 2, X], "log(x)/log(2)"),
     (["Inequality", 0, "Less", X, "LessEqual", 2], "0 < x and x <= 2"), (["Less", 0, X, 1], "0 < x and x < 1"), (["Gamma", 2, X], "gamma_upper(2, x)"),
+    (["List", ["List", ["List", 1, X]]], "[[[1, x]]]"),
 ]
 
 
