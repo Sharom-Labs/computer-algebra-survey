@@ -37,6 +37,8 @@ def modular(x, m):
 
 def parallel(system, step, results):
     """Threads and processes as Python's own library offers them; sympy has no call of its own for it."""
+    if step["how"] == "by itself" and "RAYON_NUM_THREADS" in os.environ:
+        return None, session.alone(system, step)
     questions, started = jobs(step), (time.perf_counter(), sum(os.times()[:4]))
     rounds = []
     if step["how"] == "by itself":

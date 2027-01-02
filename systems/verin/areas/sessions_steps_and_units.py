@@ -3,10 +3,13 @@
 Several at once: Python's threads and processes. Saving: verin.save and verin.load. Units: verin.units with convert_units. Steps: not offered.
 """
 import os
+import re
 import sys
 import tempfile
 import time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from decimal import Decimal, localcontext
+from fractions import Fraction
 from pathlib import Path
 
 import session
@@ -31,6 +34,8 @@ def jobs(step):
 
 
 def parallel(system, step, results):
+    if step["how"] == "by itself" and "RAYON_NUM_THREADS" in os.environ:
+        return None, session.alone(system, step)
     questions, started, rounds = jobs(step), (time.perf_counter(), sum(os.times()[:4])), []
     if step["how"] == "by itself":
         rounds = [[session.one(system, q) for q in questions]]
@@ -79,7 +84,13 @@ def grown(system, step, n):
     if probe["kind"] == "terms":
         return str(len(str(e).replace(" - ", " + ").split(" + ")))
     if probe["kind"] == "digits":
-        return f"{float(str(e.entry(*probe['entry']).numeric(digits=probe['digits'])).rstrip('…'))!r}"
+        i, j = probe["entry"]
+        found = e.entry(i - 1, j - 1).numeric(digits=probe["digits"])  # rows and columns count from 0
+        low, high = (Fraction(x) for x in re.fullmatch(r"Interval\((-?[\d/]+), (-?[\d/]+), .*", str(found.enclosure)).groups())
+        with localcontext() as c:
+            c.prec = probe["digits"]
+            middle = (low + high) / 2
+            return str(Decimal(middle.numerator) / Decimal(middle.denominator))
     if "at" in probe:
         e = e.substitute({v: probe["at"]["*"] for v in system.many} if "*" in probe["at"] else {system.symbols[v]: x for v, x in probe["at"].items()})
     value, m = system.finish(e), probe["modulo"]
@@ -115,7 +126,7 @@ def save(system, step, results):
 
 def open_saved(system, job, results):
     try:
-        e = V.load(job["open"])["saved"]
+        e = V.load(job["open"], merge=True)["saved"]  # into the workspace of the letters that the next steps use
         after = ["list", *(system.read(str(system.finish(v))) for v in e)] if isinstance(e, list) else system.read(str(system.finish(e)))
     except V.VerinError as error:
         return None, {"error": f"{type(error).__name__}: {error}"[:200], "after": None, "then": []}

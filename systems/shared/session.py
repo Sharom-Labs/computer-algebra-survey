@@ -4,6 +4,7 @@
 
     {"interrupt": step, "size": n, "letters": ...}   runs the long calculation until Ctrl-C, several times, then answers step["then"]
     {"grow": step, "size": n, ...}                   one size
+    {"alone": step, ...}                             one step, with as many threads as the system likes
     {"open": file, "then": [step, ...], ...}         opens a saved file and goes on with it
 """
 import base64
@@ -93,11 +94,11 @@ def interrupted(engine, problem, size):
                 return say({"finished": True})
             finally:
                 BUSY = False
-        except Exception as error:
-            return say({"none": why_none(error)})
         except KeyboardInterrupt:  # an engine may raise one of its own, and then Python's comes too
             say({"reacted": time.process_time()})
             sys.stdin.readline()  # the other side has sent everything it wants to send
+        except Exception as error:
+            return say({"none": why_none(error)})
         memory.append(processes.megabytes())
     say({"then": [one(engine, s, results) for s in problem["then"]], "memory": memory})
 
@@ -106,9 +107,12 @@ def main():
     signal.signal(signal.SIGINT, on_interrupt)
     warnings.simplefilter("ignore")
     job = json.loads(sys.stdin.readline())
-    engine = engine_of(sys.argv[1], job)
+    del sys.argv[0]  # so that a session started from here finds the adapter too
+    engine = engine_of(sys.argv[0], job)
     if "interrupt" in job:
         interrupted(engine, job["interrupt"], job["size"])
+    elif "alone" in job:
+        say({"answer": one(engine, job["alone"])})
     elif "grow" in job:
         try:
             say({"answer": engine.run({**job["grow"], "size": job["size"]}, {})[1]})
@@ -128,7 +132,8 @@ def main():
 
 def start(job, limit=None):
     """In the adapter's own group, so that survey.py's limits hold for both."""
-    child = subprocess.Popen([sys.executable, "-B", __file__, os.path.abspath(sys.argv[0])], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, errors="replace",
+    free = {k: v for k, v in os.environ.items() if k != "RAYON_NUM_THREADS" or "alone" not in job}  # survey.py allows one thread
+    child = subprocess.Popen([sys.executable, "-B", __file__, os.path.abspath(sys.argv[0])], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, errors="replace", env=free,
                              preexec_fn=(lambda: resource.setrlimit(resource.RLIMIT_CPU, (limit, limit + 1))) if limit else None)
     child.stdin.write(json.dumps(job) + "\n")
     child.stdin.flush()
@@ -168,6 +173,11 @@ def stop(child):
     if child.poll() is None:
         child.kill()
     child.wait()
+    for pipe in (child.stdin, child.stdout):
+        try:
+            pipe.close()
+        except OSError:  # it is gone already, with something unread
+            pass
 
 
 def ctrl_c(job, presses):
@@ -214,6 +224,14 @@ def ctrl_c(job, presses):
             child.stdin.flush()
     finally:
         stop(child)
+
+
+def alone(system, step):
+    """One step in a process that may use as many threads as the system likes."""
+    child = start({"alone": step, **letters(system)})
+    line = reader(child).get()
+    stop(child)
+    return line["answer"] if line else {"kind": "none", "why": f"the process ended with exit {child.returncode}"}
 
 
 def interrupt(system, step):
