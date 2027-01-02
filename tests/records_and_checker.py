@@ -29,6 +29,8 @@ def spoil_value(problem, a):
     """1/1000 added somewhere: no longer correct. None if the answer holds no formula."""
     if problem["check"]["method"] == "no_limit" or a["kind"] == "value" and "oo" in str(a["value"]):
         return None  # infinity + 1/1000 is infinity
+    if problem["check"]["method"] == "proportional" and not symbols(tree(problem["check"]["value"])):
+        return None  # a constant times another number is still a constant multiple
     if a["kind"] == "value":
         if isinstance(a["value"], list) and a["value"][0] == "matrix":
             a["value"][1][1] = bump(a["value"][1][1])
@@ -39,15 +41,19 @@ def spoil_value(problem, a):
     elif a["kind"] == "truth":
         a["value"] = not a["value"]
     elif a["kind"] == "solutions" and any(c.get("solutions") or c.get("families") for c in a["cases"]):
-        # a constant added to the solution of a differential equation may be another solution
+        # a constant added to the solution of a differential equation or a recurrence may be another solution
         goal = problem["problem"]
-        letters = goal["variables"] if goal["operation"] == "solve_pde" else [goal["variable"]] if goal["operation"] == "solve_ode" else []
+        letters = goal["variables"] if goal["operation"] == "solve_pde" else [goal["variable"]] if goal["operation"] == "solve_ode" or goal["operation"] == "solve_recurrence" and problem["check"].get("constants") else []
         steep = letters and ["exp", ["add", 0, *(["power", v, 2] for v in letters)]]
         steep = ["divide", 1, steep] if steep else None
         for c in a["cases"]:
             for row in c.get("solutions", []) + [f["element"] for f in c.get("families", [])]:
                 name = next(iter(row))
-                row[name] = ["not", row[name]] if problem["symbols"].get(name, {}).get("domain") == "boolean" else bump(row[name], steep)
+                truths = [u for u in row if problem["symbols"].get(u, {}).get("domain") == "boolean"]
+                if truths:
+                    row[truths[-1]] = ["not", row[truths[-1]]]
+                else:
+                    row[name] = bump(row[name], steep)
     else:
         return None
     return a
@@ -100,7 +106,7 @@ def spoil_conditions(a):
 
 def spoil_form(a):
     """e -> (e + e + e + e)/4: the same value, longer."""
-    if a["kind"] != "value" or isinstance(a["value"], list) and a["value"][0] in ("matrix", "list", "const"):
+    if a["kind"] != "value" or isinstance(a["value"], list) and a["value"][0] in ("matrix", "list", "const", "eq"):
         return None
     e = a["value"]
     a["value"] = ["divide", ["add", e, e, e, e], 4]
@@ -119,6 +125,8 @@ def roots(*values):
 QUADRATIC = question("solve", {"method": "solutions", "special": [{"a": "0", "known": [{"x": "-c/b"}]}]}, {**{k: {"domain": "real"} for k in "abc"}, "x": {"domain": "complex"}}, equations="[a*x^2 + b*x + c = 0]", unknowns="[x]")
 # mistakes that the checker once let through: (what, question, answer, a field of the findings, what it has to be)
 ONCE_MISSED = [
+    *((f"{what} x + y = 1", question("solve", {"method": "condition", "value": "x + y = 1", "points": [{"x": "0", "y": "1"}]}, {"x": {"domain": "real"}, "y": {"domain": "real"}}, equations="[x + y = 1]", unknowns="[x, y]"),
+       {"kind": "solutions", "cases": [{"solutions": [{"x": parse(x), "y": "y"}], "complete": True}]}, "correct", wanted) for what, x, wanted in (("a line beside", "1 - y + 1/1000", "no"), ("the line", "1 - y", "yes"))),
     ("the last of 20 digits", question("compute", {"method": "equals", "value": "100000000000000000039"}, of="10^20 + 39"), {"kind": "value", "value": 100000000000000000038}, "correct", "no"),
     ("the last of 20 digits of a sum", question("sum", {"method": "computed"}, variable="k", of="10^20 + k", **{"from": "1", "to": "2"}), {"kind": "value", "value": parse("2*10^20 + 4")}, "correct", "no"),
     ("the right 20 digits", question("compute", {"method": "equals", "value": "100000000000000000039"}, of="10^20 + 39"), {"kind": "value", "value": parse("10^20 + 39")}, "correct", "yes"),
