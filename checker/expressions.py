@@ -239,6 +239,8 @@ class Reader:
             self.take(")")
             return ["piecewise", *pairs]
         args = self.arguments()
+        if primes and name not in self.functions:
+            return ["opaque", "derivative_of", name, primes, *args]  # of a function that is known, such as zeta
         if self.verin:
             name = VERIN.get(name, name)
             if name in ("lambert_w", "polylog", "polygamma", "gamma_upper", "gamma_lower"):  # the order comes last in Verin's text

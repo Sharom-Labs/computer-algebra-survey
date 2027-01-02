@@ -35,7 +35,7 @@ def spoil_value(problem, a):
         if isinstance(a["value"], list) and a["value"][0] == "matrix":
             a["value"][1][1] = bump(a["value"][1][1])
         else:
-            a["value"] = bump(a["value"], problem["problem"].get("variable") if problem["check"]["method"] == "antiderivative" else None, 1 if "tolerance" in problem["check"] else 1000)
+            a["value"] = ["multiply", a["value"], ["divide", 101, 100]] if problem["check"]["method"] == "expansion" else bump(a["value"], problem["problem"].get("variable") if problem["check"]["method"] == "antiderivative" else None, 1 if "tolerance" in problem["check"] else 1000)
     elif a["kind"] == "values":
         a["values"][0] = bump(a["values"][0])
     elif a["kind"] == "truth":
@@ -98,7 +98,7 @@ def spoil_conditions(a):
         if isinstance(e, list) and e[:2] == ["opaque", "guard"]:
             return e[2]
         return [e[0], *map(strip, e[1:])] if isinstance(e, list) and e[0] not in ("const", "decimal") else e
-    if a["kind"] != "value" or "piecewise" not in heads(a["value"]) or {"integral", "sum", "limit"} & heads(strip(a["value"])):
+    if a["kind"] != "value" or "piecewise" not in heads(a["value"]) or {"integral", "sum", "limit"} & heads(a["value"]):
         return None
     a["value"] = strip(a["value"])
     return a
@@ -106,7 +106,7 @@ def spoil_conditions(a):
 
 def spoil_form(a):
     """e -> (e + e + e + e)/4: the same value, longer."""
-    if a["kind"] != "value" or isinstance(a["value"], list) and a["value"][0] in ("matrix", "list", "const", "eq"):
+    if a["kind"] != "value" or isinstance(a["value"], list) and a["value"][0] in ("matrix", "list", "const", "eq", "and"):
         return None
     e = a["value"]
     a["value"] = ["divide", ["add", e, e, e, e], 4]

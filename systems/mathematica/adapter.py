@@ -64,7 +64,7 @@ survey$used = "";
 survey$solve[all_, unknowns_, domain___] := Module[{first, second, lost = False},
   survey$used = "";
   Check[first = Solve[all, unknowns, domain], lost = True, {Solve::ifun, Solve::nsmet, Solve::inex}];
-  If[first === {{}}, Return[Reduce[all, unknowns, domain]]];  (* Solve's sign for a solution set with an interior *)
+  If[first === {{}}, survey$used = "Reduce"; Return[Reduce[all, unknowns, domain]]];  (* Solve's sign for a solution set with an interior *)
   If[Head[first] === List && ! lost, first,
     second = Solve[all, unknowns, domain, Method -> Reduce];
     If[Head[second] === List, survey$used = ", Method -> Reduce"; second, first]]];
@@ -144,7 +144,7 @@ class Job:
 
     def call_of(self, name, used=""):
         """What was asked, for the reader."""
-        call = re.sub(r"survey\$solve\[(.*)\]$", lambda m: f"Solve[{m[1]}{used}]", self.asked[name], flags=re.S)
+        call = re.sub(r"survey\$solve\[(.*)\]$", lambda m: f"Reduce[{m[1]}]" if used == "Reduce" else f"Solve[{m[1]}{used}]", self.asked[name], flags=re.S)
         if "survey$" in call:
             return None
         facts = [] if self.style != "usual" or call.startswith("DSolve") else [*self.facts.values(), *self.assume]

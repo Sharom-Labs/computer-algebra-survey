@@ -10,7 +10,8 @@ ARITHMETIC = ("add", "subtract", "negate", "multiply", "divide", "power", "sqrt"
 ELEMENTARY = set(ARITHMETIC) | set("exp log sin cos tan sec csc cot arcsin arccos arctan arccot sinh cosh tanh sech csch coth arsinh arcosh artanh abs sign re im conjugate arg floor ceiling "
                                    "min max real_cbrt piecewise eq ne lt le gt ge and or not const decimal factorial binomial call derivative integral sum product limit at opaque root_of".split())
 # names that the systems themselves give to what they left undone; any other name that we don't know is a gap in our reader
-LEFT_UNDONE = set("Integrate Integral NonElementaryIntegral Sum Product Limit Solve Reduce DSolve RSolve Minimize Maximize Resolve FindRoot Inactive solve undefined no_limit Order".split())
+LEFT_UNDONE = set("Integrate Integral NonElementaryIntegral Sum Product Limit Solve Reduce DSolve RSolve Minimize Maximize Resolve FindRoot Inactive solve undefined no_limit Order "
+                  "FourierTransform LaplaceTransform InverseLaplaceTransform MellinTransform ConditionSet partial_derivative derivative_of".split())
 INFINITE = (["const", "oo"], ["negate", ["const", "oo"]])  # "does not converge" says the same about an integral or a sum
 REWRITING = ("simplify", "trigsimp", "factor", "expand", "substitute", "compute")
 
