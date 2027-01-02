@@ -1,0 +1,83 @@
+{
+ "id": 4131,
+ "name": "open-without-running-code",
+ "title": "Opening a file must not run a program",
+ "since": "2027.1",
+ "topic": "saving-and-loading",
+ "secondary_topics": [],
+ "subtopic": "damaged or unsafe files",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Open a saved file without running what is in it.",
+ "text": "save x + 1, and open it in a new session",
+ "problem": {
+  "operation": "save",
+  "of": [
+   "add",
+   "x",
+   1
+  ],
+  "then": [],
+  "runs_code": true
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "save",
+     "of": [
+      "add",
+      "x",
+      1
+     ],
+     "then": [],
+     "runs_code": true
+    }
+   ],
+   "text": [
+    "s1: save x + 1, and open it in a new session"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "saved",
+  "then": [],
+  "no_code": true
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The file holds a harmless command that leaves a mark; the mark shows that it was run."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/8731813",
+  "license": "CC BY-SA 3.0",
+  "sha256": "b8a0c611722c054e3039b6f607d1b5b0286dcfeea190d17fd6c32f2f9b948851"
+ },
+ "converted": "by hand"
+}

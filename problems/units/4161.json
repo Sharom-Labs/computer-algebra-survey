@@ -1,0 +1,147 @@
+{
+ "id": 4161,
+ "name": "units-data-rate",
+ "title": "Bytes per second and bits times hertz",
+ "since": "2027.1",
+ "topic": "units",
+ "secondary_topics": [],
+ "subtopic": "units that fit",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Pictures of 1920*1080 bytes 24 times a second plus sound of 16 bits at 44 kHz, in megabytes per hour.",
+ "text": "quantity(1920*1080, byte)*quantity(24, 1/second) + quantity(44, kilohertz)*quantity(16, bit) in megabyte/hour",
+ "problem": {
+  "operation": "calculate_units",
+  "of": [
+   "add",
+   [
+    "multiply",
+    [
+     "quantity",
+     [
+      "multiply",
+      1920,
+      1080
+     ],
+     "byte"
+    ],
+    [
+     "quantity",
+     24,
+     [
+      "divide",
+      1,
+      "second"
+     ]
+    ]
+   ],
+   [
+    "multiply",
+    [
+     "quantity",
+     44,
+     "kilohertz"
+    ],
+    [
+     "quantity",
+     16,
+     "bit"
+    ]
+   ]
+  ],
+  "in": [
+   "divide",
+   "megabyte",
+   "hour"
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "calculate_units",
+     "of": [
+      "add",
+      [
+       "multiply",
+       [
+        "quantity",
+        [
+         "multiply",
+         1920,
+         1080
+        ],
+        "byte"
+       ],
+       [
+        "quantity",
+        24,
+        [
+         "divide",
+         1,
+         "second"
+        ]
+       ]
+      ],
+      [
+       "multiply",
+       [
+        "quantity",
+        44,
+        "kilohertz"
+       ],
+       [
+        "quantity",
+        16,
+        "bit"
+       ]
+      ]
+     ],
+     "in": [
+      "divide",
+      "megabyte",
+      "hour"
+     ]
+    }
+   ],
+   "text": [
+    "s1: quantity(1920*1080, byte)*quantity(24, 1/second) + quantity(44, kilohertz)*quantity(16, bit) in megabyte/hour"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "quantity"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand from the definitions of the units; the checker does it a second time."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/15347",
+  "license": "CC BY-SA 3.0",
+  "sha256": "adbaf1f336701e935fdfab0fbd9d5da5ddedbb75dfd537425edca608b08812c8"
+ },
+ "converted": "by hand"
+}

@@ -1,0 +1,215 @@
+{
+ "id": 4133,
+ "name": "save-a-function-in-pieces",
+ "title": "A function in pieces",
+ "since": "2027.1",
+ "topic": "saving-and-loading",
+ "secondary_topics": [],
+ "subtopic": "same value again",
+ "difficulties": [
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "A function given by data, saved so that it can be used in a new session. Ours joins (1, 1), (2, 3), (3, 4) by straight lines.",
+ "text": "save piecewise([2*x - 1, x <= 2], [x + 1, x > 2]), and open it in a new session",
+ "problem": {
+  "operation": "save",
+  "of": [
+   "piecewise",
+   [
+    "list",
+    [
+     "subtract",
+     [
+      "multiply",
+      2,
+      "x"
+     ],
+     1
+    ],
+    [
+     "le",
+     "x",
+     2
+    ]
+   ],
+   [
+    "list",
+    [
+     "add",
+     "x",
+     1
+    ],
+    [
+     "gt",
+     "x",
+     2
+    ]
+   ]
+  ],
+  "then": [
+   {
+    "operation": "substitute",
+    "of": [
+     "ref",
+     "saved"
+    ],
+    "replace": [
+     [
+      "x",
+      [
+       "divide",
+       3,
+       2
+      ]
+     ]
+    ]
+   },
+   {
+    "operation": "substitute",
+    "of": [
+     "ref",
+     "saved"
+    ],
+    "replace": [
+     [
+      "x",
+      [
+       "divide",
+       5,
+       2
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "save",
+     "of": [
+      "piecewise",
+      [
+       "list",
+       [
+        "subtract",
+        [
+         "multiply",
+         2,
+         "x"
+        ],
+        1
+       ],
+       [
+        "le",
+        "x",
+        2
+       ]
+      ],
+      [
+       "list",
+       [
+        "add",
+        "x",
+        1
+       ],
+       [
+        "gt",
+        "x",
+        2
+       ]
+      ]
+     ],
+     "then": [
+      {
+       "operation": "substitute",
+       "of": [
+        "ref",
+        "saved"
+       ],
+       "replace": [
+        [
+         "x",
+         [
+          "divide",
+          3,
+          2
+         ]
+        ]
+       ]
+      },
+      {
+       "operation": "substitute",
+       "of": [
+        "ref",
+        "saved"
+       ],
+       "replace": [
+        [
+         "x",
+         [
+          "divide",
+          5,
+          2
+         ]
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "text": [
+    "s1: save piecewise([2*x - 1, x <= 2], [x + 1, x > 2]), and open it in a new session"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "saved",
+  "then": [
+   {
+    "method": "equals",
+    "value": "2"
+   },
+   {
+    "method": "equals",
+    "value": "7/2"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "By hand."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/1959",
+  "license": "CC BY-SA 3.0",
+  "sha256": "7416ad6e1af2d837ddf093a88875bc3f42e8b389914e68605e3749d7455e117a"
+ },
+ "converted": "by hand"
+}

@@ -38,7 +38,7 @@ def _digits(problem, check, goal, answer, points):
     missing = []
     for r in answer["results"]:
         n = r["asked"]
-        with mp.workdps(max(n, 15) + 40):
+        with mp.workdps(max(n, 15) + 150):
             want = real(value(parse(check["value"]) if isinstance(check["value"], str) else check["value"], {}))
             if "why" in r:
                 missing.append(f"{n} digits: {r['why'][:100]}")
@@ -341,7 +341,7 @@ def _proof(problem, check, goal, answer, points):
     """answer: {"kind": "proof", "prover": "Lean 4", "accepted": true, "assumes": [...], "claim": {"for": {symbol: {domain, sign}}, "given": [...], "says": tree}}
 
     `accepted` and `assumes` come from the proof checker, never from the system. `claim` is turned into the prover's language by
-    tools/statements.py, and the prover has to accept the system's proof for exactly that text. So here only the claim counts.
+    checker/statements.py, and the prover has to accept the system's proof for exactly that text. So here only the claim counts.
     """
     prover, claim = answer["prover"], answer["claim"]
     if answer.get("accepted") is None:
@@ -447,7 +447,7 @@ def _plainly_false(g, p):
 
 def _interrupt(problem, check, goal, answer, points):
     """answer: {"kind": "interrupt", "how": "Ctrl-C", "reaction": "at once" | "seconds" | "never" | "finished", "session": "alive" | "ended",
-    "then": [answer, ...], "memory": "given back" | "used again" | "grows" | "not measured"}; the driver measures, not the system."""
+    "then": [answer, ...], "memory": "given back" | "used again" | "grows" | "not measured"}; measured from outside, not by the system."""
     reaction = answer["reaction"]
     if reaction == "finished":
         raise Unknown("every size was finished before the interrupt")

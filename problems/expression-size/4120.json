@@ -1,0 +1,162 @@
+{
+ "id": 4120,
+ "name": "size-coefficients-with-many-digits",
+ "title": "A polynomial with coefficients of a million digits",
+ "since": "2027.1",
+ "topic": "expression-size",
+ "secondary_topics": [],
+ "subtopic": "one growing expression",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "contrived",
+ "drawn": "chosen",
+ "tests": "Few terms, but coefficients with up to 2,000,000 digits.",
+ "wanted": "(x - 10^n)^10 (x + 10^n)^10 multiplied out.",
+ "text": "A polynomial with coefficients of a million digits, sizes 1,000, 10,000, 100,000",
+ "problem": {
+  "operation": "grow",
+  "build": {
+   "of": [
+    "multiply",
+    [
+     "power",
+     [
+      "subtract",
+      "x",
+      [
+       "power",
+       10,
+       "n"
+      ]
+     ],
+     10
+    ],
+    [
+     "power",
+     [
+      "add",
+      "x",
+      [
+       "power",
+       10,
+       "n"
+      ]
+     ],
+     10
+    ]
+   ]
+  },
+  "then": {
+   "operation": "expand"
+  },
+  "probe": {
+   "kind": "value",
+   "at": {
+    "x": 3
+   },
+   "modulo": 2147483647
+  },
+  "sizes": [
+   1000,
+   10000,
+   100000
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "grow",
+     "build": {
+      "of": [
+       "multiply",
+       [
+        "power",
+        [
+         "subtract",
+         "x",
+         [
+          "power",
+          10,
+          "n"
+         ]
+        ],
+        10
+       ],
+       [
+        "power",
+        [
+         "add",
+         "x",
+         [
+          "power",
+          10,
+          "n"
+         ]
+        ],
+        10
+       ]
+      ]
+     },
+     "then": {
+      "operation": "expand"
+     },
+     "probe": {
+      "kind": "value",
+      "at": {
+       "x": 3
+      },
+      "modulo": 2147483647
+     },
+     "sizes": [
+      1000,
+      10000,
+      100000
+     ]
+    }
+   ],
+   "text": [
+    "s1: A polynomial with coefficients of a million digits, sizes 1,000, 10,000, 100,000"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "sizes",
+  "expected": {
+   "1000": "1173827429",
+   "10000": "1042400063",
+   "100000": "756242692"
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "It is (x^2 - 10^(2n))^10."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": null,
+  "site": "this survey",
+  "url": null,
+  "license": null,
+  "sha256": null
+ },
+ "converted": "by hand"
+}

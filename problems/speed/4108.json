@@ -1,0 +1,140 @@
+{
+ "id": 4108,
+ "name": "speed-expand-24th-power",
+ "title": "Heavy: (x + y + z + a + b + c)^24",
+ "since": "2027.1",
+ "topic": "speed",
+ "secondary_topics": [],
+ "subtopic": "heavy",
+ "difficulties": [
+  "size"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "The 24th power of a sum of six letters, multiplied out.",
+ "text": "(x + y + z + a + b + c)^24",
+ "problem": {
+  "operation": "grow",
+  "build": {
+   "of": [
+    "power",
+    [
+     "add",
+     "x",
+     "y",
+     "z",
+     "a",
+     "b",
+     "c"
+    ],
+    "n"
+   ]
+  },
+  "then": {
+   "operation": "expand"
+  },
+  "sizes": [
+   24
+  ],
+  "probe": {
+   "kind": "terms"
+  }
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  },
+  "y": {
+   "domain": "real"
+  },
+  "z": {
+   "domain": "real"
+  },
+  "a": {
+   "domain": "real"
+  },
+  "b": {
+   "domain": "real"
+  },
+  "c": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "grow",
+     "build": {
+      "of": [
+       "power",
+       [
+        "add",
+        "x",
+        "y",
+        "z",
+        "a",
+        "b",
+        "c"
+       ],
+       "n"
+      ]
+     },
+     "then": {
+      "operation": "expand"
+     },
+     "sizes": [
+      24
+     ],
+     "probe": {
+      "kind": "terms"
+     }
+    }
+   ],
+   "text": [
+    "s1: (x + y + z + a + b + c)^24"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "sizes",
+  "expected": {
+   "24": "118755"
+  },
+  "timing": {
+   "class": "heavy",
+   "runs": 3,
+   "repeat_within_a_run": 1,
+   "processor_seconds": 600,
+   "megabytes": 3500
+  }
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "A power n of a sum of six letters has C(n + 5, 5) terms."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/55755754",
+  "license": "CC BY-SA 4.0",
+  "sha256": "2dade6e72b24274102c1b4983320096277d67c18deac3286f35516298de41a5f"
+ },
+ "converted": "by hand"
+}

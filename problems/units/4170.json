@@ -1,0 +1,161 @@
+{
+ "id": 4170,
+ "name": "units-sum-of-accelerations",
+ "title": "Two accelerations in strange units",
+ "since": "2027.1",
+ "topic": "units",
+ "secondary_topics": [],
+ "subtopic": "units that fit",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "3 cm/µs^2 + 4*10^(-4) square miles per km per hour^2, in m/s^2.",
+ "text": "quantity(3, centimeter/microsecond^2) + quantity(1/2500, mile^2/(kilometer*hour^2)) in meter/second^2",
+ "problem": {
+  "operation": "calculate_units",
+  "of": [
+   "add",
+   [
+    "quantity",
+    3,
+    [
+     "divide",
+     "centimeter",
+     [
+      "power",
+      "microsecond",
+      2
+     ]
+    ]
+   ],
+   [
+    "quantity",
+    [
+     "divide",
+     1,
+     2500
+    ],
+    [
+     "divide",
+     [
+      "power",
+      "mile",
+      2
+     ],
+     [
+      "multiply",
+      "kilometer",
+      [
+       "power",
+       "hour",
+       2
+      ]
+     ]
+    ]
+   ]
+  ],
+  "in": [
+   "divide",
+   "meter",
+   [
+    "power",
+    "second",
+    2
+   ]
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "calculate_units",
+     "of": [
+      "add",
+      [
+       "quantity",
+       3,
+       [
+        "divide",
+        "centimeter",
+        [
+         "power",
+         "microsecond",
+         2
+        ]
+       ]
+      ],
+      [
+       "quantity",
+       [
+        "divide",
+        1,
+        2500
+       ],
+       [
+        "divide",
+        [
+         "power",
+         "mile",
+         2
+        ],
+        [
+         "multiply",
+         "kilometer",
+         [
+          "power",
+          "hour",
+          2
+         ]
+        ]
+       ]
+      ]
+     ],
+     "in": [
+      "divide",
+      "meter",
+      [
+       "power",
+       "second",
+       2
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: quantity(3, centimeter/microsecond^2) + quantity(1/2500, mile^2/(kilometer*hour^2)) in meter/second^2"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "quantity"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand from the definitions of the units; the checker does it a second time."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/15895819",
+  "license": "CC BY-SA 3.0",
+  "sha256": "68e925745459a9c988434c3ae45ae071e6e84e7297e47b7294b1cb46a9207a39"
+ },
+ "converted": "by hand"
+}

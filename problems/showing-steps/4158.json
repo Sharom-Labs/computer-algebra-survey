@@ -1,0 +1,122 @@
+{
+ "id": 4158,
+ "name": "steps-x-squared-is-x",
+ "title": "x^2 = x without losing a solution",
+ "since": "2027.1",
+ "topic": "showing-steps",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [
+  "completeness",
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "x^2 = x in steps; dividing by x would lose x = 0.",
+ "text": "the steps of: solve [x^2 = x]",
+ "problem": {
+  "operation": "show_steps",
+  "task": {
+   "operation": "solve",
+   "equations": [
+    "list",
+    [
+     "eq",
+     [
+      "power",
+      "x",
+      2
+     ],
+     "x"
+    ]
+   ],
+   "unknowns": [
+    "list",
+    "x"
+   ]
+  }
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "show_steps",
+     "task": {
+      "operation": "solve",
+      "equations": [
+       "list",
+       [
+        "eq",
+        [
+         "power",
+         "x",
+         2
+        ],
+        "x"
+       ]
+      ],
+      "unknowns": [
+       "list",
+       "x"
+      ]
+     }
+    }
+   ],
+   "text": [
+    "s1: the steps of: solve [x^2 = x]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "steps",
+  "answer": {
+   "method": "solutions",
+   "known": [
+    {
+     "x": "0"
+    },
+    {
+     "x": "1"
+    }
+   ]
+  },
+  "least": 2,
+  "known": [
+   "0",
+   "1"
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "By hand."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/316966",
+  "license": "CC BY-SA 4.0",
+  "sha256": "a906cbf5c78dcd0a25f3a4732b74466187db243e7ca3eff483c3c5d959faa38f"
+ },
+ "converted": "by hand"
+}

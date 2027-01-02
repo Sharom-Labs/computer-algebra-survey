@@ -1,0 +1,113 @@
+{
+ "id": 4168,
+ "name": "units-power-per-length-in-cgs",
+ "title": "Watts per meter in grams, centimeters, and seconds",
+ "since": "2027.1",
+ "topic": "units",
+ "secondary_topics": [],
+ "subtopic": "units that fit",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "1 W/(2 m) in g cm/s^3.",
+ "text": "quantity(1, watt)/quantity(2, meter) in gram*centimeter/second^3",
+ "problem": {
+  "operation": "calculate_units",
+  "of": [
+   "divide",
+   [
+    "quantity",
+    1,
+    "watt"
+   ],
+   [
+    "quantity",
+    2,
+    "meter"
+   ]
+  ],
+  "in": [
+   "divide",
+   [
+    "multiply",
+    "gram",
+    "centimeter"
+   ],
+   [
+    "power",
+    "second",
+    3
+   ]
+  ]
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "calculate_units",
+     "of": [
+      "divide",
+      [
+       "quantity",
+       1,
+       "watt"
+      ],
+      [
+       "quantity",
+       2,
+       "meter"
+      ]
+     ],
+     "in": [
+      "divide",
+      [
+       "multiply",
+       "gram",
+       "centimeter"
+      ],
+      [
+       "power",
+       "second",
+       3
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "s1: quantity(1, watt)/quantity(2, meter) in gram*centimeter/second^3"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "quantity"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand from the definitions of the units; the checker does it a second time."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/191493",
+  "license": "CC BY-SA 4.0",
+  "sha256": "226619dd997db01e0b64a9b640748a7682a916d58cb3436984e17dc6c7fb5361"
+ },
+ "converted": "by hand"
+}

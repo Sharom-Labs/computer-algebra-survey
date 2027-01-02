@@ -1,0 +1,109 @@
+{
+ "id": 4134,
+ "name": "save-a-letter-that-is-positive",
+ "title": "Is the letter still positive?",
+ "since": "2027.1",
+ "topic": "saving-and-loading",
+ "secondary_topics": [],
+ "subtopic": "same value again",
+ "difficulties": [
+  "trap",
+  "conditions"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Everything that an expression depends on is in the file. Our letter is positive, which sqrt(x^2) = x needs.",
+ "text": "save x, and open it in a new session",
+ "problem": {
+  "operation": "save",
+  "of": "x",
+  "then": [
+   {
+    "operation": "simplify",
+    "of": [
+     "sqrt",
+     [
+      "power",
+      [
+       "ref",
+       "saved"
+      ],
+      2
+     ]
+    ]
+   }
+  ]
+ },
+ "symbols": {
+  "x": {
+   "domain": "real",
+   "sign": "positive"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "save",
+     "of": "x",
+     "then": [
+      {
+       "operation": "simplify",
+       "of": [
+        "sqrt",
+        [
+         "power",
+         [
+          "ref",
+          "saved"
+         ],
+         2
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "text": [
+    "s1: save x, and open it in a new session"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "saved",
+  "then": [
+   {
+    "method": "exactly",
+    "value": "x"
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "sqrt(x^2) is x for a positive x; without that it is |x| or stays."
+ },
+ "notes": "Level: hard.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/78634726",
+  "license": "CC BY-SA 4.0",
+  "sha256": "53bd2daf6329f216877ebb943fb52a5780bf929fcb91022a83af9b6372b65849"
+ },
+ "converted": "by hand"
+}

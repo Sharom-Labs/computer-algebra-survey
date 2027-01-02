@@ -1,0 +1,127 @@
+{
+ "id": 4100,
+ "name": "parallel-large-determinant",
+ "title": "Does a large determinant use several cores?",
+ "since": "2027.1",
+ "topic": "parallelism",
+ "secondary_topics": [],
+ "subtopic": "by itself",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Whether the system uses several cores without being told. The author asks about built-in functions in general; the determinant is ours.",
+ "text": "Does a large determinant use several cores?: 1 question",
+ "problem": {
+  "operation": "parallel",
+  "jobs": [
+   {
+    "operation": "grow",
+    "build": {
+     "matrix": [
+      "divide",
+      1,
+      [
+       "add",
+       "p",
+       "q"
+      ]
+     ]
+    },
+    "then": {
+     "operation": "determinant"
+    },
+    "sizes": [
+     120
+    ],
+    "probe": {
+     "kind": "value",
+     "modulo": 2147483647
+    }
+   }
+  ],
+  "workers": 4,
+  "rounds": 1,
+  "how": "by itself"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "parallel",
+     "jobs": [
+      {
+       "operation": "grow",
+       "build": {
+        "matrix": [
+         "divide",
+         1,
+         [
+          "add",
+          "p",
+          "q"
+         ]
+        ]
+       },
+       "then": {
+        "operation": "determinant"
+       },
+       "sizes": [
+        120
+       ],
+       "probe": {
+        "kind": "value",
+        "modulo": 2147483647
+       }
+      }
+     ],
+     "workers": 4,
+     "rounds": 1,
+     "how": "by itself"
+    }
+   ],
+   "text": [
+    "s1: Does a large determinant use several cores?: 1 question"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "parallel",
+  "jobs": [
+   {
+    "method": "sizes",
+    "expected": {
+     "120": "1418895941"
+    }
+   }
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "The matrix with entries 1/(p + q) is a Cauchy matrix; its determinant is known in closed form and was worked out with exact fractions."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/261056",
+  "license": "CC BY-SA 4.0",
+  "sha256": "878db32d0244e3a30962fe9bce3e6eeee656ec4e10ffb6f144aced015f5f14fe"
+ },
+ "converted": "by hand"
+}

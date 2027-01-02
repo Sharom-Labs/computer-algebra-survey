@@ -1,0 +1,107 @@
+{
+ "id": 4174,
+ "name": "units-zero-feet",
+ "title": "Zero times a length is a length",
+ "since": "2027.1",
+ "topic": "units",
+ "secondary_topics": [],
+ "subtopic": "units that fit",
+ "difficulties": [
+  "trap"
+ ],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "0*5 m + 1*1 m in inches; the first term must still be a length.",
+ "text": "0*quantity(5, meter) + 1*quantity(1, meter) in inch",
+ "problem": {
+  "operation": "calculate_units",
+  "of": [
+   "add",
+   [
+    "multiply",
+    0,
+    [
+     "quantity",
+     5,
+     "meter"
+    ]
+   ],
+   [
+    "multiply",
+    1,
+    [
+     "quantity",
+     1,
+     "meter"
+    ]
+   ]
+  ],
+  "in": "inch"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "calculate_units",
+     "of": [
+      "add",
+      [
+       "multiply",
+       0,
+       [
+        "quantity",
+        5,
+        "meter"
+       ]
+      ],
+      [
+       "multiply",
+       1,
+       [
+        "quantity",
+        1,
+        "meter"
+       ]
+      ]
+     ],
+     "in": "inch"
+    }
+   ],
+   "text": [
+    "s1: 0*quantity(5, meter) + 1*quantity(1, meter) in inch"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "quantity"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand from the definitions of the units; the checker does it a second time."
+ },
+ "notes": "Level: ordinary.",
+ "source": {
+  "written_for": "Mathematica",
+  "site": "Mathematica Stack Exchange",
+  "url": "https://mathematica.stackexchange.com/q/15394",
+  "license": "CC BY-SA 3.0",
+  "sha256": "f59dd371c4e17f00ec8d7b9a56e48d771b538280a12487fac0e2ab120a142374"
+ },
+ "converted": "by hand"
+}

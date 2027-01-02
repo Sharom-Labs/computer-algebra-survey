@@ -1,0 +1,127 @@
+{
+ "id": 4157,
+ "name": "steps-square-root-equation",
+ "title": "x^2 - 5 = 4, step by step",
+ "since": "2027.1",
+ "topic": "showing-steps",
+ "secondary_topics": [],
+ "subtopic": "solve",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "Each step from x^2 - 5 = 4 to x = 3 or x = -3.",
+ "text": "the steps of: solve [x^2 - 5 = 4]",
+ "problem": {
+  "operation": "show_steps",
+  "task": {
+   "operation": "solve",
+   "equations": [
+    "list",
+    [
+     "eq",
+     [
+      "subtract",
+      [
+       "power",
+       "x",
+       2
+      ],
+      5
+     ],
+     4
+    ]
+   ],
+   "unknowns": [
+    "list",
+    "x"
+   ]
+  }
+ },
+ "symbols": {
+  "x": {
+   "domain": "real"
+  }
+ },
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "show_steps",
+     "task": {
+      "operation": "solve",
+      "equations": [
+       "list",
+       [
+        "eq",
+        [
+         "subtract",
+         [
+          "power",
+          "x",
+          2
+         ],
+         5
+        ],
+        4
+       ]
+      ],
+      "unknowns": [
+       "list",
+       "x"
+      ]
+     }
+    }
+   ],
+   "text": [
+    "s1: the steps of: solve [x^2 - 5 = 4]"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "steps",
+  "answer": {
+   "method": "solutions",
+   "known": [
+    {
+     "x": "3"
+    },
+    {
+     "x": "-3"
+    }
+   ]
+  },
+  "least": 2,
+  "known": [
+   "3",
+   "-3"
+  ]
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Put in by hand."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/39359220",
+  "license": "CC BY-SA 4.0",
+  "sha256": "05c5f3bce2ee5d1521f9e472b3a7295514e1d6592ea120f63ab234b3d269071e"
+ },
+ "converted": "by hand"
+}

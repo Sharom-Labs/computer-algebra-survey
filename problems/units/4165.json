@@ -1,0 +1,97 @@
+{
+ "id": 4165,
+ "name": "units-mass-of-an-energy",
+ "title": "The mass that belongs to one joule",
+ "since": "2027.1",
+ "topic": "units",
+ "secondary_topics": [],
+ "subtopic": "units that fit",
+ "difficulties": [],
+ "asked_by": "unknown",
+ "origin": "real-world",
+ "origin_kind": "question",
+ "drawn": "chosen",
+ "wanted": "m = E/c^2 for E = 1 J, in kilograms.",
+ "text": "quantity(1, joule)/quantity(1, speed_of_light)^2 in kilogram",
+ "problem": {
+  "operation": "calculate_units",
+  "of": [
+   "divide",
+   [
+    "quantity",
+    1,
+    "joule"
+   ],
+   [
+    "power",
+    [
+     "quantity",
+     1,
+     "speed_of_light"
+    ],
+    2
+   ]
+  ],
+  "in": "kilogram"
+ },
+ "symbols": {},
+ "functions": [],
+ "assume": [],
+ "options": {},
+ "conventions": {
+  "numbers": "decimals are exact",
+  "sqrt": "principal",
+  "power": "principal",
+  "log": "principal",
+  "0^0": "1"
+ },
+ "ways": [
+  {
+   "name": "direct",
+   "steps": [
+    {
+     "name": "s1",
+     "operation": "calculate_units",
+     "of": [
+      "divide",
+      [
+       "quantity",
+       1,
+       "joule"
+      ],
+      [
+       "power",
+       [
+        "quantity",
+        1,
+        "speed_of_light"
+       ],
+       2
+      ]
+     ],
+     "in": "kilogram"
+    }
+   ],
+   "text": [
+    "s1: quantity(1, joule)/quantity(1, speed_of_light)^2 in kilogram"
+   ]
+  }
+ ],
+ "approach": null,
+ "check": {
+  "method": "quantity"
+ },
+ "reference": {
+  "kind": "derived",
+  "how": "Worked out by hand from the definitions of the units; the checker does it a second time."
+ },
+ "notes": "Level: easy.",
+ "source": {
+  "written_for": "SymPy",
+  "site": "Stack Overflow",
+  "url": "https://stackoverflow.com/q/54153044",
+  "license": "CC BY-SA 4.0",
+  "sha256": "2fcd5249841a8c4935eb8dec296e8743fd496b4c45884f83544a4c43bc1387fc"
+ },
+ "converted": "by hand"
+}
