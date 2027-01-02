@@ -6,6 +6,10 @@ READ = {"LucasL": lambda r, a: ["add", ["fibonacci", ["subtract", r(a[0]), 1]], 
         "Pochhammer": lambda r, a: ["divide", ["gamma", ["add", r(a[0]), r(a[1])]], ["gamma", r(a[0])]],
         "KroneckerDelta": lambda r, a: ["piecewise", ["list", 1, ["eq", r(a[0]), r(a[1]) if len(a) > 1 else 0]], ["list", 0, ["const", "true"]]] if len(a) < 3 else ["opaque", "KroneckerDelta"]}
 HELP = r"""
+survey$decide[claim_, names_, facts_] := Module[{first = FullSimplify[claim], second},  (* Resolve is the function for quantifiers over the reals *)
+  If[BooleanQ[first], Return[first]];
+  second = Block[{$Assumptions = True}, Resolve[ForAll[names, facts, claim], Reals]];
+  If[BooleanQ[second], second, first]];
 SetAttributes[survey$optimum, HoldFirst];
 survey$optimum[call_, names_] := Module[{found, approached = False},  (* the message says that no place reaches the value *)
   Check[found = call, approached = True, {Maximize::wksol, Minimize::wksol}];
@@ -34,13 +38,39 @@ def solve(job, s):
     equations, unknowns = [job.w(e) for e in s["equations"][1:]], s["unknowns"][1:]
     if all(job.symbols[u]["domain"] == "boolean" for u in unknowns):
         return f"survey$assignments[{all_of(equations)}, {job.w(s['unknowns'])}]"
-    if len(facts(job, unknowns)) > sum(u in job.facts for u in unknowns) and all(d["domain"] in ("integer", "natural") for d in job.symbols.values()):
-        return f"survey$solve[{all_of(equations + facts(job, unknowns))}, {job.w(s['unknowns'])}, Integers]"
+    if any(e[0] != "eq" for e in s["equations"][1:]):
+        return None
+    if all(d["domain"] in ("integer", "natural") for d in job.symbols.values()):
+        # everything known is part of the equations; $Assumptions about the unknowns as well would make Solve drop n > 0
+        return f"Block[{{$Assumptions = True}}, survey$solve[{all_of(equations + facts(job, unknowns))}, {job.w(s['unknowns'])}, Integers]]"
+    if len(unknowns) == len(equations) == 1 and polynomial(s["equations"][1]) and not letters(s["equations"][1]) <= set(unknowns):
+        # by default Solve leaves out solutions that need an equation between the parameters
+        given = all_of(equations + [job.facts[u] for u in unknowns if u in job.facts])
+        return f"Solve[{given}, {job.w(s['unknowns'])}{', Reals' if {d['domain'] for d in job.symbols.values()} <= {'real'} else ''}, MaxExtraConditions -> All]"
     return None
 
 
+def letters(e):
+    return {e} if isinstance(e, str) else {x for y in e[1:] for x in letters(y)} if isinstance(e, list) and e[0] not in ("const", "decimal") else set()
+
+
+def polynomial(e):
+    """Made of numbers and letters by the four operations, with whole powers, and no letter below a fraction bar?"""
+    if not isinstance(e, list) or e[0] in ("const", "decimal"):
+        return True
+    return e[0] in ("eq", "add", "subtract", "multiply", "negate") and all(map(polynomial, e[1:])) or e[0] == "power" and polynomial(e[1]) and isinstance(e[2], int) and e[2] >= 0 or e[0] == "divide" and polynomial(e[1]) and not letters(e[2])
+
+
 def decide(job, s):
-    return f"TautologyQ[{job.w(s['claim'])}]" if boolean(job) and not s.get("structural") else None
+    if s.get("structural"):
+        return None
+    if boolean(job):
+        return f"TautologyQ[{job.w(s['claim'])}]"
+    names = [x for x in job.symbols if x in letters(s["claim"])]
+    if s["claim"][0] in ("lt", "le", "gt", "ge") and names and all(job.symbols[x]["domain"] == "real" for x in names):
+        known = [job.facts[x] for x in names if x in job.facts] + job.assume
+        return f"survey$decide[{job.w(s['claim'])}, {{{', '.join(job.names.there[x] for x in names)}}}, {all_of(known)}]"
+    return None
 
 
 def factor(job, s):
