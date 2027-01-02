@@ -373,8 +373,8 @@
   "value": "pi*a^3/4"
  },
  "reference": {
-  "kind": "derived",
-  "how": "Integrated from the definition. Not compared with Mathematica yet."
+  "kind": "Mathematica",
+  "how": "Integrated from the definition; Mathematica 15.0.0 gives the same."
  },
  "source": {
   "written_for": "Maple",

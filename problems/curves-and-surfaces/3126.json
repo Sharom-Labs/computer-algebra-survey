@@ -183,8 +183,8 @@
   "value": "(25*sqrt(19) - 9*sqrt(2))/64 - 17/(256*sqrt(2))*log((25 + 4*sqrt(38))/17)"
  },
  "reference": {
-  "kind": "derived",
-  "how": "Calculated from the definition. Not compared with Mathematica yet."
+  "kind": "Mathematica",
+  "how": "Calculated from the definition; Mathematica 15.0.0 gives the same."
  },
  "notes": "The numerator of the centroid that the question asks for; the length in the denominator is an elliptic integral.",
  "source": {

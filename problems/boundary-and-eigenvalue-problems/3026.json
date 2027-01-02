@@ -241,7 +241,7 @@
  },
  "reference": {
   "kind": "direct",
-  "how": "The checker tests an answer with the problem itself."
+  "how": "The checker tests an answer with the problem itself. Mathematica 15.0.0 gives only the zero function; k = (n pi/L)^4 with y = sin(n pi x/L) solves the problem too."
  },
  "notes": "The author assumes lambda < 0, where there are none.",
  "source": {

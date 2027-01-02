@@ -171,8 +171,8 @@
   }
  },
  "reference": {
-  "kind": "derived",
-  "how": "Calculated from the definition. Not compared with Mathematica yet."
+  "kind": "Mathematica",
+  "how": "Calculated from the definition; Mathematica 15.0.0 gives the same."
  },
  "notes": "e0 is the eccentricity. The author wants the reciprocal, the radius of curvature, but differentiates only once where the formula has the second derivative.",
  "source": {

@@ -92,8 +92,8 @@
   "value": "pi*x/(x^2 + pi^2)^(3/2)"
  },
  "reference": {
-  "kind": "derived",
-  "how": "Calculated from the definition. Not compared with Mathematica yet."
+  "kind": "Mathematica",
+  "how": "Calculated from the definition; Mathematica 15.0.0 gives the same."
  },
  "notes": "Equal for x > 0. For x < 0 they differ in sign, but the curve isn't real there.",
  "source": {

@@ -173,7 +173,7 @@
  },
  "reference": {
   "kind": "direct",
-  "how": "The checker tests an answer with the problem itself."
+  "how": "The checker tests an answer with the problem itself. For B = 0 the solutions are (C1 + C2 x)/x. Mathematica's and sympy-Bela's formulas have no value there, and don't say so."
  },
  "notes": "B is any real number, so B = 0 is part of the question: there, the two exponentials are the same, and the solution is C1 + C2/x. For B < 0 the exponentials are a cosine and a sine.",
  "source": {

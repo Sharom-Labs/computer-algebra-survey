@@ -193,7 +193,7 @@
  },
  "reference": {
   "kind": "direct",
-  "how": "The checker tests an answer with the problem itself."
+  "how": "The checker tests an answer with the problem itself. Mathematica 15.0.0 gives the functions, but leaves the condition cos(L sqrt(k)/2) = 0 or sin(L sqrt(k)/2) = 0 unsolved."
  },
  "notes": "The question starts from the eigenfunctions; the problem behind them is ours to state.",
  "source": {

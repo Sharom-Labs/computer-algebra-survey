@@ -115,8 +115,8 @@
   "value": "1"
  },
  "reference": {
-  "kind": "derived",
-  "how": "Calculated from the definition. Not compared with Mathematica yet."
+  "kind": "Mathematica",
+  "how": "Calculated from the definition; Mathematica 15.0.0 gives the same."
  },
  "notes": "From Goldstein's Classical Mechanics.",
  "source": {

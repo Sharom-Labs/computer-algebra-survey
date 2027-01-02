@@ -170,8 +170,8 @@
   }
  },
  "reference": {
-  "kind": "derived",
-  "how": "The circle becomes a straight line at the distance k. Not compared with Mathematica yet."
+  "kind": "Mathematica",
+  "how": "The circle becomes a straight line at the distance k; Mathematica 15.0.0 gives the same."
  },
  "notes": "The author's limit k cos(h) is a wrong answer here.",
  "source": {

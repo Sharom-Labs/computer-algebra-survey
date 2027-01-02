@@ -89,7 +89,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "The curl is (0, 0, -2)."
+  "how": "The curl is (0, 0, -2). Mathematica 15.0.0 gives DSolve back, and doesn't say that there is no solution."
  },
  "source": {
   "written_for": null,

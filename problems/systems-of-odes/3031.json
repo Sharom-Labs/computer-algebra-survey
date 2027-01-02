@@ -181,7 +181,7 @@
  },
  "reference": {
   "kind": "direct",
-  "how": "The checker tests an answer with the problem itself."
+  "how": "The checker tests an answer with the problem itself. Mathematica and sympy-Bela divide by x and lose x = 0 with a constant y."
  },
  "source": {
   "written_for": null,

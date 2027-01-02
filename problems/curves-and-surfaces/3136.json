@@ -483,8 +483,8 @@
   "value": "pi*((16*sqrt(2) + 7)/81 + 32/243*log(4 + 3*sqrt(2)))"
  },
  "reference": {
-  "kind": "derived",
-  "how": "Calculated from the definition. Not compared with Mathematica yet."
+  "kind": "Mathematica",
+  "how": "Calculated from the definition; Mathematica 15.0.0 gives the same."
  },
  "notes": "The loop is (t^2 - 1, t - t^3) for -1 <= t <= 1; its upper half makes the whole surface. The first part of the question, the length, is an elliptic integral.",
  "source": {

@@ -721,8 +721,8 @@
   "value": "45*pi"
  },
  "reference": {
-  "kind": "derived",
-  "how": "Integrated from the definition. Not compared with Mathematica yet."
+  "kind": "Mathematica",
+  "how": "Integrated from the definition; Mathematica 15.0.0 gives the same."
  },
  "notes": "Integrating over the surface directly leads to integrals without a closed form that cancel; along the edge, or through the flat disk y = 1, it is easy.",
  "source": {

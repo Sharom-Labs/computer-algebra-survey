@@ -139,8 +139,8 @@
   "equation": "(y - 3*x)^2 - 7500*(y - 3*x) + 2500*x"
  },
  "reference": {
-  "kind": "derived",
-  "how": "Calculated from the definition. Not compared with Mathematica yet."
+  "kind": "Mathematica",
+  "how": "Calculated from the definition; Mathematica 15.0.0 gives the same."
  },
  "notes": "The terms of degree 2 are a square, so it is a parabola.",
  "source": {

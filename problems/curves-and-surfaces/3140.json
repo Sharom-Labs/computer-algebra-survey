@@ -116,8 +116,8 @@
   "equation": "y - 2*x + 7"
  },
  "reference": {
-  "kind": "derived",
-  "how": "Calculated from the definition. Not compared with Mathematica yet."
+  "kind": "Mathematica",
+  "how": "Calculated from the definition; Mathematica 15.0.0 gives the same."
  },
  "source": {
   "written_for": "Maxima",

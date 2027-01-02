@@ -101,8 +101,8 @@
   "value": "[[-4*sin(t)/sqrt(17), 4*cos(t)/sqrt(17), 1/sqrt(17)], [-cos(t), -sin(t), 0], [sin(t)/sqrt(17), -cos(t)/sqrt(17), 4/sqrt(17)]]"
  },
  "reference": {
-  "kind": "derived",
-  "how": "Calculated from the definition. Not compared with Mathematica yet."
+  "kind": "Mathematica",
+  "how": "Calculated from the definition; Mathematica 15.0.0 gives the same."
  },
  "source": {
   "written_for": "Sage",

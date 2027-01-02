@@ -192,8 +192,8 @@
   "value": "((p + b*y/2)^2 + (q - b*x/2)^2)/(2*m)"
  },
  "reference": {
-  "kind": "derived",
-  "how": "Calculated from the definition. Not compared with Mathematica yet."
+  "kind": "Mathematica",
+  "how": "Calculated from the definition; Mathematica 15.0.0 gives the same."
  },
  "source": {
   "written_for": null,

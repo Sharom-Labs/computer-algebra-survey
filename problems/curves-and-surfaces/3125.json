@@ -155,8 +155,8 @@
   "value": "-1/r"
  },
  "reference": {
-  "kind": "derived",
-  "how": "Calculated from the definition. Not compared with Mathematica yet."
+  "kind": "Mathematica",
+  "how": "Calculated from the definition; Mathematica 15.0.0 gives the same."
  },
  "notes": "The question uses the sum of the principal curvatures, -2/r. For angles outside of 0 < theta < pi, the normal of the parameters points inward.",
  "source": {

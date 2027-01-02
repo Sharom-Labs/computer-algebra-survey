@@ -182,8 +182,8 @@
   "value": "[[1, 0], [0, (2 + cos(u))^2]]"
  },
  "reference": {
-  "kind": "derived",
-  "how": "J^T J with the Jacobian matrix J. Not compared with Mathematica yet."
+  "kind": "Mathematica",
+  "how": "J^T J with the Jacobian matrix J; Mathematica 15.0.0 gives the same."
  },
  "notes": "The author kept the 2 when differentiating 2 + cos(u); that result is a wrong answer here.",
  "source": {

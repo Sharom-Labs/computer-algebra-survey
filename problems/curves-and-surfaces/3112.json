@@ -192,8 +192,8 @@
   "value": "4*pi"
  },
  "reference": {
-  "kind": "derived",
-  "how": "Calculated from the definition. Not compared with Mathematica yet."
+  "kind": "Mathematica",
+  "how": "Calculated from the definition; Mathematica 15.0.0 gives the same."
  },
  "notes": "The author goes through the first fundamental form of a wrong parametrization; the circle lies in the plane z = sqrt(3).",
  "source": {

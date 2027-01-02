@@ -166,8 +166,8 @@
   "value": "[-x^2*sin(x) - 2*x*cos(x), 2*x^3 - cos(x)^2, -2*x*cos(x)]"
  },
  "reference": {
-  "kind": "derived",
-  "how": "Calculated from the definition. Not compared with Mathematica yet."
+  "kind": "Mathematica",
+  "how": "Calculated from the definition; Mathematica 15.0.0 gives the same."
  },
  "source": {
   "written_for": "SymPy",

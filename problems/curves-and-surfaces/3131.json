@@ -205,7 +205,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "The derivative of the curvature has the single root log(sqrt(2) a Q)/a; the curvature falls after it."
+  "how": "The derivative of the curvature has the single root log(sqrt(2) a Q)/a; the curvature falls after it. Mathematica 15.0.0 gives ArgMax back."
  },
  "source": {
   "written_for": "Mathematica",

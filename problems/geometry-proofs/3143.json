@@ -169,8 +169,8 @@
   "value": "sqrt(35)/2"
  },
  "reference": {
-  "kind": "derived",
-  "how": "Half the length of the cross product. Not compared with Mathematica yet."
+  "kind": "Mathematica",
+  "how": "Half the length of the cross product; Mathematica 15.0.0 gives the same."
  },
  "notes": "The author first projected the triangle, which changes the area to 3/2.",
  "source": {

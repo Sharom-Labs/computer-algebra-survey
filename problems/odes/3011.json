@@ -175,7 +175,7 @@
  },
  "reference": {
   "kind": "direct",
-  "how": "The checker tests an answer with the problem itself."
+  "how": "The checker tests an answer with the problem itself. For z = 1 both exponentials are the same. Mathematica and sympy-Bela leave out t*exp(-w t), and don't say so."
  },
  "notes": "z is any positive number, so z = 1 is part of the question: there, the two exponentials are the same, and the solution is exp(-w t) (C1 + C2 t).",
  "source": {

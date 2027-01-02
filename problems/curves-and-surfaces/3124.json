@@ -218,8 +218,8 @@
   "value": "32*sqrt(2)"
  },
  "reference": {
-  "kind": "derived",
-  "how": "Calculated from the definition. Not compared with Mathematica yet."
+  "kind": "Mathematica",
+  "how": "Calculated from the definition; Mathematica 15.0.0 gives the same."
  },
  "notes": "The speed is 2 sqrt(2) |sin(t/2)|; without the absolute value the integral is 0.",
  "source": {

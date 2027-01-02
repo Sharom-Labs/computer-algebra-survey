@@ -197,8 +197,8 @@
   "value": "-4/(1 + u^2 + v^2)^4"
  },
  "reference": {
-  "kind": "derived",
-  "how": "Calculated from the definition. Not compared with Mathematica yet."
+  "kind": "Mathematica",
+  "how": "Calculated from the definition; Mathematica 15.0.0 gives the same."
  },
  "tests": "Cancellation of a large determinant against a high power.",
  "source": {

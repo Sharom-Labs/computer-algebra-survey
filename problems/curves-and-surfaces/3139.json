@@ -125,8 +125,8 @@
   "equation": "x/a + y/b + a*b*z - 3"
  },
  "reference": {
-  "kind": "derived",
-  "how": "Calculated from the definition. Not compared with Mathematica yet."
+  "kind": "Mathematica",
+  "how": "Calculated from the definition; Mathematica 15.0.0 gives the same."
  },
  "notes": "The question asks for the normal vector, which is the gradient (1/a, 1/b, ab).",
  "source": {

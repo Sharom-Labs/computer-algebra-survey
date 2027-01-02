@@ -395,7 +395,7 @@
  },
  "reference": {
   "kind": "derived",
-  "how": "Integrated from the definition. Not compared with Mathematica yet."
+  "how": "All but x^2 dy is a gradient, which gives 0 on a closed curve; x^2 dy gives 2*pi. Verin gives the same; Mathematica 15.0.0 finds no answer in 60 s."
  },
  "notes": "The formulas of the question are pictures; the components are read from the order of the terms in its code. All but x^2 dy is the gradient of y e^x + (z^2 - 2z + 2) e^z.",
  "source": {

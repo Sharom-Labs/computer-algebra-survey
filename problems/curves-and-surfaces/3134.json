@@ -227,8 +227,8 @@
   ]
  },
  "reference": {
-  "kind": "derived",
-  "how": "Calculated from the definition. Not compared with Mathematica yet."
+  "kind": "Mathematica",
+  "how": "Calculated from the definition; Mathematica 15.0.0 gives the same."
  },
  "notes": "In the affine part Z = 1. (1/4, 1/4) satisfies the two derivatives but isn't on the curve.",
  "source": {
